@@ -1,18 +1,46 @@
 {
   "schema_version": "1.0",
+  "notice": "仅为台账结构示例，不是已登记的真实来源，也不代表任何材料已获授权。字段取值以 src/raed_agritrust/sources.py 为准；用 python -m raed_agritrust.cli sources-check --ledger data/manifests/sources.example.json 校验。权限未知一律 quarantine，未知不等于可训练。",
   "records": [
     {
       "source_id": "example-only-not-ingested",
-      "url": "https://www.moa.gov.cn/",
-      "status": "candidate_not_ingested",
+      "source_family": "example-family",
       "publisher": "农业农村部",
-      "license_spdx": null,
-      "rights": {"rag": "unknown", "training": "unknown", "redistribution": "unknown", "external_teacher": "unknown"},
-      "authorization_evidence": null,
+      "title": "结构示例条目（非真实登记）",
+      "canonical_url": "https://www.moa.gov.cn/",
+      "published_at": null,
+      "retrieved_at": null,
+      "effective_from": null,
+      "effective_to": null,
+      "crop": null,
+      "region": null,
+      "growth_stage": null,
+      "document_type": null,
+      "authority_level": null,
+      "license_id": null,
+      "license_url": null,
+      "license_snapshot_hash": null,
+      "rights_holder": null,
+      "permission_evidence_ref": null,
       "reviewer": null,
       "reviewed_at": null,
-      "sha256": null,
-      "notes": "仅为台账结构示例；官网可阅读不代表全部材料可训练或再分发。"
+      "review_due_at": null,
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "commercial_scope": null,
+      "contains_personal_data": false,
+      "retention_rule": null,
+      "source_hash": null,
+      "parser_version": null,
+      "status": "quarantine",
+      "rejection_reason": null,
+      "notes": "官网可阅读不代表全部材料可训练或再分发。六项权限必须逐项登记；缺失字段不会被解释为 yes。"
     }
   ]
 }

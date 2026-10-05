@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "status": "runnable_lexical_baseline_not_a_research_result",
+  "protocol_version": "retrieval-eval-v1",
+  "tokenizer": {
+    "id": "cjk-bigram-v1",
+    "include_unigrams": true,
+    "note": "无词典、零依赖的词法基线；不是中文分词器。改为 false 时仅使用二元组，作为消融对照。"
+  },
+  "retrieval": {
+    "candidate_k": 50,
+    "rrf_k": 60,
+    "final_top_k": 5,
+    "note": "候选数与 RRF k 为初始实验值，须在验证集上调整；不得作为已调优结论。"
+  },
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "idf": "ln(1 + (N - df + 0.5)/(df + 0.5))"
+  },
+  "evaluation": {
+    "k_values": [5],
+    "primary_k": 5,
+    "bootstrap_seed": 42,
+    "bootstrap_iterations": 2000,
+    "answerable_only": true
+  },
+  "dense": {
+    "enabled": false,
+    "model_id": "BAAI/bge-m3",
+    "revision": null,
+    "note": "权重未锁定、未下载；dense 路径在 embedding.py 中已实现但尚未接入真实模型。"
+  },
+  "notes": "本配置只驱动词法检索与评测闭环。它不产生农业结论，也不代表任何课题指标已达成。"
+}

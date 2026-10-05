@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "retrieval-harness-fixture",
+  "synthetic": true,
+  "notice": "合成工程夹具，不是农业数据，也不是评测结果。synthetic=true 会把检索评测报告强制标记为 harness_validation；将其标为 experiment 会直接报错。",
+  "purpose": "验证语料加载、切分防泄漏闸门、BM25/RRF 检索与指标计算的代码路径。",
+  "contains_real_agricultural_claims": false,
+  "not_for": [
+    "作为农业知识或咨询依据",
+    "作为课题指标（Hit@5、接地率、准确率等）的证据",
+    "进入训练集或蒸馏样本"
+  ],
+  "evaluation_split": "test",
+  "split_unit": "document"
+}

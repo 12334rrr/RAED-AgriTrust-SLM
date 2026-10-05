@@ -84,7 +84,13 @@ flowchart LR
 
 ## 目录与工程实施
 
-当前已建立 `src/raed_agritrust`、`tests`、`configs`、`prompts`、`data/manifests`、`docs/research`、`docs/adr`、`docs/compliance`、`docs/ai-sessions`、`.github/workflows`。后续按实际实现新增 `ingestion / chunking / retrieval / distillation / safety / training / evaluation / serving` 模块，统一数据契约，禁止把所有逻辑放在notebook。`experiments/`保存版本配置与报告，`infra/`保存容器和部署说明，原始产物由受控对象存储管理。
+当前已建立 `src/raed_agritrust`、`tests`、`configs`、`prompts`、`data/manifests`、`data/fixtures`、`docs/research`、`docs/adr`、`docs/compliance`、`docs/protocols`、`docs/ai-sessions`、`.github/workflows`。
+
+已实现并可运行：`text`（零依赖中文词法分词）、`metrics`（Hit@k/Recall@k/nDCG/MRR 与 bootstrap 区间）、`retrieval`（BM25、RRF、向量索引与 dense 适配器）、`evaluation`（golden-set 加载、防泄漏闸门与报告）、`sources`（来源授权门禁）、`embedding`（dense 适配器，ML 栈惰性导入）、`evidence`（会话证据归档）。检索评测协议已冻结于 `docs/protocols/retrieval-evaluation-protocol.md`。
+
+尚未实现：`ingestion`、`chunking`、`distillation`、`safety`、`training`、`serving`。后续按实际实现新增这些模块，统一数据契约，禁止把所有逻辑放在notebook。`experiments/`保存版本配置与报告，`infra/`保存容器和部署说明，原始产物由受控对象存储管理。
+
+dense 路径只有代码，没有实测结果：BGE-M3 权重 revision 未锁定、未下载，见 `docs/adr/0003-dense-baseline-status.md`。
 
 所有训练任务保留run ID、Git SHA、dirty diff、依赖锁、硬件驱动、数据哈希、模型revision、随机种子、完整超参、实际命令、费用和结果；Git不能放的大文件提供受控下载步骤与hash校验。Notebook只做探索与展示，关键流程必须可由CLI复现。
 

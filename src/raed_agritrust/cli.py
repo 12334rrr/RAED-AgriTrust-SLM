@@ -1,30 +1,175 @@
-"""Small dependency-free evidence CLI; this is not an agricultural inference API."""
+"""Dependency-free research CLI; this is not an agricultural inference service.
+
+Every subcommand here produces evidence about the pipeline, never an agricultural
+recommendation. Nothing in this module contacts the network, loads model weights
+or writes outside paths the caller names explicitly.
+"""
 
 import argparse
+import json
+import subprocess
 from pathlib import Path
 
 from .evidence import record_session, verify_manifest
+
+RETRIEVER_CHOICES = ("bm25", "bm25-bigram", "hybrid")
+
+
+def _git_head(root: Path) -> str | None:
+    result = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root,
+                            capture_output=True, text=True, check=False)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def _build_retrievers(names: list[str], dataset, config: dict) -> list:
+    from .retrieval import BM25Index, BM25Retriever, HybridRetriever
+    from .text import CjkBigramTokenizer
+
+    documents = [(chunk.chunk_id, chunk.text) for chunk in dataset.corpus]
+    settings = config.get("retrieval", {})
+    candidate_k = int(settings.get("candidate_k", 50))
+    rrf_k = int(settings.get("rrf_k", 60))
+    chunking = config.get("tokenizer", {})
+
+    unigram = CjkBigramTokenizer(include_unigrams=True)
+    bigram = CjkBigramTokenizer(include_unigrams=False)
+    tokenizer = bigram if chunking.get("include_unigrams") is False else unigram
+
+    built = []
+    for name in names:
+        if name == "bm25":
+            built.append(BM25Retriever(BM25Index(documents, tokenizer), retriever_id="bm25"))
+        elif name == "bm25-bigram":
+            built.append(
+                BM25Retriever(BM25Index(documents, bigram), retriever_id="bm25-bigram-only")
+            )
+        elif name == "hybrid":
+            built.append(
+                HybridRetriever(
+                    [
+                        (BM25Retriever(BM25Index(documents, unigram), retriever_id="bm25-u"), 1.0),
+                        (BM25Retriever(BM25Index(documents, bigram), retriever_id="bm25-b"), 1.0),
+                    ],
+                    candidate_k=candidate_k,
+                    rrf_k=rrf_k,
+                    retriever_id="hybrid-bm25-rrf",
+                )
+            )
+        else:
+            raise SystemExit(f"Unknown retriever: {name}")
+    return built, tokenizer.tokenizer_id
+
+
+def _run_retrieval_eval(args) -> int:
+    from .evaluation import SCOPE_HARNESS, evaluate, load_dataset
+
+    root = args.root.resolve()
+    dataset = load_dataset(
+        args.corpus, args.queries, args.qrels,
+        manifest_path=args.manifest,
+    )
+    config = {}
+    if args.config is not None:
+        config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    retrievers, tokenizer_id = _build_retrievers(args.retrievers, dataset, config)
+    report = evaluate(
+        dataset,
+        retrievers,
+        scope=args.scope,
+        k_values=args.k,
+        primary_k=args.primary_k,
+        config=config,
+        tokenizer_id=tokenizer_id,
+        generated_at=args.generated_at,
+        git_sha=args.git_sha or _git_head(root),
+    )
+    if args.scope == SCOPE_HARNESS:
+        print("NOTE: harness_validation scope - these numbers are a smoke test of the "
+              "pipeline and must not be reported as a research result.")
+    text = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.out is None:
+        print(text)
+    else:
+        destination = Path(args.out)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.write("\n")
+        print(f"Wrote {destination}")
+    return 0
+
+
+def _run_sources_check(args) -> int:
+    from .sources import summarize_ledger, validate_ledger
+
+    payload = json.loads(Path(args.ledger).read_text(encoding="utf-8"))
+    issues = validate_ledger(payload, as_of=args.as_of)
+    errors = [issue for issue in issues if issue.severity == "error"]
+    warnings = [issue for issue in issues if issue.severity != "error"]
+    for issue in issues:
+        print(f"[{issue.severity}] {issue.code} ({issue.field}): {issue.message}")
+    summary = summarize_ledger(payload)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(f"Checked {len(payload.get('records', []))} source record(s): "
+          f"{len(errors)} error(s), {len(warnings)} warning(s)")
+    if errors:
+        return 1
+    if args.strict and warnings:
+        return 2
+    return 0
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+
     record = commands.add_parser("record")
     record.add_argument("--root", type=Path, default=Path("."))
     record.add_argument("--session", required=True)
     record.add_argument("--file", action="append", required=True)
+
     verify = commands.add_parser("verify-all")
     verify.add_argument("--root", type=Path, default=Path("."))
+
+    retrieval = commands.add_parser(
+        "retrieval-eval", help="Score retrievers against a frozen golden set"
+    )
+    retrieval.add_argument("--root", type=Path, default=Path("."))
+    retrieval.add_argument("--corpus", type=Path, required=True)
+    retrieval.add_argument("--queries", type=Path, required=True)
+    retrieval.add_argument("--qrels", type=Path, required=True)
+    retrieval.add_argument("--manifest", type=Path, default=None)
+    retrieval.add_argument("--config", type=Path, default=None)
+    retrieval.add_argument("--retrievers", type=lambda value: value.split(","),
+                           default=list(RETRIEVER_CHOICES))
+    retrieval.add_argument("--k", type=int, action="append", default=None)
+    retrieval.add_argument("--primary-k", type=int, default=5)
+    retrieval.add_argument("--scope", default="harness_validation")
+    retrieval.add_argument("--generated-at", default=None)
+    retrieval.add_argument("--git-sha", default=None)
+    retrieval.add_argument("--out", type=Path, default=None)
+
+    sources = commands.add_parser("sources-check", help="Validate a source-rights ledger")
+    sources.add_argument("--ledger", type=Path, required=True)
+    sources.add_argument("--as-of", default=None)
+    sources.add_argument("--strict", action="store_true",
+                         help="Exit 2 when only warnings are present")
+
     args = parser.parse_args()
     if args.command == "record":
         print(record_session(args.root, args.session, args.file))
-    else:
+    elif args.command == "verify-all":
         root = args.root.resolve()
         manifests = sorted((root / "docs/ai-sessions").glob("*/manifest.json"))
         if not manifests:
             raise SystemExit("No session manifests found")
         total = sum(verify_manifest(root, p.relative_to(root).as_posix()) for p in manifests)
         print(f"Verified {len(manifests)} session manifest(s), {total} archived artifact(s)")
+    elif args.command == "retrieval-eval":
+        args.k = args.k or [args.primary_k]
+        raise SystemExit(_run_retrieval_eval(args))
+    elif args.command == "sources-check":
+        raise SystemExit(_run_sources_check(args))
 
 
 if __name__ == "__main__":
