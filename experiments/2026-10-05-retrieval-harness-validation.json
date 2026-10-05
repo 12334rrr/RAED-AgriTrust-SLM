@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "status": "harness_validation_not_a_research_result",
+  "run_id": "2026-10-05-retrieval-harness-validation",
+  "git_sha": "e5fb9801d030f64a89147a089f99b4b7358bff3b",
+  "dirty_diff_hash": null,
+  "dirty_diff_note": "运行时已跟踪文件无改动（git status --porcelain --untracked-files=no 为空）；未提交的会话记录不在本次运行路径内。",
+  "environment_lock_hash": null,
+  "environment_note": "无第三方依赖，无锁文件；Python 3.13.9，Windows 11 Home China，纯 CPU。",
+  "container_digest": null,
+  "hardware": "development laptop, CPU only, no GPU, no accelerator",
+  "model_id": null,
+  "model_revision": null,
+  "model_note": "本轮未加载任何模型权重；三个检索器均为词法实现。",
+  "dataset_manifest_hash": "6a21c634e04c469e5c7d7838a8a7198c5336aa9edb010a547f84ebaa492fb9ba",
+  "dataset_files": {
+    "retrieval-corpus.jsonl": "7413caecfff590b9711671eae38208543b867e08d7605a228bd3fe7ca4b4a544",
+    "retrieval-queries.jsonl": "da1fef8f1dbcbee142414ff12b100fa9c1cc94c66fb6bbd80999f63130a3caf4",
+    "retrieval-qrels.jsonl": "5f792f6e0c3d9c57fbe3c1b855b3f22a1efb1df1d2eb02d7364f33516109a14b"
+  },
+  "dataset_note": "合成工程夹具（synthetic=true），不是农业数据，不是评测结果。",
+  "index_version": null,
+  "index_note": "BM25 为进程内内存索引，未持久化，无索引版本。",
+  "prompt_hash": null,
+  "prompt_note": "本轮不涉及任何提示词或模型调用。",
+  "split_protocol_version": "retrieval-eval-v1",
+  "seeds": [
+    42
+  ],
+  "hyperparameters": {
+    "tokenizer_id": "cjk-bigram-v1",
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "rrf_k": 60,
+    "candidate_k": 50,
+    "k_values": [
+      5
+    ],
+    "primary_k": 5,
+    "bootstrap_iterations": 2000
+  },
+  "commands": [
+    "$env:PYTHONPATH='src'",
+    "python -m raed_agritrust.cli retrieval-eval --corpus data/fixtures/retrieval-corpus.jsonl --queries data/fixtures/retrieval-queries.jsonl --qrels data/fixtures/retrieval-qrels.jsonl --manifest data/fixtures/manifest.json --config configs/retrieval-baseline.json --retrievers bm25,bm25-bigram,hybrid --generated-at 2026-10-06T00:00:00+08:00 --out experiments/2026-10-05-retrieval-harness-validation.report.json"
+  ],
+  "metrics": {
+    "bm25": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "ndcg@5": 0.9704780360123888,
+      "mrr@5": 0.96875
+    },
+    "bm25-bigram-only": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "ndcg@5": 0.8422567309423509,
+      "mrr@5": 0.7989583333333333
+    },
+    "hybrid-bm25-rrf": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "ndcg@5": 0.9036453208919759,
+      "mrr@5": 0.8802083333333334
+    }
+  },
+  "confidence_intervals": {
+    "bm25": {
+      "hit@5": [
+        1.0,
+        1.0
+      ],
+      "ndcg@5": [
+        0.9223966274584121,
+        1.0
+      ]
+    },
+    "bm25-bigram-only": {
+      "hit@5": [
+        1.0,
+        1.0
+      ],
+      "ndcg@5": [
+        0.7244722583882383,
+        0.9487802848182472
+      ]
+    },
+    "hybrid-bm25-rrf": {
+      "hit@5": [
+        1.0,
+        1.0
+      ],
+      "ndcg@5": [
+        0.8031746625723782,
+        0.9870898528283454
+      ]
+    }
+  },
+  "dataset": {
+    "corpus_chunks": 49,
+    "documents": 8,
+    "queries": 20,
+    "answerable_queries": 16,
+    "unanswerable_queries": 4,
+    "qrels_rows": 20,
+    "evaluation_split": "test"
+  },
+  "cost_cny": 0,
+  "artifact_uri": "experiments/2026-10-05-retrieval-harness-validation.report.json",
+  "artifact_sha256": "216f9f8276918056678c09167556b13fb919376ab8c4ef74a0e88ae7487f9480",
+  "failures_and_limitations": [
+    "harness_validation：本运行只验证检索与评测代码路径连通，不构成任何课题指标（R2 的 Hit@5、接地率等均未达成）。",
+    "语料仅 49 个合成片段、8 个虚构文档、16 条可答查询；bootstrap 区间过宽，无统计意义。",
+    "三个检索器 hit@5 均为 1.0，说明夹具无法区分检索器优劣，不能据此判断任何检索策略更好。",
+    "4 条不可答查询全部仍返回候选片段，说明纯词法检索无法判断可答性；这正是协议要求单独统计不可答查询的原因。",
+    "bm25-bigram-only 的 nDCG@5（0.8423）低于含一元组的 bm25（0.9705），只是夹具上的观察，不构成关于中文分词粒度的结论。",
+    "未涉及 dense 检索：BGE-M3 权重未锁定、未下载，见 docs/adr/0003-dense-baseline-status.md。",
+    "未在 Linux/WSL2 容器或任何 GPU 上运行。"
+  ]
+}

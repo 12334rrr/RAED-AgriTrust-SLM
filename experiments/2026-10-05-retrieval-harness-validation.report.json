@@ -1,0 +1,961 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "retrieval-eval-v1",
+  "result_scope": "harness_validation",
+  "synthetic_corpus": true,
+  "dataset": {
+    "corpus_chunks": 49,
+    "documents": 8,
+    "queries": 20,
+    "answerable_queries": 16,
+    "unanswerable_queries": 4,
+    "qrels_rows": 20,
+    "evaluation_split": "test"
+  },
+  "k_values": [
+    5
+  ],
+  "primary_k": 5,
+  "tokenizer_id": "cjk-bigram-v1",
+  "retrievers": [
+    {
+      "retriever_id": "bm25",
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9704780360123888,
+        "mrr@5": 0.96875
+      },
+      "confidence_intervals": {
+        "hit@5": [
+          1.0,
+          1.0
+        ],
+        "ndcg@5": [
+          0.9223966274584121,
+          1.0
+        ]
+      },
+      "per_query": [
+        {
+          "query_id": "q001",
+          "retrieved": [
+            "doc005#c002",
+            "doc006#c004",
+            "doc002#c005",
+            "doc002#c004",
+            "doc005#c005"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q002",
+          "retrieved": [
+            "doc005#c003",
+            "doc006#c002",
+            "doc002#c005",
+            "doc005#c002",
+            "doc002#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q003",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c001",
+            "doc002#c004",
+            "doc006#c004",
+            "doc005#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q004",
+          "retrieved": [
+            "doc007#c001",
+            "doc005#c005",
+            "doc007#c002",
+            "doc008#c004",
+            "doc003#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.9639404333166532,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q005",
+          "retrieved": [
+            "doc007#c005",
+            "doc008#c001",
+            "doc003#c001",
+            "doc005#c005",
+            "doc003#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q006",
+          "retrieved": [
+            "doc006#c003",
+            "doc002#c001",
+            "doc001#c001",
+            "doc001#c003",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q007",
+          "retrieved": [
+            "doc005#c004",
+            "doc002#c003",
+            "doc005#c001",
+            "doc001#c001",
+            "doc005#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q008",
+          "retrieved": [
+            "doc005#c005",
+            "doc001#c002",
+            "doc001#c001",
+            "doc005#c002",
+            "doc001#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q009",
+          "retrieved": [
+            "doc006#c004",
+            "doc002#c005",
+            "doc006#c002",
+            "doc005#c002",
+            "doc006#c001"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.9327783893101107,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q010",
+          "retrieved": [
+            "doc008#c004",
+            "doc007#c001",
+            "doc008#c003",
+            "doc007#c002",
+            "doc002#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q011",
+          "retrieved": [
+            "doc007#c002",
+            "doc007#c001",
+            "doc003#c003",
+            "doc003#c004",
+            "doc008#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q012",
+          "retrieved": [
+            "doc008#c003",
+            "doc004#c003",
+            "doc008#c002",
+            "doc003#c003",
+            "doc007#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q013",
+          "retrieved": [
+            "doc005#c001",
+            "doc001#c001",
+            "doc005#c005",
+            "doc005#c002",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q014",
+          "retrieved": [
+            "doc003#c005",
+            "doc007#c003",
+            "doc007#c001",
+            "doc007#c004",
+            "doc007#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.6309297535714574,
+          "mrr@5": 0.5
+        },
+        {
+          "query_id": "q015",
+          "retrieved": [
+            "doc006#c003",
+            "doc006#c001",
+            "doc006#c002",
+            "doc002#c003",
+            "doc001#c001"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q016",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c001",
+            "doc006#c004",
+            "doc002#c004",
+            "doc005#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        }
+      ],
+      "unanswerable": {
+        "count": 4,
+        "returned_any": 4,
+        "rows": [
+          {
+            "query_id": "q017",
+            "retrieved": [
+              "doc001#c001",
+              "doc004#c002",
+              "doc001#c002",
+              "doc006#c001",
+              "doc007#c001"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q018",
+            "retrieved": [
+              "doc005#c003",
+              "doc006#c002",
+              "doc002#c005",
+              "doc005#c002",
+              "doc006#c001"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q019",
+            "retrieved": [
+              "doc001#c001",
+              "doc005#c005",
+              "doc002#c004",
+              "doc007#c005",
+              "doc005#c004"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q020",
+            "retrieved": [
+              "doc007#c001",
+              "doc003#c004",
+              "doc001#c002",
+              "doc004#c003",
+              "doc006#c001"
+            ],
+            "returned_any": true
+          }
+        ],
+        "note": "不可答查询不计入 hit/recall/ndcg 分母，单独统计是否仍返回了候选片段。"
+      }
+    },
+    {
+      "retriever_id": "bm25-bigram-only",
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.8422567309423509,
+        "mrr@5": 0.7989583333333333
+      },
+      "confidence_intervals": {
+        "hit@5": [
+          1.0,
+          1.0
+        ],
+        "ndcg@5": [
+          0.7244722583882383,
+          0.9487802848182472
+        ]
+      },
+      "per_query": [
+        {
+          "query_id": "q001",
+          "retrieved": [
+            "doc005#c002",
+            "doc006#c004",
+            "doc002#c005",
+            "doc006#c002",
+            "doc002#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q002",
+          "retrieved": [
+            "doc006#c002",
+            "doc005#c003",
+            "doc005#c002",
+            "doc002#c004",
+            "doc006#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.6309297535714574,
+          "mrr@5": 0.5
+        },
+        {
+          "query_id": "q003",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c001",
+            "doc002#c004",
+            "doc006#c004",
+            "doc002#c005"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q004",
+          "retrieved": [
+            "doc007#c001",
+            "doc005#c005",
+            "doc007#c002",
+            "doc003#c004",
+            "doc003#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.9639404333166532,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q005",
+          "retrieved": [
+            "doc007#c005",
+            "doc008#c001",
+            "doc003#c001",
+            "doc005#c005",
+            "doc003#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q006",
+          "retrieved": [
+            "doc006#c003",
+            "doc002#c001",
+            "doc001#c001",
+            "doc001#c003",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q007",
+          "retrieved": [
+            "doc005#c004",
+            "doc002#c003",
+            "doc005#c001",
+            "doc001#c001",
+            "doc005#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q008",
+          "retrieved": [
+            "doc005#c005",
+            "doc001#c001",
+            "doc001#c002",
+            "doc005#c002",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q009",
+          "retrieved": [
+            "doc006#c004",
+            "doc002#c005",
+            "doc006#c002",
+            "doc005#c002",
+            "doc006#c001"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.9327783893101107,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q010",
+          "retrieved": [
+            "doc007#c002",
+            "doc007#c001",
+            "doc008#c004",
+            "doc002#c003",
+            "doc005#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.5,
+          "mrr@5": 0.3333333333333333
+        },
+        {
+          "query_id": "q011",
+          "retrieved": [
+            "doc007#c002",
+            "doc007#c001",
+            "doc003#c004",
+            "doc003#c003",
+            "doc008#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q012",
+          "retrieved": [
+            "doc008#c003",
+            "doc004#c002",
+            "doc004#c003",
+            "doc003#c001",
+            "doc007#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q013",
+          "retrieved": [
+            "doc001#c001",
+            "doc005#c001",
+            "doc005#c004",
+            "doc005#c005",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.6309297535714574,
+          "mrr@5": 0.5
+        },
+        {
+          "query_id": "q014",
+          "retrieved": [
+            "doc007#c002",
+            "doc007#c001",
+            "doc003#c005",
+            "doc007#c003",
+            "doc003#c001"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.4306765580733931,
+          "mrr@5": 0.25
+        },
+        {
+          "query_id": "q015",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c001",
+            "doc002#c003",
+            "doc002#c001",
+            "doc006#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.38685280723454163,
+          "mrr@5": 0.2
+        },
+        {
+          "query_id": "q016",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c004",
+            "doc006#c001",
+            "doc005#c003",
+            "doc005#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        }
+      ],
+      "unanswerable": {
+        "count": 4,
+        "returned_any": 4,
+        "rows": [
+          {
+            "query_id": "q017",
+            "retrieved": [
+              "doc001#c001",
+              "doc006#c001",
+              "doc006#c002",
+              "doc007#c001",
+              "doc004#c002"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q018",
+            "retrieved": [
+              "doc005#c003",
+              "doc006#c002",
+              "doc006#c004",
+              "doc002#c005",
+              "doc006#c001"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q019",
+            "retrieved": [
+              "doc001#c001",
+              "doc005#c005",
+              "doc002#c004",
+              "doc005#c004",
+              "doc007#c005"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q020",
+            "retrieved": [
+              "doc007#c001",
+              "doc004#c003",
+              "doc003#c004",
+              "doc006#c001",
+              "doc001#c002"
+            ],
+            "returned_any": true
+          }
+        ],
+        "note": "不可答查询不计入 hit/recall/ndcg 分母，单独统计是否仍返回了候选片段。"
+      }
+    },
+    {
+      "retriever_id": "hybrid-bm25-rrf",
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9036453208919759,
+        "mrr@5": 0.8802083333333334
+      },
+      "confidence_intervals": {
+        "hit@5": [
+          1.0,
+          1.0
+        ],
+        "ndcg@5": [
+          0.8031746625723782,
+          0.9870898528283454
+        ]
+      },
+      "per_query": [
+        {
+          "query_id": "q001",
+          "retrieved": [
+            "doc005#c002",
+            "doc006#c004",
+            "doc002#c005",
+            "doc002#c004",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q002",
+          "retrieved": [
+            "doc005#c003",
+            "doc006#c002",
+            "doc005#c002",
+            "doc002#c005",
+            "doc002#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q003",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c001",
+            "doc002#c004",
+            "doc006#c004",
+            "doc002#c005"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q004",
+          "retrieved": [
+            "doc007#c001",
+            "doc005#c005",
+            "doc007#c002",
+            "doc003#c004",
+            "doc008#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.9639404333166532,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q005",
+          "retrieved": [
+            "doc007#c005",
+            "doc008#c001",
+            "doc003#c001",
+            "doc005#c005",
+            "doc003#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q006",
+          "retrieved": [
+            "doc006#c003",
+            "doc002#c001",
+            "doc001#c001",
+            "doc001#c003",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q007",
+          "retrieved": [
+            "doc005#c004",
+            "doc002#c003",
+            "doc005#c001",
+            "doc001#c001",
+            "doc005#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q008",
+          "retrieved": [
+            "doc005#c005",
+            "doc001#c001",
+            "doc001#c002",
+            "doc005#c002",
+            "doc001#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q009",
+          "retrieved": [
+            "doc006#c004",
+            "doc002#c005",
+            "doc006#c002",
+            "doc005#c002",
+            "doc006#c001"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.9327783893101107,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q010",
+          "retrieved": [
+            "doc008#c004",
+            "doc007#c001",
+            "doc007#c002",
+            "doc008#c003",
+            "doc002#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q011",
+          "retrieved": [
+            "doc007#c002",
+            "doc007#c001",
+            "doc003#c003",
+            "doc003#c004",
+            "doc008#c003"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q012",
+          "retrieved": [
+            "doc008#c003",
+            "doc004#c003",
+            "doc004#c002",
+            "doc003#c001",
+            "doc008#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        },
+        {
+          "query_id": "q013",
+          "retrieved": [
+            "doc001#c001",
+            "doc005#c001",
+            "doc005#c005",
+            "doc005#c004",
+            "doc006#c002"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.6309297535714574,
+          "mrr@5": 0.5
+        },
+        {
+          "query_id": "q014",
+          "retrieved": [
+            "doc003#c005",
+            "doc007#c001",
+            "doc007#c002",
+            "doc007#c003",
+            "doc007#c005"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.4306765580733931,
+          "mrr@5": 0.25
+        },
+        {
+          "query_id": "q015",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c001",
+            "doc006#c003",
+            "doc002#c003",
+            "doc002#c001"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 0.5,
+          "mrr@5": 0.3333333333333333
+        },
+        {
+          "query_id": "q016",
+          "retrieved": [
+            "doc006#c002",
+            "doc006#c001",
+            "doc006#c004",
+            "doc005#c003",
+            "doc002#c004"
+          ],
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "mrr@5": 1.0
+        }
+      ],
+      "unanswerable": {
+        "count": 4,
+        "returned_any": 4,
+        "rows": [
+          {
+            "query_id": "q017",
+            "retrieved": [
+              "doc001#c001",
+              "doc006#c001",
+              "doc004#c002",
+              "doc007#c001",
+              "doc001#c002"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q018",
+            "retrieved": [
+              "doc005#c003",
+              "doc006#c002",
+              "doc002#c005",
+              "doc006#c004",
+              "doc005#c002"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q019",
+            "retrieved": [
+              "doc001#c001",
+              "doc005#c005",
+              "doc002#c004",
+              "doc005#c004",
+              "doc007#c005"
+            ],
+            "returned_any": true
+          },
+          {
+            "query_id": "q020",
+            "retrieved": [
+              "doc007#c001",
+              "doc003#c004",
+              "doc004#c003",
+              "doc001#c002",
+              "doc006#c001"
+            ],
+            "returned_any": true
+          }
+        ],
+        "note": "不可答查询不计入 hit/recall/ndcg 分母，单独统计是否仍返回了候选片段。"
+      }
+    }
+  ],
+  "config": {
+    "schema_version": "1.0",
+    "status": "runnable_lexical_baseline_not_a_research_result",
+    "protocol_version": "retrieval-eval-v1",
+    "tokenizer": {
+      "id": "cjk-bigram-v1",
+      "include_unigrams": true,
+      "note": "无词典、零依赖的词法基线；不是中文分词器。改为 false 时仅使用二元组，作为消融对照。"
+    },
+    "retrieval": {
+      "candidate_k": 50,
+      "rrf_k": 60,
+      "final_top_k": 5,
+      "note": "候选数与 RRF k 为初始实验值，须在验证集上调整；不得作为已调优结论。"
+    },
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "idf": "ln(1 + (N - df + 0.5)/(df + 0.5))"
+    },
+    "evaluation": {
+      "k_values": [
+        5
+      ],
+      "primary_k": 5,
+      "bootstrap_seed": 42,
+      "bootstrap_iterations": 2000,
+      "answerable_only": true
+    },
+    "dense": {
+      "enabled": false,
+      "model_id": "BAAI/bge-m3",
+      "revision": null,
+      "note": "权重未锁定、未下载；dense 路径在 embedding.py 中已实现但尚未接入真实模型。"
+    },
+    "notes": "本配置只驱动词法检索与评测闭环。它不产生农业结论，也不代表任何课题指标已达成。"
+  },
+  "config_sha256": "98540ef23604210b354f7c1478d77e63009ff2169cc1923edff564b57e25915f",
+  "git_sha": "e5fb9801d030f64a89147a089f99b4b7358bff3b",
+  "limitations": [
+    "本报告只覆盖检索阶段，不含答案正确率、接地率或农药安全结论。",
+    "指标为单次运行的宏平均；bootstrap 区间是估计区间，不是显著性检验。",
+    "语料切块、来源授权与专家标注状态未在本文件中验证，须由数据卡与授权台账另行证明。"
+  ],
+  "generated_at": "2026-10-06T00:00:00+08:00",
+  "dataset_manifest": {
+    "name": "retrieval-harness-fixture",
+    "synthetic": true,
+    "notice": "合成工程夹具，不是农业数据，也不是评测结果。synthetic=true 会把检索评测报告强制标记为 harness_validation；将其标为 experiment 会直接报错。",
+    "schema_version": "1.0"
+  }
+}
