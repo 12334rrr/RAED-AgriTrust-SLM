@@ -1,0 +1,37 @@
+# 2026年10月5日 交付验证补充记录
+
+本记录补充同一轮可见研发协作的最终检查，不覆盖 `2026-10-05-bootstrap` 的既有快照。日期时区Asia/Shanghai。
+
+## 最终修复与检查
+
+初次暂存快照后，`git diff --cached --check` 将保留的CRLF原始字节报告为尾随空白；没有修改既有证据对象来消除报告。将 `.gitattributes` 中快照规则设为 `binary`，同时禁止换行转换、文本diff和文本merge，其余源文件规范为LF。再次执行暂存检查通过。
+
+随后全部8项测试通过，包括显式core.autocrlf=true条件下的Git暂存字节保留。`verify-all`验证1个初始session、15份快照全部通过。README本地链接和4份JSON检查通过。代码不包含真实农业数据或已训练模型。
+
+## 干净检出复现
+
+已产生并验证基础提交 `4d433b93e2178a5e5219467df2476cd87509ebb1`。执行：
+
+```powershell
+git clone --no-hardlinks -c core.autocrlf=false . .cache/repro-check-20261005
+```
+
+在该独立检出目录中设置 `PYTHONPATH=src` 后实际运行：
+
+- `python -m unittest discover -s tests -v`：8项全部通过。
+- `python -m raed_agritrust.cli verify-all --root .`：1个session、15份快照全部通过。
+- `git status --short`：无输出，检出干净。
+
+这验证了从Git保存的文件恢复运行和证据字节一致性；使用同一台Windows机器、Python 3.13.9，不声称已经在Linux或GPU上验证。临时检出在被忽略的 `.cache/`，不作为第二个项目版本维护。
+
+## GitHub同步证据
+
+`git push origin main`成功，返回 `5b460ce..4d433b9 main -> main`；随后 `git ls-remote origin refs/heads/main` 返回与本地相同的完整提交 `4d433b93e2178a5e5219467df2476cd87509ebb1`。这是已观察到的远端同步事实。
+
+本补充记录和自身快照作为后续独立提交推送，最终提交号由Git历史查询，不尝试在文件内嵌入它自己的提交号。没有改变仓库可见性；private状态依用户说明，未登录网页404，未独立读取管理API的visibility字段。远端Actions运行状态未检查，不把本地测试通过表述成远程CI成功。
+
+## 本轮完成与下一阶段
+
+完整总提示词、标准CLAUDE/AGENTS规则、需求映射、架构和预算、三份带来源调研、上游快照、许可/安全规范、基础目录、CI及会话工具已交付。公众号检索未找到可核验文章，记录其限制；skills仅调研、未安装，未联系第三方AI传输项目文件。
+
+仍需进入下一阶段实施真实数据授权与采集、检索和三重过滤管线、训练及农业指标实验。R7幻觉指标含义、同规模农业对照和可用GPU尚需落实。本轮完成不能被解释为课题全部研究目标已达成。
