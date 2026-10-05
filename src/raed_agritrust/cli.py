@@ -12,7 +12,9 @@ from pathlib import Path
 
 from .evidence import record_session, verify_manifest
 
-RETRIEVER_CHOICES = ("bm25", "bm25-bigram", "hybrid")
+RETRIEVER_CHOICES = ("bm25", "bm25-bigram", "hybrid", "dense", "hybrid-dense")
+NETWORK_RETRIEVERS = ("dense", "hybrid-dense")
+EMBEDDER_CHOICES = ("siliconflow",)
 
 
 def _git_head(root: Path) -> str | None:
@@ -21,8 +23,33 @@ def _git_head(root: Path) -> str | None:
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def _build_retrievers(names: list[str], dataset, config: dict) -> list:
-    from .retrieval import BM25Index, BM25Retriever, HybridRetriever
+def _build_embedder(args, config: dict):
+    """Construct the network embedder named on the command line, or None."""
+    if args.embedder is None:
+        return None
+    if not args.allow_network:
+        raise SystemExit(
+            f"--embedder {args.embedder} sends corpus text to an external service. "
+            "Repeat the command with --allow-network to confirm you accept that."
+        )
+    if args.embedder not in EMBEDDER_CHOICES:
+        raise SystemExit(f"Unknown embedder: {args.embedder}")
+    from .providers import ProviderError, SiliconFlowEmbedder, load_env, require_env
+
+    root = args.root.resolve()
+    env = load_env(root / ".env")
+    try:
+        return SiliconFlowEmbedder(
+            api_key=require_env(env, "SILICONFLOW_API_KEY"),
+            base_url=env.get("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1"),
+            model=env.get("SILICONFLOW_EMBEDDING_MODEL", "BAAI/bge-m3"),
+        )
+    except ProviderError as error:
+        raise SystemExit(str(error))
+
+
+def _build_retrievers(names: list[str], dataset, config: dict, embedder=None) -> tuple[list, str]:
+    from .retrieval import BM25Index, BM25Retriever, DenseRetriever, HybridRetriever, VectorIndex
     from .text import CjkBigramTokenizer
 
     documents = [(chunk.chunk_id, chunk.text) for chunk in dataset.corpus]
@@ -34,6 +61,18 @@ def _build_retrievers(names: list[str], dataset, config: dict) -> list:
     unigram = CjkBigramTokenizer(include_unigrams=True)
     bigram = CjkBigramTokenizer(include_unigrams=False)
     tokenizer = bigram if chunking.get("include_unigrams") is False else unigram
+
+    dense = None
+    if "dense" in names or "hybrid-dense" in names:
+        if embedder is None:
+            raise SystemExit(
+                "dense retrieval requires --embedder (and --allow-network); "
+                "BGE-M3 weights are not downloaded, so there is no local encoder."
+            )
+        vectors = dict(zip([chunk_id for chunk_id, _ in documents], embedder.encode([t for _, t in documents])))
+        dense = DenseRetriever(
+            embedder, VectorIndex(vectors), retriever_id=f"dense:{embedder.embedder_id}"
+        )
 
     built = []
     for name in names:
@@ -55,6 +94,20 @@ def _build_retrievers(names: list[str], dataset, config: dict) -> list:
                     retriever_id="hybrid-bm25-rrf",
                 )
             )
+        elif name == "dense":
+            built.append(dense)
+        elif name == "hybrid-dense":
+            built.append(
+                HybridRetriever(
+                    [
+                        (BM25Retriever(BM25Index(documents, tokenizer), retriever_id="bm25"), 1.0),
+                        (dense, 1.0),
+                    ],
+                    candidate_k=candidate_k,
+                    rrf_k=rrf_k,
+                    retriever_id=f"hybrid-bm25+dense:{embedder.embedder_id}",
+                )
+            )
         else:
             raise SystemExit(f"Unknown retriever: {name}")
     return built, tokenizer.tokenizer_id
@@ -71,7 +124,9 @@ def _run_retrieval_eval(args) -> int:
     config = {}
     if args.config is not None:
         config = json.loads(Path(args.config).read_text(encoding="utf-8"))
-    retrievers, tokenizer_id = _build_retrievers(args.retrievers, dataset, config)
+    retrievers, tokenizer_id = _build_retrievers(
+        args.retrievers, dataset, config, embedder=_build_embedder(args, config)
+    )
     report = evaluate(
         dataset,
         retrievers,
@@ -142,6 +197,9 @@ def main() -> None:
     retrieval.add_argument("--config", type=Path, default=None)
     retrieval.add_argument("--retrievers", type=lambda value: value.split(","),
                            default=list(RETRIEVER_CHOICES))
+    retrieval.add_argument("--embedder", default=None, choices=EMBEDDER_CHOICES)
+    retrieval.add_argument("--allow-network", action="store_true",
+                           help="Required with --embedder: confirms text may be sent out")
     retrieval.add_argument("--k", type=int, action="append", default=None)
     retrieval.add_argument("--primary-k", type=int, default=5)
     retrieval.add_argument("--scope", default="harness_validation")

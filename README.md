@@ -1,7 +1,15 @@
 # RAED-AgriTrust-SLM
 面向农户与基层农技推广人员的智能咨询需求，针对现有农业大语言模型幻觉频发、通用大模型农业专业知识不足、大参数模型部署成本高等问题，研究农业知识库构建、证据接地的知识蒸馏数据生产、农业幻觉评测与小模型可信训练方法，实现可信、低成本的农业咨询小模型，为农业技术推广提供技术支撑。
 
-当前阶段：课题需求、完整研发提示词、公开技术调研、工程规范、研发证据归档工具，以及**可运行的词法检索基线与冻结的检索评测协议**（含来源授权门禁）。**尚未采集真实农业语料、未训练学生模型、未达成任何课题指标**；BGE-M3 权重 revision 未锁定、未下载，dense 基线只有代码路径没有实测结果。目标仓库为 [12334rrr/RAED-AgriTrust-SLM](https://github.com/12334rrr/RAED-AgriTrust-SLM)，按用户要求保持私有。
+当前阶段：课题需求、完整研发提示词、公开技术调研、工程规范、研发证据归档工具、**可运行的检索基线与冻结评测协议**、**来源授权门禁**、**HTML 抽取与切块**，以及**已登记 68 个候选来源的发现台账**。已具备真实 dense 检索能力（经硅基流动调用 BAAI/bge-m3，1024 维）。**仍然没有可用的真实农业语料**：68 个候选全部处于 quarantine、六项用途全部 unknown，须逐项完成权利审核后才能入索引；**未训练学生模型、未达成任何课题指标**。目标仓库为 [12334rrr/RAED-AgriTrust-SLM](https://github.com/12334rrr/RAED-AgriTrust-SLM)，按用户要求保持私有。
+
+## 数据来源现状
+
+**目前没有任何真实农业语料。** `data/fixtures/` 是合成工程夹具，不是知识库。这是与课题要求（≥100 万有效片段、2 万条蒸馏样本、≥500 评测题）之间最大的缺口。
+
+已完成的是**来源发现**这一层：第一轮 Tavily 实测定位了 68 个候选（58 个官方），覆盖农药法规、病虫测报、栽培指导、推广平台四类，见 [发现报告](docs/research/2026-10-06-source-discovery.md) 与 [发现台账](data/manifests/sources.discovered-2026-10-06.json)。其中最重要的一个发现是时效问题：2025-08-01 的部级规章修改决定自 2026-01-01 施行，意味着检索到的 2017/2022 年农药规章文本**已全部是修改前版本**，入库前必须叠加该决定核对现行条款。
+
+从"已发现"到"可用"隔着**权利审核**这一道闸门，目前一条都没过：公开可访问不等于可检索、可训练、可再分发或可交外部模型处理。下一步是逐项联系权利人、登记 `permission_evidence_ref`、把个别来源从 quarantine 放行到 `approved`，然后才能谈真实语料入库。
 
 ## 从这里开始
 
@@ -53,9 +61,27 @@ python -m raed_agritrust.cli retrieval-eval `
 
 ```powershell
 python -m raed_agritrust.cli sources-check --ledger data/manifests/sources.example.json
+python -m raed_agritrust.cli sources-check --ledger data/manifests/sources.discovered-2026-10-06.json
 ```
 
-校验来源台账的字段、四类用途权限（`download/index/train/distill/redistribute/external_teacher`）、证据要求与 quarantine 规则。缺失字段不等于 `yes`，`unknown` 一律不放行。
+校验来源台账的字段、六项用途权限（`download/index/train/distill/redistribute/external_teacher`）、证据要求与 quarantine 规则。缺失字段不等于 `yes`，`unknown` 一律不放行。
+
+### 真实 dense 检索（需要 .env）
+
+BGE-M3 权重未在本地下载，dense 基线通过硅基流动的 OpenAI 兼容接口调用。向外部服务发送文本属于数据外发，因此必须显式加 `--allow-network`；`RAED_TEACHER_ENABLED=false` 时教师生成被硬性拒绝。
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m raed_agritrust.cli retrieval-eval `
+  --corpus  data/fixtures/retrieval-corpus.jsonl `
+  --queries data/fixtures/retrieval-queries.jsonl `
+  --qrels   data/fixtures/retrieval-qrels.jsonl `
+  --manifest data/fixtures/manifest.json `
+  --retrievers bm25,dense,hybrid-dense `
+  --embedder siliconflow --allow-network
+```
+
+变量名见 `.env.example`。`.env` 已被 Git 忽略，密钥永不入库；任何曾经贴进聊天、截图或工单的 key 都应视为已泄露并轮换。
 
 若需要安装CLI，可以在独立虚拟环境中执行 `python -m pip install -e .`；这会获取构建依赖，当前任务没有运行该安装步骤。正式ML环境将在组件兼容验证后建立独立锁文件与容器，不使用当前无依赖基础工具的成功运行证明训练可用。
 
@@ -64,18 +90,18 @@ python -m raed_agritrust.cli sources-check --ledger data/manifests/sources.examp
 ## 结构
 
 ```text
-src/raed_agritrust/       证据归档、分词、指标、检索、评测、来源门禁；后续模块按阶段添加
-tests/                   单元测试：证据完整性、分词、指标、检索、评测防泄漏、来源门禁
+src/raed_agritrust/       证据归档、分词、指标、检索、评测、来源门禁、HTML抽取切块、外部provider
+tests/                   单元测试：证据、分词、指标、检索、评测防泄漏、来源门禁、provider契约
 configs/                 设计配置与可运行检索配置；未选定模型revision标null
 prompts/                 总提示词、教师与学生模板
 data/fixtures/           合成工程夹具；非农业数据，synthetic=true
-data/manifests/          来源及授权清单示例；真实批量数据不入Git
-experiments/             实验记录协议和run清单模板
+data/manifests/          来源及授权台账（示例 + 已发现的68条quarantine记录）
+experiments/             实验记录协议、run清单与已落成的夹具运行记录
 infra/                   部署边界与后续环境验证要求
-scripts/                 课题文本抽取、模型权重获取等显式工具
+scripts/                 课题抽取、模型获取、发现清单转台账等显式工具
 docs/source/             用户原始课题材料与可定位抽取文本
 docs/protocols/          冻结的评测协议（口径变更须新建版本）
-docs/research/           公开来源调研及上游版本快照
+docs/research/           公开来源调研、上游版本快照、来源发现报告
 docs/adr/                重要选择与未定验收口径
 docs/compliance/         许可、依赖和权利记录
 docs/ai-sessions/        可见交互整理与不可覆盖的内容快照
