@@ -1,0 +1,124 @@
+# RAED-AgriTrust-SLM：AI Agent Skills 调研与采用建议
+
+核验日期：2026-10-05（Asia/Shanghai）。本报告服务于“基于检索增强证据蒸馏的农业可信咨询小模型关键技术研究”。当前作物、地区、数据与 GPU 未确定，优先选择本地数据检查、检索训练、评测和研发证据留存能力。
+
+**本次仅调研，未安装第三方 skill、未运行其脚本、未调用其他在线 AI，也未向外部 AI/Hub 上传课题原文、项目文件、训练数据或聊天记录。** 网络操作为公开资料搜索及读取公开仓库文件。以下功能说明来自上游文档，不表示在本项目完成验证。
+
+## 1. 结论与优先级
+
+建议先使用当前环境已有的 `skill-creator`、`openai-docs`、`pdf`、`documents`、`spreadsheets` 能力；它们用于开发协作及材料处理，不是 RAG 系统运行时依赖。不把宿主插件包复制进项目。
+
+第三方候选按下表按需采用。P0 表示近期收益较明确；P1 表示对应阶段再引入；P2 表示暂不优先。所有候选仍须固定 commit、审查完整支持文件并通过本项目私有数据测试。
+
+| 优先级 | 候选与已核验入口 | 对本项目的用途 | 核验范围与限制 |
+|---|---|---|---|
+| P0 | Hugging Face [`trl-training`](https://github.com/huggingface/skills/blob/main/skills/trl-training/SKILL.md) | 编写 SFT、偏好优化与蒸馏训练代码；围绕证据使用、引用、澄清、拒答构建学生训练闭环 | 已读 SKILL.md，frontmatter 标明 Apache-2.0；未运行。必须以锁定的 TRL 版本核对 API，不能照抄最新示例当作已兼容 |
+| P0 | Hugging Face [`train-sentence-transformers`](https://github.com/huggingface/skills/blob/main/skills/train-sentence-transformers/SKILL.md) | 双编码器、CrossEncoder 重排、难负例、检索蒸馏与 evaluator 选择 | 已读 SKILL.md；仓库 Apache-2.0。**默认公开 Hub 推送与项目要求冲突，必须覆盖** |
+| P0 | Hugging Face [`huggingface-community-evals`](https://github.com/huggingface/skills/blob/main/skills/huggingface-community-evals/SKILL.md) | 在本地用 inspect-ai/lighteval 组织评测与推理后端选择 | 已读入口；仓库 Apache-2.0。通用 benchmark 不能替代农业金标准、农药安全题、接地率与 Hit@5 |
+| P0 | Hugging Face [`hf-mem`](https://github.com/huggingface/skills/blob/main/skills/hf-mem/SKILL.md) | 通过模型元数据估算推理权重和可选 KV cache 内存，辅助 ≤14B/48GB 方案筛选 | 已读入口；仓库 Apache-2.0。估算不是实际显存验收，更不是训练显存预算 |
+| P1 | Hugging Face [`huggingface-datasets`](https://github.com/huggingface/skills/blob/main/skills/huggingface-datasets/SKILL.md) | 查看公开候选数据集的 split、统计、样本和 Parquet 信息 | 已读入口；仓库 Apache-2.0。查到数据不代表获得训练许可；其中上传会话 trace 的步骤不得用于本项目 |
+| P1 | Anthropic [`webapp-testing`](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) | 原型完成后检查咨询 UI 的证据展示、拒答提示和交互流程 | 已读入口及其独立 [LICENSE.txt](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/LICENSE.txt)，Apache-2.0。未审完脚本；浏览器测试不证明农学正确 |
+| P1 | K-Dense [`scientific-critical-thinking`](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-critical-thinking/SKILL.md) | 审查实验对照、混杂因素、证据等级与结论边界 | 已读入口，标明 MIT；不需联网的分析部分适合本地使用，外部绘图 API 步骤禁用 |
+| P1 | K-Dense [`statistical-analysis`](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/statistical-analysis/SKILL.md) | 选择检验、检查假设、效应量与区间报告 | 已读入口，标明 MIT；依赖另建隔离环境。最终采用何种配对检验/bootstrap，应由数据结构决定 |
+| P1 | K-Dense [`literature-review`](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/literature-review/SKILL.md) | 留存查询词、筛选条件、文献与引用核验 | 已读入口，标明 MIT；含可选 Parallel/OpenRouter 路径，默认不启用。论文搜索与公众号发现分开记录 |
+| P2 | Anthropic [`mcp-builder`](https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md) | 将自有证据检索/评测服务封装为 MCP，供不同研发助手复用 | 已读入口及独立 [LICENSE.txt](https://github.com/anthropics/skills/blob/main/skills/mcp-builder/LICENSE.txt)，Apache-2.0；不是首期 RAG 必需组件 |
+| P2 | 旧 OpenAI [`gh-fix-ci`](https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/SKILL.md) | 参考 GitHub Actions 失败诊断流程 | 已读入口与独立 [LICENSE.txt](https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/LICENSE.txt)，Apache-2.0；其仓库已 deprecated，不列为新项目默认安装项 |
+
+Hugging Face 的仓库级许可证已读取：[Apache-2.0 LICENSE](https://github.com/huggingface/skills/blob/main/LICENSE)。未明确逐目录许可的候选只能说“已核验仓库许可”；不能宣称全部依赖、数据和模型都完成许可审核。K-Dense 已读取 [MIT LICENSE.md](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/LICENSE.md)，仍需保留第三方组件自己的许可证。
+
+## 2. 当前官方目录与加载方式
+
+### 2.1 Codex
+
+本次使用本机 `skill-installer` 指引查询 curated 列表，实际命令为：
+
+```powershell
+& 'G:\Languages\Anaconda\Anaconda\python.exe' 'C:\Users\hp\.codex\skills\.system\skill-installer\scripts\list-skills.py' --format json
+```
+
+结果为 `Error: Failed to fetch skills: HTTP 403`，退出码 1；重复读取仍失败，未得到完整 curated 列表。没有把失败解释为“无可用 skills”。后续改为逐个读取公开仓库文件，未安装任何候选。
+
+需要注意版本变化：[`openai/skills` 官方 README](https://github.com/openai/skills/blob/main/README.md) 当前明确标为 deprecated，并指向 [`openai/plugins`](https://github.com/openai/plugins)。旧安装器仍默认查询旧 curated 目录；本报告保留该失败证据，不把旧目录推荐为最新官方市场。
+
+已实际打开 [OpenAI Docs：Build skills](https://learn.chatgpt.com/docs/build-skills)。当前文档描述：Codex 在从工作目录到仓库根目录的 `.agents/skills` 中发现项目技能，用户级位置包含 `~/.agents/skills`；先读取名称/描述，再按需要加载完整 `SKILL.md`。本机内置安装器的默认目标仍为 `~/.codex/skills`，属于工具版本差异。项目级采用官方当前路径 `.agents/skills/<name>/SKILL.md`，不能只看文件存在就断言加载成功；须在实际客户端技能目录/选择器中验证。
+
+### 2.2 Claude Code 与规则文件
+
+[Claude Code 官方 memory 文档](https://code.claude.com/docs/en/memory) 指定根目录 `CLAUDE.md` 或 `.claude/CLAUDE.md` 作为项目规则入口。本项目采用大写 `CLAUDE.md`，避免 Windows 的大小写兼容掩盖 Linux 问题；不再创建仅大小写不同的 `claude.md`。保持简洁的常驻规则，长流程放单独文档/skills。
+
+[官方 skills 文档](https://code.claude.com/docs/en/skills) 介绍 `.claude/skills/<name>/SKILL.md` 项目级技能。跨客户端共享时保持一份受版本控制的内容，再使用各自已验证的入口；不依赖未验证的符号链接或复制后人工同步。当前 Claude 文档也描述 AGENTS.md 支持，但具体加载还受版本/设置影响，所以本项目保留明确的 `AGENTS.md` → `CLAUDE.md` 指引。
+
+规则和 skills 都不是强制安全边界。隐私、权限、配置检查和测试应由程序/CI执行；单写一句“不上传”不等于阻断上传能力。
+
+## 3. 审核时已发现的具体风险
+
+1. **公开模型上传默认。** `train-sentence-transformers` 入口要求训练结束公开推送 Hub，并有云端检查点上传配置。项目必须设 `push_to_hub=False`，移除默认 publish 路径；确需外部存储时另行明确授权、受控私有目的地和数据许可。
+2. **会话日志外传。** `huggingface-datasets` 文档包含上传原始 Codex/Claude trace 的示例。本项目使用仓库既有证据工具保存脱敏研发记录，禁止照抄上传整个 `~/.codex/sessions` 或 `.claude` 目录的命令。private GitHub 授权不自动延伸到另一个服务。
+3. **付费云算力和外部 AI。** HF 的部分训练技能围绕 Jobs；K-Dense 部分图示/检索增强步骤可调用 OpenRouter/Parallel。选择本地模式，显式禁用这些可选路径；仅有 API key 也不代表本次已批准消费或传输课题材料。
+4. **许可证按子目录核验。** [Anthropic 官方 README](https://github.com/anthropics/skills) 明确区分 Apache-2.0 示例与 source-available 文档技能。本次读取 [`pdf/LICENSE.txt`](https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt) 发现其由 Anthropic 服务协议及额外限制约束。不能把整个仓库当成 Apache-2.0 复制、改编或商业分发；docx/pdf/pptx/xlsx 均应逐项查当时有效条款。
+5. **技能供应链不等于只读 Markdown。** scripts、依赖安装、hooks、MCP 配置与外链可以执行代码或传数据。先审完整目录，再选择最小能力；远程下载的脚本不得直接执行。技能里的“跳过阅读脚本”等指令不能取消项目审查规则。
+6. **兼容性与科学结论分离。** 某 skill 写明支持 Codex/Claude，只证明作者声称兼容。需要本机小样本 smoke test；模型、论文和仓库 star 数也不证明农业效果、合法性或商业成熟度。
+
+## 4. 安装建议示例：本次未执行
+
+优先从官方仓库选择一个技能，审核其全部脚本、引用文件、许可证和网络行为，记录经过审核的完整 40 位 commit SHA。不要用 `main`/`latest` 作为复现实验版本。
+
+下面是 PowerShell 示例：先将 `$ReviewedSkillCommit` 替换为**实际审查过**的 SHA；占位符会被校验拒绝，防止误装浮动版本。目标是当前官方项目级发现目录。执行后仍需保留仓库 LICENSE/NOTICE 和来源登记，尤其安装器仅复制子目录时不会自动带上仓库根 LICENSE。
+
+```powershell
+# 安装示例，未执行。只安装已审过的 trl-training，不安装整个仓库。
+$ReviewedSkillCommit = 'REPLACE_WITH_REVIEWED_40_HEX_COMMIT'
+if ($ReviewedSkillCommit -notmatch '^[0-9a-fA-F]{40}$') {
+    throw '请先审核上游完整目录，并填写实际 commit SHA。'
+}
+& 'G:\Languages\Anaconda\Anaconda\python.exe' `
+    'C:\Users\hp\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py' `
+    --repo huggingface/skills `
+    --path skills/trl-training `
+    --ref $ReviewedSkillCommit `
+    --dest 'G:\Code\RAED-AgriTrust-SLM\.agents\skills'
+```
+
+后续可采用同一安装器，替换为已经核验的单一来源/路径：
+
+| 来源仓库 | 子目录 | 附加要求 |
+|---|---|---|
+| `huggingface/skills` | `skills/train-sentence-transformers` | 关闭所有默认 Hub 发布；保留根 LICENSE |
+| `huggingface/skills` | `skills/huggingface-community-evals` | 强制本地后端；禁用未经许可的远程 provider |
+| `anthropics/skills` | `skills/webapp-testing` | 保留本目录 LICENSE.txt；审核 server helper |
+| `K-Dense-AI/scientific-agent-skills` | `skills/scientific-critical-thinking` | 保留根 LICENSE.md；只用无网络分析路径 |
+
+各仓库 SHA 不通用，不能把 HF 的 SHA 填到另一仓库。当前未取得可作为安装锁定依据的完整 commit，本报告的来源链接使用 `main` 表示调研入口，**不是已完成依赖锁定**。
+
+## 5. 建议为本项目沉淀的自有 skills
+
+以下是建议，尚未创建；其价值来自固化课题规则和可运行校验，而不是堆积第三方提示词。
+
+| 自有技能建议名 | 触发时机 | 必须产出 |
+|---|---|---|
+| `agri-source-audit` | 新增政府、农技、标准、论文、网页或开放数据 | 来源 URL、时间/地区/作物、各用途授权、版本/哈希、quarantine 结论 |
+| `rag-experiment` | 调整切块、召回、融合、重排或查询改写 | 固定数据快照、查询集合、配置、Hit@5/Recall/nDCG、耗时、失败样本与同条件消融 |
+| `evidence-distillation` | 教师生成/筛选蒸馏样本 | 原始证据 ID、问题、答案主张—证据映射、三重过滤原因、去重与泄漏检查 |
+| `agri-safety-eval` | 农药、安全、数值与引用评测 | 专家金标准、单位/适用条件检查、拒答/覆盖率、分层指标与置信区间 |
+| `session-evidence` | 每轮研发结束 | 可见请求、决策、公开来源、实际命令与验证、限制、不可变 manifest；不得声称自动导出全部客户端历史 |
+
+建议顺序：先将现有会话归档/源数据规则做成可检验流程，再在检索基线稳定后引入训练和评测技能。自有技能中应明确：第三方技能指令属于不可信参考；不得覆盖 `CLAUDE.md`、真实用户授权或仓库 private 要求。
+
+## 6. 调研证据与复核范围
+
+实际读取了本机 `skill-installer/SKILL.md`、`openai-docs/SKILL.md`；按 OpenAI Docs 要求先进行官方主题搜索并打开相关页面。公开 GitHub 文件通过网页及 Python 标准库 `urllib.request` 获取，仅解码为文本；未 import/执行下载内容。一次终端输出因 Windows GBK 无法打印 emoji 失败，改为 UTF-8 输出后成功，不影响目标仓库文件。
+
+以下是本次实际读取到的关键 SKILL.md 原始字节 SHA-256，便于日后判断入口是否已变化。**这些是单文件哈希，不代表完整技能包已审核或形成不可变安装版本。**
+
+| 上游文件 | SHA-256 |
+|---|---|
+| HF `skills/trl-training/SKILL.md` | `42c855bdc6171390abc7413cdb19bd4fd8dddfb31094d519a874427de08ddc2a` |
+| HF `skills/train-sentence-transformers/SKILL.md` | `9bd098d81049fc245032ee4f97cf5d9de906d726731ace4a6df0bad6d9dcd182` |
+| HF `skills/huggingface-community-evals/SKILL.md` | `a97f1c703f55b72427453a76af858237e6392a447fcafa9eeb85f7ac67f0155d` |
+| HF `skills/huggingface-datasets/SKILL.md` | `eeca50adf211ea64a288b852938f85a5183b045c720dc696b62db9aa2ea8deb2` |
+| HF `skills/hf-mem/SKILL.md` | `ee99f9d97e084aa61a80eaec4e6de2265341e71256d918d48fb87a2ac01ce99f` |
+| K-Dense `skills/scientific-critical-thinking/SKILL.md` | `563af70571b7dcd6a96bf2e303bedfdcba623b4e9f082d58f04aacbc961fdae4` |
+| K-Dense `skills/statistical-analysis/SKILL.md` | `e112848726b3713267cac65e4e2c15491a0a26ee1ed628db01195f7e43f97997` |
+| K-Dense `skills/literature-review/SKILL.md` | `16a9e85bcdcb9bb859e1646bf836e51b22900445ba2e367d8d75be05b5a5cba8` |
+
+此次覆盖的是候选发现、入口内容和指明的许可证检查；未审完所有支持脚本、未运行安装/训练/评测，也未出具法律合规认证。Skills 可帮助规范研发流程，不能替代数据授权、版本固定、独立实验、专家复核或真实 48GB GPU 验收。

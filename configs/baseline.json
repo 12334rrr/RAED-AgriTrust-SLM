@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "status": "design_only_not_trained",
+  "seed": 42,
+  "language": "zh-CN",
+  "student": {"candidate": "Qwen/Qwen3-8B", "revision": null, "max_parameters_billions": 14, "acceptance_gpu_gib": 48},
+  "embedding": {"candidate": "BAAI/bge-m3", "revision": null, "dimensions": 1024},
+  "reranker": {"candidate": "BAAI/bge-reranker-v2-m3", "revision": null},
+  "chunking": {"unit": "model_tokens", "target_tokens": 512, "overlap_tokens": 64, "preserve_tables": true},
+  "retrieval": {"dense_candidates": 50, "lexical_candidates": 50, "rrf_k": 60, "rerank_candidates": 30, "context_top_k": 5},
+  "data": {"unknown_rights": "quarantine", "split_unit": "source_family", "split_before_synthesis": true},
+  "teacher": {"enabled": false, "provider": null, "model_revision": null},
+  "acceptance": {"unique_eligible_chunks_min": 1000000, "hit_at_5_min": 0.85, "accepted_distillation_samples_min": 20000, "grounding_rate_min": 0.90, "evaluation_samples_min": 500, "hallucination_dimensions_min": 4, "pesticide_safety_samples_min": 100, "knowledge_accuracy_gain_pp_min": 5, "hallucination_relative_reduction_min": 0.30, "hallucination_metric_status": "requires_topic_owner_confirmation"}
+}

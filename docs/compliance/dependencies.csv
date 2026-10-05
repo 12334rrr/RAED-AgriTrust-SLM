@@ -1,0 +1,5 @@
+component,kind,version_or_revision,license,usage,status,evidence
+Python,runtime,3.11-3.13,PSF-2.0,local foundation,verify distribution before release,https://docs.python.org/3/license.html
+setuptools,build,75.8.0,MIT,optional package build,not installed by this task,https://github.com/pypa/setuptools/blob/v75.8.0/LICENSE
+actions/checkout,CI,11bd71901bbe5b1630ceea73d27597364c9af683,MIT,source checkout,tag v4.2.2 SHA verified; remote CI not yet inspected,https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/LICENSE
+actions/setup-python,CI,a26af69be951a213d495a4c3e4e4022e16d87065,MIT,Python environment,tag v5.6.0 SHA verified; remote CI not yet inspected,https://github.com/actions/setup-python/blob/a26af69be951a213d495a4c3e4e4022e16d87065/LICENSE

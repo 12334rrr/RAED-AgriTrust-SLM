@@ -1,0 +1,341 @@
+[
+  {
+    "repo": "RUC-NLPIR/FlashRAG",
+    "observed_on": "2026-10-05",
+    "commit": "0e57de4394fdbc3133e352f0daff4b87cd7fff74",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/RUC-NLPIR/FlashRAG/0e57de4394fdbc3133e352f0daff4b87cd7fff74/LICENSE",
+        "status": 200,
+        "sha256": "7158f0a641e901c919dbdbf5f7120033a5a8052f46ddb68d604e7e94ae7236a8",
+        "license_detected": "MIT"
+      },
+      {
+        "path": "flashrag/pipeline/pipeline.py",
+        "url": "https://raw.githubusercontent.com/RUC-NLPIR/FlashRAG/0e57de4394fdbc3133e352f0daff4b87cd7fff74/flashrag/pipeline/pipeline.py",
+        "status": 200,
+        "sha256": "498e11071dcfc75590ccda51caa9abd200babdaf81a88a291e903022976b447c",
+        "license_detected": null
+      },
+      {
+        "path": "flashrag/retriever/retriever.py",
+        "url": "https://raw.githubusercontent.com/RUC-NLPIR/FlashRAG/0e57de4394fdbc3133e352f0daff4b87cd7fff74/flashrag/retriever/retriever.py",
+        "status": 200,
+        "sha256": "dd6c477f308406ed67a9a93fcfac345a77cda790fbe42835cd2aaa2cad48521f",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "MIT"
+  },
+  {
+    "repo": "infiniflow/ragflow",
+    "observed_on": "2026-10-05",
+    "commit": "2400ca8eb51432b1d304266d0de9ca232d9b53fa",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/infiniflow/ragflow/2400ca8eb51432b1d304266d0de9ca232d9b53fa/LICENSE",
+        "status": 200,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "license_detected": "Apache-2.0"
+      },
+      {
+        "path": "sdk/python/ragflow_sdk/modules/dataset.py",
+        "url": "https://raw.githubusercontent.com/infiniflow/ragflow/2400ca8eb51432b1d304266d0de9ca232d9b53fa/sdk/python/ragflow_sdk/modules/dataset.py",
+        "status": 200,
+        "sha256": "cc2b35245469d2fe7802b0e1fcc18886b792b07f7d7396b2da903a99c0595a87",
+        "license_detected": null
+      },
+      {
+        "path": "README.md",
+        "url": "https://raw.githubusercontent.com/infiniflow/ragflow/2400ca8eb51432b1d304266d0de9ca232d9b53fa/README.md",
+        "status": 200,
+        "sha256": "df66638493e541745e68e1bd4afa1298eca5b9c0b425c1d34efaf2b1ae565787",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "Apache-2.0"
+  },
+  {
+    "repo": "FlagOpen/FlagEmbedding",
+    "observed_on": "2026-10-05",
+    "commit": "fd1a2bdf69488ffebe0327999d4400d8c8058a0b",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/fd1a2bdf69488ffebe0327999d4400d8c8058a0b/LICENSE",
+        "status": 200,
+        "sha256": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5",
+        "license_detected": "MIT"
+      },
+      {
+        "path": "FlagEmbedding/inference/embedder/encoder_only/m3.py",
+        "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/fd1a2bdf69488ffebe0327999d4400d8c8058a0b/FlagEmbedding/inference/embedder/encoder_only/m3.py",
+        "status": 200,
+        "sha256": "e795219b34d96340c7adaf4902f771aaca9246448f9d1dd334b1757cb0c1f978",
+        "license_detected": null
+      },
+      {
+        "path": "FlagEmbedding/inference/reranker/encoder_only/base.py",
+        "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/fd1a2bdf69488ffebe0327999d4400d8c8058a0b/FlagEmbedding/inference/reranker/encoder_only/base.py",
+        "status": 200,
+        "sha256": "45b6f1331f16147c0b73b7ef794d7a136100b7dc2acd263d6d469c3a010e8f8f",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "MIT"
+  },
+  {
+    "repo": "hiyouga/LlamaFactory",
+    "observed_on": "2026-10-05",
+    "commit": "ce9dc9e072f80fa3abe0989d4ab90da25f083438",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/hiyouga/LlamaFactory/ce9dc9e072f80fa3abe0989d4ab90da25f083438/LICENSE",
+        "status": 200,
+        "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+        "license_detected": "Apache-2.0"
+      },
+      {
+        "path": "src/llamafactory/train/sft/workflow.py",
+        "url": "https://raw.githubusercontent.com/hiyouga/LlamaFactory/ce9dc9e072f80fa3abe0989d4ab90da25f083438/src/llamafactory/train/sft/workflow.py",
+        "status": 200,
+        "sha256": "aaa1f92b66c4985fe1c1d47a6c28831a1cd0b107d77e3819c2ea174e37a1384b",
+        "license_detected": null
+      },
+      {
+        "path": "examples/train_lora/qwen3_lora_sft.yaml",
+        "url": "https://raw.githubusercontent.com/hiyouga/LlamaFactory/ce9dc9e072f80fa3abe0989d4ab90da25f083438/examples/train_lora/qwen3_lora_sft.yaml",
+        "status": 200,
+        "sha256": "783c247613e0c46c4b4ea5c6627acd5387d939af91f22a9d6a9efdb4996147ae",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "Apache-2.0"
+  },
+  {
+    "repo": "vibrantlabsai/ragas",
+    "observed_on": "2026-10-05",
+    "commit": "298b68274234c060deacab3cf5fb52aa3a20e885",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/vibrantlabsai/ragas/298b68274234c060deacab3cf5fb52aa3a20e885/LICENSE",
+        "status": 200,
+        "sha256": "664b930830f291c2936ab30bcd6ef9ca6c9c7384cc475ae0c526156a27d5a6c6",
+        "license_detected": "Apache-2.0"
+      },
+      {
+        "path": "src/ragas/metrics/collections/faithfulness/metric.py",
+        "url": "https://raw.githubusercontent.com/vibrantlabsai/ragas/298b68274234c060deacab3cf5fb52aa3a20e885/src/ragas/metrics/collections/faithfulness/metric.py",
+        "status": 200,
+        "sha256": "f3850ad76e173c932dff09464489934f7df7c499a8e43b178cd69f339511965d",
+        "license_detected": null
+      },
+      {
+        "path": "src/ragas/metrics/_faithfulness.py",
+        "url": "https://raw.githubusercontent.com/vibrantlabsai/ragas/298b68274234c060deacab3cf5fb52aa3a20e885/src/ragas/metrics/_faithfulness.py",
+        "status": 200,
+        "sha256": "5370b57f3df537a1619f7c6ddeeb5fd67e392821a5dee30eb5e0830f3a75cdc9",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "Apache-2.0"
+  },
+  {
+    "repo": "docling-project/docling",
+    "observed_on": "2026-10-05",
+    "commit": "b38ed495f016e5cbd90cb888d5d4b35b89fdec01",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/docling-project/docling/b38ed495f016e5cbd90cb888d5d4b35b89fdec01/LICENSE",
+        "status": 200,
+        "sha256": "edb765d1e3e60d0c7a7d5fba5f2bb2c3c29f7465cecb5c22cf1185c884954e4c",
+        "license_detected": "MIT"
+      },
+      {
+        "path": "docling/document_converter.py",
+        "url": "https://raw.githubusercontent.com/docling-project/docling/b38ed495f016e5cbd90cb888d5d4b35b89fdec01/docling/document_converter.py",
+        "status": 200,
+        "sha256": "ec1e8a054a93ab7e06a6b1ebf12279457722db76ffef0546b51c900ff0f73804",
+        "license_detected": null
+      },
+      {
+        "path": "packages/docling/src/docling/document_converter.py",
+        "url": "https://raw.githubusercontent.com/docling-project/docling/b38ed495f016e5cbd90cb888d5d4b35b89fdec01/packages/docling/src/docling/document_converter.py",
+        "status": "HTTP Error 404: Not Found"
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "MIT"
+  },
+  {
+    "repo": "deepset-ai/haystack",
+    "observed_on": "2026-10-05",
+    "commit": "9983863f36266558ff76212b6a14bc4eb2c6e0ce",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/deepset-ai/haystack/9983863f36266558ff76212b6a14bc4eb2c6e0ce/LICENSE",
+        "status": 200,
+        "sha256": "3f0a3af7e9b0f3b6358aaa3c7501ab522a67dc5483b870e9a8b3db41ea42e249",
+        "license_detected": "Apache-2.0"
+      },
+      {
+        "path": "haystack/components/joiners/document_joiner.py",
+        "url": "https://raw.githubusercontent.com/deepset-ai/haystack/9983863f36266558ff76212b6a14bc4eb2c6e0ce/haystack/components/joiners/document_joiner.py",
+        "status": 200,
+        "sha256": "e47bdc6ac28e096d597982d366559e80ebe9bd81f395100804572595ff2f4af8",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "Apache-2.0"
+  },
+  {
+    "repo": "ShishirPatil/gorilla",
+    "observed_on": "2026-10-05",
+    "commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/LICENSE",
+        "status": 200,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "license_detected": "Apache-2.0"
+      },
+      {
+        "path": "raft/raft.py",
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/raft/raft.py",
+        "status": 200,
+        "sha256": "fe8cdd9998a7d14d8b295a5798673e471f8fdb3e71f0eef4bc52704696786fb1",
+        "license_detected": null
+      },
+      {
+        "path": "raft/README.md",
+        "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/raft/README.md",
+        "status": 200,
+        "sha256": "6e49884e08345ae656adc73e718ca5d5dd442d1dcc3af7d3e72dfe54e7707984",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "Apache-2.0"
+  },
+  {
+    "repo": "AkariAsai/self-rag",
+    "observed_on": "2026-10-05",
+    "commit": "1fcdc420e48f50a7d7ab1ece5494221b93252e99",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/AkariAsai/self-rag/1fcdc420e48f50a7d7ab1ece5494221b93252e99/LICENSE",
+        "status": 200,
+        "sha256": "b5627690e880968ef9274d209b15ef62de2733d1534b030b9ef7a480d6858367",
+        "license_detected": "MIT"
+      },
+      {
+        "path": "retrieval_lm/run_short_form.py",
+        "url": "https://raw.githubusercontent.com/AkariAsai/self-rag/1fcdc420e48f50a7d7ab1ece5494221b93252e99/retrieval_lm/run_short_form.py",
+        "status": 200,
+        "sha256": "39bc137ec99c736b513e8da7eb16653a815088a6c89feb463ebd32adcefb51da",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "MIT"
+  },
+  {
+    "repo": "HuskyInSalt/CRAG",
+    "observed_on": "2026-10-05",
+    "commit": "de7c2961ae624a1483a138c5798e1f6d0c4fb0e0",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/HuskyInSalt/CRAG/de7c2961ae624a1483a138c5798e1f6d0c4fb0e0/LICENSE",
+        "status": "HTTP Error 404: Not Found"
+      },
+      {
+        "path": "README.md",
+        "url": "https://raw.githubusercontent.com/HuskyInSalt/CRAG/de7c2961ae624a1483a138c5798e1f6d0c4fb0e0/README.md",
+        "status": 200,
+        "sha256": "8892665c3deb48fe356d6211d8b37b8d68b6a832d7f089ba48144d9d0700d9dd",
+        "license_detected": null
+      },
+      {
+        "path": "scripts/evaluator.py",
+        "url": "https://raw.githubusercontent.com/HuskyInSalt/CRAG/de7c2961ae624a1483a138c5798e1f6d0c4fb0e0/scripts/evaluator.py",
+        "status": "HTTP Error 404: Not Found"
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded)."
+  },
+  {
+    "repo": "parthsarthi03/raptor",
+    "observed_on": "2026-10-05",
+    "commit": "7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/parthsarthi03/raptor/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767/LICENSE",
+        "status": "HTTP Error 404: Not Found"
+      },
+      {
+        "path": "raptor/tree_builder.py",
+        "url": "https://raw.githubusercontent.com/parthsarthi03/raptor/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767/raptor/tree_builder.py",
+        "status": 200,
+        "sha256": "644e1fc2e8bdad559ec7e7578de7dbe1b5e0ca17af909e5627dc7aa85d2138e0",
+        "license_detected": null
+      },
+      {
+        "path": "raptor/tree_retriever.py",
+        "url": "https://raw.githubusercontent.com/parthsarthi03/raptor/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767/raptor/tree_retriever.py",
+        "status": 200,
+        "sha256": "e7e7184f4222c735762eabd217d527ec37bafc782c5f0cb3c1a1a9f576f617d4",
+        "license_detected": null
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded)."
+  },
+  {
+    "repo": "anthropics/anthropic-cookbook",
+    "observed_on": "2026-10-05",
+    "commit": "d7265d6ae994ccd8429db0594b000073b2f9ad43",
+    "commit_verification": "git ls-remote HEAD; GitHub REST API rate-limited",
+    "checked_paths": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/anthropics/anthropic-cookbook/d7265d6ae994ccd8429db0594b000073b2f9ad43/LICENSE",
+        "status": 200,
+        "sha256": "d7a04bf11ce24a7b79cd44b4a78dcc9971eaeb3b565821de437e0ecb7723e634",
+        "license_detected": "MIT"
+      },
+      {
+        "path": "skills/contextual-embeddings/guide.ipynb",
+        "url": "https://raw.githubusercontent.com/anthropics/anthropic-cookbook/d7265d6ae994ccd8429db0594b000073b2f9ad43/skills/contextual-embeddings/guide.ipynb",
+        "status": "HTTP Error 404: Not Found"
+      }
+    ],
+    "rest_api_error": "Response status code does not indicate success: 403 (rate limit exceeded).",
+    "license": "MIT"
+  }
+]
