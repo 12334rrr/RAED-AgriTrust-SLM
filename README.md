@@ -27,6 +27,7 @@
 | [基准获取报告](docs/research/2026-10-06-benchmark-acquisition.md) | 5 个基准的下载、实测条数 vs 声称、许可矩阵 |
 | [基准内容分析](docs/research/2026-10-06-benchmark-content-analysis.md) | 里面到底是什么、质量缺陷、对课题能用什么 |
 | [数据获取与转化方法](docs/research/2026-10-06-data-acquisition-and-conversion-methods.md) | 六个替代方向的获取方法 × 转化方法，对齐 Chunk/R2/R4 三契约 |
+| [官方数据集优先策略与实测产率](docs/research/2026-10-06-official-datasets-conversion.md) | 24,325 条官方数据集统一 QA 池 + 68 来源站内 BFS 实测（2,600 页 → 11,603 去重片段）与 R1 缺口算术 |
 | [Skills研究](docs/research/2026-10-05-skills.md) | 已核验候选、适用性、许可与上传风险；本轮未安装 |
 | [会话证据协议](docs/ai-sessions/README.md) | 每轮记录、脱敏、快照与复现 |
 
