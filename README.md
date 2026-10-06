@@ -26,6 +26,7 @@
 | [数据集调查](docs/research/2026-10-06-datasets.md) | 42 个现有农业数据集的许可核验与可用性结论 |
 | [基准获取报告](docs/research/2026-10-06-benchmark-acquisition.md) | 5 个基准的下载、实测条数 vs 声称、许可矩阵 |
 | [基准内容分析](docs/research/2026-10-06-benchmark-content-analysis.md) | 里面到底是什么、质量缺陷、对课题能用什么 |
+| [数据获取与转化方法](docs/research/2026-10-06-data-acquisition-and-conversion-methods.md) | 六个替代方向的获取方法 × 转化方法，对齐 Chunk/R2/R4 三契约 |
 | [Skills研究](docs/research/2026-10-05-skills.md) | 已核验候选、适用性、许可与上传风险；本轮未安装 |
 | [会话证据协议](docs/ai-sessions/README.md) | 每轮记录、脱敏、快照与复现 |
 
