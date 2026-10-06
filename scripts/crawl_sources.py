@@ -156,13 +156,17 @@ def load_seen_urls() -> set[str]:
 
 
 def main() -> int:
-    global LOG_PATH
+    global LOG_PATH, MAX_TOTAL, PER_HOST_CAP
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger", default=str(LEDGER))
     parser.add_argument("--log", default=str(LOG_PATH))
+    parser.add_argument("--max-total", type=int, default=MAX_TOTAL)
+    parser.add_argument("--per-host-cap", type=int, default=PER_HOST_CAP)
     args = parser.parse_args()
+    MAX_TOTAL = args.max_total
+    PER_HOST_CAP = args.per_host_cap
     ledger_path = Path(args.ledger)
     log_path = Path(args.log)
 
