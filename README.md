@@ -22,6 +22,8 @@
 | [检索评测协议 v1](docs/protocols/retrieval-evaluation-protocol.md) | **已冻结**的指标口径、防泄漏规则与报告要求 |
 | [RAG研究](docs/research/2026-10-05-rag-research.md) | 官方代码、论文、技术博客与公众号查询线索 |
 | [数据与合规研究](docs/research/2026-10-05-data-compliance.md) | 来源授权、农药依据、模型与数据许可 |
+| [数据集调查](docs/research/2026-10-06-datasets.md) | 42 个现有农业数据集的许可核验与可用性结论 |
+| [基准获取报告](docs/research/2026-10-06-benchmark-acquisition.md) | 5 个基准的下载、实测条数 vs 声称、许可矩阵 |
 | [Skills研究](docs/research/2026-10-05-skills.md) | 已核验候选、适用性、许可与上传风险；本轮未安装 |
 | [会话证据协议](docs/ai-sessions/README.md) | 每轮记录、脱敏、快照与复现 |
 
@@ -98,7 +100,7 @@ data/fixtures/           合成工程夹具；非农业数据，synthetic=true
 data/manifests/          来源及授权台账（示例 + 已发现的68条quarantine记录）
 experiments/             实验记录协议、run清单与已落成的夹具运行记录
 infra/                   部署边界与后续环境验证要求
-scripts/                 课题抽取、模型获取、发现清单转台账等显式工具
+scripts/                 课题抽取、模型获取、发现清单转台账、教师出题等显式工具
 docs/source/             用户原始课题材料与可定位抽取文本
 docs/protocols/          冻结的评测协议（口径变更须新建版本）
 docs/research/           公开来源调研、上游版本快照、来源发现报告

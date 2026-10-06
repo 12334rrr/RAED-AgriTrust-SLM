@@ -283,28 +283,130 @@ class DeepSeekClient:
 
     def complete(self, system: str, user: str, *, temperature: float = 0.0) -> str:
         """Generate one completion; refuses while the teacher is disabled."""
-        if not self.teacher_enabled:
-            raise ProviderError(
-                "Teacher generation is disabled (RAED_TEACHER_ENABLED=false). "
-                "Enable it only after the provider terms, data-outbound rights "
-                "and a cost ceiling have been reviewed and recorded. / "
-                "教师生成处于禁用状态；须先完成服务条款、数据外发权限与费用上限审核后才能启用。"
-            )
+        _require_teacher_enabled(self.teacher_enabled)
         body = _request(
             f"{self.base_url}/chat/completions",
             token=self.api_key,
-            payload={
-                "model": self.model,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                "temperature": temperature,
-            },
+            payload=_chat_payload(self.model, system, user, temperature),
             timeout=self.timeout,
             max_retries=self.max_retries,
         )
-        choices = body.get("choices") or []
-        if not choices:
-            raise ProviderError("provider returned no choices")
-        return str(choices[0].get("message", {}).get("content", ""))
+        return _first_choice_text(body)
+
+
+class ArkClient:
+    """火山引擎 Ark chat-completions client, the project's primary teacher.
+
+    Ark exposes an OpenAI-compatible ``/chat/completions`` endpoint, so the
+    request shape matches DeepSeek's; what differs is the endpoint, the model
+    identifier (often an endpoint id such as ``ep-...``) and the terms of
+    service. The same three rules apply as everywhere else in this module:
+    nothing is sent without credentials, credentials never appear in errors or
+    logs, and generation is refused while the teacher gate is closed.
+    """
+
+    provider_name = "ark"
+
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        base_url: str,
+        model: str,
+        teacher_enabled: bool = False,
+        timeout: float = DEFAULT_TIMEOUT_SECONDS,
+        max_retries: int = 2,
+    ) -> None:
+        if not api_key:
+            raise ProviderError("ArkClient requires an API key")
+        self.api_key = api_key
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.teacher_enabled = teacher_enabled
+        self.timeout = timeout
+        self.max_retries = max_retries
+
+    def list_models(self) -> list[str]:
+        """List model/endpoint ids. Free metadata call, used for health checks."""
+        body = _request(
+            f"{self.base_url}/models",
+            token=self.api_key,
+            payload=None,
+            timeout=self.timeout,
+            max_retries=self.max_retries,
+        )
+        return [str(row.get("id", "")) for row in body.get("data", [])]
+
+    def complete(self, system: str, user: str, *, temperature: float = 0.0) -> str:
+        """Generate one completion; refuses while the teacher is disabled."""
+        _require_teacher_enabled(self.teacher_enabled)
+        body = _request(
+            f"{self.base_url}/chat/completions",
+            token=self.api_key,
+            payload=_chat_payload(self.model, system, user, temperature),
+            timeout=self.timeout,
+            max_retries=self.max_retries,
+        )
+        return _first_choice_text(body)
+
+
+class TeacherWithFallback:
+    """Run the primary teacher (Ark) and fall back to DeepSeek on failure.
+
+    The fallback only covers transport-level and rate-limit failures. It is
+    deliberately NOT triggered by a refusal of the teacher gate: if generation
+    is disabled, both providers must refuse, otherwise the gate would be
+    bypassed by the second provider. ``complete`` returns which provider served
+    the answer, because every generated batch has to record its provenance.
+    """
+
+    def __init__(self, primary: ArkClient, fallback: DeepSeekClient) -> None:
+        self.primary = primary
+        self.fallback = fallback
+        self.teacher_enabled = primary.teacher_enabled and fallback.teacher_enabled
+
+    def complete(self, system: str, user: str, *, temperature: float = 0.0) -> tuple[str, str]:
+        """Return ``(text, provider_name)``; raises ProviderError when both fail."""
+        _require_teacher_enabled(self.teacher_enabled)
+        try:
+            return self.primary.complete(system, user, temperature=temperature), "ark"
+        except ProviderError as primary_error:
+            try:
+                return (
+                    self.fallback.complete(system, user, temperature=temperature),
+                    "deepseek",
+                )
+            except ProviderError as fallback_error:
+                raise ProviderError(
+                    f"primary (ark) failed: {primary_error}; "
+                    f"fallback (deepseek) also failed: {fallback_error}"
+                ) from fallback_error
+
+
+def _require_teacher_enabled(enabled: bool) -> None:
+    """Shared gate: generation is refused unless the teacher was explicitly enabled."""
+    if not enabled:
+        raise ProviderError(
+            "Teacher generation is disabled (RAED_TEACHER_ENABLED=false). "
+            "Enable it only after the provider terms, data-outbound rights "
+            "and a cost ceiling have been reviewed and recorded. / "
+            "教师生成处于禁用状态；须先完成服务条款、数据外发权限与费用上限审核后才能启用。"
+        )
+
+
+def _chat_payload(model: str, system: str, user: str, temperature: float) -> dict:
+    return {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "temperature": temperature,
+    }
+
+
+def _first_choice_text(body: dict) -> str:
+    choices = body.get("choices") or []
+    if not choices:
+        raise ProviderError("provider returned no choices")
+    return str(choices[0].get("message", {}).get("content", ""))

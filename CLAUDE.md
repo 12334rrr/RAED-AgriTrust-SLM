@@ -29,6 +29,7 @@
 - Python `src/` 包布局；算法、服务接口、配置、提示词、数据、实验、测试、基础设施和文档分离。当前基础工具零运行依赖；正式ML栈以Linux/WSL2容器验证。
 - 用配置控制模型、数据快照、检索参数、阈值和训练超参数。实装前锁定依赖、容器摘要、模型revision；禁用 `latest` 作为复现实验依据。
 - 不默认调用付费API、租GPU、公开Hub上传。工具或skill自带的公开上传与会话采集步骤不能覆盖项目private约束。
+- 生成类模型调用（出题、蒸馏、改写）按固定顺序选择provider：**优先火山引擎Ark**（`ARK_BASE_URL`/`ARK_MODEL`），**请求失败或限流时兜底DeepSeek**（`DEEPSEEK_BASE_URL`/`DEEPSEEK_MODEL`）。两者都受`RAED_TEACHER_ENABLED`门禁约束，门禁关闭时任何provider都不得生成，兜底不得绕过门禁。每次生成须记录provider、模型/endpoint、温度、时间与条数；新增或更换provider前核验其条款并登记`docs/compliance/dependencies.csv`。
 - 真实评测需记录同数据、同硬件、同提示模板及检索条件；报告失败、置信区间、拒答率和覆盖率，不能只展示最好一次。
 - 本地基础验证：`$env:PYTHONPATH='src'; python -m unittest discover -s tests -v`；证据检查：`python -m raed_agritrust.cli verify-all --root .`。Shell之外的客户端应按自身语法设置环境变量。
 

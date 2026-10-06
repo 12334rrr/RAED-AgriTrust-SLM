@@ -210,5 +210,104 @@ class CredentialLeakageTests(unittest.TestCase):
         self.assertNotIn(SECRET, str(context.exception))
 
 
+class ArkClientTests(unittest.TestCase):
+    def make(self, enabled=False):
+        from raed_agritrust.providers import ArkClient
+
+        return ArkClient(api_key=SECRET, base_url="https://ark.example.test/api/v3",
+                         model="ep-test-endpoint", teacher_enabled=enabled)
+
+    def test_identifier_and_gate(self):
+        self.assertEqual(self.make().provider_name, "ark")
+        with self.assertRaises(ProviderError) as context:
+            self.make(enabled=False).complete("s", "u")
+        self.assertIn("RAED_TEACHER_ENABLED", str(context.exception))
+
+    def test_missing_key_is_refused_before_any_request(self):
+        from raed_agritrust.providers import ArkClient
+
+        with self.assertRaises(ProviderError):
+            ArkClient(api_key="", base_url="https://ark.example.test", model="m")
+
+    def test_complete_posts_to_chat_completions_with_endpoint_id(self):
+        captured = {}
+
+        def fake_request(url, *, token, payload, timeout, max_retries):
+            captured.update(url=url, token=token, payload=payload)
+            return {"choices": [{"message": {"content": "ok"}}]}
+
+        with mock.patch.object(providers, "_request", side_effect=fake_request):
+            self.assertEqual(self.make(enabled=True).complete("sys", "usr"), "ok")
+        self.assertEqual(captured["url"], "https://ark.example.test/api/v3/chat/completions")
+        self.assertEqual(captured["payload"]["model"], "ep-test-endpoint")
+        self.assertNotIn(SECRET, captured["url"])
+
+    def test_list_models_returns_ids(self):
+        with mock.patch.object(providers, "_request",
+                               return_value={"data": [{"id": "ep-a"}, {"id": "ep-b"}]}):
+            self.assertEqual(self.make().list_models(), ["ep-a", "ep-b"])
+
+
+class TeacherFallbackTests(unittest.TestCase):
+    def make_pair(self, primary_enabled=True, fallback_enabled=True):
+        from raed_agritrust.providers import ArkClient, DeepSeekClient, TeacherWithFallback
+
+        primary = ArkClient(api_key="k1", base_url="https://ark.example.test",
+                            model="ep-1", teacher_enabled=primary_enabled)
+        fallback = DeepSeekClient(api_key="k2", base_url="https://ds.example.test",
+                                  model="m", teacher_enabled=fallback_enabled)
+        return TeacherWithFallback(primary, fallback)
+
+    def test_primary_answer_is_used_and_labelled(self):
+        with mock.patch.object(providers, "_request", return_value={
+            "choices": [{"message": {"content": "from-ark"}}]
+        }):
+            text, provider = self.make_pair().complete("s", "u")
+        self.assertEqual((text, provider), ("from-ark", "ark"))
+
+    def test_falls_back_to_deepseek_when_ark_fails(self):
+        calls = []
+
+        def fake_request(url, **kwargs):
+            calls.append(url)
+            if "ark.example" in url:
+                raise ProviderError("HTTP 429: rate limited")
+            return {"choices": [{"message": {"content": "from-deepseek"}}]}
+
+        with mock.patch.object(providers, "_request", side_effect=fake_request):
+            text, provider = self.make_pair().complete("s", "u")
+        self.assertEqual((text, provider), ("from-deepseek", "deepseek"))
+        self.assertEqual(len(calls), 2, "one ark attempt then one deepseek attempt")
+
+    def test_both_failing_raises_a_combined_error(self):
+        def fake_request(url, **kwargs):
+            raise ProviderError(f"down: {url}")
+
+        with mock.patch.object(providers, "_request", side_effect=fake_request):
+            with self.assertRaises(ProviderError) as context:
+                self.make_pair().complete("s", "u")
+        message = str(context.exception)
+        self.assertIn("primary (ark) failed", message)
+        self.assertIn("fallback (deepseek) also failed", message)
+
+    def test_closed_gate_is_not_bypassed_by_the_fallback(self):
+        # The whole point of the gate: if generation is disabled, the second
+        # provider must refuse too, or the gate would be meaningless.
+        gate_message = "Teacher generation is disabled"
+        with mock.patch.object(providers, "_request", return_value={
+            "choices": [{"message": {"content": "should not happen"}}]
+        }):
+            with self.assertRaises(ProviderError) as context:
+                self.make_pair(primary_enabled=False, fallback_enabled=False).complete("s", "u")
+        self.assertIn("RAED_TEACHER_ENABLED", str(context.exception))
+        self.assertNotIn("should not happen", str(context.exception))
+        del gate_message
+
+    def test_gate_flag_requires_both_providers_enabled(self):
+        self.assertFalse(self.make_pair(primary_enabled=True, fallback_enabled=False).teacher_enabled)
+        self.assertFalse(self.make_pair(primary_enabled=False, fallback_enabled=True).teacher_enabled)
+        self.assertTrue(self.make_pair().teacher_enabled)
+
+
 if __name__ == "__main__":
     unittest.main()
