@@ -156,10 +156,21 @@ def load_seen_urls() -> set[str]:
 
 
 def main() -> int:
-    if LOG_PATH.exists():
-        print(f"refusing to overwrite existing log {LOG_PATH}; delete it to re-run", file=sys.stderr)
+    global LOG_PATH
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ledger", default=str(LEDGER))
+    parser.add_argument("--log", default=str(LOG_PATH))
+    args = parser.parse_args()
+    ledger_path = Path(args.ledger)
+    log_path = Path(args.log)
+
+    if log_path.exists():
+        print(f"refusing to overwrite existing log {log_path}; delete it to re-run", file=sys.stderr)
         return 2
-    ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
+    LOG_PATH = log_path
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
 
     # Group records by host; the best article-like URL is the BFS start.
     starts: dict[str, list[dict]] = {}

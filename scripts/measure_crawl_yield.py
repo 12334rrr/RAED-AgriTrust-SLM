@@ -43,12 +43,19 @@ QUANT_THRESHOLD = re.compile(
 R1_TARGET_CHUNKS = 1_000_000
 
 
-def load_log() -> list[dict]:
-    return [json.loads(line) for line in CRAWL_LOG.read_text(encoding="utf-8").splitlines() if line.strip()]
+def load_log(log_path: Path) -> list[dict]:
+    return [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def main() -> int:
-    entries = load_log()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--log", default=str(CRAWL_LOG))
+    args = parser.parse_args()
+    log_path = Path(args.log)
+
+    entries = load_log(log_path)
     fetched = [e for e in entries if "url" in e]
     by_host: dict[str, Counter] = defaultdict(Counter)
     for e in fetched:
