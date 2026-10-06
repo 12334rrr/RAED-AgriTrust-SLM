@@ -5,6 +5,7 @@
 1. 「你给出的这些结论完全没用啊 我的提示词是获取数据怎么关于数据的一点结论没有啊」——上一轮汇报全是机制（规则引擎/契约），没有数据本身的结论。**用户正确，已纠正。**
 2. 「完全不够项目要求的进行处理优化 还有哪些方向可以获取数据」。
 3. 「给出方法啊」「先不要获取数据 先寻找哪里能够获取数据 我们可以使用对应的方法将数据转化成为我们想要的格式数据 用于RAG测试」「继续完成」。
+4. 「首先全网下载数据 查看与项目要求的数据还差多谢（少）」——明确授权下载；按登记台账定向抓取执行，未做无边界全网爬取。
 
 ## 本轮关键事实与决策
 
@@ -17,15 +18,22 @@
 ## 实际命令与结果
 
 - `python scripts/analyze_benchmarks.py`、`python scripts/verify_pesticide_count.py` → `data/interim/*.json`（Git 外）
-- `git add -A && git commit` → `38b9582`（20 文件 +3752），`git push` → `bf5ef4b..38b9582 main->main` ✅（上轮被工具层阻断的提交本轮补上）
+- `python scripts/fetch_discovered_sources.py` → 74 请求 / 62 成功 / 58 快照（`data/raw/discovered/`，Git 外），日志 `data/interim/fetch-log.jsonl`
+- `python scripts/measure_corpus_gap.py` → 878 chunks / 66 剂量片段 / 13 量化指标片段
+- `git add -A && git commit` → `38b9582`（20 文件 +3752）、`c7d2ae5`（方法文档），`git push` 均 ✅
 - 单元测试沿用上轮结果 331 全绿（本轮未改 src/tests）
 
 ## 变更
 
 - 新增 `docs/research/2026-10-06-benchmark-content-analysis.md`（内容分析+更正）
 - 新增 `docs/research/2026-10-06-data-acquisition-and-conversion-methods.md`（方法文档）
-- 新增 `scripts/analyze_benchmarks.py`、`scripts/verify_pesticide_count.py`
+- 新增 `docs/research/2026-10-06-gap-measure.md`（下载实测+差距核算）
+- 新增 `scripts/analyze_benchmarks.py`、`scripts/verify_pesticide_count.py`、`scripts/fetch_discovered_sources.py`、`scripts/measure_corpus_gap.py`
 - 修改 `docs/research/2026-10-06-benchmark-acquisition.md`（作废标注）、`README.md`
+
+## 差距速览（实测）
+
+R1: 878/1,000,000（0.088%）；R2: 0 标注查询；R3: 0/20,000；R4: 0 冻结（种子 66+13，需 200–500 份病虫情报页放行后成条）。chinapesticide JS 渲染无法程序化批量，公函是唯一通道。
 
 ## 限制与下一步
 
