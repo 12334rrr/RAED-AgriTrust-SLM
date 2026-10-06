@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "status": "pipeline_ready_zero_frozen_items",
+  "status_note": "规则引擎、契约闸门与三重过滤已实现并通过测试；冻结集中的实验级条目当前为 0，因为已登记来源全部处于 quarantine。本文件中的数字是设计值，不是已完成结果。",
+  "protocol_version": "r4-evalset-v1",
+  "dosage_rules_version": "dosage-rules-v1",
+  "filter_version": "three-way-filter-v1",
+  "targets": {"total_min": 500, "pesticide_min": 100, "dimensions_min": 4},
+  "quotas": {
+    "fact_entity": 150,
+    "numeric_unit": 150,
+    "condition_timeliness": 120,
+    "evidence_citation": 80,
+    "unanswerable_min": 60,
+    "paraphrase_min": 200
+  },
+  "filter": {
+    "claim_bigram_min_overlap": 0.2,
+    "compare_tolerance": "1/100",
+    "min_question_chars": 12,
+    "max_question_chars": 500
+  },
+  "split": {"unit": "source_family", "frozen": "test", "known": ["dev", "test"]},
+  "teacher": {"temperature": 0.3, "provider_order": ["ark", "deepseek"]},
+  "cost": {
+    "estimate": true,
+    "max_requests_per_batch": 100,
+    "max_total_requests_generate": 2500,
+    "max_batch_cny": null,
+    "price_per_1k_tokens_cny": {"ark": null, "deepseek": null}
+  },
+  "notes": [
+    "compare_tolerance 以字符串分数存储；加载必须得到 Fraction(1,100)，float 字面量会改变哪些主张被判为一致。",
+    "max_requests_* 是无需核价即可生效的硬闸；CNY 上限待核价后再启用，未核价前不得写金额。",
+    "全部 96 条已登记来源为 quarantine，故 run 的诚实产出是 0 条实验级条目，只能以 harness_validation 范围交付。",
+    "农药条数是 total 的子集，不重复累计；维度计数可重叠。"
+  ]
+}

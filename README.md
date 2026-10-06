@@ -20,10 +20,12 @@
 | [课题要求](docs/requirements.md) | 原文指标、定义、验收映射和歧义 |
 | [技术架构](docs/architecture.md) | 组件候选、数据特征对应方法、实验矩阵、两年计划与预算草案 |
 | [检索评测协议 v1](docs/protocols/retrieval-evaluation-protocol.md) | **已冻结**的指标口径、防泄漏规则与报告要求 |
+| [R4评测集协议 v1](docs/protocols/r4-evalset-protocol.md) | **已冻结**的幻觉/农药安全评测集契约、剂量规则与三重过滤口径 |
 | [RAG研究](docs/research/2026-10-05-rag-research.md) | 官方代码、论文、技术博客与公众号查询线索 |
 | [数据与合规研究](docs/research/2026-10-05-data-compliance.md) | 来源授权、农药依据、模型与数据许可 |
 | [数据集调查](docs/research/2026-10-06-datasets.md) | 42 个现有农业数据集的许可核验与可用性结论 |
 | [基准获取报告](docs/research/2026-10-06-benchmark-acquisition.md) | 5 个基准的下载、实测条数 vs 声称、许可矩阵 |
+| [基准内容分析](docs/research/2026-10-06-benchmark-content-analysis.md) | 里面到底是什么、质量缺陷、对课题能用什么 |
 | [Skills研究](docs/research/2026-10-05-skills.md) | 已核验候选、适用性、许可与上传风险；本轮未安装 |
 | [会话证据协议](docs/ai-sessions/README.md) | 每轮记录、脱敏、快照与复现 |
 
@@ -92,8 +94,8 @@ python -m raed_agritrust.cli retrieval-eval `
 ## 结构
 
 ```text
-src/raed_agritrust/       证据归档、分词、指标、检索、评测、来源门禁、HTML抽取切块、外部provider
-tests/                   单元测试：证据、分词、指标、检索、评测防泄漏、来源门禁、provider契约
+src/raed_agritrust/       证据归档、分词、指标、检索、评测、来源门禁、HTML抽取切块、外部provider、剂量规则、R4契约、三重过滤
+tests/                   单元测试：证据、分词、指标、检索、评测防泄漏、来源门禁、provider契约、剂量规则、R4闸门、三重过滤
 configs/                 设计配置与可运行检索配置；未选定模型revision标null
 prompts/                 总提示词、教师与学生模板
 data/fixtures/           合成工程夹具；非农业数据，synthetic=true

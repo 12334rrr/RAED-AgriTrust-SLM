@@ -9,6 +9,15 @@
   "chunking": {"unit": "model_tokens", "target_tokens": 512, "overlap_tokens": 64, "preserve_tables": true},
   "retrieval": {"dense_candidates": 50, "lexical_candidates": 50, "rrf_k": 60, "rerank_candidates": 30, "context_top_k": 5},
   "data": {"unknown_rights": "quarantine", "split_unit": "source_family", "split_before_synthesis": true},
-  "teacher": {"enabled": false, "provider": null, "model_revision": null},
+  "teacher": {
+    "enabled": false,
+    "provider": "ark",
+    "fallback_provider": "deepseek",
+    "ark_model": "DeepSeek-V4.1-Flash",
+    "deepseek_model": "deepseek-flash",
+    "model_revision": null,
+    "revision_note": "Ark serves this model by name and exposes no immutable revision, so batches record the served model string only and are not revision-reproducible until a pinned endpoint id is used. Recorded 2026-10-06.",
+    "generation_config": "configs/generation.json"
+  },
   "acceptance": {"unique_eligible_chunks_min": 1000000, "hit_at_5_min": 0.85, "accepted_distillation_samples_min": 20000, "grounding_rate_min": 0.90, "evaluation_samples_min": 500, "hallucination_dimensions_min": 4, "pesticide_safety_samples_min": 100, "knowledge_accuracy_gain_pp_min": 5, "hallucination_relative_reduction_min": 0.30, "hallucination_metric_status": "requires_topic_owner_confirmation"}
 }
