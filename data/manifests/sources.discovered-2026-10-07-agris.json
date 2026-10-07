@@ -1,0 +1,37 @@
+{
+ "schema_version": "1.0",
+ "ledger_id": "sources.discovered-2026-10-07-agris",
+ "created_at": "2026-10-07",
+ "records": [
+  {
+   "source_id": "disc-415063f52fe9b496",
+   "status": "quarantine",
+   "rights": {
+    "download": "yes",
+    "index": "unknown",
+    "train": "unknown",
+    "distill": "yes",
+    "redistribute": "unknown",
+    "external_teacher": "unknown"
+   },
+   "publisher": "FAO AGRIS",
+   "title": "AGRIS Open Data Set (ODS) 全量子集（1242 文件）",
+   "canonical_url": "https://agris.fao.org/agris_ods/",
+   "retrieved_at": "2026-10-07",
+   "document_type": "other",
+   "authority_level": "official",
+   "crop": null,
+   "region": "国际",
+   "contains_personal_data": false,
+   "retention_rule": null,
+   "permission_evidence_ref": "data/raw/external/agris_ods/AGRIS.ODS.AB0.xml 内声明 CC-BY-4.0 + https://agris.fao.org/ods/AGRIS.ODS.xml",
+   "reviewer": null,
+   "reviewed_at": null,
+   "review_due_at": null,
+   "rejection_reason": null,
+   "notes": "AGRIS ODS 文件自声明 CC-BY-4.0（2026-09-20 更新版），元数据可自由复用；仅用作知识库与检索评测，不声称官方背书。",
+   "rights_concern": "元数据级别开放，第三方全文链接不在复用范围内",
+   "discovered_on": "2026-10-07"
+  }
+ ]
+}

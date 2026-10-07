@@ -201,7 +201,27 @@ def iter_records():
         except Exception as exc:  # noqa: BLE001
             print(f"mxode skipped: {type(exc).__name__}: {str(exc)[:80]}", file=sys.stderr)
 
-    # 4) AGRIS bibliographic sample
+    # 4) AGRIS ODS (CC-BY-4.0): full provider-subset XML files
+    agris_dir = REPO / "data" / "raw" / "external" / "agris_ods"
+    if agris_dir.exists():
+        rec_re = re.compile(r'<dctypes:BibliographicResource xml:id="([^"]+)">(.*?)</dctypes:BibliographicResource>', re.S)
+        title_re = re.compile(r"<dc:title>(.*?)</dc:title>", re.S)
+        desc_re = re.compile(r"<dc:description>(.*?)</dc:description>", re.S)
+        n_files = 0
+        for path in sorted(agris_dir.glob("AGRIS.ODS.*.xml")):
+            xml = path.read_text(encoding="utf-8", errors="replace")
+            for rid, body in rec_re.findall(xml):
+                title = re.sub(r"<[^>]+>", " ", title_re.search(body).group(1)) if title_re.search(body) else ""
+                desc_m = desc_re.search(body)
+                desc = re.sub(r"<[^>]+>", " ", desc_m.group(1)) if desc_m else ""
+                text = f"{title.strip()}. {desc.strip()}".strip()
+                if not title.strip():
+                    continue
+                yield text, "dataset:FAO-AGRIS-ODS", "cc-by-4.0", {"agris_id": rid}
+            n_files += 1
+        print(f"agris ods files parsed: {n_files}", file=sys.stderr)
+
+    # 4b) single-file AGRIS API sample (legacy, kept for compatibility)
     agris = REPO / "data" / "raw" / "external" / "agris_sample.json"
     if agris.exists():
         try:
