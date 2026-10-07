@@ -49,17 +49,19 @@ def main() -> int:
     dose_rows: list[dict] = []
     plain_rows: list[dict] = []
     if KB.exists():
-        for line in KB.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            if row["id"] in support_ids:
-                continue
-            if row.get("is_pesticide_dose"):
-                dose_rows.append(row)
-            elif len(plain_rows) < args.limit:
-                plain_rows.append(row)
-        # keep scanning cheaply: stop once plain quota met AND we hold dose rows
+        with KB.open("r", encoding="utf-8") as handle:  # stream: multi-GB file
+            for line in handle:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if row["id"] in support_ids:
+                    continue
+                if row.get("is_pesticide_dose"):
+                    dose_rows.append(row)
+                elif len(plain_rows) < args.limit:
+                    plain_rows.append(row)
+                if len(plain_rows) >= args.limit and len(dose_rows) >= 2000:
+                    break  # quotas met; no need to scan the remaining GBs
     rows = support_rows + dose_rows + plain_rows
     seen_ids: set[str] = set()
     deduped: list[dict] = []
