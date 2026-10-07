@@ -164,10 +164,15 @@ def main() -> int:
     # ---- citation from official crawled chunks ----------------------------
     chunk_rows: list[dict] = []
     if KB.exists():
-        for line in KB.read_text(encoding="utf-8").splitlines():
-            rec = json.loads(line)
-            if rec["source"].startswith("crawl:"):
-                chunk_rows.append(rec)
+        with KB.open("r", encoding="utf-8") as handle:  # stream: multi-GB file
+            for line in handle:
+                if len(chunk_rows) >= 5000:
+                    break  # enough citation seeds; do not scan all GBs
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                if rec["source"].startswith("crawl:") and 40 <= len(rec["text"]) <= 400:
+                    chunk_rows.append(rec)
     good = [r for r in chunk_rows if 40 <= len(r["text"]) <= 400]
     random.shuffle(good)
     for i, rec in enumerate(good):

@@ -53,15 +53,19 @@ def norm_key(text: str) -> str:
     return re.sub(r"[^0-9a-z\u4e00-\u9fff]", "", text.lower())
 
 
-# Random placeholders mix letters AND digits in one 8+ char run
-# ("C11hIc2kIVmq", "k9ZOoj43PQ-p"). Ordinary English words never do.
-PLACEHOLDER_TOKEN = re.compile(r"\b(?=[A-Za-z0-9-]{8,}\b)(?=[A-Za-z-]*\d)[A-Za-z0-9-]+\b")
+# Random placeholders (Mxode ids like "C11hIc2kIVmq", "k9ZOoj43PQ-p") look
+# random: >=10 chars with mixed upper/lower case AND digits. This deliberately
+# does NOT match "Covid-19" (too short), "MOR-Y13-046" (no lowercase) or
+# ordinary English words (no digits). Audit: scripts/audit_garbage_filter.py
+PLACEHOLDER_TOKEN = re.compile(
+    r"\b(?=[A-Za-z0-9-]{10,}\b)(?=[A-Za-z0-9-]*[0-9])(?=[A-Za-z0-9-]*[a-z])(?=[A-Za-z0-9-]*[A-Z])[A-Za-z0-9-]+\b"
+)
 URL_TOKEN = re.compile(r"https?://\S+")
 
 
 def looks_placeholder(text: str) -> bool:
     probe = URL_TOKEN.sub("", text)
-    return bool(PLACEHOLDER_TOKEN.search(probe))
+    return bool(PLACEHOLDER_TOKEN.search(probe[:160]))
 
 
 def is_readable_prose(text: str) -> bool:
@@ -108,6 +112,25 @@ AGRI_EN = (
     "agricultur", "horticultur", "plantation", "greenhouse", "feed", "animal husband",
     "plant protection", "entomolog", "plant patholog", "food safety", "residue",
 )
+# Strong domain tokens: a single hit is enough to mark agriculture relevance
+# (weak tokens like 土壤/农业 alone are ambiguous and need two hits).
+STRONG_AGRI_ZH = (
+    "作物", "栽培", "种植", "播种", "育苗", "病虫害", "病害", "虫害", "害虫", "农药",
+    "杀虫剂", "杀菌剂", "除草剂", "植保", "施肥", "肥料", "化肥", "灌溉", "收获", "产量",
+    "育种", "畜牧", "养殖", "饲料", "兽医", "水产", "果园", "大田", "农机", "亩产",
+    "嫁接", "授粉", "孵化", "打药", "追肥", "茶叶", "土壤", "猪", "牛", "羊", "鸡", "鸭", "鹅", "鱼", "虾", "蟹", "稻", "麦", "玉米", "大豆"
+)
+STRONG_AGRI_EN = (
+    "crop", "cultivar", "pesticide", "herbicide", "fungicide", "insecticide",
+    "irrigation", "fertiliz", "livestock", "aquaculture", "agronom", "veterinar",
+    "harvest", "plant patholog", "entomolog", "soil fert", "plantation", "wheat",
+    "maize", "soybean", "pasture", "greenhouse", "rice", "barley", "poultry", "swine", "dairy",
+)
+
+
+def agri_strong_hits(text: str) -> list[str]:
+    low = text.lower()
+    return [k for k in STRONG_AGRI_ZH if k in text] + [k for k in STRONG_AGRI_EN if k in low]
 
 
 def agri_hits(text: str) -> list[str]:
@@ -340,8 +363,8 @@ def parse_agris_file(path: Path):
 
 
 def agris_record_text(rec: dict) -> tuple[str, str]:
-    """Pick (text, lang) preferring records with a description; keep the
-    FULL abstract (no truncation). Returns ("", "") for title-only stubs."""
+    """Pick (text, lang). Title-only records return the title (caller flags
+    them via title_only); records with an abstract keep the FULL text."""
     lang = (rec["languages"][0] if rec["languages"] else
             (rec["titles"] or [{}])[0].get("lang") or
             (rec["descriptions"] or [{}])[0].get("lang") or "")
@@ -349,7 +372,8 @@ def agris_record_text(rec: dict) -> tuple[str, str]:
         best = max(rec["descriptions"], key=lambda d: len(d["text"]))
         title = rec["titles"][0]["text"] if rec["titles"] else ""
         return f"{title.strip()}. {best['text'].strip()}".strip(), (lang or best.get("lang") or "")
-    return "", (lang or "")
+    title = rec["titles"][0]["text"] if rec["titles"] else ""
+    return title.strip(), (lang or "")
 
 
 # ---------------------------------------------------------------------------

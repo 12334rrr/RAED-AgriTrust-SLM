@@ -33,10 +33,10 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 from fb_lib import (  # noqa: E402
     CHUNKER_VERSION, PURPOSES, RIGHTS_BY_SOURCE, RIGHTS_NOTE, NearDupLSH,
-    agri_hits, allocate_proportional, agris_record_text, chunk_text,
-    detect_language, is_readable_prose, looks_placeholder, normalize, norm_key,
-    parse_agris_file, pesticide_fields_present, sha256_text, stable_rank,
-    stream_count, stream_sha256, take_hash_sample,
+    agri_hits, agri_strong_hits, allocate_proportional, agris_record_text,
+    chunk_text, detect_language, is_readable_prose, looks_placeholder,
+    normalize, norm_key, parse_agris_file, pesticide_fields_present,
+    sha256_text, stable_rank, stream_count, stream_sha256, take_hash_sample,
 )
 from raed_agritrust.ingestion import extract_blocks  # noqa: E402
 
@@ -118,7 +118,10 @@ def stage_inventory(cfg: dict, run_dir: Path, args) -> dict:
             continue
         seen_hash[h] = str(path.relative_to(REPO))
         rel = Path(seen_hash[h]).parts
-        host = rel[1] if rel[0] == "crawl" and len(rel) > 2 else "round1-misc"
+        if "crawl" in rel:
+            host = rel[rel.index("crawl") + 1] if len(rel) > rel.index("crawl") + 2 else "crawl-root"
+        else:
+            host = "round1-misc"
         hosts[host] += 1
         unique.append({"snapshot": seen_hash[h], "sha256": h, "host": host})
     inv["sources"]["crawled_html"] = {
@@ -283,8 +286,11 @@ def load_sampled_records(sample: dict) -> list[dict]:
     for f in sample["sources"]["crawled_html"]["files"]:
         path = REPO / f["snapshot"]
         try:
+            fetched_at = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).isoformat(timespec="seconds")
             doc = extract_blocks(path.read_bytes().decode("utf-8", "replace"),
-                                 doc_id=f["sha256"][:16], source_url="", fetched_at="")
+                                 doc_id=f["sha256"][:16],
+                                 source_url=f"snapshot:{f['snapshot']}",
+                                 fetched_at=fetched_at)
             text = "\n".join(b.text for b in doc.blocks if b.is_meaningful(20))
             records.append({"source": "crawled_html", "source_family": "web_page",
                             "record_id": "fb-" + f["sha256"][:16],
@@ -352,8 +358,30 @@ def judge_and_chunk(rec: dict, counters: Counter, lsh: NearDupLSH) -> dict:
                 "flags": flags, "chunk_count": 0, "chunks": [], "normalized_text": norm, "raw_text": raw}
 
     flags["readable_complete"] = is_readable_prose(norm)
+
+    # AGRIS title-only bibliographic stubs: discovery value only
+    if rec.get("title_only"):
+        counters["title_only_stub"] += 1
+        return {"record_id": rec["record_id"], "source": src, "status": "needs_review",
+                "reason_code": "title_only_no_abstract",
+                "reasons": ["bibliographic stub without abstract; discovery use only"],
+                "flags": flags, "chunk_count": 0, "chunks": [],
+                "normalized_text": norm, "raw_text": raw}
+
+    # Multilingual AGRIS records: auto rules only cover zh/en keywords;
+    # other languages go to review instead of being rejected as out-of-scope.
+    lang = detect_language(rec.get("language_meta"), norm)
+    if lang not in ("zh", "en"):
+        counters["non_zh_en_language"] += 1
+        return {"record_id": rec["record_id"], "source": src, "status": "needs_review",
+                "reason_code": f"non_zh_en_language:{lang}",
+                "reasons": [f"language={lang}; agri rules are zh/en only"],
+                "flags": flags, "chunk_count": 0, "chunks": [],
+                "normalized_text": norm, "raw_text": raw}
+
     hits = agri_hits(norm)
-    flags["is_agri"] = len(hits) >= 2 or DOSE_CONTEXT_TOKEN in norm
+    strong = agri_strong_hits(norm)
+    flags["is_agri"] = bool(strong) or len(hits) >= 2 or DOSE_CONTEXT_TOKEN in norm
     if not flags["is_agri"]:
         reasons.append("no_agri_signal:" + ",".join(hits[:3]) if hits else "no_agri_signal")
     if src == "mxode":
@@ -431,7 +459,16 @@ def run_process(cfg: dict, run_dir: Path, sample: dict, limit: int | None, resum
     print("materializing sampled records ...", flush=True)
     records = load_sampled_records(sample)
     if limit:
-        records = sorted(records, key=lambda r: (r["source"], r["record_id"]))[:limit]
+        # calibration subset must cover ALL sources: round-robin by source
+        by_source: dict[str, list[dict]] = {}
+        for rec in sorted(records, key=lambda r: (r["source"], r["record_id"])):
+            by_source.setdefault(rec["source"], []).append(rec)
+        interleaved: list[dict] = []
+        while len(interleaved) < limit:
+            for src in sorted(by_source):
+                if by_source[src] and len(interleaved) < limit:
+                    interleaved.append(by_source[src].pop(0))
+        records = interleaved
     records = [r for r in records if r["record_id"] not in done]
     counters["sampled_total"] = len(records) + len(done)
     print(f"processing {len(records)} records (resume={resume}, limit={limit})", flush=True)
@@ -578,7 +615,11 @@ def audit_evaluation(run_dir: Path) -> dict:
     dims = Counter(i["hallucination_type"] for i in items)
     safety = sum(1 for i in items if i["hallucination_type"] == "safety")
     unique_queries = len({i["query"] for i in items})
-    letter_answers = [i["id"] for i in items if len(str(i.get("standard_answer", ""))) <= 4]
+    # an "option letter" answer is 1-4 ASCII letters forming no word — short
+    # Chinese answers like "迷雾喷嘴" (4 chars) are legitimate full answers
+    letter_re = re.compile(r"^[A-Ha-h]{1,4}$")
+    letter_answers = [i["id"] for i in items
+                      if letter_re.match(str(i.get("standard_answer", "")))]
     # positive_id must exist in support or KB AND the support text must match
     support_hits = 0
     kb_hits = 0
