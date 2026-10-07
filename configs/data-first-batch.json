@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "status": "planned_not_executed",
+  "scope": "isolated_local_first_batch_quality_measurement",
+  "sampling": {
+    "seed": 42,
+    "unit": "unique_original_record",
+    "total_requested": 20000,
+    "sources": [
+      {"name": "agris_ods", "requested": 10000, "strategy": "provider_stratified_reservoir", "path": "data/raw/external/agris_ods"},
+      {"name": "mxode", "requested": 8000, "strategy": "uniform_raw_row", "path": "data/raw/external/mxode-chinese-qa-afaf.parquet", "question_column": "prompt", "answer_column": "response", "upstream_id_column": "id"},
+      {"name": "crawled_html", "requested": 1500, "strategy": "domain_stratified_unique_snapshot", "path": "data/raw/discovered"},
+      {"name": "benchmark_qa", "requested": 500, "strategy": "dataset_and_question_type_stratified", "path": "data/interim/official-qa-pool.jsonl", "usage": "development_or_supplementary_evaluation_only"}
+    ],
+    "on_shortfall": "report_actual_count_without_padding",
+    "sample_before_quality_filter": true
+  },
+  "normalization": {
+    "unicode": "NFKC_with_original_preserved",
+    "min_length_policy": "flag_for_review_not_blanket_rejection",
+    "mixed_alphanumeric_policy": "contextual_review_not_blanket_rejection",
+    "preserve_numbers_units_conditions": true,
+    "truncate_long_text": false
+  },
+  "chunking": {
+    "mode": "sentence_and_structure_aware",
+    "unit": "characters_until_model_tokenizer_is_pinned",
+    "target_chars": 1200,
+    "soft_max_chars": 2000,
+    "overlap_sentences": 1,
+    "preserve_condition_and_dose_context": true
+  },
+  "deduplication": {"exact": true, "unicode_preserving_normalized": true, "near_duplicate_policy": "cluster_and_review", "deterministic_hash": "sha256"},
+  "rights": {"unknown": "quarantine", "formal_export_requires_existing_source_gate": true, "local_measurement_does_not_grant_rights": true},
+  "network": {"enabled": false, "teacher_calls": false, "external_embeddings": false, "new_downloads": false},
+  "outputs": {"data_root": "data/quarantine/first-batch", "reviewed_report_root": "docs/research/first-batch", "preserve_previous_outputs": true},
+  "measurement": {"separate_raw_records_and_chunks": true, "separate_content_candidates_and_formally_usable": true, "global_estimates_are_not_acceptance_counts": true, "first_batch_does_not_claim_topic_acceptance": true}
+}

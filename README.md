@@ -17,6 +17,7 @@
 |---|---|
 | [完整研发总提示词](prompts/MASTER_PROMPT.zh-CN.md) | 可复制给新AI，覆盖数据选取、技术选型、蒸馏、评测、合规与复现 |
 | [数据整改与完整验收提示词](prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md) | 基于当前百万候选资料的实际缺陷，完整指导修复、三重过滤与逐项验收 |
+| [现有数据首批清洗提示词](prompts/FIRST_BATCH_DATA_PROCESSING.zh-CN.md) | 实际处理20,000条分层原始样本，分别测量正文保留与各用途正式可用量；[配置](configs/data-first-batch.json)当前未执行 |
 | [全部数据现状评估](docs/research/2026-10-07-project-data-assessment.md) | 当前数量、正式指标差距、稳定审计证据和修复优先级 |
 | [CLAUDE.md](CLAUDE.md) 与 [AGENTS.md](AGENTS.md) | Claude与Codex的仓库协作规则；采用标准大写文件名 |
 | [课题要求](docs/requirements.md) | 原文指标、定义、验收映射和歧义 |
