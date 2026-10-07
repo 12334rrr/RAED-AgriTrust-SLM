@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "status": "planned_not_executed",
+  "contract_status": "proposed_not_implemented",
+  "scope": "all_existing_local_data_cleaning_and_purpose_exports",
+  "prompt": "prompts/FULL_DATA_CLEANING_AND_UNIFICATION.zh-CN.md",
+  "record_contract": "unified-agri-v1",
+  "inputs": {
+    "agris_xml_root": "data/raw/external/agris_ods",
+    "mxode_parquet": "data/raw/external/mxode-chinese-qa-afaf.parquet",
+    "mxode_columns": {"question": "prompt", "answer": "response", "upstream_id": "id"},
+    "web_snapshots_root": "data/raw/discovered",
+    "web_crawl_logs": "data/interim/crawl-log*.jsonl",
+    "benchmark_qa_pool": "data/interim/official-qa-pool.jsonl",
+    "discover_other_existing_sources": true,
+    "legacy_derived_data": "diagnostic_only_not_additional_independent_input",
+    "preserve_all_inputs": true
+  },
+  "execution": {
+    "seed": 42,
+    "input_manifest_required": true,
+    "streaming_required": true,
+    "checkpoint_binds_input_config_and_versions": true,
+    "restore_dedup_and_groups_on_resume": true,
+    "atomic_shard_commit": true,
+    "record_and_chunk_uniqueness_required": true,
+    "timestamps_in_run_manifest": true
+  },
+  "normalization": {
+    "encoding": "utf-8",
+    "line_endings": "LF",
+    "preserve_original_with_hash": true,
+    "preserve_unicode_numbers_units_negation_and_conditions": true,
+    "truncate_long_text": false,
+    "unknown_language": "needs_review"
+  },
+  "dedup": {
+    "global_exact": true,
+    "normalized_key_must_preserve_numeric_and_unicode_semantics": true,
+    "near_duplicate_action": "cluster_validate_preserve_conflicting_conditions",
+    "preserve_all_source_links": true,
+    "chunk_exact_dedup_after_record_dedup": true,
+    "hash": "sha256_full_digest"
+  },
+  "split": {
+    "unit": "source_family_and_origin_and_duplicate_connected_group",
+    "planned_ratios": {"train": 0.9, "dev": 0.05, "test": 0.05},
+    "coverage_and_independence_take_priority_over_ratios": true,
+    "freeze_before_chunking_and_generation": true,
+    "benchmark_questions_and_test_derivatives": "exclude_from_formal_train_and_consultation_index"
+  },
+  "chunking": {
+    "mode": "sentence_section_and_table_aware",
+    "unit": "characters_until_pinned_tokenizer",
+    "target_chars": 1200,
+    "soft_max_chars": 2000,
+    "overlap_sentences": 1,
+    "tokenizer_revision": null,
+    "chunk_ids_include_document_content_version_and_ranges": true
+  },
+  "gates": {
+    "source_gate": "raed_agritrust.sources.gate",
+    "hardcoded_rights_are_not_approvals": true,
+    "unknown_or_unmapped": "quarantine",
+    "formal_distillation_requires_three_filters_and_train_distill_rights": true,
+    "evaluation_policy_requires_explicit_definition": true,
+    "unreviewed_factual_accuracy": "not_measured"
+  },
+  "network": {"enabled": false, "teacher_calls": false, "external_embeddings": false, "new_downloads": false},
+  "protocols": {"retrieval": "retrieval-eval-v1", "r4": "r4-evalset-v1", "changes_require_adr_and_new_version": true},
+  "outputs": {
+    "interim_root": "data/interim/full-unification",
+    "processed_root": "data/processed/full-unification",
+    "quarantine_root": "data/quarantine/full-unification",
+    "reviewed_report_root": "docs/research/full-unification",
+    "run_id_required": true,
+    "unapproved_canonical_content_stays_in_quarantine": true,
+    "export_empty_accepted_sets_with_block_reasons": true,
+    "bulk_data_not_in_git": true
+  },
+  "acceptance": {
+    "qualified_unique_index_chunks_min": 1000000,
+    "accepted_grounded_distillation_samples_min": 20000,
+    "grounding_rate_min": 0.9,
+    "independent_evaluation_items_min": 500,
+    "hallucination_dimensions_min": 4,
+    "pesticide_safety_subset_min": 100,
+    "counts_do_not_prove_retrieval_or_model_metrics": true
+  }
+}

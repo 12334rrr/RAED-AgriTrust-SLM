@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-10-08",
+  "scope": "read_only_first_batch_aggregate_verification",
+  "run_dir": "data/quarantine/first-batch/fb-20261007-a02be4f",
+  "input_files_stable_during_audit": true,
+  "files": [
+    {
+      "path": "data/quarantine/first-batch/fb-20261007-a02be4f/process_ledger.jsonl",
+      "exists": true,
+      "bytes": 42259144,
+      "mtime_ns": 1791389942173311600,
+      "sha256": "da12d658319542cffa47355c1b5a3cea562effae41e65265dcbdb56d216cc96c",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/quarantine/first-batch/fb-20261007-a02be4f/purpose_eligibility.jsonl",
+      "exists": true,
+      "bytes": 7960027,
+      "mtime_ns": 1791389942794068200,
+      "sha256": "a9762cdfe302eb6e9c20a0c7ae3c25a68872930d18d1d2d664f21b6b384b271f",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/quarantine/first-batch/fb-20261007-a02be4f/summary.json",
+      "exists": true,
+      "bytes": 918,
+      "mtime_ns": 1791389942821101400,
+      "sha256": "9ffc9515a477a094ac94e22141b661dffff41ba9393c95d4f571f060c282a561",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/quarantine/first-batch/fb-20261007-a02be4f/input_manifest.json",
+      "exists": true,
+      "bytes": 1990956,
+      "mtime_ns": 1791387233348529400,
+      "sha256": "b4e03dd49f96d18ce986940d087bdbf54e200dc76ad4ce5e47f4b4d66f0f4632",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/quarantine/first-batch/fb-20261007-a02be4f/sample_manifest.json",
+      "exists": true,
+      "bytes": 1147918,
+      "mtime_ns": 1791387514655250200,
+      "sha256": "4e631a97ba4161cf776a32b2c67b364b6cfe6646028d6324bb2da5b532213623",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/quarantine/first-batch/fb-20261007-a02be4f/run_manifest.json",
+      "exists": true,
+      "bytes": 638,
+      "mtime_ns": 1791391534343784900,
+      "sha256": "cc0a6cbc9b9dab8a5417d43acba0ca2465eec5bdfc166659831fc7784e290271",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/quarantine/first-batch/fb-20261007-a02be4f/COMPLETED",
+      "exists": true,
+      "bytes": 48,
+      "mtime_ns": 1791391534341786000,
+      "sha256": "176f39047543daf05db7f442a68a063f5110c0814023340e95ef0a33f32b3aaf",
+      "stable_while_hashing": true
+    }
+  ],
+  "raw_populations_from_existing_inventory": {
+    "agris_record_start_markers": 4349040,
+    "agris_files": 1242,
+    "mxode_parquet_rows": 927864,
+    "unique_web_snapshots": 8203,
+    "benchmark_qa_pool_rows": 24325,
+    "note": "Cached first-batch inventory, not a new full raw-file parse or a qualified count."
+  },
+  "observed": {
+    "records": 20000,
+    "unique_record_ids": 19986,
+    "duplicate_record_ids": 14,
+    "duplicate_record_ids_by_source": {
+      "benchmark_qa": 14
+    },
+    "record_id_uniqueness_verified": false,
+    "terminal_states": {
+      "rejected_content": 10185,
+      "content_candidate": 6573,
+      "needs_review": 3242
+    },
+    "by_source": {
+      "agris_ods": {
+        "records": 10000,
+        "content_candidate": 2081,
+        "emitted_chunks": 4200,
+        "content_candidate_chunks": 4197,
+        "candidate_pending_expert_flag": 0,
+        "candidate_qa_structure_flag": 0,
+        "rejected_content": 4807,
+        "rejected_content_chunks": 3,
+        "needs_review": 3112,
+        "needs_review_chunks": 0
+      },
+      "benchmark_qa": {
+        "records": 500,
+        "needs_review": 108,
+        "emitted_chunks": 241,
+        "needs_review_chunks": 0,
+        "content_candidate": 233,
+        "content_candidate_chunks": 234,
+        "candidate_pending_expert_flag": 3,
+        "candidate_qa_structure_flag": 233,
+        "rejected_content": 159,
+        "rejected_content_chunks": 7
+      },
+      "crawled_html": {
+        "records": 1500,
+        "rejected_content": 595,
+        "emitted_chunks": 2485,
+        "rejected_content_chunks": 8,
+        "content_candidate": 883,
+        "content_candidate_chunks": 2477,
+        "candidate_pending_expert_flag": 7,
+        "candidate_qa_structure_flag": 0,
+        "needs_review": 22,
+        "needs_review_chunks": 0
+      },
+      "mxode": {
+        "records": 8000,
+        "rejected_content": 4624,
+        "emitted_chunks": 3378,
+        "rejected_content_chunks": 2,
+        "content_candidate": 3376,
+        "content_candidate_chunks": 3376,
+        "candidate_pending_expert_flag": 12,
+        "candidate_qa_structure_flag": 3376
+      }
+    },
+    "chunks_by_record_state": {
+      "rejected_content": 20,
+      "content_candidate": 10284,
+      "needs_review": 0
+    },
+    "emitted_chunks": 10304,
+    "unique_chunk_ids": 10297,
+    "duplicate_chunk_ids": 7,
+    "candidate_unique_exact_text_chunks": 10170,
+    "candidate_exact_text_duplicate_chunks": 114,
+    "invalid_chunk_ranges_or_text": 0,
+    "missing_full_pipeline_fields": {
+      "source_id": 20000,
+      "snapshot_id": 20000,
+      "source_hash": 20000,
+      "split": 20000,
+      "dedup_group_id": 20000,
+      "raw_text": 16715
+    },
+    "purpose_rows": 20000,
+    "pipeline_reported_formal_flags": {
+      "formal_download": 2314,
+      "formal_distill": 2081
+    },
+    "saved_formal_flags": {
+      "formal_download": 2314,
+      "formal_index": 0,
+      "formal_train": 0,
+      "formal_distill": 2081,
+      "formal_redistribute": 0,
+      "formal_external_teacher": 0
+    },
+    "conservation_verified": true
+  },
+  "source_gate": {
+    "files": [
+      {
+        "path": "data/manifests/sources.benchmarks-2026-10-06.json",
+        "records": 9,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.datasets-2026-10-06.json",
+        "records": 11,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r2.json",
+        "records": 12,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r3.json",
+        "records": 17,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r3b.json",
+        "records": 12,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r3c.json",
+        "records": 10,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06.json",
+        "records": 68,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-07-agris.json",
+        "records": 1,
+        "errors": 0
+      }
+    ],
+    "unique_source_ids": 137,
+    "unique_status_sets": {
+      "quarantine": 137
+    },
+    "approved_by_purpose": {
+      "download": 0,
+      "index": 0,
+      "train": 0,
+      "distill": 0,
+      "redistribute": 0,
+      "external_teacher": 0
+    },
+    "missing_permission_evidence": 136
+  },
+  "verified_formal_counts": {
+    "index_records": 0,
+    "train_records": 0,
+    "accepted_r3_distillation_samples_demonstrated": 0,
+    "note": "Hardcoded first-batch rights flags are not source-gate approvals or three-filter acceptance."
+  },
+  "limitations": [
+    "Content candidates are automated signals, not verified agricultural facts.",
+    "Only this batch was recounted; global deduplication and full cleaning were not run.",
+    "No expert review, network request, teacher generation, or training was performed.",
+    "The batch's retained_records counter includes rejected out-of-scope rows.",
+    "Emitted chunks include rejected duplicate records; use candidate chunk counts separately.",
+    "Raw population estimates require stratum weights and cannot prove final qualified counts."
+  ]
+}

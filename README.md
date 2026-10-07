@@ -1,7 +1,7 @@
 # RAED-AgriTrust-SLM
 面向农户与基层农技推广人员的智能咨询需求，针对现有农业大语言模型幻觉频发、通用大模型农业专业知识不足、大参数模型部署成本高等问题，研究农业知识库构建、证据接地的知识蒸馏数据生产、农业幻觉评测与小模型可信训练方法，实现可信、低成本的农业咨询小模型，为农业技术推广提供技术支撑。
 
-当前阶段：已有来源发现、真实材料下载、解析切块、检索与评测基线、来源用途闸门和研发证据归档。2026-10-07稳定复核的候选知识库为 **1,467,234行**，其中AGRIS-ODS为1,185,606行；名义数量超过百万。**整体课题尚未达标**：Mxode字段映射、正式来源放行、稳定引用与评测独立性仍待修复，尚无≥2万合格蒸馏及学生模型验收证据。最新情况见[全部数据评估](docs/research/2026-10-07-project-data-assessment.md)。目标仓库为 [12334rrr/RAED-AgriTrust-SLM](https://github.com/12334rrr/RAED-AgriTrust-SLM)，按用户要求保持私有。
+当前阶段：已有来源发现、真实材料下载、解析切块、检索与评测基线、来源用途闸门和研发证据归档。2026-10-08稳定复核的旧候选知识库为 **1,467,234行**，名义数量超过百万；首批已实际处理20,000行，形成6,573个内容候选，候选正文精确不同的chunk为10,170。**整体课题尚未达标**：首批已正确读取Mxode，但旧全量构建器/KB仍有字段错位；来源正式放行、ID唯一性、完整溯源和评测独立性仍待修复，尚无≥2万合格蒸馏及学生模型验收证据。最新情况见[当前数据与全量格式复核](docs/research/2026-10-08-data-unification-readiness.md)。目标仓库为 [12334rrr/RAED-AgriTrust-SLM](https://github.com/12334rrr/RAED-AgriTrust-SLM)，按用户要求保持私有。
 
 ## 数据来源现状
 
@@ -17,8 +17,10 @@
 |---|---|
 | [完整研发总提示词](prompts/MASTER_PROMPT.zh-CN.md) | 可复制给新AI，覆盖数据选取、技术选型、蒸馏、评测、合规与复现 |
 | [数据整改与完整验收提示词](prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md) | 基于当前百万候选资料的实际缺陷，完整指导修复、三重过滤与逐项验收 |
-| [现有数据首批清洗提示词](prompts/FIRST_BATCH_DATA_PROCESSING.zh-CN.md) | 实际处理20,000条分层原始样本，分别测量正文保留与各用途正式可用量；[配置](configs/data-first-batch.json)当前未执行 |
-| [全部数据现状评估](docs/research/2026-10-07-project-data-assessment.md) | 当前数量、正式指标差距、稳定审计证据和修复优先级 |
+| [全量清洗与统一格式提示词](prompts/FULL_DATA_CLEANING_AND_UNIFICATION.zh-CN.md) | 修复首批问题，规范全部现有数据并分别导出检索、训练和R4视图；[计划配置](configs/data-full-unification.json)，全量尚未执行 |
+| [当前数据与全量格式复核](docs/research/2026-10-08-data-unification-readiness.md) | 当前总量、首批候选10,170个不同正文chunk、ID/权限问题及实际要求差距 |
+| [现有数据首批清洗提示词](prompts/FIRST_BATCH_DATA_PROCESSING.zh-CN.md) | 首批已处理20,000行，结果须结合最新独立审计；[原计划配置](configs/data-first-batch.json)的状态不代替运行清单 |
+| [2026-10-07全部数据评估](docs/research/2026-10-07-project-data-assessment.md) | 保留历史数量、指标差距与稳定审计证据 |
 | [CLAUDE.md](CLAUDE.md) 与 [AGENTS.md](AGENTS.md) | Claude与Codex的仓库协作规则；采用标准大写文件名 |
 | [课题要求](docs/requirements.md) | 原文指标、定义、验收映射和歧义 |
 | [技术架构](docs/architecture.md) | 组件候选、数据特征对应方法、实验矩阵、两年计划与预算草案 |

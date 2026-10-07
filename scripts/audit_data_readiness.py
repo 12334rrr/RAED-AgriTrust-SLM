@@ -52,14 +52,14 @@ def file_info(path: Path) -> dict:
                                     (after.st_size, after.st_mtime_ns)}
 
 
-def audit_ledgers() -> dict:
+def audit_ledgers(as_of: str = "2026-10-07") -> dict:
     unique: dict[str, list[dict]] = defaultdict(list)
     files = []
     for path in sorted((ROOT / "data/manifests").glob("sources*.json")):
         if ".example." in path.name:
             continue
         payload = json.loads(path.read_text(encoding="utf-8"))
-        issues = validate_ledger(payload, as_of="2026-10-07")
+        issues = validate_ledger(payload, as_of=as_of)
         records = payload.get("records", [])
         files.append({"path": path.relative_to(ROOT).as_posix(), "records": len(records),
                       "errors": sum(i.severity == "error" for i in issues)})
@@ -123,6 +123,8 @@ def audit_eval(rows: list[dict], support: dict[str, dict], kb_refs: dict[str, di
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--as-of", default="2026-10-07",
+                        help="Audit date YYYY-MM-DD; default preserves the original audit date.")
     args = parser.parse_args()
     watched = [ROOT / "data/kb/knowledge_base.jsonl", ROOT / "data/kb/build_stats.json",
                ROOT / "data/kb/bm25-index.pkl", ROOT / "data/eval/evaluation_set.jsonl",
@@ -191,7 +193,7 @@ def main() -> int:
                 kb_refs[row_id] = row
     stats_path = ROOT / "data/kb/build_stats.json"
     saved = json.loads(stats_path.read_text(encoding="utf-8")) if stats_path.exists() else {}
-    ledgers = audit_ledgers()
+    ledgers = audit_ledgers(args.as_of)
     corpus = {"rows": count, "target_min": 1_000_000, "row_gap": max(0, 1_000_000 - count),
               "saved_build_stats_rows": saved.get("total_chunks"),
               "saved_build_stats_matches_current_file": saved.get("total_chunks") == count,
@@ -260,7 +262,7 @@ def main() -> int:
     inventory = [file_info(p) for p in watched]
     stable = all(p.exists() and (p.stat().st_size, p.stat().st_mtime_ns) == sig
                  for p, sig in before.items())
-    report = {"schema_version": "1.0", "as_of": "2026-10-07", "scope": "local_read_only_audit",
+    report = {"schema_version": "1.0", "as_of": args.as_of, "scope": "local_read_only_audit",
               "input_files_stable_during_audit": stable, "input_files": inventory,
               "ledgers": ledgers, "knowledge_base": corpus, "evaluation": evaluation,
               "mxode_raw_schema_and_mapping": raw_schema,
