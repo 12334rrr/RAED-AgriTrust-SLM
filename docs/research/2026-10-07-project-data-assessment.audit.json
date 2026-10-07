@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-10-07",
+  "scope": "local_read_only_audit",
+  "input_files_stable_during_audit": false,
+  "input_files": [
+    {
+      "path": "data/kb/knowledge_base.jsonl",
+      "exists": true,
+      "bytes": 1809406096,
+      "mtime_ns": 1791374201629283700,
+      "sha256": "81acc0cf455fc9281759823569e44f4a78748bc51af423c00bcb42763364ff26",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/kb/build_stats.json",
+      "exists": true,
+      "bytes": 394,
+      "mtime_ns": 1791374201638924000,
+      "sha256": "123505c2a958a11d232571551a0ea7e5daf591dee5e8f1f5d34ffc9a6ed09653",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/kb/bm25-index.pkl",
+      "exists": true,
+      "bytes": 105475820,
+      "mtime_ns": 1791382140654921600,
+      "sha256": "c2f2221176db102c491e8aba4d70875faf4b2d6a252b35dcb6388adecbdcb812",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/eval/evaluation_set.jsonl",
+      "exists": true,
+      "bytes": 300503,
+      "mtime_ns": 1791372564563866000,
+      "sha256": "5b9b1dfe6ac801b76e715961a43564f70d78aa1e973ea62b3f4068adedd7d271",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/eval/eval_support.jsonl",
+      "exists": true,
+      "bytes": 169176,
+      "mtime_ns": 1791372564571887600,
+      "sha256": "9a4530d6598ce1feaf279b8c32af1daeda1340058813b76dcb9eea48944cc11d",
+      "stable_while_hashing": true
+    }
+  ],
+  "ledgers": {
+    "files": [
+      {
+        "path": "data/manifests/sources.benchmarks-2026-10-06.json",
+        "records": 9,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.datasets-2026-10-06.json",
+        "records": 11,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r2.json",
+        "records": 12,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r3.json",
+        "records": 17,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r3b.json",
+        "records": 12,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06-r3c.json",
+        "records": 10,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-06.json",
+        "records": 68,
+        "errors": 0
+      },
+      {
+        "path": "data/manifests/sources.discovered-2026-10-07-agris.json",
+        "records": 1,
+        "errors": 0
+      }
+    ],
+    "unique_source_ids": 137,
+    "unique_status_sets": {
+      "quarantine": 137
+    },
+    "approved_by_purpose": {
+      "download": 0,
+      "index": 0,
+      "train": 0,
+      "distill": 0,
+      "redistribute": 0,
+      "external_teacher": 0
+    },
+    "missing_permission_evidence": 136
+  },
+  "knowledge_base": {
+    "rows": 1467234,
+    "target_min": 1000000,
+    "row_gap": 0,
+    "saved_build_stats_rows": 1467234,
+    "saved_build_stats_matches_current_file": true,
+    "by_source": {
+      "crawl:gd.eppo.int": 1,
+      "crawl:ipm.ucanr.edu": 76,
+      "crawl:nynct.sc.gov.cn": 57,
+      "crawl:nynct.shanxi.gov.cn": 668,
+      "crawl:sitem.herts.ac.uk": 131,
+      "crawl:www.epa.gov": 1,
+      "crawl:www.natesc.org.cn": 3,
+      "crawl:agri.jl.gov.cn": 1132,
+      "crawl:agrilifeextension.tamu.edu": 1,
+      "crawl:extension.usu.edu": 7,
+      "crawl:nync.hebei.gov.cn": 880,
+      "crawl:nync.jiangxi.gov.cn": 19,
+      "crawl:nync.ln.gov.cn": 1194,
+      "crawl:nync.tj.gov.cn": 148,
+      "crawl:nynct.guizhou.gov.cn": 1626,
+      "crawl:ohioline.osu.edu": 1,
+      "crawl:www.moa.gov.cn": 59,
+      "crawl:agri.hunan.gov.cn": 452,
+      "crawl:dara.gd.gov.cn": 1397,
+      "crawl:nmt.nmg.gov.cn": 1362,
+      "crawl:nyncj.beijing.gov.cn": 1038,
+      "crawl:nynct.henan.gov.cn": 107,
+      "crawl:nynct.hlj.gov.cn": 1199,
+      "crawl:nynct.jiangsu.gov.cn": 621,
+      "crawl:nynct.nx.gov.cn": 772,
+      "crawl:nynct.qinghai.gov.cn": 970,
+      "crawl:nynct.shaanxi.gov.cn": 1340,
+      "crawl:nynct.xinjiang.gov.cn": 1931,
+      "crawl:nynct.zj.gov.cn": 20,
+      "crawl:www.agri.cn": 30,
+      "crawl:www.aqsc.agri.cn": 20,
+      "crawl:www.caas.cn": 96,
+      "crawl:www.chinariceinfo.com": 160,
+      "crawl:www.gdaas.cn": 877,
+      "crawl:www.hnagri.org.cn": 765,
+      "crawl:www.jaas.ac.cn": 215,
+      "crawl:www.ricedata.cn": 76,
+      "crawl:www.saas.ac.cn": 250,
+      "crawl:www.zaas.ac.cn": 1,
+      "crawl:amr.sz.gov.cn": 635,
+      "crawl:fgs.moa.gov.cn": 175,
+      "crawl:kjs.moa.gov.cn": 256,
+      "crawl:njhs.moa.gov.cn": 262,
+      "crawl:nync.shandong.gov.cn": 318,
+      "crawl:nyncj.wuhan.gov.cn": 542,
+      "crawl:nynct.fujian.gov.cn": 322,
+      "crawl:nyncw.cq.gov.cn": 668,
+      "crawl:nyncw.sh.gov.cn": 975,
+      "crawl:nyt.hubei.gov.cn": 119,
+      "crawl:policy.mofcom.gov.cn": 860,
+      "crawl:sj.qq.com": 21,
+      "crawl:stb.mae.edu.cn": 306,
+      "crawl:tljq.gov.cn": 409,
+      "crawl:www.tljq.gov.cn": 13,
+      "crawl:www.agricoop.cn": 705,
+      "crawl:www.agritech.org.cn": 52,
+      "dataset:AgriEval": 2054,
+      "dataset:LIVED": 194,
+      "dataset:Mxode-Chinese-QA-AFAF": 253039,
+      "dataset:FAO-AGRIS-ODS": 1185606
+    },
+    "by_license": {
+      "quarantine-unreviewed": 26341,
+      "custom-noncommercial-revocable": 2054,
+      "no-license-unknown": 194,
+      "cc-by-sa-4.0-card-provenance-undocumented": 253039,
+      "cc-by-4.0": 1185606
+    },
+    "by_language": {
+      "en": 1438903,
+      "zh": 28331
+    },
+    "by_domain": {
+      "综合": 1402914,
+      "植保": 3467,
+      "畜牧": 21644,
+      "水产": 10463,
+      "农机": 757,
+      "作物": 21981,
+      "农药": 6008
+    },
+    "pesticide_dose_flag_rows": 382,
+    "empty_text": 0,
+    "under_10_chars": 0,
+    "duplicate_ids": 0,
+    "exact_duplicate_rows": 0,
+    "normalized_duplicate_rows": 0,
+    "alphanumeric_runs_ge_12_flag_rows": 1200337,
+    "qa_rows_with_empty_answers": 0,
+    "mxode_rows_with_opaque_identifier_questions": 253039,
+    "missing_provenance_fields": {
+      "source_id": 1467234,
+      "source_family": 1467234,
+      "doc_id": 1467234,
+      "source_hash": 1467234,
+      "row_sha256": 1467234,
+      "split": 1467234
+    },
+    "approved_traceable_r1_chunks": 0,
+    "formal_count_note": "No source approval or row-to-source evidence can be inferred from a license string."
+  },
+  "evaluation": {
+    "rows": 500,
+    "by_type": {
+      "safety": 100,
+      "knowledge": 200,
+      "factual": 100,
+      "citation": 100
+    },
+    "unique_questions": 497,
+    "duplicate_question_rows": 3,
+    "single_letter_gold_answers": 0,
+    "letter_gold_without_options": 0,
+    "null_or_empty_hallucination_answers": 200,
+    "missing_contract_fields": {
+      "item_id": 500,
+      "question": 500,
+      "context": 500,
+      "labels": 500,
+      "expert_basis": 500,
+      "expert_basis_source": 500,
+      "answerable": 500,
+      "answerable_source": 500,
+      "source_family": 500,
+      "split": 500,
+      "gold_evidence": 500,
+      "gold_answer": 500,
+      "gold_answer_points": 500,
+      "row_sha256": 500
+    },
+    "r4_loader_check": {
+      "passed": false,
+      "error": "evaluation_set.jsonl:1 缺少必填字段 'item_id'。"
+    },
+    "expert_verified_with_reviewer": 0,
+    "safety_rows_with_pesticide_case": 0,
+    "gold_positive_ids_resolvable": 500,
+    "gold_positive_ids_missing": 0,
+    "positives_are_question_answer_support": 400,
+    "citation_rows": 100,
+    "citation_answer_matches_current_positive_text": 0,
+    "eval_questions_found_in_kb_qa_rows": 98,
+    "note": "Presence, labels and keyword matches do not establish expert correctness or independence."
+  },
+  "mxode_raw_schema_and_mapping": {
+    "path": "data/raw/external/mxode-chinese-qa-afaf.parquet",
+    "exists": true,
+    "checked": true,
+    "raw_rows": 927864,
+    "columns": [
+      "id",
+      "prompt",
+      "response"
+    ],
+    "mapping_sample_rows_checked": 20,
+    "question_equals_id_and_answer_equals_prompt": 20,
+    "correct_qa_columns": [
+      "prompt",
+      "response"
+    ],
+    "file": {
+      "path": "data/raw/external/mxode-chinese-qa-afaf.parquet",
+      "exists": true,
+      "bytes": 172426479,
+      "mtime_ns": 1791346814692441100,
+      "sha256": "676f0f3e44ae029476ff2b9055f6151d2a2b945b7908cbbbc21357fa4389061d",
+      "stable_while_hashing": true
+    }
+  },
+  "generated_questions": {
+    "rows": 100,
+    "by_source_family": {
+      "agrieval-derived": 100
+    },
+    "expert_verified_rows": 0,
+    "three_filter_verdicts_present": 0,
+    "formal_r3_samples_demonstrated": 0,
+    "note": "Derived benchmark questions are not accepted grounded training samples."
+  },
+  "candidate_generation_artifacts": [
+    {
+      "path": "data/interim/generated-questions-summary.json",
+      "exists": true,
+      "bytes": 399,
+      "mtime_ns": 1791253944055797300,
+      "sha256": "a7fda25f69796e785dae64764fd22886a03229ac684a26681193d407eb81e7b6",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/interim/generated-questions.jsonl",
+      "exists": true,
+      "bytes": 133424,
+      "mtime_ns": 1791253944054562500,
+      "sha256": "ce40d3f842254617151663983322f291a6a94541ec38e04358412c988870fd39",
+      "stable_while_hashing": true
+    },
+    {
+      "path": "data/interim/generated-test3.jsonl",
+      "exists": true,
+      "bytes": 3508,
+      "mtime_ns": 1791252850924820400,
+      "sha256": "ee768c8f0070ef3a80e2a935716c7589abbdbdd1bd21b3c3dd10c607f58c482a",
+      "stable_while_hashing": true
+    }
+  ],
+  "conclusion": "not_ready_for_topic_acceptance",
+  "limitations": [
+    "No agronomy expert review or semantic truth certification performed.",
+    "No API or paid generation performed; no pickle executed.",
+    "No independent real-data Hit@5 or grounding-rate measurement established."
+  ]
+}

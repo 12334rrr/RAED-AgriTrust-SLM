@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "checked_at_china": "2026-10-07T22:20:29.305121+08:00",
+  "head": "ff7847763c432ce638034d91195b2202a01b0e37",
+  "files": [
+    {
+      "path": "data/kb/knowledge_base.jsonl",
+      "nonblank_rows": 1467234,
+      "stable": true,
+      "bytes": 1809406096,
+      "sha256": "81acc0cf455fc9281759823569e44f4a78748bc51af423c00bcb42763364ff26"
+    },
+    {
+      "path": "data/eval/evaluation_set.jsonl",
+      "nonblank_rows": 500,
+      "stable": true,
+      "bytes": 300503,
+      "sha256": "5b9b1dfe6ac801b76e715961a43564f70d78aa1e973ea62b3f4068adedd7d271"
+    },
+    {
+      "path": "data/eval/eval_support.jsonl",
+      "nonblank_rows": 400,
+      "stable": true,
+      "bytes": 169176,
+      "sha256": "9a4530d6598ce1feaf279b8c32af1daeda1340058813b76dcb9eea48944cc11d"
+    },
+    {
+      "path": "data/interim/official-qa-pool.jsonl",
+      "nonblank_rows": 24325,
+      "stable": true,
+      "bytes": 18492465,
+      "sha256": "1a2247928f8c413a1ace15160f5ab0cbab15eebfdf1a8f5621418c559571bf2b"
+    },
+    {
+      "path": "data/interim/generated-questions.jsonl",
+      "nonblank_rows": 100,
+      "stable": true,
+      "bytes": 133424,
+      "sha256": "ce40d3f842254617151663983322f291a6a94541ec38e04358412c988870fd39"
+    },
+    {
+      "path": "data/interim/generated-test3.jsonl",
+      "nonblank_rows": 3,
+      "stable": true,
+      "bytes": 3508,
+      "sha256": "ee768c8f0070ef3a80e2a935716c7589abbdbdd1bd21b3c3dd10c607f58c482a"
+    }
+  ],
+  "raw_mxode": {
+    "rows": 927864,
+    "columns": [
+      "id",
+      "prompt",
+      "response"
+    ]
+  },
+  "raw_agris": {
+    "xml_file_count": 1242,
+    "total_bytes": 10253935430
+  },
+  "unique_registered_sources": 137,
+  "rights_approved_by_purpose": {
+    "download": 0,
+    "index": 0,
+    "train": 0,
+    "distill": 0,
+    "redistribute": 0,
+    "external_teacher": 0
+  },
+  "formal_r1_count_demonstrated": 0,
+  "formal_r3_count_demonstrated": 0,
+  "r4_contract_passed": false,
+  "corpus_count_matches_full_audit": true,
+  "notes": [
+    "Nonblank row counts independently cross-check the earlier full JSON parsing audit.",
+    "Counts across raw/interim/kb/eval/generated stages are not additive.",
+    "No API, embedding or teacher calls; no raw content exported."
+  ]
+}
