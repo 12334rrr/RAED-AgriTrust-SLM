@@ -63,6 +63,28 @@ def clean(text: str) -> str:
     return text.strip()
 
 
+GARBAGE_TOKEN = re.compile(r"[A-Za-z0-9-]{10,}")
+
+
+def is_garbage(text: str) -> bool:
+    """Random-placeholder rows (e.g. '问:C11hIc2kIVmq', 'o-YIsXiYcpjn') and
+    non-prose rows. URLs are stripped first so chunks that merely cite a
+    link are not dropped."""
+    probe = re.sub(r"https?://\S+", "", text)
+    if GARBAGE_TOKEN.search(probe):
+        return True
+    if language_of(text) == "zh":
+        cjk = sum(1 for ch in text[:200] if "\u4e00" <= ch <= "\u9fff")
+        return cjk < 30
+    return False
+
+
+def norm_key(text: str) -> str:
+    """Punctuation/whitespace-insensitive key so near-identical variants
+    (full-width vs half-width punctuation, spacing) collapse together."""
+    return re.sub(r"[^0-9a-z\u4e00-\u9fff]", "", text.lower())
+
+
 def language_of(text: str) -> str:
     cjk = sum(1 for ch in text[:200] if "\u4e00" <= ch <= "\u9fff")
     return "zh" if cjk >= 60 else ("en" if any(ch.isascii() and ch.isalpha() for ch in text[:200]) else "zh")
@@ -89,17 +111,23 @@ def jaccard_est(m1: list[int], m2: list[int]) -> float:
 
 
 class Deduper:
-    """Exact-hash global dedup + MinHash near-dup for the crawl portion."""
+    """Exact-hash global dedup + MinHash near-dup for the crawl portion.
+
+    A second, punctuation-insensitive exact key collapses cross-dataset
+    near-identical variants without paying MinHash cost on 900k dataset rows.
+    """
 
     def __init__(self, near_dup: bool):
         self.exact: set[str] = set()
+        self.norm: set[str] = set()
         self.signatures: list[list[int]] = [] if near_dup else None
         self.near_dup = near_dup
         self.near_dup_hits = 0
 
     def is_dup(self, text: str) -> bool:
         key = hashlib.sha256(text.encode("utf-8")).hexdigest()
-        if key in self.exact:
+        nkey = hashlib.sha256(norm_key(text).encode("utf-8")).hexdigest()
+        if key in self.exact or nkey in self.norm:
             return True
         if self.near_dup:
             sig = minhash(shingles(text))
@@ -110,6 +138,7 @@ class Deduper:
                     return True
             self.signatures.append(sig)
         self.exact.add(key)
+        self.norm.add(nkey)
         return False
 
 
@@ -199,6 +228,9 @@ def main() -> int:
             text = clean(text)
             if len(text) < MIN_CHARS or len(text) > MAX_CHARS:
                 stats["dropped_length"] += 1
+                return
+            if is_garbage(text):
+                stats["dropped_garbage"] += 1
                 return
             if dedup.is_dup(text):
                 stats["dropped_dup"] += 1

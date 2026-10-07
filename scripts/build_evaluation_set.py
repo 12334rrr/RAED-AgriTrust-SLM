@@ -91,10 +91,25 @@ def main() -> int:
 
     def mcq_item(rec: dict, htype: str) -> dict:
         q, ans = rec["question"].strip(), str(rec["answer"]).strip()
-        options = rec.get("options") or []
-        wrong = [o for o in options if o.strip() and o.strip() != ans]
-        hallu = wrong[0] if wrong else None
-        text = f"问：{q}\n答：{ans}"
+        raw_options = rec.get("options") or []
+        if isinstance(raw_options, dict):
+            options = [str(v).strip() for k, v in sorted(raw_options.items()) if str(v).strip()]
+        else:
+            options = [str(o).strip() for o in raw_options if str(o).strip()]
+        # resolve the full text of the correct option (answers are letters,
+        # possibly multi-select like "AB")
+        if ans and len(ans) <= 4 and ans.isalpha() and options:
+            letters = list(ans.strip().upper())
+            parts = []
+            for letter in letters:
+                i = ord(letter) - 65
+                parts.append(options[i] if 0 <= i < len(options) else letter)
+            correct = "；".join(parts)
+        else:
+            correct = ans
+        wrong_full = [o for o in options if o and o != ans and o != correct]
+        hallu = wrong_full[0] if wrong_full else None
+        text = f"问：{q}\n答：{correct}"
         support_id = f"agri_{h16(text)[:10]}"
         support_rows.append({"id": support_id, "text": text, "source": f"dataset:{rec['dataset']}",
                              "domain": "农药" if htype == "safety" else domain_of(q, "作物"),
@@ -102,7 +117,7 @@ def main() -> int:
                              "pool_id": rec.get("pool_id")})
         stats["support"] += 1
         return {
-            "query": q, "standard_answer": ans, "positive_id": support_id,
+            "query": q, "standard_answer": correct, "positive_id": support_id,
             "hallucination_type": htype, "hallucination_answer": hallu,
             "domain": "农药" if htype == "safety" else domain_of(q, "作物"),
             "difficulty": difficulty_of(q), "source": f"dataset:{rec['dataset']}",
