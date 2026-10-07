@@ -63,15 +63,19 @@ def clean(text: str) -> str:
     return text.strip()
 
 
-GARBAGE_TOKEN = re.compile(r"[A-Za-z0-9-]{10,}")
+# Random-placeholder tokens (Mxode rows like "问:C11hIc2kIVmq", "k9ZOoj43PQ-p")
+# mix letters AND digits inside one 8+ char run. Ordinary English words
+# ("agricultural", "Assessment") contain no digits and must NOT be dropped —
+# the previous length-only regex [A-Za-z0-9-]{10,} deleted 2.8M legitimate
+# AGRIS records (audit: scripts/audit_garbage_filter.py).
+PLACEHOLDER_TOKEN = re.compile(r"\b(?=[A-Za-z0-9-]{8,}\b)(?=[A-Za-z-]*\d)[A-Za-z0-9-]+\b")
 
 
 def is_garbage(text: str) -> bool:
-    """Random-placeholder rows (e.g. '问:C11hIc2kIVmq', 'o-YIsXiYcpjn') and
-    non-prose rows. URLs are stripped first so chunks that merely cite a
-    link are not dropped."""
+    """Random-placeholder rows and non-prose rows. URLs are stripped first so
+    chunks that merely cite a link are not dropped."""
     probe = re.sub(r"https?://\S+", "", text)
-    if GARBAGE_TOKEN.search(probe):
+    if PLACEHOLDER_TOKEN.search(probe):
         return True
     if language_of(text) == "zh":
         cjk = sum(1 for ch in text[:200] if "\u4e00" <= ch <= "\u9fff")
@@ -214,9 +218,10 @@ def iter_records():
                 title = re.sub(r"<[^>]+>", " ", title_re.search(body).group(1)) if title_re.search(body) else ""
                 desc_m = desc_re.search(body)
                 desc = re.sub(r"<[^>]+>", " ", desc_m.group(1)) if desc_m else ""
-                text = f"{title.strip()}. {desc.strip()}".strip()
-                if not title.strip():
+                # title-only bibliographic stubs are not knowledge units
+                if not title.strip() or len(desc.strip()) < 40:
                     continue
+                text = f"{title.strip()}. {desc.strip()}".strip()
                 yield text, "dataset:FAO-AGRIS-ODS", "cc-by-4.0", {"agris_id": rid}
             n_files += 1
         print(f"agris ods files parsed: {n_files}", file=sys.stderr)
@@ -246,9 +251,14 @@ def main() -> int:
         def emit(text: str, source: str, license_: str, extra: dict) -> None:
             nonlocal idx
             text = clean(text)
-            if len(text) < MIN_CHARS or len(text) > MAX_CHARS:
+            if len(text) < MIN_CHARS:
                 stats["dropped_length"] += 1
                 return
+            if len(text) > MAX_CHARS:
+                # truncate instead of dropping: long abstracts are legitimate
+                # knowledge, the 2000-char bound is a chunk-size guard
+                text = text[:MAX_CHARS]
+                stats["truncated_long"] += 1
             if is_garbage(text):
                 stats["dropped_garbage"] += 1
                 return

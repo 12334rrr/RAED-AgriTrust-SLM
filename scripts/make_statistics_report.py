@@ -31,15 +31,16 @@ def main() -> int:
     by_license: Counter = Counter()
     dose_total = 0
     if KB.exists():
-        for line in KB.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            kb_total += 1
-            by_source[row["source"].split(":")[0]] += 1
-            by_domain[row["domain"]] += 1
-            by_license[row["license"]] += 1
-            dose_total += 1 if row.get("is_pesticide_dose") else 0
+        with KB.open("r", encoding="utf-8") as handle:  # stream: file is multi-GB
+            for line in handle:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                kb_total += 1
+                by_source[row["source"].split(":")[0]] += 1
+                by_domain[row["domain"]] += 1
+                by_license[row["license"]] += 1
+                dose_total += 1 if row.get("is_pesticide_dose") else 0
 
     eval_total = 0
     by_type: Counter = Counter()
