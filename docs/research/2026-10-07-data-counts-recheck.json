@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "checked_at_china": "2026-10-07T14:59:28.731085+08:00",
+  "counts": [
+    {
+      "path": "data/kb/knowledge_base.jsonl",
+      "valid_json_rows": 138073,
+      "invalid_json_rows": 0,
+      "bytes": 58779529,
+      "stable": true,
+      "sha256": "9c3be122884696ce0ba4fdec4e16d67e6eb4ae90649aaf5b0d05119619147188"
+    },
+    {
+      "path": "data/eval/evaluation_set.jsonl",
+      "valid_json_rows": 500,
+      "invalid_json_rows": 0,
+      "bytes": 283436,
+      "stable": true,
+      "sha256": "cf10dbfda7a7325b453e3297477bbae56c670835e990cf81eeb589d5218358a0"
+    },
+    {
+      "path": "data/eval/eval_support.jsonl",
+      "valid_json_rows": 400,
+      "invalid_json_rows": 0,
+      "bytes": 169176,
+      "stable": true,
+      "sha256": "9a4530d6598ce1feaf279b8c32af1daeda1340058813b76dcb9eea48944cc11d"
+    },
+    {
+      "path": "data/interim/official-qa-pool.jsonl",
+      "valid_json_rows": 24325,
+      "invalid_json_rows": 0,
+      "bytes": 18492465,
+      "stable": true,
+      "sha256": "1a2247928f8c413a1ace15160f5ab0cbab15eebfdf1a8f5621418c559571bf2b"
+    },
+    {
+      "path": "data/interim/generated-questions.jsonl",
+      "valid_json_rows": 100,
+      "invalid_json_rows": 0,
+      "bytes": 133424,
+      "stable": true,
+      "sha256": "ce40d3f842254617151663983322f291a6a94541ec38e04358412c988870fd39"
+    },
+    {
+      "path": "data/interim/generated-test3.jsonl",
+      "valid_json_rows": 3,
+      "invalid_json_rows": 0,
+      "bytes": 3508,
+      "stable": true,
+      "sha256": "ee768c8f0070ef3a80e2a935716c7589abbdbdd1bd21b3c3dd10c607f58c482a"
+    }
+  ],
+  "build_stats_rows": 138073,
+  "build_complete": true,
+  "raw_mxode_rows": 927864,
+  "accepted_r3_training_samples_demonstrated": 0,
+  "approved_sources": {
+    "download": 0,
+    "index": 0,
+    "train": 0,
+    "distill": 0,
+    "redistribute": 0,
+    "external_teacher": 0
+  },
+  "r4_contract_passed": false,
+  "note": "Different pipeline stages overlap by derivation; do not sum counts."
+}
