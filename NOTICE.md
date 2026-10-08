@@ -9,3 +9,5 @@
 对外分发前生成包含传递依赖的 SBOM，随包保留适用许可证及归属声明。不存在“私有仓库即免除许可证义务”的例外。无许可证或授权不明的代码、数据和权重不得默认为可商用。
 
 全量数据管线复用本机安装的 Apache Arrow / pyarrow 21.0.0，采用其公开 `ParquetFile.iter_batches` API；没有复制库源码、安装新包或将二进制分发进 Git。若后续分发运行时，应随包保留该版本 LICENSE、NOTICE 和附带第三方声明。训练适配器只采用 TRL 0.23.1 的公开 messages 数据格式，没有复制训练代码或安装/执行 TRL。对应版本与官方来源登记在 dependencies.csv。
+
+本地数据看板包含未修改的 Apache ECharts 6.1.0 浏览器 bundle，上游提交 `c5a48f5f97d23e5379720870b8444cd05b50ffb4`。文件位于 `src/raed_agritrust/dashboard/static/vendor/`，随附上游 `LICENSE.echarts.txt`、`NOTICE.echarts.txt` 与嵌入 d3 代码所需的 `LICENSE.d3.txt`。精确下载地址、npm 包 SHA-512 完整性值与各文件 SHA-256 见该目录 `provenance.json`。仅使用本地静态资源，没有运行时 CDN 或外部数据发送。

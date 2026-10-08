@@ -1,0 +1,259 @@
+{
+  "client_date": "2026-10-09",
+  "run_id": "full-20261008-v3",
+  "passed": true,
+  "python_tests": {
+    "passed": 370,
+    "elapsed_seconds": 5.179,
+    "log": "outputs/data-dashboard/unittest-dashboard.log"
+  },
+  "chart_models": {
+    "passed": true,
+    "chart_count": 41,
+    "presentation_forms": [
+      "分组柱状图",
+      "环形图",
+      "桑基图",
+      "矩形树图",
+      "旭日图",
+      "百分比堆叠条形图",
+      "帕累托图",
+      "气泡散点图",
+      "平行坐标图",
+      "热力图",
+      "雷达图",
+      "关系网络图",
+      "区间柱状图",
+      "面积折线图",
+      "横向条形图",
+      "百分比条形图",
+      "南丁格尔玫瑰图",
+      "瀑布图",
+      "棒棒糖图",
+      "漏斗图",
+      "仪表盘",
+      "对数区间柱状图",
+      "箱线图",
+      "时间折线图",
+      "时间面积图",
+      "阶梯时间图",
+      "极坐标柱状图",
+      "树状图",
+      "甘特时间轴"
+    ],
+    "render_count": 820,
+    "widths": [
+      360,
+      760
+    ],
+    "source_scopes": 10,
+    "assertions": [
+      "canonical_state_conservation",
+      "per_source_input_flow_conservation",
+      "global_only_statistics_invariant",
+      "formal_gauges_use_qualified_counts",
+      "finite_svg_coordinates"
+    ],
+    "scope": "offline_ECharts_SVG_models_not_browser_UI_validation"
+  },
+  "live_api": {
+    "passed": true,
+    "checked_at_utc": "2026-10-08T18:00:27.936144+00:00",
+    "run_id": "full-20261008-v3",
+    "requests": [
+      {
+        "route": "/api/info",
+        "filter_source": null,
+        "bytes": 100,
+        "seconds": 0.1618
+      },
+      {
+        "route": "/api/summary",
+        "filter_source": null,
+        "bytes": 222883,
+        "seconds": 0.087
+      },
+      {
+        "route": "/api/records",
+        "filter_source": null,
+        "bytes": 560,
+        "seconds": 0.0197
+      },
+      {
+        "route": "/api/records",
+        "filter_source": null,
+        "bytes": 558,
+        "seconds": 0.0148
+      },
+      {
+        "route": "/api/records",
+        "filter_source": null,
+        "bytes": 558,
+        "seconds": 0.0324
+      },
+      {
+        "route": "/api/records",
+        "filter_source": "Mxode",
+        "bytes": 21955,
+        "seconds": 0.0074
+      },
+      {
+        "route": "/api/records",
+        "filter_source": "Mxode",
+        "bytes": 22382,
+        "seconds": 0.0055
+      },
+      {
+        "route": "/api/record",
+        "filter_source": null,
+        "bytes": 4843,
+        "seconds": 0.0046
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 2339,
+        "seconds": 0.2565
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 1756,
+        "seconds": 0.0275
+      },
+      {
+        "route": "/api/raw-files",
+        "filter_source": "AgriEval",
+        "bytes": 1166,
+        "seconds": 0.0255
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 2350,
+        "seconds": 0.0155
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 2192,
+        "seconds": 0.0027
+      },
+      {
+        "route": "/api/raw-files",
+        "filter_source": "AGRIS-ODS",
+        "bytes": 1027,
+        "seconds": 0.0032
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 28470,
+        "seconds": 0.0266
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 27454,
+        "seconds": 0.0316
+      },
+      {
+        "route": "/api/raw-files",
+        "filter_source": "CrawledWeb",
+        "bytes": 1002,
+        "seconds": 0.0048
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 5298,
+        "seconds": 0.0254
+      },
+      {
+        "route": "/api/raw-files",
+        "filter_source": "KrishokChat",
+        "bytes": 1066,
+        "seconds": 0.0048
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 29617,
+        "seconds": 0.0035
+      },
+      {
+        "route": "/api/raw-page",
+        "filter_source": null,
+        "bytes": 31405,
+        "seconds": 0.0073
+      },
+      {
+        "route": "/api/samples",
+        "filter_source": null,
+        "bytes": 18495,
+        "seconds": 0.0175
+      },
+      {
+        "route": "/api/preview",
+        "filter_source": null,
+        "bytes": 471,
+        "seconds": 0.0026
+      },
+      {
+        "route": "/api/raw-files",
+        "filter_source": null,
+        "bytes": 1102,
+        "seconds": 0.0263
+      }
+    ],
+    "original_formats_verified": [
+      "JSON",
+      "JSONL",
+      "Parquet",
+      "XML",
+      "HTML"
+    ],
+    "checks": {
+      "canonical_page_no_overlap": true,
+      "raw_pages_no_overlap": true,
+      "deep_parquet_last_page": true,
+      "canonical_origin_id_matches_original": true,
+      "benchmark_and_risk_counts_match_audit": true,
+      "raw_file_count_matches_manifest": true,
+      "empty_formal_exit_remains_empty": true,
+      "frozen_processing_files_unchanged": true,
+      "original_state_size_mtime_unchanged": true
+    },
+    "sample_count": 3,
+    "counts": {
+      "benchmark_or_eval_records": 50086,
+      "candidate_unique_chunks": 1487662,
+      "canonical_unique_records": 5337025,
+      "expert_verified": 0,
+      "formal_index_chunks": 0,
+      "formal_ordinary_qa_train": 0,
+      "formal_r3_samples": 0,
+      "formal_r4_items": 0,
+      "teacher_calls": 0
+    },
+    "snapshot_manifest_sha256": "fb6f31dad82cf0d8dd1af9a4d8e3580f7bfc61b4bdbb86af34c5cec346d01fe9",
+    "scope": "live_loopback_API_and_metadata_checks_not_full_file_rehash_or_browser_UI"
+  },
+  "vendor_integrity_verified": true,
+  "catalog": {
+    "records": 5337025,
+    "bytes": 1555562496,
+    "scope": "local_scalar_metadata_cache_not_corpus"
+  },
+  "browser_ui": {
+    "automated_preview": "blocked_admin_policy_check_unavailable",
+    "new_ui_screen_validation": "not_completed",
+    "user_baseline_confirmation": "initial_dashboard_displayed_normally_before_refinements"
+  },
+  "limitations": [
+    "No full-file rehash this turn; current source size/mtime and frozen processing code hashes checked.",
+    "SVG rendering is not browser interaction or layout validation.",
+    "Candidate exports do not meet formal project acceptance; qualified R1/R3/R4 remain zero.",
+    "Raw JSON preview clips long fields and converts Parquet/XML/HTML explicitly."
+  ]
+}

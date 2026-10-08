@@ -39,6 +39,10 @@
 
 ## 本地运行
 
+### 数据可视化与原始 JSON 分页
+
+在项目根目录运行 `.\scripts\start_data_dashboard.ps1`，打开 `http://127.0.0.1:8765`。本机看板提供 41 张图、29 种图形表现、首页真实示例、规范 JSON 与原始 JSON 分页、出处定位和 R1–R7 达标情况；不加载整份大文件。原始 JSON / JSONL 保留字段，Parquet / XML / HTML 标注转换视图。正式合格出口仍为 0。启动、停止、字段截断和统计口径见[看板说明](docs/data/dashboard.zh-CN.md)，实测与局限见[验证报告](docs/research/2026-10-09-data-dashboard-validation.json)。
+
 无需GPU、外部API或运行依赖；Python 3.11–3.13均为支持范围。本轮本机实测Python 3.13.9。PowerShell在项目根目录执行：
 
 ```powershell

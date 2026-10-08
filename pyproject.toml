@@ -14,3 +14,6 @@ raed = "raed_agritrust.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"raed_agritrust.dashboard" = ["static/*.html", "static/*.css", "static/*.js", "static/*.mjs", "static/vendor/*"]
