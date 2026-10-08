@@ -75,6 +75,11 @@ python -m raed_agritrust.cli retrieval-eval `
 ```powershell
 $env:PYTHONPATH = 'src'
 $env:PYTHONIOENCODING = 'utf-8'
+# 全局排序会产生大型临时文件；放在空间充足且受控的项目磁盘
+$env:TEMP = Join-Path (Get-Location).Path 'outputs/sqlite-temp'
+New-Item -ItemType Directory -Path $env:TEMP -Force | Out-Null
+$env:TMP = $env:TEMP
+$env:SQLITE_TMPDIR = $env:TEMP
 & 'G:/Languages/Anaconda/Anaconda/python.exe' -m raed_agritrust.cli data-unify --run-id NEW_FULL_RUN
 & 'G:/Languages/Anaconda/Anaconda/python.exe' scripts/process_first_batch.py --run-id NEW_CALIBRATION_RUN
 # 仅对未完成且输入/配置/代码版本一致的 run 续跑
