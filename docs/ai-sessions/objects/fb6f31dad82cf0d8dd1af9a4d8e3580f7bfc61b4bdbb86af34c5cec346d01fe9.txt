@@ -1,0 +1,298 @@
+{
+  "code": {
+    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_sha": "8466b095591d5c2d2b096b4fbafbc61d1fa5c463",
+    "processing_files": {
+      "docs/data/unified-agri-v1.schema.json": "6b4ef4c54cd501b2b2a328f9b34a6892abc7d17d2bca1129f10e0da1b890a5af",
+      "docs/data/unified-chunk-v1.schema.json": "0b5592224242a1e3e004f6c538016cf37b7ca90b6b2a76aafe589aeb169a9c86",
+      "src/raed_agritrust/cli.py": "fbed9c7a2e2bac9cf6364634d3de06701f2e3da83ea6fe338599b781923c06a8",
+      "src/raed_agritrust/data_pipeline/__init__.py": "9600b03ea0558f02b35ea41ff86dff2c96ddf6e1f3f05b8c9f370792fefa9fb6",
+      "src/raed_agritrust/data_pipeline/adapters.py": "90577d4490194e12fafd9d1c8321b1b8b6f87835ef64d34d31d8e535b7d331e4",
+      "src/raed_agritrust/data_pipeline/contract.py": "f34248f547ff9831583705197708c9b04487e4637733120388fe4bd7bd17bcca",
+      "src/raed_agritrust/data_pipeline/exports.py": "d271e4f6122c803c8a8732d8e9a1d01bb0c1bc6b34f8b346827f8760a0cf62af",
+      "src/raed_agritrust/data_pipeline/inventory.py": "8e41d5635abfce494b824fc1e222966dc549c3bd3722ae3194cf994909e6c312",
+      "src/raed_agritrust/data_pipeline/pipeline.py": "30eede1ff7d2b7c0472d5fe6c1e2b0b49c684da8c1cdd284b63fc9d7e9a87810",
+      "src/raed_agritrust/data_pipeline/quality.py": "06dae54b38999812dfa0890868d208d59213189c1edf71e982b6d34748b3b6e8",
+      "src/raed_agritrust/data_pipeline/rights.py": "051fab4748bc4bbe933e5bf071e212c0145089bc7b6ca05b0c04d650204b1e25",
+      "src/raed_agritrust/data_pipeline/store.py": "fdb052d83ebe014eed2fee8d1349083454851bab7ef7c08dfed8b1ece79711bd",
+      "src/raed_agritrust/data_pipeline/training.py": "4616bcd8e7222eaa080406ad31b531cffd9888b64568af3ace3c54d0ea1ee60d",
+      "src/raed_agritrust/evalset.py": "49ac664b9907747384abc2e1edddbe9edcd7729d48491657158327e80e589387",
+      "src/raed_agritrust/evaluation.py": "8b1db5bb52ce0f9526d3fd072cf30fb2672341ba4fb7058f672e3d60f27524a4",
+      "src/raed_agritrust/ingestion.py": "06e66b9960eb19fa9b3904d2a389fbc85d808d75e8d8414f164e19eb76b9cbc4",
+      "src/raed_agritrust/sources.py": "ad26a4ff92e9f6230f9ec518110115fd390fb95246bd1214249b3443939fc996"
+    },
+    "processing_sha256": "395b284f32bd61fb8ecbfb36b33f9507883fa89a0ea3f184d3588c9791ba117b",
+    "version": "full-unification-v1"
+  },
+  "config_sha256": "0d3cdd475681777c174edeff39bc03640ed25d133a7ad1cc75ca3388be38155e",
+  "files": {
+    "blocked": {
+      "bytes": 4420582272,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/blocked_purpose.jsonl",
+      "role": "quarantine",
+      "rows": 5337025,
+      "sha256": "c5ddbe62c712d2105fa10bfd98a1a25302afd092c1b9a85bd060ee01955406e7",
+      "shards": 267
+    },
+    "canonical": {
+      "bytes": 38504923563,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/canonical_records.jsonl",
+      "role": "quarantine",
+      "rows": 5337025,
+      "sha256": "a85a6c5f8163442bbc791243b67f36ea850a453872cfd819b7b7ccabc771ff84",
+      "shards": 267
+    },
+    "chunk_links": {
+      "bytes": 969116200,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/interim/full-unification/full-20261008-v3/chunk_source_links.jsonl",
+      "role": "metadata_sidecar",
+      "rows": 1502172,
+      "sha256": "e18bb42f742fa806cb3ae364c3fad6893cabd4def517e1950a021f34adbfbc55",
+      "shards": 76
+    },
+    "chunks": {
+      "bytes": 3352573462,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/candidate_chunks.jsonl",
+      "role": "quarantine",
+      "rows": 1487662,
+      "sha256": "ad1272ddef7db84f25766d07fb25ef80d4a5e4adbf21f4db24eb8ccac6cd41f6",
+      "shards": 75
+    },
+    "distill_candidates": {
+      "bytes": 324867024,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/distillation_candidates.jsonl",
+      "role": "quarantine",
+      "rows": 800461,
+      "sha256": "f784e389027b507f1a95aeff3f6652a5e9b713f3d0325f549778779c2fcd31bd",
+      "shards": 41
+    },
+    "distill_dev": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/training/accepted_dev.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "distill_train": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/training/accepted_distillation_train.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "formal_chunks": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/corpus/chunks.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "groups": {
+      "bytes": 40631490,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/interim/full-unification/full-20261008-v3/dedup_groups.jsonl",
+      "role": "metadata_sidecar",
+      "rows": 182931,
+      "sha256": "84567e096790c9d90120e7a57c97e65f61b670e4abf02d23c7ad545b51ed3bb0",
+      "shards": 10
+    },
+    "ledger": {
+      "bytes": 2085806061,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/interim/full-unification/full-20261008-v3/processing_ledger.jsonl",
+      "role": "metadata_sidecar",
+      "rows": 5340026,
+      "sha256": "918d32a1cf2fa96097b7fd33d224697edbfcc162e59163ad4e0efc9f592a2ccb",
+      "shards": 268
+    },
+    "links": {
+      "bytes": 2186588994,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/interim/full-unification/full-20261008-v3/source_links.jsonl",
+      "role": "metadata_sidecar",
+      "rows": 5340026,
+      "sha256": "27ecc1b67ff9b3382b7e65d42edb00dcaf319b6a55690f92752ea13079ab6c55",
+      "shards": 268
+    },
+    "mapping": {
+      "bytes": 322793636,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/interim/full-unification/full-20261008-v3/id_mapping.jsonl",
+      "role": "metadata_sidecar",
+      "rows": 1467234,
+      "sha256": "8e27a29242add51be4035683afaa3bb8973edec9473413b3b27872d62ffc745f",
+      "shards": 74
+    },
+    "messages": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/training/framework_views/messages.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "original_text_storage": {
+      "bytes": 47277539328,
+      "format": "sqlite3_zlib_utf8",
+      "path": "data/quarantine/full-unification/full-20261008-v3/state.sqlite",
+      "role": "quarantine_originals_and_state",
+      "rows": null,
+      "sha256": "8746f861bb3fe9ac89ccf4b23adc935c26221da81e45e2c6c13b335a75ea53f5"
+    },
+    "parse_failed": {
+      "bytes": 1168646,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/parse_failed.jsonl",
+      "role": "quarantine",
+      "rows": 2479,
+      "sha256": "1482f889641cc3a6588e7d64d051172a14a6a0fb04ecbc529bcf525c661b5709",
+      "shards": 1
+    },
+    "qa_candidates": {
+      "bytes": 113173879,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/ordinary_qa_candidates.jsonl",
+      "role": "quarantine",
+      "rows": 214734,
+      "sha256": "6bcc0e2332f7fead660f9a6d4be2a591fdbb57507629551908a8b94dfbd0364b",
+      "shards": 11
+    },
+    "qa_train": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/training/ordinary_qa_train.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "qrels": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/retrieval/retrieval-qrels.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "queries": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/retrieval/retrieval-queries.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "r4": {
+      "bytes": 653395,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/r4_candidates.jsonl",
+      "role": "quarantine",
+      "rows": 500,
+      "sha256": "1090885dd0b08654812f0ee4a6025c985e880d13f8c2f440de851a7b9f067a16",
+      "shards": 1
+    },
+    "r4_formal": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/evaluation/r4_frozen.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "rejected": {
+      "bytes": 1049112789,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/rejected_content.jsonl",
+      "role": "quarantine",
+      "rows": 2457761,
+      "sha256": "e4d52c52b62a7179c78bfc712beee8102bb8303823a33979bba68f008cf77d74",
+      "shards": 123
+    },
+    "retrieval_corpus": {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/processed/full-unification/full-20261008-v3/retrieval/retrieval-corpus.jsonl",
+      "role": "formal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "shards": 0
+    },
+    "review": {
+      "bytes": 251826072,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/needs_review.jsonl",
+      "role": "quarantine",
+      "rows": 574666,
+      "sha256": "91136386bb79b2b56cc16b1ac8f540453495667d0f072b96797dd06e02682023",
+      "shards": 29
+    },
+    "review_package": {
+      "bytes": 11600101,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/quarantine/full-unification/full-20261008-v3/review_package.jsonl",
+      "role": "quarantine",
+      "rows": 1076,
+      "sha256": "3b991075f3063945172bfeb2c33b57c910f382cdff4cf86a5f3ec01909777abe",
+      "shards": 1
+    },
+    "splits": {
+      "bytes": 1071153230,
+      "encoding": "utf-8",
+      "line_endings": "LF",
+      "path": "data/interim/full-unification/full-20261008-v3/split_groups.jsonl",
+      "role": "metadata_sidecar",
+      "rows": 5129210,
+      "sha256": "18ac67c67aa9a2fc8e7ff1e3e44cd6275ffce8a66e15894fe2f73147cfcbd5e3",
+      "shards": 257
+    }
+  },
+  "formal_counts": {
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0
+  },
+  "input_sha256": "c0207320c5110032008d9cdc94c4f2f3aa634f0e2ae65d8ceaa768f26e9dd37a",
+  "relationships": "primary_raw_to_canonical_to_grouped_chunks; old_pool_kb_eval_and_teacher_diagnostic_only",
+  "schema_version": "dataset-manifest-v1",
+  "scope": "all_existing_primary_inputs"
+}

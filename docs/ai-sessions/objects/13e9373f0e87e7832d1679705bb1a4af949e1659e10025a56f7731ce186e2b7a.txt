@@ -1,0 +1,13 @@
+{
+  "recording_mode": "external_supervisor_observation",
+  "reason": "Move SQLite temporary files from low-free-space C to G; code, configuration and input binding unchanged",
+  "recorded_pid": 38004,
+  "started_at": "2026-10-08T08:25:08+08:00",
+  "interrupted_at": "2026-10-08T01:13:29.5467784Z",
+  "exit_code": 1,
+  "termination_method": "exec session Ctrl+C",
+  "prior_observed_peak_working_set_bytes": 716664832,
+  "TEMP": "G:\\Code\\RAED-AgriTrust-SLM\\data\\interim\\full-unification\\full-20261008-v3\\sqlite-temp",
+  "TMP": "G:\\Code\\RAED-AgriTrust-SLM\\data\\interim\\full-unification\\full-20261008-v3\\sqlite-temp",
+  "SQLITE_TMPDIR": "G:\\Code\\RAED-AgriTrust-SLM\\data\\interim\\full-unification\\full-20261008-v3\\sqlite-temp"
+}

@@ -62,4 +62,6 @@ The_Crop只存在134字节GitLFS指针，缺116,297,668字节正文，未下载/
 
 归档前实际 `python -m raed_agritrust.cli verify-all --root .` 退出0：21份已有manifest、81份归档对象全部通过。提交前已检查 README/architecture diff、新增 helper、统计/数据卡与报告，没有把原文、QA正文、模型或 `.env` 放入暂存列表。配置 SSH 远端的实际 `git ls-remote origin refs/heads/main` 与本地基线 `8466b095591d5c2d2b096b4fbafbc61d1fa5c463` 一致；未改变远端可见性。
 
-本轮新的不可变 session ID 为 `2026-10-08-full-unification-completion`；其归档提交锚点按会话协议用 `git log -- docs/ai-sessions/2026-10-08-full-unification-completion/manifest.json` 获取，避免自包含提交SHA。具体 record/verify-all 与提交推送的实际结果在最终工具输出和后续本节记录中留存；未执行项不写为成功。
+本轮清洗完成报告与helper提交 `349c3d9`（12文件，1,870 insertions/8 deletions）；暂存UTF-8/凭证形态扫描12文件通过、flags=0，diff检查通过。实际 `git push origin main` 退出0，远端main从8466b09更新至349c3d9，未强推。
+
+本轮新的不可变 session ID 为 `2026-10-08-full-unification-completion`；其归档提交锚点按会话协议用 `git log -- docs/ai-sessions/2026-10-08-full-unification-completion/manifest.json` 获取，避免自包含提交SHA。归档包括可见记录、代码/配置/schema、聚合审计、已完成快照元数据、验证结果和只含资源指标的观测日志；不包括原文、原始QA、候选正文或SQLite数据。record/verify-all与最后归档提交的实际输出作为本轮最终验证，既有快照不改写。
