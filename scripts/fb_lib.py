@@ -41,7 +41,7 @@ def sha256_text(text: str) -> str:
 def normalize(text: str) -> str:
     """NFKC + whitespace/escape cleanup. Preserves numbers, units, ranges,
     negations, conditions; never drops non-latin characters."""
-    text = text.replace("\\n", "\n")
+
     text = unicodedata.normalize("NFKC", text)
     text = re.sub(r"[ \t\r\f\v]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
@@ -50,7 +50,8 @@ def normalize(text: str) -> str:
 
 def norm_key(text: str) -> str:
     """Punctuation/whitespace-insensitive key for normalized dedup."""
-    return re.sub(r"[^0-9a-z\u4e00-\u9fff]", "", text.lower())
+    from raed_agritrust.data_pipeline.contract import norm_key as semantic_key
+    return semantic_key(text)
 
 
 # Random placeholders (Mxode ids like "C11hIc2kIVmq", "k9ZOoj43PQ-p") look
@@ -380,9 +381,9 @@ def agris_record_text(rec: dict) -> tuple[str, str]:
 # dedup: exact + normalized + near-dup LSH clustering
 
 def minhash_signature(text: str, perms: int = 32, k: int = 6) -> list[int]:
-    grams = {hash(text[i:i + k]) & 0x7FFFFFFF for i in range(0, max(1, len(text) - k), 2)}
+    grams = {int(sha256_text(text[i:i + k])[:8], 16) & 0x7FFFFFFF for i in range(0, max(1, len(text) - k), 2)}
     if not grams:
-        grams = {hash(text) & 0x7FFFFFFF}
+        grams = {int(sha256_text(text)[:8], 16) & 0x7FFFFFFF}
     return [min((g * 2654435761 + i * 40503) & 0x7FFFFFFF for g in grams) for i in range(perms)]
 
 
@@ -409,7 +410,7 @@ class NearDupLSH:
         sig = minhash_signature(text)
         self.parent.setdefault(rid, rid)
         for b in range(self.bands):
-            key = (b, hash(tuple(sig[b * self.rows:(b + 1) * self.rows])) & 0xFFFFFFFF)
+            key = (b, int(sha256_text(json.dumps(sig[b * self.rows:(b + 1) * self.rows]))[:8], 16))
             for other in self.buckets.setdefault(key, []):
                 self._union(rid, other)
             self.buckets[key].append(rid)
@@ -425,23 +426,6 @@ class NearDupLSH:
 # ---------------------------------------------------------------------------
 # purpose eligibility (per existing source gate; conservative)
 
-RIGHTS_BY_SOURCE = {
-    # AGRIS ODS: license declared CC-BY-4.0 inside the files; ledger
-    # (sources.discovered-2026-10-07-agris.json) currently opens download and
-    # distill only — index/train/redistribute stay unknown until the human
-    # governance sign-off, and that is what formal_* reflects.
-    "agris_ods": {"download": "yes", "index": "unknown", "train": "unknown",
-                  "distill": "yes", "redistribute": "unknown", "external_teacher": "no"},
-    "mxode": {k: "unknown" for k in ("download", "index", "train", "distill", "redistribute", "external_teacher")},
-    "crawled_html": {k: "unknown" for k in ("download", "index", "train", "distill", "redistribute", "external_teacher")},
-    # benchmark QA: development/supplementary evaluation only by config
-    "benchmark_qa": {"download": "yes", "index": "no", "train": "no",
-                     "distill": "no", "redistribute": "no", "external_teacher": "no"},
-}
-RIGHTS_NOTE = {
-    "agris_ods": "CC-BY-4.0 declared in subset files; formal index/train await governance sign-off (ledger opens download/distill only)",
-    "mxode": "card says CC-BY-SA-4.0 but crawl provenance undocumented -> all purposes unknown (quarantine)",
-    "crawled_html": "government public pages, no explicit license -> unknown (quarantine)",
-    "benchmark_qa": "external benchmarks: development/supplementary evaluation only, never training or retrieval index",
-}
-PURPOSES = ("download", "index", "train", "distill", "redistribute", "external_teacher")
+# Permission dictionaries were removed: active calibration calls the real
+# sources.validate_record/gate via data_pipeline.rights.Registry.
+from raed_agritrust.sources import PURPOSES

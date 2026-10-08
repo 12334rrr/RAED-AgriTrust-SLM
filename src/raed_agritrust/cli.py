@@ -213,6 +213,17 @@ def main() -> None:
     sources.add_argument("--strict", action="store_true",
                          help="Exit 2 when only warnings are present")
 
+    unify = commands.add_parser("data-unify", help="Offline full source normalization and gated exports")
+    unify.add_argument("--root", type=Path, default=Path("."))
+    unify.add_argument("--config", type=Path, default=Path("configs/data-full-unification.json"))
+    unify.add_argument("--run-id", required=True)
+    unify.add_argument("--stage", choices=("all", "inventory", "normalize", "dedup", "split", "chunk", "validate", "export", "report"), default="all")
+    unify.add_argument("--resume", action="store_true")
+    unify.add_argument("--dry-run", action="store_true")
+    unify.add_argument("--limit", type=int)
+    unify.add_argument("--sample-manifest", type=Path)
+    unify.add_argument("--verify-only", action="store_true", help="Read-only hash verification of a completed snapshot")
+
     args = parser.parse_args()
     if args.command == "record":
         print(record_session(args.root, args.session, args.file))
@@ -228,6 +239,18 @@ def main() -> None:
         raise SystemExit(_run_retrieval_eval(args))
     elif args.command == "sources-check":
         raise SystemExit(_run_sources_check(args))
+    elif args.command == "data-unify":
+        if args.verify_only:
+            from .data_pipeline.exports import verify_run
+            from .data_pipeline.pipeline import paths_for
+            root = args.root.resolve()
+            cfg = json.loads(args.config.read_text(encoding="utf-8"))
+            print(json.dumps(verify_run(root, paths_for(root, cfg, args.run_id)["processed"]), ensure_ascii=False, indent=2))
+            return
+        from .data_pipeline.pipeline import run
+        print(json.dumps(run(args.root, args.config, args.run_id, stage=args.stage,
+                             resume=args.resume, dry_run=args.dry_run, limit=args.limit,
+                             sample_manifest=args.sample_manifest), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

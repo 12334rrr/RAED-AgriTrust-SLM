@@ -191,17 +191,19 @@ def iter_records():
         try:
             import pyarrow.parquet as papq  # type: ignore
 
-            table = papq.read_table(str(pq), columns=None)
-            cols = table.column_names
-            qa_col = "instruction" if "instruction" in cols else cols[0]
-            ans_col = "output" if "output" in cols else (cols[1] if len(cols) > 1 else None)
-            data = table.to_pylist()
-            for i, row in enumerate(data):
-                q = str(row.get(qa_col, "")).strip()
-                a = str(row.get(ans_col, "")).strip() if ans_col else ""
-                if q:
-                    yield f"问：{q}\n答：{a}", "dataset:Mxode-Chinese-QA-AFAF", \
-                        "cc-by-sa-4.0-card-provenance-undocumented", {"row": i}
+            pf = papq.ParquetFile(str(pq))
+            if not {"id", "prompt", "response"} <= set(pf.schema_arrow.names):
+                raise ValueError("Mxode requires id/prompt/response; column-order fallback forbidden")
+            i = 0
+            for batch in pf.iter_batches(batch_size=4096, columns=["id", "prompt", "response"]):
+                for row in batch.to_pylist():
+                    if not all(isinstance(row.get(k), str) for k in ("id", "prompt", "response")):
+                        raise ValueError(f"Mxode row {i} has nonstring required fields")
+                    q, a = row["prompt"].strip(), row["response"].strip()
+                    if q and a:
+                        yield f"问：{q}\n答：{a}", "dataset:Mxode-Chinese-QA-AFAF", \
+                            "quarantine-unreviewed", {"row": i, "upstream_id": row["id"]}
+                    i += 1
         except Exception as exc:  # noqa: BLE001
             print(f"mxode skipped: {type(exc).__name__}: {str(exc)[:80]}", file=sys.stderr)
 
@@ -243,6 +245,13 @@ def iter_records():
 
 
 def main() -> int:
+    # Historical files are immutable diagnostic inputs. All active builds use
+    # the run-isolated, gated pipeline; --run-id is required by its CLI.
+    from raed_agritrust.data_pipeline.pipeline import main as unified_main
+    return unified_main()
+
+
+def _historical_main_disabled() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     dedup = Deduper(near_dup=True)
     stats: Counter = Counter()

@@ -17,6 +17,9 @@ data/raw/
 data/interim/
 data/processed/
 data/quarantine/
+/data/kb/
+/data/eval/
+/.workbuddy/
 # Anchored to the repository root on purpose: an unanchored "models/" also
 # matched configs/models/, which silently dropped the model lock file out of
 # version control. Weights live in /models or (preferred) outside the tree.

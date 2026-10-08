@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "unified-agri-v1 quarantined canonical record",
+  "type": "object",
+  "required": ["schema_version", "record_id", "record_type", "source_id", "source_family", "doc_id", "snapshot_id", "source_hash", "upstream_locator", "original_text_ref", "original_text_hash", "content", "metadata", "quality", "rights", "evidence", "dedup", "split", "split_group_id", "pipeline", "row_sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "unified-agri-v1"},
+    "record_id": {"$ref": "#/$defs/hash"},
+    "record_type": {"enum": ["document", "qa", "metadata"]},
+    "source_id": {"type": ["string", "null"]},
+    "source_family": {"$ref": "#/$defs/hash"},
+    "doc_id": {"$ref": "#/$defs/hash"},
+    "snapshot_id": {"$ref": "#/$defs/hash"},
+    "source_hash": {"$ref": "#/$defs/hash"},
+    "upstream_locator": {"type": "object", "required": ["type", "path", "upstream_id", "position"]},
+    "original_text_ref": {"type": "string", "minLength": 1},
+    "original_text_hash": {"$ref": "#/$defs/hash"},
+    "content": {
+      "type": "object", "required": ["title", "text", "question", "answer", "options", "correct_options"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"}, "text": {"type": "string"},
+        "question": {"type": "string"}, "answer": {"type": "string"},
+        "options": {"type": "object", "additionalProperties": {"type": "string"}},
+        "correct_options": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "metadata": {"type": "object", "required": ["language", "crop", "region", "growth_stage", "missing_fields", "benchmark_or_eval_origin"]},
+    "quality": {"type": "object", "required": ["status", "terminal_state", "rule_signals", "reason_codes", "review_refs"], "properties": {
+      "status": {"enum": ["normalized_only", "agri_candidate", "needs_review", "rejected", "expert_verified"]},
+      "reason_codes": {"type": "array", "items": {"type": "string"}},
+      "review_refs": {"type": "array"}, "rule_signals": {"type": "object"}
+    }},
+    "rights": {"type": "object", "required": ["ledger_ref", "permission_evidence_ref", "source_ids", "purposes", "decision_ref"]},
+    "evidence": {"type": "object", "required": ["status", "references", "claims", "review_refs"], "properties": {
+      "status": {"enum": ["absent", "traceable", "support_pending", "verified", "conflict"]}
+    }},
+    "dedup": {"type": "object", "required": ["exact_group", "near_group", "representative", "source_links_ref"]},
+    "split": {"enum": ["unassigned", "train", "dev", "test"]},
+    "split_group_id": {"type": ["string", "null"]},
+    "pipeline": {"type": "object", "required": ["parser", "normalizer", "quality", "config_hash"]},
+    "row_sha256": {"$ref": "#/$defs/hash"}
+  },
+  "$defs": {"hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}

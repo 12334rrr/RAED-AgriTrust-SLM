@@ -18,10 +18,10 @@ sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(REPO / "src"))
 
 from fb_lib import (  # noqa: E402
-    PLACEHOLDER_TOKEN, RIGHTS_BY_SOURCE, chunk_text, is_readable_prose,
+    PLACEHOLDER_TOKEN, chunk_text, is_readable_prose,
     looks_placeholder, normalize, norm_key, allocate_proportional,
 )
-from process_first_batch import judge_and_chunk  # noqa: E402
+from raed_agritrust.data_pipeline.rights import Registry  # noqa: E402
 from collections import Counter  # noqa: E402
 
 
@@ -48,9 +48,8 @@ class Normalization(unittest.TestCase):
         for token in ("45", "800-1 000", "21", "安全间隔"):
             self.assertIn(token.replace(" ", ""), out.replace(" ", ""))
 
-    def test_norm_key_collapses_punct_variants(self):
-        self.assertEqual(norm_key("问：简述我国设施渔业的主要内容。"),
-                         norm_key("问:简述我国设施渔业的主要内容."))
+    def test_norm_key_preserves_numeric_and_negation_semantics(self):
+        self.assertNotEqual(norm_key("1.5 克，不得用"), norm_key("15 克，得用"))
 
     def test_cjk_not_deleted(self):
         self.assertTrue(norm_key("水稻稻瘟病防治").startswith("水稻稻瘟病防治"))
@@ -99,38 +98,15 @@ class MultiSelectAnswers(unittest.TestCase):
 
 
 class Conservation(unittest.TestCase):
-    def test_terminal_states_conserve_input(self):
-        counters: Counter = Counter()
-        lsh = __import__("fb_lib").NearDupLSH()
-        inputs = [
-            {"source": "mxode", "record_id": "r1", "question": "如何防治水稻稻瘟病？",
-             "answer": "选用抗病品种，合理施肥防止贪青徒长，在破口前后适时喷施三环唑等杀菌剂，并轮换用药以延缓抗药性的产生。",
-             "raw_text": "问：如何防治水稻稻瘟病？\n答：选用抗病品种，合理施肥防止贪青徒长，"
-                         "在破口前后适时喷施三环唑等杀菌剂，并轮换用药以延缓抗药性的产生。"},
-            {"source": "mxode", "record_id": "r2", "question": "C11hIc2kIVmq", "answer": "无关占位符",
-             "raw_text": "问：C11hIc2kIVmq\n答：无关占位符"},
-            {"source": "mxode", "record_id": "r3", "question": "最近的国际期货市场行情如何？",
-             "answer": "国际期货价格上涨主要受宏观资金面影响。",
-             "raw_text": "问：最近的国际期货市场行情如何？\n答：国际期货价格上涨主要受宏观资金面影响。"},
-            {"source": "mxode", "record_id": "r4", "question": "如何防治水稻稻瘟病？",
-             "answer": "选用抗病品种，合理施肥防止贪青徒长，在破口前后适时喷施三环唑等杀菌剂，并轮换用药以延缓抗药性的产生。",
-             "raw_text": "问：如何防治水稻稻瘟病？\n答：选用抗病品种，合理施肥防止贪青徒长，"
-                         "在破口前后适时喷施三环唑等杀菌剂，并轮换用药以延缓抗药性的产生。"},
-        ]
-        statuses = []
-        for rec in inputs:
-            row = judge_and_chunk(rec, counters, lsh)
-            statuses.append(row["status"])
-        self.assertEqual(len(inputs), len(statuses))
-        self.assertIn("content_candidate", statuses)
-        self.assertIn("rejected_content", statuses)
-        self.assertEqual(statuses.count("rejected_content"), 3)  # placeholder + out_of_scope + duplicate
+    def test_registered_sources_use_real_gate(self):
+        ledgers = [p.relative_to(REPO).as_posix() for p in (REPO / "data/manifests").glob("sources.*.json") if "example" not in p.name]
+        registry = Registry(REPO, ledgers)
+        for sid in registry.versions:
+            self.assertFalse(registry.decisions([sid])["purposes"]["index"]["eligible"])
 
-    def test_unknown_rights_never_released(self):
-        for source in ("mxode", "crawled_html"):
-            rights = RIGHTS_BY_SOURCE[source]
-            for purpose in ("index", "train", "distill", "redistribute"):
-                self.assertNotEqual(rights[purpose], "yes")
+    def test_unmapped_source_is_not_approved(self):
+        registry = Registry(REPO, [])
+        self.assertFalse(any(v["eligible"] for v in registry.decisions([])["purposes"].values()))
 
 
 class Allocation(unittest.TestCase):

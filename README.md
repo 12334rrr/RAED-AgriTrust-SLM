@@ -17,7 +17,7 @@
 |---|---|
 | [完整研发总提示词](prompts/MASTER_PROMPT.zh-CN.md) | 可复制给新AI，覆盖数据选取、技术选型、蒸馏、评测、合规与复现 |
 | [数据整改与完整验收提示词](prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md) | 基于当前百万候选资料的实际缺陷，完整指导修复、三重过滤与逐项验收 |
-| [全量清洗与统一格式提示词](prompts/FULL_DATA_CLEANING_AND_UNIFICATION.zh-CN.md) | 修复首批问题，规范全部现有数据并分别导出检索、训练和R4视图；[计划配置](configs/data-full-unification.json)，全量尚未执行 |
+| [全量清洗与统一格式提示词](prompts/FULL_DATA_CLEANING_AND_UNIFICATION.zh-CN.md) | 实现入口 `data-unify`；[运行配置](configs/data-full-unification.json)、[统一字段与迁移](docs/data/unified-agri-v1.md)；完成状态以具体 run manifest 为准 |
 | [当前数据与全量格式复核](docs/research/2026-10-08-data-unification-readiness.md) | 当前总量、首批候选10,170个不同正文chunk、ID/权限问题及实际要求差距 |
 | [现有数据首批清洗提示词](prompts/FIRST_BATCH_DATA_PROCESSING.zh-CN.md) | 首批已处理20,000行，结果须结合最新独立审计；[原计划配置](configs/data-first-batch.json)的状态不代替运行清单 |
 | [2026-10-07全部数据评估](docs/research/2026-10-07-project-data-assessment.md) | 保留历史数量、指标差距与稳定审计证据 |
@@ -68,7 +68,24 @@ python -m raed_agritrust.cli retrieval-eval `
   --retrievers bm25,hybrid
 ```
 
-### 来源授权门禁
+### 全量数据统一与首批回归
+
+使用已安装 pyarrow 21.0.0 的 Anaconda Python；基础 CLI 和其他测试继续保持零额外运行依赖。所有新数据写 Git 忽略的 run_id 目录，旧 KB、评测与首批原文件保留。
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:PYTHONIOENCODING = 'utf-8'
+& 'G:/Languages/Anaconda/Anaconda/python.exe' -m raed_agritrust.cli data-unify --run-id NEW_FULL_RUN
+& 'G:/Languages/Anaconda/Anaconda/python.exe' scripts/process_first_batch.py --run-id NEW_CALIBRATION_RUN
+# 仅对未完成且输入/配置/代码版本一致的 run 续跑
+& 'G:/Languages/Anaconda/Anaconda/python.exe' -m raed_agritrust.cli data-unify --run-id INCOMPLETE_RUN --resume
+# 对完成快照只读核验全部出口及原文存储 hash
+& 'G:/Languages/Anaconda/Anaconda/python.exe' -m raed_agritrust.cli data-unify --run-id COMPLETED_RUN --verify-only
+```
+
+`--dry-run` 只显示执行路径；`--limit`/`--sample-manifest` 不能写全量完成标记。当前正式授权及专家证据缺失时，accepted 出口为空且冻结 loader 的空集失败会原样记录。候选数不等于 R1/R3/R4 合格数。旧 `scripts/build_knowledge_base.py` 入口也转到此管线，禁止覆盖历史 KB。
+
+### 来源授权门禁（运行命令）
 
 ```powershell
 python -m raed_agritrust.cli sources-check --ledger data/manifests/sources.example.json

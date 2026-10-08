@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "unified-chunk-v1",
+  "type": "object",
+  "required": ["schema_version", "chunk_id", "record_id", "doc_id", "source_id", "source_family", "split_group_id", "split", "snapshot_id", "doc_version", "text", "text_sha256", "title_path", "position", "char_start", "char_end", "chunker_version", "rights_decision_ref", "quality_decision_ref"],
+  "properties": {
+    "schema_version": {"const": "unified-chunk-v1"},
+    "chunk_id": {"$ref": "#/$defs/hash"}, "record_id": {"$ref": "#/$defs/hash"},
+    "doc_id": {"$ref": "#/$defs/hash"}, "source_family": {"$ref": "#/$defs/hash"},
+    "source_id": {"type": ["string", "null"]},
+    "split_group_id": {"$ref": "#/$defs/hash"},
+    "split": {"enum": ["train", "dev", "test"]},
+    "snapshot_id": {"$ref": "#/$defs/hash"}, "doc_version": {"$ref": "#/$defs/hash"},
+    "text": {"type": "string", "minLength": 1}, "text_sha256": {"$ref": "#/$defs/hash"},
+    "title_path": {"type": "array", "items": {"type": "string"}},
+    "position": {"type": "object", "required": ["coordinate_system", "section", "paragraph"]},
+    "char_start": {"type": "integer"}, "char_end": {"type": "integer"},
+    "chunker_version": {"type": "string"}, "rights_decision_ref": {"$ref": "#/$defs/hash"},
+    "quality_decision_ref": {"$ref": "#/$defs/hash"}, "oversize": {"type": "boolean"}
+  },
+  "$defs": {"hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}
