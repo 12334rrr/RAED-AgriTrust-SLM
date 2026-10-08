@@ -86,9 +86,9 @@ flowchart LR
 
 当前已建立 `src/raed_agritrust`、`tests`、`configs`、`prompts`、`data/manifests`、`data/fixtures`、`docs/research`、`docs/adr`、`docs/compliance`、`docs/protocols`、`docs/ai-sessions`、`.github/workflows`。
 
-已实现并可运行：`text`（零依赖中文词法分词）、`metrics`（Hit@k/Recall@k/nDCG/MRR 与 bootstrap 区间）、`retrieval`（BM25、RRF、向量索引与 dense 适配器）、`evaluation`（golden-set 加载、防泄漏闸门与报告）、`sources`（来源授权门禁）、`embedding`（dense 适配器，ML 栈惰性导入）、`evidence`（会话证据归档）。检索评测协议已冻结于 `docs/protocols/retrieval-evaluation-protocol.md`。
+已实现并可运行：`text`（零依赖中文词法分词）、`metrics`（Hit@k/Recall@k/nDCG/MRR 与 bootstrap 区间）、`retrieval`（BM25、RRF、向量索引与 dense 适配器）、`evaluation`（golden-set 加载、防泄漏闸门与报告）、`sources`（来源授权门禁）、`embedding`（dense 适配器，ML 栈惰性导入）、`evidence`（会话证据归档），以及 `data_pipeline`（原始输入盘点、规范记录、全局持久化去重、来源族分组拆分、字符切块、校验及逐用途导出）。统一契约见 `docs/data/unified-agri-v1.md`；数据处理是否完成以具体 run 的完成标记和 hash 复核为准。检索评测协议已冻结于 `docs/protocols/retrieval-evaluation-protocol.md`。
 
-尚未实现：`ingestion`、`chunking`、`distillation`、`safety`、`training`、`serving`。后续按实际实现新增这些模块，统一数据契约，禁止把所有逻辑放在notebook。`experiments/`保存版本配置与报告，`infra/`保存容器和部署说明，原始产物由受控对象存储管理。
+已有 CPU 解析、切块、评测契约与剂量规则基础；`data_pipeline.training` 提供普通 QA messages 适配和接地样本检查接口。尚无真实证据蒸馏生成、学生训练、模型安全效果或单卡推理验收；框架格式适配不能代替实际训练。后续按实际实现新增生成、训练和服务模块，禁止把所有逻辑放在notebook。`experiments/`保存版本配置与报告，`infra/`保存容器和部署说明，原始产物由受控对象存储管理。
 
 dense 路径只有代码，没有实测结果：BGE-M3 权重 revision 未锁定、未下载，见 `docs/adr/0003-dense-baseline-status.md`。
 
