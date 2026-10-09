@@ -16,6 +16,7 @@
 | 入口 | 用途 |
 |---|---|
 | [完整研发总提示词](prompts/MASTER_PROMPT.zh-CN.md) | 可复制给新AI，覆盖数据选取、技术选型、蒸馏、评测、合规与复现 |
+| [当前数据达标复核与减少人工审核](docs/research/2026-10-09-current-data-acceptance-review.md) | 独立复核最新资格运行：正式量仍0、9,966条来源未映射、蒸馏准备未生成；区分原文指标与项目审核策略，说明自动化和已有金标路径 |
 | [候选数据资格审核执行提示词](prompts/CANDIDATE_DATA_QUALIFICATION.zh-CN.md) | 全量清洗后的具体任务：六用途授权核验、独立证据、真实专家导入、增量门禁与正式导出；本提示词不代表任务已执行 |
 | [数据整改与完整验收提示词](prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md) | 基于当前百万候选资料的实际缺陷，完整指导修复、三重过滤与逐项验收 |
 | [全量清洗与统一格式提示词](prompts/FULL_DATA_CLEANING_AND_UNIFICATION.zh-CN.md) | 实现入口 `data-unify`；[运行配置](configs/data-full-unification.json)、[统一字段与迁移](docs/data/unified-agri-v1.md)；完成状态以具体 run manifest 为准 |

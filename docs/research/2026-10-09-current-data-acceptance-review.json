@@ -1,0 +1,215 @@
+{
+  "actual_package_rows": {
+    "pesticide_safety": 100,
+    "qa_fact_evidence": 200,
+    "quality_recheck": 100,
+    "quality_strata": 1076,
+    "r4_dimensions": 500
+  },
+  "baseline_manifest_hash_verified": true,
+  "baseline_run": "full-20261008-v3",
+  "candidate_counts": {
+    "canonical": 5337025,
+    "chunks": 1487662,
+    "distill_candidates": 800461,
+    "qa_candidates": 214734,
+    "r4": 500,
+    "review_package": 1076
+  },
+  "consistency_findings": [
+    "Round-1 report says all source mappings complete, but actual recmap has 9966 null sid rows.",
+    "Round-1 session states yes/no/unknown=197/191/440; effective ledger recomputes 240/229/359."
+  ],
+  "effective_ledger_hash_verified": true,
+  "evidence_pilot": {
+    "rows": 250,
+    "statuses": {
+      "traceable": 250
+    },
+    "verified": 0
+  },
+  "expert_roster_count": 0,
+  "formal_counts": {
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_dev_samples": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0,
+    "retrieval_corpus_rows": 0,
+    "retrieval_qrels_rows": 0,
+    "retrieval_query_rows": 0,
+    "training_message_rows": 0
+  },
+  "formal_files_read_and_verified": [
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/corpus/chunks.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/evaluation/r4_frozen.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/retrieval/retrieval-corpus.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/retrieval/retrieval-qrels.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/retrieval/retrieval-queries.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/training/accepted_dev.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/training/accepted_distillation_train.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/training/framework_views/messages.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "data/processed/qualification/qualification-20261009-01/training/ordinary_qa_train.jsonl",
+      "rows": 0,
+      "sha256_verified": true
+    }
+  ],
+  "full_candidate_stream_checks": {
+    "distill_candidates": {
+      "elapsed_seconds": 3.273,
+      "full_file_sha256_verified": true,
+      "nonempty_answers": 0,
+      "nonempty_questions": 0,
+      "rows": 800461
+    },
+    "qa_candidates": {
+      "elapsed_seconds": 1.191,
+      "full_file_sha256_verified": true,
+      "nonempty_answers": 214734,
+      "nonempty_questions": 214734,
+      "rows": 214734
+    }
+  },
+  "git_head": "6665648dd173e4bdf0e181875878961beca627b3",
+  "human_approval_required_sources": 138,
+  "limitations": [
+    "No full rehash of original 47GB SQLite or 38GB canonical export this turn.",
+    "No new agronomic fact certification; machine quality scores cannot establish safety.",
+    "Reviewed 2024 primary evaluation papers describe methods, not validation of this agricultural dataset."
+  ],
+  "loader_checks": {
+    "legacy-r4-v1": {
+      "error": "evaluation_set.jsonl:1 缺少必填字段 'item_id'。",
+      "expected_block": true,
+      "passed": false
+    },
+    "r4-evalset-v1": {
+      "error": "评测集为空。",
+      "expected_block": true,
+      "passed": false
+    },
+    "retrieval-eval-v1": {
+      "error": "语料为空",
+      "expected_block": true,
+      "passed": false
+    }
+  },
+  "machine_rights_claims_per_purpose": {
+    "distill": {
+      "no": 47,
+      "unknown": 64,
+      "yes": 27
+    },
+    "download": {
+      "no": 16,
+      "unknown": 32,
+      "yes": 90
+    },
+    "external_teacher": {
+      "no": 30,
+      "unknown": 88,
+      "yes": 20
+    },
+    "index": {
+      "no": 30,
+      "unknown": 63,
+      "yes": 45
+    },
+    "redistribute": {
+      "no": 60,
+      "unknown": 47,
+      "yes": 31
+    },
+    "train": {
+      "no": 46,
+      "unknown": 65,
+      "yes": 27
+    }
+  },
+  "machine_rights_claims_total": {
+    "no": 229,
+    "unknown": 359,
+    "yes": 240
+  },
+  "no_gates_changed": true,
+  "no_teacher_or_gpu_calls_in_this_review": true,
+  "not_measured": [
+    "R2 Hit@5",
+    "R3 calibrated sample grounding rate",
+    "expert agreement",
+    "agronomic fact accuracy",
+    "R5 actual 48GB inference",
+    "R6 improvement"
+  ],
+  "original_requirement_per_record_manual_review_explicit": false,
+  "original_requirement_reference": "docs/source/research-topic-extracted.txt P067-P082",
+  "original_requirement_source_sha256": "83c977e7aee7106e092c9a41e874bfd4f5dd4adad7a110d9c6b6cb45e6c83262",
+  "package_queues_can_overlap": true,
+  "primary_research_sources": [
+    "https://aclanthology.org/2024.eacl-demo.16/",
+    "https://aclanthology.org/2024.naacl-long.20/"
+  ],
+  "qualification_export_nonempty_path": "not_implemented_in_current_stage_export; current function touches empty files and records counts=0",
+  "qualification_manifest_hash_verified": true,
+  "qualification_run": "qualification-20261009-01",
+  "record_map_independent_sql": {
+    "ambiguous_rows": 0,
+    "elapsed_seconds": 7.598,
+    "not_in_effective_ledger_rows": 9966,
+    "note": "Executed read-only earlier in this same audit turn; source IDs and individual records are omitted.",
+    "null_sid_rows": 9966,
+    "query": "SELECT sid,count(*),sum(ambiguous) FROM recmap GROUP BY sid",
+    "rows": 5337025,
+    "sid_groups": 78
+  },
+  "review_date": "2026-10-09",
+  "reviewed_qualification_export_source_sha256": "66e5ef45c3548ee154e05177bc9ac2ab9a4cc482098497dbb662106615d6edc2",
+  "scope": "read_only_current_acceptance_review_not_data_qualification",
+  "source_count": 138,
+  "source_statuses": {
+    "rights_review": 138
+  },
+  "teacher_calls_recorded": 0
+}
