@@ -1,0 +1,37 @@
+{
+  "all_existing_source_states_quarantine": true,
+  "baseline_export_counts_checked": {
+    "canonical": 5337025,
+    "chunks": 1487662,
+    "distill_candidates": 800461,
+    "qa_candidates": 214734,
+    "r4": 500,
+    "review_package": 1076
+  },
+  "baseline_manifest_sha256_matched": true,
+  "baseline_run": "full-20261008-v3",
+  "cli_help_checked": [
+    "--help",
+    "sources-check --help",
+    "data-unify --help"
+  ],
+  "data_pipeline_or_formal_data_modified": false,
+  "expert_reviews_imported": 0,
+  "formal_empty_files_checked": 9,
+  "initial_validation_failure": "Used r4_candidates as a manifest role; actual role is r4. Corrected checker and reran; data and prompt file names were not wrong.",
+  "numbered_sections": 22,
+  "prompt_bytes": 41181,
+  "prompt_lines": 353,
+  "prompt_path": "prompts/CANDIDATE_DATA_QUALIFICATION.zh-CN.md",
+  "prompt_sha256": "27a1a5a6bad0663848e613b967d7f6c8835872e6cb7b186823991649e21e40b3",
+  "referenced_existing_paths_checked": 19,
+  "relative_markdown_links_checked": 41,
+  "scope": "documentation_static_validation_only",
+  "source_ledgers_checked": 8,
+  "source_license_research_executed": false,
+  "source_records_valid": true,
+  "teacher_calls": 0,
+  "tests": "No unit tests added or rerun for documentation-only changes; CLI help, local references, baseline metadata and source-ledger field checks executed.",
+  "training_executed": false,
+  "unique_source_ids": 137
+}

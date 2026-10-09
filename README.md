@@ -9,13 +9,14 @@
 
 历史的第一轮Tavily来源发现定位了68个候选（58个官方），覆盖农药法规、病虫测报、栽培指导、推广平台四类，见[发现报告](docs/research/2026-10-06-source-discovery.md)与[发现台账](data/manifests/sources.discovered-2026-10-06.json)。后续已扩展来源并下载AGRIS-ODS；当前应按最新台账和稳定审计判断。农药法规、登记和标签仍须核对适用日期、地区与修订版本，不能只检索到旧文就认为现行有效。
 
-从候选材料进入正式使用，须完成逐用途审核并登记 `permission_evidence_ref`，依明确开放许可或实际授权将符合条件的来源放行；许可不明的材料继续隔离。访问、索引、训练、蒸馏、再分发和外部模型处理分别判断。下一步依据已导出的分层待审包补授权、独立证据与专家审核，再按正式有效量缺口决定是否扩充，执行[完整整改提示词](prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md)。
+从候选材料进入正式使用，须完成逐用途审核并登记 `permission_evidence_ref`，依明确开放许可或实际授权将符合条件的来源放行；许可不明的材料继续隔离。访问、索引、训练、蒸馏、再分发和外部模型处理分别判断。全量格式清洗后的下一阶段，执行[候选数据授权、证据、专家审核与正式导出提示词](prompts/CANDIDATE_DATA_QUALIFICATION.zh-CN.md)：以现有分层待审包建立增量资格流水线，完成可自动核验的来源授权和证据关联，导入真实专家结果，再按正式有效量缺口决定是否扩充。完整课题验收仍见[完整整改提示词](prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md)。
 
 ## 从这里开始
 
 | 入口 | 用途 |
 |---|---|
 | [完整研发总提示词](prompts/MASTER_PROMPT.zh-CN.md) | 可复制给新AI，覆盖数据选取、技术选型、蒸馏、评测、合规与复现 |
+| [候选数据资格审核执行提示词](prompts/CANDIDATE_DATA_QUALIFICATION.zh-CN.md) | 全量清洗后的具体任务：六用途授权核验、独立证据、真实专家导入、增量门禁与正式导出；本提示词不代表任务已执行 |
 | [数据整改与完整验收提示词](prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md) | 基于当前百万候选资料的实际缺陷，完整指导修复、三重过滤与逐项验收 |
 | [全量清洗与统一格式提示词](prompts/FULL_DATA_CLEANING_AND_UNIFICATION.zh-CN.md) | 实现入口 `data-unify`；[运行配置](configs/data-full-unification.json)、[统一字段与迁移](docs/data/unified-agri-v1.md)；完成状态以具体 run manifest 为准 |
 | [全量清洗完成审计](docs/research/2026-10-08-full-unification-completed.md) | 5,340,026 输入、1,487,662 唯一候选片段、正式出口0；[审计 JSON](docs/research/2026-10-08-full-unification-completion-audit.json)与完整复现入口 |
@@ -148,6 +149,6 @@ docs/ai-sessions/        可见交互整理与不可覆盖的内容快照
 
 ## 下一阶段
 
-先确认R7“幻觉检出率降低”的验收含义、合法同规模农业模型对照和可用算力；同时建立来源授权台账与小规模解析试点。检索侧已具备词法基线与评测闭环，下一步是接入真实授权语料、按来源族拆分并冻结测试集，然后加入dense与重排对照，最后实现教师三重过滤与学生训练。具体退出条件见技术架构。
+在已完成的全量规范化快照上，按候选数据资格审核提示词核验逐来源用途授权、补主张证据、组织真实专家审核，并增量导出合格片段、QA 与评测题。专家或外部调用条件缺失时继续完成不依赖它们的工程和待审包。随后在真实授权语料上验证词法检索，再按实际许可与资源加入 dense、重排、证据蒸馏和学生训练；同时确认 R7 验收含义、合法同规模农业对照和可用算力。具体退出条件见技术架构与课题要求。
 
 许可证边界见 [NOTICE.md](NOTICE.md)，安全与证书规则见 [SECURITY.md](SECURITY.md)。本仓库未选择对外开源许可证；上游候选被引用不表示已复制、安装或获准用于本项目。
