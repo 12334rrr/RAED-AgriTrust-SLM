@@ -15,6 +15,14 @@
 2. 先检查 Git 状态，保留用户修改。代码和文档归档到 `git@github.com:12334rrr/RAED-AgriTrust-SLM.git`，保持 private，不公开发布、创建公开镜像或外传材料。
 3. 小步实现可验证的闭环，优先已有稳定组件；实际引入前核验上游官方源码、准确版本、许可和必要 NOTICE，记录来源，禁止仅凭博客复制代码。
 
+## 目录与工作文件约束
+
+- 仓库根目录保持官方标准布局白名单，只允许：`README.md`、`CLAUDE.md`、`AGENTS.md`、`CONTRIBUTING.md`、`NOTICE.md`、`SECURITY.md`、`pyproject.toml`、`.env.example`、目录 `src/ tests/ configs/ docs/ data/ scripts/ prompts/ experiments/ infra/ outputs/`、点文件 `.gitignore/ .gitattributes/ .github/`；被 Git 忽略的本地工具状态（如 `.workbuddy/`）可存在但不得存放项目工作文件。
+- 审查、取证、调试产生的一次性工作文件（抓取脚本、解析器、原始 HTML 缓存、探针输出、临时 JSON 等）禁止落入仓库根目录；创建时就放在 `data/interim/<run-id>/` 下并以 `_` 前缀命名（如 `_g06_probe.py`），正式结论只引用其中的精确原文与 URL，路径记入当轮会话记录。
+- 每轮提交前做根目录检查：根目录必须回到白名单状态；发现越界文件时移入对应 `data/interim/` 运行目录或删除，并在会话记录中说明来源与去向（移动可逆，删除需谨慎）。
+- 研究证据（原始网页、探针输出、中间判定文件）默认留存本地不进 Git；进 Git 的只有结论性文档（报告、台账、manifest）及其引用的精确引文与 URL。`.gitignore` 的根级 `/_*` 守卫防止此类文件被意外提交。
+- 不得为绕过本约束新建根目录（如 `tmp/`、`scratch/`、`work/`）；同类需求的唯一入口是 `data/interim/<run-id>/`。
+
 ## 数据和农业可信性
 
 - 数据按来源权威性、时间、地区、作物、生育期、内容质量及授权分级。访问、检索、训练、再分发、外部教师处理分别登记；unknown 一律 quarantine，未审核不能用于对应用途。

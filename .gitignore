@@ -27,6 +27,10 @@ data/quarantine/
 /artifacts/
 /outputs/
 /logs/
+# Root-level scratch is forbidden: one-off fetch scripts, probe outputs and
+# temp JSON belong under data/interim/<run-id>/ (underscore-prefixed), not in
+# the repository root. This guard keeps them out of Git if they ever appear.
+/_*
 mlruns/
 .cache/
 Thumbs.db

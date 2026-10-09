@@ -1,0 +1,1945 @@
+{
+  "scope": "frozen_first_batch_rule_comparison_not_factual_review",
+  "old_run": "fb-20261007-a02be4f",
+  "new_run": "cal-20261008-v3",
+  "sample_sha256": "4e631a97ba4161cf776a32b2c67b364b6cfe6646028d6324bb2da5b532213623",
+  "old_ledger_sha256": "da12d658319542cffa47355c1b5a3cea562effae41e65265dcbdb56d216cc96c",
+  "old_counts": [
+    {
+      "source": "AGRIS-ODS",
+      "state": "content_candidate",
+      "count": 2081
+    },
+    {
+      "source": "AGRIS-ODS",
+      "state": "needs_review",
+      "count": 3112
+    },
+    {
+      "source": "AGRIS-ODS",
+      "state": "rejected_content",
+      "count": 4807
+    },
+    {
+      "source": "BenchmarkQA",
+      "state": "content_candidate",
+      "count": 233
+    },
+    {
+      "source": "BenchmarkQA",
+      "state": "needs_review",
+      "count": 108
+    },
+    {
+      "source": "BenchmarkQA",
+      "state": "rejected_content",
+      "count": 159
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "content_candidate",
+      "count": 883
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "needs_review",
+      "count": 22
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "rejected_content",
+      "count": 595
+    },
+    {
+      "source": "Mxode",
+      "state": "content_candidate",
+      "count": 3376
+    },
+    {
+      "source": "Mxode",
+      "state": "rejected_content",
+      "count": 4624
+    }
+  ],
+  "new_input_counts": [
+    {
+      "source": "AGRIS-ODS",
+      "state": "content_candidate",
+      "count": 1570
+    },
+    {
+      "source": "AGRIS-ODS",
+      "state": "duplicate_content",
+      "count": 2
+    },
+    {
+      "source": "AGRIS-ODS",
+      "state": "metadata_only",
+      "count": 2990
+    },
+    {
+      "source": "AGRIS-ODS",
+      "state": "needs_review",
+      "count": 1357
+    },
+    {
+      "source": "AGRIS-ODS",
+      "state": "rejected_content",
+      "count": 4081
+    },
+    {
+      "source": "BenchmarkQA",
+      "state": "content_candidate",
+      "count": 149
+    },
+    {
+      "source": "BenchmarkQA",
+      "state": "duplicate_content",
+      "count": 13
+    },
+    {
+      "source": "BenchmarkQA",
+      "state": "needs_review",
+      "count": 126
+    },
+    {
+      "source": "BenchmarkQA",
+      "state": "rejected_content",
+      "count": 212
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "content_candidate",
+      "count": 692
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "duplicate_content",
+      "count": 5
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "needs_review",
+      "count": 281
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "parse_failed",
+      "count": 69
+    },
+    {
+      "source": "CrawledWeb",
+      "state": "rejected_content",
+      "count": 453
+    },
+    {
+      "source": "Mxode",
+      "state": "content_candidate",
+      "count": 1746
+    },
+    {
+      "source": "Mxode",
+      "state": "duplicate_content",
+      "count": 7
+    },
+    {
+      "source": "Mxode",
+      "state": "needs_review",
+      "count": 166
+    },
+    {
+      "source": "Mxode",
+      "state": "rejected_content",
+      "count": 6081
+    }
+  ],
+  "join_audit": {
+    "resolved_unique_locator_or_id": 19843,
+    "ambiguous": 26,
+    "unresolved": 131
+  },
+  "transitions": [
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "content_candidate",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 1304,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-1333a42b1550860f",
+          "new_record_id": "d7657c156893539b5cf99d80010642eeb73674995041653e90845657ca0c43e9",
+          "new_locator_key": "29cd3ccaebee428bdf43f43a22cf2a1030c8a44ee33f14200da9aacb267023bc"
+        },
+        {
+          "legacy_record_id": "fb-6aadf60112598a43",
+          "new_record_id": "b36db004e7667b4fbda0c60ebb0fc5ee30e01bd16240ceadbac6bc651830aa2d",
+          "new_locator_key": "63137c490a7e92d77210b753532d5409333dcfb3a5ac667c4e17db7ba71a9cb2"
+        },
+        {
+          "legacy_record_id": "fb-3c74addfc2cc4c75",
+          "new_record_id": "af2d99d716f19169b6566be6cdf402719f5401bd261543ea538906ace909c704",
+          "new_locator_key": "98d6401753f8964dd05eb6073cca15a3cd080364bf517eeeee74390dce517d8f"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "high_risk_requires_label_and_expert",
+      "count": 56,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-7ad9fd5658b94373",
+          "new_record_id": "b6bab90c92e4ad63258478567b12440d8d93173becdb9209c9163bc8e8c2f3bc",
+          "new_locator_key": "1a00eb5524575b06531d50159fc5cdfafd7c45708c29bb246007ee7b2e6d7ade"
+        },
+        {
+          "legacy_record_id": "fb-9073da6d68fd9e34",
+          "new_record_id": "a19ecf51cc492895188ae633392c497e73b68f441cde2a8d0ef7a83f79066f45",
+          "new_locator_key": "e2de22674a7259b777f0f66b90d0915c0080fdd5e22819ecad1d004863149abb"
+        },
+        {
+          "legacy_record_id": "fb-60111c40dabd2deb",
+          "new_record_id": "4309d7b3266381301ce686eb6c031a76635a82ddbd804ef2c5bd5d8637941a04",
+          "new_locator_key": "37a1a68170f5776bf0310c3aad5116b1e24654f7d643e1848045040c2d185f7f"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "language_validator_unavailable",
+      "count": 100,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-4ac5750dd0e0cdb6",
+          "new_record_id": "d09f72817a2dc4bfb54829bfb7242430ccb61cb3a23fc886abbbf9fe56a8c406",
+          "new_locator_key": "b257edb7d81f3866306e698c60ddaafd2395400f9ee84a2f059d9e52cf517a7a"
+        },
+        {
+          "legacy_record_id": "fb-109cf949c0e5b0c4",
+          "new_record_id": "2be588cbcaf2a72983be3dc95ab14935e04ae0d6922fb899bbca052ce348582c",
+          "new_locator_key": "641aa42fa54b43420214d7348e5982ef0333cd3f4c5f017f39cf7941e8e1f410"
+        },
+        {
+          "legacy_record_id": "fb-cb3670a98342f129",
+          "new_record_id": "0179da71ab7fd5cf2937aa6068790bbaa7cafb7661bdd6ef8cbe73282bfd5723",
+          "new_locator_key": "03b473ad25c14ddbbabb1f1155ed2be0c34797d3ac9f2c540f674e9db89b3261"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "mixed_language_validation_pending",
+      "count": 182,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-60e4eb11a7dbd4b4",
+          "new_record_id": "1a50cd6730f8be67918d46724224fa2c45a42c13731b68e30b0cf8cf7080e732",
+          "new_locator_key": "c7a5eb082a5180b29b7d6c9fe5d70395eb7837d0f45a1cc6ee6a993345142965"
+        },
+        {
+          "legacy_record_id": "fb-8450e370004b3633",
+          "new_record_id": "53b7d70c8b61e769b862a4e4b533a07a9f0a0dbc99017244c63fa675c02eba4d",
+          "new_locator_key": "46f0ffbbd604b6c4516c2bcafd576a8d1f3802f7e798bf43794ad96a2159fe94"
+        },
+        {
+          "legacy_record_id": "fb-809751bf83771617",
+          "new_record_id": "913b2b1ae382d8a5951e57ed9add4164c42d99d3a1955cd8ec793ef10d8d964e",
+          "new_locator_key": "b71acf063c9b254d5d2ea0c34e6125ecc82c3ba35c195d323cc7abbae60bb393"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "sensitive_content_review",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-1d19591be2c3fff3",
+          "new_record_id": "8c305dda4dc07ad4d9b5f795e2da390a59ae10b6b5834009d06bb2a46cc2efd4",
+          "new_locator_key": "d3a5b73851aef482cc123c366e04027d3cf039ea0621c9fb400128a638c90813"
+        },
+        {
+          "legacy_record_id": "fb-50bc1ddbc1eaf63c",
+          "new_record_id": "ef44e8a78e36d4f6d06d259b09ab5581f776f0dfd816e1c4ca5a35bed3b72921",
+          "new_locator_key": "ef607c85aa0a3b2395a9c73a7848a2fb406aa87aee54db508b622fd3d430764c"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "content_candidate",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 437,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-573628e3fc538907",
+          "new_record_id": "7dcfe4a51fa881cba9b63a3917c0b1816c4007c5d6964a6bc7890eb163a7a330",
+          "new_locator_key": "714f50303bf00ef054bf7b40157761a836fb0b53f0bdbf6a178d0afe92882cc9"
+        },
+        {
+          "legacy_record_id": "fb-d5421d38c7ccd824",
+          "new_record_id": "de3bf588a80c1b83962c4ed3e8e2a11545fa33c793aa322f5b75c1aa1a613924",
+          "new_locator_key": "61b65c8e20a55d21b85dbafb537f95357e85fa55a7c55921e4bf97e88ae66a70"
+        },
+        {
+          "legacy_record_id": "fb-900f0973a3d8ddd3",
+          "new_record_id": "d781b1d1ffde025cf4d18d9356324537f7af87f95d10d78362f2b08d02bc466c",
+          "new_locator_key": "59a2ffa9004df2d8edb4a2885f085eec8eb059c4edd5304c25c38a5e74f658bd"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "needs_review",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 14,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-e358791d662b3854",
+          "new_record_id": "949da3bf7a31769632ad58743eb71fba8c79d383e7006909bf25cfaf4acfd2b5",
+          "new_locator_key": "daf463d63cbc54c9e12f56107dc4aac83f701d51106bdc6d85538479a57b4f2e"
+        },
+        {
+          "legacy_record_id": "fb-8592ddfca11e6781",
+          "new_record_id": "a4e0cffa9511a45cdd9c62431fccc40d87b047722863f2001669e2228366a2a4",
+          "new_locator_key": "757a072242b738cdc655429b8ba7822fc3f1a3f0455f44991f219a956817c1ca"
+        },
+        {
+          "legacy_record_id": "fb-367941efe6594194",
+          "new_record_id": "1e32e5c39e071c774f64508b916b6f950c61962fa3e1c932c0292a6bb1c9b917",
+          "new_locator_key": "1f99b7bbda2875fe2357e887f13ef40dc327e65caff0ed52f43024581c076a4e"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "needs_review",
+      "new_state": "metadata_only",
+      "new_reason_codes": "metadata_discovery_only",
+      "count": 2983,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-de872eb98e14330a",
+          "new_record_id": "2df7cd5ef76b272c49d24d584d0f4a144d6660dd8b56c160b5d6b62299581a5c",
+          "new_locator_key": "e30f6cef4be0a8ef2ca7eab1a289c9fc8e6f0f8b25351e3abe476d8f2bc7a5e4"
+        },
+        {
+          "legacy_record_id": "fb-7c289020e31d0ff2",
+          "new_record_id": "06fe67af647eec2cd604336e28c2fbae9f7c754b66431c7bd4c6e9698b1e25bb",
+          "new_locator_key": "50bdb8afa3869552db2494085c261f9c4867b5afad5c8266a31a157be8f23b94"
+        },
+        {
+          "legacy_record_id": "fb-d0484ac407fd81f0",
+          "new_record_id": "58dc4f08384a9e8a109d5d5a8e21b98e952153554fb8fd0a5051bc3ccb06fd44",
+          "new_locator_key": "732cbd347cc2a26c34e7c472924d5ba4e5525fc935992b075d4c7512118d2709"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "needs_review",
+      "new_state": "needs_review",
+      "new_reason_codes": "language_validator_unavailable",
+      "count": 90,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-882db2407ace6b56",
+          "new_record_id": "f38a92ce8871654f9655e1de36bbd5a8659c769adcec4ae1fd282901b7700806",
+          "new_locator_key": "8e4714c9127807632ceff491a90a5a0e71ab5e49e0b27f7f2db90b9930f26897"
+        },
+        {
+          "legacy_record_id": "fb-71424b9895c4811e",
+          "new_record_id": "8d7ed3882a7fafdf5ba3b885ed565700da8c5c0d9a0facc957c0ece090b4c63e",
+          "new_locator_key": "c15244633b0636730b5cd641d1ae152c79fccd953cd357590b93c7f73d578478"
+        },
+        {
+          "legacy_record_id": "fb-462d17ae80e22db6",
+          "new_record_id": "c3bde916857e6dcecbfee71646627539be9d285d6df1044a22ebcef2ec2481ec",
+          "new_locator_key": "dac65e6499c9d265d46fded91083fd398a8f00eef6baf1abce2b74b255f6ebfe"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "needs_review",
+      "new_state": "needs_review",
+      "new_reason_codes": "mixed_language_validation_pending",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-dccb567d9d5a1f10",
+          "new_record_id": "a56a77887423a659a21a137bdfbbd96804ba9806d915918d96077aaed02be44e",
+          "new_locator_key": "17e176f0b91ad4d94884ba2c26feacaf616695cec6e028e71932b7b28de54c0c"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "needs_review",
+      "new_state": "needs_review",
+      "new_reason_codes": "short_content",
+      "count": 6,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-211848e75fca6600",
+          "new_record_id": "5f3232adaef1a37735d8dc5c244b8f7089056e16c68bf1954229d2c82d9aa013",
+          "new_locator_key": "7349a7f00efdf62b0c2b6bb75efdff62373b9e4c49604d21516488dfd4ea0717"
+        },
+        {
+          "legacy_record_id": "fb-216e391bba6400b2",
+          "new_record_id": "93d092041f6120073611d6bdd613cb24c690150ead1827dbdd475b432923344c",
+          "new_locator_key": "2e24fc29e024facb0454959bfb42fea22684178b579061295444f43ea71c2c2e"
+        },
+        {
+          "legacy_record_id": "fb-d1dda548ff7d70bb",
+          "new_record_id": "3023c72eab99b3cd864b6974d4b5654d9ee5197db5ff6b36bd71e89761c12198",
+          "new_locator_key": "8023752b74acf043cbd7785edebdb1eeb7452c74e5f6dace516b4b6bc13ed836"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "needs_review",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 18,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-86f20d4cd9cf77f9",
+          "new_record_id": "245a4d31277412d41fa2c6c1d7b56925ee6aea3dc9f1484018c271687e07f672",
+          "new_locator_key": "d8d66df300f78ddf749cdbce3474ee676eb1698d6b846dd5892f18f01fcf3244"
+        },
+        {
+          "legacy_record_id": "fb-854b673611c1ecf5",
+          "new_record_id": "8491fb29d9cead1e4986c76028b39971b5e5de31d58cf864bf298304b8fcba23",
+          "new_locator_key": "4744f2fe3c493a40a32c8abf9c376d3fc4b31a2a69b4e36c4ccedaf40c53fb3e"
+        },
+        {
+          "legacy_record_id": "fb-4f4c9eb68dfa8c89",
+          "new_record_id": "6a5968a166ff8005591af914f2f172207e384162ea3b733ea1dae8010271b92a",
+          "new_locator_key": "026f323cd6937ccf0852c28e125de2c9d0e3dfa8530c0838f37f0589ca9e9106"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 252,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-2748e54534106a35",
+          "new_record_id": "510ce463159f87259fbc8c16efc5f6777397d162d606c104f935519655074598",
+          "new_locator_key": "dac26d64b10255f148743ee332ba745449beab10eaaa42b4e0099876e313022f"
+        },
+        {
+          "legacy_record_id": "fb-fcddc9272b1e79bf",
+          "new_record_id": "e0e0ab5d8341b23dd32985982995496440b86916adef4230e0903ef2a6bd94b1",
+          "new_locator_key": "133bfdd919190ae6ecde45ba42c6d738ac4c11e5dcf57862c0c6efa75c4ba76b"
+        },
+        {
+          "legacy_record_id": "fb-070006b4b9404c1a",
+          "new_record_id": "08c2db440ecac99867a059c26a0f73968cf4cd2e86017be9b98224f94f881bd6",
+          "new_locator_key": "79e127b71f54cd43495bba23cedb2d3dacbeea2b85d4feee5fa50b1ab45cdd13"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "duplicate_content",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-65418af6de99f688",
+          "new_record_id": "c3d1c29d43095928fd4c242b6e30a62cae0a9210f41a526427cb130a6f4c2896",
+          "new_locator_key": "7bc84db881689141b493d67bfbf203e0c9e2eae87a017df2ef8fa4958331ed20"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "duplicate_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-5c3f0eaabfc83806",
+          "new_record_id": "b3c73a64d08238da1e414004490df44b8981622fca776fb5cbf66c80830c19da",
+          "new_locator_key": "775a3f15ee3e667ed173386e3dc887b0fbcffa0fbbf5275e8dedcd9d81535221"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "metadata_only",
+      "new_reason_codes": "metadata_discovery_only",
+      "count": 7,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-d7c1f7eb45c49361",
+          "new_record_id": "43d0ca6e957c9ef08b853c4630b732c8bfd225e6208f303a3d368a4f02b18803",
+          "new_locator_key": "b018a1b7f9e0afd77c834090b6a8be87bd547f40c4a551b7802f62a1f458a81f"
+        },
+        {
+          "legacy_record_id": "fb-f0e642c4fc6fb614",
+          "new_record_id": "740760680ca55f7b0f3c1c9fa5db01045b337e9d470a4e106c9dc5a7d3288961",
+          "new_locator_key": "7a5fbe2c14aeadae792f09795495c57a054cd3a4d925208aac8c6c6fe836ca58"
+        },
+        {
+          "legacy_record_id": "fb-511f917e1a608f79",
+          "new_record_id": "1fbe1ef903bef146be3d88d2ab183909bfd5f3664784df314ceb77c7a163aa9b",
+          "new_locator_key": "afee4879a66134d1363fe37ac45471a54a34df1c8bdcafd37c41447e718c0cfa"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "needs_review",
+      "new_reason_codes": "high_risk_requires_label_and_expert",
+      "count": 13,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-e436592ca4110f7c",
+          "new_record_id": "2589638ea10c8ad483129f3db5c2e7b669f0f8476c6ff28fc6cabcbba0e63615",
+          "new_locator_key": "2a22a6ae7e0f430a27a778087c3bb8031ac9c45cbbfee93d88f806f945b4da8c"
+        },
+        {
+          "legacy_record_id": "fb-d7a0e75f6237d0a0",
+          "new_record_id": "d6c4b8981dc056dc949475e94b3998c85ead08a3873113b7634cdfe0f221a373",
+          "new_locator_key": "01481b117bd0af6f51d69287875611834b7217b2ce716f709da620decae8fcac"
+        },
+        {
+          "legacy_record_id": "fb-621e2f6714ca499f",
+          "new_record_id": "215cc41f5c0333b3bcf84795480e45c41e776eae35cb115ec39c4a90a4bc355e",
+          "new_locator_key": "f2964893a61cab319391270bbd6228dc6f4b42a763d394c7788d40e2f962d2b1"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "needs_review",
+      "new_reason_codes": "language_validator_unavailable",
+      "count": 456,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-447046d716535363",
+          "new_record_id": "76d43a644fd7a32c80708a14a24f84048a34db86cfbcd9be88306c8339482cde",
+          "new_locator_key": "5dea2e382d108a264e2925bd670c49d9cbb48856d0a6326ba1af81d75596a8b0"
+        },
+        {
+          "legacy_record_id": "fb-a835b345ce0b475f",
+          "new_record_id": "1d6866354081162bee06686b66b0e15ac623ae75c313bed2232f2097ea794cfd",
+          "new_locator_key": "fd52b5b80c815cec5f7c6e7a27e9115adf88803dce2a6a6fb05710a9cbc8b296"
+        },
+        {
+          "legacy_record_id": "fb-29b6b68e30000d3f",
+          "new_record_id": "7f5fec2dcbb3e52ca848fc8764eb6369ac3de282b182f8d353a82b0d5ceb513c",
+          "new_locator_key": "557aae13c9b7f65a3e359fce2ff141eb284f3a7f59fc6b7cf292aa1bd6287e76"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "needs_review",
+      "new_reason_codes": "mixed_language_validation_pending",
+      "count": 451,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-841cdc759aca4e8b",
+          "new_record_id": "4e8ba7725699e895b3fdb6edaaf91ec3f656ca09c8e0403657386f5def24a6e7",
+          "new_locator_key": "cde091714d2b933748a3a8e6863e7cb2f3f574140242269953b8550ff96d8660"
+        },
+        {
+          "legacy_record_id": "fb-f095fbbcaf66f1e2",
+          "new_record_id": "d81c1d5421f07dbfe563426c12e1008b46b75c63e3807e97a7fb2213e3d9c810",
+          "new_locator_key": "31987b7ea8c450a52a79fcd7ec045ab6758ac9ba42ad77f0c354fdeb81e6f6eb"
+        },
+        {
+          "legacy_record_id": "fb-595bfcd2f68606c0",
+          "new_record_id": "eb44ae1b7c9dd989b2bf2dd8ea1418ba7a65ba1f55bcc506e97948dd87fd980b",
+          "new_locator_key": "4f5bd8bcfc300641c7ba3b5287e4652d644e90bd1ed7219cc5bf4a1b65697617"
+        }
+      ]
+    },
+    {
+      "source": "AGRIS-ODS",
+      "old_state": "rejected_content",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 3626,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-854484602b4878cb",
+          "new_record_id": "adf68aab538ce20e964c4b931117b0e447d9877d6a68f69c92e8d7b18e637b1f",
+          "new_locator_key": "3c5540a77af08d51c959325378114765d26ac4f2e79b07baf3f9121c6ca9ca09"
+        },
+        {
+          "legacy_record_id": "fb-ef27205552f86ccc",
+          "new_record_id": "e1078b5b52684a6d6ec1d5f40eec4745fbe5f52e4f7cab7aac0adbf72f143833",
+          "new_locator_key": "51baf3508b02534b357586e7797de3926cf4e4a4115c6f5ccd7d2fe8f4a06a71"
+        },
+        {
+          "legacy_record_id": "fb-a87277a376e6f4ea",
+          "new_record_id": "7fcb312e58660ae5a637b462fd322919bb4a0515b417e03b50f44286196b2ba9",
+          "new_locator_key": "7e759b94a9ebf86b6b1c1fb319c0f556272a56bf865b15f543da3ef6be260aee"
+        }
+      ]
+    },
+    {
+      "source": "BenchmarkQA",
+      "old_state": "content_candidate",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 73,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-0bbeabe9851b6d1a",
+          "new_record_id": "0103a0d5a4cd8e9690c7061b2219168fb42f32a2feee55681caa1f1b9a74fc10",
+          "new_locator_key": "23167a616679952093c78f79cd10b1dcd3768610e0de24a88d7e2bbc22134541"
+        },
+        {
+          "legacy_record_id": "fb-af5384165bc28b0e",
+          "new_record_id": "b46470c74739d8678db8920417158bc98fe53f7e6018503a7fde8abf0d03ec7a",
+          "new_locator_key": "4bf6f784e1f168cedbb2984c2da0df5fded6b6ce2866ce18db6561d80e09ead9"
+        },
+        {
+          "legacy_record_id": "fb-cc3ccf208ea9e3b6",
+          "new_record_id": "fb30a9c412d6711e25acda0dc2ed00781edf2de93dd78dd1f374f015016da33d",
+          "new_locator_key": "3c33116c9a2c1cb10a1a67dcd9343509dd18cf38289886d2b4817f8316f90dd4"
+        }
+      ]
+    },
+    {
+      "source": "BenchmarkQA",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "high_risk_requires_label_and_expert",
+      "count": 16,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-cf4b7e4f7bbf9a46",
+          "new_record_id": "ff34ba1e4075db74f1382d390123a8efc7b65ec92b782d82ae4439997fd69e9c",
+          "new_locator_key": "4910e417af343d0e373b71da233151da4c369b7679fa4fc44e1ab10d1026cf7c"
+        },
+        {
+          "legacy_record_id": "fb-ebf53cdc9a510d10",
+          "new_record_id": "7faedb11e1061f97434919cdfce3787726777f88000887387a78a829ba9d691b",
+          "new_locator_key": "5fa0d15cf2e98be6063558a81dbb668e51aa2a7d8ad0993afe69f6330ef0d8b9"
+        },
+        {
+          "legacy_record_id": "fb-8ae5eec1bcff5c08",
+          "new_record_id": "8694f4a57fceed5f4fdb7b2b86d1204f1f4263d74889d9084f542717d7b37359",
+          "new_locator_key": "bfceecc0fb0c2dfb86dd33f0be6dab5a66e093f84ef5021429bccaa32d27bf12"
+        }
+      ]
+    },
+    {
+      "source": "BenchmarkQA",
+      "old_state": "content_candidate",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 42,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-4ea2729a50d62f12",
+          "new_record_id": "c9691b6f9aff830b8278aba760440d4007d3577eca128297f1bc685f93dd0f2f",
+          "new_locator_key": "569679700045f514e1506cc9f2177f6e536313b52a3a2fa588c81adfdb330510"
+        },
+        {
+          "legacy_record_id": "fb-261b555edcb00adf",
+          "new_record_id": "6d358c407c2c8e730b84bbaedad5f8a562e1cd73d54b8afc90fd53de40269711",
+          "new_locator_key": "c2464add1d5114b975b182868677c158faa365a0c22822bc7ae151381b8cec4c"
+        },
+        {
+          "legacy_record_id": "fb-9923dd36c8096c68",
+          "new_record_id": "7f0511ee80dd822fad688b33cddbabfabae0cb91eef7d56ff15cdc2153bc6004",
+          "new_locator_key": "ef367e79e5bd8995a893e9605af647eba13e3fde2a73d7cec6f545ed7b1fa877"
+        }
+      ]
+    },
+    {
+      "source": "BenchmarkQA",
+      "old_state": "needs_review",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-22f137a7565bbfc4",
+          "new_record_id": "4872399666e42f738fa3c82ce2d1a3dfe23230fa27b21f3ccc53cce2d09da0a2",
+          "new_locator_key": "e481e697d2298b597122e172c37335833e7e051acc2e07f3ef90c80e7342d8b8"
+        },
+        {
+          "legacy_record_id": "fb-ddcce66534038f38",
+          "new_record_id": "958b8d847d6eb19b18ada7aaed48ed61f1fd84984a1aa97231c6f27d0ceebe40",
+          "new_locator_key": "6a35a607fc0e7dbf3a1aa3493102bfb81e92187d60c0b550ce845077d746aa37"
+        }
+      ]
+    },
+    {
+      "source": "BenchmarkQA",
+      "old_state": "needs_review",
+      "new_state": "needs_review",
+      "new_reason_codes": "short_content",
+      "count": 96,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-2f4e10c31084e2de",
+          "new_record_id": "3898806e4f9774ac856c7c7e2b7df20676baca07b8cd823fabaa0865ae088e9a",
+          "new_locator_key": "aabd0f6730b16bf12d3381b748314e246c9880b0f2333e73301debac083758da"
+        },
+        {
+          "legacy_record_id": "fb-21e1eb1c749e9f4e",
+          "new_record_id": "14bc7c252bdad32cbc780a131edece9f9c6ce5491d5fdd1e7f8ae6f5a3a4e31e",
+          "new_locator_key": "bb261de23992d58c24013f399e6bcdddaaeb932d67a30dc97d6f7b2f8fee3a39"
+        },
+        {
+          "legacy_record_id": "fb-3046f41203d7c65f",
+          "new_record_id": "d5486ae29cc412716860a2bfbf598eba9a7fd2ade6008469f6f78e3a91f57ca5",
+          "new_locator_key": "5c7d2825363db9d45ac908c69a8c24a32bf46bca3986efa4a672e2f434f085fc"
+        }
+      ]
+    },
+    {
+      "source": "BenchmarkQA",
+      "old_state": "needs_review",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-61338a36adfba004",
+          "new_record_id": "3b01e31f971f9bf611cfb0797e24b673fac1b65cfc8b13801d30415a8d4d810d",
+          "new_locator_key": "fb2c8c4afe5578c699fed94ddbb95017c1107ad439cf91f9d30710cdd1ce7591"
+        }
+      ]
+    },
+    {
+      "source": "BenchmarkQA",
+      "old_state": "rejected_content",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 113,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-bed1502b6892b9b9",
+          "new_record_id": "0c1a4a1c4eaae39f9989e23f72598d0fe1de66a06c8815dffaeb43ca90b4efbf",
+          "new_locator_key": "99c57966fecba15c3864bc1e181ba2227354b984a751fef8748abbf5898fb03a"
+        },
+        {
+          "legacy_record_id": "fb-25e1fb61a3657933",
+          "new_record_id": "cc2574e184b2c4537cb679b28409f4947d4dd0f89ce61b4592d761dab5e5d990",
+          "new_locator_key": "4909d5e0ccbbb3e8a8c1e3e19d1525e242359c05e28d0f05bb22b4ebfcb8fc51"
+        },
+        {
+          "legacy_record_id": "fb-ca18ef01a0d0e80c",
+          "new_record_id": "fd5d353b5b776f3cfb166578678bec061cf854c18f1ca19b4df5a2e8df06cad8",
+          "new_locator_key": "1b5f4b4c7139a3c79754f5a1fb6e000d26258fbfcfacfe45c89774f00403cbe4"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "content_candidate",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 560,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-c6d84d85390669b8",
+          "new_record_id": "7aa4858190a68e82df960eacab32e6116ffcda3bf55de206eef6289eea675211",
+          "new_locator_key": "7f1ea4966638160f22fc7ccbb8030426602674174002fced0224bf241960f1af"
+        },
+        {
+          "legacy_record_id": "fb-5d30a68c5bb77471",
+          "new_record_id": "112ce8bd7d8d946a0dbe2f66118592cd66fc55b0cd24779f1960eb649dc6c873",
+          "new_locator_key": "0f8057b0fda5b4fb1b15cda140d12b9e58102eab93a8b95ef75b7c884df02664"
+        },
+        {
+          "legacy_record_id": "fb-6833ac907ad73da5",
+          "new_record_id": "15540f8984e8f85720992c6e1b5fdae0e775ce65b4599eb48734ce6a0db78de2",
+          "new_locator_key": "b1f1a05a86f52a2c7eb8318cfeddc9b05d79d79a392d695f9280db4540b296a9"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "content_candidate",
+      "new_state": "duplicate_content",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-c03acfe00b5104c7",
+          "new_record_id": "f40bfcf12fc3f5e8a7818a66218bb3edb0e7c032185bf644ef5606c9547b9116",
+          "new_locator_key": "edf78c245147ba664ad7baeae4064bbd705fc8e8b2b650369aad3df6a43caa6d"
+        },
+        {
+          "legacy_record_id": "fb-a62c930e39a02956",
+          "new_record_id": "a7f46d9c63aeead48cadd00689143b71686f648a142ae75e0845d92137fc3c29",
+          "new_locator_key": "d48f570ce978c5092c0fcdf310af20d859b8eaac6801bf7d315a35b7dea14cb6"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "high_risk_requires_label_and_expert",
+      "count": 151,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-e9aab019918b8ffa",
+          "new_record_id": "1d1de8c9495762d0ddd72057dda3d88905d5cac934677df16d38cd57841d360e",
+          "new_locator_key": "5138b5688de17357e82a15381fc4a01d7876a20e97499e1d19747425073c2ded"
+        },
+        {
+          "legacy_record_id": "fb-6e60741cc4412d1c",
+          "new_record_id": "4534b8fce5ab7b924e2dcb62f46b1946fe7b510ff9044edecee232fad1671995",
+          "new_locator_key": "09b8ded8041ba81b0f320c82c15fdfdcc9051b5b3dd543c32f5ea2557c32cb37"
+        },
+        {
+          "legacy_record_id": "fb-07a45beef23504d9",
+          "new_record_id": "24a31a82f4443dace198044a2360d4787fde5464b7972bac653ecc6e3e054046",
+          "new_locator_key": "3d040001fd71672706346c52f404c043b89345c6dd265f354347b32262c4fee8"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "sensitive_content_review",
+      "count": 110,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-589fa1ad842cff1e",
+          "new_record_id": "063af0135452c6db946095fff1f07f49f1a209b616e6ea2dbad59c7aa329f741",
+          "new_locator_key": "65a7a91328d182f53d1bc1d12911fa17396a584e2adc7024bf6579cd2eb12121"
+        },
+        {
+          "legacy_record_id": "fb-8c06e7910b009bcc",
+          "new_record_id": "009d71990419967014b89e5d87840aaef40ebc0555617ce419e6e80b93915b09",
+          "new_locator_key": "4b6b47fe0c4465afa3e549cdadb0ef37422b67a4777575416fb7885ecef1104b"
+        },
+        {
+          "legacy_record_id": "fb-9956bd6135394c66",
+          "new_record_id": "d6660857fc7d3a30cd96f8a72fbc832b93dc3ad24b10cc4bccbbb694b8f57ce6",
+          "new_locator_key": "cf2e4d09695c9e394e318aed663d7bd7f8eec0d8fc787f3feca0707ed05a062a"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "content_candidate",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 60,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-56d0a2b1020dd143",
+          "new_record_id": "61a5483425ae51e751a0a78ee2043da7ce22473ba0b689e26b4081cd78f8e9df",
+          "new_locator_key": "c2e70640fc1dc491e98471ab42ea115715e0017aacd1a904a7d6af2404f96866"
+        },
+        {
+          "legacy_record_id": "fb-f225117d32d96d55",
+          "new_record_id": "0a951306abdcf10f8d147e808de1584b743269a0c5bdcac45d2663a113f86bae",
+          "new_locator_key": "1b28b15c5c2c7099899961ae28361cb1cb4a555108adf60a91a76e829384f2f6"
+        },
+        {
+          "legacy_record_id": "fb-beada040831703ba",
+          "new_record_id": "b8116eff9dfc0cc223e273ed693ca8eaeac7022b81669f073a91d3ebb9af2220",
+          "new_locator_key": "7ca8a1fc349744bce81678e63656373d048024b8953bbc96d9687e0e8daa288f"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 8,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-0c791dc06f84f659",
+          "new_record_id": "06bf15d726ba14dca0b99fcbc10ead33eb978bd8b4d72f891dc3ed5f02916598",
+          "new_locator_key": "21d3269105a00b07cb479d0062791f9d54ffc1d35bf24df2b5d4f032bea0aebe"
+        },
+        {
+          "legacy_record_id": "fb-c39a6e3e9476c3e1",
+          "new_record_id": "1950d6d5b9700cfdf6c7e04df49aa3e024427b4df002dc2c6a9c4a46eb12394a",
+          "new_locator_key": "17799e828187d8ddd6743fa133b67a323f19d1b9b093827c55e082dfdbd4014a"
+        },
+        {
+          "legacy_record_id": "fb-3fea816967ddd463",
+          "new_record_id": "cced250df4ca5f03605b9b737700e64699021b687a23ccbabff468e97e4a6225",
+          "new_locator_key": "ef73b739ad1eea9fb841c09becd126877a8a703a402434018d13a2a193ae6ace"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "needs_review",
+      "new_reason_codes": "high_risk_requires_label_and_expert",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-79de7d1512e2e094",
+          "new_record_id": "9f36e9bf54f8a9c1424b0670698923d7df1b3ad84b543f3090ef884705eb9be9",
+          "new_locator_key": "e840aff4ff0de18f3f2d466b2dfeb936bf2bfd91e33ab265fd5ef521f192d2ea"
+        },
+        {
+          "legacy_record_id": "fb-82755434cbdb4983",
+          "new_record_id": "a205de88472a26fa79d7c881e9f4de3720b40f90087b3054c294bd5fb752a930",
+          "new_locator_key": "57be221d067b7affa454ee155d1837b746cc3806fe727cd8c5e6d7d0003b1a7f"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb4 in position 309: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-79cce6500f512af4",
+          "new_record_id": null,
+          "new_locator_key": "e586d596d8b7c8fdc9e9450b51b25c00a4e4a5037ae4ad5cd884f2dcc9e8d3af"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb5 in position 90: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-de4e6482447c8bf5",
+          "new_record_id": null,
+          "new_locator_key": "3174755c84d7d89287ded77a6396bab9f023762f4425b9743b5f73f93ea4ce54"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xc1 in position 90: invalid start byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-8036b1ff55bb6f1a",
+          "new_record_id": null,
+          "new_locator_key": "cd86c911bc3030c4681554e302b3b326153e80091b487467196ec75e968ff6e1"
+        },
+        {
+          "legacy_record_id": "fb-a690f4a087ee5cad",
+          "new_record_id": null,
+          "new_locator_key": "1bd1585c87a3a53bee529005aa75bcffa9c4e0464408a01aada8d2b8a66f0e40"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xcb in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-ef07877fcf5e43e7",
+          "new_record_id": null,
+          "new_locator_key": "d360eadffac43f461e29f8df1e974a41fb3df81d429157475cfce09b54bdb8ba"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd1 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-2309fda795aa9278",
+          "new_record_id": null,
+          "new_locator_key": "909d3ac67a928425a65b9e276e88757a96cccf78e085c4094c900cd46e08086b"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "needs_review",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 6,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-3314bcbfcf365911",
+          "new_record_id": "af6986c8c970b183fd252a4b6a2daaa560b6953929eddc7ea0ec89f704cca990",
+          "new_locator_key": "be5bda221883916db247441e9544fcd48d8552ee99b7f632ade1f37ce8905198"
+        },
+        {
+          "legacy_record_id": "fb-ad4d1f8be4257c9e",
+          "new_record_id": "9b0686671f459ae8dc4da66d3a27c57c166a1c2e3c278fefea7b3f60365155bb",
+          "new_locator_key": "f8fc52ef05a956c705605fac00eb4d011f23651945a40d2881b1e9e7bce0eb4c"
+        },
+        {
+          "legacy_record_id": "fb-35eb654b2af444c2",
+          "new_record_id": "fd2966e9be265c2f0a82d5e0fc2f8ba10382099a8fbc45d2a123505f2b79dd70",
+          "new_locator_key": "45cb10a49a6155ff11d8713d41fde49e319b08bb6dfba263f875a244539d5c09"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 124,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-bc95dd4aa87dacf7",
+          "new_record_id": "3c62c7b55502049170bdf46b0f5563f76dbadc3f011418c3c990b7a48880f7bc",
+          "new_locator_key": "a1cfe48ec45e1088e271a6756e5d2e25f9ade436abd01def1791601b7b10d782"
+        },
+        {
+          "legacy_record_id": "fb-221cdf55912baedf",
+          "new_record_id": "3c0fcd726b53e6c24cb2bc5e48e26ecb353e26e467dd932b5d1932e7526d0fbf",
+          "new_locator_key": "dd5b5f53757da4d70bd726d3a3b5262cd33c2e0356eed4195d43f39de5142938"
+        },
+        {
+          "legacy_record_id": "fb-39f60a94f156b2c4",
+          "new_record_id": "62b6b1df4093bc388637ccd0d386a0c3e3e58be217779652cad3011ff0597f8c",
+          "new_locator_key": "fc318a81c51e2f8382149c4a2f2a62b145308e646cd8ec34b13663a95079684d"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "duplicate_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-65d3f7f4c41ff422",
+          "new_record_id": "a8aac2d4cb76e98f4a36a022fffb462b97b5faca1800113ec962a3970651d6fd",
+          "new_locator_key": "7270295d16ac896da32bef1c94b110d46a64fc912f3751ec31aa2635b9aaf11b"
+        },
+        {
+          "legacy_record_id": "fb-a1c215685696d405",
+          "new_record_id": "cbb1a54683b6cfce0aee7e8b9353ab82864b30d780764d3be8f342171226a7c0",
+          "new_locator_key": "4173cc4ddf5d44a47b4f034449704bca8add67a202c85c7df885a05404740c07"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "duplicate_content",
+      "new_reason_codes": "sensitive_content_review",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-16462367a3367f2d",
+          "new_record_id": "7568e9e252bd816bd07fb72a676397ccaf9daf5d529970933aba0d19b9603e06",
+          "new_locator_key": "52099aac79dfa42cc61c73536824ac328bc6d728bab7289d4a9c1cb0410cef79"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "needs_review",
+      "new_reason_codes": "high_risk_requires_label_and_expert",
+      "count": 9,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-d8dc62fdb575240a",
+          "new_record_id": "e3c1fc5eac0cc5d186809ccbae0a8da31db8264f6c64155b0b8c14774de5f6e1",
+          "new_locator_key": "fff027d231512d2673e85f9b7ae422471b0094860c8b9507e346d95170901a92"
+        },
+        {
+          "legacy_record_id": "fb-dd71d9accbe88438",
+          "new_record_id": "dcf4c738c4667877884b699e5f24b761fd71ad35d945b88e6adf30a524c59cb1",
+          "new_locator_key": "9cf518b6d377fe4fc455ac5187a65bd89c3f4ec9c2776daa48d34277606624dc"
+        },
+        {
+          "legacy_record_id": "fb-43e1cd3eeb7bf2a9",
+          "new_record_id": "1ce7bc0164ab9c0a1316d10fc0d9387fb80b0db0d17b3165b16a7eade35fedb6",
+          "new_locator_key": "9dc98beaf5f48733d007b90a8f818452b40b809d98fad60c54b66d78ede2a1ef"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "needs_review",
+      "new_reason_codes": "sensitive_content_review",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-1956104d05e2aae8",
+          "new_record_id": "91f80bb3143ad05bbff36dea38f89fc14379c2ade5fd763f733b3b8472456760",
+          "new_locator_key": "c29d46bf75387a9128d9f3de54797f1be962307c948151bf4598db66e1ff060b"
+        },
+        {
+          "legacy_record_id": "fb-6d9c61b39beec76a",
+          "new_record_id": "f2d57ff980bb47bdab854c7d85e15b09bb347a4ac94f8203364ddea92b65c1ce",
+          "new_locator_key": "f5bdd857bda2b470380062babeffbc9bc57e5c14aaac82e6fb8fcf8fbea2918d"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "needs_review",
+      "new_reason_codes": "short_content",
+      "count": 7,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-fe7fa298c4022e50",
+          "new_record_id": "00e8ffef40d62b643d3775468762b6fcfbc6f9ffbfad1c759717aff8032a00ed",
+          "new_locator_key": "80ef165606ebedf7aad4cbfdc4021b6b70639ad4b81cd3bf4a18e4579e516cf6"
+        },
+        {
+          "legacy_record_id": "fb-094580d0d09bdcac",
+          "new_record_id": "a84b40e51f5d01839f0dc700511e9893d52839b671db6408a6986676d9749650",
+          "new_locator_key": "cfebfcd042efe656b4992fef2e6eeb1419d0f8d6475f0aecdb608bc5fe7f6a48"
+        },
+        {
+          "legacy_record_id": "fb-baf07e68d8eaf8f7",
+          "new_record_id": "6d6c4174d669174b6ed470a95f0cb61c2d9ca6ff3d62aac55d85524465642b9b",
+          "new_locator_key": "cc2bae30ee1f021ca58e4b2b9a2f05e6e6ac12b8305fbe6bd6e08f0e56fa1756"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xa1 in position 303: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-099ed9e9d2952740",
+          "new_record_id": null,
+          "new_locator_key": "ad45dd6ebfab63476a0b66955368acb0cb61d1f8605d25b20d5b275a41aaadd8"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xa1 in position 307: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-5841b04c5b97c393",
+          "new_record_id": null,
+          "new_locator_key": "f79cfd17edacf933b93b40fc524514bfd139646e4f7236f5c5ad358770d588b7"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xa2 in position 90: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-93d3a03ba4cfa7f5",
+          "new_record_id": null,
+          "new_locator_key": "d54413cbecb110a5681bc989b366725efd5f57042ea561cf6b98ab2b62c0bafc"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb2 in position 305: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-a66c86fd21036640",
+          "new_record_id": null,
+          "new_locator_key": "462527df9008f8aaaa64a817a55e66878b426a4d89b023fd837fc6ae13a223a6"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb3 in position 90: invalid start byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-4702e8c2e5c82729",
+          "new_record_id": null,
+          "new_locator_key": "626fad3fe120d3c451ef7b23eb29cf2ec4222ac248f83405f8470e4b12e827b7"
+        },
+        {
+          "legacy_record_id": "fb-180264c7e1ced615",
+          "new_record_id": null,
+          "new_locator_key": "2d6068b681a9fd014a05a46f5fc2469e17dace435d15c92bf25a66dbae29aa4c"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb4 in position 309: invalid start byte",
+      "count": 9,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-29a5782701f3f279",
+          "new_record_id": null,
+          "new_locator_key": "ab49dc6d7ee9827e62d7caa9edd3f1ce4dac3e45ebae43d3320404a5055acffe"
+        },
+        {
+          "legacy_record_id": "fb-5229dd946f8e0624",
+          "new_record_id": null,
+          "new_locator_key": "dd4b47b363a3028c25eeb313a8181ceb64dd3a3f6a033bac4e1003aa8af8ba53"
+        },
+        {
+          "legacy_record_id": "fb-fd06601e240098b2",
+          "new_record_id": null,
+          "new_locator_key": "6a1d6abc54129ff4ca5db6a05dff10f09ba4fec662dd720a20914ee052a1f658"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb5 in position 303: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-a3b516e4f258d21d",
+          "new_record_id": null,
+          "new_locator_key": "184ce24764ff5e569fae33143d96d99ad2e687a386172b4e004e7f69d781463d"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb5 in position 90: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-b88b7a373086598f",
+          "new_record_id": null,
+          "new_locator_key": "117d6e3558806cf72b199f87176b2a5c097fb7962a32b87727cd30aa0969af69"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb6 in position 90: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-2cbe54e4efb35045",
+          "new_record_id": null,
+          "new_locator_key": "12ef8c7d1aa3c9fce4afca22e43d019825c41dc0e88466b9ea3834ea889d06f3"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb9 in position 100: invalid start byte",
+      "count": 5,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-1c34619eaf504a57",
+          "new_record_id": null,
+          "new_locator_key": "3cf70f57336a643e44f247b806d8e080e9a5fdc78b11a3d0c59ea28d02d3975d"
+        },
+        {
+          "legacy_record_id": "fb-0338b30fb96c68cf",
+          "new_record_id": null,
+          "new_locator_key": "a9d2a99d1248c1cd85474ba04e32eba3d9d35f48965791850f887dc68975a9c4"
+        },
+        {
+          "legacy_record_id": "fb-d207abdd88e38ad2",
+          "new_record_id": null,
+          "new_locator_key": "6645042779b87d44e10b022a14e80ea40151acaaa8f033e4f97177c07aefd8e3"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb9 in position 107: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-d9b5f3ba46ff4daf",
+          "new_record_id": null,
+          "new_locator_key": "637bf91195d3661b8d2dc4c94b94b34d6d1cb13c56af082e5a80b18c2e26ba70"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb9 in position 303: invalid start byte",
+      "count": 4,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-37731e449058b44b",
+          "new_record_id": null,
+          "new_locator_key": "2ae2811013b1761c5d272c4121a7efe79ff170f67fd5bdaa787d3e3de5224a13"
+        },
+        {
+          "legacy_record_id": "fb-2a79d72d2359479c",
+          "new_record_id": null,
+          "new_locator_key": "198bbf23aadcc69950ed5c1ccef4f6e980a999876940494d6a235eae72110614"
+        },
+        {
+          "legacy_record_id": "fb-9b27671772450311",
+          "new_record_id": null,
+          "new_locator_key": "3fccc1d0ab4129ce6860c2bdb31d4e7b85bf3807166c3a767ba75a0e05f86fd6"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xb9 in position 90: invalid start byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-0d804c2a3bce23d6",
+          "new_record_id": null,
+          "new_locator_key": "f8be64a78695e5d1525dce2463e55489427c5db110ae03a51b3ced1a1593404d"
+        },
+        {
+          "legacy_record_id": "fb-3bfdac8d1de76490",
+          "new_record_id": null,
+          "new_locator_key": "1666458bf6f1b59ea6dfc33ed25e403e1204eac237a9f034cd2c93c8024c26fa"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xba in position 90: invalid start byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-ae803fcd964128e1",
+          "new_record_id": null,
+          "new_locator_key": "c1d5c5158c7d3d52fdffdab6f03b2ac856df59befc2e417c61a7bf06c02f89d5"
+        },
+        {
+          "legacy_record_id": "fb-f8e5ae7ad4d8d1b0",
+          "new_record_id": null,
+          "new_locator_key": "be85367542ee115b30ff303ac975c8b32b603e006582c74206b1a6f8b3e3082a"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xbb in position 303: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-301a531a94a61066",
+          "new_record_id": null,
+          "new_locator_key": "d79944b4790c219cccc9c23b5fac1466a227e245233c6a3419e3f9e6b475b3a0"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xbb in position 90: invalid start byte",
+      "count": 3,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-e0d5258a1790362b",
+          "new_record_id": null,
+          "new_locator_key": "9b16a6a46ee55e56e27f26a86cd7bb8be12509fb82bca6d8426ab90531611ca5"
+        },
+        {
+          "legacy_record_id": "fb-f90caea797dc7684",
+          "new_record_id": null,
+          "new_locator_key": "9c42e7fdefed3b7244334ebb3f02b3cf586b99aac4a9691f22ac09e58cdd2af0"
+        },
+        {
+          "legacy_record_id": "fb-1f2e07f6206223ee",
+          "new_record_id": null,
+          "new_locator_key": "b87390651776a3735b346138c4a114118e7b8b1a3d3adeececcc307b86554dbf"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xbc in position 303: invalid start byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-1bd11d53cec3a3e7",
+          "new_record_id": null,
+          "new_locator_key": "caf0cbd3f52d57220573aa0cd3577b09135323c33ce626ed963a4990ec73874f"
+        },
+        {
+          "legacy_record_id": "fb-97ce98e1ed7651f4",
+          "new_record_id": null,
+          "new_locator_key": "9e37ca5adeba786b1cf1016b2985004b702a374d14aca3ec5a5fd5209be4dbbd"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xbc in position 90: invalid start byte",
+      "count": 3,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-8b0c51f31cff2932",
+          "new_record_id": null,
+          "new_locator_key": "9f5f86aa1e33209ff53ba671f056c1379bb7398c5830ff8a96ff8ce8300e1927"
+        },
+        {
+          "legacy_record_id": "fb-181db1a2b993aa62",
+          "new_record_id": null,
+          "new_locator_key": "a8183aa509b90e65475b0466a689343959622d849b853e66cd46e6d46c7700ec"
+        },
+        {
+          "legacy_record_id": "fb-305a5b1f51ed4f8b",
+          "new_record_id": null,
+          "new_locator_key": "e0d3dd7e30bdc11da62b0b878e531dc18a251c804cfe05070feb47383b902edb"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xbd in position 303: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-d160bedbe1ca3f10",
+          "new_record_id": null,
+          "new_locator_key": "848882398f250f8d6c76636b88920f2ca1d9009cee77beb62ef7e4373461226b"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xbd in position 90: invalid start byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-d53fcf7653ad0897",
+          "new_record_id": null,
+          "new_locator_key": "f21ffb813de29ab2259054aed6f341b7b48eb532e45191f9b7ef4f4c514478b2"
+        },
+        {
+          "legacy_record_id": "fb-a0dd5654e761240b",
+          "new_record_id": null,
+          "new_locator_key": "1672e5d5e2704e510da7328cc9a90acff784584dbdec0b0b7a4990db4e09c090"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xbe in position 90: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-01feadb1f8bae699",
+          "new_record_id": null,
+          "new_locator_key": "d40d7c72678d74a783714264fdb0b5f47c3502c8ef99e7e209f5c5897550b0bf"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xc1 in position 91: invalid start byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-fb7c1d3e854f9aab",
+          "new_record_id": null,
+          "new_locator_key": "c7a3ad365566c805da5b352203722a6865e2a7454103f7518b14f215f71f26f7"
+        },
+        {
+          "legacy_record_id": "fb-3b6083a5ade954b1",
+          "new_record_id": null,
+          "new_locator_key": "fe47d863e0c8ab892df169863641485f0404570dd45dad3ea1fc8ef16dbad0ba"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xc1 in position 92: invalid start byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-f86caa4ba8e6fbb8",
+          "new_record_id": null,
+          "new_locator_key": "306ea75b96f758e5c1ff64e631b56f551e2444de03281ff291c6ec8481983dcd"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xc4 in position 307: invalid continuation byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-38b3616c70c2325e",
+          "new_record_id": null,
+          "new_locator_key": "a8ef21255ea7fad04453596954ff54b9431164b77a3030cc34bad20ea8e3457f"
+        },
+        {
+          "legacy_record_id": "fb-feb67a620d89b546",
+          "new_record_id": null,
+          "new_locator_key": "bacb3c1d990573c174c644e434eb4e851e98b6797a874781f95dd5dddc33a531"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xc4 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-2ef24c6890ea3fb3",
+          "new_record_id": null,
+          "new_locator_key": "00903fedea4de8c51e3e2bdba3e894d248377cf2c9512c3a466d8176ad755acc"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xcd in position 303: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-376fe7d4a84a445d",
+          "new_record_id": null,
+          "new_locator_key": "f3b9014527ac4b89ea72c918e49f69fbf0fd6725837fc9e4bcdaed3ccff18b20"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xce in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-b766d7a019b684d0",
+          "new_record_id": null,
+          "new_locator_key": "956908d200afacc5a147decc4b19f583bdcbae2f3aa3a885bf7a2a597f9f4b0f"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd1 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-6811eb8f87636426",
+          "new_record_id": null,
+          "new_locator_key": "dd58ffe6736ef6011f2ac81fff6ac2d525246c3316a4d478228391f832ebdd40"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd2 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-e6a45d0a14f97f80",
+          "new_record_id": null,
+          "new_locator_key": "091f43a3381ecd2f8c9b11202bd493bc586fa30f57789565b0d435b0aaea3d7e"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd3 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-15892584453a5007",
+          "new_record_id": null,
+          "new_locator_key": "f7c375417d2d4e1d56ef8b8432eb656495b167f555cdef3f3e74fb6eeb97e8fb"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd3 in position 91: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-a220ecfe463f0f1b",
+          "new_record_id": null,
+          "new_locator_key": "ce3c5ba5da2613a34d7b8f5fb2b8f27d8aee0332d0c488429365dd29a0edbb76"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd4 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-6d78dfa17e65aa57",
+          "new_record_id": null,
+          "new_locator_key": "2d9de48f494df5f5ba680f445118dbae0783737cca65bf28d48e797920e2665b"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd6 in position 303: invalid continuation byte",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-56c1c7884de00f2a",
+          "new_record_id": null,
+          "new_locator_key": "ba20a920f0565e87852a46180ca7bce418583216b15ae6b04145a1b41c0e1e22"
+        },
+        {
+          "legacy_record_id": "fb-794dd00afe2ede72",
+          "new_record_id": null,
+          "new_locator_key": "361a570bcb8fcef066083646b8992f79163efa182370624bcda27e8107cbfa93"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xd6 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-39f432552f67e79f",
+          "new_record_id": null,
+          "new_locator_key": "897fe15c25ff304c97c9342becb6b3a5ad92ca04dc26374e6d8ef8b3fa7e6821"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode byte 0xe7 in position 90: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-971f1833cb0d320e",
+          "new_record_id": null,
+          "new_locator_key": "db2fc98f67575e6770a0c415b7587fca1e722c4b40651aa1c10ae3d5ed38c04b"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "parse_failed",
+      "new_reason_codes": "'utf-8' codec can't decode bytes in position 90-91: invalid continuation byte",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-e75c6feccb25ccd8",
+          "new_record_id": null,
+          "new_locator_key": "c5788bcd654eba5857cb64e15ecd95a6bf75b64c55c878c7849a77fc25e1e8d9"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "rejected_content",
+      "new_reason_codes": "empty_document_text",
+      "count": 44,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-418fc2b0b4efec81",
+          "new_record_id": null,
+          "new_locator_key": "57c3df0c9382a5db9443fad8a3bce63247b33a088d2af9dcebadf6a8fe7a6fe8"
+        },
+        {
+          "legacy_record_id": "fb-ef9c21264e26bdd0",
+          "new_record_id": null,
+          "new_locator_key": "862004b66311488a1e5165520c9ba912a26c28099a525e5211c52bd4f1db6c79"
+        },
+        {
+          "legacy_record_id": "fb-e6023c2a49826401",
+          "new_record_id": null,
+          "new_locator_key": "e308c8df7a47bd9982b1077a6608e955d242c9f7767285c21908818406fbc616"
+        }
+      ]
+    },
+    {
+      "source": "CrawledWeb",
+      "old_state": "rejected_content",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 343,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-634afe9c7eee217c",
+          "new_record_id": "42987dcba93020b629ad01128d5441e662d4ad6b8bd05686061e20d0ca2a44b4",
+          "new_locator_key": "6b3f00a7a80d07841ed682a57933792123b2b356ee9a4b53ff70ebb50395acb8"
+        },
+        {
+          "legacy_record_id": "fb-d4b9136862bd2b84",
+          "new_record_id": "ea8ddd15a40d73632844c47f3eb74f8aeb68ddb398fe50ed4e8c2108ab5395f3",
+          "new_locator_key": "97d7f08b381d2020f5df47eb7c6a15ae0a2efd12037d52b228f291a4ba22991a"
+        },
+        {
+          "legacy_record_id": "fb-68d689dbb8671d7e",
+          "new_record_id": "a175cf0406b61013d682fc074199ffdd62d22db1e5eaa457f2b58dd67f463097",
+          "new_locator_key": "2543722c5d50b2331ccdf7f5eb0c6aeda1123e4deb0937625cf3342dedf12f85"
+        }
+      ]
+    },
+    {
+      "source": "Mxode",
+      "old_state": "content_candidate",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 1745,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-cb4ce856c2a4ff96",
+          "new_record_id": "db4cee90b076af8897f3bbebed10f570eb09102c549f9e73a64f01dd8f072699",
+          "new_locator_key": "273c17335c30156aded5b309a150d2ffce562e7b628471cfd41ca5cab2e21a4a"
+        },
+        {
+          "legacy_record_id": "fb-36e703e1057a09a6",
+          "new_record_id": "5aff75a1f794eb2601fba9850cd25f84e8d288a6a8aa3758ee29d6df7af72c2f",
+          "new_locator_key": "3cb2e075baae1dd11e58002542e8dfbe457c8bd1b460cf8592a42cbae6fe4972"
+        },
+        {
+          "legacy_record_id": "fb-a2e8ee16f65a03c3",
+          "new_record_id": "da46eb0a7482f86e1ae0e6305f8d6fed84af7233b4fcc8f9fef0a5be4e7e4ba1",
+          "new_locator_key": "119107b87fc79f2f24692bf9e2349da476613d8f639486d506a68c7d7dc282f3"
+        }
+      ]
+    },
+    {
+      "source": "Mxode",
+      "old_state": "content_candidate",
+      "new_state": "needs_review",
+      "new_reason_codes": "high_risk_requires_label_and_expert",
+      "count": 166,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-194103cec57677e8",
+          "new_record_id": "02d07ee613e7da565aded07ce0aba866a9c18bf9cc5fcf91059a5b7a9c02876f",
+          "new_locator_key": "42fd425d7a8eb204ed9098c847d55cb22e6680ee9966ef9102a5d4c02314d307"
+        },
+        {
+          "legacy_record_id": "fb-13602528e1796ff9",
+          "new_record_id": "23f2c7ae1d4202d1b8df2a253204a5dae6fdb49998410987a9533013cc4a86b7",
+          "new_locator_key": "a558218d6ccd2cb584e5da30c2adbb03d5aee20157a5b32fb67999ba9deff350"
+        },
+        {
+          "legacy_record_id": "fb-438af663a1578b62",
+          "new_record_id": "397184d9cd7cdf90f683f1add6577b713940faa108b73992c45c7d272eb8b407",
+          "new_locator_key": "8f4bc2dae357c9e159be7f34737af9a68c71c472d075be89895bd6a1eeef6e22"
+        }
+      ]
+    },
+    {
+      "source": "Mxode",
+      "old_state": "content_candidate",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 1465,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-24f3a460d3140df0",
+          "new_record_id": "fb435369cd1e84ba29140219ab21cbd6e11dbeea23333e846f4aea84a8e90f99",
+          "new_locator_key": "72a298315c2ed9de3c9920e8de47bdd0047f94e80dfbe98d8f94a2f03cb6c499"
+        },
+        {
+          "legacy_record_id": "fb-d9711b5f4f1de95f",
+          "new_record_id": "179619c5635abdd2acac89ce78d15f3339e286893731c8b7a8dc25eb9020b1e4",
+          "new_locator_key": "c05c79d764dcd44fedb36833a866b0cba68af6905a813b569c9a074fd048a7b1"
+        },
+        {
+          "legacy_record_id": "fb-11c2e6777697e221",
+          "new_record_id": "dd21d1a59cdfb3c39b6e59938e50f5949a542f8db4749f1a79b1b5d9bed9eb1e",
+          "new_locator_key": "71fac68b8d312f3ce8b5948ad5571f94564defba468190b69ff575c2e7e3981f"
+        }
+      ]
+    },
+    {
+      "source": "Mxode",
+      "old_state": "rejected_content",
+      "new_state": "content_candidate",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 1,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-d62375db929ac1ff",
+          "new_record_id": "4e2c3181ea80c68dba70eaaf96641e18a18bc175f521b994bf9f91ac45d9875a",
+          "new_locator_key": "7c95f8efabbf29c946ceca867a9b53cf43539123b64fb5838e48dd23e4702f48"
+        }
+      ]
+    },
+    {
+      "source": "Mxode",
+      "old_state": "rejected_content",
+      "new_state": "duplicate_content",
+      "new_reason_codes": "candidate_pending_factual_review",
+      "count": 2,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-055595d99c1dd750",
+          "new_record_id": "5ace84324273d72d7c026260bd99237d74e0d21a93bbc360b971047880c333af",
+          "new_locator_key": "c51872c038046df83f7de1344ea277e77e666ad98975cc292f5e6a095f99a420"
+        },
+        {
+          "legacy_record_id": "fb-6d423a912665ce34",
+          "new_record_id": "9deaf2efd112fb6eaca16a8c321bb1f7d05a09ab94c0cf343a8572bfa4de7f9b",
+          "new_locator_key": "78e50b46992ac64f5fcf673b2af1f670af19702609c1da37acbab5d852967b82"
+        }
+      ]
+    },
+    {
+      "source": "Mxode",
+      "old_state": "rejected_content",
+      "new_state": "duplicate_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 5,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-c4025c4b0d4307b3",
+          "new_record_id": "1552e31a3c83838b15120f4abe643804f0fd38b6924051087f20a2eae0897179",
+          "new_locator_key": "5af27def0f67e538557a29a1993438b21fafab3eee1c9fcc7f78c6240009fc2a"
+        },
+        {
+          "legacy_record_id": "fb-1f035b6caafae88e",
+          "new_record_id": "c8ab1bea1a563100172c5042513c9e9e7f5f9bb03e6c28d0bdd0efc5c366322a",
+          "new_locator_key": "f910a86e34f854ae1f95ed21b801d88f4992f4c831a3c91c2784180dde839f61"
+        },
+        {
+          "legacy_record_id": "fb-79389aa423ffd9f9",
+          "new_record_id": "f941976f5cf7dd19998549ba0d308678bfa1a2fe10bbbf3ab0fc9d69b1690cfe",
+          "new_locator_key": "19c82143fe2a07f06650fd6c00ac4d6d133926c1a6a442f0a2b85f5341934899"
+        }
+      ]
+    },
+    {
+      "source": "Mxode",
+      "old_state": "rejected_content",
+      "new_state": "rejected_content",
+      "new_reason_codes": "no_domain_context",
+      "count": 4616,
+      "examples_without_text": [
+        {
+          "legacy_record_id": "fb-650d7c65846e448c",
+          "new_record_id": "8f463217b78679cfc407f02004f2c474516f8c66a059883347c6370f769e224b",
+          "new_locator_key": "1b408effd6ca04ea86417b59850101291fb1ffdc18dd1c3fc0e880b75d2ca4fa"
+        },
+        {
+          "legacy_record_id": "fb-0c52c342ce3e52e1",
+          "new_record_id": "c641430bd78f5b381326154acbe61bafe6971836f5012cb973be2b1a1ab4b614",
+          "new_locator_key": "a7eb916d09acf255e535e3c6ccf3af2dc032f610408c3172d162a4dc7db200de"
+        },
+        {
+          "legacy_record_id": "fb-b276bdc187c6a6a5",
+          "new_record_id": "1cf5f6807672415c74f2d33b26f24e040e322845c3a7d1e0cf335bdb4ba7185c",
+          "new_locator_key": "9b36b8e59b9954563dc8648b354e2f8f1632e127b4dcd42aaab785840a293c22"
+        }
+      ]
+    }
+  ],
+  "human_review": "not_performed",
+  "false_rejection_or_retention_rate": "not_measured",
+  "interpretation": [
+    "States describe engineering rules, not agricultural correctness.",
+    "Metadata is discovery-only; high risk and unsupported languages require review.",
+    "Historical duplicate IDs are ambiguous and never force a new gold reference.",
+    "Per-source counts include every physical frozen input, including failed conversion."
+  ]
+}

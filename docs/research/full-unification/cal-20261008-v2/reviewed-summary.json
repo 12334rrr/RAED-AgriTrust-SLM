@@ -1,0 +1,312 @@
+{
+  "config_sha256": "29e53170873b00f435b6dffbab8e7fd30cd27b957f4aacd110e4568d6fd3e31c",
+  "consumer_checks": {
+    "legacy-r4-v1": {
+      "error": "evaluation_set.jsonl:1 缺少必填字段 'item_id'。",
+      "expected_block": true,
+      "passed": false
+    },
+    "r4-evalset-v1": {
+      "error": "评测集为空。",
+      "expected_block": true,
+      "passed": false
+    },
+    "retrieval-eval-v1": {
+      "error": "语料为空",
+      "expected_block": true,
+      "passed": false
+    },
+    "training-messages": {
+      "consumer": "trl-0.23.1-conversational-jsonl",
+      "framework_runtime_test": "not_executed_empty_accepted_set_no_pinned_model",
+      "passed": true,
+      "result_scope": "format_adapter_validation",
+      "rows": 0,
+      "training_executed": false
+    }
+  },
+  "counts": {
+    "benchmark_or_eval_records": 500,
+    "candidate_unique_chunks": 6628,
+    "canonical_unique_records": 19887,
+    "expert_verified": 0,
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0,
+    "teacher_calls": 0
+  },
+  "expert_error_rates": "not_measured",
+  "facts_accuracy": "not_measured",
+  "grounding_rate": "not_measured",
+  "id_mapping": {
+    "resolved": 5,
+    "unresolved": 1467229
+  },
+  "input_manifest_sha256": "c0207320c5110032008d9cdc94c4f2f3aa634f0e2ae65d8ceaa768f26e9dd37a",
+  "limitations": [
+    "automated_quality_signals_not_fact_certification",
+    "near_duplicate_global_recall_not_validated",
+    "translations_and_semantic_paraphrases_not_certified",
+    "rights_status_not_modified",
+    "no_external_teacher_embedding_new_collection_gpu_or_training",
+    "no_pinned_tokenizer_character_units_only",
+    "formal_empty_sets_are_blocks_not_successful_research_evaluations"
+  ],
+  "near_duplicate": {
+    "action": "preserve_variants_group_splits",
+    "algorithm": "global_disk_anchor_candidates_verified_sequence_similarity",
+    "candidate_cap": 16,
+    "global_recall": "not_measured",
+    "near_links": 12,
+    "overflow_buckets": 7,
+    "protected_condition_mismatch": 95,
+    "sketched_records": 6087,
+    "translation_or_semantic_rewrite_recall": "not_measured",
+    "verified_pairs": 12
+  },
+  "per_source": {
+    "AGRIS-ODS": {
+      "candidate_unique_chunks": 3304,
+      "canonical_records": 10000,
+      "content_candidate": 1571,
+      "deduplicated_records": 9996,
+      "high_risk": 101,
+      "input_records": 10000,
+      "input_terminal:content_candidate": 1570,
+      "input_terminal:duplicate_content": 4,
+      "input_terminal:metadata_only": 2988,
+      "input_terminal:needs_review": 1357,
+      "input_terminal:rejected_content": 4081,
+      "language:ar": 3,
+      "language:bul": 3,
+      "language:cat": 1,
+      "language:dan": 2,
+      "language:de": 43,
+      "language:en": 9319,
+      "language:es": 146,
+      "language:fas": 4,
+      "language:fin": 2,
+      "language:fr": 22,
+      "language:glg": 1,
+      "language:hun": 1,
+      "language:ind": 20,
+      "language:nld": 50,
+      "language:pol": 15,
+      "language:pt": 207,
+      "language:ru": 26,
+      "language:swe": 28,
+      "language:tha": 1,
+      "language:tur": 9,
+      "language:ukr": 6,
+      "language:unknown": 81,
+      "language:uzb": 1,
+      "language:zh": 9,
+      "metadata_only": 2990,
+      "needs_review": 1357,
+      "parsed_success": 10000,
+      "pending_evidence": 10000,
+      "pending_expert": 10000,
+      "pending_rights": 10000,
+      "rejected_content": 4082
+    },
+    "AgriEval": {
+      "candidate_unique_chunks": 80,
+      "canonical_records": 370,
+      "content_candidate": 83,
+      "deduplicated_records": 357,
+      "high_risk": 25,
+      "input_records": 370,
+      "input_terminal:content_candidate": 80,
+      "input_terminal:duplicate_content": 13,
+      "input_terminal:needs_review": 113,
+      "input_terminal:rejected_content": 164,
+      "language:zh": 370,
+      "needs_review": 115,
+      "parsed_success": 370,
+      "pending_evidence": 370,
+      "pending_expert": 370,
+      "pending_rights": 370,
+      "rejected_content": 172
+    },
+    "CROP": {
+      "candidate_unique_chunks": 69,
+      "canonical_records": 102,
+      "content_candidate": 69,
+      "deduplicated_records": 102,
+      "high_risk": 3,
+      "input_records": 102,
+      "input_terminal:content_candidate": 69,
+      "input_terminal:needs_review": 3,
+      "input_terminal:rejected_content": 30,
+      "language:en": 54,
+      "language:zh": 48,
+      "needs_review": 3,
+      "parsed_success": 102,
+      "pending_evidence": 102,
+      "pending_expert": 102,
+      "pending_rights": 102,
+      "rejected_content": 30
+    },
+    "CrawledWeb": {
+      "candidate_unique_chunks": 1399,
+      "canonical_records": 1387,
+      "content_candidate": 708,
+      "deduplicated_records": 1382,
+      "high_risk": 203,
+      "input_records": 1500,
+      "input_terminal:content_candidate": 706,
+      "input_terminal:duplicate_content": 5,
+      "input_terminal:needs_review": 267,
+      "input_terminal:parse_failed": 69,
+      "input_terminal:rejected_content": 453,
+      "language:en": 72,
+      "language:zh": 1315,
+      "needs_review": 268,
+      "parsed_success": 1431,
+      "pending_evidence": 1387,
+      "pending_expert": 1387,
+      "pending_rights": 1387,
+      "rejected_content": 411
+    },
+    "LIVED": {
+      "candidate_unique_chunks": 2,
+      "canonical_records": 28,
+      "content_candidate": 2,
+      "deduplicated_records": 28,
+      "high_risk": 0,
+      "input_records": 28,
+      "input_terminal:content_candidate": 2,
+      "input_terminal:needs_review": 8,
+      "input_terminal:rejected_content": 18,
+      "language:zh": 28,
+      "needs_review": 8,
+      "parsed_success": 28,
+      "pending_evidence": 28,
+      "pending_expert": 28,
+      "pending_rights": 28,
+      "rejected_content": 18
+    },
+    "Mxode": {
+      "candidate_unique_chunks": 1774,
+      "canonical_records": 8000,
+      "content_candidate": 1776,
+      "deduplicated_records": 7993,
+      "high_risk": 143,
+      "input_records": 8000,
+      "input_terminal:content_candidate": 1774,
+      "input_terminal:duplicate_content": 7,
+      "input_terminal:needs_review": 138,
+      "input_terminal:rejected_content": 6081,
+      "language:zh": 8000,
+      "needs_review": 138,
+      "parsed_success": 8000,
+      "pending_evidence": 8000,
+      "pending_expert": 8000,
+      "pending_rights": 8000,
+      "rejected_content": 6086
+    }
+  },
+  "pipeline_version": "full-unification-v1",
+  "purpose_decisions": {
+    "distill": {
+      "blocked": 19887,
+      "reason:benchmark_or_eval_origin_excluded": 500,
+      "reason:claims_support_pending": 19887,
+      "reason:quality_pending_expert": 19887,
+      "reason:source_unmapped": 9377,
+      "reason:source_unmapped_or_ambiguous": 9377,
+      "reason:status_not_approved": 10510,
+      "reason:three_filters_not_passed": 19887
+    },
+    "download": {
+      "blocked": 19887,
+      "reason:source_unmapped": 9377,
+      "reason:source_unmapped_or_ambiguous": 9377,
+      "reason:status_not_approved": 10510
+    },
+    "external_teacher": {
+      "blocked": 19887,
+      "reason:source_unmapped": 9377,
+      "reason:source_unmapped_or_ambiguous": 9377,
+      "reason:status_not_approved": 10510
+    },
+    "index": {
+      "blocked": 19887,
+      "reason:benchmark_or_eval_origin_excluded": 500,
+      "reason:claims_support_pending": 19887,
+      "reason:quality_pending_expert": 19887,
+      "reason:source_unmapped": 9377,
+      "reason:source_unmapped_or_ambiguous": 9377,
+      "reason:status_not_approved": 10510
+    },
+    "redistribute": {
+      "blocked": 19887,
+      "reason:source_unmapped": 9377,
+      "reason:source_unmapped_or_ambiguous": 9377,
+      "reason:status_not_approved": 10510
+    },
+    "train": {
+      "blocked": 19887,
+      "reason:benchmark_or_eval_origin_excluded": 500,
+      "reason:claims_support_pending": 19887,
+      "reason:quality_pending_expert": 19887,
+      "reason:source_unmapped": 9377,
+      "reason:source_unmapped_or_ambiguous": 9377,
+      "reason:status_not_approved": 10510
+    }
+  },
+  "r4_migration": {
+    "expert_verified": 0,
+    "formal_r4": 0,
+    "legacy_rows": 500,
+    "merged_duplicate_rows": 2,
+    "reannotation_status": "pending_content_review_no_mechanical_label_mapping",
+    "supplemented_raw_benchmark_candidates": 2,
+    "unique_pending_questions": 500
+  },
+  "requirements": {
+    "R1": {
+      "gap": 1000000,
+      "qualified": 0,
+      "status": "blocked_by_rights"
+    },
+    "R2": "not_measured",
+    "R3": {
+      "gap": 20000,
+      "grounding_rate": "not_measured",
+      "qualified": 0,
+      "status": "blocked_by_rights_and_evidence"
+    },
+    "R4": {
+      "gap": 500,
+      "qualified": 0,
+      "status": "pending_expert_review"
+    },
+    "R5": "not_measured",
+    "R6": "not_measured",
+    "R7": "pending_metric_definition"
+  },
+  "scope": "frozen_first_batch_calibration",
+  "validation": {
+    "chunk_id_uniqueness": true,
+    "failures": [],
+    "full_primary_denominator": 5340026,
+    "group_split_leakage": false,
+    "input_conservation": true,
+    "input_records": 20000,
+    "input_terminal_states": {
+      "content_candidate": 4201,
+      "duplicate_content": 29,
+      "metadata_only": 2988,
+      "needs_review": 1886,
+      "parse_failed": 69,
+      "rejected_content": 10827
+    },
+    "original_hashes_verified": true,
+    "record_id_uniqueness": true,
+    "schema_validated": true,
+    "validated_chunk_references": 6663,
+    "validated_records": 19887
+  }
+}
