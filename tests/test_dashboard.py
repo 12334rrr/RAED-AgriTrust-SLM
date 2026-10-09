@@ -171,5 +171,56 @@ class QualificationViewTests(unittest.TestCase):
             self.view.overview("../escape")
 
 
+class ReleaseViewTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix="release-view-fixture-")
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        run = "auto-release-test"
+        processed = self.root / "data/processed/auto-release" / run
+        processed.mkdir(parents=True)
+        manifest = {"release_version": "auto-agri-release-v2",
+                    "qualification_version": "auto-agri-qualification-v2",
+                    "overall_status": "ready",
+                    "role_status": {"retrieval_corpus": "ready", "ordinary_training": "ready",
+                                    "teacher_distillation": "skipped"},
+                    "baseline": {"baseline_run": "full-20261008-v3"},
+                    "v2_ledger": "data/manifests/auto-release-test/sources.auto-verified.json",
+                    "rights_v2": {"status_counts": {"approved": 1},
+                                  "verdict_totals": {"download": {"yes": 1, "no": 0, "unknown": 0}},
+                                  "stats": {"audited": 1}},
+                    "files": {"retrieval/retrieval-corpus.jsonl":
+                              {"rows": 7, "bytes": 1234, "sha256": "ab" * 32}},
+                    "limitations": ["自动审核不是专家审核"]}
+        (processed / "release_manifest.json").write_text(
+            json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+        (processed / "READY.json").write_text(json.dumps(
+            {"status": "ready", "counts": {"retrieval_corpus": 7},
+             "human_review_performed": False}), encoding="utf-8")
+        reports = self.root / "docs/research/auto-release" / run
+        reports.mkdir(parents=True)
+        (reports / "readiness-report.json").write_text(
+            json.dumps({"R1": {"status": "reported_not_accepted"}}), encoding="utf-8")
+        from raed_agritrust.dashboard.release import ReleaseView
+        self.view = ReleaseView(self.root)
+
+    def test_runs_and_overview(self):
+        runs = self.view.runs()
+        self.assertEqual(len(runs["runs"]), 1)
+        overview = self.view.overview("auto-release-test")
+        self.assertEqual(overview["manifest"]["overall_status"], "ready")
+        self.assertFalse(overview["rights"]["human_review_performed"])
+        self.assertEqual(overview["ready"]["counts"]["retrieval_corpus"], 7)
+        self.assertEqual(overview["files"]["retrieval/retrieval-corpus.jsonl"]["rows"], 7)
+        self.assertEqual(overview["readiness"]["R1"]["status"], "reported_not_accepted")
+        self.assertIn("human_review_performed=false", overview["notice"])
+
+    def test_unknown_run_and_bad_id_rejected(self):
+        with self.assertRaises(DashboardError):
+            self.view.overview("missing-run")
+        with self.assertRaises(DashboardError):
+            self.view.overview("../escape")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自动发布视图 · RAED-AgriTrust 本地数据看板</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1c2733; }
+  header { background: #16324f; color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header .sub { font-size: 12px; opacity: .85; margin-top: 4px; }
+  main { max-width: 1080px; margin: 18px auto 48px; padding: 0 16px; }
+  .notice { background: #fff7e6; border: 1px solid #f0c36d; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+  section { background: #fff; border: 1px solid #e3e7ec; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin: 0 0 10px; color: #16324f; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #edf0f3; }
+  th { color: #5a6b7b; font-weight: 600; background: #fafbfc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .status-ready { color: #14713d; font-weight: 600; }
+  .status-skipped, .status-empty_optional { color: #8a6d1a; }
+  .status-empty_required, .status-no_usable_data { color: #b02a2a; font-weight: 600; }
+  .status-partial_ready, .status-calibration_only { color: #175e8f; font-weight: 600; }
+  .muted { color: #7c8894; font-size: 12px; }
+  select, button { font-size: 13px; padding: 4px 8px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  pre { background: #f6f8fa; border: 1px solid #e3e7ec; border-radius: 6px; padding: 8px 10px; font-size: 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>自动发布视图（auto-agri-release-v2）</h1>
+  <div class="sub">本机数据看板 · 机器自动审核结果展示 · human_review_performed=false · 不构成课题验收</div>
+</header>
+<main>
+  <div class="notice">本页展示新自动协议的发布运行：候选/自动通过/隔离量、各用途可用量与真实角色终态，全部来自 release_manifest 与 READY/CALIBRATION 的实际数字；自动审核与真实专家审核分开显示，未测量显示未测。</div>
+
+  <section>
+    <h2>发布运行</h2>
+    <div class="row">
+      <select id="run-select"></select>
+      <span id="run-meta" class="muted"></span>
+    </div>
+  </section>
+
+  <section id="status-sec" style="display:none">
+    <h2>整体终态与角色</h2>
+    <div id="status-body"></div>
+  </section>
+
+  <section id="counts-sec" style="display:none">
+    <h2>实际可用量（真实行数）</h2>
+    <table id="counts-table"><thead><tr><th>角色</th><th class="num">行数</th><th>状态</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="rights-sec" style="display:none">
+    <h2>权利台账（v2 自动查证）</h2>
+    <div id="rights-body"></div>
+  </section>
+
+  <section id="stages-sec" style="display:none">
+    <h2>阶段结果</h2>
+    <div id="stages-body"></div>
+  </section>
+
+  <section id="files-sec" style="display:none">
+    <h2>发布文件（rows / bytes / sha256 前12位）</h2>
+    <div id="files-body"></div>
+  </section>
+
+  <section id="limits-sec" style="display:none">
+    <h2>限制与未测项</h2>
+    <ul id="limits-list" class="muted"></ul>
+  </section>
+</main>
+<script>
+function esc(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+async function load(){
+  const runsRes = await fetch('/api/release-runs'); const runs = (await runsRes.json()).runs || [];
+  const sel = document.getElementById('run-select');
+  sel.innerHTML = runs.map(r=>`<option value="${esc(r.run_id)}">${esc(r.run_id)} · ${esc(r.overall_status||'')}</option>`).join('');
+  if(!runs.length){ document.getElementById('run-meta').textContent = '暂无自动发布运行'; return; }
+  sel.onchange = loadOverview; sel.onchange();
+}
+async function loadOverview(){
+  const run = document.getElementById('run-select').value;
+  if(!run) return;
+  const res = await fetch('/api/release-overview?run='+encodeURIComponent(run));
+  if(!res.ok){ document.getElementById('run-meta').textContent = '读取失败'; return; }
+  const data = await res.json();
+  const m = data.manifest || {};
+  document.getElementById('run-meta').textContent =
+    `${m.release_version||''} · 基线 ${m.baseline?.baseline_run||'?'} · ${m.generated_at||''}`;
+  // status
+  const ready = data.ready || {};
+  const sec1 = document.getElementById('status-sec'); sec1.style.display='';
+  document.getElementById('status-body').innerHTML =
+    `<div>整体终态：<span class="status-${esc(m.overall_status)}">${esc(m.overall_status)}</span>
+     ${ready.calibration_only?'<span class="muted">（校准运行，--limit 小批，不是全量发布）</span>':''}</div>
+     <div class="muted">人工审核：未执行（human_review_performed=false）；教师支路：${esc(ready.skipped?.teacher_distillation||'—')}</div>`;
+  // counts
+  const roles = ready.counts || {};
+  const rstatus = m.role_status || {};
+  const tbody = document.querySelector('#counts-table tbody');
+  tbody.innerHTML = Object.keys(roles).map(k =>
+    `<tr><td>${esc(k)}</td><td class="num">${esc(roles[k])}</td><td><span class="status-${esc(rstatus[k]||'')}">${esc(rstatus[k]||'')}</span></td></tr>`).join('');
+  document.getElementById('counts-sec').style.display='';
+  // rights
+  const rights = data.rights || {};
+  const vt = rights.verdict_totals || {};
+  document.getElementById('rights-body').innerHTML =
+    `<table><thead><tr><th>用途</th><th class="num">yes</th><th class="num">no</th><th class="num">unknown</th></tr></thead><tbody>` +
+    Object.keys(vt).map(p=>`<tr><td>${esc(p)}</td><td class="num">${esc(vt[p].yes||0)}</td><td class="num">${esc(vt[p].no||0)}</td><td class="num">${esc(vt[p].unknown||0)}</td></tr>`).join('') +
+    `</tbody></table><div class="muted">状态分布：${esc(JSON.stringify(rights.status_counts||{}))}；台账 ${esc(m.v2_ledger||'—')}</div>`;
+  document.getElementById('rights-sec').style.display='';
+  // stages
+  const st = data.stages_headline || {};
+  document.getElementById('stages-body').innerHTML =
+    `<pre>${esc(JSON.stringify({remap:st.remap, eligibility:st.eligibility, corpus:st.corpus, qa:st.qa, audit:st.audit}, null, 1))}</pre>`;
+  document.getElementById('stages-sec').style.display='';
+  // files
+  const files = data.files || {};
+  document.getElementById('files-body').innerHTML =
+    `<table><thead><tr><th>文件</th><th class="num">rows</th><th class="num">bytes</th><th>sha256</th></tr></thead><tbody>` +
+    Object.keys(files).map(f=>`<tr><td>${esc(f)}</td><td class="num">${esc(files[f].rows??'')}</td><td class="num">${esc(files[f].bytes??'')}</td><td class="muted">${esc(files[f].sha256||'')}</td></tr>`).join('') +
+    `</tbody></table><div class="muted">共 ${esc(data.files_total)} 个文件，仅列出前 ${esc(Object.keys(files).length)} 个</div>`;
+  document.getElementById('files-sec').style.display='';
+  // limitations
+  const limits = m.limitations || [];
+  document.getElementById('limits-list').innerHTML = limits.map(l=>`<li>${esc(l)}</li>`).join('');
+  document.getElementById('limits-sec').style.display='';
+}
+load().catch(e=>{ document.getElementById('run-meta').textContent = '加载失败: '+e; });
+</script>
+</body>
+</html>

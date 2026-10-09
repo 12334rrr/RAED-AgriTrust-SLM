@@ -237,6 +237,37 @@ def main() -> None:
     qualify.add_argument("--reviews", type=Path,
                          help="Import one reviewed submission file (roster must exist)")
 
+    auto = commands.add_parser(
+        "auto-release",
+        help="v2 autonomous qualification and release (no new human review; ADR-0006)")
+    auto.add_argument("--root", type=Path, default=Path("."))
+    auto.add_argument("--config", type=Path, default=Path("configs/auto-release.json"))
+    auto.add_argument("--run-id", required=True)
+    auto.add_argument("--stage", default="all",
+                      choices=("all", "bind", "rights", "remap", "eligibility", "corpus",
+                               "qa", "metadata", "index", "eval", "export", "audit", "report"))
+    auto.add_argument("--limit", type=int,
+                      help="Calibration mode: cap streamed rows (outputs are marked calibration-only)")
+
+    auto_load = commands.add_parser("auto-release-load",
+                                    help="Load and validate a released role file")
+    auto_load.add_argument("--root", type=Path, default=Path("."))
+    auto_load.add_argument("--run-id", required=True)
+    auto_load.add_argument("--role", required=True)
+    auto_load.add_argument("--limit", type=int, default=5)
+
+    auto_query = commands.add_parser("auto-release-query",
+                                     help="Query the released BM25 index")
+    auto_query.add_argument("--root", type=Path, default=Path("."))
+    auto_query.add_argument("--run-id", required=True)
+    auto_query.add_argument("--query", required=True)
+    auto_query.add_argument("--top-k", type=int, default=5)
+
+    auto_status = commands.add_parser("auto-release-status",
+                                      help="Show released run status and real counts")
+    auto_status.add_argument("--root", type=Path, default=Path("."))
+    auto_status.add_argument("--run-id", required=True)
+
     args = parser.parse_args()
     if args.command == "record":
         print(record_session(args.root, args.session, args.file))
@@ -269,6 +300,21 @@ def main() -> None:
         print(json.dumps(qualify_run(args.root, args.config, args.run_id, stage=args.stage,
                                      limit=args.limit, reviews=args.reviews),
                          ensure_ascii=False, indent=2))
+    elif args.command == "auto-release":
+        from .auto_release.stages import run as auto_run
+        print(json.dumps(auto_run(args.root, args.config, args.run_id, stage=args.stage,
+                                  limit=args.limit), ensure_ascii=False, indent=2))
+    elif args.command == "auto-release-load":
+        from .auto_release.consumers import load_role
+        print(json.dumps(load_role(args.root, args.run_id, args.role, limit=args.limit),
+                         ensure_ascii=False, indent=2))
+    elif args.command == "auto-release-query":
+        from .auto_release.consumers import query_index
+        print(json.dumps(query_index(args.root, args.run_id, args.query, top_k=args.top_k),
+                         ensure_ascii=False, indent=2))
+    elif args.command == "auto-release-status":
+        from .auto_release.consumers import status
+        print(json.dumps(status(args.root, args.run_id), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

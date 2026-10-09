@@ -39,6 +39,7 @@ python -m raed_agritrust.dashboard --root . --run-id full-20261008-v3 --port 876
 - 口径与校验：工程检查、预期空集阻断、哈希引用、未实测指标和统计单位。
 - 图表总览：所有适用图表；来源筛选、图形类型筛选与搜索，逐图放大、数据表、PNG 和 CSV 导出，概览 JSON 导出。
 - 资格审核视图（`http://127.0.0.1:8765/qualification`）：与"格式清洗完成快照"相互独立的第二个视图，展示候选数据资格审核运行。内容仅来自小型已审计 JSON（qualification_manifest、rights_report、readiness-report），不解压任何记录正文：权利研究统计与六用途 yes/no/unknown 合计、逐来源权利矩阵（status、置信度、可达性、六用途判定、"待人工确认"动作列）、数据集映射补齐结果、资格重算 headline 与正式出口状态。机器权利研究结论一律标注待人工确认；未测量项保持 not_measured，候选量单列，不以本视图冒充课题达标。
+- 自动发布视图（`http://127.0.0.1:8765/release`）：v2 自动协议（`auto-agri-release-v2`）发布运行视图，读取 `data/processed/auto-release/<run>/release_manifest.json`、`READY.json`/`CALIBRATION.json`、readiness 与 summary 小型 JSON，不解压记录正文。展示整体终态（ready/partial_ready/calibration_only/no_usable_data）、各角色真实行数与状态、v2 权利台账六用途判定合计、remap/eligibility/corpus/qa/audit 阶段 headline、发布文件 rows/bytes/sha256 及限制清单。所有数字来自实际文件统计；自动审核结果一律标注 human_review_performed=false，与专家审核区分，不提供人工批准入口，不冒称课题达标。
 
 各图标明统计口径与筛选范围。已掌握来源联合统计的图可随来源筛选；出版年份、全文字符长度等仅有全量汇总的图标为“全量快照”，不制造来源内分布。CSV 输出会转义文本公式前缀，数据正文与上游 HTML 始终作为文本显示。
 
