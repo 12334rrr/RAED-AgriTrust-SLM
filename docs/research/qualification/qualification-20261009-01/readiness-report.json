@@ -1,0 +1,48 @@
+{
+  "R1": {
+    "candidate_unique_chunks": 1487662,
+    "gap": 1000000,
+    "note": "候选量单列，不计达标",
+    "qualified": 0,
+    "status": "blocked_by_rights_review_and_expert",
+    "target": 1000000
+  },
+  "R2": {
+    "status": "blocked_no_formal_corpus_or_qrels",
+    "target": "Hit@5>=0.85",
+    "value": "not_measured"
+  },
+  "R3": {
+    "gap": 20000,
+    "grounding_rate": "not_measured",
+    "qualified": 0,
+    "status": "blocked_teacher_gate_and_rights_and_expert",
+    "target": 20000
+  },
+  "R4": {
+    "dimensions": 0,
+    "gap": 500,
+    "pending_questions": 500,
+    "pesticide_subset": 0,
+    "qualified": 0,
+    "status": "pending_expert_review",
+    "target": 500
+  },
+  "R5": "not_measured",
+  "R6": "not_measured",
+  "R7": "pending_metric_definition(ADR-0001)",
+  "R8": {
+    "deliverables": "in_progress",
+    "papers": 0
+  },
+  "R9": {
+    "budget_note": "no spend this round; no paid API, no GPU rental"
+  },
+  "next_actions": [
+    "人工逐来源确认权利（见 rights_report human_confirmation_procedure）",
+    "组建专家名单并填充受控 roster，导入真实双审结果",
+    "教师调用授权（RAED_TEACHER_ENABLED + Ark/DeepSeek 条款核验）后按 100-500 条小批试生成"
+  ],
+  "review_cutoff_date": "2026-10-09",
+  "schema_version": "qualification-readiness-v1"
+}

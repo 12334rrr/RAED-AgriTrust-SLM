@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 import zlib
 
 from raed_agritrust.dashboard.data import DashboardError, Snapshot, unpack
+from raed_agritrust.dashboard.qualification import QualificationView
 from raed_agritrust.dashboard.raw import RawReader, json_array
 from raed_agritrust.dashboard.server import handler_for
 
@@ -127,6 +128,47 @@ class DashboardTests(unittest.TestCase):
                 self.assertEqual(raised.exception.code, expected)
         finally:
             server.shutdown(); server.server_close(); worker.join(timeout=2)
+
+
+class QualificationViewTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix="qual-view-fixture-")
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        run = "qual-synthetic"
+        processed = self.root / "data/processed/qualification" / run
+        processed.mkdir(parents=True)
+        manifest = {"run_id": run, "review_cutoff_date": "2026-10-09", "review_version": "rv1",
+                    "formal_counts": {"formal_index_chunks": 0}, "synthetic": True}
+        (processed / "qualification_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        interim = self.root / "data/interim/qualification" / run
+        interim.mkdir(parents=True)
+        rights = {"review_cutoff_date": "2026-10-09", "review_version": "rv1",
+                  "researcher_identity": "automated-ai-research:test",
+                  "human_approval_required": True, "research_stats": {"researched": 1},
+                  "verdict_totals": {"download": {"yes": 0, "no": 0, "unknown": 1}},
+                  "dataset_mapping_after": {}, "human_confirmation_procedure": ["..."],
+                  "matrix": {"s1": {"status": "rights_review", "rights": {"download": "unknown"},
+                                    "human_approval_required": True, "confidence": "low",
+                                    "reachability": "unreachable"}}}
+        (interim / "rights_report.json").write_text(json.dumps(rights), encoding="utf-8")
+        reports = self.root / "docs/research/qualification" / run
+        reports.mkdir(parents=True)
+        (reports / "readiness-report.json").write_text(json.dumps({"R1": {"qualified": 0}}), encoding="utf-8")
+        self.view = QualificationView(self.root)
+
+    def test_runs_and_overview_read_only_small_json(self):
+        runs = self.view.runs()
+        self.assertEqual(len(runs["runs"]), 1)
+        overview = self.view.overview("qual-synthetic")
+        self.assertEqual(overview["rights"]["research_stats"]["researched"], 1)
+        self.assertEqual(overview["manifest"]["formal_counts"]["formal_index_chunks"], 0)
+
+    def test_unknown_run_and_bad_id_rejected(self):
+        with self.assertRaises(DashboardError):
+            self.view.overview("missing-run")
+        with self.assertRaises(DashboardError):
+            self.view.overview("../escape")
 
 
 if __name__ == "__main__":

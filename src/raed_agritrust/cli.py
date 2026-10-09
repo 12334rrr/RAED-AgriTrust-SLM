@@ -224,6 +224,19 @@ def main() -> None:
     unify.add_argument("--sample-manifest", type=Path)
     unify.add_argument("--verify-only", action="store_true", help="Read-only hash verification of a completed snapshot")
 
+    qualify = commands.add_parser(
+        "data-qualify",
+        help="Rights/evidence/review qualification over a completed unification snapshot")
+    qualify.add_argument("--root", type=Path, default=Path("."))
+    qualify.add_argument("--config", type=Path, default=Path("configs/data-qualification.json"))
+    qualify.add_argument("--run-id", required=True)
+    qualify.add_argument("--stage", default="all",
+                         choices=("all", "binding", "rights", "inventory", "evidence",
+                                  "packages", "eligibility", "export", "report"))
+    qualify.add_argument("--limit", type=int)
+    qualify.add_argument("--reviews", type=Path,
+                         help="Import one reviewed submission file (roster must exist)")
+
     args = parser.parse_args()
     if args.command == "record":
         print(record_session(args.root, args.session, args.file))
@@ -251,6 +264,11 @@ def main() -> None:
         print(json.dumps(run(args.root, args.config, args.run_id, stage=args.stage,
                              resume=args.resume, dry_run=args.dry_run, limit=args.limit,
                              sample_manifest=args.sample_manifest), ensure_ascii=False, indent=2))
+    elif args.command == "data-qualify":
+        from .qualification.stages import run as qualify_run
+        print(json.dumps(qualify_run(args.root, args.config, args.run_id, stage=args.stage,
+                                     limit=args.limit, reviews=args.reviews),
+                         ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

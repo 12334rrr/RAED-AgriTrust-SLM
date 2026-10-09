@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>资格审核视图 — 农业数据观测台</title>
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 2rem; color: #1a1a1a; }
+  h1 { font-size: 1.3rem; } h2 { font-size: 1.05rem; margin-top: 1.6rem; }
+  table { border-collapse: collapse; font-size: 0.82rem; margin-top: 0.6rem; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: 3px 7px; text-align: left; }
+  th { background: #f2f4f7; }
+  .yes { color: #0a7d33; font-weight: 600; } .no { color: #b3261e; } .unknown { color: #777; }
+  .notice { background: #fff7e0; border: 1px solid #e0c878; padding: 8px 12px; font-size: 0.85rem; }
+  select, button { font-size: 0.9rem; padding: 3px 8px; }
+  .small { color: #666; font-size: 0.78rem; }
+</style>
+</head>
+<body>
+<h1>用途资格审核视图（与格式清洗完成快照相互独立）</h1>
+<p class="notice" id="notice">本页展示候选数据资格审核运行的权利研究、资格重算与正式出口状态。
+所有机器权利研究结论均待人工逐来源确认；未确认来源保持 quarantine/rights_review。</p>
+<p>
+  <label>资格审核运行：<select id="run"></select></label>
+  <button onclick="loadRun()">加载</button>
+</p>
+<div id="content"><p class="small">尚无已完成的资格审核运行时，此处为空。</p></div>
+<script>
+async function jget(url) { const r = await fetch(url); const j = await r.json(); if (j.error) throw new Error(j.error); return j; }
+function cell(v) { const s = String(v); const cls = s === 'yes' ? 'yes' : s === 'no' ? 'no' : 'unknown'; return `<td class="${cls}">${s}</td>`; }
+async function init() {
+  const runs = await jget('/api/qual-runs');
+  const sel = document.getElementById('run');
+  sel.innerHTML = runs.runs.map(r => `<option>${r.run_id}</option>`).join('') || '<option value="">（无）</option>';
+  if (runs.runs.length) loadRun();
+}
+async function loadRun() {
+  const run = document.getElementById('run').value;
+  if (!run) return;
+  const data = await jget('/api/qual-overview?run=' + encodeURIComponent(run));
+  const el = document.getElementById('content');
+  const m = data.manifest, r = data.rights || {};
+  const stats = r.research_stats || {};
+  const totals = r.verdict_totals || {};
+  const purposes = ['download', 'index', 'train', 'distill', 'redistribute', 'external_teacher'];
+  let html = `<h2>权利研究（截至 ${r.review_cutoff_date || '未知'}，版本 ${r.review_version || '-'}）</h2>`;
+  html += `<p class="small">研究者身份：${r.researcher_identity || '-'}；需人工确认：${r.human_approval_required ? '是' : '否'}；
+           完成查证 ${stats.researched ?? '-'}，未达 ${stats.unreached ?? '-'}，缺记录 ${stats.missing_research ?? '-'}。</p>`;
+  html += '<table><tr><th>用途</th>' + ['yes', 'no', 'unknown'].map(k => `<th>${k}</th>`).join('') + '</tr>';
+  for (const p of purposes) {
+    const t = totals[p] || {};
+    html += `<tr><td>${p}</td><td>${t.yes ?? 0}</td><td>${t.no ?? 0}</td><td>${t.unknown ?? 0}</td></tr>`;
+  }
+  html += '</table>';
+  html += `<h2>来源权利矩阵（${Object.keys(r.matrix || {}).length} 个来源）</h2>`;
+  html += '<table><tr><th>source_id</th><th>status</th><th>置信度</th><th>可达性</th>';
+  for (const p of purposes) html += `<th>${p}</th>`;
+  html += '<th>人工动作</th></tr>';
+  for (const [sid, row] of Object.entries(r.matrix || {})) {
+    const action = row.human_approval_required ? '待人工确认' : '已确认';
+    html += `<tr><td>${sid}</td><td>${row.status}</td><td>${row.confidence || '-'}</td><td>${row.reachability || '-'}</td>`;
+    for (const p of purposes) html += cell((row.rights || {})[p]);
+    html += `<td>${action}</td></tr>`;
+  }
+  html += '</table>';
+  const e = (m.eligibility) || {};
+  html += `<h2>资格重算与正式出口</h2><p class="small">
+    sidecar 行数 ${e.rows ?? '-'}；与基线不同 ${e.changed_from_baseline ?? '-'}；任一用途 eligible ${e.records_with_any_eligible_purpose ?? '-'}。
+    正式 R1/普通QA/R3/R4 均以 readiness 为准（当前全部 0 或 not_measured，候选量单列）。</p>`;
+  html += `<p class="small">数据集映射（资格后）：${JSON.stringify(r.dataset_mapping_after || {})}</p>`;
+  el.innerHTML = html;
+}
+init().catch(e => { document.getElementById('content').textContent = '加载失败：' + e.message; });
+</script>
+</body>
+</html>

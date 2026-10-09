@@ -9,16 +9,19 @@ import zlib
 from urllib.parse import parse_qs, urlsplit
 
 from .data import DashboardError, Snapshot
+from .qualification import QualificationView
 
 STATIC = Path(__file__).parent / "static"
 ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
+          "/qualification": ("qualification.html", "text/html; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
 
 
 def handler_for(snapshot: Snapshot):
+    qualification = QualificationView(snapshot.root)
     class Handler(BaseHTTPRequestHandler):
         server_version = "AgriTrustLocal/1"
 
@@ -85,6 +88,10 @@ def handler_for(snapshot: Snapshot):
                     result = snapshot.record_detail(arg("id"))
                 elif parsed.path == "/api/preview":
                     result = snapshot.output_preview(arg("file"), int(arg("cursor", "0")), int(arg("limit", "5")))
+                elif parsed.path == "/api/qual-runs":
+                    result = qualification.runs()
+                elif parsed.path == "/api/qual-overview":
+                    result = qualification.overview(arg("run"))
                 else:
                     self.send_json({"error": "没有这个接口。"}, 404)
                     return
