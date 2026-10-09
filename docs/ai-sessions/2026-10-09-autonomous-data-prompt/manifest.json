@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-10-09-autonomous-data-prompt",
+  "created_at_utc": "2026-10-09T15:44:40.865313+00:00",
+  "git_head_before_archive": "9a6f26b1503336bb10e4a1ac50c3c62c653d4a36",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "README.md",
+      "archive_path": "docs/ai-sessions/objects/78d73a54a2689cf682a1adf19385e1bef20102e7df4d129284482cf8effac7b3.txt",
+      "sha256": "78d73a54a2689cf682a1adf19385e1bef20102e7df4d129284482cf8effac7b3",
+      "bytes": 15030
+    },
+    {
+      "original_path": "AGENTS.md",
+      "archive_path": "docs/ai-sessions/objects/33727a988820ccc221774dae6245b5667b1789ed2781f0b9cabb381c7fde6640.txt",
+      "sha256": "33727a988820ccc221774dae6245b5667b1789ed2781f0b9cabb381c7fde6640",
+      "bytes": 1078
+    },
+    {
+      "original_path": "CLAUDE.md",
+      "archive_path": "docs/ai-sessions/objects/182a7acf896ac422dd4e647ce03520649b56e19c097ba0ce34480bf1b0105251.txt",
+      "sha256": "182a7acf896ac422dd4e647ce03520649b56e19c097ba0ce34480bf1b0105251",
+      "bytes": 6785
+    },
+    {
+      "original_path": "docs/requirements.md",
+      "archive_path": "docs/ai-sessions/objects/a4454e76e323b74c1eec0ef0a70ee04f5227c1b7137f612236b3b96149b788bb.txt",
+      "sha256": "a4454e76e323b74c1eec0ef0a70ee04f5227c1b7137f612236b3b96149b788bb",
+      "bytes": 3900
+    },
+    {
+      "original_path": "docs/ai-sessions/2026-10-09-autonomous-data-prompt.md",
+      "archive_path": "docs/ai-sessions/objects/6fe2a815a1d01360fc1fd78302b14a34880bde6fc93e1601e5ee7f2fcf2a2150.txt",
+      "sha256": "6fe2a815a1d01360fc1fd78302b14a34880bde6fc93e1601e5ee7f2fcf2a2150",
+      "bytes": 6600
+    },
+    {
+      "original_path": "docs/research/2026-10-09-autonomous-data-prompt-validation.json",
+      "archive_path": "docs/ai-sessions/objects/dab281e48d8eff918bee98c4aed826052dfabfb187514896ccd026605495bd7e.txt",
+      "sha256": "dab281e48d8eff918bee98c4aed826052dfabfb187514896ccd026605495bd7e",
+      "bytes": 1301
+    },
+    {
+      "original_path": "prompts/AUTONOMOUS_DATA_CLEANING_AND_RELEASE.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/1276774a4ef46211ed4e2f20c7522b734ca46e134cd40658783ee910e616a624.txt",
+      "sha256": "1276774a4ef46211ed4e2f20c7522b734ca46e134cd40658783ee910e616a624",
+      "bytes": 33525
+    },
+    {
+      "original_path": "prompts/AUTONOMOUS_DATA_CLEANING_AND_RELEASE.START.zh-CN.txt",
+      "archive_path": "docs/ai-sessions/objects/54021f015c5d88d64cca315fdf4bc0675893fefc896db3e6c84e897586c77b3f.txt",
+      "sha256": "54021f015c5d88d64cca315fdf4bc0675893fefc896db3e6c84e897586c77b3f",
+      "bytes": 1234
+    },
+    {
+      "original_path": "prompts/CANDIDATE_DATA_QUALIFICATION.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/34975998e784e5b432a3368ccc175924852ee3f427a047d1196587f80b2191d4.txt",
+      "sha256": "34975998e784e5b432a3368ccc175924852ee3f427a047d1196587f80b2191d4",
+      "bytes": 41527
+    },
+    {
+      "original_path": "prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/594cb9657084f6ae2cc6fd0272577f23d12a33db963e271c3cea5afe19dabba3.txt",
+      "sha256": "594cb9657084f6ae2cc6fd0272577f23d12a33db963e271c3cea5afe19dabba3",
+      "bytes": 27975
+    },
+    {
+      "original_path": "docs/research/2026-10-09-current-data-acceptance-review.md",
+      "archive_path": "docs/ai-sessions/objects/41a8c81e1e88418f044663d7edcdd4b5ebea6010b61623122b03fe0e98f1229f.txt",
+      "sha256": "41a8c81e1e88418f044663d7edcdd4b5ebea6010b61623122b03fe0e98f1229f",
+      "bytes": 10561
+    },
+    {
+      "original_path": "docs/research/2026-10-09-current-data-acceptance-review.json",
+      "archive_path": "docs/ai-sessions/objects/226d75b2375c31bdc44b346a6128cf631650231e9abf4a3ea6858e5877534dfd.txt",
+      "sha256": "226d75b2375c31bdc44b346a6128cf631650231e9abf4a3ea6858e5877534dfd",
+      "bytes": 6362
+    },
+    {
+      "original_path": "configs/data-qualification.json",
+      "archive_path": "docs/ai-sessions/objects/882b3d3b57ce6fe69a44dee0c6e3475a259bcad459612048ef6f19f9dd6c8d2d.txt",
+      "sha256": "882b3d3b57ce6fe69a44dee0c6e3475a259bcad459612048ef6f19f9dd6c8d2d",
+      "bytes": 2656
+    },
+    {
+      "original_path": "src/raed_agritrust/qualification/stages.py",
+      "archive_path": "docs/ai-sessions/objects/66e5ef45c3548ee154e05177bc9ac2ab9a4cc482098497dbb662106615d6edc2.txt",
+      "sha256": "66e5ef45c3548ee154e05177bc9ac2ab9a4cc482098497dbb662106615d6edc2",
+      "bytes": 30350
+    },
+    {
+      "original_path": "src/raed_agritrust/qualification/ledger.py",
+      "archive_path": "docs/ai-sessions/objects/fc60bcd5b2800f7a8beaf3d0854e77c5aa679c1fae9080e4a0fa1611b6ae4ad7.txt",
+      "sha256": "fc60bcd5b2800f7a8beaf3d0854e77c5aa679c1fae9080e4a0fa1611b6ae4ad7",
+      "bytes": 18748
+    },
+    {
+      "original_path": "src/raed_agritrust/data_pipeline/rights.py",
+      "archive_path": "docs/ai-sessions/objects/051fab4748bc4bbe933e5bf071e212c0145089bc7b6ca05b0c04d650204b1e25.txt",
+      "sha256": "051fab4748bc4bbe933e5bf071e212c0145089bc7b6ca05b0c04d650204b1e25",
+      "bytes": 3237
+    },
+    {
+      "original_path": "docs/protocols/r4-evalset-protocol.md",
+      "archive_path": "docs/ai-sessions/objects/82ac13a379d480fe2fa20ad1dfd77368ff81b11f9bee3d7bea14c84a336254e1.txt",
+      "sha256": "82ac13a379d480fe2fa20ad1dfd77368ff81b11f9bee3d7bea14c84a336254e1",
+      "bytes": 8557
+    },
+    {
+      "original_path": "docs/protocols/retrieval-evaluation-protocol.md",
+      "archive_path": "docs/ai-sessions/objects/c055aa0b7dfce96cbebb0c01406c3449213ddc621d32ffee55d9960d4cb96fff.txt",
+      "sha256": "c055aa0b7dfce96cbebb0c01406c3449213ddc621d32ffee55d9960d4cb96fff",
+      "bytes": 7559
+    }
+  ]
+}

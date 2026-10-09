@@ -1,0 +1,41 @@
+{
+  "baseline_manifest_counts_checked": {
+    "canonical": 5337025,
+    "chunks": 1487662,
+    "distill_candidates": 800461,
+    "qa_candidates": 214734,
+    "r4": 500
+  },
+  "claude_permission_sources": [
+    "https://claude.com/resources/articles/auto-mode",
+    "https://code.claude.com/docs/en/permissions",
+    "https://code.claude.com/docs/en/vs-code"
+  ],
+  "cli_help_checked": [
+    "data-qualify --help"
+  ],
+  "execution_sections": 24,
+  "existing_formal_counts_unchanged": true,
+  "existing_references_checked": 17,
+  "git_head": "9a6f26b1503336bb10e4a1ac50c3c62c653d4a36",
+  "human_or_expert_reviews_fabricated": false,
+  "json_config_examples_parsed": 1,
+  "latest_machine_rights_totals": {
+    "no": 229,
+    "unknown": 359,
+    "yes": 240
+  },
+  "latest_null_source_rows": 9966,
+  "latest_source_count": 138,
+  "new_cli_exists": false,
+  "new_dataset_released": false,
+  "new_pipeline_implemented_or_run": false,
+  "prompt_bytes": 33525,
+  "prompt_lines": 359,
+  "prompt_path": "prompts/AUTONOMOUS_DATA_CLEANING_AND_RELEASE.zh-CN.md",
+  "prompt_sha256": "1276774a4ef46211ed4e2f20c7522b734ca46e134cd40658783ee910e616a624",
+  "relative_links_checked": 46,
+  "scope": "prompt_document_validation_not_pipeline_execution",
+  "source_license_decisions_changed": false,
+  "teacher_calls": 0
+}
