@@ -104,11 +104,8 @@ def original_rows(path: Path, adapter: str):
         raise DashboardError("该原始格式暂不支持记录分页。")
 
 
-def _matches(item, q: str, skip: int) -> bool:
-    """Filter helper: q = case-insensitive substring over the serialized row;
-    skip counts matching rows to jump over (applied before q when both set,
-    semantics: a row must match q first, then the caller's skip counter is
-    decremented by the helper wrapper)."""
+def _matches(item, q: str) -> bool:
+    """Filter helper: q = case-insensitive substring over the serialized row."""
     if q:
         try:
             haystack = json.dumps(item, ensure_ascii=False, default=str)
@@ -123,7 +120,7 @@ def _filter_items(items, q: str, skip: int):
     """Post-filter an already-materialized page (parquet path)."""
     kept, dropped = [], 0
     for row in items:
-        if not _matches(row.get("json"), q, skip):
+        if not _matches(row.get("json"), q):
             continue
         if dropped < skip:
             dropped += 1
@@ -177,7 +174,10 @@ class RawReader:
         q = (q or "").strip()
         skip = max(0, int(skip or 0))
         if entry["adapter"] == "mxode":
-            items, total = self._parquet(path, offset, limit)
+            # with a filter, pull a wider window then post-filter so matches
+            # surface without one-request-per-page scanning
+            window = limit * 8 if (q or skip) else limit
+            items, total = self._parquet(path, offset, window)
             if q or skip:
                 items, total = _filter_items(items, q, skip)
         else:

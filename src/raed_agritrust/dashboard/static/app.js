@@ -16,6 +16,7 @@ const paths = {overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x
   audit: '<path d="M5 3h11l4 4v14H5zM15 3v5h5M8 12h8M8 16h8"/>',
   gallery: '<path d="M4 4v16h17M8 15v-5m5 5V6m5 9v-8"/>',
   raw: '<path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18"/>',
+  releaseData: '<path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   readiness: '<path d="M5 3h14v18H5zM8 7l1 1 2-2m2 1h3M8 12h3m2 0h3M8 17h3m2 0h3"/>'};
 const sections = {
   overview: ['数据总览', '农业数据，全景可见。', '从来源、流向到拆分，一眼掌握当前数据快照。', '全量快照概览'],
@@ -24,14 +25,16 @@ const sections = {
   quality: ['质量与用途', '候选与合格，分别看清。', '理解去重、审核缺口与用途阻断，追踪正式合格数量。', '质量、授权与验收缺口'],
   storage: ['存储与运行', '让大文件，也有清晰轮廓。', '文件体积、行数、阶段耗时与资源观察，不再需要直接打开大文件。', '文件与处理过程'],
   explorer: ['记录浏览', '从图表，走进一条记录。', '按来源和状态分页查看规范记录，展开正文、出处与审核字段。', '分页浏览 · 按需加载'],
-  raw: ['原始 JSON 分页', '直接看到，原始数据。', '原始字段逐条呈现；按文件和页码查看，保留出处与原始格式说明。', '原始文件记录 · JSON 视图'],
+  raw: ['原始 JSON 分页', '直接看到，原始数据。', '原始字段逐条呈现；按文件和页码查看，支持内容子串筛选，保留出处与原始格式说明。', '原始文件记录 · JSON 视图'],
+  releaseData: ['自动发布数据', '本轮发布，逐条可查。', '浏览 auto-agri-release-v2 发布的语料、QA 与评测数据；按来源、数据集、切分与语言筛选，逐条追溯。', '发布数据浏览 · 可筛选'],
   readiness: ['项目达标情况', '能做到哪里，缺什么。', '对照课题 R1–R7，分别查看候选数量、正式合格数量和未实测指标。', '课题数据准备与验收'],
   audit: ['口径与校验', '每一个数字，都有出处。', '查看快照校验、统计口径、未实测指标与数据文件位置。', '审计与复现信息'],
   gallery: ['图表总览', '把数据的每一面，放在一起。', '适用的图形全部汇集；可搜索、放大、切换数据表或导出。', '全部图表 · 按需渲染']
 };
 const state = {view: 'overview', source: '', search: '', kind: '', snapshot: null, charts: [], recordsTab: 'records',
   cursors: [0], page: 0, next: null, request: 0, index: null, chartDialog: null, recordToken: 0,
-  recordsMode: 'json', pageSize: 10, rawFile: null, rawOffset: 0, rawLimit: 5, rawFilesPage: 1, rawQuery: '', rawRequest: 0, sampleRequest: 0};
+  recordsMode: 'json', pageSize: 10, rawFile: null, rawOffset: 0, rawLimit: 5, rawFilesPage: 1, rawQuery: '', rawContentQuery: '', rawRequest: 0, sampleRequest: 0,
+  releaseRun: '', releaseFile: '', releaseCursor: 0, releaseF1: '', releaseF2: '', releaseQ: '', releaseToken: 0};
 let observer, dialogInstance, toastTimer;
 const instances = new Map();
 
@@ -168,7 +171,7 @@ function drawCharts() {
     && (!state.kind || item.kind === state.kind)
     && (!state.search || `${item.title} ${item.kind} ${item.note}`.toLowerCase().includes(state.search.toLowerCase())));
   $('chartCount').textContent = `${visible.length} 张图表`;
-  $('chartGrid').hidden = ['explorer', 'raw', 'readiness', 'audit'].includes(state.view);
+  $('chartGrid').hidden = ['explorer', 'raw', 'releaseData', 'readiness', 'audit'].includes(state.view);
   if ($('chartGrid').hidden) return;
   if (!visible.length) {
     const empty = make('div', 'empty'); empty.append(make('h3', '', '没有匹配的图表'), make('p', '', '尝试清空搜索或切换图形类型。')); $('chartGrid').append(empty); return;
@@ -444,6 +447,17 @@ function renderReadiness() {
   const items = make('ol', 'audit-list');
   for (const text of ['按来源台账补充访问、索引、训练、蒸馏等各用途授权证据。', '围绕真实农技问题补独立出处与证据 span，保留版本、地区、日期和适用条件。', '完成专家抽样、农药标签核对和四维评测标签，再估计误删、漏放及一致率。', '对正式可用来源生成证据问答，通过接地、一致性、格式安全过滤，按合格数量统计。', '冻结真实测试集，运行检索、学生训练、同规模对比和单卡推理验收。']) items.append(make('li', '', text));
   next.box.append(items); $('readiness').replaceChildren(main.box, next.box);
+  const v2 = panel('本轮自动发布对照（auto-agri-release-v2 · 项目口径核算）', '按 docs/requirements.md 逐条适用（readiness-report-v2）；机器自动审核 human_review_performed=false，披露项随行显示。');
+  const holder = make('div'); v2.box.append(holder, button('浏览发布数据 →', () => {location.hash = '#releaseData';}));
+  $('readiness').append(v2.box);
+  api('/api/release-requirements', {run: 'auto-release-20261010-01'}).then(req => {
+    if (state.view !== 'readiness') return;
+    holder.replaceChildren(simpleTable(req.panels.map(p => ({
+      项: p.id + ' ' + p.title, 判定: p.status,
+      关键指标: p.metrics.map(m => `${m.k} = ${typeof m.v === 'object' ? JSON.stringify(m.v) : (m.v ?? '—')}`).join('；') || '—',
+      缺口与披露: p.gap || '—'
+    }))));
+  }).catch(error => {holder.replaceChildren(make('div', 'page-error', '读取自动发布对照失败：' + error.message));});
 }
 
 async function renderRaw() {
@@ -456,8 +470,16 @@ async function renderRaw() {
   const pages = make('div', 'pagination'), filePage = make('span'), buttons = make('div', 'page-buttons');
   const prev = button('← 文件上一页', () => {if (state.rawFilesPage > 1) {state.rawFilesPage--; renderRaw();}});
   const next = button('文件下一页 →', () => {state.rawFilesPage++; renderRaw();}); buttons.append(prev, next); pages.append(filePage, buttons); listing.box.append(pages);
-  const preview = panel('原始记录 JSON', '选定原始文件后自动展示第一页，所有记录默认展开，可切换每页条数或跳到指定页码。');
+  const preview = panel('原始记录 JSON', '选定原始文件后自动展示第一页，所有记录默认展开，可切换每页条数或跳到指定页码；支持内容子串筛选（在时间预算内流式扫描，连续下一页遍历全文件）。');
   const contents = make('div'); contents.id = 'rawPageContents'; preview.box.append(contents);
+  const filterForm = make('form', 'page-buttons'); const filterInput = make('input', 'table-filter');
+  filterInput.type = 'search'; filterInput.placeholder = '内容子串筛选（如 稻瘟 / maize）'; filterInput.value = state.rawContentQuery;
+  filterForm.append(filterInput); const filterSubmit = make('button', 'button subtle', '应用筛选'); filterSubmit.type = 'submit'; filterForm.append(filterSubmit);
+  const filterClear = make('button', 'button subtle', '清除'); filterClear.type = 'button';
+  filterClear.addEventListener('click', () => {state.rawContentQuery = ''; state.rawOffset = 0; renderRaw();});
+  filterForm.append(filterClear);
+  filterForm.addEventListener('submit', event => {event.preventDefault(); state.rawContentQuery = filterInput.value.trim(); state.rawOffset = 0; renderRaw();});
+  preview.head.append(filterForm);
   $('rawExplorer').replaceChildren(listing.box, preview.box);
   try {
     const data = await api('/api/raw-files', {source: state.source, q: state.rawQuery, page: state.rawFilesPage, limit: 10});
@@ -480,10 +502,11 @@ async function loadRawPage(request) {
   const target = $('rawPageContents'); if (!target || !state.rawFile) return;
   target.textContent = '正在读取当前页原始字段…';
   try {
-    const data = await api('/api/raw-page', {file: state.rawFile.key, offset: state.rawOffset, limit: state.rawLimit});
+    const data = await api('/api/raw-page', {file: state.rawFile.key, offset: state.rawOffset, limit: state.rawLimit, q: state.rawContentQuery});
     if (request !== state.rawRequest || state.view !== 'raw') return;
     target.replaceChildren();
     const header = make('div', 'raw-file-header'); header.append(make('h3', '', data.file.name), badge(data.file.format), make('p', 'mono', data.file.path), make('p', 'chart-note', `${data.notice} 每个字段最多显示 ${num(data.field_character_limit)} 字符；此处导出只包含当前预览页。`)); target.append(header);
+    if (state.rawContentQuery) {const filterNote = make('p', 'chart-note', `内容筛选：包含「${state.rawContentQuery}」的记录（流式扫描中，下一页接续当前进度）。`); target.append(filterNote);}
     const controls = make('div', 'explorer-controls');
     controls.append(selectField('每页原始记录', 'rawPageSize', [5, 10, 20].map(n => [String(n), String(n)]), String(state.rawLimit)));
     const jump = make('label', '', '跳到页码'), input = make('input'); input.type = 'number'; input.min = 1; input.value = Math.floor(data.offset / data.limit) + 1;
@@ -505,6 +528,101 @@ async function loadRawPage(request) {
     if (!data.items.length) target.append(make('div', 'empty', '该页没有可展示记录，可能已到文件末尾。'));
     target.append(pagination());
   } catch (error) {if (request === state.rawRequest) target.replaceChildren(make('div', 'page-error', error.message));}
+}
+
+async function renderReleaseData() {
+  const host = $('releaseData'); const request = ++state.recordToken;
+  host.replaceChildren();
+  let runs = [];
+  try { runs = (await api('/api/release-runs')).runs.filter(item => item.overall_status); }
+  catch (error) { host.append(panel('自动发布数据', '').box, make('div', 'page-error', '读取发布运行失败：' + error.message)); return; }
+  if (!runs.length) { host.append(panel('没有自动发布运行', '运行 auto-release 后此处展示发布语料、QA 与评测数据的可筛选浏览。').box); return; }
+  if (!state.releaseRun || !runs.some(item => item.run_id === state.releaseRun)) state.releaseRun = runs[0].run_id;
+  let req = null;
+  try { req = await api('/api/release-requirements', {run: state.releaseRun}); }
+  catch (error) { host.append(make('div', 'page-error', '读取发布清单失败：' + error.message)); return; }
+
+  const runPanel = panel('发布运行', 'auto-agri-release-v2 协议产出；数字来自发布清单、READY 与账本的真实统计，机器自动审核 human_review_performed=false。');
+  const runSel = make('select'); runSel.style.minWidth = '260px';
+  for (const item of runs) {const option = make('option', '', `${item.run_id} · ${item.overall_status}`); option.value = item.run_id; runSel.append(option);}
+  runSel.value = state.releaseRun;
+  runSel.addEventListener('change', () => {state.releaseRun = runSel.value; state.releaseFile = ''; state.releaseCursor = 0; renderReleaseData();});
+  runPanel.head.append(runSel);
+  runPanel.box.append(simpleTable([
+    {角色: '知识语料', 行数: num(req.role_counts.knowledge_corpus || 0)},
+    {角色: '普通QA训练（规则核验·事实性未校准）', 行数: num(req.role_counts.ordinary_training || 0)},
+    {角色: '证据QA（span引用+三关）', 行数: num(req.role_counts.evidence_training || 0)},
+    {角色: '教师试点（teacher_pending_expert）', 行数: num(req.role_counts.teacher_pilot || 0)},
+    {角色: '检索语料 / 索引文档', 行数: `${num(req.role_counts.retrieval_corpus || 0)} / ${num(req.role_counts.retrieval_index || 0)}`},
+    {角色: '评测题（automatic_eval）', 行数: num(req.role_counts.automatic_evaluation || 0)},
+    {角色: '教师蒸馏（正式R3）', 行数: `${num(req.role_counts.teacher_distillation || 0)} — 门禁关闭，skipped`}
+  ]));
+  host.append(runPanel.box);
+
+  const rPanel = panel('R1–R9 项目口径对照（readiness-report-v2）', '按 docs/requirements.md 逐条适用；每个判定附缺口与披露，未测不隐藏。');
+  rPanel.box.append(simpleTable(req.panels.map(p => ({
+    项: p.id + ' · ' + p.title, 判定: p.status,
+    关键指标: p.metrics.map(m => `${m.k} = ${typeof m.v === 'object' ? JSON.stringify(m.v) : (m.v ?? '—')}`).join('；') || '—',
+    缺口与披露: p.gap || '—'
+  }))));
+  host.append(rPanel.box);
+
+  let files = null;
+  try { files = await api('/api/release-files', {run: state.releaseRun}); }
+  catch (error) { host.append(make('div', 'page-error', '读取发布文件清单失败：' + error.message)); return; }
+  const jsonls = [];
+  for (const list of Object.values(files.groups || {})) for (const item of list) if (item.path.endsWith('.jsonl')) jsonls.push(item);
+  if (!jsonls.length) { host.append(panel('发布数据浏览', '没有可浏览的 JSONL 文件。').box); return; }
+  if (!state.releaseFile || !jsonls.some(item => item.path === state.releaseFile)) state.releaseFile = jsonls[0].path;
+
+  const browser = panel('发布数据浏览（支持筛选）', '字段=值 精确筛选（支持点号嵌套，如 auto_v2.dataset=Mxode、language=zh）+ 子串搜索；大数据集为渐进扫描，连续「下一页」遍历全文件。');
+  const controls = make('div', 'explorer-controls');
+  const fileSel = make('select'); fileSel.style.minWidth = '300px';
+  for (const item of jsonls) {const option = make('option', '', `${item.path}（${num(item.rows)} 行）`); option.value = item.path; fileSel.append(option);}
+  fileSel.value = state.releaseFile;
+  fileSel.addEventListener('change', () => {state.releaseFile = fileSel.value; state.releaseCursor = 0; renderReleaseData();});
+  const fieldA = make('input'); fieldA.placeholder = '字段=值，如 dataset=Mxode'; fieldA.value = state.releaseF1; fieldA.style.minWidth = '200px';
+  const fieldB = make('input'); fieldB.placeholder = 'language=zh / auto_v2.dataset=…'; fieldB.value = state.releaseF2; fieldB.style.minWidth = '230px';
+  const textQ = make('input'); textQ.type = 'search'; textQ.placeholder = '子串搜索（如 稻瘟 / maize）'; textQ.value = state.releaseQ; textQ.style.minWidth = '180px';
+  const apply = button('应用筛选', () => {state.releaseF1 = fieldA.value.trim(); state.releaseF2 = fieldB.value.trim(); state.releaseQ = textQ.value.trim(); state.releaseCursor = 0; renderReleaseData();}, 'button');
+  const clearFilters = button('清除筛选', () => {fieldA.value = ''; fieldB.value = ''; textQ.value = ''; state.releaseF1 = ''; state.releaseF2 = ''; state.releaseQ = ''; state.releaseCursor = 0; renderReleaseData();}, 'button subtle');
+  controls.append(fileSel, fieldA, fieldB, textQ, apply, clearFilters);
+  browser.head.append(controls);
+  const list = make('div'); browser.box.append(list);
+  host.append(browser.box);
+
+  const parsePair = text => {const index = text.indexOf('='); return index > 0 ? [text.slice(0, index).trim(), text.slice(index + 1).trim()] : null;};
+  const filters = [state.releaseF1, state.releaseF2].map(parsePair).filter(Boolean);
+  const parameters = {run: state.releaseRun, file: state.releaseFile, cursor: state.releaseCursor, limit: 10};
+  for (const [key, value] of filters) parameters['f.' + key] = value;
+  if (state.releaseQ) parameters.q = state.releaseQ;
+  let data;
+  try { data = await api('/api/release-preview', parameters); }
+  catch (error) { list.replaceChildren(make('div', 'page-error', '读取失败：' + error.message)); return; }
+  list.replaceChildren();
+  const filterNote = make('p', 'chart-note', `本页扫描 ${num(data.scanned_rows)} 行${data.exhausted ? ' · 已到文件尾' : ' · 继续下一页向文件尾扫描'} · 文件总行 ${num(data.file_rows)}${filters.length ? ' · 字段筛选 ' + filters.map(([k, v]) => k + '=' + v).join(', ') : ''}${state.releaseQ ? ' · 子串「' + state.releaseQ + '」' : ''}`);
+  list.append(filterNote);
+  if (!data.rows.length) list.append(make('div', 'empty', '没有匹配行（或已到文件尾）。'));
+  for (const [index, item] of data.rows.entries()) {
+    const card = make('details', 'json-record'); card.open = index < 3;
+    const identity = item.record_id || item.sample_id || item.chunk_id || item.item_id || item.query_id || ('第' + (index + 1) + '条');
+    const summary = make('summary', '', `${identity.slice(0, 40)}`);
+    const toolbar = make('div', 'json-toolbar');
+    if (/^[0-9a-f]{64}$/.test(item.record_id || '')) {
+      toolbar.append(button('查看父记录（state.sqlite）', () => openRecord(item.record_id), 'button subtle'));
+    }
+    toolbar.append(button('复制 JSON', () => copy(JSON.stringify(item, null, 2)), 'button subtle'));
+    card.append(summary, toolbar, make('pre', 'json-code', JSON.stringify(item, null, 2)));
+    list.append(card);
+  }
+  const pagination = make('div', 'pagination');
+  const info = make('span', '', `返回 ${num(data.rows.length)} 行 · 起始游标 ${num(data.cursor)}`);
+  const buttons = make('div', 'page-buttons');
+  const prev = button('← 上一页', () => {state.releaseCursor = Math.max(0, data.cursor - 10); renderReleaseData();});
+  const next = button('下一页 →', () => {if (data.next_cursor != null) {state.releaseCursor = data.next_cursor; renderReleaseData();}});
+  prev.disabled = data.cursor === 0 || filters.length > 0 || !!state.releaseQ;
+  next.disabled = data.next_cursor == null;
+  buttons.append(prev, next); pagination.append(info, buttons); list.append(pagination);
 }
 
 function renderAudit() {
@@ -564,9 +682,11 @@ function render() {
   updateNavigation(); updateMetrics(); drawCharts();
   $('explorer').hidden = state.view !== 'explorer'; $('audit').hidden = state.view !== 'audit';
   $('rawExplorer').hidden = state.view !== 'raw'; $('readiness').hidden = state.view !== 'readiness'; $('overviewDetails').hidden = state.view !== 'overview';
-  $('chartSearch').disabled = ['explorer', 'raw', 'readiness', 'audit'].includes(state.view); $('kindFilter').disabled = $('chartSearch').disabled;
+  $('releaseData').hidden = state.view !== 'releaseData';
+  $('chartSearch').disabled = ['explorer', 'raw', 'releaseData', 'readiness', 'audit'].includes(state.view); $('kindFilter').disabled = $('chartSearch').disabled;
   if (state.view === 'overview') renderOverviewDetails();
   if (state.view === 'raw') renderRaw();
+  if (state.view === 'releaseData') renderReleaseData();
   if (state.view === 'readiness') renderReadiness();
   if (state.view === 'explorer') renderExplorer();
   if (state.view === 'audit') renderAudit();
