@@ -174,12 +174,12 @@ class RawReader:
         q = (q or "").strip()
         skip = max(0, int(skip or 0))
         if entry["adapter"] == "mxode":
-            # with a filter, pull a wider window then post-filter so matches
-            # surface without one-request-per-page scanning
-            window = limit * 8 if (q or skip) else limit
-            items, total = self._parquet(path, offset, window)
             if q or skip:
-                items, total = _filter_items(items, q, skip)
+                items, total, scanned, exhausted = self._parquet_scan(path, offset, limit, q, skip)
+            else:
+                items, total = self._parquet(path, offset, limit)
+                scanned = limit
+                exhausted = len(items) <= limit
         else:
             deadline = time.monotonic() + 8
             items = []
@@ -187,6 +187,7 @@ class RawReader:
             generator = original_rows(path, entry["adapter"])
             scanned = 0
             skipped_matches = 0
+            exhausted = False
             try:
                 for index, item in enumerate(generator):
                     if time.monotonic() > deadline:
@@ -202,6 +203,8 @@ class RawReader:
                         items.append({"row_index": index, "json": clip_tree(item, 4000)})
                     if len(items) >= limit + 1:
                         break
+                else:
+                    exhausted = True
             except ET.ParseError as error:
                 raise DashboardError("原始 XML 文件无法解析，请核对解析失败台账。") from error
             finally:
@@ -214,9 +217,58 @@ class RawReader:
             next_offset = offset + scanned if (q or skip) else offset + limit
         return {"file": entry, "offset": offset, "limit": limit, "total": total,
                 "items": items[:limit], "next_offset": next_offset,
-                "filter": {"q": q, "skip": skip},
+                "filter": {"q": q, "skip": skip}, "scanned": scanned,
+                "exhausted": exhausted,
                 "field_character_limit": 4000, "scope": "original_file_bounded_json_view",
-                "notice": "JSON / JSONL 保留原始字段；Parquet、XML、HTML 是 JSON 转换视图。长字段截断，未改写原文件。"}
+                "notice": "JSON / JSONL 保留原始字段；Parquet、XML、HTML 是 JSON 转换视图。长字段截断，未改写原文件。筛选时在预算内前向扫描，下一页接续进度。"}
+
+    def _parquet_scan(self, path: Path, offset: int, limit: int, q: str, skip: int):
+        """Filtered parquet read: scan rows forward from ``offset`` within a
+        time/row budget, keeping rows that match ``q`` (after ``skip``
+        matches), until ``limit + 1`` matches are collected or the file ends.
+        Returns (items, total, rows_scanned, exhausted)."""
+        try:
+            import pyarrow.parquet as pq
+        except ImportError as error:
+            raise DashboardError("Parquet 预览需要已安装的 pyarrow；本机清洗环境使用 21.0.0。") from error
+        parquet = pq.ParquetFile(path)
+        total = parquet.metadata.num_rows
+        deadline = time.monotonic() + 6
+        items: list = []
+        cursor = 0
+        scanned = 0
+        skipped = 0
+        exhausted = False
+        for group in range(parquet.num_row_groups):
+            size = parquet.metadata.row_group(group).num_rows
+            if cursor + size <= offset:
+                cursor += size
+                continue
+            within = 0
+            for batch in parquet.iter_batches(batch_size=512, row_groups=[group], use_threads=False):
+                first = max(0, offset - cursor - within)
+                if first >= batch.num_rows:
+                    within += batch.num_rows
+                    continue
+                rows = batch.slice(first).to_pylist()
+                for index, row in enumerate(rows):
+                    if time.monotonic() > deadline:
+                        return items[:limit], total, scanned, exhausted
+                    scanned += 1
+                    converted = json.loads(json.dumps(row, ensure_ascii=False, default=lambda value: value.isoformat() if isinstance(value, (date, datetime)) else str(value)))
+                    converted = clip_tree(converted, 4000)
+                    if not _matches(converted, q):
+                        continue
+                    if skipped < skip:
+                        skipped += 1
+                        continue
+                    items.append({"row_index": cursor + within + first + index, "json": converted})
+                    if len(items) >= limit + 1:
+                        return items, total, scanned, False
+                within += batch.num_rows
+            cursor += size
+        exhausted = True
+        return items[:limit], total, scanned, exhausted
 
     def _parquet(self, path: Path, offset: int, limit: int):
         try:

@@ -198,7 +198,7 @@ function drawCharts() {
     && (!state.kind || item.kind === state.kind)
     && (!state.search || `${item.title} ${item.kind} ${item.note}`.toLowerCase().includes(state.search.toLowerCase())));
   $('chartCount').textContent = `${visible.length} 张图表`;
-  $('chartGrid').hidden = ['explorer', 'raw', 'releaseData', 'readiness', 'audit'].includes(state.view);
+  $('chartGrid').hidden = ['browse', 'acceptance'].includes(state.view);
   if ($('chartGrid').hidden) return;
   if (!visible.length) {
     const empty = make('div', 'empty'); empty.append(make('h3', '', '没有匹配的图表'), make('p', '', '尝试清空搜索或切换图形类型。')); $('chartGrid').append(empty); return;
@@ -544,7 +544,7 @@ async function renderRaw() {
   $('rawExplorer').replaceChildren(listing.box, preview.box);
   try {
     const data = await api('/api/raw-files', {source: state.source, q: state.rawQuery, page: state.rawFilesPage, limit: 10});
-    if (request !== state.rawRequest || state.view !== 'raw') return;
+    if (request !== state.rawRequest || state.view !== 'browse' || state.browseTab !== 'raw') return;
     if (!state.rawFile || (state.source && state.rawFile.dataset !== state.source)) {state.rawFile = data.default_file; state.rawOffset = 0;}
     files.replaceChildren(table(['原始文件', '来源 / 格式', '原始条目', '体积', '选择'], data.items, (tr, item) => {
       const name = make('td'); name.append(make('strong', 'file-name', item.name), make('small', 'file-path mono', item.path)); tr.append(name);
@@ -564,7 +564,7 @@ async function loadRawPage(request) {
   target.textContent = '正在读取当前页原始字段…';
   try {
     const data = await api('/api/raw-page', {file: state.rawFile.key, offset: state.rawOffset, limit: state.rawLimit, q: state.rawContentQuery});
-    if (request !== state.rawRequest || state.view !== 'raw') return;
+    if (request !== state.rawRequest || state.view !== 'browse' || state.browseTab !== 'raw') return;
     target.replaceChildren();
     const header = make('div', 'raw-file-header'); header.append(make('h3', '', data.file.name), badge(data.file.format), make('p', 'mono', data.file.path), make('p', 'chart-note', `${data.notice} 每个字段最多显示 ${num(data.field_character_limit)} 字符；此处导出只包含当前预览页。`)); target.append(header);
     if (state.rawContentQuery) {const filterNote = make('p', 'chart-note', `内容筛选：包含「${state.rawContentQuery}」的记录（流式扫描中，下一页接续当前进度）。`); target.append(filterNote);}
