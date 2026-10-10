@@ -43,6 +43,32 @@
 
 ## 本地运行
 
+### 自动发布数据包（v2，可直接加载）
+
+`auto-release-20261010-01` 运行按 ADR-0006 自动协议产出真实非空数据（机器自动审核，
+`human_review_performed=false`，不冒称专家验证，不构成课题验收）：
+
+| 角色 | 数量 | 入口 |
+|---|---:|---|
+| 知识语料（corpus/chunks.jsonl） | 1,470,640 | `auto-release-load --role knowledge_corpus` |
+| 检索语料 + 分片 BM25 索引 | 1,470,640 / 48片 | `auto-release-query --query '...'` |
+| 普通QA训练（Mxode，CC BY-SA 4.0） | 179,078 | `--role ordinary_qa` |
+| 证据QA训练（span精确引用+三关） | 1,249 | `--role evidence_qa` |
+| messages 消费视图 | 180,327 | `--role messages_train` |
+| 自动评测（500题+120扰动） | 500 | `--role automatic_eval` |
+| 教师蒸馏 | skipped | 门禁关闭（RAED_TEACHER_ENABLED），R3 保持 0 |
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m raed_agritrust.cli auto-release-status --run-id auto-release-20261010-01
+python -m raed_agritrust.cli auto-release-query --run-id auto-release-20261010-01 --query '水稻稻瘟病的症状' --top-k 5
+python -m raed_agritrust.cli auto-release-load --run-id auto-release-20261010-01 --role ordinary_qa --limit 3
+```
+
+限制：普通QA事实正确性未校准（规则核验）；检索指标为自动测量（当前自动查询构造退化，
+Hit@5=0.0588 如实报告）；65 来源仍 rights_review；许可义务（署名/ShareAlike/NC）见
+`provenance/source_and_license_refs.jsonl`。看板 `http://127.0.0.1:8765/release` 有只读视图。
+
 ### 数据可视化与原始 JSON 分页
 
 在项目根目录运行 `.\scripts\start_data_dashboard.ps1`，打开 `http://127.0.0.1:8765`。本机看板提供 41 张图、29 种图形表现、首页真实示例、规范 JSON 与原始 JSON 分页、出处定位和 R1–R7 达标情况；不加载整份大文件。原始 JSON / JSONL 保留字段，Parquet / XML / HTML 标注转换视图。正式合格出口仍为 0。启动、停止、字段截断和统计口径见[看板说明](docs/data/dashboard.zh-CN.md)，实测与局限见[验证报告](docs/research/2026-10-09-data-dashboard-validation.json)。

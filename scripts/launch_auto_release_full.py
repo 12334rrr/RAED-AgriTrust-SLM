@@ -27,7 +27,7 @@ def main():
     if src_rstate.exists() and not dst_rstate.exists():
         shutil.copyfile(src_rstate, dst_rstate)
         print(f"reused rstate projection from {CAL} ({src_rstate.stat().st_size} bytes)")
-    cmd = [PY, "-X", "utf8", "-c",
+    cmd = [PY, "-X", "utf8", "-u", "-c",
            "import os, sys\n"
            f"sys.path.insert(0, os.path.join(r'{ROOT}', 'src'))\n"
            "pkg = [n for n in os.listdir(os.path.join(r'" + str(ROOT) + "', 'src')) if n.startswith('raed')][0]\n"

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .index_v2 import PersistentBM25Index
+from .index_v2 import ShardedBM25Index
 
 RELEASE_ROOT = "data/processed/auto-release"
 
@@ -99,10 +99,10 @@ def _validate_row(role: str, row: dict, seen: set[str]):
 
 def query_index(root: Path, run_id: str, query: str, *, top_k: int = 5) -> dict:
     processed = _release_dir(root, run_id)
-    index_path = processed / "retrieval" / "index" / "bm25.sqlite"
-    if not index_path.exists():
+    index_dir = processed / "retrieval" / "index"
+    if not (index_dir / "manifest.json").exists():
         raise FileNotFoundError("index not built; run the index stage first")
-    index = PersistentBM25Index(index_path)
+    index = ShardedBM25Index(index_dir)
     try:
         hits = index.search(query, top_k=top_k)
         corpus = processed / "retrieval" / "retrieval-corpus.jsonl"

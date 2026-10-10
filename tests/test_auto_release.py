@@ -228,10 +228,11 @@ class IndexRoundTripTests(unittest.TestCase):
             ]
             corpus.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n",
                               encoding="utf-8")
-            out = Path(tmp) / "bm25.sqlite"
-            result = index_v2.build_index(corpus, out, corpus_sha256="x", log=lambda *_: None)
+            out = Path(tmp) / "index"
+            result = index_v2.build_sharded_index(corpus, out, corpus_sha256="x",
+                                                  log=lambda *_: None)
             self.assertEqual(result["n_docs"], 2)
-            index = index_v2.PersistentBM25Index(out)
+            index = index_v2.ShardedBM25Index(out)
             try:
                 hits = index.search("稻瘟病的症状", top_k=2)
                 self.assertTrue(hits)
@@ -606,7 +607,7 @@ class EndToEndTests(unittest.TestCase):
                              ["system", "user", "assistant"])
 
         # index queryable
-        index_path = processed / "retrieval/index/bm25.sqlite"
+        index_path = processed / "retrieval/index/manifest.json"
         self.assertTrue(index_path.exists())
         answer = consumers.query_index(root, "auto-e2e", "稻瘟病", top_k=2)
         self.assertTrue(answer["results"])

@@ -37,7 +37,7 @@ from ..data_pipeline.contract import digest, normalize, question_key, seal
 from ..data_pipeline.quality import RISK
 from .. import dosage
 from ..metrics import bootstrap_mean_ci, hit_at_k, mean, ndcg_at_k, recall_at_k
-from .index_v2 import PersistentBM25Index
+from .index_v2 import ShardedBM25Index
 
 PERTURBATION_VERSION = "controlled-perturbation-v2"
 _SCALE = re.compile(r"(\d+(?:\.\d+)?)\s*(克|克/亩|毫升|ml|g|mL|倍)")
@@ -65,15 +65,20 @@ def stage_eval(root: Path, cfg: dict, paths: dict, base_dir: Path) -> dict:
     interim = paths["interim"]
     eval_cfg = cfg["evaluation"]
 
-    index_meta_path = processed / "retrieval" / "index" / "bm25.sqlite"
-    index = PersistentBM25Index(index_meta_path) if index_meta_path.exists() else None
+    index_meta_path = processed / "retrieval" / "index" / "manifest.json"
+    index = ShardedBM25Index(index_meta_path.parent) if index_meta_path.exists() else None
 
     corpus_path = processed / "retrieval" / "retrieval-corpus.jsonl"
     eval_out_rows: list[dict] = []
     stats: Counter = Counter()
     cluster_of_key: dict[str, str] = {}
 
+    # Phase 1: retrieve for all questions up front, collecting the union of
+    # cited chunk ids so the corpus text lookup is a SINGLE streaming pass
+    # (per-query streaming of a 2 GB corpus would be ~10^3 full reads).
+    pending: list[dict] = []
     seen_keys: set[str] = set()
+    wanted_chunks: set[str] = set()
     with (base_dir / "r4_candidates.jsonl").open("r", encoding="utf-8") as fh:
         for line in fh:
             if not line.strip():
@@ -128,43 +133,53 @@ def stage_eval(root: Path, cfg: dict, paths: dict, base_dir: Path) -> dict:
                 row["unanswerable_reason"] = "no_registered_evidence"
                 row["basis"] = "structured_rule_checked"
                 stats["pesticide_unanswerable"] += 1
-            else:
-                answerable = False
-                if index is not None and gold_answer:
-                    hits = index.search(question, top_k=5)
-                    if hits:
-                        wanted = {h.chunk_id for h in hits}
-                        texts = _need_text_lookup(corpus_path, wanted)
-                        gold_norm = normalize(gold_answer)
-                        for h in hits:
-                            text = texts.get(h.chunk_id) or ""
-                            if gold_norm and gold_norm in normalize(text):
-                                row["context"] = text[:1600]
-                                row["gold_evidence"] = [h.chunk_id]
-                                row["answerable"] = True
-                                row["basis"] = "published_gold_reused+lexical_attach"
-                                stats["answerable_evidence_attached"] += 1
-                                answerable = True
-                                break
-                        if not answerable:
-                            stats["unanswerable_no_evidence"] += 1
-                    else:
-                        stats["unanswerable_no_retrieval_hit"] += 1
+            elif index is not None and gold_answer:
+                hits = index.search(question, top_k=5)
+                if hits:
+                    row["_hits"] = [h.chunk_id for h in hits]
+                    wanted_chunks.update(row["_hits"])
                 else:
-                    stats["unanswerable_no_gold_or_index"] += 1
-                if not answerable:
-                    row["needs_clarification"] = ["independent_evidence"]
-                    row["unanswerable_reason"] = "no_registered_evidence"
-                    row["basis"] = "structured_rule_checked"
-            if row["answerable"]:
-                row.pop("unanswerable_reason", None)
-                row.pop("needs_clarification", None)
+                    stats["unanswerable_no_retrieval_hit"] += 1
             else:
-                row.pop("gold_evidence", None)
-            cluster = cluster_of_key.setdefault(qk, f"cl-{len(cluster_of_key):05d}")
-            row["paraphrase_cluster_id"] = cluster
-            seal(row)
-            eval_out_rows.append(row)
+                stats["unanswerable_no_gold_or_index"] += 1
+            pending.append((row, gold_answer))
+
+    # Phase 2: one streaming pass collects texts for every wanted chunk.
+    chunk_texts = _need_text_lookup(corpus_path, wanted_chunks) if wanted_chunks else {}
+
+    # Phase 3: attach evidence where the benchmark gold answer appears
+    # verbatim in a retrieved accepted chunk; everything else stays
+    # unanswerable with a recorded reason.
+    for row, gold_answer in pending:
+        hits = row.pop("_hits", None)
+        answerable = False
+        if hits:
+            gold_norm = normalize(gold_answer)
+            for cid in hits:
+                text = chunk_texts.get(cid) or ""
+                if gold_norm and gold_norm in normalize(text):
+                    row["context"] = text[:1600]
+                    row["gold_evidence"] = [cid]
+                    row["answerable"] = True
+                    row["basis"] = "published_gold_reused+lexical_attach"
+                    stats["answerable_evidence_attached"] += 1
+                    answerable = True
+                    break
+            if not answerable:
+                stats["unanswerable_no_evidence"] += 1
+        if not answerable and row["unanswerable_reason"] is None and row["basis"] is None:
+            row["needs_clarification"] = ["independent_evidence"]
+            row["unanswerable_reason"] = "no_registered_evidence"
+            row["basis"] = "structured_rule_checked"
+        if row["answerable"]:
+            row.pop("unanswerable_reason", None)
+            row.pop("needs_clarification", None)
+        else:
+            row.pop("gold_evidence", None)
+        cluster = cluster_of_key.setdefault(row["item_id"], f"cl-{len(cluster_of_key):05d}")
+        row["paraphrase_cluster_id"] = cluster
+        seal(row)
+        eval_out_rows.append(row)
 
     # controlled perturbations from accepted test-split CJK corpus sentences
     pert_out = []
@@ -254,7 +269,7 @@ def stage_eval(root: Path, cfg: dict, paths: dict, base_dir: Path) -> dict:
     return result
 
 
-def _retrieval_auto_metrics(index: PersistentBM25Index, queries_path: Path,
+def _retrieval_auto_metrics(index: ShardedBM25Index, queries_path: Path,
                             qrels_path: Path, max_queries: int) -> dict:
     qrels: dict[str, dict[str, int]] = {}
     with qrels_path.open("r", encoding="utf-8") as fh:

@@ -1,0 +1,147 @@
+{
+  "audit": {
+    "findings": [
+      "required role ordinary_training is empty"
+    ],
+    "passed": false,
+    "role_rows": {
+      "automatic_evaluation": 500,
+      "evidence_training": 0,
+      "knowledge_corpus": 97366,
+      "messages_view": 0,
+      "ordinary_training": 0,
+      "retrieval_corpus": 97366,
+      "retrieval_index": 0,
+      "teacher_distillation": 0
+    }
+  },
+  "baseline": "full-20261008-v3",
+  "baseline_manifest_sha256": "fb6f31dad82cf0d8dd1af9a4d8e3580f7bfc61b4bdbb86af34c5cec346d01fe9",
+  "code": "9901653af9ba2a64aa50091f5dd1afd3b35f58d1",
+  "config_sha256": "86395203ea35966d79bed57f3a7caac53181c3ad58698e2296cb3ee2f01dfcbf",
+  "corpus": {
+    "accepted": null,
+    "blocked_chunk_quality": null,
+    "blocked_index": null,
+    "per_dataset": null,
+    "span_samples_reverified": null
+  },
+  "eligibility": {
+    "eligible_per_purpose": {
+      "download": 35676,
+      "external_teacher": 35673,
+      "index": 35673,
+      "redistribute": 35674,
+      "train": 35673
+    },
+    "records_with_any_eligible_purpose": 35676,
+    "rows": 200000,
+    "unmapped_rows": 9285
+  },
+  "export": {
+    "elapsed_seconds": 5.7,
+    "files": 21,
+    "overall_status": "partial_ready",
+    "role_status": {
+      "automatic_evaluation": "ready",
+      "evidence_training": "empty_optional",
+      "knowledge_corpus": "ready",
+      "messages_view": "empty_optional",
+      "ordinary_training": "empty_required",
+      "retrieval_corpus": "ready",
+      "retrieval_index": "empty_optional",
+      "teacher_distillation": "skipped"
+    }
+  },
+  "qa": {
+    "evidence": null,
+    "ordinary": null
+  },
+  "readiness": {
+    "R1": {
+      "accepted_corpus_chunks": 97366,
+      "note": "本次为自动协议下的实际可用量；课题 R1 验收口径（含质量与证据范围）不由本轮宣布达标",
+      "status": "reported_not_accepted",
+      "target": ">=1000000 权限合格去重知识片段"
+    },
+    "R2": {
+      "status": "automatic_measurement_only_not_r2_acceptance",
+      "target": "Hit@5>=0.85",
+      "value": "not_measured"
+    },
+    "R3": {
+      "note": "规则/普通QA不计入R3；教师支路本轮 skipped",
+      "qualified": 0,
+      "status": "skipped_teacher_gate_closed",
+      "target": ">=20000 且接地率>=90%"
+    },
+    "R4": {
+      "automatic_eval_items": 0,
+      "note": "v1 冻结 R4 正式集仍为 0；本轮为 automatic-eval-v2 契约",
+      "status": "automatic_contract_only_not_v1_acceptance",
+      "target": ">=500/4维/农药>=100"
+    },
+    "R5": "not_measured",
+    "R6": "not_measured",
+    "R7": "pending_metric_definition(ADR-0001)",
+    "R8": {
+      "deliverables": "in_progress"
+    },
+    "R9": {
+      "budget_note": "no spend this round; no paid API, no GPU rental, no teacher calls"
+    },
+    "schema_version": "auto-agri-readiness-v2"
+  },
+  "remap": {
+    "ambiguous": 0,
+    "mapped_v2": 681,
+    "still_unmapped": 9285,
+    "unmapped_input": 9966
+  },
+  "rights": {
+    "audited_sources": 138,
+    "human_review_performed": false,
+    "status_counts": {
+      "approved": 54,
+      "rejected": 19,
+      "rights_review": 65
+    },
+    "v2_ledger": "data/manifests/auto-release-20261010-01-cal/sources.auto-verified-auto-release-20261010-01-cal.json",
+    "v2_ledger_sha256": "e881430722d7fec7efa525aabd407aa88a6b3e7dc41c0412b69975a0afe40cca",
+    "verdict_totals": {
+      "distill": {
+        "no": 52,
+        "unknown": 60,
+        "yes": 26
+      },
+      "download": {
+        "no": 19,
+        "unknown": 66,
+        "yes": 53
+      },
+      "external_teacher": {
+        "no": 32,
+        "unknown": 87,
+        "yes": 19
+      },
+      "index": {
+        "no": 30,
+        "unknown": 81,
+        "yes": 27
+      },
+      "redistribute": {
+        "no": 65,
+        "unknown": 43,
+        "yes": 30
+      },
+      "train": {
+        "no": 52,
+        "unknown": 60,
+        "yes": 26
+      }
+    }
+  },
+  "run_id": "auto-release-20261010-01-cal",
+  "schema_version": "auto-agri-release-summary-v2",
+  "teacher_gate_open": false
+}

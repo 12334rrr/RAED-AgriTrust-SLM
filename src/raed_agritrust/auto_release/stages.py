@@ -36,7 +36,7 @@ from . import (
 from . import ledger_v2 as ledger_mod
 
 STAGES = ("bind", "rights", "remap", "eligibility", "corpus", "qa", "metadata",
-          "index", "eval", "export", "audit", "report")
+          "index", "eval", "audit", "export", "report")
 
 RUN_DATE_DEFAULT = "2026-10-10"
 VALID_MONTHS = 6
@@ -312,11 +312,25 @@ def stage_metadata(root: Path, cfg: dict, paths: dict, store: RunStore, base_dir
                 stats["not_metadata"] += 1
                 continue
             rid = record["record_id"]
-            hit = elig.execute("SELECT dataset, sid, ok FROM e WHERE rid=?", (rid,)).fetchone()
-            if not hit or hit[2][1] != "1":
+            hit = elig.execute("SELECT dataset, sid, ok, reasons FROM e WHERE rid=?",
+                               (rid,)).fetchone()
+            if not hit:
                 stats["blocked_index"] += 1
                 continue
-            dataset, sid, _ok = hit
+            dataset, sid, ok, reasons_json = hit
+            # Metadata_search is a bibliographic view: the record-state gate
+            # (quality_v2_not_candidate) deliberately does not apply, but
+            # rights, benchmark exclusion and all other blocks do.
+            try:
+                reasons = json.loads(reasons_json) if reasons_json and reasons_json != "{}" else {}
+            except json.JSONDecodeError:
+                reasons = {}
+            remaining = [c for c in (reasons.get("index") or [])
+                         if not c.startswith("quality_v2_")]
+            if remaining:
+                stats["blocked_index"] += 1
+                continue
+            dataset, sid, _ok, _reasons = hit
             content = record.get("content") or {}
             meta = record.get("metadata") or {}
             row = {
@@ -359,20 +373,21 @@ def stage_metadata(root: Path, cfg: dict, paths: dict, store: RunStore, base_dir
 # ---------------------------------------------------------------------------
 
 def stage_index(root: Path, cfg: dict, paths: dict) -> dict:
-    from .index_v2 import build_index
+    from .index_v2 import build_sharded_index
     started = time.perf_counter()
     corpus_path = paths["processed"] / "retrieval" / "retrieval-corpus.jsonl"
     if not corpus_path.exists() or corpus_path.stat().st_size == 0:
         raise ValueError("retrieval corpus is empty; required role retrieval_corpus would be empty")
     manifest_entry = store_get_manifest(paths, "retrieval/retrieval-corpus.jsonl")
     corpus_sha = manifest_entry["sha256"] if manifest_entry else file_hash(corpus_path)
-    out_path = paths["processed"] / "retrieval" / "index" / "bm25.sqlite"
-    if out_path.exists():
-        raise ValueError(f"index already exists, refusing overwrite: {out_path}")
-    result = build_index(
-        corpus_path, out_path,
+    out_dir = paths["processed"] / "retrieval" / "index"
+    if out_dir.exists():
+        raise ValueError(f"index directory already exists, refusing overwrite: {out_dir}")
+    result = build_sharded_index(
+        corpus_path, out_dir,
         k1=1.2, b=0.75, include_unigrams=True,
         corpus_sha256=corpus_sha,
+        n_shards=cfg["execution"].get("index_shards", 48),
         cache_mib=cfg["execution"].get("index_cache_mib", 512))
     result["elapsed_seconds"] = round(time.perf_counter() - started, 1)
     return result
@@ -393,7 +408,7 @@ def store_get_manifest(paths: dict, rel: str):
 REQUIRED_ROLE_FILES = {
     "knowledge_corpus": ["corpus/chunks.jsonl"],
     "retrieval_corpus": ["retrieval/retrieval-corpus.jsonl"],
-    "retrieval_index": ["retrieval/index/bm25.sqlite"],
+    "retrieval_index": ["retrieval/index/manifest.json"],
     "ordinary_training": ["training/ordinary_qa_train.jsonl"],
     "evidence_training": ["training/evidence_qa_train.jsonl"],
     "messages_view": ["training/messages_train.jsonl"],
@@ -429,14 +444,18 @@ def _quarantine_aggregate(interim_dir: Path) -> dict:
     }
 
 
-def role_row_counts(files: dict) -> dict:
+def role_row_counts(files: dict, store: "RunStore | None" = None) -> dict:
     counts = {}
     for role, rels in REQUIRED_ROLE_FILES.items():
         total = 0
-        for rel in rels:
-            entry = files.get(rel)
-            if entry and entry.get("rows"):
-                total += entry["rows"]
+        if role == "retrieval_index":
+            index_result = (store or {}).get("index") if store else None
+            total = (index_result or {}).get("n_docs") or 0
+        else:
+            for rel in rels:
+                entry = files.get(rel)
+                if entry and entry.get("rows"):
+                    total += entry["rows"]
         counts[role] = total
     return counts
 
@@ -447,7 +466,7 @@ def stage_export(root: Path, cfg: dict, paths: dict, store: RunStore, run_id: st
     processed = paths["processed"]
     files = list_release_files(processed)
     required = list(cfg["required_nonempty_roles"])
-    role_rows = role_row_counts(files)
+    role_rows = role_row_counts(files, store)
     role_status = {}
     for role in REQUIRED_ROLE_FILES:
         rows = role_rows.get(role)
@@ -559,7 +578,7 @@ def stage_export(root: Path, cfg: dict, paths: dict, store: RunStore, run_id: st
 
 def stage_audit(root: Path, cfg: dict, paths: dict, store: RunStore) -> dict:
     from ..data_pipeline.training import validate_messages_file
-    from .index_v2 import PersistentBM25Index
+    from .index_v2 import ShardedBM25Index
     started = time.perf_counter()
     processed = paths["processed"]
     findings: list[str] = []
@@ -649,7 +668,7 @@ def stage_audit(root: Path, cfg: dict, paths: dict, store: RunStore) -> dict:
 
     # 4. required roles non-empty
     from .passes import list_release_files
-    role_rows = role_row_counts(list_release_files(processed))
+    role_rows = role_row_counts(list_release_files(processed), store)
     for role in cfg["required_nonempty_roles"]:
         if not role_rows.get(role):
             findings.append(f"required role {role} is empty")
@@ -658,9 +677,9 @@ def stage_audit(root: Path, cfg: dict, paths: dict, store: RunStore) -> dict:
     checks["messages_train"] = validate_messages_file(processed / "training/messages_train.jsonl")
     if (processed / "training/messages_dev.jsonl").exists():
         checks["messages_dev"] = validate_messages_file(processed / "training/messages_dev.jsonl")
-    index_path = processed / "retrieval" / "index" / "bm25.sqlite"
-    if index_path.exists():
-        idx = PersistentBM25Index(index_path)
+    index_dir = processed / "retrieval" / "index"
+    if (index_dir / "manifest.json").exists():
+        idx = ShardedBM25Index(index_dir)
         sample_hits = idx.search("水稻 稻瘟病 防治", top_k=5)
         checks["index_smoke_query"] = {"hits": len(sample_hits),
                                        "top_chunk_prefix": sample_hits[0].chunk_id[:12] if sample_hits else None}
@@ -771,7 +790,7 @@ def stage_report(root: Path, cfg: dict, paths: dict, store: RunStore, run_id: st
         "- `corpus/chunks.jsonl` — 知识片段（权限合格、规则质量通过、原文span可回源）；`auto_v2` 字段含用途与依据",
         "- `corpus/metadata_search.jsonl` — 题录检索视图（仅题录元数据，不计知识片段）",
         "- `retrieval/retrieval-corpus.jsonl` — 检索语料视图（chunk_id/doc_id/text/split/source_id）",
-        "- `retrieval/index/bm25.sqlite` — 持久化 BM25 磁盘索引（cjk-bigram-v1）",
+        "- `retrieval/index/` — 分片持久 BM25 索引（SQLite 分片，cjk-bigram-v1；`retrieval/index/manifest.json` 为入口）",
         "- `training/ordinary_qa_train.jsonl` — 普通QA训练数据（规则核验，事实性未校准，已披露）",
         "- `training/evidence_qa_train.jsonl` — 证据QA（答案=引用片段原句，char span 可回源，三关通过）",
         "- `training/messages_train.jsonl` / `messages_dev.jsonl` — TRL messages 消费视图",
@@ -830,12 +849,27 @@ def run(root: Path, config_path: Path, run_id: str, *, stage: str = "all",
     t0 = time.perf_counter()
     store = RunStore(paths["interim"] / "run-state.sqlite")
     store.set("limited", bool(limit))
+    # SQLite spill-over temp files must land on the project drive, not the
+    # system drive (documented practice from the v3 full run; the system
+    # drive may only have a few GB free).
+    tmp_dir = root / "outputs/sqlite-temp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    for var in ("TMP", "TEMP", "SQLITE_TMPDIR"):
+        os.environ[var] = str(tmp_dir)
     invocation = {"started_at": now(), "argv": sys.argv, "stage": stage,
                   "limit": limit, "exit_code": None}
     results: dict[str, dict] = {}
     try:
+        # Seed done-flags for stages that already recorded a duration: stages
+        # write their result and stage_seconds atomically at completion, so a
+        # recorded duration means the stage finished (crash = no flag).
+        for seeded in STAGES:
+            if store.get("stage_seconds:" + seeded) is not None and not store.get("done:" + seeded):
+                store.set("done:" + seeded, True)
         names = STAGES if stage == "all" else (stage,)
         for name in names:
+            if store.get("done:" + name):
+                continue
             started = time.perf_counter()
             if name == "bind":
                 results["bind"] = stage_bind(root, cfg, paths, store)
@@ -874,6 +908,9 @@ def run(root: Path, config_path: Path, run_id: str, *, stage: str = "all",
             elif name == "report":
                 results["report"] = stage_report(root, cfg, paths, store, run_id)
             store.set("stage_seconds:" + name, round(time.perf_counter() - started, 3))
+            store.set("done:" + name, True)
+            if name in ("corpus", "qa", "index", "eval") and name in results:
+                store.set(name, results[name])
             check_resources(root, cfg)
         invocation["exit_code"] = 0
         return results
