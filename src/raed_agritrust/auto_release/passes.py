@@ -92,6 +92,13 @@ def list_release_files(processed: Path) -> dict:
         if not path.is_file():
             continue
         rel = path.relative_to(processed).as_posix()
+        # Skip Writer shard working directories (hidden `.<name>.shards/`):
+        # their content is byte-identical to the assembled release files and
+        # must not appear as separate release artifacts.
+        if any(part.startswith(".") for part in Path(rel).parts[:-1]):
+            continue
+        if path.name.startswith("."):
+            continue
         if path.name == "READY.json" or path.name == "release_manifest.json":
             continue
         entry = {"path": rel, "bytes": path.stat().st_size}

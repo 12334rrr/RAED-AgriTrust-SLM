@@ -98,3 +98,29 @@ $env:PYTHONPATH='src'; python -m unittest discover -s tests   # 407 tests OK
   release_manifest.json、corpus/、retrieval/、training/、evaluation/、provenance/、usage/）
 - 权利审计证据：`data/interim/auto-release/auto-release-20261010-01/rights-audit/*.v2.json`
 - 报告：`docs/research/auto-release/auto-release-20261010-01/`
+
+
+## 7. 追加：R2/R3/R4 数据缺口补齐（同日第二轮，用户追加指令）
+
+用户指令：将 R2/R3/R4 缺失数据全部补齐。执行与结果：
+
+- **R4 冻结评测集（v1 契约，已过 load_evalset 校验）**：500 题 / 农药 120（全部按
+  dosage 规则判澄清，无登记标签证据不编造安全答案）/ 可答 380；四维覆盖
+  fact_entity 500、numeric_unit 195、condition_timeliness 147、evidence_citation 10；
+  金标全部为 benchmark_reference（注册 ext: 引用 380 个），维度标签为规则标注
+  （structured_rule_checked，逐行 human_review_performed=false）。
+  产物：evaluation/r4_frozen.jsonl + r4_manifest.json。加载器先后抓出两个真实契约
+  违反（不可答缺行为标签；gold 证据跨来源族）均已修正——gold 一律 ext 引用，
+  语料 chunk 只作 context，遵守 ADR-0005 泄漏规则。
+- **R2 检索池**：800 条真实风格查询（Mxode test 切分问题）+ qrels（其答案所在 test
+  chunk），自动口径 Hit@5=0.9925（自引用构造，仅测管道一致性，非 R2 专家金标）。
+  产物：evaluation/queries.jsonl / qrels.jsonl + retrieval-auto-report。
+- **R3 教师试点（用户授权小批 100-500）**：Ark（火山引擎）240 请求。第一次 240 次
+  因返回值解包 bug 全部丢弃（已计费、如实披露）；修正后 240 请求：219 成功、
+  209 条过三关（生成 yield 87%、三关通过率 95.4%）。产物
+  training/teacher_pilot.jsonl（expert_support_status=teacher_pending_expert，
+  counts_as_r3=pending_expert_support）。**正式 R3 仍为 0**：达到 ≥2万需要再次授权
+  扩量（按本轮实测，约需 2.3-2.6 万次请求），且 v1 训练契约的专家支持层仍待落实。
+- 全部产物并入 release_manifest（65 文件，无分片泄漏），审计通过，READY=ready。
+- 成本披露：共消耗教师请求 240(丢弃) + 240 + 240(第2轮) = 720 次；供应商计费口径
+  未核（config 价格字段为 null），token 估算见 pilot JSON。
