@@ -128,11 +128,16 @@ class ReleaseView:
         return {"run_id": run_id, "groups": groups, "total_files": len(files),
                 "overall_status": manifest.get("overall_status")}
 
-    def preview(self, run_id: str, rel: str, cursor: int = 0, limit: int = 10) -> dict:
+    def preview(self, run_id: str, rel: str, cursor: int = 0, limit: int = 10,
+                filters: list[tuple[str, str]] | None = None, q: str = "",
+                skip: int = 0) -> dict:
         """Byte-cursor paginated preview of one release JSONL file.
 
         The path must be listed in the release manifest (whitelist); rows are
-        clipped; the scan is bounded by bytes and wall clock.
+        clipped; the scan is bounded by bytes and wall clock. ``filters`` are
+        exact-match (dotted-path allowed) predicates evaluated per row;
+        ``q`` is a case-insensitive substring over the serialized row;
+        ``skip`` jumps that many matching rows (for filtered pagination).
         """
         from .data import MAX_RECORD_BYTES, clip_tree
         import time as _time
@@ -146,17 +151,34 @@ class ReleaseView:
         if cursor < 0 or cursor >= max(total_bytes, 1):
             raise DashboardError("游标越界")
         limit = max(1, min(int(limit), 20))
+        filters = [(f, v) for f, v in (filters or []) if f]
+        q = (q or "").strip()
+        skip = max(0, int(skip or 0))
         rows: list = []
         scanned = 0
+        skipped_matches = 0
         next_cursor = None
-        deadline = _time.monotonic() + 6.0
+        exhausted = False
+        deadline = _time.monotonic() + 30.0
+
+        def field_value(row: dict, dotted: str):
+            node = row
+            for part in dotted.split("."):
+                if not isinstance(node, dict) or part not in node:
+                    return None
+                node = node[part]
+            return node
+
         with path.open("rb") as fh:
             fh.seek(cursor)
-            while len(rows) < limit + 1 and scanned < 4 * 1024 * 1024:
+            while scanned < 192 * 1024 * 1024:
                 if _time.monotonic() > deadline:
                     break
                 line = fh.readline(MAX_RECORD_BYTES + 1)
                 if not line:
+                    exhausted = True
+                    break
+                if len(line) > MAX_RECORD_BYTES:
                     break
                 if len(line) > MAX_RECORD_BYTES:
                     break
@@ -165,16 +187,36 @@ class ReleaseView:
                 if not stripped:
                     continue
                 try:
-                    rows.append(clip_tree(json.loads(stripped.decode("utf-8")), 4000))
+                    row = json.loads(stripped.decode("utf-8"))
                 except (json.JSONDecodeError, UnicodeDecodeError):
-                    rows.append({"preview_error": "invalid_json_line"})
-                if len(rows) == limit + 1:
-                    rows.pop()
-                    next_cursor = cursor + scanned
+                    if not filters and not q:
+                        rows.append({"preview_error": "invalid_json_line"})
+                    continue
+                if filters and not all(
+                        str(field_value(row, f)) == v for f, v in filters):
+                    continue
+                if q:
+                    try:
+                        haystack = json.dumps(row, ensure_ascii=False, default=str)
+                    except (TypeError, ValueError):
+                        haystack = str(row)
+                    if q.lower() not in haystack.lower():
+                        continue
+                if skipped_matches < skip:
+                    skipped_matches += 1
+                    continue
+                rows.append(clip_tree(row, 4000))
+                if len(rows) >= limit:
                     break
+            else:
+                exhausted = True
+        if not exhausted and len(rows) >= limit:
+            next_cursor = cursor + scanned
         return {"file": rel, "cursor": cursor, "next_cursor": next_cursor,
-                "returned": len(rows), "file_rows": entry.get("rows"),
+                "next_skip": 0, "returned": len(rows), "scanned_rows": scanned,
+                "exhausted": exhausted, "file_rows": entry.get("rows"),
                 "file_bytes": entry.get("bytes"),
+                "filter": {"fields": dict(filters), "q": q, "skip": skip},
                 "sha256": (entry.get("sha256") or "")[:16], "rows": rows}
 
     def sources(self, run_id: str) -> dict:

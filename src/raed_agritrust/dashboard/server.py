@@ -86,7 +86,9 @@ def handler_for(snapshot: Snapshot):
                 elif parsed.path == "/api/raw-files":
                     result = snapshot.raw.list_files(source=arg("source"), query=arg("q"), page=int(arg("page", "1")), limit=int(arg("limit", "20")))
                 elif parsed.path == "/api/raw-page":
-                    result = snapshot.raw.page(arg("file"), int(arg("offset", "0")), int(arg("limit", "5")))
+                    result = snapshot.raw.page(arg("file"), int(arg("offset", "0")),
+                                               int(arg("limit", "5")),
+                                               q=arg("q", ""), skip=int(arg("skip", "0")))
                 elif parsed.path == "/api/record":
                     result = snapshot.record_detail(arg("id"))
                 elif parsed.path == "/api/preview":
@@ -102,8 +104,12 @@ def handler_for(snapshot: Snapshot):
                 elif parsed.path == "/api/release-files":
                     result = release.files(arg("run"))
                 elif parsed.path == "/api/release-preview":
+                    fparams = [(k[2:], v[0]) for k, v in query.items()
+                               if k.startswith("f.") and k[2:] and len(k) <= 60]
                     result = release.preview(arg("run"), arg("file"),
-                                             int(arg("cursor", "0")), int(arg("limit", "10")))
+                                             int(arg("cursor", "0")), int(arg("limit", "10")),
+                                             filters=fparams, q=arg("q", ""),
+                                             skip=int(arg("skip", "0")))
                 elif parsed.path == "/api/release-sources":
                     result = release.sources(arg("run"))
                 elif parsed.path == "/api/release-requirements":

@@ -104,6 +104,34 @@ def original_rows(path: Path, adapter: str):
         raise DashboardError("该原始格式暂不支持记录分页。")
 
 
+def _matches(item, q: str, skip: int) -> bool:
+    """Filter helper: q = case-insensitive substring over the serialized row;
+    skip counts matching rows to jump over (applied before q when both set,
+    semantics: a row must match q first, then the caller's skip counter is
+    decremented by the helper wrapper)."""
+    if q:
+        try:
+            haystack = json.dumps(item, ensure_ascii=False, default=str)
+        except (TypeError, ValueError):
+            haystack = str(item)
+        if q.lower() not in haystack.lower():
+            return False
+    return True
+
+
+def _filter_items(items, q: str, skip: int):
+    """Post-filter an already-materialized page (parquet path)."""
+    kept, dropped = [], 0
+    for row in items:
+        if not _matches(row.get("json"), q, skip):
+            continue
+        if dropped < skip:
+            dropped += 1
+            continue
+        kept.append(row)
+    return kept, None
+
+
 class RawReader:
     def __init__(self, root: Path, manifest: dict):
         self.root = root.resolve()
@@ -136,7 +164,7 @@ class RawReader:
             return None
         return {"file": self.files[key], "offset": locator.get("position", 0)}
 
-    def page(self, key: str, offset=0, limit=5):
+    def page(self, key: str, offset=0, limit=5, q: str = "", skip: int = 0):
         if key not in self.files or offset < 0 or not 1 <= limit <= 20:
             raise DashboardError("原始记录分页参数不合法。")
         entry = self.files[key]
@@ -146,18 +174,31 @@ class RawReader:
         stat = path.stat()
         if stat.st_size != entry["bytes"] or stat.st_mtime_ns != entry.get("mtime_ns", stat.st_mtime_ns):
             raise DashboardError("原始文件的体积或修改时间已变化，无法把当前内容当作完成快照原文。")
+        q = (q or "").strip()
+        skip = max(0, int(skip or 0))
         if entry["adapter"] == "mxode":
             items, total = self._parquet(path, offset, limit)
+            if q or skip:
+                items, total = _filter_items(items, q, skip)
         else:
             deadline = time.monotonic() + 8
             items = []
             total = 1 if entry["adapter"] == "html" else entry.get("parsed_records")
             generator = original_rows(path, entry["adapter"])
+            scanned = 0
+            skipped_matches = 0
             try:
                 for index, item in enumerate(generator):
                     if time.monotonic() > deadline:
                         raise DashboardError("原始文件分页超过时间预算，请选择更靠前的页或更小的文件。")
                     if index >= offset:
+                        scanned += 1
+                        if q or skip:
+                            if not _matches(item, q):
+                                continue
+                            if skipped_matches < skip:
+                                skipped_matches += 1
+                                continue
                         items.append({"row_index": index, "json": clip_tree(item, 4000)})
                     if len(items) >= limit + 1:
                         break
@@ -166,8 +207,14 @@ class RawReader:
             finally:
                 generator.close()
         more = len(items) > limit
+        next_offset = None
+        if more:
+            # with filtering, resume AFTER every scanned row so no match is
+            # skipped on the next page
+            next_offset = offset + scanned if (q or skip) else offset + limit
         return {"file": entry, "offset": offset, "limit": limit, "total": total,
-                "items": items[:limit], "next_offset": offset + limit if more else None,
+                "items": items[:limit], "next_offset": next_offset,
+                "filter": {"q": q, "skip": skip},
                 "field_character_limit": 4000, "scope": "original_file_bounded_json_view",
                 "notice": "JSON / JSONL 保留原始字段；Parquet、XML、HTML 是 JSON 转换视图。长字段截断，未改写原文件。"}
 
