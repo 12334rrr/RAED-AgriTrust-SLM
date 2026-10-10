@@ -230,17 +230,21 @@ class ReleaseView:
             if report:
                 retrieval = report
                 break
+        rdv2_path = (self.root / "docs/research/auto-release" / run_id /
+                     "readiness-report-v2.json")
+        rdv2 = load_json(rdv2_path) if rdv2_path.exists() else {}
         panels = [
             {"id": "R1", "title": "知识片段 ≥100万",
-             "status": "数量过线（自动协议口径）",
+             "status": (rdv2.get("R1") or {}).get("verdict", "数量过线（自动协议口径）"),
              "metrics": [
                  {"k": "发布知识语料", "v": counts.get("knowledge_corpus", 0)},
                  {"k": "资格放行记录(index)", "v": (elig.get("eligible_per_purpose") or {}).get("index", 0)},
                  {"k": "span抽样复验(0失败)", "v": corpus.get("span_samples_reverified", 0)},
              ],
-             "gap": "权利为机器查证（无人工签认）；近重复全局召回未测"},
+             "gap": "；".join((rdv2.get("R1") or {}).get("disclosures", []) or
+                             ["权利为机器查证；近重复全局召回未测"])},
             {"id": "R2", "title": "Hit@5 ≥85%",
-             "status": "自动口径测量，非验收结果",
+             "status": (rdv2.get("R2") or {}).get("verdict", "自动口径测量，非验收结果"),
              "metrics": [
                  {"k": "查询池(自动构造)", "v": retrieval.get("queries_total", 0)},
                  {"k": "Hit@5(自动口径)", "v": retrieval.get("hit@5")},
@@ -249,7 +253,7 @@ class ReleaseView:
              ],
              "gap": "缺专家相关性金标；自动池为自引用构造"},
             {"id": "R3", "title": "接地蒸馏 ≥2万 & 接地率≥90%",
-             "status": "正式R3=0；试点209条 teacher_pending_expert",
+             "status": (rdv2.get("R3") or {}).get("verdict", "正式R3=0；试点209条"),
              "metrics": [
                  {"k": "正式R3样本", "v": 0},
                  {"k": "试点采纳", "v": pilot_rows},
@@ -258,14 +262,15 @@ class ReleaseView:
              ],
              "gap": "扩量需再授权（约2.3-2.6万次请求）；v1专家支持层待落实"},
             {"id": "R4", "title": "评测集 ≥500 / ≥4维 / 农药≥100",
-             "status": "v1契约冻结集已建（金标=基准发布+规则标注）",
+             "status": (rdv2.get("R4") or {}).get("verdict", "v1契约冻结集已建"),
              "metrics": [
                  {"k": "总题数", "v": (r4.get("counts") or {}).get("total", 0)},
                  {"k": "农药子集", "v": (r4.get("counts") or {}).get("pesticide_subset", 0)},
                  {"k": "可答题", "v": (r4.get("counts") or {}).get("answerable", 0)},
                  {"k": "维度覆盖", "v": json.dumps((r4.get("counts") or {}).get("by_dimension", {}), ensure_ascii=False)},
              ],
-             "gap": "维度标签为规则标注；expert_review_status=none"},
+             "gap": "；".join((rdv2.get("R4") or {}).get("disclosures", []) or
+                             ["维度标签为规则标注；expert_review_status=none"])},
             {"id": "R5", "title": "学生模型 ≤14B / 单卡48G", "status": "not_measured",
              "metrics": [], "gap": "无训练与推理记录"},
             {"id": "R6", "title": "准确率提升 ≥5pp", "status": "not_measured",

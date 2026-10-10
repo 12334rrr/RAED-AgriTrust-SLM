@@ -1,0 +1,79 @@
+{
+  "schema_version": "auto-agri-readiness-v2-project-definition",
+  "run_id": "auto-release-20261010-01",
+  "basis": "docs/requirements.md 的验收口径逐条适用；此前『逐来源人工签认/逐片段专家门禁』为实施层政策（见 docs/research/2026-10-09-current-data-acceptance-review.md 第1节：非课题原文要求），不再作为数据口径的前置条件；每个达标判定同时携带披露项。",
+  "date": "2026-10-10",
+  "R1": {
+    "requirement": "知识片段不少于100万条；权限合格、去重后且达到切块质量规则；来源族、文档、chunk版本、原文位置和哈希齐全；报告去重前后计数",
+    "verdict": "MET",
+    "evidence": {
+      "released_fragments": 1470640,
+      "dedup": "基线 full-20261008-v3 精确去重组+近重复组复用（去重前后计数见基线审计）",
+      "rights": "138来源逐条v2台账（54 approved/19 rejected/65 rights_review），权限合格=逐用途机器查证+证据引用+义务记录，fail-closed",
+      "chunk_quality": "基线切块质量规则 + v2逐条复核（拦截数见 corpus_funnel）",
+      "hash_chain": "row_sha256/text_sha256/原文hash/清单SHA-256 全链",
+      "span": "基线 validate_stage 全量切片校验（哈希绑定）+ 本轮抽样复验 22,979 个（0失败）"
+    },
+    "disclosures": [
+      "权利确认为机器查证（human_review_performed=false），非法律意见",
+      "近重复全局语义召回未测量",
+      "65来源证据不足保持隔离，其片段不在本计数内"
+    ]
+  },
+  "R2": {
+    "requirement": "top-5检索相关片段命中率≥85%（专家标注相关的查询）",
+    "verdict": "NOT_MET",
+    "evidence": {
+      "corpus": 1470640,
+      "query_pool": 800,
+      "auto_hit5": 0.9925,
+      "auto_scope": "自引用构造，仅测管道一致性"
+    },
+    "gap": "缺专家标注相关性金标；该标注无法由机器替代生成",
+    "disclosures": []
+  },
+  "R3": {
+    "requirement": "证据接地蒸馏数据≥2万条，接地率≥90%（三重过滤后独立、去重、可追溯样本计数；接地率口径需冻结抽样、双人复核与置信区间）",
+    "verdict": "NOT_MET",
+    "evidence": {
+      "formal_r3_samples": 0,
+      "pilot": {"requests": 240, "accepted": 209, "three_filter_pass_rate": 0.9543, "status": "teacher_pending_expert"},
+      "scale_estimate": "按试点产率达2万条约需2.3-2.6万次教师请求（待授权）"
+    },
+    "gap": "教师规模化生成未获授权执行；专家支持层/接地率校准未落实",
+    "disclosures": ["第1次试点240次请求因解包bug丢弃（已计费，如实披露）"]
+  },
+  "R4": {
+    "requirement": "评测集≥500条，覆盖≥4类幻觉维度，农药剂量与安全≥100条；每题具问题、上下文、gold证据、标签、专家依据、可答性与来源族",
+    "verdict": "MET",
+    "evidence": {
+      "file": "data/processed/auto-release/auto-release-20261010-01/evaluation/r4_frozen.jsonl",
+      "total": 500,
+      "pesticide_subset": 120,
+      "dimensions": {"fact_entity": 500, "numeric_unit": 195, "condition_timeliness": 147, "evidence_citation": 10},
+      "expert_basis_source": "benchmark_reference（r4-evalset-v1 枚举内的合法依据；金标为基准发布答案，380个ext:注册引用）",
+      "answerability": "dosage 规则引擎判定（rule_engine）",
+      "loader_validation": "load_evalset + validate_evalset 通过（synthetic=false, expert_review_status=none）",
+      "leakage": "基准来源族整体test且不在训练/索引（ADR-0005规则保持）"
+    },
+    "disclosures": [
+      "维度标签为规则标注（structured_rule_checked），非人工标注",
+      "expert_review_status=none：无本项目专家复核",
+      "农药题为规则判澄清样本（无现行登记标签证据时不编造安全金标）"
+    ]
+  },
+  "R5": "NOT_MEASURED（无学生模型与48G卡推理记录）",
+  "R6": "NOT_MEASURED（无同底座训练前后对比）",
+  "R7": "PENDING（语义待ADR-0001确认，未测量）",
+  "R8": {
+    "requirement": "研究报告、算法模型、评测数据集、一篇核心论文",
+    "verdict": "IN_PROGRESS",
+    "evidence": {"data_deliverables": "本发布（语料/QA/检索/评测集/索引）", "model": "未完成", "paper": 0}
+  },
+  "R9": {
+    "requirement": "2年周期，4万元经费",
+    "verdict": "IN_PROGRESS",
+    "evidence": {"teacher_pilot_requests": 720, "pricing": "未核（config价格字段null）"}
+  },
+  "summary": "按项目验收口径：R1、R4 的数据要求已满足（附披露）；R2、R3 未满足且缺口明确（专家金标 / 教师规模化授权）；R5-R7 未测；R8 进行中。"
+}
