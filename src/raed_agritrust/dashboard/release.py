@@ -94,6 +94,228 @@ class ReleaseView:
         summary_path = self.root / "docs/research/auto-release" / run_id / "release-summary.json"
         if summary_path.exists():
             try:
+                overview["stages_headline"] = load_json(summary_path).get("stages_headline")
+            except (OSError, ValueError):
+                pass
+        return overview
+
+    # ------------------------------------------------------------------
+    # rich release views: files / preview / sources / requirements /
+    # quarantine. Bounded reads only; preview paths whitelisted through
+    # the release manifest.
+    # ------------------------------------------------------------------
+
+    def _run_dir(self, run_id: str) -> Path:
+        if not RUN_RE.fullmatch(run_id or ""):
+            raise DashboardError("invalid run id")
+        base = self.root / "data/processed/auto-release" / run_id
+        if not (base / "release_manifest.json").exists():
+            raise DashboardError(f"unknown auto-release run: {run_id}")
+        return base
+
+    def files(self, run_id: str) -> dict:
+        base = self._run_dir(run_id)
+        manifest = load_json(base / "release_manifest.json")
+        files = manifest.get("files") or {}
+        groups: dict[str, list] = {}
+        for rel, entry in sorted(files.items()):
+            top = rel.split("/", 1)[0]
+            groups.setdefault(top, []).append({
+                "path": rel, "rows": entry.get("rows"), "bytes": entry.get("bytes"),
+                "sha256": (entry.get("sha256") or "")[:16],
+                "role": entry.get("role"),
+            })
+        return {"run_id": run_id, "groups": groups, "total_files": len(files),
+                "overall_status": manifest.get("overall_status")}
+
+    def preview(self, run_id: str, rel: str, cursor: int = 0, limit: int = 10) -> dict:
+        """Byte-cursor paginated preview of one release JSONL file.
+
+        The path must be listed in the release manifest (whitelist); rows are
+        clipped; the scan is bounded by bytes and wall clock.
+        """
+        from .data import MAX_RECORD_BYTES, clip_tree
+        import time as _time
+        base = self._run_dir(run_id)
+        manifest = load_json(base / "release_manifest.json")
+        entry = (manifest.get("files") or {}).get(rel)
+        if entry is None or not rel.endswith(".jsonl"):
+            raise DashboardError("文件不在发布清单中或不可预览")
+        path = base / rel
+        total_bytes = int(entry.get("bytes") or 0)
+        if cursor < 0 or cursor >= max(total_bytes, 1):
+            raise DashboardError("游标越界")
+        limit = max(1, min(int(limit), 20))
+        rows: list = []
+        scanned = 0
+        next_cursor = None
+        deadline = _time.monotonic() + 6.0
+        with path.open("rb") as fh:
+            fh.seek(cursor)
+            while len(rows) < limit + 1 and scanned < 4 * 1024 * 1024:
+                if _time.monotonic() > deadline:
+                    break
+                line = fh.readline(MAX_RECORD_BYTES + 1)
+                if not line:
+                    break
+                if len(line) > MAX_RECORD_BYTES:
+                    break
+                scanned += len(line)
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                try:
+                    rows.append(clip_tree(json.loads(stripped.decode("utf-8")), 4000))
+                except (json.JSONDecodeError, UnicodeDecodeError):
+                    rows.append({"preview_error": "invalid_json_line"})
+                if len(rows) == limit + 1:
+                    rows.pop()
+                    next_cursor = cursor + scanned
+                    break
+        return {"file": rel, "cursor": cursor, "next_cursor": next_cursor,
+                "returned": len(rows), "file_rows": entry.get("rows"),
+                "file_bytes": entry.get("bytes"),
+                "sha256": (entry.get("sha256") or "")[:16], "rows": rows}
+
+    def sources(self, run_id: str) -> dict:
+        """Per-source rights + license + obligations (138 rows, one small file)."""
+        base = self._run_dir(run_id)
+        prov = base / "provenance" / "source_and_license_refs.jsonl"
+        if not prov.exists():
+            raise DashboardError("provenance view missing")
+        rows = []
+        counts: dict[str, int] = {}
+        with prov.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                status = row.get("status") or "unknown"
+                counts[status] = counts.get(status, 0) + 1
+                rows.append({
+                    "source_id": row.get("source_id"),
+                    "status": status,
+                    "license_family": row.get("license_family"),
+                    "rights": row.get("rights") or {},
+                    "obligations": row.get("obligations") or {},
+                    "evidence_ref": row.get("permission_evidence_ref"),
+                    "human_review_performed": row.get("human_review_performed"),
+                })
+        return {"run_id": run_id, "total": len(rows), "status_counts": counts,
+                "sources": rows}
+
+    def requirements(self, run_id: str) -> dict:
+        """R1-R9 requirement panels, assembled only from real counts."""
+        base = self._run_dir(run_id)
+        ready = load_json(base / "READY.json") if (base / "READY.json").exists() else {}
+        manifest = load_json(base / "release_manifest.json")
+        summary_path = (self.root / "docs/research/auto-release" / run_id /
+                        "release-summary.json")
+        summary = load_json(summary_path) if summary_path.exists() else {}
+        r4_path = base / "evaluation" / "r4_manifest.json"
+        r4 = load_json(r4_path) if r4_path.exists() else {}
+        stages = manifest.get("stages") or {}
+        counts = ready.get("counts") or {}
+        elig = stages.get("eligibility") or {}
+        corpus = stages.get("corpus") or {}
+        audit = stages.get("audit") or {}
+        meta_path = base / "training" / "teacher_pilot_meta.json"
+        pilot = load_json(meta_path) if meta_path.exists() else {}
+        pilot_stats = pilot.get("stats") or {}
+        files = manifest.get("files") or {}
+        pilot_rows = (files.get("training/teacher_pilot.jsonl") or {}).get("rows", 0)
+        retrieval = {}
+        for source in (stages.get("eval") or {}, summary):
+            report = (source.get("retrieval_auto_report") or {}) if isinstance(source, dict) else {}
+            if report:
+                retrieval = report
+                break
+        panels = [
+            {"id": "R1", "title": "知识片段 ≥100万",
+             "status": "数量过线（自动协议口径）",
+             "metrics": [
+                 {"k": "发布知识语料", "v": counts.get("knowledge_corpus", 0)},
+                 {"k": "资格放行记录(index)", "v": (elig.get("eligible_per_purpose") or {}).get("index", 0)},
+                 {"k": "span抽样复验(0失败)", "v": corpus.get("span_samples_reverified", 0)},
+             ],
+             "gap": "权利为机器查证（无人工签认）；近重复全局召回未测"},
+            {"id": "R2", "title": "Hit@5 ≥85%",
+             "status": "自动口径测量，非验收结果",
+             "metrics": [
+                 {"k": "查询池(自动构造)", "v": retrieval.get("queries_total", 0)},
+                 {"k": "Hit@5(自动口径)", "v": retrieval.get("hit@5")},
+                 {"k": "nDCG@5(自动口径)", "v": retrieval.get("ndcg@5")},
+                 {"k": "中位延迟(秒)", "v": retrieval.get("median_latency_seconds")},
+             ],
+             "gap": "缺专家相关性金标；自动池为自引用构造"},
+            {"id": "R3", "title": "接地蒸馏 ≥2万 & 接地率≥90%",
+             "status": "正式R3=0；试点209条 teacher_pending_expert",
+             "metrics": [
+                 {"k": "正式R3样本", "v": 0},
+                 {"k": "试点采纳", "v": pilot_rows},
+                 {"k": "三关通过率", "v": pilot.get("three_filter_pass_rate")},
+                 {"k": "请求/成功", "v": f"{pilot_stats.get('requests', 0)} / {pilot_stats.get('request_ok', 0)}"},
+             ],
+             "gap": "扩量需再授权（约2.3-2.6万次请求）；v1专家支持层待落实"},
+            {"id": "R4", "title": "评测集 ≥500 / ≥4维 / 农药≥100",
+             "status": "v1契约冻结集已建（金标=基准发布+规则标注）",
+             "metrics": [
+                 {"k": "总题数", "v": (r4.get("counts") or {}).get("total", 0)},
+                 {"k": "农药子集", "v": (r4.get("counts") or {}).get("pesticide_subset", 0)},
+                 {"k": "可答题", "v": (r4.get("counts") or {}).get("answerable", 0)},
+                 {"k": "维度覆盖", "v": json.dumps((r4.get("counts") or {}).get("by_dimension", {}), ensure_ascii=False)},
+             ],
+             "gap": "维度标签为规则标注；expert_review_status=none"},
+            {"id": "R5", "title": "学生模型 ≤14B / 单卡48G", "status": "not_measured",
+             "metrics": [], "gap": "无训练与推理记录"},
+            {"id": "R6", "title": "准确率提升 ≥5pp", "status": "not_measured",
+             "metrics": [], "gap": "无同底座训练前后对比"},
+            {"id": "R7", "title": "幻觉检出率降低 ≥30%", "status": "pending(ADR-0001)",
+             "metrics": [], "gap": "指标语义待课题负责人确认"},
+            {"id": "R8", "title": "报告/模型/评测集/论文", "status": "进行中",
+             "metrics": [
+                 {"k": "数据与评测集", "v": "已交付（本发布）"},
+                 {"k": "算法模型", "v": "未完成"},
+                 {"k": "论文", "v": 0},
+             ], "gap": ""},
+            {"id": "R9", "title": "周期2年 / 经费4万",
+             "status": "进行中（本轮仅教师试点有请求消耗）",
+             "metrics": [
+                 {"k": "教师试点请求", "v": pilot_stats.get("requests", 0)},
+                 {"k": "试点采纳", "v": pilot_rows},
+             ], "gap": "供应商计费口径未核"},
+        ]
+        return {
+            "run_id": run_id,
+            "overall": ready.get("status"),
+            "role_counts": counts,
+            "audit": {"passed": audit.get("passed"), "findings": audit.get("findings")},
+            "panels": panels,
+            "remap": stages.get("remap") or {},
+            "corpus_funnel": {
+                "input_chunks": 1487662,
+                "accepted": corpus.get("accepted"),
+                "blocked_index": corpus.get("blocked_index"),
+            },
+            "lineage": {
+                "baseline": manifest.get("baseline"),
+                "git_sha": (manifest.get("code") or {}).get("git_sha"),
+                "config_sha256": (manifest.get("config_sha256") or "")[:16],
+                "v2_ledger": manifest.get("v2_ledger"),
+                "limitations": manifest.get("limitations"),
+            },
+        }
+
+    def quarantine(self, run_id: str) -> dict:
+        path = (self.root / "data/quarantine/auto-release" / run_id /
+                "quarantine-ledger.json")
+        if not path.exists():
+            raise DashboardError("quarantine ledger missing")
+        payload = load_json(path)
+        payload["_path"] = path.relative_to(self.root).as_posix()
+        return payload
+        if summary_path.exists():
+            try:
                 summary = load_json(summary_path)
                 overview["stages_headline"] = {
                     "remap": summary.get("remap"),

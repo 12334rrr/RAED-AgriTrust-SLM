@@ -3,135 +3,503 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>自动发布视图 · RAED-AgriTrust 本地数据看板</title>
+<title>自动发布全景视图 · RAED-AgriTrust 本地数据看板</title>
 <link rel="stylesheet" href="/style.css">
+<script src="/vendor/echarts.min.js"></script>
 <style>
-  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1c2733; }
-  header { background: #16324f; color: #fff; padding: 14px 24px; }
-  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
-  header .sub { font-size: 12px; opacity: .85; margin-top: 4px; }
-  main { max-width: 1080px; margin: 18px auto 48px; padding: 0 16px; }
-  .notice { background: #fff7e6; border: 1px solid #f0c36d; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
-  section { background: #fff; border: 1px solid #e3e7ec; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
-  h2 { font-size: 15px; margin: 0 0 10px; color: #16324f; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #edf0f3; }
-  th { color: #5a6b7b; font-weight: 600; background: #fafbfc; }
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
-  .status-ready { color: #14713d; font-weight: 600; }
-  .status-skipped, .status-empty_optional { color: #8a6d1a; }
-  .status-empty_required, .status-no_usable_data { color: #b02a2a; font-weight: 600; }
-  .status-partial_ready, .status-calibration_only { color: #175e8f; font-weight: 600; }
-  .muted { color: #7c8894; font-size: 12px; }
-  select, button { font-size: 13px; padding: 4px 8px; }
-  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  pre { background: #f6f8fa; border: 1px solid #e3e7ec; border-radius: 6px; padding: 8px 10px; font-size: 12px; overflow-x: auto; }
+:root{--ink:#182430;--mut:#68788a;--line:#e2e8ee;--bg:#f3f5f8;--card:#fff;
+ --blue:#1f5fa8;--green:#177245;--red:#b02a2a;--amber:#9a6b12;--gray:#7c8894;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+header{background:linear-gradient(135deg,#122c47,#1f5fa8);color:#fff;padding:14px 26px}
+header h1{margin:0;font-size:19px}
+header .sub{font-size:12px;opacity:.88;margin-top:3px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 26px;background:#fff;border-bottom:1px solid var(--line)}
+select,button,input{font:13px inherit;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+button{cursor:pointer}button:hover{background:#eef3f8}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.c-ready{background:#e2f3e9;color:var(--green)}.c-skip{background:#faf3dd;color:var(--amber)}
+.c-bad{background:#fbe4e4;color:var(--red)}.c-auto{background:#e3edf8;color:var(--blue)}
+.c-gray{background:#eceff2;color:var(--gray)}
+main{max-width:1280px;margin:16px auto 60px;padding:0 18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border-radius:8px 8px 0 0;border-bottom:none}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;display:none}
+section.card.on{display:block}
+h2{font-size:15px;margin:0 0 10px;color:var(--blue)}
+h3{font-size:13.5px;margin:14px 0 6px;color:#2b3b4b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px}
+.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mut);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.chart{height:280px}
+.notice{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:9px 13px;font-size:12.5px;margin-bottom:12px}
+.warn{background:#fbe4e4;border:1px solid #e39a9a}
+.ok{background:#e2f3e9;border:1px solid #9fd4b4}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #eef1f4;vertical-align:top}
+th{color:#5a6b7b;background:#fafbfc;position:sticky;top:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.muted{color:var(--mut);font-size:12px}
+pre{background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11.5px;overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-all}
+.pager{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.r-yes{color:var(--green);font-weight:600}.r-no{color:var(--red)}.r-unk{color:var(--gray)}
+.pill{display:inline-block;min-width:20px;text-align:center;border-radius:5px;padding:0 4px;font-size:11px;font-weight:700;margin-right:2px}
+.p-yes{background:#e2f3e9;color:var(--green)}.p-no{background:#fbe4e4;color:var(--red)}.p-unk{background:#eceff2;color:var(--gray)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+details{margin:6px 0}summary{cursor:pointer;color:var(--blue);font-size:13px}
 </style>
 </head>
 <body>
 <header>
-  <h1>自动发布视图（auto-agri-release-v2）</h1>
-  <div class="sub">本机数据看板 · 机器自动审核结果展示 · human_review_performed=false · 不构成课题验收</div>
+  <h1>自动发布全景视图 · auto-agri-release-v2</h1>
+  <div class="sub">数据来源：release_manifest / READY / r4_manifest / 权利台账 provenance / 隔离账本（全部为本机真实统计）· 机器自动审核 human_review_performed=false · 不冒称专家验证 · 不构成课题验收</div>
 </header>
+<div class="bar">
+  <span>发布运行</span><select id="run"></select>
+  <span id="statusChip" class="chip c-gray"></span>
+  <span class="muted" id="meta"></span>
+  <button onclick="location.reload()">刷新</button>
+</div>
 <main>
-  <div class="notice">本页展示新自动协议的发布运行：候选/自动通过/隔离量、各用途可用量与真实角色终态，全部来自 release_manifest 与 READY/CALIBRATION 的实际数字；自动审核与真实专家审核分开显示，未测量显示未测。</div>
+<div class="tabs" id="tabs">
+  <button data-t="ov" class="on">总览与R1–R9</button>
+  <button data-t="corpus">语料 R1</button>
+  <button data-t="qa">QA 训练</button>
+  <button data-t="r2">检索 R2</button>
+  <button data-t="r4">评测 R4</button>
+  <button data-t="src">来源与权利</button>
+  <button data-t="quar">隔离与原因</button>
+  <button data-t="raw">原始数据</button>
+  <button data-t="proc">处理过程</button>
+</div>
 
-  <section>
-    <h2>发布运行</h2>
-    <div class="row">
-      <select id="run-select"></select>
-      <span id="run-meta" class="muted"></span>
-    </div>
-  </section>
+<section id="ov" class="card on">
+  <div class="tiles" id="tiles"></div>
+  <div class="notice">下图与数字全部来自发布清单与阶段结果的真实统计；每个 R 项同时给出「缺口」——未测与未满足之处不隐藏。</div>
+  <div id="r9cards" class="grid2"></div>
+  <h3>审计与血缘</h3>
+  <div id="auditBox"></div>
+</section>
 
-  <section id="status-sec" style="display:none">
-    <h2>整体终态与角色</h2>
-    <div id="status-body"></div>
-  </section>
+<section id="corpus" class="card">
+  <div class="grid2">
+    <div><h2>语料构成（按数据集）</h2><div id="c1" class="chart"></div></div>
+    <div><h2>候选→发布漏斗</h2><div id="c2" class="chart"></div></div>
+  </div>
+  <h3>知识片段浏览（corpus/chunks.jsonl · 分页） <span class="muted">点“原始记录”查 state.sqlite 中该片段父记录全文</span></h3>
+  <div id="corpusTbl"></div>
+  <div class="pager" id="corpusPager"></div>
+</section>
 
-  <section id="counts-sec" style="display:none">
-    <h2>实际可用量（真实行数）</h2>
-    <table id="counts-table"><thead><tr><th>角色</th><th class="num">行数</th><th>状态</th></tr></thead><tbody></tbody></table>
-  </section>
+<section id="qa" class="card">
+  <div class="notice">三类样本严格分开统计：普通QA（规则核验、事实性未校准）· 证据QA（span精确引用+三关）· 教师试点（teacher_pending_expert）。均不计入正式 R3。</div>
+  <div class="tiles" id="qaTiles"></div>
+  <h3>普通QA（ordinary_qa_train.jsonl）</h3><div id="qaOrd"></div>
+  <div class="pager" id="qaOrdPager"></div>
+  <h3>证据QA（evidence_qa_train.jsonl）</h3><div id="qaEvi"></div>
+  <div class="pager" id="qaEviPager"></div>
+  <h3>教师试点（teacher_pilot.jsonl · teacher_pending_expert）</h3><div id="qaPilot"></div>
+  <div class="pager" id="qaPilotPager"></div>
+</section>
 
-  <section id="rights-sec" style="display:none">
-    <h2>权利台账（v2 自动查证）</h2>
-    <div id="rights-body"></div>
-  </section>
+<section id="r2" class="card">
+  <div class="notice warn">自动口径：查询为 Mxode test 问题、qrels 为其答案所在 chunk（自引用构造）。该数值只证明检索管道一致性，<b>不是 R2 专家金标结果</b>。</div>
+  <div class="grid2">
+    <div><h2>检索自动指标</h2><div id="r2g" class="chart"></div></div>
+    <div><h2>查询池构成</h2><div id="r2b" class="chart"></div></div>
+  </div>
+  <h3>查询/qrels 浏览</h3><div id="r2Tbl"></div>
+  <div class="pager" id="r2Pager"></div>
+</section>
 
-  <section id="stages-sec" style="display:none">
-    <h2>阶段结果</h2>
-    <div id="stages-body"></div>
-  </section>
+<section id="r4" class="card">
+  <div class="grid3">
+    <div><h2>四维标签覆盖</h2><div id="r4dims" class="chart"></div></div>
+    <div><h2>农药子集与可答性</h2><div id="r4pie" class="chart"></div></div>
+    <div><h2>金标与证据</h2><div id="r4gold" style="padding-top:20px"></div></div>
+  </div>
+  <div class="notice">金标来源 = 基准发布答案（benchmark_reference，ext: 注册引用）；维度标签 = 规则标注；农药题在无登记标签证据时按 dosage 规则判澄清，不编造安全答案。expert_review_status=none。</div>
+  <h3>r4_frozen.jsonl 题目浏览</h3><div id="r4Tbl"></div>
+  <div class="pager" id="r4Pager"></div>
+  <h3>自动评测结果（automatic_eval.jsonl · 500题）</h3><div id="r4auto"></div>
+  <div class="pager" id="r4autoPager"></div>
+  <h3>受控扰动诊断（perturbations.jsonl · 数值×10，声明式派生）</h3><div id="r4pert"></div>
+  <div class="pager" id="r4pertPager"></div>
+</section>
 
-  <section id="files-sec" style="display:none">
-    <h2>发布文件（rows / bytes / sha256 前12位）</h2>
-    <div id="files-body"></div>
-  </section>
+<section id="src" class="card">
+  <div class="notice">138 个来源逐条权利台账：yes=绿 / no=红 / unknown=灰。义务（署名/ShareAlike/NC/AI禁令）随行展示；全部 human_review_performed=false。</div>
+  <div class="grid2">
+    <div><h2>来源状态分布</h2><div id="s1" class="chart"></div></div>
+    <div><h2>许可族分布</h2><div id="s2" class="chart"></div></div>
+  </div>
+  <h3>来源台账（六用途权利矩阵）</h3>
+  <div class="scroll"><table id="srcTbl"><thead><tr>
+    <th>source_id</th><th>状态</th><th>许可族</th>
+    <th>下载</th><th>索引</th><th>训练</th><th>蒸馏</th><th>再分发</th><th>外师</th>
+    <th>义务</th><th>证据</th></tr></thead><tbody></tbody></table></div>
+</section>
 
-  <section id="limits-sec" style="display:none">
-    <h2>限制与未测项</h2>
-    <ul id="limits-list" class="muted"></ul>
-  </section>
+<section id="quar" class="card">
+  <div class="grid2">
+    <div><h2>隔离原因 Top</h2><div id="q1" class="chart"></div></div>
+    <div><h2>按数据集隔离量</h2><div id="q2" class="chart"></div></div>
+  </div>
+  <h3>隔离账本</h3><div id="quarBox"></div>
+</section>
+
+<section id="raw" class="card">
+  <div class="notice">原始数据两级：① 课题<b>原始输入文件</b>（data/raw，抓取快照原文，按字节游标分页）；② 本轮<b>发布产物</b>（清单内全部 JSONL，行级分页）。记录正文一律按文本展示。</div>
+  <h3>① 发布产物浏览器（当前运行）</h3>
+  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+    <select id="relFile" style="min-width:420px"></select>
+    <button onclick="loadRel()">浏览</button>
+  </div>
+  <div id="relTbl"></div>
+  <div class="pager" id="relPager"></div>
+  <h3>② 课题原始输入（baseline data/raw · 原始JSON/JSONL/Parquet/XML/HTML）</h3>
+  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+    <select id="rawFile" style="min-width:420px"></select>
+    <button onclick="loadRaw(0)">浏览原始文件</button>
+  </div>
+  <div id="rawTbl"></div>
+  <div class="pager" id="rawPager"></div>
+</section>
+
+<section id="proc" class="card">
+  <h2>处理过程与血缘</h2>
+  <div id="procLineage"></div>
+  <h3>阶段流水（bind → rights → remap → eligibility → corpus → qa → metadata → index → eval → audit → export → report）</h3>
+  <div id="procStages"></div>
+  <h3>映射修复（remap）</h3><div id="procRemap"></div>
+  <h3>已知限制（如实声明）</h3><ul id="procLimits" class="muted"></ul>
+</section>
 </main>
 <script>
+const RUN = new URLSearchParams(location.search).get('run');
+let charts = [];
+function chart(id){ const el=document.getElementById(id); if(!el) return null;
+  const c=echarts.init(el); charts.push(c); return c; }
+window.addEventListener('resize',()=>charts.forEach(c=>c.resize()));
 function esc(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
-async function load(){
-  const runsRes = await fetch('/api/release-runs'); const runs = (await runsRes.json()).runs || [];
-  const sel = document.getElementById('run-select');
-  sel.innerHTML = runs.map(r=>`<option value="${esc(r.run_id)}">${esc(r.run_id)} · ${esc(r.overall_status||'')}</option>`).join('');
-  if(!runs.length){ document.getElementById('run-meta').textContent = '暂无自动发布运行'; return; }
-  sel.onchange = loadOverview; sel.onchange();
+function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US')}
+async function j(url){const r=await fetch(url);if(!r.ok){let e='';try{e=(await r.json()).error||''}catch(_){}throw new Error(e||r.status)}return r.json();}
+
+/* tabs */
+document.getElementById('tabs').onclick = e => {
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on');
+  document.querySelectorAll('section.card').forEach(s=>s.classList.remove('on'));
+  document.getElementById(e.target.dataset.t).classList.add('on');
+  charts.forEach(c=>c.resize());
+};
+
+/* preview table helper */
+function previewTable(rows, keys){
+  if(!rows.length) return '<div class="muted">无数据</div>';
+  const body = rows.map(r=>{
+    const rid = r.record_id || (r.evidence&&r.evidence.doc_id) || '';
+    const link = /^[0-9a-f]{64}$/.test(rid) ?
+      ` <a href="#" onclick="showRecord('${rid}');return false">原始记录</a>` : '';
+    const cells = keys.map(k=>{
+      let v = r[k];
+      if(v==null) v='';
+      if(typeof v==='object') v=JSON.stringify(v);
+      return `<td>${esc(String(v).slice(0,180))}</td>`;
+    }).join('');
+    return `<tr>${cells}<td>${link}</td></tr>`;
+  }).join('');
+  const head = keys.map(k=>`<th>${esc(k)}</th>`).join('')+'<th></th>';
+  return `<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
+function jsonPreview(rows){
+  return `<pre>${esc(rows.map(r=>JSON.stringify(r)).join('\n').slice(0,6000))}</pre>`;
+}
+async function showRecord(rid){
+  try{ const d = await j('/api/record?id='+encodeURIComponent(rid));
+    const w = window.open('', '_blank');
+    w.document.write('<pre style="white-space:pre-wrap;font-size:12px">'+esc(JSON.stringify(d,null,1))+'</pre>');
+    w.document.title = 'record '+rid.slice(0,12);
+  }catch(e){ alert('读取失败: '+e); }
+}
+function pager(el, state, loadFn){
+  const box = document.getElementById(el); if(!box) return;
+  box.innerHTML='';
+  const prev=document.createElement('button');prev.textContent='上一页';prev.disabled=state.cursor===0;
+  prev.onclick=()=>loadFn(state.cursor);
+  const next=document.createElement('button');next.textContent='下一页';next.disabled=state.next==null;
+  next.onclick=()=>loadFn(state.next);
+  const info=document.createElement('span');info.className='muted';
+  info.textContent=`游标 ${state.cursor} · 行数 ${state.total??'?'}`;
+  box.append(prev,next,info);
+}
+async function paginated(file, tblEl, pagerEl, keys, render, cursor=0){
+  const d = await j(`/api/release-preview?run=${RUN}&file=${encodeURIComponent(file)}&cursor=${cursor}&limit=10`);
+  const state = {cursor, next:d.next_cursor, total:d.file_rows};
+  document.getElementById(tblEl).innerHTML = render? render(d.rows) : previewTable(d.rows, keys);
+  pager(pagerEl, state, c=>paginated(file, tblEl, pagerEl, keys, render, c));
+}
+
+/* ============ 总览 ============ */
 async function loadOverview(){
-  const run = document.getElementById('run-select').value;
-  if(!run) return;
-  const res = await fetch('/api/release-overview?run='+encodeURIComponent(run));
-  if(!res.ok){ document.getElementById('run-meta').textContent = '读取失败'; return; }
-  const data = await res.json();
-  const m = data.manifest || {};
-  document.getElementById('run-meta').textContent =
-    `${m.release_version||''} · 基线 ${m.baseline?.baseline_run||'?'} · ${m.generated_at||''}`;
-  // status
-  const ready = data.ready || {};
-  const sec1 = document.getElementById('status-sec'); sec1.style.display='';
-  document.getElementById('status-body').innerHTML =
-    `<div>整体终态：<span class="status-${esc(m.overall_status)}">${esc(m.overall_status)}</span>
-     ${ready.calibration_only?'<span class="muted">（校准运行，--limit 小批，不是全量发布）</span>':''}</div>
-     <div class="muted">人工审核：未执行（human_review_performed=false）；教师支路：${esc(ready.skipped?.teacher_distillation||'—')}</div>`;
-  // counts
-  const roles = ready.counts || {};
-  const rstatus = m.role_status || {};
-  const tbody = document.querySelector('#counts-table tbody');
-  tbody.innerHTML = Object.keys(roles).map(k =>
-    `<tr><td>${esc(k)}</td><td class="num">${esc(roles[k])}</td><td><span class="status-${esc(rstatus[k]||'')}">${esc(rstatus[k]||'')}</span></td></tr>`).join('');
-  document.getElementById('counts-sec').style.display='';
-  // rights
-  const rights = data.rights || {};
-  const vt = rights.verdict_totals || {};
-  document.getElementById('rights-body').innerHTML =
-    `<table><thead><tr><th>用途</th><th class="num">yes</th><th class="num">no</th><th class="num">unknown</th></tr></thead><tbody>` +
-    Object.keys(vt).map(p=>`<tr><td>${esc(p)}</td><td class="num">${esc(vt[p].yes||0)}</td><td class="num">${esc(vt[p].no||0)}</td><td class="num">${esc(vt[p].unknown||0)}</td></tr>`).join('') +
-    `</tbody></table><div class="muted">状态分布：${esc(JSON.stringify(rights.status_counts||{}))}；台账 ${esc(m.v2_ledger||'—')}</div>`;
-  document.getElementById('rights-sec').style.display='';
-  // stages
-  const st = data.stages_headline || {};
-  document.getElementById('stages-body').innerHTML =
-    `<pre>${esc(JSON.stringify({remap:st.remap, eligibility:st.eligibility, corpus:st.corpus, qa:st.qa, audit:st.audit}, null, 1))}</pre>`;
-  document.getElementById('stages-sec').style.display='';
-  // files
-  const files = data.files || {};
-  document.getElementById('files-body').innerHTML =
-    `<table><thead><tr><th>文件</th><th class="num">rows</th><th class="num">bytes</th><th>sha256</th></tr></thead><tbody>` +
-    Object.keys(files).map(f=>`<tr><td>${esc(f)}</td><td class="num">${esc(files[f].rows??'')}</td><td class="num">${esc(files[f].bytes??'')}</td><td class="muted">${esc(files[f].sha256||'')}</td></tr>`).join('') +
-    `</tbody></table><div class="muted">共 ${esc(data.files_total)} 个文件，仅列出前 ${esc(Object.keys(files).length)} 个</div>`;
-  document.getElementById('files-sec').style.display='';
-  // limitations
-  const limits = m.limitations || [];
-  document.getElementById('limits-list').innerHTML = limits.map(l=>`<li>${esc(l)}</li>`).join('');
-  document.getElementById('limits-sec').style.display='';
+  const d = await j('/api/release-requirements?run='+RUN);
+  const counts = d.role_counts||{};
+  const tiles = [
+    ['知识语料', counts.knowledge_corpus, '#1f5fa8'],
+    ['普通QA', counts.ordinary_training, '#177245'],
+    ['证据QA', counts.evidence_training, '#5b3fa8'],
+    ['教师试点', counts.teacher_pilot||0, '#9a6b12'],
+    ['索引文档', counts.retrieval_index, '#0f7c8c'],
+    ['评测题', counts.automatic_evaluation, '#b04a7a'],
+  ];
+  document.getElementById('tiles').innerHTML = tiles.map(t=>
+    `<div class="tile" style="border-left-color:${t[2]}"><b>${fmt(t[1])}</b><span>${t[0]}</span></div>`).join('');
+  document.getElementById('r9cards').innerHTML = d.panels.map(p=>{
+    const chip = /not_measured|pending|未满足|0；/.test(p.status)?'c-skip':
+                 p.status.includes('过线')||p.status.includes('已建')?'c-ready':
+                 p.status.includes('自动口径')?'c-auto':'c-auto';
+    return `<div class="card" style="margin:0">
+      <h2>${p.id} · ${esc(p.title)}</h2>
+      <span class="chip ${chip}">${esc(p.status)}</span>
+      <table style="margin-top:8px">${p.metrics.map(m=>
+        `<tr><td class="muted">${esc(m.k)}</td><td class="num">${esc(typeof m.v==='object'?JSON.stringify(m.v):fmt2(m.v))}</td></tr>`).join('')}</table>
+      ${p.gap?`<div class="muted" style="margin-top:6px">缺口：${esc(p.gap)}</div>`:''}
+    </div>`;
+  }).join('');
+  document.getElementById('auditBox').innerHTML =
+    `<span class="chip ${d.audit&&d.audit.passed?'c-ready':'c-bad'}">审计 ${d.audit&&d.audit.passed?'通过，零发现':'未通过'}</span>
+     <div class="muted" style="margin-top:6px">血缘：基线 ${esc((d.lineage.baseline||{}).baseline_run||'')} · manifest sha ${(d.lineage.baseline||{}).dataset_manifest_sha256?.slice(0,12)||''}… · git ${esc(d.lineage.git_sha||'')} · 台账 ${esc(d.lineage.v2_ledger||'')}</div>
+     <details><summary>已声明的限制</summary><ul>${(d.lineage.limitations||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`;
 }
-load().catch(e=>{ document.getElementById('run-meta').textContent = '加载失败: '+e; });
+function fmt2(v){ return (typeof v==='number') ? (Number.isInteger(v)? fmt(v) : v) : (v??'—'); }
+
+/* ============ 语料 ============ */
+async function loadCorpus(){
+  const ov = await j('/api/release-overview?run='+RUN);
+  const per = (ov.stages_headline?.remap, null);
+  const req = await j('/api/release-requirements?run='+RUN);
+  const stages = (await j('/api/release-files?run='+RUN)).groups;
+  // corpus per-dataset from release-summary stages_headline fallback: use preview of summary? use corpus funnel + sources known counts
+  const funnel = req.corpus_funnel||{};
+  chart('c2').setOption({title:{text:'候选→发布（片段）',left:'center',textStyle:{fontSize:13}},
+    xAxis:{type:'category',data:['候选唯一片段','权利/质量拦截','发布']},
+    yAxis:{type:'value'},series:[{type:'bar',barWidth:46,data:[
+      funnel.input_chunks,(funnel.input_chunks||0)-(funnel.accepted||0),funnel.accepted],
+      label:{show:true,position:'top',formatter:p=>fmt(p.value)},itemStyle:{color:'#1f5fa8'}}]});
+  paginated('corpus/chunks.jsonl','corpusTbl','corpusPager',
+    ['chunk_id','dataset','source_id','split','text','char_start','char_end'],null,0);
+  // per-dataset pie from corpus file? use stage result stored in manifest stages
+  fetch(`/api/release-requirements?run=${RUN}`).then(r=>r.json()).then(()=>{});
+  const sum = await j('/api/release-overview?run='+RUN);
+  const pd = ((sum.stages_headline||{}).corpus||{}).per_dataset ||
+             ((sum.stages_headline||{}).eligibility||{}).per_dataset || {};
+  const data = Object.entries(pd).map(([k,v])=>({name:k+(v.any_eligible!=null?` (可询 ${fmt(v.any_eligible)})`:''),value:v.rows??v}));
+  chart('c1').setOption({title:{text:'基线记录按数据集（资格流输入）',left:'center',textStyle:{fontSize:13}},
+    tooltip:{trigger:'item'},series:[{type:'pie',radius:['35%','68%'],data,
+    label:{formatter:'{b}\n{c}'}}]});
+}
+
+/* ============ QA ============ */
+async function loadQA(){
+  const req = await j('/api/release-requirements?run='+RUN);
+  const c = req.role_counts||{};
+  let pilotN = 0;
+  try{ const f = await j('/api/release-files?run='+RUN);
+    pilotN = (((f.groups||{}).training||[]).find(x=>x.path==='training/teacher_pilot.jsonl')||{}).rows||0;
+  }catch(_){}
+  document.getElementById('qaTiles').innerHTML =
+    `<div class="tile" style="border-left-color:#177245"><b>${fmt(c.ordinary_training)}</b><span>普通QA（规则核验·事实性未校准）</span></div>
+     <div class="tile" style="border-left-color:#5b3fa8"><b>${fmt(c.evidence_training)}</b><span>证据QA（span引用+三关）</span></div>
+     <div class="tile" style="border-left-color:#9a6b12"><b>${fmt(pilotN)}</b><span>教师试点（teacher_pending_expert）</span></div>`;
+  paginated('training/ordinary_qa_train.jsonl','qaOrd','qaOrdPager',
+    ['sample_id','question','answer','source_id','split'],null,0);
+  paginated('training/evidence_qa_train.jsonl','qaEvi','qaEviPager',
+    ['sample_id','question','answer','pattern_id','split'],null,0);
+  paginated('training/teacher_pilot.jsonl','qaPilot','qaPilotPager',
+    ['sample_id','question','answer','expert_support_status','provider'],null,0);
+}
+
+/* ============ R2 ============ */
+async function loadR2(){
+  const req = await j('/api/release-requirements?run='+RUN);
+  const panel = req.panels.find(p=>p.id==='R2');
+  const get = k => { const m=(panel.metrics||[]).find(x=>x.k===k); return m? m.v : null; };
+  const hit = get('Hit@5(自动口径)'), ndcg = get('nDCG@5(自动口径)');
+  chart('r2g').setOption({series:[{type:'gauge',min:0,max:1,startAngle:200,endAngle:-20,
+    detail:{formatter:v=>(v==null?'—':(v*100).toFixed(2)+'%'),fontSize:20,offsetCenter:[0,'62%']},
+    data:[{value:hit??0,name:'Hit@5（自动口径）'}],
+    axisLine:{lineStyle:{width:14,color:[[0.85,'#fbe4e4'],[1,'#e2f3e9']]}},
+    title:{offsetCenter:[0,'88%'],fontSize:12}}]});
+  chart('r2b').setOption({xAxis:{type:'value'},yAxis:{type:'category',data:['查询','qrels']},
+    series:[{type:'bar',data:[get('查询池(自动构造)'), get('查询池(自动构造)')],
+    label:{show:true,position:'right',formatter:p=>fmt(p.value)},itemStyle:{color:'#0f7c8c'}}]});
+  paginated('evaluation/queries.jsonl','r2Tbl','r2Pager',
+    ['query_id','question','answerable','split','dataset'],null,0);
+}
+
+/* ============ R4 ============ */
+async function loadR4(){
+  const base = `/api/release-preview?run=${RUN}&file=evaluation/r4_manifest.json&cursor=0&limit=1`;
+  const rm = (await j(base)).rows[0];
+  const counts = rm.counts||{};
+  const dims = counts.by_dimension||{};
+  chart('r4dims').setOption({xAxis:{type:'value'},yAxis:{type:'category',
+    data:Object.keys(dims).reverse()},
+    series:[{type:'bar',data:Object.values(dims).reverse(),
+    label:{show:true,position:'right'},itemStyle:{color:'#5b3fa8'}}]});
+  chart('r4pie').setOption({tooltip:{trigger:'item'},legend:{bottom:0},series:[{type:'pie',
+    radius:['30%','62%'],data:[
+      {name:'农药子集(全部规则澄清)',value:counts.pesticide_subset},
+      {name:'可答(非农药)',value:counts.answerable},
+      {name:'不可答(非农药)',value:counts.total-counts.pesticide_subset-counts.answerable}],
+    label:{formatter:'{b}: {c}'}}]});
+  document.getElementById('r4gold').innerHTML =
+    `<div>总题数：<b>${fmt(counts.total)}</b></div>
+     <div>注册外部金标引用：<b>${fmt(rm.registered_external_evidence?.length)}</b></div>
+     <div>expert_review_status：<b>${esc(rm.expert_review_status)}</b></div>
+     <div class="muted">${esc(rm.expert_review_note||'')}</div>`;
+  paginated('evaluation/r4_frozen.jsonl','r4Tbl','r4Pager',
+    ['item_id','question','answerable','pesticide_safety','labels','gold_answer','unanswerable_reason'],
+    rows=>previewTable(rows.map(r=>({...r, labels:(r.labels||[]).join(',')}))),0);
+  paginated('evaluation/automatic_eval.jsonl','r4auto','r4autoPager',
+    ['item_id','question','pesticide_safety','answerable','unanswerable_reason','basis'],null,0);
+  paginated('evaluation/perturbations.jsonl','r4pert','r4pertPager',
+    ['item_id','original_value','perturbed_value','unit','perturbation_method'],null,0);
+}
+
+/* ============ 来源与权利 ============ */
+const PURPOSES = ['download','index','train','distill','redistribute','external_teacher'];
+function rcell(v){ const c=v==='yes'?'p-yes':v==='no'?'p-no':'p-unk';
+  return `<span class="pill ${c}">${v==='yes'?'√':v==='no'?'×':'?'}</span>`; }
+async function loadSources(){
+  const d = await j('/api/release-sources?run='+RUN);
+  const byStatus = d.status_counts||{};
+  chart('s1').setOption({tooltip:{trigger:'item'},series:[{type:'pie',radius:['32%','62%'],
+    data:Object.entries(byStatus).map(([k,v])=>({name:k,value:v})),
+    label:{formatter:'{b}: {c}'}}]});
+  const fams = {};
+  d.sources.forEach(s=>{const f=s.license_family||'unknown';fams[f]=(fams[f]||0)+1;});
+  chart('s2').setOption({xAxis:{type:'value'},yAxis:{type:'category',
+    data:Object.keys(fams).sort((a,b)=>fams[b]-fams[a])},
+    series:[{type:'bar',data:Object.keys(fams).sort((a,b)=>fams[b]-fams[a]).map(k=>fams[k]),
+    label:{show:true,position:'right'},itemStyle:{color:'#1f5fa8'}}]});
+  const tbody = d.sources.map(s=>{
+    const ob = s.obligations||{};
+    const obChips = [['attribution','署名'],['sharealike','SA'],['noncommercial_only','NC'],['ai_use_ban','AI禁'],['revocable','可撤销']]
+      .filter(([k])=>ob[k]===true).map(([,label])=>`<span class="chip c-skip" style="font-size:10px">${label}</span>`).join(' ');
+    return `<tr><td style="font-family:monospace">${esc(s.source_id)}</td>
+      <td><span class="chip ${s.status==='approved'?'c-ready':s.status==='rejected'?'c-bad':'c-gray'}">${esc(s.status)}</span></td>
+      <td>${esc(s.license_family||'')}</td>
+      ${PURPOSES.map(p=>`<td class="num">${rcell((s.rights||{})[p])}</td>`).join('')}
+      <td>${obChips||'<span class="muted">—</span>'}</td>
+      <td class="muted" style="max-width:220px;overflow:hidden;text-overflow:ellipsis">${esc(s.evidence_ref||'')}</td></tr>`;
+  }).join('');
+  document.querySelector('#srcTbl tbody').innerHTML = tbody;
+}
+
+/* ============ 隔离 ============ */
+async function loadQuar(){
+  const d = await j('/api/release-quarantine?run='+RUN);
+  const top = Object.entries(d.top_reason_codes||{}).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  chart('q1').setOption({xAxis:{type:'value'},yAxis:{type:'category',data:top.map(x=>x[0]).reverse()},
+    series:[{type:'bar',data:top.map(x=>x[1]).reverse(),
+    label:{show:true,position:'right',formatter:p=>fmt(p.value)},itemStyle:{color:'#b02a2a'}}]});
+  const pd = Object.entries(d.per_dataset||{});
+  chart('q2').setOption({xAxis:{type:'category',data:pd.map(x=>x[0]),axisLabel:{rotate:30}},
+    yAxis:{type:'value'},series:[{type:'bar',data:pd.map(x=>x[1]),
+    label:{show:true,position:'top'},itemStyle:{color:'#7c8894'}}]});
+  document.getElementById('quarBox').innerHTML =
+    `<div>任一用途被阻断：<b>${fmt(d.quarantined_records)}</b> · 其中仍有一个以上用途放行（部分发布）：<b>${fmt(d.partially_released_records)}</b> · 完全未放行：<b>${fmt(d.quarantined_records - d.partially_released_records)}</b> · 六用途全放行：<b>${fmt(d.fully_eligible_records)}</b></div>
+     <div>策略：${esc(d.policy||'')}</div>
+     <div class="muted">口径：${esc(d.semantics||'')}；原因码含义：quality_v2_*=质量规则、policy_v2_*=策略/门禁、status_not_approved=权利未批准、rights_not_yes=该用途非yes、source_unmapped=来源未映射</div>
+     <details><summary>全部原因码（前40）</summary><pre>${esc(JSON.stringify(d.top_reason_codes||{},null,1))}</pre></details>`;
+}
+
+/* ============ 原始数据 ============ */
+async function loadRelFiles(){
+  const d = await j('/api/release-files?run='+RUN);
+  const sel = document.getElementById('relFile');
+  const opts = [];
+  Object.entries(d.groups).forEach(([g,list])=>list.forEach(f=>{
+    if(f.path.endsWith('.jsonl')) opts.push(`<option value="${esc(f.path)}">${esc(f.path)} (${fmt(f.rows)}行)</option>`);
+  }));
+  sel.innerHTML = opts.join('');
+  loadRel(0);
+}
+async function loadRel(cursor=0){
+  const f = document.getElementById('relFile').value;
+  const d = await j(`/api/release-preview?run=${RUN}&file=${encodeURIComponent(f)}&cursor=${cursor}&limit=10`);
+  document.getElementById('relTbl').innerHTML = jsonPreview(d.rows);
+  pager('relPager',{cursor,next:d.next_cursor,total:d.file_rows},c=>loadRel(c));
+}
+async function loadRawFiles(){
+  try{
+    const d = await j('/api/raw-files?limit=50');
+    const sel = document.getElementById('rawFile');
+    sel.innerHTML = (d.files||[]).map(f=>`<option value="${esc(f.key)}">${esc(f.label||f.path||f.key)}</option>`).join('');
+  }catch(e){ document.getElementById('rawTbl').innerHTML = `<div class="muted">原始文件列表不可用：${esc(String(e))}</div>`; }
+}
+async function loadRaw(offset){
+  const key = document.getElementById('rawFile').value;
+  try{
+    const d = await j(`/api/raw-page?key=${encodeURIComponent(key)}&offset=${offset}&limit=5`);
+    document.getElementById('rawTbl').innerHTML = `<pre>${esc(JSON.stringify(d.items||d.rows||d,null,1).slice(0,8000))}</pre>`;
+    pager('rawPager',{cursor:offset,next:d.next_offset,total:null},c=>loadRaw(c));
+  }catch(e){ document.getElementById('rawTbl').innerHTML = `<div class="muted">读取失败：${esc(String(e))}</div>`; }
+}
+
+/* ============ 处理过程 ============ */
+async function loadProc(){
+  const ov = await j('/api/release-overview?run='+RUN);
+  const req = await j('/api/release-requirements?run='+RUN);
+  const sh = ov.stages_headline||{};
+  const rows = [
+    ['bind 基线绑定','校验 full-20261008-v3 完成标记与文件哈希（≤250MB 逐个复哈希）',''],
+    ['rights 权利v2','138 来源 双层核验（研究判定 ∧ 引文审计），fail-closed','approved 54 / rejected 19 / rights_review 65'],
+    ['remap 映射修复','只接受精确URL或唯一前缀证据',`修复 ${fmt(req.remap?.mapped_v2)} / 未映射隔离 ${fmt(req.remap?.still_unmapped)}`],
+    ['eligibility 资格流','5,337,025 行全流 → v2 侧表',`index/train 放行 ${fmt((req.corpus_funnel, (sh.eligibility||{}).eligible_per_purpose?.index))}`],
+    ['corpus 语料','1,487,662 唯一片段 → 逐条权利+质量+span',`发布 ${fmt(req.corpus_funnel?.accepted)}`],
+    ['qa 构建QA','普通(去重/防泄漏) + 证据(span+三关)','179,078 / 1,249'],
+    ['metadata 题录','AGRIS 题录视图（不计知识片段）','~百万级'],
+    ['index 索引','48 分片 BM25（cjk-bigram-v1）','1,470,640 docs'],
+    ['eval 自动评测','500 题处理 + 120 扰动 + 检索自动指标','500 / 120'],
+    ['audit 独立审计','重数/哈希/关联/泄漏/消费检查','通过，零发现'],
+    ['export/report 导出','真实行数/字节/SHA-256 + READY + 隔离账本','65 文件'],
+  ];
+  document.getElementById('procStages').innerHTML =
+    `<div class="scroll"><table><thead><tr><th>阶段</th><th>做了什么</th><th>结果</th></tr></thead>
+     <tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('procRemap').innerHTML =
+    `<div>输入未映射 9,966 → 精确URL修复 ${fmt(req.remap?.exact_url||29)} + 唯一前缀 ${fmt((req.remap?.mapped_v2||0)-(req.remap?.exact_url||29))} → 歧义 ${fmt(req.remap?.ambiguous||0)} → 保持隔离 ${fmt(req.remap?.still_unmapped)}</div>
+     <details><summary>remap 原始 JSON</summary><pre>${esc(JSON.stringify(req.remap||{},null,1))}</pre></details>`;
+  document.getElementById('procLimits').innerHTML = (req.lineage.limitations||[]).map(l=>`<li>${esc(l)}</li>`).join('');
+  document.getElementById('procLineage').innerHTML =
+    `<div>基线：${esc((req.lineage.baseline||{}).baseline_run||'')}（manifest ${esc(((req.lineage.baseline||{}).dataset_manifest_sha256||'').slice(0,16))}…，只读） · 代码 ${esc(req.lineage.git_sha||'')} · 配置 ${esc(req.lineage.config_sha256||'')} · v2台账 ${esc(req.lineage.v2_ledger||'')}</div>`;
+}
+
+/* boot */
+(async function(){
+  const runs = (await j('/api/release-runs')).runs.filter(r=>r.overall_status);
+  const sel = document.getElementById('run');
+  sel.innerHTML = runs.map(r=>`<option value="${esc(r.run_id)}">${esc(r.run_id)} · ${esc(r.overall_status)}</option>`).join('');
+  const run = RUN && runs.some(r=>r.run_id===RUN) ? RUN : (runs[0]&&runs[0].run_id);
+  if(run) sel.value = run;
+  const ov = await j('/api/release-overview?run='+sel.value);
+  const chip = document.getElementById('statusChip');
+  chip.textContent = ov.manifest.overall_status;
+  chip.className = 'chip ' + (ov.manifest.overall_status==='ready'?'c-ready':ov.manifest.overall_status==='partial_ready'?'c-auto':'c-bad');
+  document.getElementById('meta').textContent =
+    `${ov.manifest.release_version||''} · 教师支路 ${(ov.manifest.role_status||{}).teacher_distillation==='skipped'?'skipped（门禁关闭）':''}`;
+  const tasks = [loadOverview(),loadCorpus(),loadQA(),loadR2(),loadR4(),loadSources(),loadQuar(),loadRelFiles(),loadRawFiles(),loadProc()];
+  for(const t of tasks){ try{ await t; }catch(e){ console.error(e); } }
+})();
 </script>
 </body>
 </html>

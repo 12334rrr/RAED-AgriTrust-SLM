@@ -99,6 +99,17 @@ def handler_for(snapshot: Snapshot):
                     result = release.runs()
                 elif parsed.path == "/api/release-overview":
                     result = release.overview(arg("run"))
+                elif parsed.path == "/api/release-files":
+                    result = release.files(arg("run"))
+                elif parsed.path == "/api/release-preview":
+                    result = release.preview(arg("run"), arg("file"),
+                                             int(arg("cursor", "0")), int(arg("limit", "10")))
+                elif parsed.path == "/api/release-sources":
+                    result = release.sources(arg("run"))
+                elif parsed.path == "/api/release-requirements":
+                    result = release.requirements(arg("run"))
+                elif parsed.path == "/api/release-quarantine":
+                    result = release.quarantine(arg("run"))
                 else:
                     self.send_json({"error": "没有这个接口。"}, 404)
                     return

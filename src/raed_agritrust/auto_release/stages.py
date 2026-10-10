@@ -424,9 +424,17 @@ def _quarantine_aggregate(interim_dir: Path) -> dict:
     totals: Counter = Counter()
     per_dataset: Counter = Counter()
     quarantined_rows = 0
+    fully_eligible = 0
+    any_purpose_eligible = 0
     for dataset, ok, reasons in elig.execute("SELECT dataset, ok, reasons FROM e"):
-        if ok.count("1") == 6:
+        n_ok = ok.count("1")
+        if n_ok == 6:
+            fully_eligible += 1
             continue
+        if n_ok:
+            # some purposes usable, others blocked: counted separately so the
+            # "quarantined" label stays honest about records that ARE released
+            any_purpose_eligible += 1
         quarantined_rows += 1
         per_dataset[dataset or "unknown"] += 1
         try:
@@ -439,6 +447,11 @@ def _quarantine_aggregate(interim_dir: Path) -> dict:
     elig.close()
     return {
         "quarantined_records": quarantined_rows,
+        "semantics": ("quarantined_records = 任一用途被阻断的记录数（含已发布但个别用途"
+                      "未放行的记录）；fully_eligible_records = 六用途全部放行；"
+                      "partially_released = 至少一用途放行且未全部放行"),
+        "fully_eligible_records": fully_eligible,
+        "partially_released_records": any_purpose_eligible,
         "per_dataset": dict(per_dataset),
         "top_reason_codes": dict(totals.most_common(40)),
     }

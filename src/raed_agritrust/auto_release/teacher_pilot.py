@@ -272,6 +272,15 @@ def run_pilot(root: Path, cfg: dict, paths: dict) -> dict:
             seal(row)
             fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True,
                                 separators=(",", ":")) + "\n")
+    meta_path = paths["processed"] / "training" / "teacher_pilot_meta.json"
+    meta_path.write_text(json.dumps({
+        "schema_version": PILOT_SCHEMA,
+        "stats": dict(stats),
+        "accepted_samples": len(results),
+        "three_filter_pass_rate": grounding_rate,
+        "chunks_selected": len(chunks),
+        "elapsed_seconds": round(time.perf_counter() - started, 1),
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     grounding_rate = (stats["accepted"] / stats["request_ok"]) if stats["request_ok"] else None
     return {
