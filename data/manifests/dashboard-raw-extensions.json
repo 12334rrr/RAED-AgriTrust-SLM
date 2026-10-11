@@ -1,6 +1,6 @@
 {
  "schema_version": "dashboard-raw-extensions-v1",
- "generated_at": "2026-10-11T13:25:20+00:00",
+ "generated_at": "2026-10-11T20:41:31+00:00",
  "files": [
   {
    "role": "primary",
@@ -11,7 +11,7 @@
    "mtime_ns": 1791723890389762600,
    "parsed_records": 640,
    "source_id": "aqsc-standard-NYT2874-2025-adi",
-   "registered_at": "2026-10-11T13:25:20+00:00"
+   "registered_at": "2026-10-11T20:41:29+00:00"
   },
   {
    "role": "primary",
@@ -22,7 +22,7 @@
    "mtime_ns": 1791723939476377000,
    "parsed_records": 195,
    "source_id": "chinapesticide-announcements",
-   "registered_at": "2026-10-11T13:25:20+00:00"
+   "registered_at": "2026-10-11T20:41:29+00:00"
   },
   {
    "role": "primary",
@@ -33,7 +33,7 @@
    "mtime_ns": 1791724168024380000,
    "parsed_records": 435,
    "source_id": "openstd-agri-catalog",
-   "registered_at": "2026-10-11T13:25:20+00:00"
+   "registered_at": "2026-10-11T20:41:29+00:00"
   },
   {
    "role": "primary",
@@ -41,10 +41,10 @@
    "path": "data/raw/external/cropdp-kg/entities.jsonl",
    "adapter": "jsonl",
    "bytes": 6420246,
-   "mtime_ns": 1791725120508131000,
+   "mtime_ns": 1791751289320684000,
    "parsed_records": 3523,
    "source_id": "github-cropdp-kg",
-   "registered_at": "2026-10-11T13:25:20+00:00"
+   "registered_at": "2026-10-11T20:41:29+00:00"
   },
   {
    "role": "primary",
@@ -55,7 +55,18 @@
    "mtime_ns": 1791724243212465100,
    "parsed_records": null,
    "source_id": "hf-agribench-eval",
-   "registered_at": "2026-10-11T13:25:20+00:00"
+   "registered_at": "2026-10-11T20:41:29+00:00"
+  },
+  {
+   "role": "primary",
+   "dataset": "农知系统-农业领域检索[受限:©农科院信息所]",
+   "path": "data/raw/external/nongzhi/search_results.jsonl",
+   "adapter": "jsonl",
+   "bytes": 756011178,
+   "mtime_ns": 1791751180375304600,
+   "parsed_records": 120751,
+   "source_id": "nongzhi-nais-search",
+   "registered_at": "2026-10-11T20:41:31+00:00"
   }
  ]
 }

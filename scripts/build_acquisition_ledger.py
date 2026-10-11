@@ -302,6 +302,39 @@ def build_samples(cfg: dict, rd: dict, logger) -> list[dict]:
             "notes": "评测集材料（数据纪律：与知识库物理分离）；本 parquet 为 aesthetics_score "
                      "任务子集，图片字节不在 repo 内；数据集整体许可待读 README 后更新",
         },
+        {
+            "source_id": "nongzhi-nais-search",
+            "status": "rights_review",
+            "rights": {"download": "yes", "index": "yes", "train": "unknown",
+                       "distill": "unknown", "redistribute": "no",
+                       "external_teacher": "no"},
+            "publisher": "中国农业科学院农业信息研究所（农知系统 agri.nais.net.cn）",
+            "title": "农知系统农业领域检索收割（120,751 条，36 词分片，题录+摘要层）",
+            "canonical_url": "https://agri.nais.net.cn/",
+            "retrieved_at": "2026-10-12",
+            "document_type": "bibliographic_metadata",
+            "authority_level": "bibliographic_metadata",
+            "region": "中国（全国）",
+            "contains_personal_data": False,
+            "retention_rule": "经用户注册账号合法检索获取；3s/请求礼貌分页；不再分发原始记录",
+            "permission_evidence_ref":
+                "data/raw/external/nongzhi/search_results.jsonl；权利状态 restricted"
+                "（页脚 © 2013-2024 农科院信息所）——index 按账号授权可用，"
+                "train/distill 需平台许可确认前保持 unknown",
+            "reviewer": "automated-ai-review:acquire-20261011-01",
+            "reviewed_at": "2026-10-12",
+            "review_basis": "official_source_checked",
+            "human_review_performed": False,
+            "license_family": "all_rights_reserved",
+            "obligations": {"attribution": True, "sharealike": False,
+                            "noncommercial_only": False, "no_derivatives": False,
+                            "ai_use_ban": False, "revocable": False},
+            "new_candidate": True,
+            "protocol_version": PROTOCOL,
+            "review_mode": "auto_verified",
+            "notes": "searchType=casdd 按农业领域词分片（空查询=4,137 万全平台索引，含大量非农，"
+                     "故按词收割）；gid 全唯一；SpecialService 专题数据含介绍正文（真知识层）",
+        },
     ]
     return recs
 

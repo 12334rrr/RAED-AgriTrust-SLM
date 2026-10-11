@@ -72,6 +72,10 @@ def main() -> int:
         freeze_entry(REPO, "data/raw/external/agribench/train-0000-of-0001.parquet",
                      "AgriBench评测[评测侧-非知识库]", "mxode",
                      None, "hf-agribench-eval"),
+        freeze_entry(REPO, "data/raw/external/nongzhi/search_results.jsonl",
+                     "农知系统-农业领域检索[受限:©农科院信息所]", "jsonl",
+                     count_jsonl(REPO / "data/raw/external/nongzhi/search_results.jsonl"),
+                     "nongzhi-nais-search"),
     ]
     out = REPO / "data/manifests/dashboard-raw-extensions.json"
     out.parent.mkdir(parents=True, exist_ok=True)
