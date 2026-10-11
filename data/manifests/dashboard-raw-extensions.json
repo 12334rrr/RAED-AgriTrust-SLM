@@ -1,0 +1,61 @@
+{
+ "schema_version": "dashboard-raw-extensions-v1",
+ "generated_at": "2026-10-11T13:25:20+00:00",
+ "files": [
+  {
+   "role": "primary",
+   "dataset": "标准-农药ADI(NYT2874-2025)",
+   "path": "data/raw/standards/aqsc/adi_table.jsonl",
+   "adapter": "jsonl",
+   "bytes": 88696,
+   "mtime_ns": 1791723890389762600,
+   "parsed_records": 640,
+   "source_id": "aqsc-standard-NYT2874-2025-adi",
+   "registered_at": "2026-10-11T13:25:20+00:00"
+  },
+  {
+   "role": "primary",
+   "dataset": "农药登记公告(chinapesticide)",
+   "path": "data/raw/external/chinapesticide/announcements.jsonl",
+   "adapter": "jsonl",
+   "bytes": 173235,
+   "mtime_ns": 1791723939476377000,
+   "parsed_records": 195,
+   "source_id": "chinapesticide-announcements",
+   "registered_at": "2026-10-11T13:25:20+00:00"
+  },
+  {
+   "role": "primary",
+   "dataset": "国标目录-涉农(openstd)",
+   "path": "data/raw/external/openstd/agri_standards_catalog.jsonl",
+   "adapter": "jsonl",
+   "bytes": 107621,
+   "mtime_ns": 1791724168024380000,
+   "parsed_records": 435,
+   "source_id": "openstd-agri-catalog",
+   "registered_at": "2026-10-11T13:25:20+00:00"
+  },
+  {
+   "role": "primary",
+   "dataset": "CropDP-KG病虫害知识[隔离:许可未知]",
+   "path": "data/raw/external/cropdp-kg/entities.jsonl",
+   "adapter": "jsonl",
+   "bytes": 6420246,
+   "mtime_ns": 1791725120508131000,
+   "parsed_records": 3523,
+   "source_id": "github-cropdp-kg",
+   "registered_at": "2026-10-11T13:25:20+00:00"
+  },
+  {
+   "role": "primary",
+   "dataset": "AgriBench评测[评测侧-非知识库]",
+   "path": "data/raw/external/agribench/train-0000-of-0001.parquet",
+   "adapter": "mxode",
+   "bytes": 667561,
+   "mtime_ns": 1791724243212465100,
+   "parsed_records": null,
+   "source_id": "hf-agribench-eval",
+   "registered_at": "2026-10-11T13:25:20+00:00"
+  }
+ ]
+}

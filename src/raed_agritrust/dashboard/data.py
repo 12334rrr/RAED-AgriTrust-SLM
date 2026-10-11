@@ -69,6 +69,44 @@ def quantile(values: list[int], probability: float) -> float:
 
 
 class Snapshot:
+    def _load_raw_extensions(self) -> dict:
+        """只追加的原始数据扩展清单（CLAUDE.md：新下载数据处理后须前端可浏览）。
+
+        文件：data/manifests/dashboard-raw-extensions.json。
+        约束：路径必须位于 data/raw 下；adapter 白名单；bytes/mtime 必须与登记时一致
+        （变更即拒绝，防止把改动后的文件当作冻结原文）；不修改统一库既有清单。
+        """
+        ext_path = self.root / "data/manifests/dashboard-raw-extensions.json"
+        accepted, skipped = [], []
+        if not ext_path.is_file():
+            return {"accepted": accepted, "skipped": skipped, "path": None}
+        data = load_json(ext_path)
+        allowed_adapters = {"json_array", "jsonl", "mxode", "agris", "html"}
+        raw_root = (self.root / "data/raw").resolve()
+        for entry in data.get("files", []):
+            path = (self.root / entry.get("path", "")).resolve()
+            if not path.is_relative_to(raw_root):
+                skipped.append({"path": entry.get("path"), "reason": "path_outside_data_raw"})
+                continue
+            if entry.get("adapter") not in allowed_adapters:
+                skipped.append({"path": entry.get("path"), "reason": "adapter_not_allowed"})
+                continue
+            if not path.is_file():
+                skipped.append({"path": entry.get("path"), "reason": "file_missing"})
+                continue
+            stat = path.stat()
+            if stat.st_size != entry.get("bytes") or stat.st_mtime_ns != entry.get("mtime_ns"):
+                skipped.append({"path": entry.get("path"), "reason": "frozen_check_failed"})
+                continue
+            accepted.append({"entry": entry})
+        return {"accepted": accepted, "skipped": skipped, "path": str(ext_path)}
+
+    def raw_extensions_payload(self) -> dict:
+        return {"schema": "dashboard-raw-extensions-v1",
+                "accepted": [e["entry"]["path"] for e in self.raw_extensions["accepted"]],
+                "skipped": self.raw_extensions["skipped"]}
+
+
     def __init__(self, root: Path, run_id: str):
         if not RUN_RE.fullmatch(run_id):
             raise DashboardError("运行 ID 不合法。")
@@ -84,6 +122,10 @@ class Snapshot:
         self.run = load_json(self.processed / "run_manifest.json")
         self.summary = load_json(self.root / "docs/research/full-unification" / run_id / "reviewed-summary.json")
         self.input_manifest = load_json(self.interim / "input_manifest.json")
+        self.raw_extensions = self._load_raw_extensions()
+        self.input_manifest = {**self.input_manifest,
+                               "files": list(self.input_manifest.get("files", []))
+                                        + [e["entry"] for e in self.raw_extensions["accepted"]]}
         from .raw import RawReader
         self.raw = RawReader(self.root, self.input_manifest)
         self.audit = {}
