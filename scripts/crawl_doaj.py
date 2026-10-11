@@ -438,9 +438,16 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
                      ensure_ascii=False, indent=1))
     if dry_run or not rows:
         return 0
-    ok = fail = blocked_n = 0
+    ok = fail = blocked_n = skipped_n = 0
+    consec_fail: dict[str, int] = {}
+    HOST_FAIL_BREAK = 20  # 同 host 连续失败熔断：礼貌停止，不继续轰击
     for art_key, issn, url, doi, title in rows:
         host = urllib.parse.urlsplit(url).netloc.lower()
+        if host in blocked:
+            _mark(conn, art_key, issn, url, "skipped", None, 0, "",
+                  "host_blocked_after_repeated_failures")
+            skipped_n += 1
+            continue
         ext = ".pdf" if url.lower().endswith(".pdf") else ".html"
         dest = ft_dir / issn / (sha256_hex(url.encode())[:16] + ext)
         status, http, nbytes, reason = "failed", None, 0, ""
@@ -454,6 +461,7 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
             dest.write_bytes(body)
             status, http, nbytes = "ok", 200, len(body)
             ok += 1
+            consec_fail[host] = 0
         except FetchError as exc:
             status, http, reason = (
                 "blocked" if exc.reason == "forbidden" else "failed",
@@ -464,6 +472,16 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
                 blocked.add(host)
                 blocked_n += 1
             fail += 1
+            consec_fail[host] = consec_fail.get(host, 0) + 1
+            if consec_fail[host] >= HOST_FAIL_BREAK:
+                conn.execute("INSERT OR REPLACE INTO blocked_hosts VALUES (?,?,?)",
+                             (host, f"{consec_fail[host]} consecutive failures "
+                                    f"(last http={http}, reason={reason})", now_iso()))
+                blocked.add(host)
+                blocked_n += 1
+                logger.warning("host=%s circuit-break after %d consecutive failures "
+                               "(reason=%s) — 后续条目记 skipped", host,
+                               consec_fail[host], reason)
         _mark(conn, art_key, issn, url, status, http, nbytes,
               str(dest) if status == "ok" else "", reason)
         if ok and ok % 100 == 0:
@@ -492,7 +510,8 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
         })
     n = write_parquet(out_rows, rd["interim"] / "doaj_fulltext_records.parquet", PARQUET_FIELDS)
     summary = {"downloaded_this_run": ok, "failed_this_run": fail,
-               "newly_blocked_hosts": blocked_n, "parquet_rows": n}
+               "skipped_this_run": skipped_n, "newly_blocked_hosts": blocked_n,
+               "parquet_rows": n}
     logger.info("done %s", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 0
