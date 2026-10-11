@@ -35,3 +35,6 @@ mlruns/
 .cache/
 Thumbs.db
 .DS_Store
+
+# 批量全文下载留存本地（研究证据不进 Git，见 CLAUDE.md）
+/data/fulltext/

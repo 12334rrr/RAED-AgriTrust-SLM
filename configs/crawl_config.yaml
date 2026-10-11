@@ -1,0 +1,78 @@
+# 数据获取流水线配置（acquire-20261011-01）
+# 规则来源：prompts 下 v3 执行规范 第 3/7 节 + CLAUDE.md。
+# 密钥一律不入库：本文件只写占位符，实际值从 .env / 环境变量解析。
+# 费用授权：本配置所列接口全部免费（公开 API + 礼貌池）；paid_apis_used 留空。
+# 任何付费接口引入前必须在此登记预估成本并取得用户显式批准。
+
+run_id: acquire-20261011-01
+contact_email: raed-automation@users.noreply.github.com
+user_agent_template: "RAED-AgriTrust-Research/1.0 (academic research; contact: {contact_email})"
+
+paths:
+  interim_root: data/interim
+  raw_root: data/raw
+  fulltext_root: data/fulltext
+  logs_root: logs
+  manifest_root: data/manifests
+
+rate_limit:
+  # 每来源独立限速（秒/请求）；fulltext 下载按 host 再加每 host 间隔
+  doaj_api: 1.0
+  openalex_api: 0.12        # polite pool <= 10 req/s（带 mailto）
+  unpaywall_api: 1.0        # 仅少量抽样校验用
+  agris_ods: 1.0
+  fulltext_download: 1.0    # 全局下限；每 host 独立间隔见 fulltext per_host_min_interval
+  per_host_min_interval: 1.0
+  icama: 2.0                # P2 受限查询，<=1 次/2 秒
+
+retry:
+  max_attempts: 5
+  backoff_initial_s: 2.0    # 2s -> 4s -> 8s -> 16s -> 60s 封顶（5 次）
+  backoff_cap_s: 60.0
+  fulltext_max_attempts: 3  # 全文下载失败重试不超过 3 次（规范第 2 节 A）
+
+doaj:
+  base_api: https://doaj.org/api
+  page_size: 100
+  # bibjson.subject.term 主题词（2026-10-11 实测命中数见 dry-run；0 命中记 reason=no_result）
+  subjects:
+    - Agriculture
+    - "Agriculture (General)"
+    - "Plant culture"
+    - "Animal culture"
+    - "Veterinary Medicine"
+    - Aquaculture
+    - Fisheries
+    - Forestry
+  # 中文刊识别：language 含 ZH 或 title/publisher 含 CJK
+  cn_pilot_journals: 25     # 试点期刊数（验收标准 2：>=20）
+  cn_journal_cap: 0         # 0 = 不封顶（先试点后扩）
+  article_page_delay_s: 1.0
+
+openalex:
+  api: https://api.openalex.org
+  mailto: raed-automation@users.noreply.github.com
+  batch_doi_per_request: 50
+  max_rps: 10
+  # 注：Unpaywall 已停发免费全量转储（snapshot 改 api_key 制），
+  # OA 对齐以 OpenAlex（内嵌 Unpaywall 数据）为准；Unpaywall 逐条 API 仅抽样校验。
+  oa_status_allow: [gold, green, bronze, hybrid]
+
+unpaywall:
+  api: https://api.unpaywall.org/v2
+  # UNPAYWALL_EMAIL 从 .env 解析；未配置则抽样校验跳过并记录 reason=no_email
+  email_env: UNPAYWALL_EMAIL
+  sample_verify_n: 1000
+
+agris_ods:
+  catalog: https://agris.fao.org/ods/AGRIS.ODS.xml
+  base: https://agris.fao.org/agris_ods/
+  local_dir: data/raw/external/agris_ods
+
+ingest:
+  # 第 4 阶段入库入口（data-unify / auto-release 由既有管线执行）
+  source_manifest: data/manifests/acquire-20261011-01/sources.acquired-20261011.json
+
+cost:
+  estimated_usd: 0
+  paid_apis_used: []        # 规范边界 4：付费接口引入前须显式批准
