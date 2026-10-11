@@ -140,6 +140,172 @@ def build_openalex(cfg: dict, rd: dict, logger) -> list[dict]:
     }]
 
 
+def build_samples(cfg: dict, rd: dict, logger) -> list[dict]:
+    """2026-10-11 抽样下载来源（知识库 vs 评测集分类报告的落库来源）。"""
+    recs = [
+        {
+            "source_id": "aqsc-standard-NYT2874-2025-adi",
+            "status": "approved",
+            "rights": {"download": "yes", "index": "yes", "train": "yes",
+                       "distill": "yes", "redistribute": "yes",
+                       "external_teacher": "unknown"},
+            "publisher": "中华人民共和国农业农村部",
+            "title": "NY/T 2874—2025 农药每日允许摄入量（654 种农药 ADI 值表）",
+            "canonical_url": "http://www.aqsc.org/zlbz/bzgg/202501/P020250507459788232511.pdf",
+            "retrieved_at": "2026-10-11",
+            "document_type": "official_standard",
+            "authority_level": "official_standard",
+            "region": "中国（全国）",
+            "contains_personal_data": False,
+            "retention_rule": None,
+            "permission_evidence_ref":
+                "data/raw/standards/aqsc/NYT2874-2025_pesticide_ADI.pdf（原文留存）；"
+                "政府行业标准，ADI 数值为官方行政事实数据",
+            "reviewer": "automated-ai-review:acquire-20261011-01",
+            "reviewed_at": "2026-10-11",
+            "review_basis": "official_source_checked",
+            "human_review_performed": False,
+            "license_family": "open_government_statute",
+            "obligations": {"attribution": True, "sharealike": False,
+                            "noncommercial_only": False, "no_derivatives": False,
+                            "ai_use_ban": False, "revocable": False},
+            "new_candidate": True,
+            "protocol_version": PROTOCOL,
+            "review_mode": "auto_verified",
+            "notes": "adi_table.jsonl 640/653 行已结构化（13 行合并单元格待入库期恢复）；"
+                     "引用须带标准号 NY/T 2874—2025",
+        },
+        {
+            "source_id": "github-cropdp-kg",
+            "status": "rights_review",
+            "rights": {"download": "yes", "index": "unknown", "train": "unknown",
+                       "distill": "unknown", "redistribute": "unknown",
+                       "external_teacher": "unknown"},
+            "publisher": "dadadaray（CropDP-KG 作者，许可未声明）",
+            "title": "CropDP-KG 中国作物病虫害知识图谱原始数据（7 XLS，3,523 实体）",
+            "canonical_url":
+                "https://github.com/dadadaray/CropDP-KG/tree/CropDP-KG-originData",
+            "retrieved_at": "2026-10-11",
+            "document_type": "knowledge_graph_raw",
+            "authority_level": "academic",
+            "region": "中国（全国）",
+            "contains_personal_data": False,
+            "retention_rule": None,
+            "permission_evidence_ref":
+                "GitHub API license 字段为 null；README 仅 11 字节——许可未声明，"
+                "按 fail-closed 六用途 unknown（download 仅为权利复核目的）",
+            "reviewer": "automated-ai-review:acquire-20261011-01",
+            "reviewed_at": "2026-10-11",
+            "review_basis": "official_source_checked",
+            "human_review_performed": False,
+            "license_family": "terms_unclear",
+            "obligations": {"attribution": True, "sharealike": False,
+                            "noncommercial_only": False, "no_derivatives": False,
+                            "ai_use_ban": False, "revocable": False},
+            "new_candidate": True,
+            "protocol_version": PROTOCOL,
+            "review_mode": "auto_verified",
+            "notes": "数据存放 data/raw/external/cropdp-kg/（隔离区）；"
+                     "index/train 需先取得作者授权或许可声明，否则不得进检索与训练",
+        },
+        {
+            "source_id": "chinapesticide-announcements",
+            "status": "approved",
+            "rights": {"download": "yes", "index": "yes", "train": "yes",
+                       "distill": "yes", "redistribute": "no",
+                       "external_teacher": "no"},
+            "publisher": "农业农村部农药检定所（中国农药信息网）",
+            "title": "农药登记公告与信息发布（195 条，POST /zwb/getPage）",
+            "canonical_url": "http://www.chinapesticide.org.cn/zwb/getPage",
+            "retrieved_at": "2026-10-11",
+            "document_type": "official_announcement",
+            "authority_level": "official_registry",
+            "region": "中国（全国）",
+            "contains_personal_data": False,
+            "retention_rule": "引用保留公告期号与查询日期",
+            "permission_evidence_ref":
+                "data/raw/external/chinapesticide/announcements.jsonl；"
+                "公开 JSON 接口实测（探测与下载均 ≤2s 间隔，无 robots 限制）",
+            "reviewer": "automated-ai-review:acquire-20261011-01",
+            "reviewed_at": "2026-10-11",
+            "review_basis": "official_source_checked",
+            "human_review_performed": False,
+            "license_family": "open_government_site",
+            "obligations": {"attribution": True, "sharealike": False,
+                            "noncommercial_only": False, "no_derivatives": False,
+                            "ai_use_ban": False, "revocable": False},
+            "new_candidate": True,
+            "protocol_version": PROTOCOL,
+            "review_mode": "auto_verified",
+            "notes": "redistribute=no（整库再分发需官方渠道）；redistribute 单条事实引用不受限",
+        },
+        {
+            "source_id": "openstd-agri-catalog",
+            "status": "approved",
+            "rights": {"download": "yes", "index": "yes", "train": "yes",
+                       "distill": "yes", "redistribute": "no",
+                       "external_teacher": "no"},
+            "publisher": "国家市场监督管理总局/国家标准化管理委员会",
+            "title": "涉农国家标准目录（435 条，8 关键词检索）",
+            "canonical_url": "https://openstd.samr.gov.cn/bzgk/std/std_list",
+            "retrieved_at": "2026-10-11",
+            "document_type": "official_catalog",
+            "authority_level": "official_standard",
+            "region": "中国（全国）",
+            "contains_personal_data": False,
+            "retention_rule": None,
+            "permission_evidence_ref":
+                "data/raw/external/openstd/agri_standards_catalog.jsonl；"
+                "标准目录为行政公开数据；标准全文仅在线预览（无直接 PDF）",
+            "reviewer": "automated-ai-review:acquire-20261011-01",
+            "reviewed_at": "2026-10-11",
+            "review_basis": "official_source_checked",
+            "human_review_performed": False,
+            "license_family": "open_government_statute",
+            "obligations": {"attribution": True, "sharealike": False,
+                            "noncommercial_only": False, "no_derivatives": False,
+                            "ai_use_ban": False, "revocable": False},
+            "new_candidate": True,
+            "protocol_version": PROTOCOL,
+            "review_mode": "auto_verified",
+            "notes": "标准文本原文受版权保护：目录元数据可用，全文需逐标准走预览/授权",
+        },
+        {
+            "source_id": "hf-agribench-eval",
+            "status": "metadata_only",
+            "rights": {"download": "yes", "index": "no", "train": "no",
+                       "distill": "no", "redistribute": "no",
+                       "external_teacher": "no"},
+            "publisher": "Project-AgML（HuggingFace）",
+            "title": "AgriBench 多模态评测数据（7,136 行 parquet，评测侧专用）",
+            "canonical_url": "https://hf-mirror.com/datasets/Project-AgML/AgriBench",
+            "retrieved_at": "2026-10-11",
+            "document_type": "benchmark_eval",
+            "authority_level": "academic",
+            "region": "国际",
+            "contains_personal_data": False,
+            "retention_rule": "仅冻结评测用途；答案不得进训练或检索索引",
+            "permission_evidence_ref":
+                "代码仓库 Apache-2.0（GitHub）；数据集随附 README；"
+                "hf-mirror 下载（huggingface.co 直连本网络不可达）",
+            "reviewer": "automated-ai-review:acquire-20261011-01",
+            "reviewed_at": "2026-10-11",
+            "review_basis": "official_source_checked",
+            "human_review_performed": False,
+            "license_family": "custom_community",
+            "obligations": {"attribution": True, "sharealike": False,
+                            "noncommercial_only": False, "no_derivatives": False,
+                            "ai_use_ban": False, "revocable": False},
+            "new_candidate": True,
+            "protocol_version": PROTOCOL,
+            "review_mode": "auto_verified",
+            "notes": "评测集材料（数据纪律：与知识库物理分离）；本 parquet 为 aesthetics_score "
+                     "任务子集，图片字节不在 repo 内；数据集整体许可待读 README 后更新",
+        },
+    ]
+    return recs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--include-reverified", default="",
@@ -149,7 +315,8 @@ def main() -> int:
     rd = run_dirs(cfg, "doaj")
     logger = log_setup("build_acquisition_ledger", rd["logs"])
 
-    records = build_doaj(cfg, rd, logger) + build_openalex(cfg, rd, logger)
+    records = (build_doaj(cfg, rd, logger) + build_openalex(cfg, rd, logger)
+               + build_samples(cfg, rd, logger))
 
     # source-G：无本地证据的源保持隔离（fail-closed，不产生新判定）
     reverified = []
