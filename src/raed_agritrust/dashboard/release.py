@@ -220,11 +220,18 @@ class ReleaseView:
                 "sha256": (entry.get("sha256") or "")[:16], "rows": rows}
 
     def sources(self, run_id: str) -> dict:
-        """Per-source rights + license + obligations (138 rows, one small file)."""
+        """Per-source rights + license + obligations + Chinese notes (138 rows)."""
         base = self._run_dir(run_id)
         prov = base / "provenance" / "source_and_license_refs.jsonl"
         if not prov.exists():
             raise DashboardError("provenance view missing")
+        notes_path = base / "provenance" / "source_notes_zh.json"
+        notes = {}
+        if notes_path.exists():
+            try:
+                notes = (load_json(notes_path).get("sources") or {})
+            except (OSError, ValueError):
+                notes = {}
         rows = []
         counts: dict[str, int] = {}
         with prov.open("r", encoding="utf-8") as fh:
@@ -234,6 +241,7 @@ class ReleaseView:
                 row = json.loads(line)
                 status = row.get("status") or "unknown"
                 counts[status] = counts.get(status, 0) + 1
+                note = notes.get(row.get("source_id") or "", {})
                 rows.append({
                     "source_id": row.get("source_id"),
                     "status": status,
@@ -242,6 +250,9 @@ class ReleaseView:
                     "obligations": row.get("obligations") or {},
                     "evidence_ref": row.get("permission_evidence_ref"),
                     "human_review_performed": row.get("human_review_performed"),
+                    "name_zh": note.get("name_zh"),
+                    "note_zh": note.get("note_zh"),
+                    "license_zh": note.get("license_zh"),
                 })
         return {"run_id": run_id, "total": len(rows), "status_counts": counts,
                 "sources": rows}

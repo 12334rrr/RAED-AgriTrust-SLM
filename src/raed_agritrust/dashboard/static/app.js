@@ -637,6 +637,65 @@ async function renderReleaseData() {
   }))));
   host.append(rPanel.box);
 
+  // ---- 来源与权利矩阵（138 来源 · 中文说明） ----
+  let src = null;
+  try { src = await api('/api/release-sources', {run: state.releaseRun}); }
+  catch (error) { host.append(make('div', 'page-error', '读取来源台账失败：' + error.message)); return; }
+  const srcPanel = panel('数据来源与权利（全部来源中文说明）', '138 个来源逐条展示：中文名称与说明来自审计结论（许可范围/义务/放行用途）；六用途权利 yes√ / no× / unknown?；机器自动审核 human_review_performed=false。');
+  const srcControls = make('div', 'explorer-controls');
+  const srcStatus = make('select');
+  for (const [value, label] of [['', '全部状态'], ['approved', 'approved（已放行）'], ['rejected', 'rejected（拒绝）'], ['rights_review', 'rights_review（待核验）']]) {
+    const option = make('option', '', label); option.value = value; srcStatus.append(option);
+  }
+  srcStatus.value = state.releaseSrcStatus || '';
+  const srcFam = make('input'); srcFam.placeholder = '许可族（如 cc-by）'; srcFam.value = state.releaseSrcFam || '';
+  const srcPurpose = make('select');
+  for (const [value, label] of [['', '任意用途'], ['download', '下载'], ['index', '索引'], ['train', '训练'], ['distill', '蒸馏'], ['redistribute', '再分发'], ['external_teacher', '外部教师']]) {
+    const option = make('option', '', label); option.value = value; srcPurpose.append(option);
+  }
+  srcPurpose.value = state.releaseSrcPurpose || '';
+  const srcVal = make('select');
+  for (const value of ['', 'yes', 'no', 'unknown']) {const option = make('option', '', value || '（值）'); option.value = value; srcVal.append(option);}
+  srcVal.value = state.releaseSrcVal || '';
+  const srcZh = make('input'); srcZh.type = 'search'; srcZh.placeholder = '中文说明/名称搜索（如 农药、AGRIS）'; srcZh.value = state.releaseSrcZh || ''; srcZh.style.minWidth = '220px';
+  const srcApply = button('筛选', () => {state.releaseSrcStatus = srcStatus.value; state.releaseSrcFam = srcFam.value.trim(); state.releaseSrcPurpose = srcPurpose.value; state.releaseSrcVal = srcVal.value; state.releaseSrcZh = srcZh.value.trim(); renderReleaseData();}, 'button');
+  srcControls.append(srcStatus, srcFam, srcPurpose, srcVal, srcZh, srcApply);
+  srcPanel.head.append(srcControls);
+  const srcCount = make('span', 'chart-note'); srcPanel.box.append(srcCount);
+  const srcWrap = make('div', 'table-wrap');
+  const srcTable = make('table');
+  srcTable.innerHTML = '<thead><tr><th>中文名称与说明</th><th>source_id</th><th>状态</th><th>许可</th><th>下载</th><th>索引</th><th>训练</th><th>蒸馏</th><th>再分发</th><th>外师</th><th>义务</th></tr></thead><tbody></tbody>';
+  srcWrap.append(srcTable); srcPanel.box.append(srcWrap);
+  const renderSrcRows = () => {
+    const st = state.releaseSrcStatus, fam = (state.releaseSrcFam || '').toLowerCase();
+    const pp = state.releaseSrcPurpose, pv = state.releaseSrcVal, zh = (state.releaseSrcZh || '').toLowerCase();
+    const list = (src.sources || []).filter(s => {
+      if (st && s.status !== st) return false;
+      if (fam && !(s.license_family || '').toLowerCase().includes(fam)) return false;
+      if (pp && pv && (s.rights || {})[pp] !== pv) return false;
+      if (zh && !((s.name_zh || '') + (s.note_zh || '')).toLowerCase().includes(zh)) return false;
+      return true;
+    });
+    srcCount.textContent = `显示 ${list.length} / ${src.total} 个来源`;
+    srcTable.querySelector('tbody').innerHTML = list.map(s => {
+      const ob = s.obligations || {};
+      const obChips = [['attribution', '署名'], ['sharealike', 'SA'], ['noncommercial_only', 'NC'], ['ai_use_ban', 'AI禁'], ['revocable', '可撤销']]
+        .filter(([k]) => ob[k] === true).map(([, label]) => label).join('、') || '—';
+      const rcellHtml = p => {const v = (s.rights || {})[p]; const cls = v === 'yes' ? 'p-yes' : v === 'no' ? 'p-no' : 'p-unk';
+        return `<span class="pill ${cls}">${v === 'yes' ? '√' : v === 'no' ? '×' : '?'}</span>`;};
+      return `<tr>
+        <td style="max-width:420px"><strong>${htmlEsc(s.name_zh || '—')}</strong>${s.note_zh ? make('div', 'chart-note', htmlEsc(s.note_zh)).outerHTML : ''}</td>
+        <td class="mono" style="font-size:11px">${htmlEsc(s.source_id)}</td>
+        <td>${htmlEsc(s.status)}</td>
+        <td>${htmlEsc(s.license_zh || s.license_family || '—')}</td>
+        ${RELEASE_PURPOSES.map(p => `<td class="num">${rcellHtml(p)}</td>`).join('')}
+        <td class="muted">${htmlEsc(obChips)}</td>
+      </tr>`;
+    }).join('');
+  };
+  renderSrcRows();
+  host.append(srcPanel.box);
+
   let files = null;
   try { files = await api('/api/release-files', {run: state.releaseRun}); }
   catch (error) { host.append(make('div', 'page-error', '读取发布文件清单失败：' + error.message)); return; }
@@ -706,6 +765,14 @@ function renderBrowse() {
   if (state.browseTab === 'raw') return renderRaw();
   return renderExplorer();
 }
+
+function htmlEsc(text) {
+  const node = document.createElement('div');
+  node.textContent = text == null ? '' : String(text);
+  return node.innerHTML;
+}
+
+const RELEASE_PURPOSES = ['download', 'index', 'train', 'distill', 'redistribute', 'external_teacher'];
 
 function renderAudit() {
   const data = state.snapshot, audit = data.audit, summary = data.summary;
