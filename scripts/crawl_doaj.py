@@ -493,7 +493,7 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
     out_rows = []
     for row in conn.execute(
             """SELECT a.art_key,a.title,a.abstract,a.doi,j.license_type,'gold' AS oa_status,
-                      a.fulltext_url,COALESCE(s.local_path,''),'DOAJ',s.status,s.issn
+                      a.fulltext_url,COALESCE(s.local_path,''),'DOAJ',s.status,a.issn
                FROM articles a
                JOIN journals j ON j.issn=a.issn
                LEFT JOIN fulltext_status s ON s.art_key=a.art_key
