@@ -436,7 +436,7 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
                cfg["rate_limit"]["fulltext_download"]) / 60, 1)}
     print(json.dumps({"mode": "dry-run" if dry_run else "fulltext", **est},
                      ensure_ascii=False, indent=1))
-    if dry_run or not rows:
+    if dry_run:
         return 0
     ok = fail = blocked_n = skipped_n = 0
     consec_fail: dict[str, int] = {}
