@@ -16,6 +16,7 @@
 | 入口 | 用途 |
 |---|---|
 | [完整研发总提示词](prompts/MASTER_PROMPT.zh-CN.md) | 可复制给新AI，覆盖数据选取、技术选型、蒸馏、评测、合规与复现 |
+| [全量私有迁移与Anaconda复现](docs/data/project-migration.zh-CN.md) | 本地加密分卷包含完整项目及原.env，密钥独立保管；[另一台电脑Codex复现提示词](prompts/REPRODUCE_ON_ANACONDA.zh-CN.md)；加密包/密钥不进Git |
 | [Claude Code全自动清洗与可用数据交付提示词](prompts/AUTONOMOUS_DATA_CLEANING_AND_RELEASE.zh-CN.md) | 用户选择不新增人工审核：建立新自动协议，未知材料隔离，实作非空数据导出、索引与消费；[复制执行入口](prompts/AUTONOMOUS_DATA_CLEANING_AND_RELEASE.START.zh-CN.txt)。提示词不代表流程已实现 |
 | [自动资格与发布协议 ADR-0006](docs/adr/0006-auto-qualification-and-release-protocol.md) | v2 自动协议（`auto-agri-qualification-v2`/`auto-agri-evidence-v2`/`auto-agri-release-v2`）：无新增人工、fail-closed、非空导出为完成条件；运行配置 [configs/auto-release.json](configs/auto-release.json) |
 | [权威基础知识底座获取提示词](prompts/AUTHORITATIVE_BASE_ACQUISITION.zh-CN.md) | 补齐中文权威原文底座（DOAJ 中文 OA 刊/Unpaywall 转储/OpenAlex 全文/AGRIS 增量/农药登记人工申请），绑定权利台账与禁爬清单 |

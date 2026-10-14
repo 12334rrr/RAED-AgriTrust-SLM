@@ -1,4 +1,6 @@
 component,kind,version_or_revision,license,usage,status,evidence
+cryptography,optional local migration library,46.0.3,Apache-2.0 OR BSD-3-Clause,existing Anaconda AES-GCM per-volume authenticated transfer; no package installed or copied,installed distribution metadata and official versioned API checked 2026-10-14,https://cryptography.io/en/46.0.3/hazmat/primitives/symmetric-encryption/
+zstandard,optional local migration library,0.24.0,BSD wrapper with bundled Zstd notices,existing Anaconda streaming compression; no package installed or copied,installed distribution metadata and official upstream stream API checked 2026-10-14,https://python-zstandard.readthedocs.io/en/latest/compressor.html ; https://github.com/indygreg/python-zstandard/tree/0.24.0
 Python,runtime,3.11-3.13,PSF-2.0,local foundation,verify distribution before release,https://docs.python.org/3/license.html
 setuptools,build,75.8.0,MIT,optional package build,not installed by this task,https://github.com/pypa/setuptools/blob/v75.8.0/LICENSE
 actions/checkout,CI,11bd71901bbe5b1630ceea73d27597364c9af683,MIT,source checkout,tag v4.2.2 SHA verified; remote CI not yet inspected,https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/LICENSE
