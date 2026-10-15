@@ -32,6 +32,8 @@ scripts/transfer_project.py把tar流以Zstandard压缩后写入AES-256-GCM独立
 
 NEW_RUN需替换为未使用名字。本次实际运行ID为raed-transfer-20261014-01；是否完成以VERIFIED.json/最终报告为准，本文不是预先宣布成功。
 
+2026-10-15实际交付：29,238个文件、240,274,652,589原始字节，31个加密分卷共65,014,533,786字节；完整分卷认证/原文件hash及原.env验证均通过。完整位置、测试和复现边界见[迁移完成报告](../research/2026-10-15-project-migration-completed.md)。
+
 源数据持续写入、Git事务/链接范围不明或空间不足时失败，不输出虚假完成。中断包留INCOMPLETE，不能迁移；不要手工删目录后假装续传。
 
 ## 另一台电脑

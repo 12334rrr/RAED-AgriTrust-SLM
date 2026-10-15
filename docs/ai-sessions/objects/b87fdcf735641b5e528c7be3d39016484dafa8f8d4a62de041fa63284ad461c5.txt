@@ -1,0 +1,40 @@
+{
+  "all_file_hashes_verified": true,
+  "bundle_id": "f5b4a99f0b324ba8b8685f51b26ad0a7",
+  "bundle_path": "G:\\Code\\RAED-AgriTrust-SLM\\outputs\\migration\\raed-transfer-20261014-01",
+  "complete_restore_on_source_machine_performed": false,
+  "compressed_payload_bytes": 65014527533,
+  "conda": "25.11.1",
+  "cryptography": "46.0.3",
+  "encrypted_bytes": 65014533786,
+  "encrypted_parts": 31,
+  "env_bytes": 871,
+  "env_included_exact_bytes": true,
+  "env_verified": true,
+  "excluded_prefixes": [
+    "outputs/migration",
+    "outputs/migration-keys",
+    "data/interim/migration"
+  ],
+  "format": "raed-private-transfer-v2",
+  "installed_python_package_count": 479,
+  "network_api_calls": 0,
+  "public_uploads": 0,
+  "python": "3.13.9",
+  "regression_tests_passed": 416,
+  "restore_tool_sha256": "53f92ab2f49778c88f3c100f3a0cde604b17b0223d1ad65769f651dff1e0e1eb",
+  "run_id": "raed-transfer-20261014-01",
+  "separate_key_path": "G:\\Code\\RAED-AgriTrust-SLM\\outputs\\migration-keys\\raed-transfer-20261014-01.key",
+  "snapshot_git_head": "2c28397685133c04a29b564cc164827ee2b6c776",
+  "source_bytes": 240274652589,
+  "source_files": 29238,
+  "toolkit_files": 9,
+  "transfer_tests_passed": 9,
+  "verified_at_utc": "2026-10-14T23:57:15.141735+00:00",
+  "zstandard": "0.24.0",
+  "limitations": [
+    "源机未另解压完整240GB项目：采用合成夹具往返和真实完整包流式认证/逐文件hash核对。",
+    "另一台电脑的环境安装、数据消费、看板启动尚待按随包提示词实际执行。",
+    "API服务端有效性未调用验证；迁移不证明学生模型训练或课题验收。"
+  ]
+}
