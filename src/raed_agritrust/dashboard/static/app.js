@@ -24,7 +24,7 @@ const sections = {
   sources: ['来源与画像', '从来源，理解数据差异。', '比较规模、产率、质量构成和风险信号；语言、年份、领域词与字段完整性，保留原始分布与未知项。', '九类来源 · 内容画像'],
   quality: ['质量与用途', '候选与合格，分别看清。', '理解去重、审核缺口与用途阻断，追踪正式合格数量。', '质量、授权与验收缺口'],
   browse: ['数据浏览', '三类数据，一套筛选。', '规范记录、发布数据与原始 JSON 合并浏览；来源、数据集、切分与子串皆可筛选，逐条可追溯。', '合并浏览 · 全部可筛选'],
-  acceptance: ['达标与校验', '项目口径，逐项对账。', 'R1–R9 项目口径核算（R1 已满足：发布 1,470,640 片段 ≥ 100万），附候选对照、口径校验与复现信息。', '达标核算 · 审计口径'],
+  acceptance: ['达标与校验', '项目口径，逐项对账。', 'R1–R9 逐项核算，候选、自动发布和正式验收分别展示；数量与缺口以当前运行清单为准。', '达标核算 · 审计口径'],
   storage: ['存储与运行', '让大文件，也有清晰轮廓。', '文件体积、行数、阶段耗时与资源观察，不再需要直接打开大文件。', '文件与处理过程'],
   gallery: ['图表总览', '把数据的每一面，放在一起。', '适用的图形全部汇集；可搜索、放大、切换数据表或导出。', '全部图表 · 按需渲染']
 };
@@ -146,9 +146,15 @@ function updateMetrics() {
   releaseTiles();
 }
 
-let releaseReqPromise = null;
-function releaseReq() {
-  if (!releaseReqPromise) releaseReqPromise = api('/api/release-requirements', {run: 'auto-release-20261010-01'}).catch(error => {releaseReqPromise = null; throw error;});
+let releaseReqPromise = null, releaseReqRun = '';
+async function releaseReq() {
+  if (!state.releaseRun) {
+    const runs = (await api('/api/release-runs')).runs.filter(item => item.overall_status);
+    if (!runs.length) throw new Error('尚未生成自动发布运行，请先完成数据重建。');
+    state.releaseRun = runs[0].run_id;
+  }
+  if (releaseReqRun !== state.releaseRun) {releaseReqRun = state.releaseRun; releaseReqPromise = null;}
+  if (!releaseReqPromise) releaseReqPromise = api('/api/release-requirements', {run: state.releaseRun}).catch(error => {releaseReqPromise = null; throw error;});
   return releaseReqPromise;
 }
 async function releaseTiles() {
@@ -157,9 +163,9 @@ async function releaseTiles() {
     if (state.view !== 'overview' && state.view !== 'browse' && state.view !== 'acceptance') return;
     const c = req.role_counts || {};
     const extras = [
-      ['发布语料（R1 已满足）', num(c.knowledge_corpus || 0), '个', 'v2 自动发布 · 权利机器查证', 'overview acceptance'],
+      ['自动发布知识片段', num(c.knowledge_corpus || 0), '个', 'v2 自动发布 · 权利机器查证', 'overview acceptance'],
       ['发布普通QA', num(c.ordinary_training || 0), '条', '规则核验 · 事实性未校准', 'overview acceptance'],
-      ['R4 评测集（已满足）', num(c.automatic_evaluation || 0), '题', '500题 · 4维 · 农药120', 'overview acceptance'],
+      ['自动评测条目', num(c.automatic_evaluation || 0), '题', '维度和安全子集以当前清单为准', 'overview acceptance'],
       ['教师试点（R3 待扩量）', num(c.teacher_pilot || 0), '条', 'teacher_pending_expert · 正式R3=0', 'overview'],
     ];
     for (const [label, value, unit, note, views] of extras) {
@@ -479,7 +485,7 @@ function renderAcceptance() {
 function renderReadiness() {
   const d = state.snapshot, c = d.summary.counts, rows = d.files;
   const getRows = key => rows.find(item => item.key === key)?.rows ?? 0;
-  const main = panel('数据基础量已满足项目要求（R1）', '发布语料 1,470,640 片段 ≥ 100万（自动协议口径：逐来源机器查证权利 + 去重 + 切块质量 + 哈希链，详见 readiness-report-v2）；R4 评测集 500 题 / 4 维 / 农药 120 已建成；R2 缺专家相关性金标、R3 缺教师规模化授权——缺口如实列出，未测不隐藏。');
+  const main = panel('当前数据与课题要求对照', '候选量、自动协议产物与正式验收分别核算。下方读取当前所选发布运行的真实统计；重下载、重新计算和切换运行后，不沿用旧运行的数量或达标判定。');
   main.head.append(badge('R1 / R4 满足（项目口径）', ''));
   const v2 = req => simpleTable(req.panels.map(p => ({
     项: p.id + ' · ' + p.title, 判定: p.status,
@@ -488,7 +494,7 @@ function renderReadiness() {
   })));
   main.box.append(make('div', 'chart-note', '下表为 v1 候选对照（历史口径）；项目口径核算见下方 v2 面板。'));
   const summary = [
-    {课题要求: 'R1 知识片段', 目标: '≥ 1,000,000 个合格片段', 当前候选或准备: `${num(c.candidate_unique_chunks)} 个候选片段`, 正式合格或实测: '发布语料 1,470,640（v2 口径满足）', 待完成: '如验收要求人工签认权利则需逐来源确认'},
+    {课题要求: 'R1 知识片段', 目标: '≥ 1,000,000 个合格片段', 当前候选或准备: `${num(c.candidate_unique_chunks)} 个候选片段`, 正式合格或实测: '见下方当前发布运行核算', 待完成: '按实际来源权限、去重与质量核验'},
     {课题要求: 'R2 检索命中率', 目标: 'Hit@5 ≥ 85%', 当前候选或准备: '语料与 800 条查询池已备', 正式合格或实测: '未实测（自动口径 0.9925 仅测管道）', 待完成: '专家标注相关性金标'},
     {课题要求: 'R3 证据蒸馏', 目标: '≥ 20,000 条；接地率 ≥ 90%', 当前候选或准备: `${num(getRows('distill_candidates'))} 条原文准备；试点 209 条已过三关`, 正式合格或实测: '0 条（试点 teacher_pending_expert）', 待完成: '教师扩量授权（约2.3-2.6万次请求）与接地率校准'},
     {课题要求: 'R4 独立评测集', 目标: '≥ 500 题；≥ 4 类维度；其中 ≥ 100 农药安全题', 当前候选或准备: `${num(getRows('r4'))} 个待审问题`, 正式合格或实测: '500 题冻结集（项目口径满足）', 待完成: '如验收要求人工复核维度标签则需专家复核'},
@@ -504,7 +510,7 @@ function renderReadiness() {
   const v2Panel = panel('本轮自动发布对照（auto-agri-release-v2 · 项目口径核算）', '按 docs/requirements.md 逐条适用（readiness-report-v2）；机器自动审核 human_review_performed=false，披露项随行显示。');
   const holder = make('div'); v2Panel.box.append(holder, button('浏览发布数据 →', () => {location.hash = '#browse';}));
   $('readiness').append(v2Panel.box);
-  api('/api/release-requirements', {run: 'auto-release-20261010-01'}).then(req => {
+  releaseReq().then(req => {
     if (state.view !== 'acceptance' || state.acceptTab !== 'r9') return;
     holder.replaceChildren(simpleTable(req.panels.map(p => ({
       项: p.id + ' ' + p.title, 判定: p.status,
@@ -780,7 +786,7 @@ function renderAudit() {
   const definitions = [
     ['完成快照', data.snapshot.audited_hash_matches && data.snapshot.export_sizes_match ? '清单一致' : '需要核对', `运行 ${data.run_id} 已完成规范化处理。当前核对完成清单哈希及出口文件存在 / 体积，没有重新计算所有大文件哈希。`],
     ['完成时完整校验', audit.file_hash_verification?.passed ? `${audit.file_hash_verification.verified_output_files} 份文件` : '无可用记录', '清洗完成时，输出文件及原文数据库 SHA-256 校验通过；独立数据库实际行数与出口统计一致。'],
-    ['正式合格数量（双口径）', 'v1 口径 0 · v2 发布语料 1,470,640', 'v1 正式索引、QA、蒸馏与评测出口为空（历史记录保留）。v2 自动发布按 docs/requirements.md 口径核算：R1 满足（1,470,640 ≥ 100万，机器查证权利披露）、R4 评测集 500 题建成；详见 readiness-report-v2 与「数据浏览 → 发布数据」。']
+    ['数据用途与统计口径', '候选、自动发布和正式验收分别核算', '历史记录保留；当前数量与判定从实际发布运行读取。自动审核、专家验证与课题验收不能互相替代；未测指标如实显示。']
   ];
   for (const [label, value, description] of definitions) {const card = make('article', 'audit-card'); card.append(badge(label), make('div', 'big', value), make('p', '', description)); cards.append(card);}
   $('audit').append(cards);
@@ -897,7 +903,7 @@ async function start() {
     applyDeepLink();
     const snapshot = state.snapshot;
     $('connectionText').textContent = '本机已连接'; $('sideRun').textContent = snapshot.run_id; $('snapshotName').textContent = snapshot.run_id;
-    $('notice').replaceChildren(make('span', 'notice-tag', '数据基础量已满足项目要求（R1）'), make('span', '', '全量规范化与 v2 自动发布已完成：发布语料 1,470,640 片段 ≥ 100万（项目口径 R1 满足，权利为机器查证）、R4 评测集 500 题 4 维已建成；R2 缺专家金标、R3 缺教师扩量授权，缺口与披露见「达标与校验」。图表不把候选数量计作验收成果。'));
+    $('notice').replaceChildren(make('span', 'notice-tag', '当前运行数据视图'), make('span', '', '图表读取实际清洗快照与所选自动发布运行。候选数量、自动审核、专家验证和课题验收分别披露；重建结果及缺项见「达标与校验」。'));
     $('snapshotFooter').textContent = `快照完成于 ${formatTime(snapshot.run.finished_at)}（北京时间） · 图表使用已审核汇总 · 页面仅加载汇总和当前页`;
     for (const source of Object.keys(snapshot.summary.per_source)) {const option = make('option', '', source); option.value = source; $('sourceFilter').append(option);}
     state.charts = buildCharts(snapshot);
