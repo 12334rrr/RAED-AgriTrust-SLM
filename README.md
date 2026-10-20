@@ -1,9 +1,31 @@
 # RAED-AgriTrust-SLM
 面向农户与基层农技推广人员的智能咨询需求，针对现有农业大语言模型幻觉频发、通用大模型农业专业知识不足、大参数模型部署成本高等问题，研究农业知识库构建、证据接地的知识蒸馏数据生产、农业幻觉评测与小模型可信训练方法，实现可信、低成本的农业咨询小模型，为农业技术推广提供技术支撑。
 
-当前阶段：已实际完成现有 **5,340,026 条原始输入**的离线规范化、去重、来源族拆分、切块、校验与用途导出。全量运行 `full-20261008-v3` 生成 **5,337,025 条规范记录、1,487,662 个正文精确不同的候选片段**；26 个输出文件及原文数据库的 hash 复核、独立计数审计均通过。Mxode 已从原始 prompt/response/id 重建，稳定 ID、出处关联及互斥输入终态已验证；旧 KB 保留为诊断快照。**整体课题尚未达标**：正式索引、普通 QA 训练、R3 与 R4 合格数量均为 **0**，授权、独立证据及专家签认仍待补齐，尚无学生训练或模型验收结果。最新结果见[全量清洗完成审计](docs/research/2026-10-08-full-unification-completed.md)与[精确统计](docs/research/2026-10-08-full-unification-completion-audit.json)。目标仓库为 [12334rrr/RAED-AgriTrust-SLM](https://github.com/12334rrr/RAED-AgriTrust-SLM)，按用户要求保持私有。
+当前本机版本（2026-10-20）：迁移种子已恢复，两个目录已合并为一个标准项目 `RAED-AgriTrust-SLM`。基于当前可获取的输入完成清洗、资格审核和自动发布：**1,106,393 条输入、1,103,392 条规范记录、271,094 个候选片段**；自动协议 v2 发布 **254,241 个检索片段、179,078 条普通 QA、1,249 条证据 QA**。机器自动审核不等于专家审核，正式课题验收及学生模型训练尚未完成。AGRIS 计划尚缺 1,155 个文件，本机不是原电脑 240 GB 数据的字节级复刻。
 
-## 数据来源现状
+当前结果见[macOS 复现报告](docs/research/2026-10-20-macos-reproduction.md)与[目录整合及交付记录](docs/research/2026-10-20-project-consolidation.md)。下文 2026-10-08 的 534 万输入为历史快照，不代表本机现有数据。目标仓库 [12334rrr/RAED-AgriTrust-SLM](https://github.com/12334rrr/RAED-AgriTrust-SLM) 保持私有。
+
+## 本机快速开始（macOS / Linux）
+
+```bash
+conda activate raed-agritrust-migration
+bash scripts/start_data_dashboard.sh
+# 打开 http://127.0.0.1:8765
+```
+
+启动脚本自动定位项目根目录，默认读取 `rebuild-20261020-01-full`。可用 `--run-id RUN_ID --port 8766` 选择其他已完成快照，终端按 Ctrl+C 停止。
+
+```bash
+PYTHONPATH=src python -m raed_agritrust.cli auto-release-status --run-id rebuild-20261020-01-release
+PYTHONPATH=src python -m raed_agritrust.cli auto-release-query --run-id rebuild-20261020-01-release --query '水稻稻瘟病的症状' --top-k 5
+PYTHONPATH=src python -m raed_agritrust.cli auto-release-load --run-id rebuild-20261020-01-release --role ordinary_qa --limit 3
+PYTHONPATH=src python -m unittest discover -s tests -v
+PYTHONPATH=src python -m raed_agritrust.cli verify-all --root .
+```
+
+新环境使用 `conda env create -f infra/environments/macos-reproduction-minimal.yml`。这只安装本轮最小复现依赖，不代表完整 Windows/GPU 环境。实际运行配置的原样副本位于 `configs/reproduction/20261020/`；重新处理必须选择新 run_id，不覆盖已完成快照。Git 保存代码、配置、来源台账和报告；原始/处理数据、迁移包、密钥、`.env` 及用户原文档留在本地，单独克隆仓库不会自动获得这些材料。
+
+## 历史数据来源现状（2026-10-08）
 
 现有材料已按原始输入和派生诊断分开盘点；旧候选知识库、24,325 行中间 QA 池、500 行开发评测和100行教师改写不重复累计。全量规范记录中的基准/测试来源有 50,086 条，禁止正式训练或咨询索引；旧500行评测安全去重为497个问题，再补3个原始基准候选，共500个待审问题。来源台账137个source_id仍全部quarantine，专家签认0，教师调用0；`data/fixtures/`始终是合成工程夹具。分来源、语种、风险与规则局限见[全量实测汇总](docs/research/full-unification/full-20261008-v3/reviewed-summary.json)，历史库存保留于[2026-10-07清单](docs/research/2026-10-07-project-data-inventory.json)。
 
@@ -48,13 +70,13 @@
 
 ### 自动发布数据包（v2，可直接加载）
 
-`auto-release-20261010-01` 运行按 ADR-0006 自动协议产出真实非空数据（机器自动审核，
+本机 `rebuild-20261020-01-release` 运行按 ADR-0006 自动协议产出真实非空数据（机器自动审核，
 `human_review_performed=false`，不冒称专家验证，不构成课题验收）：
 
 | 角色 | 数量 | 入口 |
 |---|---:|---|
-| 知识语料（corpus/chunks.jsonl） | 1,470,640 | `auto-release-load --role knowledge_corpus` |
-| 检索语料 + 分片 BM25 索引 | 1,470,640 / 48片 | `auto-release-query --query '...'` |
+| 知识语料（corpus/chunks.jsonl） | 254,241 | `auto-release-load --role knowledge_corpus` |
+| 检索语料 + 分片 BM25 索引 | 254,241 / 48片 | `auto-release-query --query '...'` |
 | 普通QA训练（Mxode，CC BY-SA 4.0） | 179,078 | `--role ordinary_qa` |
 | 证据QA训练（span精确引用+三关） | 1,249 | `--role evidence_qa` |
 | messages 消费视图 | 180,327 | `--role messages_train` |
@@ -63,20 +85,20 @@
 
 ```powershell
 $env:PYTHONPATH = 'src'
-python -m raed_agritrust.cli auto-release-status --run-id auto-release-20261010-01
-python -m raed_agritrust.cli auto-release-query --run-id auto-release-20261010-01 --query '水稻稻瘟病的症状' --top-k 5
-python -m raed_agritrust.cli auto-release-load --run-id auto-release-20261010-01 --role ordinary_qa --limit 3
+python -m raed_agritrust.cli auto-release-status --run-id rebuild-20261020-01-release
+python -m raed_agritrust.cli auto-release-query --run-id rebuild-20261020-01-release --query '水稻稻瘟病的症状' --top-k 5
+python -m raed_agritrust.cli auto-release-load --run-id rebuild-20261020-01-release --role ordinary_qa --limit 3
 ```
 
 限制：普通QA事实正确性未校准（规则核验）；检索指标为自动测量（当前自动查询构造退化，
 Hit@5=0.0588 如实报告）；65 来源仍 rights_review；许可义务（署名/ShareAlike/NC）见
-`provenance/source_and_license_refs.jsonl`。看板 `http://127.0.0.1:8765/release` 有只读视图。
+`provenance/source_and_license_refs.jsonl`。看板 `http://127.0.0.1:8765/#release` 有只读视图。
 
 ### 数据可视化与原始 JSON 分页
 
-在项目根目录运行 `.\scripts\start_data_dashboard.ps1`，打开 `http://127.0.0.1:8765`。本机看板提供 41 张图、29 种图形表现、首页真实示例、规范 JSON 与原始 JSON 分页、出处定位和 R1–R7 达标情况；不加载整份大文件。原始 JSON / JSONL 保留字段，Parquet / XML / HTML 标注转换视图。正式合格出口仍为 0。启动、停止、字段截断和统计口径见[看板说明](docs/data/dashboard.zh-CN.md)，实测与局限见[验证报告](docs/research/2026-10-09-data-dashboard-validation.json)。
+macOS/Linux 运行 `bash scripts/start_data_dashboard.sh`；Windows 在项目根目录运行 `.\scripts\start_data_dashboard.ps1 -RunId rebuild-20261020-01-full`，打开 `http://127.0.0.1:8765`。本机看板提供 41 张图、29 种图形表现、首页真实示例、规范 JSON 与原始 JSON 分页、出处定位和 R1–R7 达标情况；不加载整份大文件。原始 JSON / JSONL 保留字段，Parquet / XML / HTML 标注转换视图。正式合格出口仍为 0。启动、停止、字段截断和统计口径见[看板说明](docs/data/dashboard.zh-CN.md)，实测与局限见[验证报告](docs/research/2026-10-09-data-dashboard-validation.json)。
 
-无需GPU、外部API或运行依赖；Python 3.11–3.13均为支持范围。本轮本机实测Python 3.13.9。PowerShell在项目根目录执行：
+基础 CLI 无需 GPU、外部 API 或额外运行依赖；真实 Parquet 数据与本机看板使用上述最小环境中的 pyarrow。Python 3.11–3.13 均为支持范围。本轮本机实测Python 3.13.9。PowerShell在项目根目录执行：
 
 ```powershell
 $env:PYTHONPATH = 'src'

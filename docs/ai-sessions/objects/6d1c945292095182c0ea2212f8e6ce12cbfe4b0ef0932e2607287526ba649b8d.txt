@@ -1,0 +1,70 @@
+{
+  "recorded_at_utc": "2026-10-20T05:54:16.978455+00:00",
+  "project_directory": "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+  "single_project_directory": true,
+  "data_files_preserved": 14328,
+  "data_logical_bytes": 33175078762,
+  "data_sizes_and_mtimes_unchanged": true,
+  "migration_files_preserved": 30,
+  "migration_nonkey_hashes_verified": true,
+  "keys_and_env_mode": "0600",
+  "local_only_paths": [
+    "data/raw/",
+    "data/processed/",
+    "data/interim/",
+    "data/quarantine/",
+    "outputs/",
+    "docs/source/local-documents/",
+    ".env"
+  ],
+  "checks": {
+    "unittest_count": 431,
+    "unittest_passed": true,
+    "unify_verified_output_files": 26,
+    "dashboard_api_requests": 24,
+    "dashboard_api_passed": true,
+    "post_relocation_consumption": {
+      "ordinary_qa": {
+        "total_rows": 179078,
+        "sample_rows": 3
+      },
+      "evidence_qa": {
+        "total_rows": 1249,
+        "sample_rows": 3
+      },
+      "query": {
+        "hits": 5,
+        "source_doc_text_present": true
+      },
+      "dashboard": {
+        "root": "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+        "release_pagination_no_overlap": true
+      }
+    },
+    "new_launcher_syntax_and_outside_root_start_passed": true,
+    "preserved_helpers_syntax_passed": true,
+    "configs_exact_copies": true,
+    "existing_session_manifests_verified": 39,
+    "existing_archived_artifacts_verified": 235
+  },
+  "git": {
+    "remote": "git@github.com:12334rrr/RAED-AgriTrust-SLM.git",
+    "default_branch": "main",
+    "previous_remote_main": "772451252b69b31a84305507d0eecd897468de41",
+    "backup_branch": "backup/pre-consolidation-20261020-01",
+    "backup_ref_written_and_verified_by_git": true,
+    "remote_main_history_merged": true,
+    "force_push_explicitly_authorized_by_user": true,
+    "push_method": "--force-with-lease=refs/heads/main:772451252b69b31a84305507d0eecd897468de41 HEAD:refs/heads/main",
+    "final_delivery_receipt": "outputs/project-consolidation-20261020-01/DELIVERED.json",
+    "repository_visibility_setting_changed": false,
+    "unauthenticated_https_probe_status": 403,
+    "https_probe_does_not_prove_repository_visibility": true
+  },
+  "limitations": [
+    "AGRIS plan missing 1155 files; source data reconstruction remains partial.",
+    "Automatic protocol results are not expert acceptance; no student training executed.",
+    "Source 474-package Windows/GPU environment not reproduced.",
+    "Historical immutable records retain the former -restored absolute path."
+  ]
+}

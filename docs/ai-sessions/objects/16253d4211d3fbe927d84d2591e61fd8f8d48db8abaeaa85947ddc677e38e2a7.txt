@@ -1,0 +1,47 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+data/raw/
+data/interim/
+data/processed/
+data/quarantine/
+/data/kb/
+/data/eval/
+/.workbuddy/
+# Anchored to the repository root on purpose: an unanchored "models/" also
+# matched configs/models/, which silently dropped the model lock file out of
+# version control. Weights live in /models or (preferred) outside the tree.
+/models/
+/artifacts/
+/outputs/
+/logs/
+# Root-level scratch is forbidden: one-off fetch scripts, probe outputs and
+# temp JSON belong under data/interim/<run-id>/ (underscore-prefixed), not in
+# the repository root. This guard keeps them out of Git if they ever appear.
+/_*
+mlruns/
+.cache/
+Thumbs.db
+.DS_Store
+
+# 批量全文下载留存本地（研究证据不进 Git，见 CLAUDE.md）
+/data/fulltext/
+
+# 农知系统登录态捕获（仅本地）
+/data/interim/acquire-20261011-01/nongzhi/
+
+# Original user documents and encrypted migration kits are local-only.
+/docs/source/local-documents/
+*.raedenc

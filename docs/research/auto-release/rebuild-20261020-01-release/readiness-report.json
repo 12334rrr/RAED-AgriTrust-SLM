@@ -1,0 +1,35 @@
+{
+  "R1": {
+    "accepted_corpus_chunks": 254241,
+    "note": "本次为自动协议下的实际可用量；课题 R1 验收口径（含质量与证据范围）不由本轮宣布达标",
+    "status": "reported_not_accepted",
+    "target": ">=1000000 权限合格去重知识片段"
+  },
+  "R2": {
+    "status": "automatic_measurement_only_not_r2_acceptance",
+    "target": "Hit@5>=0.85",
+    "value": 0.0588
+  },
+  "R3": {
+    "note": "规则/普通QA不计入R3；教师支路本轮 skipped",
+    "qualified": 0,
+    "status": "skipped_teacher_gate_closed",
+    "target": ">=20000 且接地率>=90%"
+  },
+  "R4": {
+    "automatic_eval_items": 500,
+    "note": "v1 冻结 R4 正式集仍为 0；本轮为 automatic-eval-v2 契约",
+    "status": "automatic_contract_only_not_v1_acceptance",
+    "target": ">=500/4维/农药>=100"
+  },
+  "R5": "not_measured",
+  "R6": "not_measured",
+  "R7": "pending_metric_definition(ADR-0001)",
+  "R8": {
+    "deliverables": "in_progress"
+  },
+  "R9": {
+    "budget_note": "no spend this round; no paid API, no GPU rental, no teacher calls"
+  },
+  "schema_version": "auto-agri-readiness-v2"
+}
