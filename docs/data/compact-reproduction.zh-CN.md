@@ -24,4 +24,6 @@ scripts/rebuild_compact_project.py只做公开HTTPS下载及新运行配置关�
 
 看板API改为读取真实发布run，清除少数固定历史数量/通过提示，支持新电脑使用新运行ID。
 
-实际结果以本轮完成报告为准；本说明不提前宣布ZIP大小、删除成功或新电脑已重建。另一台完整执行入口为[详细提示词](../../prompts/REPRODUCE_COMPACT_ON_ANACONDA.zh-CN.md)。[Conda官方环境文档](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
+本次实际交付ZIP为808,081,336字节，12,941文件的完整认证/hash及ZIP真实恢复通过，原.env字节一致，源/恢复目录各426测试通过。旧65GB包的删除两次遭工具自动审批以“blocked by policy”拒绝，仍保留；未换工具绕过。可在本机项目根目录手动运行`.\scripts\remove_obsolete_migration.ps1 -Apply`，脚本先验证新ZIP/hash/key、旧文件数/字节与路径边界，只删除旧包。未执行的全量下载/新电脑重建不冒称完成。具体见[交付与阻断报告](../research/2026-10-19-compact-migration-delivery.md)。
+
+另一台完整执行入口为[详细提示词](../../prompts/REPRODUCE_COMPACT_ON_ANACONDA.zh-CN.md)。[Conda官方环境文档](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
