@@ -1,0 +1,20 @@
+{
+  "snapshot_date": "2026-10-20",
+  "facts": {
+    "input_records": 1106393,
+    "canonical_records": 1103392,
+    "candidate_chunks": 271094,
+    "retrieval_chunks": 254241,
+    "ordinary_qa": 179078,
+    "rule_evidence_qa": 1249,
+    "candidate_eval": 500,
+    "perturbations": 120
+  },
+  "source": "outputs/application-preparation-20261020-01/evidence-and-checks.json",
+  "scope": "completed local processing snapshot for research preparation",
+  "index_share_formula": "retrieval_chunks / candidate_chunks",
+  "index_share": 0.9378333714504932,
+  "other_candidate_chunks": 16853,
+  "reference": "first embedded figure in local application; original retained locally",
+  "output_sha256": "eae868870a90aaa453a7c583f51bca2a7bb8f946ed5801851019d206993f4f3a"
+}
