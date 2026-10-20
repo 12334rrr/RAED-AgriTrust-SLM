@@ -1,0 +1,20 @@
+# 文档中心
+
+代码位于 `src/`，命令工具位于 `scripts/`，运行配置位于 `configs/`。本目录集中保存说明、协议、研究结论和开发记录。
+
+| 主题 | 入口 |
+|---|---|
+| 项目运行 | [项目首页](../README.md)、[完整命令与历史参考](guides/project-reference.md) |
+| 课题与架构 | [需求及验收](requirements.md)、[架构与研究路线](architecture.md) |
+| 差距与优化 | [课题对齐、2026 指南补充要求与优化建议](research/2026-10-20-topic-alignment-and-optimization.md) |
+| 本机数据版本 | [macOS 复现报告](research/2026-10-20-macos-reproduction.md)、[项目整合](research/2026-10-20-project-consolidation.md) |
+| 看板 | [运行与数据口径](data/dashboard.zh-CN.md) |
+| 迁移与恢复 | [精简迁移](data/compact-reproduction.zh-CN.md)、[完整迁移](data/project-migration.zh-CN.md) |
+| 数据协议 | [统一字段](data/unified-agri-v1.md)、[自动发布协议](adr/0006-auto-qualification-and-release-protocol.md) |
+| 评测协议 | [检索评测](protocols/retrieval-evaluation-protocol.md)、[R4 评测集](protocols/r4-evalset-protocol.md) |
+| 研发协作 | [贡献指南](../.github/CONTRIBUTING.md)、[项目规则](../.claude/CLAUDE.md)、[会话证据协议](ai-sessions/README.md) |
+| 安全与权利 | [安全说明](../.github/SECURITY.md)、[第三方声明](compliance/NOTICE.md)、[依赖记录](compliance/dependencies.csv) |
+
+`research/` 保存按日期与运行 ID 组织的结论；`adr/` 保存重要决策；`protocols/` 保存冻结协议；`ai-sessions/` 保存可见开发记录与不可变快照。历史记录按其原始日期解释，不作为当前系统状态。
+
+用户原始资料统一保存在 `source/`；其中 `source/local-documents/` 仅本地留存，不提交 Git。新增原始申请材料归入其 `incoming-20261020/` 子目录，文件内容和修改时间保留。

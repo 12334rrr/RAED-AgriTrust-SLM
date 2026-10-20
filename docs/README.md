@@ -6,6 +6,7 @@
 |---|---|
 | 项目运行 | [项目首页](../README.md)、[完整命令与历史参考](guides/project-reference.md) |
 | 课题与架构 | [需求及验收](requirements.md)、[架构与研究路线](architecture.md) |
+| 差距与优化 | [课题对齐、2026 指南补充要求与优化建议](research/2026-10-20-topic-alignment-and-optimization.md) |
 | 本机数据版本 | [macOS 复现报告](research/2026-10-20-macos-reproduction.md)、[项目整合](research/2026-10-20-project-consolidation.md) |
 | 看板 | [运行与数据口径](data/dashboard.zh-CN.md) |
 | 迁移与恢复 | [精简迁移](data/compact-reproduction.zh-CN.md)、[完整迁移](data/project-migration.zh-CN.md) |
