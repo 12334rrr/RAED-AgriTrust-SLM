@@ -11,6 +11,11 @@ if (!snapshotPath) throw new Error('Usage: node scripts/check_data_dashboard_cha
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
 const allCharts = buildCharts(snapshot);
 const counts = snapshot.summary.counts;
+const familyRows = allCharts.find(chart => chart.id === 'family-splits').rows;
+assert.ok(familyRows.every(row => Number.isFinite(row.来源族数)), 'source family chart needs numeric counts');
+assert.equal(familyRows.reduce((sum, row) => sum + row.来源族数, 0),
+  Object.values(snapshot.audit.split_family_distribution || {}).reduce((sum, value) =>
+    sum + (typeof value === 'object' ? value.source_families : value), 0));
 const states = allCharts.find(chart => chart.id === 'canonical-states').rows;
 assert.equal(states.reduce((sum, row) => sum + row.数量, 0), counts.canonical_unique_records);
 const flows = allCharts.find(chart => chart.id === 'input-flow').rows;

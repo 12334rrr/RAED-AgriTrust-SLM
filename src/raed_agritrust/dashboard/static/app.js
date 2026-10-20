@@ -20,7 +20,7 @@ const paths = {overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x
   acceptance: '<path d="M5 3h14v18H5zM8 7l1 1 2-2m2 1h3M8 12h3m2 0h3M8 17h3m2 0h3"/>',
   readiness: '<path d="M5 3h14v18H5zM8 7l1 1 2-2m2 1h3M8 12h3m2 0h3M8 17h3m2 0h3"/>'};
 const sections = {
-  overview: ['数据总览', '农业数据，全景可见。', '从来源、流向到拆分，一眼掌握当前数据快照；数据基础量已满足项目 R1 要求。', '全量快照概览'],
+  overview: ['数据总览', '农业数据，全景可见。', '从来源、流向到拆分，掌握当前数据快照；候选、自动发布与正式验收分别展示。', '全量快照概览'],
   sources: ['来源与画像', '从来源，理解数据差异。', '比较规模、产率、质量构成和风险信号；语言、年份、领域词与字段完整性，保留原始分布与未知项。', '九类来源 · 内容画像'],
   quality: ['质量与用途', '候选与合格，分别看清。', '理解去重、审核缺口与用途阻断，追踪正式合格数量。', '质量、授权与验收缺口'],
   browse: ['数据浏览', '三类数据，一套筛选。', '规范记录、发布数据与原始 JSON 合并浏览；来源、数据集、切分与子串皆可筛选，逐条可追溯。', '合并浏览 · 全部可筛选'],
@@ -486,7 +486,7 @@ function renderReadiness() {
   const d = state.snapshot, c = d.summary.counts, rows = d.files;
   const getRows = key => rows.find(item => item.key === key)?.rows ?? 0;
   const main = panel('当前数据与课题要求对照', '候选量、自动协议产物与正式验收分别核算。下方读取当前所选发布运行的真实统计；重下载、重新计算和切换运行后，不沿用旧运行的数量或达标判定。');
-  main.head.append(badge('R1 / R4 满足（项目口径）', ''));
+  main.head.append(badge('以当前运行实测为准', ''));
   const v2 = req => simpleTable(req.panels.map(p => ({
     项: p.id + ' · ' + p.title, 判定: p.status,
     关键指标: p.metrics.map(m => `${m.k} = ${typeof m.v === 'object' ? JSON.stringify(m.v) : (m.v ?? '—')}`).join('；') || '—',
@@ -495,9 +495,9 @@ function renderReadiness() {
   main.box.append(make('div', 'chart-note', '下表为 v1 候选对照（历史口径）；项目口径核算见下方 v2 面板。'));
   const summary = [
     {课题要求: 'R1 知识片段', 目标: '≥ 1,000,000 个合格片段', 当前候选或准备: `${num(c.candidate_unique_chunks)} 个候选片段`, 正式合格或实测: '见下方当前发布运行核算', 待完成: '按实际来源权限、去重与质量核验'},
-    {课题要求: 'R2 检索命中率', 目标: 'Hit@5 ≥ 85%', 当前候选或准备: '语料与 800 条查询池已备', 正式合格或实测: '未实测（自动口径 0.9925 仅测管道）', 待完成: '专家标注相关性金标'},
-    {课题要求: 'R3 证据蒸馏', 目标: '≥ 20,000 条；接地率 ≥ 90%', 当前候选或准备: `${num(getRows('distill_candidates'))} 条原文准备；试点 209 条已过三关`, 正式合格或实测: '0 条（试点 teacher_pending_expert）', 待完成: '教师扩量授权（约2.3-2.6万次请求）与接地率校准'},
-    {课题要求: 'R4 独立评测集', 目标: '≥ 500 题；≥ 4 类维度；其中 ≥ 100 农药安全题', 当前候选或准备: `${num(getRows('r4'))} 个待审问题`, 正式合格或实测: '500 题冻结集（项目口径满足）', 待完成: '如验收要求人工复核维度标签则需专家复核'},
+    {课题要求: 'R2 检索命中率', 目标: 'Hit@5 ≥ 85%', 当前候选或准备: '查询与自动检索结果见当前发布运行', 正式合格或实测: '专家金标准效果未实测', 待完成: '相关性金标与同协议检索评测'},
+    {课题要求: 'R3 证据蒸馏', 目标: '≥ 20,000 条；接地率 ≥ 90%', 当前候选或准备: `${num(getRows('distill_candidates'))} 条原文准备；生成状态见当前发布运行`, 正式合格或实测: `${num(c.formal_r3_samples)} 条（冻结基线口径）`, 待完成: '生成须单独授权，接地率须校准'},
+    {课题要求: 'R4 独立评测集', 目标: '≥ 500 题；≥ 4 类维度；其中 ≥ 100 农药安全题', 当前候选或准备: `${num(getRows('r4'))} 个待审问题`, 正式合格或实测: `${num(c.formal_r4_items)} 题（冻结基线口径）；自动评测另列`, 待完成: '核验独立性、维度标签与农药安全子集'},
     {课题要求: 'R5 学生与推理', 目标: '≤ 14B；单张 48GB 可推理', 当前候选或准备: '尚无训练后的学生模型', 正式合格或实测: '未训练 / 未实测', 待完成: '锁定模型及模板、真实训练、48GB 单卡测试'},
     {课题要求: 'R6 知识准确率', 目标: '较同规模通用底座提高 ≥ 5 个百分点', 当前候选或准备: '尚无同协议模型对比', 正式合格或实测: '未实测', 待完成: '专家金标准、同数据同硬件模型对照'},
     {课题要求: 'R7 幻觉指标', 目标: '原文：检出率降低 ≥ 30%', 当前候选或准备: '验收含义待负责人确认', 正式合格或实测: '定义待确认 / 未实测', 待完成: '确认指标解释、合法同规模农业模型基线与重复实验'}
@@ -647,7 +647,7 @@ async function renderReleaseData() {
   let src = null;
   try { src = await api('/api/release-sources', {run: state.releaseRun}); }
   catch (error) { host.append(make('div', 'page-error', '读取来源台账失败：' + error.message)); return; }
-  const srcPanel = panel('数据来源与权利（全部来源中文说明）', '138 个来源逐条展示：中文名称与说明来自审计结论（许可范围/义务/放行用途）；六用途权利 yes√ / no× / unknown?；机器自动审核 human_review_performed=false。');
+  const srcPanel = panel('数据来源与权利（全部来源中文说明）', `${num((src.sources || []).length)} 个来源逐条展示：中文名称与说明来自审计结论（许可范围/义务/放行用途）；六用途权利 yes√ / no× / unknown?；机器自动审核 human_review_performed=false。`);
   const srcControls = make('div', 'explorer-controls');
   const srcStatus = make('select');
   for (const [value, label] of [['', '全部状态'], ['approved', 'approved（已放行）'], ['rejected', 'rejected（拒绝）'], ['rights_review', 'rights_review（待核验）']]) {
@@ -782,6 +782,8 @@ const RELEASE_PURPOSES = ['download', 'index', 'train', 'distill', 'redistribute
 
 function renderAudit() {
   const data = state.snapshot, audit = data.audit, summary = data.summary;
+  const sourceTotal = key => Object.values(summary.per_source).reduce((sum, row) => sum + (row[key] || 0), 0);
+  const fileRows = key => data.files.find(item => item.key === key)?.rows ?? 0;
   const cards = make('div', 'audit-grid');
   const definitions = [
     ['完成快照', data.snapshot.audited_hash_matches && data.snapshot.export_sizes_match ? '清单一致' : '需要核对', `运行 ${data.run_id} 已完成规范化处理。当前核对完成清单哈希及出口文件存在 / 体积，没有重新计算所有大文件哈希。`],
@@ -798,14 +800,14 @@ function renderAudit() {
   const units = panel('统计口径', '同一份数据会出现在不同阶段和出处关系中，下列数字不相加。');
   const grid = make('div', 'definition-grid');
   for (const [name, description] of [
-    ['原始输入', '5,340,026 条物理输入条目；去除重复字节快照后是 5,339,787 条源条目，尚未做正文去重。'],
-    ['规范记录', '5,337,025 条稳定 ID 记录，包含题录、拒绝、待审和候选等所有状态。'],
-    ['精确去重代表', '5,117,318 条，仍包括题录、拒绝与待审内容，不能全部当作有效正文。'],
-    ['候选片段', '1,487,662 个正文精确不同的片段；1,502,172 条多出处关联不是额外独立片段。'],
+    ['原始输入', `${num(sourceTotal('input_records'))} 条物理输入条目；互斥终态与重复输入以当前冻结审计为准。`],
+    ['规范记录', `${num(summary.counts.canonical_unique_records)} 条稳定 ID 记录，包含题录、拒绝、待审和候选等所有状态。`],
+    ['精确去重代表', `${num(sourceTotal('deduplicated_records'))} 条，仍包括题录、拒绝与待审内容，不能全部当作有效正文。`],
+    ['候选片段', `${num(summary.counts.candidate_unique_chunks)} 个正文精确不同的片段；${num(fileRows('chunk_links'))} 条多出处关联不是额外独立片段。`],
     ['来源族拆分', 'train / dev / test 按来源族计数。不是记录比例，也不是独立联通组数。'],
     ['风险、词信号与用途原因', '信号是规则观察而非事实认证；多个词、年份与阻断原因可能重叠。'],
     ['文件体积', 'GiB / MiB 使用二进制单位。清单文件体积、运行目录逻辑量和 NTFS 实际分配量互不等同。'],
-    ['正式 QA 与蒸馏', '普通 QA 候选尚未训练；800,461 条蒸馏候选是原文准备，没有生成问答，也不是合格 R3 样本。']]) {
+    ['正式 QA 与蒸馏', `普通 QA 与模型训练分别核算；${num(fileRows('distill_candidates'))} 条蒸馏候选是原文准备，不计为合格 R3 样本。`]]) {
     const node = make('article', 'definition'); node.append(make('h3', '', name), make('p', '', description)); grid.append(node);
   }
   units.box.append(grid); $('audit').append(units.box);

@@ -1,0 +1,202 @@
+{
+  "recorded_at": "2026-10-20T13:26:31.358552+08:00",
+  "run_id": "rebuild-20261020-01",
+  "project_directory": "/Users/wangchunbo/Code/RAED-AgriTrust-SLM-restored",
+  "source_snapshot_head": "08069f3ad9de8c72fea7ff70bb4ecbc59e2fdb7d",
+  "seed_restored": true,
+  "seed_verification": {
+    "all_file_hashes_verified": true,
+    "env_verified": true,
+    "files": 12941,
+    "git_head": "08069f3ad9de8c72fea7ff70bb4ecbc59e2fdb7d",
+    "source_bytes": 1500950089
+  },
+  "zip_verified": false,
+  "zip_note": "User supplied an already extracted bundle and confirmed original ZIP is unnecessary. Encrypted payload was authenticated directly.",
+  "encrypted_part_bytes": 807940292,
+  "encrypted_part_sha256": "757ca406d21ce09833d1a1f04d80307b3d60a7e01216cf53230a744998ee8e6d",
+  "raw_inputs_acquired": {
+    "status": "partial",
+    "recorded_at": "2026-10-20T01:47:19.018424+00:00",
+    "group": "agris",
+    "complete": false,
+    "planned_files": 1242,
+    "unique_attempted": 658,
+    "available_files": 87,
+    "available_bytes": 263448904,
+    "reference_hashes_equal": 87,
+    "reference_hashes_different": 0,
+    "failure_types": {
+      "RemoteDisconnected": 3,
+      "URLError": 559,
+      "IncompleteRead": 9
+    },
+    "not_completed_or_attempted": 584,
+    "batch_interrupted_after_network_failures": true,
+    "network_probe_observed": [
+      "HTTP 403 Forbidden",
+      "TLS handshake timeout",
+      "SSLEOFError"
+    ],
+    "official_current_catalog_probe": "https://data.apps.fao.org/catalog/dcat/agris (web tool: HTTP 403)",
+    "official_source_page": "https://www.fao.org/agris/agris-ods",
+    "resume_partials_retained": true,
+    "inputs_frozen_for_current_pipeline": true,
+    "optional_wikipedia_download": "not_requested_not_needed_for_current_rebuild",
+    "full_byte_identity": false
+  },
+  "pipeline_rebuilt": true,
+  "consumption_verified": true,
+  "full_byte_identity": false,
+  "human_review_performed": false,
+  "host": {
+    "os": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "python": "3.13.9",
+    "conda": "26.5.3",
+    "source_conda": "25.11.1",
+    "source_python_packages": 474,
+    "current_python_packages": 23,
+    "full_environment_reproduced": false
+  },
+  "runs": {
+    "full": "rebuild-20261020-01-full",
+    "qualification": "rebuild-20261020-01-qualification",
+    "release": "rebuild-20261020-01-release"
+  },
+  "baseline_counts": {
+    "benchmark_or_eval_records": 50086,
+    "candidate_unique_chunks": 271094,
+    "canonical_unique_records": 1103392,
+    "expert_verified": 0,
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0,
+    "teacher_calls": 0,
+    "physical_input_entries": 1106393
+  },
+  "automatic_release_status": "ready",
+  "automatic_release_counts": {
+    "automatic_evaluation": 500,
+    "evidence_training": 1249,
+    "knowledge_corpus": 254241,
+    "messages_view": 180327,
+    "ordinary_training": 179078,
+    "retrieval_corpus": 254241,
+    "retrieval_index": 254241,
+    "teacher_distillation": 0
+  },
+  "automatic_retrieval_measurement": {
+    "hit@5": 0.0588,
+    "hit@5_ci95": [
+      0.0147,
+      0.1324
+    ],
+    "median_latency_seconds": 0.419,
+    "ndcg@5": 0.0588,
+    "ndcg@5_ci95": [
+      0.0147,
+      0.1324
+    ],
+    "note": "自动派生query与qrels（引用自身片段），只测检索管道一致性，不是专家相关性金标",
+    "queries_evaluated": 68,
+    "queries_total": 68,
+    "recall@5": 0.0588,
+    "retriever": "bm25-sharded:04365d986639",
+    "schema_version": "auto-agri-retrieval-auto-report-v2",
+    "scope": "automatic_declared_measurement_not_r2_acceptance",
+    "tokenizer": "cjk-bigram-v1"
+  },
+  "consumption": {
+    "dashboard_url": "http://127.0.0.1:8765",
+    "dashboard_pid": 44060,
+    "run_id": "rebuild-20261020-01-release",
+    "ordinary_qa_rows": 179078,
+    "evidence_qa_rows": 1249,
+    "validated_ordinary_qa_samples": 3,
+    "query_chunk_ids": [
+      "11afe1aef864c801c8e4fc6b0a919ca0526988485237dd09651391b3a97cb27f",
+      "71110955f7d6071c01a30feac40df0d012570d98633c66da03bd83dec6acce34",
+      "3b14f1ea570d701160a822678b0fcb328ef1788b31a10388e6386bcfd6541a5b",
+      "096b665def5a86491f76d6c4368c709fc8d48e4af0d4cab17762437dfec69c6c",
+      "034a3263c55ed8e0289637f54e6b7df094ae1983a84e2c9ddbd936dbf517755b"
+    ],
+    "query_source_ids": [
+      "disc-mxode-chinese-qa-afaf",
+      "disc-mxode-chinese-qa-afaf",
+      "disc-mxode-chinese-qa-afaf",
+      "disc-mxode-chinese-qa-afaf",
+      "disc-mxode-chinese-qa-afaf"
+    ],
+    "release_pagination_no_overlap": true,
+    "dashboard_api_audit_passed": true,
+    "consumption_verified": true,
+    "api_request_count": 24,
+    "preview_row_byte_units_verified": true,
+    "browser_checked_views": [
+      "overview",
+      "canonical_records",
+      "release_run_selection"
+    ]
+  },
+  "checks": {
+    "unittest_count": 431,
+    "unittest_passed": true,
+    "unify_hash_verified_output_files": 26,
+    "independent_database_counts": {
+      "records": 1103392,
+      "links": 1106393,
+      "chunks": 271094,
+      "chunk_links": 272419,
+      "exact_groups": 1078281
+    },
+    "dashboard_api_requests_passed": 24,
+    "chart_count": 41,
+    "chart_svg_renders_passed": 820,
+    "browser_checked": true,
+    "frozen_inputs_unchanged": true,
+    "env_and_preserved_scripts_unchanged": {
+      "env_unchanged": true,
+      "scripts/crawl_nongzhi_search.py": true,
+      "scripts/download_zhwiki.py": true,
+      "scripts/filter_zhwiki_agri.py": true,
+      "scripts/query_knowledge.py": true
+    }
+  },
+  "resources": {
+    "unify_wall_seconds": 1275.0,
+    "unify_peak_memory_mib": 1492.06,
+    "unify_logical_bytes": 23733749467,
+    "project_subtree_footprints": {
+      "data": {
+        "files": 14328,
+        "logical_bytes": 33175078762
+      },
+      "outputs": {
+        "files": 49,
+        "logical_bytes": 320889063
+      },
+      ".git": {
+        "files": 53,
+        "logical_bytes": 584201763
+      }
+    },
+    "disk_free_bytes": 722874875904,
+    "release_peak_memory": "not_independently_sampled"
+  },
+  "paid_model_calls": 0,
+  "external_embedding_calls": 0,
+  "gpu_training_runs": 0,
+  "model_training_executed": false,
+  "missing_or_unverified": [
+    "1155 AGRIS plan files were not acquired; public endpoint failures retained.",
+    "Original 240 GB data and SQLite byte identity were not reconstructed.",
+    "Wikipedia optional extension and omitted full Nongzhi materials not acquired.",
+    "Source full environment and Windows/Linux GPU stack not reproduced.",
+    "Formal R1/R3/R4 acceptance and expert-calibrated R2/model safety not demonstrated."
+  ],
+  "git_remote": "git@github.com:12334rrr/RAED-AgriTrust-SLM.git",
+  "git_archive_branch": "codex/rebuild-20261020-01",
+  "git_push_status": "pending_final_archive"
+}

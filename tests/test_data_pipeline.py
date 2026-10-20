@@ -7,17 +7,32 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from raed_agritrust.data_pipeline.adapters import benchmark_content, iter_agris, iter_json_array, mxode_qa, upstream_identifier
 from raed_agritrust.data_pipeline.contract import digest, file_hash, normalize, norm_key
 from raed_agritrust.data_pipeline.inventory import classify
 from raed_agritrust.data_pipeline.pipeline import canonical, chunk_stage, dedup_stage, final_record, normalize_stage, split_stage
+from raed_agritrust.data_pipeline.pipeline import peak_memory_mib
 from raed_agritrust.data_pipeline.quality import QualityRules, chunk_ranges
 from raed_agritrust.data_pipeline.rights import Registry, purpose_decision
 from raed_agritrust.data_pipeline.store import Store
 
 REPO = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((REPO / "configs/data-full-unification.json").read_text(encoding="utf-8"))
+
+
+class ResourceAccounting(unittest.TestCase):
+    def test_posix_peak_memory_units(self):
+        # Exercise both platform conventions on every host, including Windows.
+        for platform, rss in (("darwin", 256 * 2**20), ("linux", 256 * 1024)):
+            with self.subTest(platform=platform), \
+                    patch("raed_agritrust.data_pipeline.pipeline.os.name", "posix"), \
+                    patch("raed_agritrust.data_pipeline.pipeline.sys.platform", platform), \
+                    patch.dict("sys.modules", {"resource": SimpleNamespace(
+                        RUSAGE_SELF=0, getrusage=lambda _: SimpleNamespace(ru_maxrss=rss))}):
+                self.assertEqual(peak_memory_mib(), 256.0)
 
 
 class SourceParsing(unittest.TestCase):

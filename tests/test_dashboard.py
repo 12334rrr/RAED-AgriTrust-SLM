@@ -85,6 +85,23 @@ class DashboardTests(unittest.TestCase):
         with self.assertRaises(DashboardError):
             self.snapshot.raw.page(next(iter(self.snapshot.raw.files)))
 
+    def test_extension_overlap_preserves_frozen_source_and_counts_once(self):
+        extra = self.raw_file.with_name("extension.json")
+        extra.write_text('[{"id":"extra"}]', encoding="utf-8")
+        new_entry = {**self.primary, "path": extra.relative_to(self.root).as_posix(),
+                     "dataset": "FixtureExtension", "bytes": extra.stat().st_size,
+                     "mtime_ns": extra.stat().st_mtime_ns, "parsed_records": 1}
+        path = self.root / "data/manifests/dashboard-raw-extensions.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps({"files": [
+            {**self.primary, "dataset": "Download registration"}, new_entry]}), encoding="utf-8")
+        snapshot = Snapshot(self.root, "synthetic-test")
+        self.assertEqual(snapshot.input_statistics()["physical_files"], 2)
+        self.assertEqual(snapshot.raw.list_files()["total"], 2)
+        self.assertEqual(snapshot.raw.list_files(source="FixtureA")["total"], 1)
+        self.assertEqual(snapshot.raw.list_files(source="FixtureExtension")["total"], 1)
+        self.assertEqual(snapshot.raw.list_files(source="Download registration")["total"], 0)
+
     def test_limits_and_traversal_are_rejected(self):
         for args in ({"limit": 51}, {"limit": 21, "include_json": True}, {"after": -1}, {"prefix": "DROP TABLE"}, {"source": "' OR 1=1"}):
             with self.assertRaises(DashboardError):
@@ -171,6 +188,7 @@ class QualificationViewTests(unittest.TestCase):
             self.view.overview("../escape")
 
 
+
 class ReleaseViewTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="release-view-fixture-")
@@ -214,6 +232,30 @@ class ReleaseViewTests(unittest.TestCase):
         self.assertEqual(overview["files"]["retrieval/retrieval-corpus.jsonl"]["rows"], 7)
         self.assertEqual(overview["readiness"]["R1"]["status"], "reported_not_accepted")
         self.assertIn("human_review_performed=false", overview["notice"])
+
+    def test_requirements_use_current_readiness_and_no_historical_pilot(self):
+        result = self.view.requirements("auto-release-test")
+        panels = {p["id"]: p for p in result["panels"]}
+        self.assertEqual(panels["R1"]["status"], "reported_not_accepted")
+        self.assertIn("试点0条", panels["R3"]["status"])
+        self.assertEqual(panels["R9"]["status"], "本运行教师请求为0")
+        self.assertIsNone(result["corpus_funnel"]["input_chunks"])
+
+    def test_release_preview_counts_rows_separately_from_byte_cursor(self):
+        base = self.root / "data/processed/auto-release/auto-release-test"
+        path = base / "retrieval/retrieval-corpus.jsonl"
+        path.parent.mkdir()
+        lines = [json.dumps({"chunk_id": f"c{i}", "text": "合成工程夹具"}, ensure_ascii=False) + "\n" for i in range(3)]
+        path.write_text("".join(lines), encoding="utf-8")
+        manifest_path = base / "release_manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["files"]["retrieval/retrieval-corpus.jsonl"].update(rows=3, bytes=path.stat().st_size)
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        page = self.view.preview("auto-release-test", "retrieval/retrieval-corpus.jsonl", limit=1)
+        self.assertEqual(page["scanned_rows"], 1)
+        self.assertEqual(page["scanned_bytes"], len(lines[0].encode("utf-8")))
+        following = self.view.preview("auto-release-test", "retrieval/retrieval-corpus.jsonl", cursor=page["next_cursor"], limit=1)
+        self.assertEqual(following["rows"][0]["chunk_id"], "c1")
 
     def test_unknown_run_and_bad_id_rejected(self):
         with self.assertRaises(DashboardError):

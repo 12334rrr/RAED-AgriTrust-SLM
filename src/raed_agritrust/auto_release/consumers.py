@@ -8,6 +8,7 @@ no GPU, no network).
 from __future__ import annotations
 
 import json
+import sqlite3
 from pathlib import Path
 
 from .index_v2 import ShardedBM25Index
@@ -119,6 +120,28 @@ def query_index(root: Path, run_id: str, query: str, *, top_k: int = 5) -> dict:
                     }
                     if len(texts) == len(wanted):
                         break
+        # Older baseline chunks can carry a null source_id even after v2
+        # qualification resolved it. Read the same run's actual mapping;
+        # never infer a source from a dataset name or alter frozen exports.
+        unresolved = {cid for cid, row in texts.items() if not row.get("source_id")}
+        sidecar = root / "data/interim/auto-release" / run_id / "elig-v2.sqlite"
+        knowledge = processed / "corpus/chunks.jsonl"
+        if unresolved and sidecar.is_file() and knowledge.is_file():
+            with sqlite3.connect(sidecar.resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
+                with knowledge.open("r", encoding="utf-8") as fh:
+                    for line in fh:
+                        chunk = json.loads(line)
+                        cid = chunk.get("chunk_id")
+                        if cid not in unresolved or chunk.get("doc_id") != texts[cid].get("doc_id"):
+                            continue
+                        rid = chunk.get("record_id")
+                        mapping = db.execute("SELECT sid,ok FROM e WHERE rid=?", (rid,)).fetchone()
+                        if mapping and mapping[0] and len(mapping[1]) > 1 and mapping[1][1] == "1":
+                            texts[cid].update(source_id=mapping[0], record_id=rid,
+                                              source_id_basis="same_run_v2_eligibility_sidecar")
+                        unresolved.remove(cid)
+                        if not unresolved:
+                            break
         return {
             "query": query, "retriever": index.retriever_id,
             "tokenizer": index.tokenizer_id,

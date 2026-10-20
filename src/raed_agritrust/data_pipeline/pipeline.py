@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import sqlite3
+import sys
 import time
 from collections import Counter
 from difflib import SequenceMatcher
@@ -71,7 +72,9 @@ def peak_memory_mib() -> float:
             raise OSError(ctypes.get_last_error(), "GetProcessMemoryInfo failed")
         return c.PeakWorkingSetSize / 2**20
     import resource
-    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    # Darwin reports bytes; Linux and the other supported POSIX hosts use KiB.
+    scale = 2**20 if sys.platform == "darwin" else 1024
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / scale
 
 
 def check_resources(root: Path, cfg: dict):

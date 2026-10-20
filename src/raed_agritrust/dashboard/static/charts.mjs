@@ -117,7 +117,8 @@ export function buildCharts(snapshot, selectedSource = '') {
       data: [{name: '原始输入'}, ...sankeySources, ...terminalStates.filter(state => selected.some(item => item[`input_terminal:${state}`])).map(state => ({name: stateNames[state]}))],
       links: sankeyLinks, lineStyle: {color: 'source', opacity: .22, curveness: .5}, emphasis: {focus: 'adjacency'}, label: {fontSize: 10}, layoutIterations: 40}]},
     sankeyLinks.map(item => ({起点: item.source, 终点: item.target, 原始输入条数: item.value})), false, true);
-  const split = Object.entries(a.split_family_distribution || {});
+  const split = Object.entries(a.split_family_distribution || {}).map(([name, value]) =>
+    [name, typeof value === 'object' && value !== null ? value.source_families : value]);
   add('family-splits', 'overview', '来源族拆分', '环形图', '这是来源族数量，分母不是记录数。比例来自实测，未替换成配置中的 90 / 5 / 5。',
     donut(split.map(([name, value]) => [{train: '训练族', dev: '开发族', test: '测试族'}[name] || name, value])), split.map(([拆分, 来源族数]) => ({拆分, 来源族数})), true);
 

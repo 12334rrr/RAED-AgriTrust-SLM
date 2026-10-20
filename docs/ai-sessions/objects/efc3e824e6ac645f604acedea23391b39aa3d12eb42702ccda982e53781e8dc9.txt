@@ -1,0 +1,124 @@
+{
+  "schema_version": "auto-agri-run-config-v2",
+  "status": "implemented_execution_requires_run_manifest",
+  "prompt": "prompts/AUTONOMOUS_DATA_CLEANING_AND_RELEASE.zh-CN.md",
+  "execution_mode": "autonomous",
+  "require_new_human_review": false,
+  "adr": "docs/adr/0006-auto-qualification-and-release-protocol.md",
+  "protocol_versions": {
+    "qualification": "auto-agri-qualification-v2",
+    "evidence": "auto-agri-evidence-v2",
+    "release": "auto-agri-release-v2"
+  },
+  "baseline_run": {
+    "run_id": "rebuild-20261020-01-full",
+    "processed_root": "data/processed/full-unification",
+    "quarantine_root": "data/quarantine/full-unification",
+    "interim_root": "data/interim/full-unification",
+    "note": "已完成快照只读；本协议不得写入、VACUUM 或迁移该 state.sqlite"
+  },
+  "prior_qualification_run": "rebuild-20261020-01-qualification",
+  "prior_config": "outputs/compact-reproduction/rebuild-20261020-01/configs/qualification.json",
+  "rights": {
+    "research_dir": "data/interim/qualification/qualification-20261009-01/rights-research",
+    "researched_ledger": "data/manifests/qualification-20261009-01/sources.researched-20261009.json",
+    "audit_dir": "data/interim/auto-release/auto-release-20261010-01/rights-audit",
+    "review_mode": "auto_verified",
+    "human_review_performed": false,
+    "rights_unknown_policy": "quarantine_per_purpose",
+    "auto_identity": "automated-ai-review:codex-reproduction:existing-evidence",
+    "verify_evidence_files": true,
+    "refetch_timeout_seconds": 20,
+    "refetch_max_sources": 40,
+    "note": "自动查证只复核既有研究证据与既有快照；不绕过认证/反爬限制；不可达且无快照的范围保持隔离"
+  },
+  "policy": {
+    "high_risk_unresolved_policy": "quarantine_or_evidence_based_abstain",
+    "keep_original_snapshots_read_only": true,
+    "benchmark_excluded_from": [
+      "index",
+      "train",
+      "distill"
+    ],
+    "unknown_rights_stay_quarantine": true,
+    "metadata_records_to_metadata_search": true,
+    "near_duplicate_recall": "not_measured_exact_and_baseline_near_groups_reused"
+  },
+  "base_qa_route": "local_rule_and_exact_evidence",
+  "teacher_route": {
+    "mode": "only_with_existing_authorization_and_gate",
+    "env_gate": "RAED_TEACHER_ENABLED",
+    "provider_order": [
+      "ark",
+      "deepseek"
+    ],
+    "temperature": 0.3,
+    "concurrency": 4,
+    "pilot_authorization": {
+      "authorized": false,
+      "scope": "No paid generation authorized for the 2026-10-20 reproduction."
+    },
+    "note": "试点由记录在案的显式授权驱动；.env 门禁值保持原样未改"
+  },
+  "required_nonempty_roles": [
+    "retrieval_corpus",
+    "ordinary_training"
+  ],
+  "optional_roles": [
+    "teacher_distillation",
+    "automatic_evaluation",
+    "evidence_training"
+  ],
+  "empty_required_role_is_success": false,
+  "public_upload": false,
+  "qa": {
+    "min_question_chars": 6,
+    "max_question_chars": 200,
+    "max_answer_chars": 1200,
+    "max_input_chars": 16000,
+    "dedupe_question_whitespace_normalize": true,
+    "extractive_patterns_version": "rule-extractive-qa-v2",
+    "corpus_support_check": "bm25_lexical_overlap_uncalibrated",
+    "corpus_support_top_k": 3,
+    "corpus_support_min_answer_bigram_overlap": 0.5
+  },
+  "filters": {
+    "version": "three-way-filter-v1",
+    "claim_bigram_min_overlap": 0.2,
+    "compare_tolerance": "1/100"
+  },
+  "evaluation": {
+    "pending_questions_file": "data/quarantine/full-unification/rebuild-20261020-01-full/r4_candidates.jsonl",
+    "max_items": 500,
+    "perturbation_version": "controlled-perturbation-v2",
+    "perturbation_target": 120,
+    "retrieval_auto_eval_max_queries": 400,
+    "r4_supplement": {
+      "total": 500,
+      "scan": 4000,
+      "dimensions": {
+        "fact_entity": 100,
+        "numeric_unit": 100,
+        "condition_timeliness": 60,
+        "evidence_citation": 40
+      }
+    }
+  },
+  "execution": {
+    "export_shard_rows": 20000,
+    "sqlite_cache_mib": 256,
+    "min_free_disk_gib": 30,
+    "max_process_memory_mib": 3500,
+    "checkpoint_rows": 200000,
+    "index_cache_mib": 512
+  },
+  "network": {
+    "enabled": false,
+    "teacher_calls": false,
+    "external_embeddings": false,
+    "new_downloads": false
+  },
+  "dashboard": {
+    "port": 8765
+  }
+}

@@ -123,9 +123,14 @@ class Snapshot:
         self.summary = load_json(self.root / "docs/research/full-unification" / run_id / "reviewed-summary.json")
         self.input_manifest = load_json(self.interim / "input_manifest.json")
         self.raw_extensions = self._load_raw_extensions()
+        # A new baseline already contains files registered during download.
+        # Preserve its frozen source metadata and count each physical file once.
+        primary_paths = {e["path"] for e in self.input_manifest.get("files", [])
+                         if e.get("role") == "primary"}
         self.input_manifest = {**self.input_manifest,
                                "files": list(self.input_manifest.get("files", []))
-                                        + [e["entry"] for e in self.raw_extensions["accepted"]]}
+                                        + [e["entry"] for e in self.raw_extensions["accepted"]
+                                           if e["entry"]["path"] not in primary_paths]}
         from .raw import RawReader
         self.raw = RawReader(self.root, self.input_manifest)
         self.audit = {}

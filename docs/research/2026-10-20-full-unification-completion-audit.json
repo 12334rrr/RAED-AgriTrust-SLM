@@ -1,0 +1,102 @@
+{
+  "run_id": "rebuild-20261020-01-full",
+  "all_reconciliations_passed": true,
+  "dataset_manifest_sha256": "a9f57fe6153826072aee3681f68f75083f571747b8dc5d97726a9a737f3204f0",
+  "config_sha256": "2af55e67183dbe09e0e615ed9ec36ebe3541bdc4eefc3c60dad33d52ee75d248",
+  "input_sha256": "75fd483c3f393a3b4e7b582c3bf4b4e031575cc140ed2edfbd9982b61caab6bc",
+  "counts": {
+    "benchmark_or_eval_records": 50086,
+    "candidate_unique_chunks": 271094,
+    "canonical_unique_records": 1103392,
+    "expert_verified": 0,
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0,
+    "teacher_calls": 0,
+    "physical_input_entries": 1106393
+  },
+  "independent_database_counts": {
+    "records": 1103392,
+    "links": 1106393,
+    "chunks": 271094,
+    "chunk_links": 272419,
+    "exact_groups": 1078281
+  },
+  "input_terminal_states": {
+    "content_candidate": 244657,
+    "duplicate_content": 25111,
+    "duplicate_input": 238,
+    "metadata_only": 16532,
+    "needs_review": 52306,
+    "parse_failed": 2479,
+    "rejected_content": 765070
+  },
+  "input_file_set_unchanged": true,
+  "processing_files_unchanged": true,
+  "file_hash_verification": {
+    "passed": true,
+    "verified_output_files": 26,
+    "scope": "all_existing_primary_inputs"
+  },
+  "resources": {
+    "wall_seconds_including_interruptions": 1275.0,
+    "peak_memory_mib": 1492.06,
+    "final_invocation": {
+      "argv": [
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM-restored/src/raed_agritrust/cli.py",
+        "data-unify",
+        "--root",
+        ".",
+        "--config",
+        "outputs/compact-reproduction/rebuild-20261020-01/configs/full.json",
+        "--run-id",
+        "rebuild-20261020-01-full"
+      ],
+      "elapsed_seconds": 1262.676,
+      "exit_code": 0,
+      "finished_at": "2026-10-20T02:06:46+00:00",
+      "limit": null,
+      "peak_memory_mib": 1492.06,
+      "resume": false,
+      "sample_manifest": null,
+      "stage": "all",
+      "started_at": "2026-10-20T01:45:34+00:00"
+    },
+    "final_storage": {
+      "interim": {
+        "logical_file_bytes": 2565526166,
+        "files": 190
+      },
+      "quarantine": {
+        "logical_file_bytes": 21168165698,
+        "files": 206
+      },
+      "processed": {
+        "logical_file_bytes": 35051,
+        "files": 16
+      },
+      "report": {
+        "logical_file_bytes": 22552,
+        "files": 4
+      }
+    },
+    "final_logical_run_bytes": 23733749467
+  },
+  "scope": "new subset snapshot: read-only aggregate reconciliation; hashes verified by separate verify-only",
+  "full_byte_identity": false,
+  "split_family_distribution": {
+    "dev": {
+      "source_families": 51058,
+      "benchmark_group_families": 0
+    },
+    "test": {
+      "source_families": 97166,
+      "benchmark_group_families": 45614
+    },
+    "train": {
+      "source_families": 928480,
+      "benchmark_group_families": 0
+    }
+  }
+}

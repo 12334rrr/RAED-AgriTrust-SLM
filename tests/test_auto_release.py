@@ -217,6 +217,33 @@ class ExtractiveQaTests(unittest.TestCase):
 
 
 class IndexRoundTripTests(unittest.TestCase):
+    def test_query_resolves_only_index_eligible_same_run_sources(self):
+        from raed_agritrust.auto_release.consumers import query_index
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run = "source-resolution-test"
+            base = root / "data/processed/auto-release" / run
+            (base / "retrieval").mkdir(parents=True)
+            (base / "corpus").mkdir()
+            row = {"chunk_id": "c1", "doc_id": "d1", "record_id": "r1",
+                   "text": CHUNK_TEXT_1, "split": "train", "source_id": None}
+            corpus = base / "retrieval/retrieval-corpus.jsonl"
+            corpus.write_text(json.dumps(row) + "\n", encoding="utf-8")
+            (base / "corpus/chunks.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+            index_v2.build_sharded_index(corpus, base / "retrieval/index", corpus_sha256=file_hash(corpus),
+                                         n_shards=1, log=lambda *_: None)
+            sidecar = root / "data/interim/auto-release" / run / "elig-v2.sqlite"
+            sidecar.parent.mkdir(parents=True)
+            with sqlite3.connect(sidecar) as db:
+                db.execute("CREATE TABLE e(rid TEXT PRIMARY KEY,sid TEXT,ok TEXT)")
+                db.execute("INSERT INTO e VALUES(?,?,?)", ("r1", SID_OK, "110000"))
+            result = query_index(root, run, "稻瘟病", top_k=1)["results"][0]
+            self.assertEqual(result["source_id"], SID_OK)
+            self.assertEqual(result["record_id"], "r1")
+            with sqlite3.connect(sidecar) as db:
+                db.execute("UPDATE e SET ok='100000'")
+            self.assertIsNone(query_index(root, run, "稻瘟病", top_k=1)["results"][0]["source_id"])
+
     def test_build_and_query(self):
         with tempfile.TemporaryDirectory() as tmp:
             corpus = Path(tmp) / "retrieval-corpus.jsonl"

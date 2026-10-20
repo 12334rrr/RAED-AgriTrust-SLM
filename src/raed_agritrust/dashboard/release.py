@@ -156,6 +156,7 @@ class ReleaseView:
         skip = max(0, int(skip or 0))
         rows: list = []
         scanned = 0
+        scanned_rows = 0
         skipped_matches = 0
         next_cursor = None
         exhausted = False
@@ -183,6 +184,7 @@ class ReleaseView:
                 if len(line) > MAX_RECORD_BYTES:
                     break
                 scanned += len(line)
+                scanned_rows += 1
                 stripped = line.strip()
                 if not stripped:
                     continue
@@ -213,7 +215,8 @@ class ReleaseView:
         if not exhausted and len(rows) >= limit:
             next_cursor = cursor + scanned
         return {"file": rel, "cursor": cursor, "next_cursor": next_cursor,
-                "next_skip": 0, "returned": len(rows), "scanned_rows": scanned,
+                "next_skip": 0, "returned": len(rows), "scanned_rows": scanned_rows,
+                "scanned_bytes": scanned,
                 "exhausted": exhausted, "file_rows": entry.get("rows"),
                 "file_bytes": entry.get("bytes"),
                 "filter": {"fields": dict(filters), "q": q, "skip": skip},
@@ -286,18 +289,30 @@ class ReleaseView:
         rdv2_path = (self.root / "docs/research/auto-release" / run_id /
                      "readiness-report-v2.json")
         rdv2 = load_json(rdv2_path) if rdv2_path.exists() else {}
+        if not rdv2:
+            readiness_path = summary_path.with_name("readiness-report.json")
+            rdv2 = load_json(readiness_path) if readiness_path.exists() else {}
+
+        def verdict(key, fallback):
+            item = rdv2.get(key) or {}
+            return item.get("verdict", item.get("status", fallback)) if isinstance(item, dict) else item
+
+        def disclosures(key, fallback):
+            item = rdv2.get(key) or {}
+            return "；".join(item.get("disclosures", []) or [item.get("note") or fallback])
+
+        formal_r3 = counts.get("teacher_distillation", 0)
         panels = [
             {"id": "R1", "title": "知识片段 ≥100万",
-             "status": (rdv2.get("R1") or {}).get("verdict", "数量过线（自动协议口径）"),
+             "status": verdict("R1", "未核验，不作达标判定"),
              "metrics": [
                  {"k": "发布知识语料", "v": counts.get("knowledge_corpus", 0)},
                  {"k": "资格放行记录(index)", "v": (elig.get("eligible_per_purpose") or {}).get("index", 0)},
                  {"k": "span抽样复验(0失败)", "v": corpus.get("span_samples_reverified", 0)},
              ],
-             "gap": "；".join((rdv2.get("R1") or {}).get("disclosures", []) or
-                             ["权利为机器查证；近重复全局召回未测"])},
+             "gap": disclosures("R1", "权利为机器查证；近重复全局召回未测")},
             {"id": "R2", "title": "Hit@5 ≥85%",
-             "status": (rdv2.get("R2") or {}).get("verdict", "自动口径测量，非验收结果"),
+             "status": verdict("R2", "自动口径测量，非验收结果"),
              "metrics": [
                  {"k": "查询池(自动构造)", "v": retrieval.get("queries_total", 0)},
                  {"k": "Hit@5(自动口径)", "v": retrieval.get("hit@5")},
@@ -306,24 +321,23 @@ class ReleaseView:
              ],
              "gap": "缺专家相关性金标；自动池为自引用构造"},
             {"id": "R3", "title": "接地蒸馏 ≥2万 & 接地率≥90%",
-             "status": (rdv2.get("R3") or {}).get("verdict", "正式R3=0；试点209条"),
+             "status": verdict("R3", f"正式R3={formal_r3}；试点{pilot_rows}条"),
              "metrics": [
-                 {"k": "正式R3样本", "v": 0},
+                 {"k": "正式R3样本", "v": formal_r3},
                  {"k": "试点采纳", "v": pilot_rows},
                  {"k": "三关通过率", "v": pilot.get("three_filter_pass_rate")},
                  {"k": "请求/成功", "v": f"{pilot_stats.get('requests', 0)} / {pilot_stats.get('request_ok', 0)}"},
              ],
-             "gap": "扩量需再授权（约2.3-2.6万次请求）；v1专家支持层待落实"},
+             "gap": "教师生成须单独授权；接地率与v1专家支持层尚待校准"},
             {"id": "R4", "title": "评测集 ≥500 / ≥4维 / 农药≥100",
-             "status": (rdv2.get("R4") or {}).get("verdict", "v1契约冻结集已建"),
+             "status": verdict("R4", "自动评测不代表v1验收"),
              "metrics": [
-                 {"k": "总题数", "v": (r4.get("counts") or {}).get("total", 0)},
-                 {"k": "农药子集", "v": (r4.get("counts") or {}).get("pesticide_subset", 0)},
-                 {"k": "可答题", "v": (r4.get("counts") or {}).get("answerable", 0)},
+                 {"k": "总题数", "v": (r4.get("counts") or {}).get("total", counts.get("automatic_evaluation", 0))},
+                 {"k": "农药子集", "v": (r4.get("counts") or {}).get("pesticide_subset")},
+                 {"k": "可答题", "v": (r4.get("counts") or {}).get("answerable")},
                  {"k": "维度覆盖", "v": json.dumps((r4.get("counts") or {}).get("by_dimension", {}), ensure_ascii=False)},
              ],
-             "gap": "；".join((rdv2.get("R4") or {}).get("disclosures", []) or
-                             ["维度标签为规则标注；expert_review_status=none"])},
+             "gap": disclosures("R4", "维度标签为规则标注；expert_review_status=none")},
             {"id": "R5", "title": "学生模型 ≤14B / 单卡48G", "status": "not_measured",
              "metrics": [], "gap": "无训练与推理记录"},
             {"id": "R6", "title": "准确率提升 ≥5pp", "status": "not_measured",
@@ -337,7 +351,7 @@ class ReleaseView:
                  {"k": "论文", "v": 0},
              ], "gap": ""},
             {"id": "R9", "title": "周期2年 / 经费4万",
-             "status": "进行中（本轮仅教师试点有请求消耗）",
+             "status": "教师试点有请求，费用未核" if pilot_stats.get("requests", 0) else "本运行教师请求为0",
              "metrics": [
                  {"k": "教师试点请求", "v": pilot_stats.get("requests", 0)},
                  {"k": "试点采纳", "v": pilot_rows},
@@ -351,7 +365,7 @@ class ReleaseView:
             "panels": panels,
             "remap": stages.get("remap") or {},
             "corpus_funnel": {
-                "input_chunks": 1487662,
+                "input_chunks": corpus.get("input_rows"),
                 "accepted": corpus.get("accepted"),
                 "blocked_index": corpus.get("blocked_index"),
             },
