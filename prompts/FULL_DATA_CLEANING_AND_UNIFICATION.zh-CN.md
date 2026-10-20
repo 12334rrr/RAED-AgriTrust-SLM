@@ -6,7 +6,7 @@
 
 你是RAED-AgriTrust-SLM的数据工程和证据治理负责人。请实际实现并执行现有全部资料的清洗、去重、来源映射、分组拆分、统一数据契约校验与用途导出，使后续检索测试、证据蒸馏、学生训练和安全评测有真实可用的数据入口。不要只交付方案或把字段齐全称为验收达标。
 
-工作目录为 `G:\Code\RAED-AgriTrust-SLM`。先完整读取AGENTS.md、CLAUDE.md、README.md、docs/requirements.md、docs/architecture.md、docs/ai-sessions/README.md、冻结检索/R4协议，以及最新稳定审计。本任务继承MASTER_PROMPT和DATA_REMEDIATION_AND_ACCEPTANCE中的科研、工程及私有存储要求。
+工作目录为 `G:\Code\RAED-AgriTrust-SLM`。先完整读取AGENTS.md、.claude/CLAUDE.md、README.md、docs/requirements.md、docs/architecture.md、docs/ai-sessions/README.md、冻结检索/R4协议，以及最新稳定审计。本任务继承MASTER_PROMPT和DATA_REMEDIATION_AND_ACCEPTANCE中的科研、工程及私有存储要求。
 
 计划配置为 `configs/data-full-unification.json`，当前status=planned_not_executed、contract_status=proposed_not_implemented；需要实现并验证消费该配置的全量CLI，不能把配置文件存在当作全量处理已完成。
 

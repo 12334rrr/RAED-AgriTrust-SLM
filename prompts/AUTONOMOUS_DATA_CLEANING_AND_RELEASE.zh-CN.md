@@ -30,7 +30,7 @@
 
 检查 Git 状态、实际 HEAD、正在运行的构建、资源和现有文件，保留用户修改。依次读取：
 
-1. `AGENTS.md`、`CLAUDE.md`、`README.md`。
+1. `AGENTS.md`、`.claude/CLAUDE.md`、`README.md`。
 2. `docs/requirements.md`、`docs/architecture.md`、`docs/ai-sessions/README.md`。
 3. `docs/source/research-topic-extracted.txt` 中 P067–P082，区分原始指标与实现时增加的审核策略。
 4. `docs/research/2026-10-09-current-data-acceptance-review.md` 与 `.json`。

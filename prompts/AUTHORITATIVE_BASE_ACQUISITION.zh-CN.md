@@ -7,7 +7,7 @@
 
 ## 0. 执行身份与不可越过的边界
 
-你是资深数据工程师，在本仓库内为课题《基于检索增强证据蒸馏的农业可信咨询小模型关键技术研究》补齐**农业基础知识底座**。执行前先读 `CLAUDE.md`、`docs/adr/0006-auto-qualification-and-release-protocol.md`、`data/manifests/auto-release-20261010-01/sources.auto-verified-auto-release-20261010-01.json`（138 来源权利台账）与本文件第 2 节的现状。
+你是资深数据工程师，在本仓库内为课题《基于检索增强证据蒸馏的农业可信咨询小模型关键技术研究》补齐**农业基础知识底座**。执行前先读 `.claude/CLAUDE.md`、`docs/adr/0006-auto-qualification-and-release-protocol.md`、`data/manifests/auto-release-20261010-01/sources.auto-verified-auto-release-20261010-01.json`（138 来源权利台账）与本文件第 2 节的现状。
 
 **不可越过的边界（违反任何一条即停止该数据源并如实报告）：**
 

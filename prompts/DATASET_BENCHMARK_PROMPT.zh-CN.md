@@ -2,11 +2,11 @@
 
 > 用法：将本文件全文作为任务提示词交给新的 AI 会话（Claude / Codex 均可）执行。
 > 编写日期 2026-10-06，其中连通性与许可证信息为该日实测；若隔多日执行，先重做步骤 0 的连通性复测。
-> 优先级：仓库规则（CLAUDE.md / AGENTS.md）> 本提示词；下载实物与本文件描述不符时，以实物为准并如实记录差异。
+> 优先级：仓库规则（.claude/CLAUDE.md / AGENTS.md）> 本提示词；下载实物与本文件描述不符时，以实物为准并如实记录差异。
 
 ## 0. 开工检查
 
-1. 读 `README.md`、`CLAUDE.md`、`docs/requirements.md`、`docs/ai-sessions/` 最新记录；检查 `git status`，保留用户未提交修改（当前有 `docs/adr/0003-dense-baseline-status.md`，不要动、不要顺带提交）。
+1. 读 `README.md`、`.claude/CLAUDE.md`、`docs/requirements.md`、`docs/ai-sessions/` 最新记录；检查 `git status`，保留用户未提交修改（当前有 `docs/adr/0003-dense-baseline-status.md`，不要动、不要顺带提交）。
 2. 确认 `.env` 含 `ARK_API_KEY`、`ARK_BASE_URL`、`ARK_MODEL`、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`（只查变量名是否存在，**不输出值**）。
 3. 复测连通性（curl `-I --max-time 12`）：`github.com`、`api.github.com`、`hf-mirror.com`、`modelscope.cn` 应可达。
 
@@ -72,7 +72,7 @@
 
 ## 3. 硬性规则（违反任何一条即停止并报告）
 
-1. 遵守 `CLAUDE.md` 全部规则，本提示词只是任务细化，不覆盖仓库规则。
+1. 遵守 `.claude/CLAUDE.md` 全部规则，本提示词只是任务细化，不覆盖仓库规则。
 2. `data/raw/`、`data/interim/`、`data/quarantine/` 已被 `.gitignore` 覆盖：所有下载物与中间产物只放那里，**永不提交 Git**。Git 只提交：manifest、文档、代码、测试、配置。
 3. 许可 unknown = quarantine：台账六用途（`download/index/train/distill/redistribute/external_teacher`）一律 unknown。逐项放行前不得入检索索引、不得进训练或蒸馏。**公开可访问 ≠ 可训练/可再分发/可交外部模型处理。**
 4. 先按来源族与近重复簇划分 train/val/test，再切块或生成问答；测试集锁定；测试标签、答案及其改写不得进入训练数据与检索索引（见 `docs/protocols/retrieval-evaluation-protocol.md`）。

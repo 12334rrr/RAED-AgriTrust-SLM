@@ -6,7 +6,7 @@
 
 你负责RAED-AgriTrust-SLM的农业数据工程、证据治理和科研复现。请使用目前已经下载到本地的数据，完成首批清洗与规范化，查明到底有多少内容可以保留、多少适合农业咨询、多少按对应质量/证据/权利条件可以正式用于检索、训练、蒸馏或评测，并交付可以复现的代码及真实统计。
 
-先读取AGENTS.md、CLAUDE.md、docs/requirements.md、冻结协议与最新稳定审计。整体整改规范继承 `prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md`，整体技术与研究规范继承MASTER_PROMPT。先完成本提示词的首批实际处理，再根据实测结果安排全量和后续任务。
+先读取AGENTS.md、.claude/CLAUDE.md、docs/requirements.md、冻结协议与最新稳定审计。整体整改规范继承 `prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md`，整体技术与研究规范继承MASTER_PROMPT。先完成本提示词的首批实际处理，再根据实测结果安排全量和后续任务。
 
 课题要求：百万合格知识片段，独立Hit@5≥85%，≥2万条正式证据蒸馏且接地率≥90%，≥500条独立评测/≥4维/≥100农药安全题，≤14B学生在48GB单卡推理，知识准确率+5个百分点。R7原文“幻觉检出率降低≥30%”待确认。首批清洗成功只证明本阶段完成，不能宣称这些研究指标全部达标。
 

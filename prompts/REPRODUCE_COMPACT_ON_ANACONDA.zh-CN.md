@@ -10,7 +10,7 @@
 
 本次授权在本地新建独立Anaconda环境、解密恢复到尚不存在的目录、下载既有计划中的公开资料、重新执行清洗/检索/看板、做必要兼容修复并留存记录。不要反复向用户询问常规可逆操作。缺少材料路径、系统安装授权或真实服务权限时说明具体缺项，不猜密钥或制造成功。
 
-延续AGENTS.md/CLAUDE.md：保持仓库private，配置SSH远端不变；不公开上传项目、原数据、模型或密钥。用户未授权本次调用付费生成API、租GPU、公开发布。原.env中的API key和开关原样保留，不把key存在当成付费调用许可。
+延续AGENTS.md/.claude/CLAUDE.md：保持仓库private，配置SSH远端不变；不公开上传项目、原数据、模型或密钥。用户未授权本次调用付费生成API、租GPU、公开发布。原.env中的API key和开关原样保留，不把key存在当成付费调用许可。
 
 ## 2. 需要的材料和空间
 
@@ -62,7 +62,7 @@ git status --short
 conda run --no-capture-output -n raed-agritrust-migration python -m raed_agritrust.cli verify-all --root .
 ~~~
 
-完整阅读AGENTS.md、CLAUDE.md、README.md、docs/requirements.md、docs/ai-sessions/README.md、ADR-0006及最近稳定审计。保留原有未提交/未跟踪脚本，不reset/clean或git add -A。
+完整阅读AGENTS.md、.claude/CLAUDE.md、README.md、docs/requirements.md、docs/ai-sessions/README.md、ADR-0006及最近稳定审计。保留原有未提交/未跟踪脚本，不reset/clean或git add -A。
 
 查看outputs/compact-reproduction/compact-20261019-01/：
 

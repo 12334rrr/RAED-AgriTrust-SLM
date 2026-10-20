@@ -18,7 +18,7 @@
 
 首先检查 Git 状态、当前进程和磁盘空间，保留用户修改与已有未跟踪文件。完整阅读以下文件，再查看最近会话记录：
 
-1. `AGENTS.md`、`CLAUDE.md`、`README.md`。
+1. `AGENTS.md`、`.claude/CLAUDE.md`、`README.md`。
 2. `docs/requirements.md`、`docs/architecture.md`、`docs/ai-sessions/README.md`。
 3. `docs/research/2026-10-08-full-unification-completed.md`。
 4. `docs/research/2026-10-08-full-unification-completion-audit.json`。

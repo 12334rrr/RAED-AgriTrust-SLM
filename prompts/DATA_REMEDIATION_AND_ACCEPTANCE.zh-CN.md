@@ -12,7 +12,7 @@
 
 你要完成可执行的工程工作，交付代码、配置、真实运行记录和数据卡。设计值、已下载行数、单元测试通过、5题冒烟成功、脚本存在，分别代表不同进度，不能互相代替。
 
-仓库工作目录初始为 `G:\Code\RAED-AgriTrust-SLM`，远程唯一地址为 `git@github.com:12334rrr/RAED-AgriTrust-SLM.git`，保持private。先读 `AGENTS.md`、`CLAUDE.md`、`docs/requirements.md`、`docs/protocols/`、`docs/adr/`、本轮最新审计报告和最近会话记录。现有用户修改必须保留；没有发生的操作不得写成完成。
+仓库工作目录初始为 `G:\Code\RAED-AgriTrust-SLM`，远程唯一地址为 `git@github.com:12334rrr/RAED-AgriTrust-SLM.git`，保持private。先读 `AGENTS.md`、`.claude/CLAUDE.md`、`docs/requirements.md`、`docs/protocols/`、`docs/adr/`、本轮最新审计报告和最近会话记录。现有用户修改必须保留；没有发生的操作不得写成完成。
 
 ## 二 不能更改的课题指标
 
@@ -139,7 +139,7 @@ chunk ID依文档版本、原文范围和内容hash确定，不能由全局序�
 
 使用已获对应train/distill权限的独立农业原文及知识片段，从训练split生成场景问题和证据答案。现有AgriEval衍生100条维持已声明的评测用途；不因它们有teacher字段就改成训练样本。
 
-教师调用按CLAUDE.md使用Ark优先、失败/限流时DeepSeek兜底。读取环境变量，不输出密钥。RAED_TEACHER_ENABLED关闭时两者均不得调用；门禁开启也不免除每批来源外发权限、服务条款和费用限制。未明确授权使用或付费时先完成本地管线和mock验证，暂停依赖该授权的调用，继续独立工作。
+教师调用按.claude/CLAUDE.md使用Ark优先、失败/限流时DeepSeek兜底。读取环境变量，不输出密钥。RAED_TEACHER_ENABLED关闭时两者均不得调用；门禁开启也不免除每批来源外发权限、服务条款和费用限制。未明确授权使用或付费时先完成本地管线和mock验证，暂停依赖该授权的调用，继续独立工作。
 
 每条训练样本至少记录：
 

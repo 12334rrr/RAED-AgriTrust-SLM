@@ -26,7 +26,7 @@ MAGIC = b"RAEDPK02"
 BLOCK = 4 * 1024 * 1024
 FORMAT = "raed-private-transfer-v2"
 EXCLUDED = ("outputs/migration", "outputs/migration-keys", "data/interim/migration")
-STATIC_TOP = {".git", ".github", ".workbuddy", "src", "tests", "scripts", "docs",
+STATIC_TOP = {".git", ".github", ".claude", ".workbuddy", "src", "tests", "scripts", "docs",
               "configs", "prompts", "infra", "experiments"}
 
 

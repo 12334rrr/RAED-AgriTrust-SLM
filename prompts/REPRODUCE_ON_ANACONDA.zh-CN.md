@@ -79,7 +79,7 @@ conda run --no-capture-output -n raed-agritrust-migration python "$transferBundl
 
 ## 6. 先读项目规则和最新记录
 
-进入目标项目后完整阅读AGENTS.md、CLAUDE.md、README.md、docs/requirements.md、docs/ai-sessions/README.md，并查看最近会话、ADR-0006和自动发布结果。
+进入目标项目后完整阅读AGENTS.md、.claude/CLAUDE.md、README.md、docs/requirements.md、docs/ai-sessions/README.md，并查看最近会话、ADR-0006和自动发布结果。
 
 Git历史和原未提交文件都已保留。先git status，记录源快照HEAD和工作区差异；不能reset/clean、覆盖未提交脚本或用git add -A把数据/密钥塞进仓库。
 

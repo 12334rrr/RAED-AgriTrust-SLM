@@ -10,7 +10,7 @@
 
 项目唯一远程仓库为 `git@github.com:12334rrr/RAED-AgriTrust-SLM.git`，网页 `https://github.com/12334rrr/RAED-AgriTrust-SLM`，必须保持private。代码、提示词、配置、规范、经脱敏审查的开发记录与复现清单存入该仓库。批量数据、模型权重、向量索引和真实用户日志使用权限控制的外部存储，以版本和hash清单关联Git，禁止因“大文件也属于项目”而全部塞入Git历史。
 
-先读 `AGENTS.md`、`CLAUDE.md`、`README.md`、`docs/requirements.md`、`docs/architecture.md`、`docs/adr/`、`docs/research/`、最近 `docs/ai-sessions/`；再核对 `docs/source/research-topics.docx` 或抽取文本P067–P082。如果原文、研究假设与实现不一致，明确记录并修正，不擅自更改验收要求。
+先读 `AGENTS.md`、`.claude/CLAUDE.md`、`README.md`、`docs/requirements.md`、`docs/architecture.md`、`docs/adr/`、`docs/research/`、最近 `docs/ai-sessions/`；再核对 `docs/source/research-topics.docx` 或抽取文本P067–P082。如果原文、研究假设与实现不一致，明确记录并修正，不擅自更改验收要求。
 
 ## 硬约束和不确定项
 

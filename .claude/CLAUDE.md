@@ -1,6 +1,6 @@
 # RAED-AgriTrust-SLM 项目协作规则
 
-适用于本仓库内所有 AI 与人工协作。Claude 标准入口采用大写 `CLAUDE.md`；Windows 不区分大小写，不另建仅大小写不同的 `claude.md`。Codex 入口为 `AGENTS.md`。
+适用于本仓库内所有 AI 与人工协作。Claude 项目规则位于 `.claude/CLAUDE.md`；Codex 自动入口为根目录 `AGENTS.md`。详细说明统一放入 `docs/`，贡献与安全入口位于 `.github/`。
 
 ## 目标与事实依据
 
@@ -17,7 +17,7 @@
 
 ## 目录与工作文件约束
 
-- 仓库根目录保持官方标准布局白名单，只允许：`README.md`、`CLAUDE.md`、`AGENTS.md`、`CONTRIBUTING.md`、`NOTICE.md`、`SECURITY.md`、`pyproject.toml`、`.env.example`、目录 `src/ tests/ configs/ docs/ data/ scripts/ prompts/ experiments/ infra/ outputs/`、点文件 `.gitignore/ .gitattributes/ .github/`；被 Git 忽略的本地工具状态（如 `.workbuddy/`）可存在但不得存放项目工作文件。
+- 仓库根目录保持精简布局：Markdown 仅允许 `README.md` 与 `AGENTS.md`；其他文件只允许 `pyproject.toml`、`.env.example`，目录 `src/ tests/ configs/ docs/ data/ scripts/ prompts/ experiments/ infra/ outputs/`，工具配置 `.gitignore/ .gitattributes/ .github/ .claude/`。本地 `.env`、`.git/` 及被忽略的工具状态可以存在。协作规则放 `.claude/CLAUDE.md`，贡献与安全说明放 `.github/`，权利声明放 `docs/compliance/NOTICE.md`，详细指南放 `docs/guides/`，不得再次堆放到根目录。
 - 审查、取证、调试产生的一次性工作文件（抓取脚本、解析器、原始 HTML 缓存、探针输出、临时 JSON 等）禁止落入仓库根目录；创建时就放在 `data/interim/<run-id>/` 下并以 `_` 前缀命名（如 `_g06_probe.py`），正式结论只引用其中的精确原文与 URL，路径记入当轮会话记录。
 - 每轮提交前做根目录检查：根目录必须回到白名单状态；发现越界文件时移入对应 `data/interim/` 运行目录或删除，并在会话记录中说明来源与去向（移动可逆，删除需谨慎）。
 - 研究证据（原始网页、探针输出、中间判定文件）默认留存本地不进 Git；进 Git 的只有结论性文档（报告、台账、manifest）及其引用的精确引文与 URL。`.gitignore` 的根级 `/_*` 守卫防止此类文件被意外提交。
