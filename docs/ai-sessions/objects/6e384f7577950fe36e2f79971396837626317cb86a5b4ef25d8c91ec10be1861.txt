@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "findings": [
+      "required role retrieval_corpus is empty",
+      "required role ordinary_training is empty"
+    ],
+    "passed": false,
+    "role_rows": {
+      "automatic_evaluation": 0,
+      "evidence_training": 0,
+      "knowledge_corpus": 0,
+      "messages_view": 0,
+      "ordinary_training": 0,
+      "retrieval_corpus": 0,
+      "retrieval_index": 0,
+      "teacher_distillation": 0
+    }
+  },
+  "baseline": "acquisition-20261024-03-full",
+  "baseline_manifest_sha256": "155eb53a6a013bf4e3b9ccc4792998aab2a45852147888e91bcd51881a96d0eb",
+  "code": "1ad9926020fbaf44e3c9b02c7db8272cbd5d5843",
+  "config_sha256": "e936a8d1fd38ade4cefdc9ec62dab048bcbddb038d6431189d6e8e0821a54ba2",
+  "corpus": {
+    "accepted": 0,
+    "blocked_chunk_quality": 0,
+    "blocked_index": 75,
+    "per_dataset": {},
+    "span_samples_reverified": 0
+  },
+  "eligibility": {
+    "eligible_per_purpose": {},
+    "records_with_any_eligible_purpose": 0,
+    "rows": 86,
+    "unmapped_rows": 84
+  },
+  "export": {
+    "elapsed_seconds": 0.1,
+    "files": 11,
+    "overall_status": "no_usable_data",
+    "role_status": {
+      "automatic_evaluation": "empty_optional",
+      "evidence_training": "empty_optional",
+      "knowledge_corpus": "empty_optional",
+      "messages_view": "empty_optional",
+      "ordinary_training": "empty_required",
+      "retrieval_corpus": "empty_required",
+      "retrieval_index": "empty_optional",
+      "teacher_distillation": "skipped"
+    }
+  },
+  "qa": {
+    "evidence": {
+      "accepted_dev": 0,
+      "accepted_test_evalpool": 0,
+      "accepted_train": 0,
+      "blocked_parent_span": 0,
+      "blocked_three_filters": 0,
+      "filter_reject_codes": {},
+      "generated": 0,
+      "skipped_non_cjk": 0
+    },
+    "ordinary": {
+      "accepted_train": 0,
+      "blocked_benchmark": 0,
+      "blocked_duplicate_question": 0,
+      "blocked_eval_leak": 0,
+      "blocked_rights_or_quality": 0,
+      "held_out_non_train": 0,
+      "seen": 0
+    }
+  },
+  "readiness": {
+    "R1": {
+      "accepted_corpus_chunks": 0,
+      "note": "本次为自动协议下的实际可用量；课题 R1 验收口径（含质量与证据范围）不由本轮宣布达标",
+      "status": "reported_not_accepted",
+      "target": ">=1000000 权限合格去重知识片段"
+    },
+    "R2": {
+      "status": "automatic_measurement_only_not_r2_acceptance",
+      "target": "Hit@5>=0.85",
+      "value": "not_measured"
+    },
+    "R3": {
+      "note": "规则/普通QA不计入R3；教师支路本轮 skipped",
+      "qualified": 0,
+      "status": "skipped_teacher_gate_closed",
+      "target": ">=20000 且接地率>=90%"
+    },
+    "R4": {
+      "automatic_eval_items": 0,
+      "note": "v1 冻结 R4 正式集仍为 0；本轮为 automatic-eval-v2 契约",
+      "status": "automatic_contract_only_not_v1_acceptance",
+      "target": ">=500/4维/农药>=100"
+    },
+    "R5": "not_measured",
+    "R6": "not_measured",
+    "R7": "pending_metric_definition(ADR-0001)",
+    "R8": {
+      "deliverables": "in_progress"
+    },
+    "R9": {
+      "budget_note": "no spend this round; no paid API, no GPU rental, no teacher calls"
+    },
+    "schema_version": "auto-agri-readiness-v2"
+  },
+  "remap": {
+    "ambiguous": 0,
+    "mapped_v2": 0,
+    "still_unmapped": 84,
+    "unmapped_input": 84
+  },
+  "rights": {
+    "audited_sources": 138,
+    "human_review_performed": false,
+    "status_counts": {
+      "approved": 54,
+      "rejected": 19,
+      "rights_review": 65
+    },
+    "v2_ledger": "data/manifests/acquisition-20261024-03-release/sources.auto-verified-acquisition-20261024-03-release.json",
+    "v2_ledger_sha256": "09dda1b4fdd38408afb425b8c2ec41886145bb39ccb9c5c08f9a7bb49c9cfb89",
+    "verdict_totals": {
+      "distill": {
+        "no": 52,
+        "unknown": 60,
+        "yes": 26
+      },
+      "download": {
+        "no": 19,
+        "unknown": 66,
+        "yes": 53
+      },
+      "external_teacher": {
+        "no": 32,
+        "unknown": 87,
+        "yes": 19
+      },
+      "index": {
+        "no": 30,
+        "unknown": 81,
+        "yes": 27
+      },
+      "redistribute": {
+        "no": 65,
+        "unknown": 43,
+        "yes": 30
+      },
+      "train": {
+        "no": 52,
+        "unknown": 60,
+        "yes": 26
+      }
+    }
+  },
+  "run_id": "acquisition-20261024-03-release",
+  "schema_version": "auto-agri-release-summary-v2",
+  "teacher_gate_open": false
+}

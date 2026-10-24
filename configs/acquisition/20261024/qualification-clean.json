@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "status": "implemented_execution_requires_run_manifest",
+  "prompt": "prompts/DATA_REMEDIATION_AND_ACCEPTANCE.zh-CN.md",
+  "review_version": "acquisition-pilot-local-rights",
+  "review_cutoff_date": "2026-10-09",
+  "baseline_run": {
+    "run_id": "acquisition-20261024-03-full",
+    "processed_root": "data/processed/full-unification",
+    "quarantine_root": "data/quarantine/full-unification",
+    "interim_root": "data/interim/full-unification",
+    "note": "已完成快照只读；qualification 不得写入、VACUUM 或迁移该 state.sqlite"
+  },
+  "research": {
+    "brief": "data/interim/qualification/rebuild-20261020-01-qualification/rights-research/brief.json",
+    "dir": "data/interim/qualification/rebuild-20261020-01-qualification/rights-research",
+    "researcher_identity": "automated-ai-research:claude-fable-5.1(workflow-agents)",
+    "human_approval_required": true,
+    "note": "机器研究结论逐来源待人工确认；确认流程见 rights_report human_confirmation_procedure"
+  },
+  "gates": {
+    "quality_expert_required_for": [
+      "index",
+      "train",
+      "distill"
+    ],
+    "evidence_verified_required_for": [
+      "index",
+      "train",
+      "distill"
+    ],
+    "three_filters_for_distill": true,
+    "benchmark_excluded_from": [
+      "index",
+      "train",
+      "distill"
+    ],
+    "teacher_env_gate": "RAED_TEACHER_ENABLED",
+    "unknown_rights_stay_quarantine": true
+  },
+  "evidence_pilot": {
+    "max_records": 102,
+    "note": "同源/自身定位只是结构校验，traceable 不等于 verified；独立证据需合格检索库与人工复核"
+  },
+  "packages": {
+    "sample_caps": {
+      "qa_fact_evidence": 100,
+      "pesticide_safety": 100,
+      "quality_recheck": 100
+    },
+    "review_protocol": "expert-review-protocol-v1",
+    "double_review_for": [
+      "pesticide_safety",
+      "r4_dimensions"
+    ],
+    "synthetic_import_never_upgrades": true
+  },
+  "eligibility": {
+    "review_version_binding": "effective ledger + evidence + quality review versions",
+    "invalidation": "修改台账、证据或人工标注后必须生成新 review_version 并重算受影响资格"
+  },
+  "export": {
+    "processed_root": "data/processed/qualification",
+    "formal_layout": [
+      "corpus",
+      "retrieval",
+      "training",
+      "evaluation"
+    ]
+  },
+  "training_view": {
+    "framework": "trl",
+    "framework_version": "0.23.1",
+    "template_version": "raed-evidence-messages-v1",
+    "loss_policy": "assistant_only",
+    "max_input_chars": 16000,
+    "tokenizer_revision": null
+  },
+  "network": {
+    "enabled": false,
+    "teacher_calls": false,
+    "external_embeddings": false,
+    "new_downloads": false
+  },
+  "execution": {
+    "export_shard_rows": 20000,
+    "sqlite_cache_mib": 256,
+    "min_free_disk_gib": 20,
+    "max_process_memory_mib": 2048
+  }
+}

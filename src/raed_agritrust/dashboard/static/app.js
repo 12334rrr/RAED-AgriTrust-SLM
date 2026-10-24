@@ -133,7 +133,7 @@ function updateMetrics() {
     ['原始输入', num(total('input_records')), '条', '原始输入条目 · 含互斥终态', false, state.source ? '筛选' : '全部'],
     ['规范记录', num(total('canonical_records')), '条', '含候选 / 待审 / 拒绝 / 题录', false, state.source ? '筛选' : '全部'],
     ['候选唯一片段', num(total('candidate_unique_chunks')), '个', '正文精确不同 · 尚未正式放行', false, state.source ? '筛选' : '全部'],
-    ['原始输入文件', num(sourceInput.reduce((n, item) => n + item.files, 0)), '份', '仅 primary 原始文件', false, state.source ? '筛选' : '全部'],
+    ['原始可浏览文件', num(sourceInput.reduce((n, item) => n + item.files, 0)), '份', '当前快照及扩展登记 · 按路径去重', false, state.source ? '筛选' : '全部'],
     ['清洗快照体积', data.audit.resources?.final_logical_run_bytes == null ? '—' : (data.audit.resources.final_logical_run_bytes / 2 ** 30).toFixed(2), 'GiB', '审计时逻辑文件量 · 含分片副本', false, '全量'],
     ['正式合格片段', num(data.summary.counts.formal_index_chunks), '个', '来源授权、证据与专家仍待补齐', true, '全量']
   ];
@@ -554,7 +554,7 @@ async function renderRaw() {
     if (!state.rawFile || (state.source && state.rawFile.dataset !== state.source)) {state.rawFile = data.default_file; state.rawOffset = 0;}
     files.replaceChildren(table(['原始文件', '来源 / 格式', '原始条目', '体积', '选择'], data.items, (tr, item) => {
       const name = make('td'); name.append(make('strong', 'file-name', item.name), make('small', 'file-path mono', item.path)); tr.append(name);
-      const type = make('td'); type.append(make('div', '', item.dataset), badge(item.format)); tr.append(type);
+      const type = make('td'); type.append(make('div', '', item.registration_dataset || item.dataset), badge(item.format)); tr.append(type);
       tr.append(make('td', 'numeric', item.adapter === 'html' ? '1' : item.parsed_records == null ? '未知' : num(item.parsed_records)), make('td', 'numeric', bytes(item.bytes)));
       const action = make('td'); action.append(button(state.rawFile?.key === item.key ? '正在查看' : '查看 JSON', () => {state.rawFile = item; state.rawOffset = 0; renderRaw();})); tr.append(action);
     }));

@@ -34,6 +34,8 @@ Git 保存代码、配置、来源台账和报告。真实数据、索引、迁�
 
 详见[复现报告](docs/research/2026-10-20-macos-reproduction.md)与[项目整合记录](docs/research/2026-10-20-project-consolidation.md)。旧电脑的 534 万输入保留为历史运行记录。
 
+2026-10-24 获取/整改试点：恢复1份AGRIS文件（2条纯题录），本地100份新疆网页经正文提取复测形成75个隔离候选；新增正式知识、蒸馏及评测均为0。见[实测报告与运行入口](docs/research/implementation-20261024-01/acquisition-report.md)和[R/A需求矩阵](docs/research/implementation-20261024-01/requirements-progress.md)。该选择批次不替代上面的全库计数。
+
 ## 项目结构
 
 ```text

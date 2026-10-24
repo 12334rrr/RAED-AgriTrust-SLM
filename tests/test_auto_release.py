@@ -679,6 +679,21 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("empty_required", json.dumps(ready["roles"]))
         self.assertNotEqual(ready["status"], "ready")
 
+    def test_quarantine_only_batch_reaches_terminal_report_without_empty_index(self):
+        for name in ("candidate_chunks.jsonl", "ordinary_qa_candidates.jsonl", "r4_candidates.jsonl"):
+            (self.root / "data/quarantine/full-unification/syn-base" / name).write_text("", encoding="utf-8")
+        self._write_baseline_manifest()
+        processed = self.root / "data/processed/auto-release/auto-e2e-empty"
+        results = astages.run(self.root, self.root / "cfg.json", "auto-e2e-empty")
+        self.assertEqual(results["index"]["status"], "skipped_empty_corpus")
+        self.assertFalse((processed / "retrieval/index").exists())
+        ready = json.loads((processed / "READY.json").read_text(encoding="utf-8"))
+        self.assertEqual(ready["status"], "no_usable_data")
+        self.assertFalse(results["audit"]["passed"])
+        self.assertTrue(results["report"])
+        with self.assertRaises(FileNotFoundError):
+            consumers.query_index(self.root, "auto-e2e-empty", "小麦", top_k=2)
+
 
 def _jsonl(path: Path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)

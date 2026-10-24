@@ -376,8 +376,15 @@ def stage_index(root: Path, cfg: dict, paths: dict) -> dict:
     from .index_v2 import build_sharded_index
     started = time.perf_counter()
     corpus_path = paths["processed"] / "retrieval" / "retrieval-corpus.jsonl"
-    if not corpus_path.exists() or corpus_path.stat().st_size == 0:
-        raise ValueError("retrieval corpus is empty; required role retrieval_corpus would be empty")
+    if not corpus_path.exists():
+        raise ValueError("retrieval corpus is missing; run the corpus stage first")
+    if corpus_path.stat().st_size == 0:
+        # Quarantine-only batches still need an audited terminal report. Do not
+        # create an empty index manifest that consumers could mistake for ready.
+        if (paths["processed"] / "retrieval/index").exists():
+            raise ValueError("empty corpus has an existing index; refusing stale state")
+        return {"status": "skipped_empty_corpus", "n_docs": 0,
+                "reason": "no_eligible_retrieval_chunks", "elapsed_seconds": 0.0}
     manifest_entry = store_get_manifest(paths, "retrieval/retrieval-corpus.jsonl")
     corpus_sha = manifest_entry["sha256"] if manifest_entry else file_hash(corpus_path)
     out_dir = paths["processed"] / "retrieval" / "index"
@@ -748,7 +755,7 @@ def stage_report(root: Path, cfg: dict, paths: dict, store: RunStore, run_id: st
                "status": "reported_not_accepted",
                "note": "本次为自动协议下的实际可用量；课题 R1 验收口径（含质量与证据范围）不由本轮宣布达标"},
         "R2": {"target": "Hit@5>=0.85",
-               "value": (store.get("eval") or {}).get("retrieval_auto_report", {}).get("hit@5", "not_measured"),
+                   "value": ((store.get("eval") or {}).get("retrieval_auto_report") or {}).get("hit@5", "not_measured"),
                "status": "automatic_measurement_only_not_r2_acceptance"},
         "R3": {"target": ">=20000 且接地率>=90%", "qualified": 0,
                "status": "skipped_teacher_gate_closed",

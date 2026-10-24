@@ -9,6 +9,7 @@
 | 全项目实施提示词 | [按申请书推进数据获取、研究实现与完整验收](../prompts/PROJECT_COMPLETION_AND_DATA_ACQUISITION.zh-CN.md)、[编制依据与差异核对](research/2026-10-24-project-completion-prompt-basis.md) |
 | 差距与优化 | [课题对齐、2026 指南补充要求与优化建议](research/2026-10-20-topic-alignment-and-optimization.md) |
 | 本机数据版本 | [macOS 复现报告](research/2026-10-20-macos-reproduction.md)、[项目整合](research/2026-10-20-project-consolidation.md) |
+| 获取与正文整改试点 | [2026-10-24实测与复现](research/implementation-20261024-01/acquisition-report.md)、[R/A需求进度](research/implementation-20261024-01/requirements-progress.md) |
 | 看板 | [运行与数据口径](data/dashboard.zh-CN.md) |
 | 迁移与恢复 | [精简迁移](data/compact-reproduction.zh-CN.md)、[完整迁移](data/project-migration.zh-CN.md) |
 | 数据协议 | [统一字段](data/unified-agri-v1.md)、[自动发布协议](adr/0006-auto-qualification-and-release-protocol.md) |

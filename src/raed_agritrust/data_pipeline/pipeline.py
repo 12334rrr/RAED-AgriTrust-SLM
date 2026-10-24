@@ -108,7 +108,11 @@ def canonical(root: Path, entry: dict, pos: int, raw: dict | list, upstream: str
         for r in matches:
             source_ids.extend(r.get("source_ids", []) or ([r["source_id"]] if r.get("source_id") else []))
         fetched_at = min((r["ts"] for r in matches if r.get("ts")), default=None)
-        content, meta, kind, original = html_content(root / entry["path"], url, fetched_at)
+        from urllib.parse import urlsplit
+        profile = cfg["inputs"].get("html_profiles", {}).get(urlsplit(url).hostname) if url else None
+        if cfg["inputs"].get("html_profiles") and not url:
+            raise ValueError("profile_requires_hash_bound_canonical_url")
+        content, meta, kind, original = html_content(root / entry["path"], url, fetched_at, profile=profile)
         meta["canonical_url_candidates"] = urls
         if not url:
             meta["trace_status"] = "trace_pending"
@@ -472,7 +476,9 @@ def run(root: Path, config_path: Path, run_id: str, *, stage="all", resume=False
         manifest = inventory(root, cfg, locations["interim"] / "input_manifest.json")
         current = code_state(root)
         sample = json.loads(sample_manifest.read_text(encoding="utf-8")) if sample_manifest else None
-        scope = "frozen_first_batch_calibration" if sample else "limited_calibration" if limit is not None else "all_existing_primary_inputs"
+        scope = ("frozen_first_batch_calibration" if sample else "limited_calibration" if limit is not None
+                 else "selected_primary_inputs" if cfg["inputs"].get("selected_paths") is not None
+                 else "all_existing_primary_inputs")
         binding = digest([manifest["input_sha256"], digest(cfg), current["processing_sha256"], runtime(), digest(sample), scope])
         store_path = locations["quarantine"] / "state.sqlite"
         if store_path.exists() and not resume:

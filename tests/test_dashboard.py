@@ -101,6 +101,9 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(snapshot.raw.list_files(source="FixtureA")["total"], 1)
         self.assertEqual(snapshot.raw.list_files(source="FixtureExtension")["total"], 1)
         self.assertEqual(snapshot.raw.list_files(source="Download registration")["total"], 0)
+        original = snapshot.raw.list_files(source="FixtureA")["items"][0]
+        self.assertEqual(original["dataset"], "FixtureA")
+        self.assertEqual(original["registration_dataset"], "Download registration")
 
     def test_limits_and_traversal_are_rejected(self):
         for args in ({"limit": 51}, {"limit": 21, "include_json": True}, {"after": -1}, {"prefix": "DROP TABLE"}, {"source": "' OR 1=1"}):

@@ -1,0 +1,88 @@
+"""Append raw-file entries without refreshing or replacing frozen snapshots."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+from ..data_pipeline.contract import file_hash
+from ..data_pipeline.inventory import atomic_json, now
+
+SCHEMA = "dashboard-raw-extensions-v1"
+ADAPTERS = {"json_array", "jsonl", "mxode", "agris", "html"}
+
+
+def raw_path(root: Path, rel: str) -> Path:
+    if (not isinstance(rel, str) or not rel.startswith("data/raw/") or "\\" in rel or
+            ".." in Path(rel).parts or Path(rel).as_posix() != rel):
+        raise ValueError("expected a normalized data/raw path")
+    path = root / rel
+    if not path.resolve().is_relative_to((root / "data/raw").resolve()):
+        raise ValueError("raw path escapes data/raw")
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        raise ValueError("raw path must not traverse symlinks")
+    return path
+
+
+def freeze_entry(root: Path, spec: dict) -> dict:
+    path = raw_path(root, spec["path"])
+    if spec.get("adapter") not in ADAPTERS or not spec.get("dataset") or not spec.get("source_id"):
+        raise ValueError("entry requires dataset, source_id and a supported adapter")
+    count = spec.get("parsed_records")
+    if count is not None and (type(count) is not int or count < 0):
+        raise ValueError("parsed_records must be a nonnegative integer or null")
+    before = path.stat()
+    if not path.is_file():
+        raise ValueError("raw input is not a regular file")
+    sha = file_hash(path)
+    after = path.stat()
+    if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+        raise ValueError("raw file changed during registration")
+    return {**spec, "role": "primary", "bytes": before.st_size, "mtime_ns": before.st_mtime_ns,
+            "sha256": sha, "registered_at": now()}
+
+
+def register_batch(root: Path, specs: list[dict], *, dry_run: bool = False) -> dict:
+    root = root.resolve()
+    manifest = root / "data/manifests/dashboard-raw-extensions.json"
+    lock = manifest.with_suffix(".lock")
+    if not dry_run:
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+    try:
+        payload = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {"schema_version": SCHEMA, "files": []}
+        if payload.get("schema_version") != SCHEMA:
+            raise ValueError("unsupported raw extension manifest")
+        existing = {e["path"]: e for e in payload["files"]}
+        if len(existing) != len(payload["files"]):
+            raise ValueError("existing raw manifest has duplicate paths")
+        added, unchanged, skipped = [], [], []
+        seen = set()
+        for spec in specs:
+            rel = spec["path"]
+            if rel in seen:
+                raise ValueError("batch contains duplicate paths")
+            seen.add(rel)
+            try:
+                entry = freeze_entry(root, spec)
+            except FileNotFoundError:
+                skipped.append({"path": rel, "reason": "file_missing"})
+                continue
+            old = existing.get(rel)
+            if old:
+                for key in ("bytes", "mtime_ns", "dataset", "adapter", "source_id", "sha256"):
+                    if key in old and entry.get(key) != old[key]:
+                        raise ValueError("frozen entry differs; use a new raw path: " + rel)
+                unchanged.append(rel)
+            else:
+                added.append(entry)
+        if added and not dry_run:
+            payload["files"].extend(added)
+            payload["generated_at"] = now()
+            atomic_json(manifest, payload)
+        return {"dry_run": dry_run, "added": [e["path"] for e in added], "unchanged": unchanged,
+                "skipped": skipped, "total_entries": len(existing) + len(added)}
+    finally:
+        if not dry_run:
+            lock.unlink()

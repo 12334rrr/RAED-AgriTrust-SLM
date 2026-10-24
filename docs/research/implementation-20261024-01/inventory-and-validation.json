@@ -1,0 +1,99 @@
+{
+  "inventory": {
+    "client_date": "2026-10-24",
+    "baseline_git": "1ad9926020fbaf44e3c9b02c7db8272cbd5d5843",
+    "raw_groups": {
+      "data/raw/external/agris_ods": {
+        "files": 98,
+        "bytes": 359920018,
+        "note": "98 physical files includes 88 planned XML and 10 support/other files; only 88/1242 counts as restored XML."
+      },
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn": {
+        "files": 400,
+        "bytes": 23682213
+      },
+      "data/raw/external/chinapesticide": {
+        "files": 1,
+        "bytes": 173235
+      },
+      "data/raw/standards/aqsc": {
+        "files": 2,
+        "bytes": 1194361
+      }
+    },
+    "agris": {
+      "expected": 1242,
+      "before_present": 87,
+      "before_hash_matches": 87,
+      "new_files": 1,
+      "present": 88,
+      "missing": 1154,
+      "new_metadata_rows": 2,
+      "new_fulltext": 0
+    },
+    "doaj_openalex_named_cache_files": [],
+    "pesticide": {
+      "announcement_rows": 195,
+      "adi_rows": 640,
+      "structured_complete_label_rows": 0,
+      "complete_label_definition": [
+        "registration_no",
+        "crop",
+        "target",
+        "formulation",
+        "concentration",
+        "dose",
+        "dose_unit",
+        "application_method",
+        "safety_interval",
+        "effective_from",
+        "effective_to",
+        "label_version"
+      ],
+      "scope": "existing local announcement/ADI files; attachments not present; not a global absence claim"
+    },
+    "resources": {
+      "platform": "Darwin",
+      "machine": "arm64",
+      "logical_cpus": 10,
+      "free_disk_bytes": 715428470784,
+      "nvidia_smi_available": false,
+      "gpu_48gb_inference": "not_measured"
+    },
+    "dashboard_registration": {
+      "prior_entries_preserved": 92,
+      "new_entries": 101
+    },
+    "snapshot_source_hashes": {
+      "docs/申请书.doc": "9331460871d8835b0d9bc972c3d9f90ff33fd0b38b3a2779f10896a66397c7cb",
+      "docs/application/申请书.doc": "56e690185c3d9fb13b419d8bf4332c1935ddf2ae1e7a1e588b186cedd7128420",
+      "data/processed/full-unification/rebuild-20261020-01-full/dataset_manifest.json": "a9f57fe6153826072aee3681f68f75083f571747b8dc5d97726a9a737f3204f0"
+    }
+  },
+  "validation": {
+    "unification_output_hashes": {
+      "passed": true,
+      "verified_output_files": 26,
+      "scope": "selected_primary_inputs"
+    },
+    "release_status": "no_usable_data",
+    "metadata_loaded": 2,
+    "dashboard": {
+      "run_id": "acquisition-20261024-03-full",
+      "web_files": 100,
+      "raw_xml_rows": 2,
+      "quarantine_labels": true
+    },
+    "record_detail_origin_present": true,
+    "baseline_manifest_unchanged": true,
+    "original_registration_entries_preserved": true,
+    "registered_new_entries": 101
+  },
+  "tests": {
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+    "count": 439,
+    "elapsed_seconds": 9.243,
+    "result": "passed",
+    "fixtures_not_research_acceptance": true
+  }
+}

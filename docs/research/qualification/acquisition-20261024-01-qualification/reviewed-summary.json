@@ -1,0 +1,239 @@
+{
+  "binding": {
+    "baseline_formal_counts": {
+      "formal_index_chunks": 0,
+      "formal_ordinary_qa_train": 0,
+      "formal_r3_samples": 0,
+      "formal_r4_items": 0
+    },
+    "baseline_run": "acquisition-20261024-01-full",
+    "baseline_scope": "selected_primary_inputs",
+    "baseline_status": "processing_completed_acceptance_blocked",
+    "dataset_manifest_sha256": "6024e2bf2e6c97d53233de59481ae9cb8060e7d9b8b3003a70d2ea360f8420f5",
+    "manifest_bound_files": [],
+    "verified_inline_files": [
+      "data/quarantine/full-unification/acquisition-20261024-01-full/blocked_purpose.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/canonical_records.jsonl",
+      "data/interim/full-unification/acquisition-20261024-01-full/chunk_source_links.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/candidate_chunks.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/distillation_candidates.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/training/accepted_dev.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/training/accepted_distillation_train.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/corpus/chunks.jsonl",
+      "data/interim/full-unification/acquisition-20261024-01-full/dedup_groups.jsonl",
+      "data/interim/full-unification/acquisition-20261024-01-full/processing_ledger.jsonl",
+      "data/interim/full-unification/acquisition-20261024-01-full/source_links.jsonl",
+      "data/interim/full-unification/acquisition-20261024-01-full/id_mapping.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/training/framework_views/messages.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/state.sqlite",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/parse_failed.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/ordinary_qa_candidates.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/training/ordinary_qa_train.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/retrieval/retrieval-qrels.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/retrieval/retrieval-queries.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/r4_candidates.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/evaluation/r4_frozen.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/rejected_content.jsonl",
+      "data/processed/full-unification/acquisition-20261024-01-full/retrieval/retrieval-corpus.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/needs_review.jsonl",
+      "data/quarantine/full-unification/acquisition-20261024-01-full/review_package.jsonl",
+      "data/interim/full-unification/acquisition-20261024-01-full/split_groups.jsonl"
+    ],
+    "verify_inline_max_bytes": 250000000
+  },
+  "eligibility_headline": {
+    "changed_from_baseline": 100,
+    "evidence_upgrades_applied": 0,
+    "purposes": {
+      "distill": {
+        "blocked": 102,
+        "reason:claims_support_pending": 102,
+        "reason:quality_pending_expert": 102,
+        "reason:source_unmapped": 100,
+        "reason:status_not_approved": 2,
+        "reason:three_filters_not_passed": 102
+      },
+      "download": {
+        "blocked": 102,
+        "reason:source_unmapped": 100,
+        "reason:status_not_approved": 2
+      },
+      "external_teacher": {
+        "blocked": 102,
+        "reason:source_unmapped": 100,
+        "reason:status_not_approved": 2
+      },
+      "index": {
+        "blocked": 102,
+        "reason:claims_support_pending": 102,
+        "reason:quality_pending_expert": 102,
+        "reason:source_unmapped": 100,
+        "reason:status_not_approved": 2
+      },
+      "redistribute": {
+        "blocked": 102,
+        "reason:source_unmapped": 100,
+        "reason:status_not_approved": 2
+      },
+      "train": {
+        "blocked": 102,
+        "reason:claims_support_pending": 102,
+        "reason:quality_pending_expert": 102,
+        "reason:source_unmapped": 100,
+        "reason:status_not_approved": 2
+      }
+    },
+    "records_with_any_eligible_purpose": 0,
+    "review_upgrades_applied": 0,
+    "rows": 102
+  },
+  "evidence_pilot": {
+    "chunk_spans_revalidated": 102,
+    "conclusion": "structural spans verified on real rows; independent factual evidence remains pending (no eligible corpus, no expert review)",
+    "evidence_upgrades_applied": 0,
+    "failure_count": 0,
+    "failures": [],
+    "pilot_rows": 102,
+    "qa_self_location_rows": 0,
+    "sidecar": "data/interim/qualification/acquisition-20261024-01-qualification/evidence/evidence-sidecar-pilot.jsonl"
+  },
+  "export": {
+    "consumer_checks": {
+      "legacy-r4-v1": {
+        "error": "evaluation_set.jsonl:1 缺少必填字段 'item_id'。",
+        "expected_block": true,
+        "passed": false
+      },
+      "r4-evalset-v1": {
+        "error": "评测集为空。",
+        "expected_block": true,
+        "passed": false
+      },
+      "retrieval-eval-v1": {
+        "error": "语料为空",
+        "expected_block": true,
+        "passed": false
+      },
+      "training-messages": {
+        "consumer": "trl-0.23.1-conversational-jsonl",
+        "framework_runtime_test": "not_executed_empty_accepted_set_no_pinned_model",
+        "passed": true,
+        "result_scope": "format_adapter_validation",
+        "rows": 0,
+        "training_executed": false
+      }
+    },
+    "manifest": "data/processed/qualification/acquisition-20261024-01-qualification/qualification_manifest.json",
+    "manifest_sha256": "5acdb0fdfd4947ad3efab747c5e9eb2e46029c269001702b80aca3621fbac075"
+  },
+  "formal_counts": {
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0
+  },
+  "inventory_headline": {
+    "baseline_formal_index_chunks": 0,
+    "candidate_chunks": 209,
+    "records_high_risk": 7,
+    "split_source_families": {
+      "dev": 5,
+      "test": 2,
+      "train": 95
+    }
+  },
+  "leakage": {
+    "note": "基准/测试排除与来源族 split 绑定在资格原因码中原样保留；本轮未新增派生问答或改写",
+    "posture": "inherited_from_baseline_v3_no_new_derivation"
+  },
+  "matrix_sources": 138,
+  "packages": {
+    "pesticide_safety": 0,
+    "qa_fact_evidence": 0,
+    "quality_recheck": 9,
+    "quality_strata": 21,
+    "r4_dimensions": 0
+  },
+  "record_mapping": {
+    "crawledweb_path_mappings": 79,
+    "dataset_mapping": {
+      "AGRIS-ODS": "disc-415063f52fe9b496",
+      "AgMMU": "disc-31fd365e8af21454",
+      "AgMMU-HF": "disc-1d2c0b003e849d79",
+      "AgriEval": "disc-d0bf23e5d3cf2a5a",
+      "CROP": "disc-301b9af9eba47e62",
+      "KrishokChat": "disc-8afcc426ae5654e6",
+      "LIVED": "disc-0498f6ccda10ab7f",
+      "Mxode": "disc-mxode-chinese-qa-afaf"
+    },
+    "records_ambiguous": 0,
+    "records_mapped": 102,
+    "records_unmapped_nonweb": 0
+  },
+  "rights": {
+    "dataset_mapping_after": {
+      "AGRIS-ODS": "disc-415063f52fe9b496",
+      "AgMMU": "disc-31fd365e8af21454",
+      "AgMMU-HF": "disc-1d2c0b003e849d79",
+      "AgriEval": "disc-d0bf23e5d3cf2a5a",
+      "CROP": "disc-301b9af9eba47e62",
+      "KrishokChat": "disc-8afcc426ae5654e6",
+      "LIVED": "disc-0498f6ccda10ab7f",
+      "Mxode": "disc-mxode-chinese-qa-afaf"
+    },
+    "human_approval_required": true,
+    "human_confirmation_procedure": [
+      "人工复核 research_open_questions 与 evidence 引用后，将对应记录 status 置为 approved，",
+      "填写真实人类 reviewer 与 reviewed_at，human_approval_required 置 false，",
+      "生成新 ledger 版本（新 ledger_id，supersedes 本版本），运行 sources-check 与本轮 eligibility 重算。",
+      "机器研究结论不代替人工批准；未复核来源保持 rights_review。"
+    ],
+    "ledger_file": "data/manifests/acquisition-20261024-01-qualification/sources.researched-20261009.json",
+    "ledger_sha256": "29f69525c1ea6dde6982b330342fd351c678d95dccb2ed1b4db5aa15fb196349",
+    "matrix_sources": 138,
+    "research_stats": {
+      "missing_research": 0,
+      "new_candidates": 0,
+      "researched": 138,
+      "unreached": 10
+    },
+    "researcher_identity": "automated-ai-research:claude-fable-5.1(workflow-agents)",
+    "review_cutoff_date": "2026-10-09",
+    "review_version": "acquisition-pilot-local-rights",
+    "schema_version": "qualification-rights-report-v1",
+    "verdict_totals": {
+      "distill": {
+        "no": 47,
+        "unknown": 64,
+        "yes": 27
+      },
+      "download": {
+        "no": 16,
+        "unknown": 32,
+        "yes": 90
+      },
+      "external_teacher": {
+        "no": 30,
+        "unknown": 88,
+        "yes": 20
+      },
+      "index": {
+        "no": 30,
+        "unknown": 63,
+        "yes": 45
+      },
+      "redistribute": {
+        "no": 60,
+        "unknown": 47,
+        "yes": 31
+      },
+      "train": {
+        "no": 46,
+        "unknown": 65,
+        "yes": 27
+      }
+    }
+  },
+  "schema_version": "qualification-reviewed-summary-v1",
+  "status": "qualification_round_completed_acceptance_blocked"
+}

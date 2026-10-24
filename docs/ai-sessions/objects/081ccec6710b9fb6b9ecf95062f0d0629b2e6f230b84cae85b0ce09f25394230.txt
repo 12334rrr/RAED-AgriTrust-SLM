@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "status": "implemented_execution_requires_run_manifest",
+  "contract_status": "implemented_unified_agri_v1",
+  "scope": "explicit_raw_batch_not_full_repository",
+  "prompt": "prompts/FULL_DATA_CLEANING_AND_UNIFICATION.zh-CN.md",
+  "record_contract": "unified-agri-v1",
+  "inputs": {
+    "agris_xml_root": "data/raw/external/agris_ods",
+    "mxode_parquet": "data/raw/external/mxode-chinese-qa-afaf.parquet",
+    "mxode_columns": {
+      "question": "prompt",
+      "answer": "response",
+      "upstream_id": "id"
+    },
+    "web_snapshots_root": "data/raw/discovered",
+    "web_crawl_logs": "data/interim/crawl-log*.jsonl",
+    "benchmark_qa_pool": "data/interim/official-qa-pool.jsonl",
+    "discover_other_existing_sources": true,
+    "legacy_derived_data": "diagnostic_only_not_additional_independent_input",
+    "preserve_all_inputs": true,
+    "additional_datasets": [
+      {
+        "dataset": "AgriEval",
+        "revision": "46f9280",
+        "source_url": "https://github.com/YanPioneer/AgriEval",
+        "patterns": [
+          "*/YanPioneer-AgriEval-46f9280/Dataset/*.json"
+        ]
+      },
+      {
+        "dataset": "CROP",
+        "revision": "local_snapshot",
+        "source_url": "https://huggingface.co/datasets/AI4Agr/CROP-benchmark",
+        "patterns": [
+          "*/hf/crop_benchmark.json"
+        ]
+      },
+      {
+        "dataset": "LIVED",
+        "revision": "42934b9",
+        "source_url": "https://github.com/llmlivestock/LIVED",
+        "patterns": [
+          "*/llmlivestock-LIVED-42934b9/minidata/*.json"
+        ]
+      },
+      {
+        "dataset": "AgMMU",
+        "revision": "d3b1204",
+        "source_url": "https://github.com/AgMMU/AgMMU",
+        "patterns": [
+          "*/AgMMU-AgMMU-d3b1204/data/*.json"
+        ]
+      },
+      {
+        "dataset": "AgMMU-HF",
+        "revision": "local_snapshot",
+        "source_url": "https://huggingface.co/datasets/AgMMU/AgMMU_v1",
+        "patterns": [
+          "*/hf/agmmu_e_filtered_hf1.json"
+        ]
+      },
+      {
+        "dataset": "KrishokChat",
+        "revision": "local_snapshot",
+        "source_url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat",
+        "patterns": [
+          "*/hf/krishok_*.jsonl"
+        ]
+      }
+    ],
+    "selected_paths": [
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/075d7aa1cba97cd5-5af60f83af12486a8073b6ecf334d238.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/0e7900b69c7ab72d-5ca0bd027a3e458389ef7ac5486777d2.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/10193f2de955bc2b-320130d6181942f59ed43ac8c2830f69.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/10fb141455372501-zwgk_list.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/16888ecbc3450174-e023a3d49744479893b72e5acbe636a1.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/188a7cba04eaca5f-cfa950847d5b4aee94fa06327c7b7c03.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/1f02c53a860fa73e-1b66220105604c978937c987f9858287.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/1fae473875ee1925-818be2fedbf04606bec9bf9cc107b310.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/25e129654fced761-69b71e2eeb4444f8bdac3baa39326b24.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/2a318a6f04d94c8f-63b591a47089421887a6f1e08b34cf40.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/2a4cdd9f71a1049f-4f8e285cf31c4add860912279c1e89de.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/30621f8a85b90435-zwgk_list.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/32680ced4a4caa4a-9e9984555739454cbeefdd7f321beead.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/371ec2359c276124-9e890cd9d5ce472eb11e95bf1b6b134d.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/38a841adf64c89e4-453303d0100b40528fed20bb9d378809.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/3a84d8280fdf291b-a59cbfe890904729b8b77987b59c41d4.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/3c378ab8aba6d75b-f1d393fe93bd4eab9f2353332cf68025.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/3d7020e5a71a6346-be6152b4c1774478ab3d4e79177113eb.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/4180654f797583f4-efe72c3046be4929994f763dff784cdd.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/4466b5b609d46b67-3a9ace3360e349d798454126698190f6.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/45be04def5697113-32bb89d572a849f19c1fe8d8563efa5f.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/5074bee7612c489f-99016f49015e43e78e46c4853672db46.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/511d0a4ad69f3e43-zwgk.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/5b4f7f30280a3b3c-153c1ccea31b48f9aee71275b334853f.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/5f415038ce343e1b-21ac684cd59c4022848fa9225d261b94.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/62b0e6e994490a95-f03a55a44c9d41768310abf5835316d7.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/63d0e2d51c836cc8-5d369e48401e48af8b09e3a11b1cb113.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/670f06549d0801e2-5bc84f2734de45f5b1e079dd300a4a71.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/6981ec371db55722-c5c475bcb1404332b7fe7fd1760e1d66.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/6ad5d7d47e7c9ca8-4ef8e934d20547518efb98856baa47cc.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/6f055d099c81bbd8-95555f7dccae4d72b954b464ce65ac79.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/72104c5ad4441e3f-af52579ac16f4572856509c0493872fe.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/724363a5f4344e97-013ade3bcefb48f4a7ac612c3a2bfbf7.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/73a20156eecaabf9-0dc6611eb7fa4ef0b20e9f39c12f1d4c.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/748d0bc4a5fcbe97-96e2ceff11a64bedbfc3dbacb36e83e9.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/74cf2998f22c246d-5d5d6a022051441fbc51ec81ed018c17.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/76b40c246c5c56d7-5962a3586154442e882e82fbcbaca5d5.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/7d73638ca4c3f53c-860b877a7a7e41c3a9377f47ff8ccb58.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/7dfbff5c0db3a5fc-4a077d5bde2746ef86d721b8fabcaadf.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/7e55d10102c25ce1-9c8e7ff85da94a84802f8d565636599c.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/7eeb8c0e6b9dd054-6905ab3becb9404b88680ba6a24c8b90.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/80b863095885b153-2eb8c1bca32343c7a110639f83865c1d.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/86485cac31a204f5-e2ac39ed18654646b8c8ae29d50d69db.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/8b5e8a1f15f17127-ba82d59a869443c69eb2eae0f2da1278.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/8b73d94d43e8b388-b1e72731aab546a4ad50bdffe11fdfd5.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/8cb89e62060f6ba9-57f87fad3d784fa8a77c3893b73dc804.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/8cd554fbb87b03b9-09269be3bc3042cda6839eb5a4ad26d7.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/8d7593c0ab95fc4e-3b7c3973da194942a3be3a809107f61f.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/8f700779f148a1d8-222cbd1fc93e427cbd5aeab644cc7e61.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/914035f4550aa397-a39d384a5097401e804e8cfb85d01ae5.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/91c35ac9b930e9c5-127cbdbf1e2f4a53859511cb82aec558.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/953bc79460e9bb2c-6634fb41b14843658ddae0ee530e4d72.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/9a6c74f0b1ec89a4-49bd52355f4747219ff72187cea31d17.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/9c7e6a4f0f5ee7af-b14e3a74c3cc403fa81106ab9ffbf039.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/9d304e4f9f4bd80d-25786db4251c4d13b5666240a833fbbb.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/9eebbcc829b2fbb5-07e4eb62dcf3442c8a7eaafb9fb97269.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/a0c8620c073243bb-9dafb0c9b463454496f92b7b78c6035e.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/a3ff5bc77a9fed00-32b59c0ef70c49569d66bd5c8ffc13e3.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/a750fc6bc3319aea-fe397a39a28c4157967944fb44217236.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/ab207aacb2de97c1-bfbb8018785b4972a557a9cd8c5c58cb.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/acbedefced998837-list.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/b390385189091c82-9c8553442b7145b386d2514502e29a6c.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/b39c0d5fe22ee2ff-5fa5b53e6c7d4d2b9cdbb2fcef64e08e.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/b406e159b2477079-ef9b7846402a4270bc78bf33164211e2.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/b59334e14b4ffd27-98ba7d403eb742928b38476c37279c32.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/b81bdb017484d497-9120bc8a2086488f8da84a5c3ed6f148.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/b9084d5d74c038e9-035abbdc1b6e4478b17bd27f6cb47e13.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/ba8446d038a32524-8350db17957f4aa395c185857ebbaa95.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/bec7c0e2b2d614bf-list.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/c0004c913ba6e01e-b64ee57dc4714f5dbd1256dddc2174c7.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/c050fef601e5194a-ca32264cff22421394b46f0ae7f66a7d.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/c0c68b93fc86fda5-bc6970e3f62f44f7a5cedfa6fa75403e.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/c1d3481328013b10-bbb9f10b332745e692f0a19be24c6887.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/c528d8623a21019d-2ac72e5a514049c8bc077199106e747f.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/cdd76f8ceaef7b13-89539a3273184a88bae60c5d7ff4c12c.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/cfdeebf75de50199-fb23da85df0d434dac2e288cb1516732.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/d192d2edf826407d-ff7784276df14399aa99bbb58980e6d9.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/d40724681c6f6043-cadd21c9208e4dbcac918543b2e5ada5.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/d8506ee7ac07686e-371ff2809dad4710aa5c3cab0c34347f.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/d97477bbbe11e77d-8865563c0bf8466d8f832b2d38cc5ce3.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/da007162252f572f-2c2ddc1121ed40019fbf6d670d3ba14f.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/de51d132a2f2bd25-7bf891f5f116455a9cd4e9d85b208f88.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/df6920dd6ab23fbd-55cb82061a164f6dbb11181811db545a.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/e0a8422b5049a94f-1f0dc64e942f4f4d8804a6d2367fe572.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/e1f9775b6299ee46-a63de3bc7540486d8e5149ffbd7e8840.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/e4a1dd5aaf93697a-zwgk_onedetail.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/e60bd3a8a7ebf4ad-index.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/e6f40a9fd0d72ddd-1cb90e88ec9c474b8470f1b5d909f00c.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/ebd0707fb8085cb8-01d084fe517a4e3ea20087d363b2fcb6.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/f18da3c80899056c-bbf2927feb044d4fbac424802da5530e.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/f2d25d26c8b94d90-5bc1709ad6fb4d559acd844b9719f7bf.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/f358183d02b09a85-ab016315ed4046ec881d62b9f8a911b7.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/f3d8083afa3b4641-daf1c510c8f049f986a1ea797682f367.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/f7473dc6702a8409-083f89d9e9a249cd8e62d774155d6b63.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/f7992f2e1659f80b-5e9f0fc5319e4199acaf80f0b5636080.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/fb439edf8052885a-6e8675eb9ba946bfb13dd5ec6a325040.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/fc05682fbc8932b0-24465657973d4e9692b1b72d79f224a1.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/fc46d2396e53f310-76654bef3d03408887f910d262317d19.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/fdbdad2fc3dffc15-ac812bbde58a46548a26c6537cb5536e.shtml",
+      "data/raw/discovered/crawl/nynct.xinjiang.gov.cn/fdc9a5b5993a0288-3554237a68ff4110b6589d7ca6e505d4.shtml",
+      "data/raw/external/agris_ods/AGRIS.ODS.AZC.xml"
+    ],
+    "source_ledgers": [
+      "data/manifests/implementation-20261024-01/sources.local-import.json"
+    ],
+    "provenance_logs": [
+      "data/interim/implementation-20261024-01/_provenance.jsonl"
+    ],
+    "html_profiles": {
+      "nynct.xinjiang.gov.cn": "xinjiang-gov-article-v1"
+    }
+  },
+  "execution": {
+    "seed": 42,
+    "input_manifest_required": true,
+    "streaming_required": true,
+    "checkpoint_binds_input_config_and_versions": true,
+    "restore_dedup_and_groups_on_resume": true,
+    "atomic_shard_commit": true,
+    "record_and_chunk_uniqueness_required": true,
+    "timestamps_in_run_manifest": true,
+    "client_date": "2026-10-24",
+    "parquet_batch_rows": 4096,
+    "checkpoint_rows": 1000,
+    "sqlite_cache_mib": 128,
+    "min_free_disk_gib": 40,
+    "max_process_memory_mib": 2048,
+    "export_shard_rows": 20000
+  },
+  "normalization": {
+    "encoding": "utf-8",
+    "line_endings": "LF",
+    "preserve_original_with_hash": true,
+    "preserve_unicode_numbers_units_negation_and_conditions": true,
+    "truncate_long_text": false,
+    "unknown_language": "needs_review"
+  },
+  "dedup": {
+    "global_exact": true,
+    "normalized_key_must_preserve_numeric_and_unicode_semantics": true,
+    "near_duplicate_action": "cluster_validate_preserve_conflicting_conditions",
+    "preserve_all_source_links": true,
+    "chunk_exact_dedup_after_record_dedup": true,
+    "hash": "sha256_full_digest",
+    "near_sketch_windows": 16,
+    "near_anchor_chars": 48,
+    "near_bands": 2,
+    "near_max_candidates": 16,
+    "near_similarity_min": 0.97,
+    "near_length_ratio_min": 0.9,
+    "near_global_recall": "not_measured"
+  },
+  "split": {
+    "unit": "source_family_and_origin_and_duplicate_connected_group",
+    "planned_ratios": {
+      "train": 0.9,
+      "dev": 0.05,
+      "test": 0.05
+    },
+    "coverage_and_independence_take_priority_over_ratios": true,
+    "freeze_before_chunking_and_generation": true,
+    "benchmark_questions_and_test_derivatives": "exclude_from_formal_train_and_consultation_index"
+  },
+  "chunking": {
+    "mode": "sentence_section_and_table_aware",
+    "unit": "characters_until_pinned_tokenizer",
+    "target_chars": 1200,
+    "soft_max_chars": 2000,
+    "overlap_sentences": 1,
+    "tokenizer_revision": null,
+    "chunk_ids_include_document_content_version_and_ranges": true
+  },
+  "gates": {
+    "source_gate": "raed_agritrust.sources.gate",
+    "hardcoded_rights_are_not_approvals": true,
+    "unknown_or_unmapped": "quarantine",
+    "formal_distillation_requires_three_filters_and_train_distill_rights": true,
+    "evaluation_policy_requires_explicit_definition": true,
+    "unreviewed_factual_accuracy": "not_measured"
+  },
+  "quality_rules": {
+    "validated_languages": [
+      "zh",
+      "en"
+    ],
+    "min_chars": 25,
+    "min_context_terms": 2,
+    "strong_zh_terms": [
+      "农作物",
+      "栽培",
+      "种植",
+      "播种",
+      "育苗",
+      "病虫害",
+      "虫害",
+      "害虫",
+      "农药",
+      "杀虫剂",
+      "杀菌剂",
+      "除草剂",
+      "植保",
+      "施肥",
+      "肥料",
+      "灌溉",
+      "育种",
+      "畜牧",
+      "养殖",
+      "饲料",
+      "兽医",
+      "水产",
+      "果园",
+      "农机",
+      "亩产",
+      "嫁接",
+      "授粉",
+      "孵化",
+      "追肥",
+      "茶叶",
+      "水稻",
+      "小麦",
+      "玉米",
+      "大豆",
+      "养猪",
+      "养牛",
+      "养羊",
+      "养鸡",
+      "养鱼"
+    ],
+    "strong_en_patterns": [
+      "crops?",
+      "cultivars?",
+      "pesticides?",
+      "herbicides?",
+      "fungicides?",
+      "insecticides?",
+      "irrigation",
+      "fertili[sz](?:er|ers|ation|ing)",
+      "livestock",
+      "aquaculture",
+      "agronom(?:y|ic|ics)",
+      "veterinary",
+      "harvesting",
+      "plant pathology",
+      "wheat",
+      "maize",
+      "soybeans?",
+      "pastures?",
+      "greenhouses?",
+      "poultry",
+      "swine",
+      "dairy",
+      "rice (?:cultivation|production|yield|plants?|fields?)"
+    ],
+    "context_zh_terms": [
+      "土壤",
+      "农业",
+      "农民",
+      "种子",
+      "收获",
+      "产量",
+      "公顷",
+      "粮食",
+      "蔬菜",
+      "果树",
+      "田间",
+      "草地",
+      "畜禽",
+      "耕地"
+    ],
+    "context_en_patterns": [
+      "soil",
+      "agricultur(?:e|al)",
+      "farms?",
+      "farming",
+      "farmers?",
+      "seeds?",
+      "harvest",
+      "cattle",
+      "sheep",
+      "fish",
+      "rice",
+      "barley",
+      "horticulture"
+    ]
+  },
+  "evaluation_policy": {
+    "version": "local-evaluation-actions-v1",
+    "required_source_purposes": [
+      "download",
+      "index"
+    ],
+    "required_review": "expert_verified",
+    "approval_status": "pending",
+    "r4_legacy_missing_fields_stay_pending": true
+  },
+  "training_view": {
+    "framework": "trl",
+    "framework_version": "0.23.1",
+    "template_version": "raed-evidence-messages-v1",
+    "loss_policy": "assistant_only",
+    "max_input_chars": 16000,
+    "tokenizer_revision": null
+  },
+  "network": {
+    "enabled": false,
+    "teacher_calls": false,
+    "external_embeddings": false,
+    "new_downloads": false
+  },
+  "protocols": {
+    "retrieval": "retrieval-eval-v1",
+    "r4": "r4-evalset-v1",
+    "changes_require_adr_and_new_version": true
+  },
+  "outputs": {
+    "interim_root": "data/interim/full-unification",
+    "processed_root": "data/processed/full-unification",
+    "quarantine_root": "data/quarantine/full-unification",
+    "reviewed_report_root": "docs/research/full-unification",
+    "run_id_required": true,
+    "unapproved_canonical_content_stays_in_quarantine": true,
+    "export_empty_accepted_sets_with_block_reasons": true,
+    "bulk_data_not_in_git": true
+  },
+  "acceptance": {
+    "qualified_unique_index_chunks_min": 1000000,
+    "accepted_grounded_distillation_samples_min": 20000,
+    "grounding_rate_min": 0.9,
+    "independent_evaluation_items_min": 500,
+    "hallucination_dimensions_min": 4,
+    "pesticide_safety_subset_min": 100,
+    "counts_do_not_prove_retrieval_or_model_metrics": true
+  }
+}

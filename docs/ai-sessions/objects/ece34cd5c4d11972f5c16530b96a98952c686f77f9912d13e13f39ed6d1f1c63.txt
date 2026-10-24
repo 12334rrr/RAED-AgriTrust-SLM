@@ -1,0 +1,54 @@
+{
+  "client_date": "2026-10-24",
+  "scope": "Reuse prior dated rights evidence; no new grants; article licensing remains separate from metadata.",
+  "sources": [
+    {
+      "source_id": "disc-c0855df92c00120a",
+      "canonical_url": "https://nynct.xinjiang.gov.cn/",
+      "publisher": "新疆维吾尔自治区农业农村厅",
+      "status": "rights_review",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "reviewed_at": "2026-10-10",
+      "permission_evidence_ref": "data/interim/auto-release/auto-release-20261010-01/rights-audit/G08b-prov.v2.json",
+      "license_version_conflict": null,
+      "review_mode": "auto_verified",
+      "human_review_performed": false
+    },
+    {
+      "source_id": "disc-415063f52fe9b496",
+      "canonical_url": "https://agris.fao.org/agris_ods/",
+      "publisher": "FAO AGRIS",
+      "status": "approved",
+      "rights": {
+        "download": "yes",
+        "index": "yes",
+        "train": "yes",
+        "distill": "yes",
+        "redistribute": "yes",
+        "external_teacher": "yes"
+      },
+      "reviewed_at": "2026-10-10",
+      "permission_evidence_ref": "data/interim/auto-release/auto-release-20261010-01/rights-audit/G01-agris.v2.json",
+      "license_version_conflict": "AGRIS FAQ page text says CC BY 3.0 IGO while ODS catalog XML, all 1242 local subset file headers (dc:license=CC-BY-4.0) and the use_policy page say CC-BY-4.0; both are attribution-family with identical purpose permissions; version unresolved.",
+      "review_mode": "auto_verified",
+      "human_review_performed": false
+    }
+  ],
+  "blockers": [
+    "Chinese purposes unknown",
+    "no complete pesticide label",
+    "no qualified incremental knowledge yield",
+    "48GB resource not demonstrated"
+  ],
+  "agris_expected": 1242,
+  "agris_present": 88,
+  "agris_missing": 1154,
+  "missing_list_local": "data/interim/implementation-20261024-01/_agris-missing-after.json"
+}

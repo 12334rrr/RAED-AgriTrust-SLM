@@ -127,8 +127,12 @@ class Snapshot:
         # Preserve its frozen source metadata and count each physical file once.
         primary_paths = {e["path"] for e in self.input_manifest.get("files", [])
                          if e.get("role") == "primary"}
+        registration_labels = {e["entry"]["path"]: e["entry"].get("dataset")
+                               for e in self.raw_extensions["accepted"]}
         self.input_manifest = {**self.input_manifest,
-                               "files": list(self.input_manifest.get("files", []))
+                               "files": [{**entry, **({"registration_dataset": registration_labels[entry["path"]]}
+                                                     if entry["path"] in registration_labels else {})}
+                                         for entry in self.input_manifest.get("files", [])]
                                         + [e["entry"] for e in self.raw_extensions["accepted"]
                                            if e["entry"]["path"] not in primary_paths]}
         from .raw import RawReader

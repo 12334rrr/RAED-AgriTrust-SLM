@@ -1,0 +1,58 @@
+# RAED-AgriTrust-SLM
+
+农业可信咨询研究系统：数据获取与清洗、来源及用途审核、证据 QA、检索评测和本地数据看板。
+
+当前已实现数据处理和自动发布闭环；学生模型训练、专家审核和课题验收尚未完成。
+
+## 快速运行
+
+Python 3.11–3.13；本机已配置的环境为 `raed-agritrust-migration`。
+
+```bash
+# 新电脑首次创建环境；本机已有环境时跳过这一行
+conda env create -f infra/environments/macos-reproduction-minimal.yml
+conda activate raed-agritrust-migration
+bash scripts/start_data_dashboard.sh
+```
+
+打开 [本地看板](http://127.0.0.1:8765)。启动脚本默认读取 `rebuild-20261020-01-full`；可用 `--run-id RUN_ID --port 8766` 切换。Windows 启动方式见[看板指南](docs/data/dashboard.zh-CN.md)。
+
+```bash
+# 消费本机已完成的自动发布数据
+PYTHONPATH=src python -m raed_agritrust.cli auto-release-query --run-id rebuild-20261020-01-release --query '水稻稻瘟病的症状' --top-k 5
+
+# 验证代码和会话证据
+PYTHONPATH=src python -m unittest discover -s tests -v
+PYTHONPATH=src python -m raed_agritrust.cli verify-all --root .
+```
+
+Git 保存代码、配置、来源台账和报告。真实数据、索引、迁移包、密钥、`.env` 及原始申请材料保留在本地；单独克隆仓库后，需要按[迁移指南](docs/data/compact-reproduction.zh-CN.md)恢复材料，才能加载这些运行。测试使用合成工程夹具。
+
+## 当前数据版本
+
+2026-10-20 本机复现：1,106,393 条输入、1,103,392 条规范记录、271,094 个候选片段。自动协议 v2 发布 254,241 个检索片段、179,078 条普通 QA、1,249 条证据 QA。AGRIS 计划尚缺 1,155 个文件；自动审核结果不等于专家验证或课题验收。
+
+详见[复现报告](docs/research/2026-10-20-macos-reproduction.md)与[项目整合记录](docs/research/2026-10-20-project-consolidation.md)。旧电脑的 534 万输入保留为历史运行记录。
+
+2026-10-24 获取/整改试点：恢复1份AGRIS文件（2条纯题录），本地100份新疆网页经正文提取复测形成75个隔离候选；新增正式知识、蒸馏及评测均为0。见[实测报告与运行入口](docs/research/implementation-20261024-01/acquisition-report.md)和[R/A需求矩阵](docs/research/implementation-20261024-01/requirements-progress.md)。该选择批次不替代上面的全库计数。
+
+## 项目结构
+
+```text
+src/raed_agritrust/   系统实现：数据管线、检索、审核、发布、看板
+tests/               自动化测试
+configs/             管线配置与复现配置
+scripts/             启动、获取、审计等工具
+data/                数据、夹具与来源台账
+docs/                系统文档、研究报告、协议与开发记录
+infra/               环境和部署配置
+experiments/         实验记录
+prompts/             研究与执行提示词
+outputs/             本地运行产物、日志和迁移备份
+.github/             CI、贡献指南与安全说明
+.claude/             Claude 项目规则
+```
+
+文档统一从[文档中心](docs/README.md)查阅；完整命令及历史说明见[详细参考](docs/guides/project-reference.md)。
+
+[贡献指南](.github/CONTRIBUTING.md) · [安全说明](.github/SECURITY.md) · [权利与第三方声明](docs/compliance/NOTICE.md)

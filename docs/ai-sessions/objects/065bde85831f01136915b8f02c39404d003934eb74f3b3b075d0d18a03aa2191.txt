@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "notice": "Existing source records only; no rights upgraded by this import.",
+  "records": [
+    {
+      "source_id": "disc-c0855df92c00120a",
+      "status": "quarantine",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "publisher": "新疆维吾尔自治区农业农村厅",
+      "title": "新疆维吾尔自治区农业农村厅门户网站",
+      "canonical_url": "https://nynct.xinjiang.gov.cn/",
+      "retrieved_at": "2026-10-06",
+      "document_type": "listing_page",
+      "authority_level": "official",
+      "crop": null,
+      "region": "中国",
+      "contains_personal_data": false,
+      "retention_rule": null,
+      "permission_evidence_ref": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_due_at": null,
+      "rejection_reason": null,
+      "notes": "第三轮修正域名（种业商务网官方链接目录核验），政府公开信息站内抓取。",
+      "rights_concern": "政府公开信息；采集仅access快照",
+      "discovered_on": "2026-10-06"
+    },
+    {
+      "source_id": "disc-415063f52fe9b496",
+      "status": "quarantine",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "yes",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "publisher": "FAO AGRIS",
+      "title": "AGRIS Open Data Set (ODS) 全量子集（1242 文件）",
+      "canonical_url": "https://agris.fao.org/agris_ods/",
+      "retrieved_at": "2026-10-07",
+      "document_type": "other",
+      "authority_level": "official",
+      "crop": null,
+      "region": "国际",
+      "contains_personal_data": false,
+      "retention_rule": null,
+      "permission_evidence_ref": "data/raw/external/agris_ods/AGRIS.ODS.AB0.xml 内声明 CC-BY-4.0 + https://agris.fao.org/ods/AGRIS.ODS.xml",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_due_at": null,
+      "rejection_reason": null,
+      "notes": "AGRIS ODS 文件自声明 CC-BY-4.0（2026-09-20 更新版），元数据可自由复用；仅用作知识库与检索评测，不声称官方背书。",
+      "rights_concern": "元数据级别开放，第三方全文链接不在复用范围内",
+      "discovered_on": "2026-10-07"
+    }
+  ]
+}

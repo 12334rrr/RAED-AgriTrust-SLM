@@ -87,6 +87,39 @@ def classify(path: Path, root: Path, cfg: dict) -> dict:
 
 
 def discover(root: Path, cfg: dict):
+    root = root.resolve()
+    selected = cfg["inputs"].get("selected_paths")
+    if selected is not None:
+        # A batch binds exact raw files, never a glob or an implicit full scan.
+        if (not isinstance(selected, list) or not selected or
+                not all(isinstance(rel, str) for rel in selected) or len(set(selected)) != len(selected)):
+            raise ValueError("selected_paths must be a nonempty unique list")
+        for rel in sorted(selected):
+            path = root / rel
+            if (not isinstance(rel, str) or "\\" in rel or
+                    not rel.startswith("data/raw/") or ".." in Path(rel).parts or
+                    Path(rel).as_posix() != rel or any(p.is_symlink() for p in (path, *path.parents)) or
+                    not path.resolve().is_relative_to((root / "data/raw").resolve()) or
+                    not path.is_file()):
+                raise ValueError("selected input must be an existing regular data/raw file: " + str(rel))
+            entry = classify(path, root, cfg)
+            if entry["role"] != "primary":
+                raise ValueError("selected input has no verified adapter: " + rel)
+            yield path, entry
+        # Only configured logs and ledgers belong to a scoped batch's binding.
+        for role, key in (("provenance_log", "provenance_logs"), ("source_ledger", "source_ledgers")):
+            refs = cfg["inputs"].get(key, [])
+            if not isinstance(refs, list) or not all(isinstance(rel, str) for rel in refs):
+                raise ValueError("batch support paths must be a list of strings")
+            prefix = "data/manifests/" if role == "source_ledger" else "data/interim/"
+            for rel in sorted(set(refs)):
+                path = root / rel
+                if (not rel.startswith(prefix) or "\\" in rel or ".." in Path(rel).parts or
+                        Path(rel).as_posix() != rel or not path.resolve().is_relative_to(root.resolve()) or
+                        any(p.is_symlink() for p in (path, *path.parents)) or not path.is_file()):
+                    raise ValueError("invalid batch support file: " + str(rel))
+                yield path, {"path": rel, "role": role}
+        return
     files = [p for p in (root / "data/raw").rglob("*") if p.is_file() and ".git" not in p.parts]
     extras = [root / cfg["inputs"]["benchmark_qa_pool"]]
     extras += list((root / "data/interim").glob("*.json*"))

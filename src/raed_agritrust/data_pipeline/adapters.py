@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -190,12 +191,62 @@ def benchmark_content(row: dict, dataset: str) -> tuple[dict, dict, str, str]:
     return content, meta, "qa", "问：" + q + "\n答：" + raw_gold
 
 
-def html_content(path: Path, url: str | None, fetched_at: str | None):
+class _XinjiangArticle(HTMLParser):
+    """Exact CMS container with offsets into the untouched HTML snapshot."""
+    def __init__(self, raw):
+        super().__init__(convert_charrefs=False)
+        self.offsets, self.depth, self.spans, self.meta = [0], 0, [], {}
+        self.offsets.extend(m.end() for m in re.finditer("\n", raw))
+        self.raw = raw
+
+    def _absolute_offset(self):
+        line, column = self.getpos()
+        return self.offsets[line - 1] + column
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta" and (attrs.get("name") or "").lower() in ("articletitle", "pubdate", "contentsource"):
+            self.meta[attrs["name"].lower()] = attrs.get("content")
+        if tag == "div":
+            if self.depth:
+                self.depth += 1
+            elif "detail-content" in (attrs.get("class") or "").split():
+                self.depth = 1
+                self.start = self._absolute_offset() + len(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.depth:
+            self.depth -= 1
+            if not self.depth:
+                self.spans.append((self.start, self._absolute_offset()))
+
+    def article(self):
+        self.feed(self.raw)
+        self.close()
+        if self.depth or len(self.spans) != 1:
+            raise ValueError("xinjiang_article_container_missing_ambiguous_or_unclosed")
+        start, end = self.spans[0]
+        return self.raw[start:end], {"parser_profile": "xinjiang-gov-article-v1",
+                                    "html_body_span": {"start": start, "end": end,
+                                                       "coordinate_system": "original_html_unicode_characters"},
+                                    "published_at": self.meta.get("pubdate"),
+                                    "publisher": self.meta.get("contentsource"),
+                                    "article_title": self.meta.get("articletitle")}
+
+
+def html_content(path: Path, url: str | None, fetched_at: str | None, *, profile=None):
     raw_bytes = path.read_bytes()
     # Crawl snapshots are UTF-8; a non-UTF8 document needs an explicit decoder.
     raw = raw_bytes.decode("utf-8")
-    doc = extract_blocks(raw, doc_id=text_hash(raw), source_url=url or "unresolved-local-snapshot",
-                         fetched_at=fetched_at or "unknown", min_chars=1)
+    extra, body = {}, raw
+    if profile is not None:
+        if profile != "xinjiang-gov-article-v1":
+            raise ValueError("unsupported_html_parser_profile")
+        body, extra = _XinjiangArticle(raw).article()
+    doc = extract_blocks(body, doc_id=text_hash(raw), source_url=url or "unresolved-local-snapshot",
+                         fetched_at=fetched_at or "unknown", min_chars=1, skip_chrome=profile is None)
+    if profile:
+        doc.title = extra.get("article_title") or doc.title
     blocks, offset = [], 0
     for b in doc.blocks:
         t = normalize(b.text)
@@ -207,7 +258,7 @@ def html_content(path: Path, url: str | None, fetched_at: str | None):
     text = "\n".join(normalize(b.text) for b in doc.blocks if normalize(b.text))
     content = {"title": doc.title, "text": text, "question": "", "answer": "",
                "options": {}, "correct_options": []}
-    meta = {"canonical_url": url, "fetched_at": fetched_at, "publisher": None,
+    meta = {"canonical_url": url, "fetched_at": fetched_at, "publisher": None, **extra,
             "blocks": blocks, "trace_status": "traceable" if url else "trace_pending",
             "evidence_class": "unreviewed_web_document"}
     return content, meta, "document", raw

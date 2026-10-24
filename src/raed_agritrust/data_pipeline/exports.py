@@ -96,7 +96,7 @@ def validate_stage(root, cfg, manifest, store, locations):
     input_counts = dict(store.db.execute("SELECT state,count(*) FROM links GROUP BY state"))
     primary_total = sum(e.get("parsed_records", 0) for e in manifest["files"] if e["role"] == "primary")
     actual_total = sum(input_counts.values())
-    if store.get("scope") == "all_existing_primary_inputs" and actual_total != primary_total:
+    if store.get("scope") in ("all_existing_primary_inputs", "selected_primary_inputs") and actual_total != primary_total:
         raise ValueError(f"input conservation failed {actual_total} != {primary_total}")
     if store.db.execute("SELECT count(*) FROM records").fetchone()[0] != counts["validated_records"]:
         raise ValueError("record uniqueness/conservation mismatch")
@@ -184,14 +184,16 @@ def r4_candidates(root, writer, store=None):
             "reannotation_status": "pending_content_review_no_mechanical_label_mapping"}
 
 
-def loader_checks(root, locations):
+def loader_checks(root, locations, *, include_legacy=True):
     p = locations["processed"]
     checks = {}
-    for name, consumer in (
+    consumers = [
         ("retrieval-eval-v1", lambda: load_dataset(p / "retrieval/retrieval-corpus.jsonl", p / "retrieval/retrieval-queries.jsonl", p / "retrieval/retrieval-qrels.jsonl", manifest_path=p / "retrieval/manifest.json")),
         ("r4-evalset-v1", lambda: load_evalset(p / "evaluation/r4_frozen.jsonl", manifest_path=p / "evaluation/manifest.json")),
-        ("legacy-r4-v1", lambda: load_evalset(root / "data/eval/evaluation_set.jsonl")),
-    ):
+    ]
+    if include_legacy:
+        consumers.append(("legacy-r4-v1", lambda: load_evalset(root / "data/eval/evaluation_set.jsonl")))
+    for name, consumer in consumers:
         try:
             consumer()
             checks[name] = {"passed": True}
@@ -329,8 +331,13 @@ def export_stage(root, cfg, manifest, store, locations):
         writers["groups"].write({"left": left, "right": right, "kind": kind, "score": score, "action": "group_only_preserve_variants"})
     for family, group, split, benchmark in store.db.execute("SELECT * FROM split_groups ORDER BY family"):
         writers["splits"].write({"source_family": family, "split_group_id": group, "split": split, "benchmark_group": bool(benchmark)})
-    mapping = legacy_id_mapping(root, store, writers["mapping"])
-    r4 = r4_candidates(root, writers["r4"], store)
+    if cfg["inputs"].get("selected_paths") is not None:
+        mapping = {"status": "skipped_outside_selected_batch"}
+        r4 = {"status": "skipped_outside_selected_batch", "formal_r4": 0,
+              "legacy_rows": 0, "unique_pending_questions": 0}
+    else:
+        mapping = legacy_id_mapping(root, store, writers["mapping"])
+        r4 = r4_candidates(root, writers["r4"], store)
     files = {}
     for key, writer in writers.items():
         info = writer.close()
@@ -342,7 +349,7 @@ def export_stage(root, cfg, manifest, store, locations):
         ("training/framework_views/manifest.json", {**cfg["training_view"], "rows": counts["formal_ordinary_qa_train"], "status": "empty_no_accepted_training_samples" if not counts["formal_ordinary_qa_train"] else "ordinary_qa_view", "token_length_distribution": "not_measured_no_pinned_tokenizer", "silent_truncation": False}),
     ):
         atomic_json(locations["processed"] / name, payload)
-    counts.update({"formal_index_chunks": counts["formal_index_chunks"], "formal_ordinary_qa_train": counts["formal_ordinary_qa_train"],
+    counts.update({"candidate_unique_chunks": 0, "formal_index_chunks": 0, "formal_ordinary_qa_train": 0,
                    "formal_r3_samples": 0, "formal_r4_items": 0, "teacher_calls": 0, "expert_verified": 0})
     summary = {"pipeline_version": PIPELINE_VERSION, "scope": store.get("scope"), "counts": dict(counts),
         "distributions": {k:dict(v) for k,v in distributions.items()},
@@ -364,7 +371,7 @@ def export_stage(root, cfg, manifest, store, locations):
                         "translations_and_semantic_paraphrases_not_certified", "rights_status_not_modified",
                         "no_external_teacher_embedding_new_collection_gpu_or_training", "no_pinned_tokenizer_character_units_only",
                         "formal_empty_sets_are_blocks_not_successful_research_evaluations"]}
-    summary["consumer_checks"] = loader_checks(root, locations)
+    summary["consumer_checks"] = loader_checks(root, locations, include_legacy=cfg["inputs"].get("selected_paths") is None)
     from .training import validate_messages_file
     summary["consumer_checks"]["training-messages"] = validate_messages_file(locations["processed"] / "training/framework_views/messages.jsonl")
     store.set("summary", summary)
@@ -382,6 +389,9 @@ def report_stage(root, cfg, manifest, store, locations):
     if not store.get("export_done"):
         raise ValueError("export incomplete")
     summary = store.get("summary")
+    r4_note = ("本批仅处理 selected_paths；未迁入旧 KB 映射或旧评测题，不把其数量算作本批新增。"
+               if cfg["inputs"].get("selected_paths") is not None else
+               f"旧评测 {summary['r4_migration']['legacy_rows']} 行合并为 {summary['r4_migration']['unique_pending_questions']} 个待审问题。标签、独立上下文、证据、可答性、农药 case 与专家签认没有凭空补齐；r4_candidates 明确不满足冻结契约。")
     report = ["# 全量统一数据处理实测报告", "", f"客户端日期：{cfg['execution']['client_date']}（Asia/Shanghai）。范围：`{store.get('scope')}`。", "",
               "正式 index、普通 QA 训练、R3、R4 的合格数量均为 0；候选内容不计作课题验收。来源台账保持原状态，教师调用为 0。", "",
               "| 来源 | 原始输入行 | 解析成功 | 候选记录 | 待审 | 拒绝 | 题录 | 去重后记录 | 唯一候选 chunk |",
@@ -392,7 +402,7 @@ def report_stage(root, cfg, manifest, store, locations):
     report += ["", "输入行终态与去重后规范记录是不同统计单位。重复输入及内容重复的互斥终态见 reviewed-summary.json；多用途阻断原因可重叠，不相加作总量。",
                "", f"生成尝试 {store.get('chunk_attempts')}；最终正文精确不同候选 chunk {summary['counts']['candidate_unique_chunks']}。",
                "", "原始 XML 使用命名空间实际解析计数；网页按全部快照文件盘点，不局限 .html/.htm。原始 QA 保留完整选项键和正确集合。AgriEval 使用真实 GitHub 来源，修复旧池将其指向 CROP 的 source_id。",
-               "", f"旧评测 {summary['r4_migration']['legacy_rows']} 行合并为 {summary['r4_migration']['unique_pending_questions']} 个待审问题。标签、独立上下文、证据、可答性、农药 case 与专家签认没有凭空补齐；r4_candidates 明确不满足冻结契约。",
+               "", r4_note,
                "", "已实际调用两个冻结 loader。正式空出口分别返回“语料为空”和“评测集为空”，保留原 guard 和原始失败信息。没有据此输出 Hit@5、接地率或模型收益。",
                "", "精确去重覆盖全部规范源记录和最终候选 chunk；near 方法使用全局磁盘候选索引并做相似度复核，只聚类不删除差异内容。召回率、跨语种翻译与语义改写覆盖未验证，候选上限及溢出数已披露。",
                "", "按来源、终态、语种和风险输出确定性分层复核包，逐项附 k/N 抽样概率；无人复核，误删/误留与专家一致率均为 not_measured。",
@@ -408,7 +418,7 @@ def report_stage(root, cfg, manifest, store, locations):
                             f"& 'G:/Languages/Anaconda/Anaconda/python.exe' -m raed_agritrust.cli data-unify --config configs/data-full-unification.json --run-id NEW_RUN_ID", "```",
                             "", "采用新 run_id，禁止覆盖已完成快照。中断后同输入、配置、代码及运行时使用 --resume；SQLite 事务恢复提交位置、全部 exact/near/source/group 状态。",
                             "", "意外终止留下 RUNNING.lock 时，核对其 PID 已退出后才删除该单一锁文件，再 --resume；其他数据不删。已完成快照禁止修改。",
-                            "", "旧 KB/评测及首批文件完整保留；新出口只有通过用途闸门者，当前为空。COMPLETED 只属于无 --limit/--sample-manifest 的全量 run。"]),
+                            "", "旧 KB/评测及首批文件完整保留。COMPLETED 表示无 --limit/--sample-manifest 的声明输入全部处理完毕；selected_primary_inputs 仅覆盖配置 selected_paths，不代表全库完成或科研验收。"]),
     ):
         dest = locations["report"] / file
         dest.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
@@ -439,7 +449,7 @@ def finalize_run(root, locations, invocation):
                         last_invocation=invocation, state_bytes=state.stat().st_size,
                         invocation_log_sha256=file_hash(locations["interim"] / "invocations.jsonl"))
     atomic_json(run_path, run_manifest)
-    marker = "COMPLETED" if dataset["scope"] == "all_existing_primary_inputs" else "CALIBRATION_COMPLETED"
+    marker = "COMPLETED" if dataset["scope"] in ("all_existing_primary_inputs", "selected_primary_inputs") else "CALIBRATION_COMPLETED"
     atomic_json(locations["processed"] / marker, {"dataset_manifest_sha256": run_manifest["dataset_manifest_sha256"],
                                                "run_manifest_sha256": file_hash(run_path), "scope": dataset["scope"]})
 

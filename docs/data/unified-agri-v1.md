@@ -39,3 +39,11 @@ SQLite 全局 exact、alias、near 候选索引、联通组、来源映射、输
 R4 缺失的 context、labels、可答性、专家及独立证据保持 pending/null；候选包明确不符合冻结 loader，不能伪造“现实无答案”。旧 500 行只合并重复问题；补题和维度重标等待实际证据及专家。两个 v1 协议和 guard 保留原状。
 
 可分享代码、Schema、聚合报告与哈希进私有 Git；原文、候选、SQLite、分片、大数据与逐行复核包仅在 Git 忽略的受控目录。当前存储是本机权限边界，尚无自动跨设备备份。
+
+## 显式小批输入与站点正文规则（2026-10-24增补）
+
+`inputs.selected_paths`可声明非空、唯一的`data/raw/`文件列表；同时用`source_ledgers`指定`data/manifests/`来源文件、`provenance_logs`指定`data/interim/`日志。该模式不自动扫描全库或迁入旧KB映射/评测题，scope为`selected_primary_inputs`。完成标记只证明声明输入全部处理，输入守恒/哈希/拆分/用途检查不变。`--limit`或`--sample-manifest`仍只产生校准标记。旧配置不含此字段时继续原有发现行为。
+
+`inputs.html_profiles`按已经由原件哈希绑定的canonical URL主机选择显式解析规则。当前`nynct.xinjiang.gov.cn: xinjiang-gov-article-v1`只读唯一闭合的`div.detail-content`，保存原HTML Unicode半开范围、ArticleTitle、PubDate和ContentSource；没有正文容器时失败，不回退导航全文。完整原件及source_hash不变；规范正文变化产生新record/chunk版本，旧引用与完成快照保留。该规则未证明正文中的农业事实、适用条件或使用权。
+
+看板登记改为`python scripts/build_dashboard_raw_extensions.py --batch BATCH.json [--dry-run]`。batch含`files`列表，每条声明path/dataset/adapter/source_id/parsed_records；隔离与仅元数据应在dataset名称标明。脚本冻结实际字节数、mtime与SHA，幂等追加，旧冻结漂移即拒绝；缺文件明确报告。登记不授予用途权利，也不自动解析CropDP或重写已冻结原件。
