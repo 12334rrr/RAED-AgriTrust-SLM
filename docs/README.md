@@ -7,6 +7,7 @@
 | 项目运行 | [项目首页](../README.md)、[完整命令与历史参考](guides/project-reference.md) |
 | 课题与架构 | [需求及验收](requirements.md)、[架构与研究路线](architecture.md) |
 | 全项目实施提示词 | [按申请书推进数据获取、研究实现与完整验收](../prompts/PROJECT_COMPLETION_AND_DATA_ACQUISITION.zh-CN.md)、[编制依据与差异核对](research/2026-10-24-project-completion-prompt-basis.md) |
+| 全球农业数据专项提示词 | [广泛扩源、百科/国际库获取与统一处理](../prompts/GLOBAL_AGRICULTURAL_DATA_ACQUISITION_AND_UNIFICATION.zh-CN.md)、[当前缺口与官方入口核查](research/2026-10-24-global-data-prompt-basis.md) |
 | 差距与优化 | [课题对齐、2026 指南补充要求与优化建议](research/2026-10-20-topic-alignment-and-optimization.md) |
 | 本机数据版本 | [macOS 复现报告](research/2026-10-20-macos-reproduction.md)、[项目整合](research/2026-10-20-project-consolidation.md) |
 | 获取与正文整改试点 | [2026-10-24实测与复现](research/implementation-20261024-01/acquisition-report.md)、[R/A需求进度](research/implementation-20261024-01/requirements-progress.md) |
