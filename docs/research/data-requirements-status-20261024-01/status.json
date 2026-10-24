@@ -1,0 +1,132 @@
+{
+  "checked_at_utc": "2026-10-24T14:51:15.531302+00:00",
+  "timezone": "Asia/Shanghai",
+  "baseline_git": "5da90b6",
+  "answer": "not_satisfied",
+  "requirements_ref": "docs/requirements.md",
+  "stable_audit_ref": "docs/research/2026-10-20-full-unification-completion-audit.json",
+  "stable_automatic_release": {
+    "run_id": "rebuild-20261020-01-release",
+    "status": "ready",
+    "counts": {
+      "automatic_evaluation": 500,
+      "evidence_training": 1249,
+      "knowledge_corpus": 254241,
+      "messages_view": 180327,
+      "ordinary_training": 179078,
+      "retrieval_corpus": 254241,
+      "retrieval_index": 254241,
+      "teacher_distillation": 0
+    },
+    "limitations": [
+      "自动权利查证（auto_verified）不是法律意见，也未经过人工或专家确认（human_review_performed=false）",
+      "普通QA为规则核验（格式/条件/安全/去重/拆分/权利），事实正确性未逐条机器验证（uncalibrated）",
+      "教师蒸馏支路因门禁关闭而 skipped；R3 保持 0，不计入任何达标口径",
+      "评测为自动契约（automatic-eval-v2）；500题为自动处理，非专家金标；受控扰动为派生诊断数据",
+      "检索指标为自动测量（自动query/qrels），不构成 R2 验收结果",
+      "近重复仅复用基线精确组与已测近邻组，全局语义召回未测量"
+    ]
+  },
+  "new_completed_normalization": {
+    "run_id": "global-pmc-20261024-01-normalized",
+    "counts": {
+      "benchmark_or_eval_records": 0,
+      "candidate_unique_chunks": 24806,
+      "canonical_unique_records": 631,
+      "expert_verified": 0,
+      "formal_index_chunks": 0,
+      "formal_ordinary_qa_train": 0,
+      "formal_r3_samples": 0,
+      "formal_r4_items": 0,
+      "teacher_calls": 0
+    },
+    "summary_sha256": "6af47f1b711693350cdc151397f9efc1f1d77efca45a7190601a67ff0ad42c9a",
+    "verify_only": {
+      "passed": true,
+      "verified_output_files": 26,
+      "scope": "selected_primary_inputs"
+    }
+  },
+  "completed_additional_index_releases": [
+    {
+      "path": "data/manifests/global-pmc-20261024-01-index/consumption.json",
+      "sha256": "b434449cca6b7d8b2fadb1d3d0b2b07a0faa790217db255d3f9f4aa12b9144b4",
+      "at": "2026-10-24T14:50:08+00:00",
+      "output_id": "global-pmc-20261024-01-index",
+      "status": "partial_ready",
+      "index_eligible_chunks": 24527,
+      "index_quarantined_chunks": 279,
+      "indexed_id_coverage": 1.0,
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0
+    },
+    {
+      "path": "data/manifests/global-wave01-20261024-index/consumption.json",
+      "sha256": "2ebb485277ec92ff7483d013504d1d64751abc7d912ecd94a76acd717afb24f7",
+      "at": "2026-10-24T13:55:10+00:00",
+      "output_id": "global-wave01-20261024-index",
+      "status": "partial_ready",
+      "index_eligible_chunks": 111,
+      "index_quarantined_chunks": 36445,
+      "indexed_id_coverage": 1.0,
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0
+    }
+  ],
+  "acquisition_queues": [
+    {
+      "run_id": "global-wikimedia-20261024-01",
+      "status": "acquiring",
+      "at": "2026-10-24T14:46:58+00:00",
+      "verified_objects": 5,
+      "verified_bytes": 9140234802
+    },
+    {
+      "run_id": "global-agris-20261024-01",
+      "status": "acquiring",
+      "at": "2026-10-24T14:51:14+00:00",
+      "verified_objects": 477,
+      "verified_bytes": 3852813797
+    },
+    {
+      "run_id": "global-pmc-20261024-01-fulltext",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T14:46:11+00:00",
+      "verified_objects": 631,
+      "verified_bytes": 105996059
+    }
+  ],
+  "acceptance": {
+    "R1": {
+      "required_unique_qualified_chunks": 1000000,
+      "status": "not_met",
+      "frozen_v1_formal_count": 0,
+      "automatic_and_candidate_counts_are_separate": true
+    },
+    "R2": {
+      "required_independent_Hit_at_5": 0.85,
+      "status": "not_demonstrated"
+    },
+    "R3": {
+      "required_samples": 20000,
+      "required_grounding_rate": 0.9,
+      "formal_distillation_samples": 0,
+      "status": "not_met"
+    },
+    "R4": {
+      "required_items": 500,
+      "required_dimensions": 4,
+      "required_pesticide_subset": 100,
+      "formal_independent_expert_items": 0,
+      "automatic_development_items": 500,
+      "status": "not_met"
+    },
+    "trained_student": "not_demonstrated",
+    "single_48GB_GPU": "not_measured"
+  },
+  "scope_note": "Read-only acceptance reconciliation, not a full all-source re-audit. Completed runs are not added together as independent knowledge.",
+  "automatic_index_count_sum_upper_bound": 278879,
+  "automatic_index_count_note": "Arithmetic upper bound across completed release counts, not a newly frozen global unique/qualified R1 count or acceptance progress percentage."
+}
