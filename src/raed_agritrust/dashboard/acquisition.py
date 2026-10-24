@@ -24,7 +24,9 @@ def status(root: Path):
         objects=payload.get('objects',[])
         runs.append({**{k:v for k,v in payload.items() if k in
             ('status','at','run_id','verified_objects','verified_bytes','requests','transferred_bytes','cost','teacher_calls',
-             'index_eligible_chunks','index_quarantined_chunks','indexed_id_coverage','formal_R1','formal_R3','formal_R4')},
+             'index_eligible_chunks','index_quarantined_chunks','indexed_id_coverage','formal_R1','formal_R3','formal_R4',
+             'expected_datasets','normalized_datasets','observation_rows','total_table_rows','triples','label_rows',
+             'distinct_concepts_with_labels','scope','usage_status','catalog_count_mismatch_datasets','count_notice')},
              'name':spec['name'],'expected_objects':len(objects) if objects else None,
              'object_states':dict(Counter(o['state'] for o in objects)),
              'failures':[{'id':o['id'],'state':o['state'],'reason':o['error'],'next_retry_at':o.get('next_retry')}

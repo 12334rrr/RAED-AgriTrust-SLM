@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 import urllib.parse
+import sqlite3
+import time
 from copy import deepcopy
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -39,7 +41,7 @@ def frozen(path,payload):
         atomic_json(path,payload)
 
 
-def run(root,search_path,prefix,directory):
+def run(root,search_path,prefix,directory,versions_path=None):
     data=json.loads(search_path.read_text())['esearchresult']
     ids=data['idlist']
     if len(ids)!=len(set(ids)) or not all(re.fullmatch(r'\d+',s) for s in ids):
@@ -52,9 +54,36 @@ def run(root,search_path,prefix,directory):
         path=f'data/raw/external/pmc/{prefix}/metadata/PMC{pid}.1.json',expected_bytes=None,
         expected_sha256=None,max_bytes=2**20,format='json',dataset='PMC元数据[非知识正文]',rights=rights,
         version_selection='version 1 probed; missing versions require S3 prefix enumeration, not assumed absent article') for pid in ids]
+    if versions_path:
+        versions=json.loads(versions_path.read_text())['selected_versions']
+        version_sha256=file_hash(versions_path)
+        for pid,obj in zip(ids,objects):
+            selected=versions.get(pid)
+            if selected:
+                key=selected['metadata_key'];name=Path(key).name
+                if not re.fullmatch(r'PMC'+re.escape(pid)+r'\.\d+\.json',name):raise ValueError('version selection ID mismatch')
+                obj.update(object_id=name[:-5]+'.metadata',url='https://pmc-oa-opendata.s3.amazonaws.com/'+key,
+                           path=f'data/raw/external/pmc/{prefix}/metadata/{name}',expected_md5=selected['metadata_md5'],
+                           version_selection='highest version in frozen daily inventory',version_inventory_sha256=version_sha256)
+    def execute(plan):
+        result=Queue(root,plan).run()
+        # New inventory-selected waves finish their retryable queue before
+        # freezing normalization inputs. Legacy completed plans stay unchanged.
+        if not versions_path:return result
+        deadline=time.time()+24*3600
+        while result['status']!='snapshot_complete' and time.time()<deadline:
+            queue_path=root/'data/interim'/plan['run_id']/'_queue.sqlite'
+            with sqlite3.connect(queue_path) as db:
+                row=db.execute("SELECT MIN(MAX(o.next_retry,s.next_retry)) FROM object o JOIN source s ON o.source_id=s.id WHERE o.state IN ('queued','retry_wait') AND o.attempts<? AND s.blocked=0",(plan['max_attempts'],)).fetchone()
+            if (row[0] is None or result['requests']>=plan['max_requests']
+                    or result['transferred_bytes']>=plan['max_transfer_bytes']):return result
+            print(json.dumps(dict(phase='source_cooldown_or_retry',run_id=plan['run_id'],next_retry_at=row[0],at=now())),flush=True)
+            time.sleep(min(30,max(1,row[0]-time.time())))
+            result=Queue(root,plan).run()
+        return result
     plan=base_plan(prefix+'-metadata',sid,objects)
     frozen(directory/'pmc-metadata.json',plan)
-    result=Queue(root,plan).run()
+    result=execute(plan)
     metadata_result=result
     xml_objects=[];exclusions=[]
     for obj in objects:
@@ -67,7 +96,8 @@ def run(root,search_path,prefix,directory):
         if not meta.get('is_pmc_openaccess') or meta.get('is_retracted') or license_code not in ('CC BY','CC0'):
             exclusions.append({'pmcid':meta.get('pmcid'),'reason':'article_license_or_retraction_not_in_selected_partition','license':license_code})
             continue
-        if re.search(r'dent|apical|endodont|root canal|sourdough',meta.get('title',''),re.I):
+        medical_pattern=(r'\b(?:dental|dentistry|endodontics?|orthodontics?)\b|root canal' if versions_path else r'dent|apical|endodont|root canal|sourdough')
+        if re.search(medical_pattern,meta.get('title',''),re.I):
             exclusions.append({'pmcid':meta['pmcid'],'reason':'selected_consultation_scope_excluded'})
             continue
         s3=urllib.parse.urlsplit(meta.get('xml_url',''))
@@ -91,7 +121,7 @@ def run(root,search_path,prefix,directory):
         return {'status':'no_usable_data','metadata':result['verified_objects']}
     plan=base_plan(prefix+'-fulltext','pmc-oa-s3-fulltext',xml_objects)
     frozen(directory/'pmc-fulltext.json',plan)
-    result=Queue(root,plan).run()
+    result=execute(plan)
     available=[o for o in xml_objects if (root/o['path']).exists()]
     # Freeze a concrete selected-input config; no fabricated roles or acceptance.
     cfg=json.loads((root/'configs/acquisition/20261024/full-article.json').read_text())
@@ -141,10 +171,11 @@ def main():
     ap.add_argument('--search',type=Path,required=True)
     ap.add_argument('--run-id',default='global-pmc-20261024-01')
     ap.add_argument('--config-dir',type=Path,required=True)
+    ap.add_argument('--versions',type=Path,help='Frozen daily-inventory version selection; leaves legacy plans unchanged')
     args=ap.parse_args()
     exit_code=1
     try:
-        result=run(args.root,args.search,args.run_id,args.config_dir)
+        result=run(args.root,args.search,args.run_id,args.config_dir,args.versions)
         print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
         exit_code=0
     finally:

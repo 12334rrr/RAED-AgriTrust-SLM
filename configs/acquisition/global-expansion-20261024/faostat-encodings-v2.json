@@ -1,0 +1,187 @@
+{
+  "CBH": {
+    "source_sha256": "140c72daadff4c511da4577bf326713bd2684b185e15fa657d0380b4e3ccb19e",
+    "members": {
+      "CommodityBalances_(non-food)_(-2013_old_methodology)_E_All_Data_(Normalized).csv": "cp1252",
+      "CommodityBalances_(non-food)_(-2013_old_methodology)_E_AreaCodes.csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "CommodityBalances_(non-food)_(-2013_old_methodology)_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 23685502,
+        "sample_hex": "2249220d0a22313037222c2227333834222c2243f4746520642749766f697265222c2232363636222c22274232363636222c22",
+        "cp1252_roundtrip": true,
+        "member_sha256": "09dfdfba694d0e400546e2e1ef06bf27e32b46dafc3ef1804850b12a3a389864"
+      },
+      "CommodityBalances_(non-food)_(-2013_old_methodology)_E_AreaCodes.csv": {
+        "offset_approximate": 1048,
+        "sample_hex": "73746120526963610d0a3130372c273338342c43f4746520642749766f6972650d0a39382c273139312c43726f617469610d0a",
+        "cp1252_roundtrip": true,
+        "member_sha256": "d8689149143dfc7b29e30ed48dda176aae63bca7315ab68832ece6f87737957c"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  },
+  "FA": {
+    "source_sha256": "6df27508fbb74385fc5c4e80294c01bafc086b851abc3ecbc816a04d136210ca",
+    "members": {
+      "Food_Aid_Shipments_WFP_E_All_Data_(Normalized).csv": "cp1252",
+      "Food_Aid_Shipments_WFP_E_AreaCodes.csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "Food_Aid_Shipments_WFP_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 665637,
+        "sample_hex": "4650220d0a22313037222c2227333834222c2243f4746520642749766f697265222c223130313039222c22426c656e64656420",
+        "cp1252_roundtrip": true,
+        "member_sha256": "5941688372b413dd2d14d1368bc1523176bc0a10ff816dbd2d53b1b72e8d19bf"
+      },
+      "Food_Aid_Shipments_WFP_E_AreaCodes.csv": {
+        "offset_approximate": 874,
+        "sample_hex": "73746120526963610d0a3130372c273338342c43f4746520642749766f6972650d0a39382c273139312c43726f617469610d0a",
+        "cp1252_roundtrip": true,
+        "member_sha256": "efb987e3f649fca7561f1cdb44a55ee8f5efde61e52251f9ee63fbee8b2cc7e8"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  },
+  "FBSH": {
+    "source_sha256": "925bac969ea3904eca1a33f0b3d7ea4416bbac79d14db50b0db43cd2a77a3adb",
+    "members": {
+      "FoodBalanceSheetsHistoric_E_All_Data_(Normalized).csv": "cp1252",
+      "FoodBalanceSheetsHistoric_E_AreaCodes.csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "FoodBalanceSheetsHistoric_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 274337508,
+        "sample_hex": "2245220d0a22313037222c2227333834222c2243f4746520642749766f697265222c2232353031222c22275332353031222c22",
+        "cp1252_roundtrip": true,
+        "member_sha256": "e04c959bb9c05ed9eacd6b3a80a850c2ecf215f77b0b12701e63691402d3f08f"
+      },
+      "FoodBalanceSheetsHistoric_E_AreaCodes.csv": {
+        "offset_approximate": 2061,
+        "sample_hex": "73746120526963610d0a3130372c273338342c43f4746520642749766f6972650d0a3130372c273338342c43f4746520642749",
+        "cp1252_roundtrip": true,
+        "member_sha256": "3a5166b4667a5f1769d1a4d1e90c4e862f50aac6476a3d803ca964f8fcd9d0b8"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  },
+  "FT": {
+    "source_sha256": "6e6b7e5134986ac5a81c456efc138f57426b15ce420bfb244fa8776438a75f90",
+    "members": {
+      "Forestry_Trade_Flows_E_All_Data_(Normalized).csv": "cp1252",
+      "Forestry_Trade_Flows_E_AreaCodes.csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "Forestry_Trade_Flows_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 71635,
+        "sample_hex": "74616e222c22313037222c2227333834222c2243f4746520642749766f697265222c2231383737222c22466f72657374207072",
+        "cp1252_roundtrip": true,
+        "member_sha256": "6753b92000383208d81915fad9611c9fa835a9b458db67ad3f8ad861168f2203"
+      },
+      "Forestry_Trade_Flows_E_AreaCodes.csv": {
+        "offset_approximate": 1799,
+        "sample_hex": "73746120526963610d0a3130372c273338342c43f4746520642749766f6972650d0a3130372c273338342c43f4746520642749",
+        "cp1252_roundtrip": true,
+        "member_sha256": "0a1231418e38e084a68b89a0a0b5e04d7b2b7ea80a64343d9401d9697f331f0e"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  },
+  "GFDI": {
+    "source_sha256": "4b82530ebe79dab1f8ed97e4092e54982d52dd8d5db89f58e715efaebd8ad529",
+    "members": {
+      "Value_shares_industry_primary_factors_E_All_Data_(Normalized).csv": "cp1252",
+      "Value_shares_industry_primary_factors_E_AreaCodes.csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "Value_shares_industry_primary_factors_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 31434813,
+        "sample_hex": "2245220d0a22323233222c2227373932222c2254fc726b697965222c223232313231222c22466f6f6420616e6420546f626163",
+        "cp1252_roundtrip": true,
+        "member_sha256": "a53f91cfa311a68d6b56679a43e91d89315a13aeace558ad5c9bcb79787a717d"
+      },
+      "Value_shares_industry_primary_factors_E_AreaCodes.csv": {
+        "offset_approximate": 2226,
+        "sample_hex": "2c54756e697369610d0a3232332c273739322c54fc726b6979650d0a3232392c273832362c556e69746564204b696e67646f6d",
+        "cp1252_roundtrip": true,
+        "member_sha256": "b061c372bfbe982f51a8bed99cf2e0df759aa8996a3701c0b3100768f581bd70"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  },
+  "HS": {
+    "source_sha256": "e9f7a05a3c5bc26a5171e9a8d7e0775af4380de4b5c66bbe8fd82126a4f81661",
+    "members": {
+      "Indicators_from_Household_Surveys_E_All_Data_(Normalized).csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "Indicators_from_Household_Surveys_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 5803317,
+        "sample_hex": "222c2245220d0a223338345f32303032222c2243f4746520642749766f697265202d2032303032222c223230303038222c2243",
+        "cp1252_roundtrip": true,
+        "member_sha256": "a94e17d8c478ea957d2863c19d414bc6f295b62f8347c316d6551f8f62ab8a89"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  },
+  "RA": {
+    "source_sha256": "78e6fe92d6a2eef441afbb76baebf0297b52f55616c3393c0a92f947f954c148",
+    "members": {
+      "Inputs_FertilizersArchive_E_All_Data_(Normalized).csv": "cp1252",
+      "Inputs_FertilizersArchive_E_AreaCodes.csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "Inputs_FertilizersArchive_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 2394880,
+        "sample_hex": "2258220d0a22313037222c2227333834222c2243f4746520642749766f697265222c2231343032222c22416d6d6f6e6961222c",
+        "cp1252_roundtrip": true,
+        "member_sha256": "36cdebcbaeebff376c21afd0a8732f40cbf1bff7a5f4f6c41ee8c65c3b004785"
+      },
+      "Inputs_FertilizersArchive_E_AreaCodes.csv": {
+        "offset_approximate": 1175,
+        "sample_hex": "73746120526963610d0a3130372c273338342c43f4746520642749766f6972650d0a39382c273139312c43726f617469610d0a",
+        "cp1252_roundtrip": true,
+        "member_sha256": "dcb933ea2a02796b798c922ff11c996df0fc4c84f0f9e4ffce14d56df11c7617"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  },
+  "RM": {
+    "source_sha256": "3bf291ea8996f3b664bf176cd2926ec3a53b50b94ac75c5d6bcf74f6d2ddb009",
+    "members": {
+      "Investment_Machinery_E_All_Data_(Normalized).csv": "cp1252",
+      "Investment_Machinery_E_AreaCodes.csv": "cp1252"
+    },
+    "reviewed_member_evidence": {
+      "Investment_Machinery_E_All_Data_(Normalized).csv": {
+        "offset_approximate": 3504319,
+        "sample_hex": "41222c0d0a22313037222c2227333834222c2243f4746520642749766f697265222c2232343535303137222c22416772696375",
+        "cp1252_roundtrip": true,
+        "member_sha256": "f9fead2ac1787eb4d368426ae646defc822b1a8242f4d6b32cb18483b6d0d407"
+      },
+      "Investment_Machinery_E_AreaCodes.csv": {
+        "offset_approximate": 1293,
+        "sample_hex": "73746120526963610d0a3130372c273338342c43f4746520642749766f6972650d0a39382c273139312c43726f617469610d0a",
+        "cp1252_roundtrip": true,
+        "member_sha256": "95844e4de2e646415f4d5f579f8af322fa81d4f77af8fc91f9bd643f288b3d60"
+      }
+    },
+    "basis": "full_utf8_failure_scan_plus_strict_reversible_cp1252_decode",
+    "human_review_performed": false,
+    "interpretation": "Encoding inference, not publisher declaration. No replacement characters; original bytes and hashes retained; all downstream usage remains quarantined."
+  }
+}

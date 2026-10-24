@@ -121,6 +121,14 @@ class DownloaderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'HTML'):
             self.download(Response(b'<html>captcha</html>', **{'Content-Type':'text/html'}))
 
+    def test_text_response_must_be_plain_utf8_without_nul(self):
+        path=self.root/'body.txt'
+        for body in (b'<html>captcha</html>',b'a\x00b',b'\xff'):
+            path.write_bytes(body)
+            with self.assertRaises(ValueError):validate_asset(path,{'format':'utf8-text'},8192)
+        path.write_bytes('wheat 小麦'.encode())
+        self.assertEqual(len(validate_asset(path,{'format':'utf8-text'},8192)),64)
+
     def test_range_ignored_restarts_instead_of_appending(self):
         part = self.root / (self.spec['path']+'.part')
         part.parent.mkdir(parents=True)

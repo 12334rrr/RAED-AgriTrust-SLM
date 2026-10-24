@@ -1,0 +1,13 @@
+{
+  "CBH": {
+    "source_sha256": "140c72daadff4c511da4577bf326713bd2684b185e15fa657d0380b4e3ccb19e",
+    "members": {
+      "CommodityBalances_(non-food)_(-2013_old_methodology)_E_AreaCodes.csv": "cp1252"
+    },
+    "basis": "explicit_byte_inspection_and_roundtrip",
+    "human_review_performed": false,
+    "interpretation": "cp1252 is an inference from C\\xf4te d Ivoire in codebook; strict UTF-8 remains default for every other member; bytes unchanged; downstream remains quarantine",
+    "sample_hex": "43f4746520642749766f697265",
+    "reviewed_member_sha256": "d8689149143dfc7b29e30ed48dda176aae63bca7315ab68832ece6f87737957c"
+  }
+}

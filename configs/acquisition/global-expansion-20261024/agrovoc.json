@@ -1,0 +1,56 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "global-agrovoc-20261024-01",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "source_id": "fao-agrovoc-core",
+      "official_entry_url": "https://www.fao.org/agrovoc/index.php/access",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "official_source_checked",
+      "human_review_performed": false,
+      "license_scope": "Official complete CORE raw; six FAO language downstream review separate from other languages",
+      "license_evidence": "https://aims.fao.org/standards/agrovoc/access-agrovoc",
+      "release_note": "live official latestAgrovoc object, Last-Modified 2026-10-07; internal release/version to be parsed, not assumed"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "agrovoc-core-nt",
+      "source_id": "fao-agrovoc-core",
+      "url": "https://agrovoc.fao.org/latestAgrovoc/agrovoc_core.nt.zip",
+      "path": "data/raw/external/agrovoc/global-agrovoc-20261024-01/agrovoc_core.nt.zip",
+      "format": "zip",
+      "max_bytes": 268435456,
+      "expected_bytes": 74107876,
+      "expected_sha256": null,
+      "upstream_etag": "\"4857830455d7d468b4d82f146343dbc2\"",
+      "dataset": "AGROVOC完整CORE三元组[词表:分语言许可待审]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    }
+  ],
+  "allowed_hosts": [
+    "agrovoc.fao.org"
+  ],
+  "max_requests": 3,
+  "max_attempts": 3,
+  "max_transfer_bytes": 536870912,
+  "expanded_max_bytes": 8589934592,
+  "reserve_bytes": 107374182400,
+  "timeout_seconds": 90,
+  "min_interval_seconds": 2
+}

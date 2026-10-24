@@ -12,6 +12,7 @@ from email.utils import parsedate_to_datetime
 import gzip
 import hashlib
 from http.client import HTTPException
+from http.cookiejar import CookieJar
 import json
 import os
 from pathlib import Path
@@ -25,6 +26,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 from .dashboard.registration import raw_path, register_batch
+from .archives import validate_zip
 from .data_pipeline.contract import digest, file_hash
 from .data_pipeline.inventory import atomic_json, now
 
@@ -103,12 +105,26 @@ def validate_asset(path, spec, expanded_max):
     with path.open("rb") as f:
         prefix = f.read(512).lstrip()
     kind = spec["format"]
+    if kind == 'zip':
+        validate_zip(path, expanded_max)
+    if kind == 'gzip':
+        size=0
+        with gzip.open(path,'rb') as stream:
+            while block:=stream.read(1024*1024):
+                size+=len(block)
+                if size>expanded_max:raise ValueError('expanded gzip budget exceeded')
     if kind == "pdf" and not prefix.startswith(b"%PDF-"):
         raise ValueError("not a PDF signature")
     if kind == 'json':
         if path.stat().st_size > 16*1024*1024:
             raise ValueError('JSON asset exceeds bounded object size')
         json.loads(path.read_text(encoding='utf-8'))
+    if kind == 'utf8-text':
+        if path.stat().st_size > 8*1024*1024:
+            raise ValueError('text asset exceeds bounded object size')
+        text=path.read_text(encoding='utf-8-sig')
+        if '\x00' in text or re.match(r'\s*(?:<!DOCTYPE\s+html|<html\b)',text,re.I):
+            raise ValueError('HTML or NUL instead of plain text')
     if kind in ("xml", "xml.bz2", "xml.gz", "jats"):
         opener = bz2.open if kind.endswith("bz2") else gzip.open if kind.endswith("gz") else open
         with opener(path, "rb") as f:
@@ -319,7 +335,8 @@ class Queue:
     def run(self):
         with lease(self.directory / "_worker.lock"):
             db = self.connect()
-            opener = urllib.request.build_opener(Redirect(self.plan["allowed_hosts"]))
+            opener = urllib.request.build_opener(Redirect(self.plan["allowed_hosts"]),
+                                                urllib.request.HTTPCookieProcessor(CookieJar()))
             transferred = db.execute('SELECT COALESCE(SUM(bytes),0) FROM attempt').fetchone()[0]
             requests = db.execute('SELECT COUNT(*) FROM attempt WHERE http IS NOT NULL').fetchone()[0]
             status = "partial_ready"

@@ -1,0 +1,293 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "global-pmc-inventory-20261023-01",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "source_id": "pmc-s3-inventory",
+      "official_entry_url": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "official_source_checked",
+      "human_review_performed": false,
+      "scope": "Entire 2026-10-23 metadata inventory; article versions only, licenses/title require separate per-version JSON"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "manifest",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/2026-10-23T01-00Z/manifest.json",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/manifest.json",
+      "format": "json",
+      "max_bytes": 1048576,
+      "expected_bytes": 2566,
+      "expected_sha256": "5e113aaea06978084f96db6d75ac3ccf1f14d42e0e9743749bb9f3e239d42e46",
+      "dataset": "PMC每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "35b1b1fe-fa86-4d35-910a-00ce933eea2e.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/35b1b1fe-fa86-4d35-910a-00ce933eea2e.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/35b1b1fe-fa86-4d35-910a-00ce933eea2e.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 18862250,
+      "expected_md5": "d6667b8825d5ede9ea6ea74bf248364d",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "76dada1d-0555-469c-92b7-a399bf01204e.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/76dada1d-0555-469c-92b7-a399bf01204e.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/76dada1d-0555-469c-92b7-a399bf01204e.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 25097998,
+      "expected_md5": "62d0048d4c6e39f4e4e09e7fed27b96d",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "ecbe2251-9a25-46b5-978b-45cebd6603bf.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/ecbe2251-9a25-46b5-978b-45cebd6603bf.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/ecbe2251-9a25-46b5-978b-45cebd6603bf.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 24430988,
+      "expected_md5": "c69ed9ea3c78cd7504eac1962cecf6e7",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "0917be60-1634-40e7-a30a-a5b912f0c51d.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/0917be60-1634-40e7-a30a-a5b912f0c51d.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/0917be60-1634-40e7-a30a-a5b912f0c51d.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 23569297,
+      "expected_md5": "518bf56c3dff3ad274ad14380d17cb2e",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "7804585f-7d91-4734-aaca-3e2895b7cf37.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/7804585f-7d91-4734-aaca-3e2895b7cf37.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/7804585f-7d91-4734-aaca-3e2895b7cf37.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 20225835,
+      "expected_md5": "ad89e81bf84cafef9372d4e1d1f14422",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "f1517b09-68df-41f2-88f3-ebce1cbc2179.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/f1517b09-68df-41f2-88f3-ebce1cbc2179.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/f1517b09-68df-41f2-88f3-ebce1cbc2179.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 17081900,
+      "expected_md5": "98487c6e2f4360b8ac1cd8ef866fa5e5",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "5a46ff9f-53ee-46f1-8b83-e65cf7439234.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/5a46ff9f-53ee-46f1-8b83-e65cf7439234.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/5a46ff9f-53ee-46f1-8b83-e65cf7439234.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 22238536,
+      "expected_md5": "7357ee49b71207744269a623eefbdbd7",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "8b2a6a98-c124-4a82-9e6f-133f935c6580.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/8b2a6a98-c124-4a82-9e6f-133f935c6580.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/8b2a6a98-c124-4a82-9e6f-133f935c6580.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 22328579,
+      "expected_md5": "4d6c1d2cd3d171af5b866951af5fb527",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "c12ba152-04e1-4d02-a63f-472655945266.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/c12ba152-04e1-4d02-a63f-472655945266.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/c12ba152-04e1-4d02-a63f-472655945266.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 10065968,
+      "expected_md5": "830069570fef563a0348f7754a7e6508",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "06e2d8dc-f9f2-4f0f-b87b-9747f2c73e43.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/06e2d8dc-f9f2-4f0f-b87b-9747f2c73e43.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/06e2d8dc-f9f2-4f0f-b87b-9747f2c73e43.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 24445837,
+      "expected_md5": "05cb7e24bf74dc1f0531c62b56717c20",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "dfe79b50-1967-465b-aabc-7728d5e6efa1.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/dfe79b50-1967-465b-aabc-7728d5e6efa1.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/dfe79b50-1967-465b-aabc-7728d5e6efa1.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 20573642,
+      "expected_md5": "700d2709f9ce8c9d48bd48a5c3a46e7a",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    },
+    {
+      "object_id": "3272fbac-2536-4689-8315-0ae55a6d78d3.csv.gz",
+      "source_id": "pmc-s3-inventory",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/inventory-reports/pmc-oa-opendata/metadata/data/3272fbac-2536-4689-8315-0ae55a6d78d3.csv.gz",
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/3272fbac-2536-4689-8315-0ae55a6d78d3.csv.gz",
+      "format": "gzip",
+      "max_bytes": 268435456,
+      "expected_bytes": 25212475,
+      "expected_md5": "a10f9ef70befd008f0b12063a810df66",
+      "expected_sha256": null,
+      "dataset": "PMC完整每日版本清单[元数据:非全文]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      }
+    }
+  ],
+  "allowed_hosts": [
+    "pmc-oa-opendata.s3.amazonaws.com"
+  ],
+  "max_requests": 50,
+  "max_attempts": 3,
+  "max_transfer_bytes": 1073741824,
+  "expanded_max_bytes": 8589934592,
+  "reserve_bytes": 107374182400,
+  "timeout_seconds": 90,
+  "min_interval_seconds": 1
+}

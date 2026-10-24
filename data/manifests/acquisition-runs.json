@@ -1,12 +1,74 @@
 {
   "schema_version": "acquisition-dashboard-registry-v1",
-  "source_catalog": "data/manifests/global-source-discovery-20261024-01/source-catalog.json",
+  "source_catalog": "data/manifests/global-expansion-20261024-01/source-catalog.json",
   "runs": [
-    {"name":"中英文维基 current 2026-10-01 · 22分片", "status_ref":"data/interim/global-wikimedia-20261024-01/_status.json"},
-    {"name":"AGRIS 缺失原件恢复 · 1154对象", "status_ref":"data/interim/global-agris-20261024-01/_status.json"},
-    {"name":"PMC 首窗逐篇元数据 · 非全文", "status_ref":"data/interim/global-pmc-20261024-01-metadata/_status.json"},
-    {"name":"PMC 首窗研究全文", "status_ref":"data/interim/global-pmc-20261024-01-fulltext/_status.json"},
-    {"name":"PMC 真实格式校准全文 · 6篇", "status_ref":"data/interim/global-pmc-calibration-20261024-01/_status.json"},
-    {"name":"首波逐篇许可索引 · v2自动审核", "status_ref":"data/manifests/global-wave01-20261024-index/consumption.json"}
+    {
+      "name": "中英文维基 current 2026-10-01 · 22分片",
+      "status_ref": "data/interim/global-wikimedia-20261024-01/_status.json"
+    },
+    {
+      "name": "AGRIS 缺失原件恢复 · 1154对象",
+      "status_ref": "data/interim/global-agris-20261024-01/_status.json"
+    },
+    {
+      "name": "PMC 首窗逐篇元数据 · 非全文",
+      "status_ref": "data/interim/global-pmc-20261024-01-metadata/_status.json"
+    },
+    {
+      "name": "PMC 首窗研究全文",
+      "status_ref": "data/interim/global-pmc-20261024-01-fulltext/_status.json"
+    },
+    {
+      "name": "PMC 真实格式校准全文 · 6篇",
+      "status_ref": "data/interim/global-pmc-calibration-20261024-01/_status.json"
+    },
+    {
+      "name": "首波逐篇许可索引 · v2自动审核",
+      "status_ref": "data/manifests/global-wave01-20261024-index/consumption.json"
+    },
+    {
+      "name": "PMC 第2窗研究全文",
+      "status_ref": "data/interim/global-pmc-20261024-02-fulltext/_status.json"
+    },
+    {
+      "name": "PMC 631篇逐篇许可索引 · v2自动审核",
+      "status_ref": "data/manifests/global-pmc-20261024-01-index/consumption.json"
+    },
+    {
+      "name": "FAOSTAT 全部69数据集批量下载",
+      "status_ref": "data/interim/global-faostat-20261024-01/_status.json"
+    },
+    {
+      "name": "FAOSTAT 统计表消费 · 不计R1",
+      "status_ref": "data/manifests/global-faostat-normalized-20261024-01/consumption.json"
+    },
+    {
+      "name": "AGROVOC 完整CORE原件",
+      "status_ref": "data/interim/global-agrovoc-20261024-01/_status.json"
+    },
+    {
+      "name": "AGROVOC 词表查询 · 不计R1",
+      "status_ref": "data/manifests/global-agrovoc-normalized-20261024-01/consumption.json"
+    },
+    {
+      "name": "CGSpace 公开全目录 · 初始160775项",
+      "status_ref": "data/interim/global-cgspace-catalog-20261024-01/_status.json"
+    },
+    {
+      "name": "CGSpace 小麦CC BY 4.0全文窗口",
+      "status_ref": "data/interim/global-cgspace-wheat-20261024-01/_status.json"
+    },
+    {
+      "name": "PMC完整每日版本清单 · 非全文",
+      "status_ref": "data/interim/global-pmc-inventory-20261023-01/_status.json"
+    },
+    {
+      "name": "PMC扩展第一窗 · 库存最高版本元数据",
+      "status_ref": "data/interim/global-pmc-broad-20261024-02-metadata/_status.json"
+    },
+    {
+      "name": "CGSpace小麦全文消费 · 下游用途待审",
+      "status_ref": "data/manifests/global-cgspace-wheat-20261024-01/consumption.json"
+    }
   ]
 }

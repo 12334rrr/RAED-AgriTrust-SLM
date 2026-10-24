@@ -38,6 +38,8 @@ Git 保存代码、配置、来源台账和报告。真实数据、索引、迁�
 
 2026-10-24 全球扩源执行检查点：中文维基 current 全部3分片已校验（4.79 GB），中英文22分片队列、AGRIS恢复与PMC逐篇全文正在后台运行。首波432个原件形成80,988条规范记录、36,556个候选片段文本；其中111个研究全文片段通过v2逐篇许可与引用校验，已实际建索引。正式R1/R3/R4仍为0，数据阶段尚未完成。见[执行报告与恢复入口](docs/research/global-acquisition-20261024-01/acquisition-report.md)、[冻结检查点](docs/research/global-acquisition-20261024-01/checkpoint.json)与[实时获取看板](http://127.0.0.1:8767/acquisition)。
 
+2026-10-25 持续扩源：FAOSTAT 69个数据集原件已完整取得，AGROVOC CORE 738万三元组已类型化解析；统计/词项不计R1。PMC扩展检索185,957个ID并连接完整每日版本库存，新增正文队列与CGSpace全目录/全文正在执行。目标保持active，数据阶段未达标；见[本轮报告与恢复入口](docs/research/global-expansion-20261024-01/acquisition-report.md)。
+
 ## 项目结构
 
 ```text

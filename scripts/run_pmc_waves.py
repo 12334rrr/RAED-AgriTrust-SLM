@@ -22,6 +22,8 @@ def main():
     ap.add_argument('--prior-run',required=True)
     ap.add_argument('--run-id',required=True)
     ap.add_argument('--max-hours',type=float,default=8)
+    ap.add_argument('--wave-prefix',default='global-pmc-20261024')
+    ap.add_argument('--versions',type=Path)
     args=ap.parse_args()
     if not 0<args.max_hours<=24:ap.error('time cap must be (0,24] hours')
     directory=ROOT/'data/interim'/args.run_id
@@ -41,7 +43,7 @@ def main():
         for number,start in enumerate(range(0,len(todo),1000),2):
             if time.time()>=deadline:
                 atomic_json(directory/'_status.json',dict(status='time_cap_checkpoint',next_wave=number,remaining=len(todo)-start,at=now()));return
-            prefix=f'global-pmc-20261024-{number:02d}'
+            prefix=f'{args.wave_prefix}-{number:02d}'
             exit_marker=ROOT/'data/interim'/prefix/'_exit.json'
             if exit_marker.exists() and json.loads(exit_marker.read_text())['exit_code']==0:continue
             search=directory/f'_search-wave-{number:02d}.json'
@@ -49,6 +51,7 @@ def main():
             atomic_json(search,payload)
             command=[sys.executable,'-u',str(ROOT/'scripts/acquire_pmc.py'),'--root',str(ROOT),
                 '--search',str(search),'--run-id',prefix,'--config-dir',str(directory/f'_configs-wave-{number:02d}')]
+            if args.versions:command.extend(['--versions',str(args.versions.resolve())])
             log=directory/f'_wave-{number:02d}.log'
             with log.open('ab') as output:
                 child=subprocess.Popen(command,cwd=ROOT,stdout=output,stderr=subprocess.STDOUT)

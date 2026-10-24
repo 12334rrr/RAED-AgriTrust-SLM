@@ -1,0 +1,427 @@
+{
+  "at": "2026-10-24T16:08:28.933961+00:00",
+  "timezone": "Asia/Shanghai",
+  "goal_status": "active",
+  "goal_complete": false,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "queues": [
+    {
+      "run_id": "global-wikimedia-20261024-01",
+      "status": "acquiring",
+      "at": "2026-10-24T15:52:53+00:00",
+      "verified_objects": 9,
+      "verified_bytes": 18381046175,
+      "requests": 10,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-wikimedia-20261024-01/_status.json",
+      "status_sha256": "2c813375487b13fb8e2b295c70c3e8f6c23a8fb142061b676d2ca745ab9e72e9",
+      "expected_objects": 22,
+      "object_states": {
+        "queued": 12,
+        "downloaded_verified": 9,
+        "downloading": 1
+      }
+    },
+    {
+      "run_id": "global-agris-20261024-01",
+      "status": "acquiring",
+      "at": "2026-10-24T16:07:34+00:00",
+      "verified_objects": 924,
+      "verified_bytes": 8298638990,
+      "requests": 1221,
+      "transferred_bytes": 10302878478,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-agris-20261024-01/_status.json",
+      "status_sha256": "4b3dd5b062cd0fe260ab1f48b9e94cf031114a88ffed13830b3dd8473fdcb252",
+      "expected_objects": 1154,
+      "object_states": {
+        "downloaded_verified": 924,
+        "failed": 156,
+        "queued": 68,
+        "retry_wait": 5,
+        "downloading": 1
+      }
+    },
+    {
+      "run_id": "global-pmc-20261024-02-metadata",
+      "status": "partial_ready",
+      "at": "2026-10-24T15:38:37+00:00",
+      "verified_objects": 997,
+      "verified_bytes": 1445546,
+      "requests": 1001,
+      "transferred_bytes": 1445546,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-pmc-20261024-02-metadata/_status.json",
+      "status_sha256": "22df2e3b65ee287bf370d14020b36c067df820d2e36624dbcfcef6a6c2ec4b40",
+      "expected_objects": 1000,
+      "object_states": {
+        "downloaded_verified": 997,
+        "failed": 3
+      }
+    },
+    {
+      "run_id": "global-pmc-20261024-02-fulltext",
+      "status": "acquiring",
+      "at": "2026-10-24T16:08:26+00:00",
+      "verified_objects": 512,
+      "verified_bytes": 59239643,
+      "requests": 514,
+      "transferred_bytes": 59239643,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-pmc-20261024-02-fulltext/_status.json",
+      "status_sha256": "19ad3eb6aff3d9888f1e01a81b7d666e005768af83b0aaf4d24f552b7a90f76f",
+      "expected_objects": 575,
+      "object_states": {
+        "downloaded_verified": 512,
+        "downloading": 1,
+        "queued": 62
+      }
+    },
+    {
+      "run_id": "global-faostat-20261024-01",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T15:43:25+00:00",
+      "verified_objects": 70,
+      "verified_bytes": 1522981033,
+      "requests": 70,
+      "transferred_bytes": 1522981033,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-faostat-20261024-01/_status.json",
+      "status_sha256": "ef97616642d5d12880e66a7c2a2a441e3a0c1c128e923c9d9a9d7d7ebf16469c",
+      "expected_objects": 70,
+      "object_states": {
+        "downloaded_verified": 70
+      }
+    },
+    {
+      "run_id": "global-agrovoc-20261024-01",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T15:37:54+00:00",
+      "verified_objects": 1,
+      "verified_bytes": 74107876,
+      "requests": 1,
+      "transferred_bytes": 74107876,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-agrovoc-20261024-01/_status.json",
+      "status_sha256": "d92528cbaddc060f294fdd94cca36a769eb93b29dc9949ed53769acf5e509377",
+      "expected_objects": 1,
+      "object_states": {
+        "downloaded_verified": 1
+      }
+    },
+    {
+      "run_id": "global-cgspace-catalog-20261024-01",
+      "status": "acquiring",
+      "at": "2026-10-24T16:08:25+00:00",
+      "verified_objects": 135,
+      "verified_bytes": 164754415,
+      "requests": 136,
+      "transferred_bytes": 164754415,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-cgspace-catalog-20261024-01/_status.json",
+      "status_sha256": "71a21c19d353d8acbb960f1cc8ebecebae9a72627e6d8bdc2749bfc18ce08649",
+      "expected_objects": 1608,
+      "object_states": {
+        "downloaded_verified": 135,
+        "downloading": 1,
+        "queued": 1472
+      }
+    },
+    {
+      "run_id": "global-cgspace-wheat-20261024-01-items",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T16:06:50+00:00",
+      "verified_objects": 26,
+      "verified_bytes": 302530,
+      "requests": 28,
+      "transferred_bytes": 302530,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-cgspace-wheat-20261024-01-items/_status.json",
+      "status_sha256": "670c1727c67959019d3ed906fe87415718579d206ba977377877582133947870",
+      "expected_objects": 26,
+      "object_states": {
+        "downloaded_verified": 26
+      }
+    },
+    {
+      "run_id": "global-cgspace-wheat-20261024-01-bundles",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T16:06:52+00:00",
+      "verified_objects": 26,
+      "verified_bytes": 86883,
+      "requests": 26,
+      "transferred_bytes": 86883,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-cgspace-wheat-20261024-01-bundles/_status.json",
+      "status_sha256": "292ac7d4f636dfacbbef0cd93fb29e21522b0d46dca717697687baeae2ca818b",
+      "expected_objects": 26,
+      "object_states": {
+        "downloaded_verified": 26
+      }
+    },
+    {
+      "run_id": "global-cgspace-wheat-20261024-01-bitstreams",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T16:06:53+00:00",
+      "verified_objects": 44,
+      "verified_bytes": 95877,
+      "requests": 45,
+      "transferred_bytes": 95877,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-cgspace-wheat-20261024-01-bitstreams/_status.json",
+      "status_sha256": "24c48b5ac8d6cc48c65d533096c7129a51149c51c8bcdc6c8bd20fbf9c1416f9",
+      "expected_objects": 44,
+      "object_states": {
+        "downloaded_verified": 44
+      }
+    },
+    {
+      "run_id": "global-cgspace-wheat-20261024-01-assets",
+      "status": "partial_ready",
+      "at": "2026-10-24T16:06:58+00:00",
+      "verified_objects": 44,
+      "verified_bytes": 52359240,
+      "requests": 46,
+      "transferred_bytes": 52424921,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-cgspace-wheat-20261024-01-assets/_status.json",
+      "status_sha256": "f9e245f84874341e771ca03634afb2e734405b98745f9e7877dece62e98ea85f",
+      "expected_objects": 46,
+      "object_states": {
+        "downloaded_verified": 44,
+        "failed": 2
+      }
+    },
+    {
+      "run_id": "global-pmc-inventory-20261023-01",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T15:52:52+00:00",
+      "verified_objects": 13,
+      "verified_bytes": 254135871,
+      "requests": 13,
+      "transferred_bytes": 254135871,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-pmc-inventory-20261023-01/_status.json",
+      "status_sha256": "6e8ea3cb241db9e09e8dcd45029313d75c42f53dc7880d90eb03b5ab501c0a10",
+      "expected_objects": 13,
+      "object_states": {
+        "downloaded_verified": 13
+      }
+    },
+    {
+      "run_id": "global-pmc-broad-20261024-02-metadata",
+      "status": "acquiring",
+      "at": "2026-10-24T16:08:28+00:00",
+      "verified_objects": 159,
+      "verified_bytes": 187427,
+      "requests": 159,
+      "transferred_bytes": 187427,
+      "cost": 0,
+      "teacher_calls": 0,
+      "status_ref": "data/interim/global-pmc-broad-20261024-02-metadata/_status.json",
+      "status_sha256": "6231fe37cf6c6679b748517f59641765f555832f09f02ff268372bb1769cdf85",
+      "expected_objects": 1000,
+      "object_states": {
+        "downloaded_verified": 159,
+        "downloading": 1,
+        "queued": 840
+      }
+    }
+  ],
+  "consumption": [
+    {
+      "path": "data/manifests/global-faostat-normalized-20261024-01/consumption.json",
+      "sha256": "0f3ba673e67aee1b74ba3434b8d6f522142011dbb5640db406559445583dca82",
+      "status": "partial_normalized_quarantined",
+      "at": "2026-10-24T16:07:54+00:00",
+      "run_id": "global-faostat-normalized-20261024-01",
+      "normalized_datasets": 66,
+      "expected_datasets": 69,
+      "observation_rows": 115066406,
+      "total_table_rows": 116444074
+    },
+    {
+      "path": "data/manifests/global-agrovoc-normalized-20261024-01/consumption.json",
+      "sha256": "957819697cc43e01bfa1c911c251b01103efc3b970da39e2bd840f262715d81d",
+      "status": "normalized_typed_graph",
+      "at": "2026-10-24T15:46:03+00:00",
+      "run_id": "global-agrovoc-normalized-20261024-01",
+      "triples": 7388363,
+      "label_rows": 1261539,
+      "distinct_concepts_with_labels": 42057
+    },
+    {
+      "path": "data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json",
+      "sha256": "eaafae4ba4cbffc82e6339a572d1dc8eac914eec607ecfd4570a20b063059464",
+      "status": "selected_partitions_complete",
+      "at": "2026-10-24T15:49:14+00:00",
+      "selected_unique_ids": 185957
+    },
+    {
+      "path": "data/manifests/global-pmc-inventory-selection-20261024-01/selection.json",
+      "sha256": "fb1e7449efd296fc62260bdb326cac797d56668b78c5829e4e4f26a42e90e81b",
+      "status": "selected_inventory_complete",
+      "at": "2026-10-24T15:59:10+00:00",
+      "inventory_rows": 9439817,
+      "matched_ids": 185876,
+      "missing_ids": 81,
+      "multiple_version_latest_selected": 2100
+    },
+    {
+      "path": "data/manifests/global-cgspace-wheat-20261024-01/consumption.json",
+      "sha256": "9890aca983c6413b8b7c2548dd976af39128bb6c8d8ba4275fb4772ccc7bf9c9",
+      "status": "partial_normalized_quarantined",
+      "at": "2026-10-24T16:07:01+00:00",
+      "run_id": "global-cgspace-wheat-20261024-01",
+      "verified_assets": 44,
+      "fulltext_records": 21,
+      "characters": 920203
+    },
+    {
+      "path": "data/manifests/global-pmc-20261024-01-index/consumption.json",
+      "sha256": "b434449cca6b7d8b2fadb1d3d0b2b07a0faa790217db255d3f9f4aa12b9144b4",
+      "status": "partial_ready",
+      "at": "2026-10-24T14:50:08+00:00",
+      "index_eligible_chunks": 24527
+    }
+  ],
+  "processes": [
+    {
+      "reference": "data/interim/global-faostat-supervisor-20261024-01/_process.json",
+      "pid": 78730,
+      "alive": false,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-expansion-20261024/faostat.json",
+        "--run-id",
+        "global-faostat-supervisor-20261024-01",
+        "--max-hours",
+        "24"
+      ]
+    },
+    {
+      "reference": "data/interim/global-faostat-normalized-20261024-01/_process-current.json",
+      "pid": 83816,
+      "alive": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_statistics_waves.py",
+        "--plan",
+        "configs/acquisition/global-expansion-20261024/faostat.json",
+        "--run-id",
+        "global-faostat-normalized-20261024-01",
+        "--max-hours",
+        "24",
+        "--encodings",
+        "configs/acquisition/global-expansion-20261024/faostat-encodings-v2.json"
+      ]
+    },
+    {
+      "reference": "data/interim/global-cgspace-supervisor-20261024-01/_process.json",
+      "pid": 84082,
+      "alive": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-expansion-20261024/cgspace-catalog.json",
+        "--run-id",
+        "global-cgspace-supervisor-20261024-01",
+        "--max-hours",
+        "24"
+      ]
+    },
+    {
+      "reference": "data/interim/global-cgspace-wheat-20261024-01/_process-current.json",
+      "pid": 87136,
+      "alive": false,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/acquire_cgspace_articles.py",
+        "--search",
+        "data/interim/global-expansion-20261024-01/_cgspace-wheat100.json",
+        "--run-id",
+        "global-cgspace-wheat-20261024-01"
+      ]
+    },
+    {
+      "reference": "data/interim/global-pmc-broad-supervisor-20261024-01/_process.json",
+      "pid": 90086,
+      "alive": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_pmc_waves.py",
+        "--discovery",
+        "data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json",
+        "--first-search",
+        "data/interim/global-pmc-discovery-20261024-02/_search-all-selected.json",
+        "--prior-run",
+        "global-pmc-20261024-01",
+        "--run-id",
+        "global-pmc-broad-supervisor-20261024-01",
+        "--max-hours",
+        "24",
+        "--wave-prefix",
+        "global-pmc-broad-20261024",
+        "--versions",
+        "data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+      ]
+    },
+    {
+      "reference": "data/interim/global-expansion-20261024-01/_statistics-repair-process.json",
+      "pid": 89632,
+      "alive": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "data/interim/global-expansion-20261024-01/_repair_statistics_after_worker.py"
+      ]
+    },
+    {
+      "reference": "data/interim/global-expansion-20261024-01/_dashboard-process.json",
+      "pid": 90094,
+      "alive": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "-m",
+        "raed_agritrust.dashboard",
+        "--root",
+        ".",
+        "--run-id",
+        "global-wave01-20261024-02-full",
+        "--port",
+        "8767"
+      ]
+    }
+  ],
+  "note": "Each queue has its own at timestamp; asynchronous checkpoint, not a transactional whole-system snapshot. Statistics/term rows/metadata/candidate chunks never added as R1.",
+  "raw_registry": {
+    "path": "data/manifests/dashboard-raw-extensions.json",
+    "sha256": "5949429ca07d8d7bc43e0a4cc8c7c90855212fb2fcaf21ed910f018f609899d1",
+    "entries": 4790,
+    "baseline_entries": 2017,
+    "append_only_prefix_check": true
+  }
+}

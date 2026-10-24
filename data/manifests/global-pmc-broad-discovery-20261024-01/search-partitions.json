@@ -1,0 +1,349 @@
+{
+  "at": "2026-10-24T15:49:14+00:00",
+  "config_sha256": "533cba627d67f4fbabee206d6cd4ae4dd6d17dd500de96be1c32aeb9e43f172f",
+  "ids_path": "data/interim/global-pmc-broad-discovery-20261024-01/_search-all-selected.json",
+  "network_requests_total": 58,
+  "partitions": [
+    {
+      "count": 272,
+      "end": "1999-12-31",
+      "response": "_search-1b90cb75a59d472cf14ceeb7bac7e181ab469c25e5e1cc600deee0fe8ea5f2a5.json",
+      "response_sha256": "7100e5508babae52cb6345b1eedf18bc424592f7e9e03befe79622803b37bca4",
+      "start": "0001-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 6,
+      "end": "2000-12-31",
+      "response": "_search-0c78034e1b34ab68fa812484f1192c44b19851836bd4bb9e0422d9c2b87452ae.json",
+      "response_sha256": "4959777cc742758ef86eff880b87c30fb4292f7c52f93f8ab46b60e45997f45c",
+      "start": "2000-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 95,
+      "end": "2001-12-31",
+      "response": "_search-c760581a1bec036c6eb4b7e8d0e53da410eeb26225c059b58cbb1d07dbe85b7d.json",
+      "response_sha256": "e6f2aefbc7264f0807e60239d7b8f3f0d1f2f83c868ecbfd175ed5bc812f8d78",
+      "start": "2001-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 24,
+      "end": "2002-12-31",
+      "response": "_search-aa66f01554244f792fd0ed49447878a0b3ebb1c9c2f6dae9ef6c6708df85d5ae.json",
+      "response_sha256": "1ac67d21ee5822283fafa9ae4ae400f4c7b298d7b9107ca6f1b36be32e9cd7d0",
+      "start": "2002-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 19,
+      "end": "2003-12-31",
+      "response": "_search-831ddca464b876f4bdc5e5242435f6b90e014c46d1f37cce1bcdf15ccd1cbc8d.json",
+      "response_sha256": "c3652a6d45511fa713a9fbbdf599893058ec7db6bc55bfb4d53c23b20c7017c4",
+      "start": "2003-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 53,
+      "end": "2004-12-31",
+      "response": "_search-7cd208cfe73d13e6b3bb0912cc1e7a43875b2e709fbb6bb19b310b811a015ef7.json",
+      "response_sha256": "aec3e9f3060f22d7e5231ab4c2b4f2818da1f3f8460c0933b2405ed1bcd7724f",
+      "start": "2004-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 133,
+      "end": "2005-12-31",
+      "response": "_search-590da893401f5857c9a83b042d1646a04f3c02e033e5b0929c72f99bebc59a37.json",
+      "response_sha256": "3db0afe469fb95b9233c2909c97d0e3955060d762290a92490cdb5704cd87402",
+      "start": "2005-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 229,
+      "end": "2006-12-31",
+      "response": "_search-0043b7c95d6fd66436eac22eb1b052fa79fe2a8474c168f28ec4f261b66e97c3.json",
+      "response_sha256": "b898876ccc824cb0f734db4a02bb91c335991e05e3aeebc01f7e2a50a03b4b90",
+      "start": "2006-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 289,
+      "end": "2007-12-31",
+      "response": "_search-16452dbd92741daf450285cc3ac84e9c056c9f2480a1bf47ee53e8d2e465e480.json",
+      "response_sha256": "910430d6db3828821dc4a49ea5cbd9134e05a53c0b4453aab46c4f7c0f1a2b0b",
+      "start": "2007-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 550,
+      "end": "2008-12-31",
+      "response": "_search-732e164163b736173060dc202378dfce255eaef279ca2621b7bc2741376b0661.json",
+      "response_sha256": "c449a911803e997f7db1cc51d5df1e20a07fd3ff824ccff6bbcd04570839aec8",
+      "start": "2008-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 652,
+      "end": "2009-12-31",
+      "response": "_search-486addc697f4edfc798999544c25af550fc64c87f8a864c0705e2a8e71f9d4d6.json",
+      "response_sha256": "74d5347b21f60002c07c6b02417cdd74fd4bb4a954cb0a5850e128150f6ff0f5",
+      "start": "2009-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 1027,
+      "end": "2010-12-31",
+      "response": "_search-3fb145b65b195b129c98ec02409aace919ff9f46b9c8a7f7962c9a48e2ac3ccf.json",
+      "response_sha256": "4970c81b4398182807ee64be016bccc151809b9ffb13841383c4c4702d808429",
+      "start": "2010-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 1422,
+      "end": "2011-12-31",
+      "response": "_search-df2e0f4191da6bcf998cab5a1ea8e881be12b9e44fc46c8a26bb738cbca4de14.json",
+      "response_sha256": "517e15b51cb68548d4aa7896425c721817e1246a04ac26f4e8a0ac8cd1137941",
+      "start": "2011-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 2262,
+      "end": "2012-12-31",
+      "response": "_search-d688547af8fd2cf95bc2e38d952afed7846e576a5b0017f52fbd6572d0a82fd9.json",
+      "response_sha256": "425e2c96eb5c86bd818eb682f2fcd0b89fd8d0be03f73f8b0d58e1110e6d0a85",
+      "start": "2012-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 3326,
+      "end": "2013-12-31",
+      "response": "_search-4cfb4c1e36bdda8f9c254023542a43b007639481555ff0814ce7def248c8cce7.json",
+      "response_sha256": "4e7d78d50b61010b774e5223fefb9deee9d2f873bb06ffe73dcbc652200889b1",
+      "start": "2013-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 4323,
+      "end": "2014-12-31",
+      "response": "_search-58efa6f864c4fcd2a5336ccfa17c3547a255f201f2fb2db7a9348d2705c176e0.json",
+      "response_sha256": "9c86ffd66924657165f723434de32a66aa62913f0e2757b47d54568fb9229e45",
+      "start": "2014-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 5176,
+      "end": "2015-12-31",
+      "response": "_search-ff4a5af2979a2d392caf6d17b01246c26a91d30296fa2c223c2c34851587a94d.json",
+      "response_sha256": "a14fc171ce5fa312ef3c1b6936068fcf954b41a3ef21c901feb0d8b4b3e87139",
+      "start": "2015-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 6284,
+      "end": "2016-12-31",
+      "response": "_search-296bbd384a5f94e55b70422dd2904ded28e9b66e05922ecb2dcfb2117121c40b.json",
+      "response_sha256": "c9c45cf4cadf7b7aa3a4254cec0da796983b35c8e261e694f189261716628cdf",
+      "start": "2016-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 7475,
+      "end": "2017-12-31",
+      "response": "_search-dc1134291949bac15dd1b754211903f08efe2be6729cd247224c460fb94b8504.json",
+      "response_sha256": "9f42b1b791fe47da19ff177dec46ddc12e52c2b8d5403161ec13f8d279d3a288",
+      "start": "2017-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 8355,
+      "end": "2018-12-31",
+      "response": "_search-2c0b8d09f7663e9e656410898f08468d0f05c6c4bd369d1601f8732fc9de390b.json",
+      "response_sha256": "4ba7c8b88e76740c0be3676e9f59606498ae8c9fef0d27e08b3a52795677fe08",
+      "start": "2018-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 5111,
+      "end": "2019-07-02",
+      "response": "_search-6c0d1278ea7201d20af70b8822df47d55c3d90256870863c201f6437ed0a6039.json",
+      "response_sha256": "c48d99a430a2efb775befc812beb4cb87409900529341f34b4afccdb7ae63654",
+      "start": "2019-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 5462,
+      "end": "2019-12-31",
+      "response": "_search-1a4085f69112ea4af683f66c1b5485515cb362e6775ee20dc75f9ba6a9c7a598.json",
+      "response_sha256": "32e5f958d3d3b87e7e29b484c5b8209440cd754bed6990d7afce990aa77c2e3e",
+      "start": "2019-07-03",
+      "status": "complete"
+    },
+    {
+      "count": 6574,
+      "end": "2020-07-01",
+      "response": "_search-be386323f9c97a13a8067e55aa437eb093ef5c5ac7a5c65cb563f8fa48c8c7dc.json",
+      "response_sha256": "7fd37729cf45b4de46526a9a8f88352089ba0eb74b6d147d8f47ba291e86c9c3",
+      "start": "2020-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 7251,
+      "end": "2020-12-31",
+      "response": "_search-9482dabe86801cdf7799787f69a3672d9d02f53e60f6feaab3e8cfd49e982696.json",
+      "response_sha256": "01a0209295c048b71fa49dfb0f8d089f167aa1cf6ecd68192ee75d9f305a0785",
+      "start": "2020-07-02",
+      "status": "complete"
+    },
+    {
+      "count": 8706,
+      "end": "2021-07-02",
+      "response": "_search-c6fe5c66b8984c05d782b43e8417e0f132b97091dc52375610dddfa1e5ed6052.json",
+      "response_sha256": "37c188d9a3e103b7ffb73d550e953681f7419ca5338bf71c13598b29453450a8",
+      "start": "2021-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 8555,
+      "end": "2021-12-31",
+      "response": "_search-a7f0afd6a810e40d893992d6bcaa8a08aae59b0846b48ad9db0c0dae55de125b.json",
+      "response_sha256": "5c0fa66e937e1128d133f34ffb1a47bc17ebb6194aaf98eecda73ddb00062501",
+      "start": "2021-07-03",
+      "status": "complete"
+    },
+    {
+      "count": 5023,
+      "end": "2022-04-02",
+      "response": "_search-381bbcaccbc260040ce9c8abd75c77ee9e5e0becc2611c2d3875b48c690721e4.json",
+      "response_sha256": "85d431fefcfc8c0cac985422b876b344c90a1b564a9f46b1c3fb2b0aaacf80da",
+      "start": "2022-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 5220,
+      "end": "2022-07-02",
+      "response": "_search-18b5ceae98353122cc0f5913cbb7bef7c33bcdf1f82b0a7e9e58b8ca1733e85c.json",
+      "response_sha256": "d9628477b3dc05d44ed02806b983d737cd84b4c3d7f29d1cfff63c2f6fe4c6f9",
+      "start": "2022-04-03",
+      "status": "complete"
+    },
+    {
+      "count": 5631,
+      "end": "2022-10-01",
+      "response": "_search-53f6973efc05fd57f3697f26d1b0faf1ba27b6753fe72fb21cae69d37cde34d8.json",
+      "response_sha256": "b35c363295f8c00b297c6f64e1d5fa78e74dbd3830a04bbf898c75b6a1af1e48",
+      "start": "2022-07-03",
+      "status": "complete"
+    },
+    {
+      "count": 5888,
+      "end": "2022-12-31",
+      "response": "_search-1756cc23f492e58666a0cbcbbf8d63cd43a96a6911851b2b0936dcdcec4a13d7.json",
+      "response_sha256": "b1b09ebd3896e84d6a8b341d4392cbffe60750231f496c93b669ff17861738ce",
+      "start": "2022-10-02",
+      "status": "complete"
+    },
+    {
+      "count": 6017,
+      "end": "2023-04-02",
+      "response": "_search-2760f7b71855f8fa4536d3fb96a43613dc4c14f1aba6df5c0e4de87470fca238.json",
+      "response_sha256": "6fbba1a89df0bc38d624c893546fcac65150ebb800b5f193d76bba558a6942bf",
+      "start": "2023-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 4913,
+      "end": "2023-07-02",
+      "response": "_search-e57be857f2aabab8b2da16ad37ffe2056f6f55c4532601f34a515ed3f34534a3.json",
+      "response_sha256": "d49d298bebf58abe760eeab5b929c96c32fd3b3b2fa61b0c0e6bbcf43044bd40",
+      "start": "2023-04-03",
+      "status": "complete"
+    },
+    {
+      "count": 9349,
+      "end": "2023-12-31",
+      "response": "_search-3b6785aea4a8cac517a81f5aa50aeb27f4ebb5c493d316a13425e8a8d9865453.json",
+      "response_sha256": "738b038397e2fcfe9d21795f5e4066410476cb0ec53c666afd9812cea02d9ba1",
+      "start": "2023-07-03",
+      "status": "complete"
+    },
+    {
+      "count": 9854,
+      "end": "2024-07-01",
+      "response": "_search-8a9d19d607bde5100e86088f7f4c7fc23a97ffb521f06bb5f4085ae8ed796f79.json",
+      "response_sha256": "61f68aeb699002935f577b06183d1bcc5a25ae3f87c5cf9c19184ad6acdad79e",
+      "start": "2024-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 9329,
+      "end": "2024-12-31",
+      "response": "_search-7948b243876b7e8c72f50d6c0ef0a8eac8b41c8632afed45c130ac6139742815.json",
+      "response_sha256": "8a1888aff861e7d50c389e746f3b1b4375f8889214bf1ce2a80b509856b43341",
+      "start": "2024-07-02",
+      "status": "complete"
+    },
+    {
+      "count": 5478,
+      "end": "2025-04-02",
+      "response": "_search-da5e397e75d80ef6d51eb6ff752ab17b258a26d19362524d4d7f2429c9571813.json",
+      "response_sha256": "82e8a7d1098d0e5cce6233c97b40e49a240b882abf36804562c50eb0041bdf2b",
+      "start": "2025-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 5385,
+      "end": "2025-07-02",
+      "response": "_search-4b24b89a2a821df290b2682f8623f97563eaba5f966798e3b84560ebd234de96.json",
+      "response_sha256": "cd4c479e3d16ee9573ba719166158bc1fb237ece7c1ef838c330161e9cac14df",
+      "start": "2025-04-03",
+      "status": "complete"
+    },
+    {
+      "count": 5771,
+      "end": "2025-10-01",
+      "response": "_search-37cf85a518009ed24209022c13d0d0c5656de7de11915eeb2b74809a7de9da86.json",
+      "response_sha256": "d16fa3dadd1a1ce3a4b4e7d41b25fef384ac2c4438469aff11884fb454a71a48",
+      "start": "2025-07-03",
+      "status": "complete"
+    },
+    {
+      "count": 5669,
+      "end": "2025-12-31",
+      "response": "_search-5cdd72cf1e06b9f1c11bd221bccc5bfb06b1c9836635fb3ceaa9056c741ec6b0.json",
+      "response_sha256": "753df2d6b544fc09fce975754c3d5a30db216100d6405920f1f9255f6f197efd",
+      "start": "2025-10-02",
+      "status": "complete"
+    },
+    {
+      "count": 5304,
+      "end": "2026-03-16",
+      "response": "_search-8d5f70fbd31692f1905041c3723487c3ea5a060fee3b433365ab3c49c4ae2d02.json",
+      "response_sha256": "36ba1db808d11f03db6c291e9592df27cf03b342409176abd1f39b64666ac7f3",
+      "start": "2026-01-01",
+      "status": "complete"
+    },
+    {
+      "count": 5056,
+      "end": "2026-05-29",
+      "response": "_search-32a6fef431d043c55d46acf69c1cc3d849e5e3573d41087880774417246ccb78.json",
+      "response_sha256": "3f1caa56715f2d7d9b91b09dceffaa2015621a51b2373848ffbff570359be2bb",
+      "start": "2026-03-17",
+      "status": "complete"
+    },
+    {
+      "count": 8439,
+      "end": "2026-10-24",
+      "response": "_search-28ab4c6c87c33a2c889d70f62d7a8e791d73070c1dfc9cc083f76dc0555efd40.json",
+      "response_sha256": "ec72500f925dbe4a12f839e4cf9523582cdd8f2143d1d1d2c080093760cfa7c0",
+      "start": "2026-05-30",
+      "status": "complete"
+    }
+  ],
+  "query": "(agricultur*[Title/Abstract] OR agronom*[Title/Abstract] OR crop[Title/Abstract] OR wheat[Title/Abstract] OR maize[Title/Abstract] OR rice[Title/Abstract] OR cotton[Title/Abstract] OR soybean[Title/Abstract] OR horticultur*[Title/Abstract] OR livestock[Title/Abstract] OR poultry[Title/Abstract] OR aquacultur*[Title/Abstract] OR agroforestry[Title/Abstract] OR irrigation[Title/Abstract] OR \"plant disease\"[Title/Abstract] OR \"soil fertility\"[Title/Abstract] OR fertilizer[Title/Abstract] OR postharvest[Title/Abstract] OR \"farm management\"[Title/Abstract] OR \"integrated pest management\"[Title/Abstract]) AND (cc0 license[filter] OR cc by license[filter]) NOT pmc embargo[filter]",
+  "schema_version": "pmc-broad-discovery-v1",
+  "scope": "20 agricultural terms in Title/Abstract; CC BY or CC0 search filters; publication dates through 2026-10-24; undated/future-dated and other licenses not covered; per-version metadata and body review still required",
+  "selected_unique_ids": 185957,
+  "status": "selected_partitions_complete"
+}

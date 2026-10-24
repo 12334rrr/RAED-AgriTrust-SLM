@@ -1,0 +1,43 @@
+{
+  "unit_tests": {
+    "count": 480,
+    "passed": true,
+    "log": "data/interim/global-expansion-20261024-01/_unit-tests-final-02.log",
+    "sha256": "b367a686ad9e1eb24c6dde7365b8f3fabc263d487667609889d2018a0d13f233"
+  },
+  "root_whitelist_passed": true,
+  "ignored_tool_state_preserved": [
+    ".cache",
+    ".workbuddy"
+  ],
+  "root_os_metadata_moved": "data/interim/global-expansion-20261024-01/_root.DS_Store",
+  "diff_check_passed": true,
+  "paid_calls": 0,
+  "teacher_calls": 0,
+  "project_runtime_dependencies_added": 0,
+  "pdf_readonly_tools": {
+    "pypdf": "6.10.0",
+    "license": "BSD-3-Clause",
+    "poppler_version_log": "data/interim/global-expansion-20261024-01/_poppler-version.txt"
+  },
+  "real_queries": [
+    {
+      "path": "data/interim/global-expansion-20261024-01/_faostat-qcl-query.json",
+      "sha256": "82cbaf0f0f5684d018add5ba7128374b339b4f4411ef0eb3e69290646d90d255",
+      "records": 1,
+      "scope": null
+    },
+    {
+      "path": "data/interim/global-expansion-20261024-01/_agrovoc-reviewed-query.json",
+      "sha256": "c5465eaf3790f67f75bbedfa90452492f06819c2f012fe877dbbeb3e2a1d186e",
+      "records": 1,
+      "scope": null
+    },
+    {
+      "path": "data/interim/global-expansion-20261024-01/_cgspace-pdf-check.json",
+      "sha256": "6d8881c61046b34f581be4806c5e430fe83d14efddf4445dac9fd7bacd0f8a07",
+      "records": null,
+      "scope": "one real PDF/TEXT pair; extraction diagnostics only, not full-window layout/citation/rights acceptance"
+    }
+  ]
+}
