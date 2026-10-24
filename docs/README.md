@@ -10,6 +10,7 @@
 | 全球农业数据专项提示词 | [广泛扩源、百科/国际库获取与统一处理](../prompts/GLOBAL_AGRICULTURAL_DATA_ACQUISITION_AND_UNIFICATION.zh-CN.md)、[当前缺口与官方入口核查](research/2026-10-24-global-data-prompt-basis.md) |
 | 差距与优化 | [课题对齐、2026 指南补充要求与优化建议](research/2026-10-20-topic-alignment-and-optimization.md) |
 | 本机数据版本 | [macOS 复现报告](research/2026-10-20-macos-reproduction.md)、[项目整合](research/2026-10-20-project-consolidation.md) |
+| 全球扩源执行检查点 | [真实获取、统一与恢复入口](research/global-acquisition-20261024-01/acquisition-report.md)、[冻结数量与任务进程](research/global-acquisition-20261024-01/checkpoint.json) |
 | 获取与正文整改试点 | [2026-10-24实测与复现](research/implementation-20261024-01/acquisition-report.md)、[R/A需求进度](research/implementation-20261024-01/requirements-progress.md) |
 | 看板 | [运行与数据口径](data/dashboard.zh-CN.md) |
 | 迁移与恢复 | [精简迁移](data/compact-reproduction.zh-CN.md)、[完整迁移](data/project-migration.zh-CN.md) |

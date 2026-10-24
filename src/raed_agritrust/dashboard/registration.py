@@ -9,7 +9,7 @@ from ..data_pipeline.contract import file_hash
 from ..data_pipeline.inventory import atomic_json, now
 
 SCHEMA = "dashboard-raw-extensions-v1"
-ADAPTERS = {"json_array", "jsonl", "mxode", "agris", "html"}
+ADAPTERS = {"json_array", "jsonl", "mxode", "agris", "html", "file_asset"}
 
 
 def raw_path(root: Path, rel: str) -> Path:

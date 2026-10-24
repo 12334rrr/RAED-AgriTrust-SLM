@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AgriTrust · 农业数据观测台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23236b56'/%3E%3Cpath d='M18 42c0-20 12-25 30-25 0 20-10 29-26 27m-5 6 21-23' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到数据内容</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">⌁</span><span>AgriTrust<small>农业数据观测台</small></span></a>
+    <div class="sidebar-label">DATA WORKSPACE</div>
+    <nav id="navigation" aria-label="数据看板导航"></nav>
+    <div class="sidebar-bottom"><span class="live-dot"></span>仅在本机运行<small>原始数据保存在你的电脑<br>完成快照 · 只读浏览</small><div class="sidebar-run" id="sideRun">正在连接…</div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb"><button class="icon-button menu-toggle" id="menuToggle" aria-label="展开导航">☰</button><span>RAED-AgriTrust-SLM</span><span class="slash">/</span><strong>数据观测台</strong></div>
+      <div class="top-actions"><span class="connection"><span class="live-dot"></span><span id="connectionText">连接中</span></span><button id="exportSummary" class="button subtle" disabled>导出概览</button><button id="fullscreen" class="icon-button" title="全屏浏览" aria-label="全屏浏览">⛶</button></div>
+    </header>
+    <main id="main">
+      <section class="page-heading"><div><div class="eyebrow">AGRICULTURAL DATA OBSERVATORY</div><h1 id="pageTitle">农业数据，全景可见。</h1><p id="pageDescription">用清晰的统计与可追溯的记录，理解每一份数据。 <a href="/acquisition">全球获取队列 ↗</a></p></div><div class="snapshot-pill"><span class="live-dot"></span><span id="snapshotName">正在读取快照…</span></div></section>
+      <div id="notice" class="notice" role="status">正在加载已完成的数据快照…</div>
+      <section id="metrics" class="metrics" aria-label="主要数据指标"></section>
+      <section id="overviewDetails" hidden></section>
+      <section class="filterbar" aria-label="看板筛选"><label class="source-filter">查看来源<select id="sourceFilter"><option value="">全部来源</option></select></label><span class="filter-divider"></span><label class="search-filter"><span>⌕</span><input id="chartSearch" type="search" placeholder="搜索图表、主题或图形类型" aria-label="搜索图表"></label><select id="kindFilter" aria-label="筛选图形类型"><option value="">所有图形</option></select><button id="resetFilters" class="text-button">重置</button><span id="chartCount" class="chart-count"></span></section>
+      <div class="section-intro" id="sectionIntro"></div>
+      <div id="chartGrid" class="chart-grid"></div>
+      <section id="explorer" hidden></section>
+      <section id="rawExplorer" hidden></section>
+      <section id="releaseData" hidden></section>
+      <section id="acceptance" hidden></section>
+      <section id="readiness" hidden></section>
+      <section id="audit" hidden></section>
+      <footer class="footer"><span id="snapshotFooter">数据来自本地完成快照</span><a href="#audit">统计口径与校验说明 ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="chartDialog" class="chart-dialog"><div class="dialog-heading"><div><span class="eyebrow" id="dialogKind"></span><h2 id="dialogTitle"></h2></div><button class="icon-button" id="closeChart" aria-label="关闭图表">×</button></div><div id="dialogChart" class="dialog-chart"></div><p id="dialogNote" class="chart-note"></p><div class="dialog-tools"><button id="downloadChart" class="button">下载 PNG</button><button id="downloadCsv" class="button subtle">下载数据 CSV</button><button id="showChartData" class="button subtle">图 / 表切换</button></div><div id="dialogData" class="table-wrap" hidden></div></dialog>
+  <dialog id="recordDialog" class="record-dialog"><div class="dialog-heading"><div><span class="eyebrow">RECORD DETAIL</span><h2>规范记录详情</h2></div><button class="icon-button" id="closeRecord" aria-label="关闭详情">×</button></div><div id="recordBody"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>请启用 JavaScript 查看本机数据图表。</noscript>
+  <script src="/vendor/echarts.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+{
+  "query": "(wheat[Title] OR maize[Title] OR cotton[Title] OR irrigation[Title] OR \"plant disease\"[Title] OR \"soil fertility\"[Title]) AND open access[filter]",
+  "at": "2026-10-24T13:33:22.384079+00:00",
+  "scope": "publication-date partitions through 2026; undated/future publications not covered",
+  "status": "partial",
+  "selected_unique_ids": 30337,
+  "partitions": [
+    {
+      "label": "before-2000",
+      "count": 233,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-before-2000.json"
+    },
+    {
+      "label": "2000",
+      "count": 2,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2000.json"
+    },
+    {
+      "label": "2001",
+      "count": 12,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2001.json"
+    },
+    {
+      "label": "2002",
+      "count": 10,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2002.json"
+    },
+    {
+      "label": "2003",
+      "count": 9,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2003.json"
+    },
+    {
+      "label": "2004",
+      "count": 10,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2004.json"
+    },
+    {
+      "label": "2005",
+      "count": 15,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2005.json"
+    },
+    {
+      "label": "2006",
+      "count": 27,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2006.json"
+    },
+    {
+      "label": "2007",
+      "count": 43,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2007.json"
+    },
+    {
+      "label": "2008",
+      "status": "failed",
+      "error_type": "HTTPError"
+    },
+    {
+      "label": "2009",
+      "count": 146,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2009.json"
+    },
+    {
+      "label": "2010",
+      "count": 196,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2010.json"
+    },
+    {
+      "label": "2011",
+      "count": 279,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2011.json"
+    },
+    {
+      "label": "2012",
+      "count": 341,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2012.json"
+    },
+    {
+      "label": "2013",
+      "count": 616,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2013.json"
+    },
+    {
+      "label": "2014",
+      "count": 753,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2014.json"
+    },
+    {
+      "label": "2015",
+      "count": 851,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2015.json"
+    },
+    {
+      "label": "2016",
+      "count": 1085,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2016.json"
+    },
+    {
+      "label": "2017",
+      "count": 1269,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2017.json"
+    },
+    {
+      "label": "2018",
+      "count": 1443,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2018.json"
+    },
+    {
+      "label": "2019",
+      "count": 1796,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2019.json"
+    },
+    {
+      "label": "2020",
+      "count": 2216,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2020.json"
+    },
+    {
+      "label": "2021",
+      "count": 2696,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2021.json"
+    },
+    {
+      "label": "2022",
+      "count": 3511,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2022.json"
+    },
+    {
+      "label": "2023",
+      "count": 3111,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2023.json"
+    },
+    {
+      "label": "2024",
+      "count": 3164,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2024.json"
+    },
+    {
+      "label": "2025",
+      "count": 3613,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2025.json"
+    },
+    {
+      "label": "2026",
+      "count": 2890,
+      "status": "complete",
+      "response": "data/interim/global-pmc-discovery-20261024-01/_search-2026.json"
+    }
+  ],
+  "ids_path": "data/interim/global-pmc-discovery-20261024-01/_search-all-selected.json"
+}

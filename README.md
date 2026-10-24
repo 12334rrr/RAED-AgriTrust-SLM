@@ -36,6 +36,8 @@ Git 保存代码、配置、来源台账和报告。真实数据、索引、迁�
 
 2026-10-24 获取/整改试点：恢复1份AGRIS文件（2条纯题录），本地100份新疆网页经正文提取复测形成75个隔离候选；新增正式知识、蒸馏及评测均为0。见[实测报告与运行入口](docs/research/implementation-20261024-01/acquisition-report.md)和[R/A需求矩阵](docs/research/implementation-20261024-01/requirements-progress.md)。该选择批次不替代上面的全库计数。
 
+2026-10-24 全球扩源执行检查点：中文维基 current 全部3分片已校验（4.79 GB），中英文22分片队列、AGRIS恢复与PMC逐篇全文正在后台运行。首波432个原件形成80,988条规范记录、36,556个候选片段文本；其中111个研究全文片段通过v2逐篇许可与引用校验，已实际建索引。正式R1/R3/R4仍为0，数据阶段尚未完成。见[执行报告与恢复入口](docs/research/global-acquisition-20261024-01/acquisition-report.md)、[冻结检查点](docs/research/global-acquisition-20261024-01/checkpoint.json)与[实时获取看板](http://127.0.0.1:8767/acquisition)。
+
 ## 项目结构
 
 ```text

@@ -7,7 +7,7 @@
   fulltext  --dry-run | --resume [--limit N] [--limit-journals N]
                                    下载 fulltext 链接 HTML/PDF 到 data/fulltext/doaj/<issn>/
 
-许可：期刊级 bibjson.license 原样入库（文章级 license 字段为空时以期刊为准）。
+许可：期刊和文章许可分别保留；缺文章许可不以期刊补全。正文只执行已审核的显式资产计划。
 红线：≥1s 间隔；403/人机验证立即停止该 host；失败重试 ≤3；--dry-run 零请求目标。
 计数全部来自真实请求与文件。
 """
@@ -162,7 +162,10 @@ def cmd_journals(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
     page_size = int(cfg["doaj"]["page_size"])
     ck = Checkpoint(rd["interim"] / "_doaj_journals_checkpoint.json")
     totals = {}
-    # dry-run：每主题 1 个请求拿 total
+    if dry_run:
+        print(json.dumps({"mode":"dry-run","network_requests":0,"subjects":subjects,"totals":"not_probed"}))
+        return 0
+    # Live discovery probes
     for subj in subjects:
         q = urllib.parse.quote(f'bibjson.subject.term:"{subj}"')
         try:
@@ -249,7 +252,10 @@ def cmd_articles(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
         print(json.dumps({"error": "no_cn_pilot", "hint": "先运行 journals 子命令"},
                          ensure_ascii=False))
         return 1
-    # dry-run：每刊 1 请求拿 total，估算请求量
+    if dry_run:
+        print(json.dumps({"mode":"dry-run","network_requests":0,"pilot_issns":issns}))
+        return 0
+    # Live discovery probes
     totals = {}
     for issn in issns:
         row = conn.execute("SELECT total FROM journal_article_total WHERE issn=?", (issn,)).fetchone()
@@ -313,14 +319,15 @@ def cmd_articles(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
                     if link.get("type") == "fulltext":
                         ft = link.get("url", "")
                 art_key = rec.get("id") or sha256_hex(
-                    f"{issn}|{doi}|{jb.get('title','')}".encode()).hexdigest()[:24]
+                    f"{issn}|{doi}|{jb.get('title','')}".encode())[:24]
                 conn.execute(
                     """INSERT OR IGNORE INTO articles (art_key,issn,doi,title,abstract,year,
                        fulltext_url,license_type,doaj_id,created_date,fetched_at)
                        VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-                    (art_key, issn, doi, (jb.get("title") or "")[:600],
-                     (jb.get("abstract") or "")[:6000], str(jb.get("year") or ""), ft,
-                     lic_type, rec.get("id"), rec.get("created_date"), now_iso()))
+                    (art_key, issn, doi, (jb.get("title") or ""),
+                     (jb.get("abstract") or ""), str(jb.get("year") or ""), ft,
+                     json.dumps(jb.get("license"), ensure_ascii=False) if jb.get("license") else None,
+                     rec.get("id"), rec.get("created_date"), now_iso()))
                 stored_this += 1
             conn.commit()
             logger.info("issn=%s %s page=%d got=%d stored=%d",
@@ -492,7 +499,7 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
     # 统一 parquet 输出（含既有 ok 行）
     out_rows = []
     for row in conn.execute(
-            """SELECT a.art_key,a.title,a.abstract,a.doi,j.license_type,'gold' AS oa_status,
+            """SELECT a.art_key,a.title,a.abstract,a.doi,a.license_type,'gold' AS oa_status,
                       a.fulltext_url,COALESCE(s.local_path,''),'DOAJ',s.status,a.issn
                FROM articles a
                JOIN journals j ON j.issn=a.issn
@@ -502,7 +509,7 @@ def cmd_fulltext(cfg: dict, rd: dict, cache: ApiCache, conn: sqlite3.Connection,
             "doc_id": "doaj-" + row[0], "title": row[1], "abstract": row[2], "doi": row[3],
             "license": row[4] or "unknown", "oa_status": "gold", "oa_url": row[5],
             "local_path": row[6], "source_db": "DOAJ",
-            "evidence_level": "fulltext" if row[7] else
+            "evidence_level": "fulltext" if row[7] == "ok" else
                               ("abstract_only" if (row[2] or row[1]) else "metadata_only"),
             "crawl_time": now_iso(),
             "source_id": "doaj-journal-" + row[10],
@@ -542,7 +549,19 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="fulltext 校准：最多处理 N 条")
     ap.add_argument("--limit-journals", type=int, default=0, help="校准：只处理前 N 刊")
     ap.add_argument("--limit-articles", type=int, default=0, help="校准：每刊最多 N 条")
+    ap.add_argument("--asset-plan", type=Path, help="versioned article-level reviewed acquisition plan")
     args = ap.parse_args()
+    if args.dry_run:
+        print(json.dumps({"mode":"dry-run","network_requests":0,"command":args.command}))
+        return 0
+    if args.command == "fulltext":
+        if not args.asset_plan:
+            ap.error("Fulltext requires --asset-plan; journal/OA flags do not grant publisher rights")
+        sys.path.insert(0, str(REPO / "src"))
+        from raed_agritrust.acquisition import Queue
+        result = Queue(REPO, json.loads(args.asset_plan.read_text())).run()
+        print(json.dumps({k:v for k,v in result.items() if k != "objects"}))
+        return 0
 
     cfg = load_config()
     rd = run_dirs(cfg, "doaj")

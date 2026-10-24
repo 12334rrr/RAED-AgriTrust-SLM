@@ -47,3 +47,14 @@ R4 缺失的 context、labels、可答性、专家及独立证据保持 pending/
 `inputs.html_profiles`按已经由原件哈希绑定的canonical URL主机选择显式解析规则。当前`nynct.xinjiang.gov.cn: xinjiang-gov-article-v1`只读唯一闭合的`div.detail-content`，保存原HTML Unicode半开范围、ArticleTitle、PubDate和ContentSource；没有正文容器时失败，不回退导航全文。完整原件及source_hash不变；规范正文变化产生新record/chunk版本，旧引用与完成快照保留。该规则未证明正文中的农业事实、适用条件或使用权。
 
 看板登记改为`python scripts/build_dashboard_raw_extensions.py --batch BATCH.json [--dry-run]`。batch含`files`列表，每条声明path/dataset/adapter/source_id/parsed_records；隔离与仅元数据应在dataset名称标明。脚本冻结实际字节数、mtime与SHA，幂等追加，旧冻结漂移即拒绝；缺文件明确报告。登记不授予用途权利，也不自动解析CropDP或重写已冻结原件。
+
+
+## Wikimedia / JATS 与旧快照约束（2026-10-24）
+
+`inputs.typed_inputs`仅为已声明的原件精确路径指定`wikimedia_xml`或`jats_xml`、dataset/source_url/revision/language；沿用v1 document与现有原文库，不扩充record_type枚举。current XML读取真实命名空间和单页单revision，保留修订时间（不是首次发布时间）、wikitext、分类、ref范围。领域选择单独记录scanned_pages与各排除数量，`parsed_records`是主命名空间非重定向的农业候选，不是全部百科页。选择版本变化应新建运行；未展开模板的wikitext不能自动作为咨询索引正文。
+
+JATS只提取真实body/abstract，保留章节、表格caption/行列/脚注与源XML，输出XPath及规范文本范围；无body、未知schema、实体声明失败。没有用正文前N字符替代全文。真实校准与限制见[全球获取报告](../research/global-acquisition-20261024-01/acquisition-report.md)。这两种适配不证明PDF/OCR、通用文档或observation/graph/media已完成。
+
+可选`inputs.baseline_snapshots`显式绑定本仓库冻结state.sqlite路径与SHA-256。dedup阶段只读检查旧库精确作品、正文和共享片段，在split/chunk前建立关联；继承旧冻结拆分，冲突组保守排除，不修改旧库。旧库已有精确正文与片段不重复切块；跨旧库近重复和翻译召回尚未测量。完成快照及未变正文引用保持原样。
+
+新增局部索引消费入口`release_acquisition_wave.py`复用v2台账、purpose gate、span检查和BM25。只对实际文章元数据与正文许可一致的文本放行download/index，其他用途unknown继续隔离；它产生`acquisition-index-release-v1`的partial_ready消费清单，不冒充完整auto-release READY或正式资格。

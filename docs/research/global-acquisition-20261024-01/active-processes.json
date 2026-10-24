@@ -1,0 +1,125 @@
+{
+  "at_utc": "2026-10-24T14:30:19.136724+00:00",
+  "processes": [
+    {
+      "run_id": "global-wikimedia-20261024-01",
+      "pid": 34615,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/download_zhwiki.py",
+        "--run",
+        "--plan",
+        "configs/acquisition/global-20261024/wikimedia.json"
+      ],
+      "log": "data/interim/global-wikimedia-20261024-01/_worker.log",
+      "exit_code": "pending",
+      "process_exists": true
+    },
+    {
+      "run_id": "global-agris-supervisor-20261024-01",
+      "pid": 54266,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-20261024/agris.json",
+        "--run-id",
+        "global-agris-supervisor-20261024-01",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-agris-supervisor-20261024-01/_worker.log",
+      "process_exists": true
+    },
+    {
+      "run_id": "global-pmc-20261024-01",
+      "pid": 54281,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/acquire_pmc.py",
+        "--search",
+        "data/interim/global-acquisition-20261024-01/_pmc_search",
+        "--config-dir",
+        "configs/acquisition/global-20261024"
+      ],
+      "log": "data/interim/global-pmc-20261024-01/_worker.log",
+      "process_exists": true
+    },
+    {
+      "run_id": "global-pmc-supervisor-20261024-02",
+      "pid": 45182,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_pmc_waves.py",
+        "--discovery",
+        "data/manifests/global-pmc-discovery-20261024-02/search-partitions.json",
+        "--first-search",
+        "data/interim/global-acquisition-20261024-01/_pmc_search",
+        "--prior-run",
+        "global-pmc-20261024-01",
+        "--run-id",
+        "global-pmc-supervisor-20261024-02",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-pmc-supervisor-20261024-02/_worker.log",
+      "process_exists": true
+    },
+    {
+      "run_id": "global-wiki-supervisor-20261024-01",
+      "pid": 55007,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_wikimedia_waves.py",
+        "--plan",
+        "configs/acquisition/global-20261024/wikimedia.json",
+        "--run-id",
+        "global-wiki-supervisor-20261024-01",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-wiki-supervisor-20261024-01/_worker.log",
+      "process_exists": true
+    },
+    {
+      "run_id": "global-wikimedia-download-supervisor-20261024-01",
+      "pid": 49959,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-20261024/wikimedia.json",
+        "--run-id",
+        "global-wikimedia-download-supervisor-20261024-01",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-wikimedia-download-supervisor-20261024-01/_worker.log",
+      "process_exists": true
+    },
+    {
+      "run_id": "dashboard-8767",
+      "pid": 58647,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "-m",
+        "raed_agritrust.dashboard",
+        "--root",
+        ".",
+        "--run-id",
+        "global-wave01-20261024-02-full",
+        "--port",
+        "8767"
+      ],
+      "log": "data/interim/global-acquisition-20261024-01/_dashboard.log",
+      "process_exists": true
+    }
+  ]
+}

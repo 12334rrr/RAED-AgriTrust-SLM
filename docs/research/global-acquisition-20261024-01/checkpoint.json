@@ -1,0 +1,504 @@
+{
+  "snapshot_at_utc": "2026-10-24T14:15:38.922721+00:00",
+  "client_timezone": "Asia/Shanghai",
+  "baseline_git": "e3a5c6c",
+  "resources": {
+    "physical_memory_bytes": 25769803776,
+    "logical_cpus": 10,
+    "free_disk_bytes": 701216423936,
+    "configured_spend_cap": 0
+  },
+  "acquisition_queues": [
+    {
+      "run_id": "global-wikimedia-20261024-01",
+      "status": "acquiring",
+      "at": "2026-10-24T14:04:18+00:00",
+      "verified_objects": 3,
+      "verified_bytes": 4788314801,
+      "requests": 4,
+      "transferred_bytes": null,
+      "cost": 0,
+      "teacher_calls": 0,
+      "state_counts": {
+        "queued": 18,
+        "downloading": 1,
+        "downloaded_verified": 3
+      },
+      "expected_objects": 22,
+      "status_ref": "data/interim/global-wikimedia-20261024-01/_status.json",
+      "status_file_sha256": "28c372e116248f8f469fd56b8c043a6f20b2a0a14199da48965922d9473dfa5b",
+      "partial_bytes_not_counted_as_verified": 2154933323,
+      "attempt_accounting_note": "requests are recorded response/transport attempts; earliest AGRIS checksum-failure response bytes were not fully recorded; discovery probes counted separately"
+    },
+    {
+      "run_id": "global-agris-20261024-01",
+      "status": "partial_ready",
+      "at": "2026-10-24T14:15:12+00:00",
+      "verified_objects": 216,
+      "verified_bytes": 1579427132,
+      "requests": 298,
+      "transferred_bytes": 2215583223,
+      "cost": 0,
+      "teacher_calls": 0,
+      "state_counts": {
+        "queued": 897,
+        "downloaded_verified": 216,
+        "failed": 37,
+        "retry_wait": 4
+      },
+      "expected_objects": 1154,
+      "status_ref": "data/interim/global-agris-20261024-01/_status.json",
+      "status_file_sha256": "f03e36c48d2d3d30f1b070e2dda212ac14999fbf11a4b9af7f63a5cb20f5bcac",
+      "partial_bytes_not_counted_as_verified": 300940618,
+      "attempt_accounting_note": "requests are recorded response/transport attempts; earliest AGRIS checksum-failure response bytes were not fully recorded; discovery probes counted separately"
+    },
+    {
+      "run_id": "global-pmc-20261024-01-metadata",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T14:12:14+00:00",
+      "verified_objects": 1000,
+      "verified_bytes": 1669664,
+      "requests": 1000,
+      "transferred_bytes": 1669664,
+      "cost": 0,
+      "teacher_calls": 0,
+      "state_counts": {
+        "downloaded_verified": 1000
+      },
+      "expected_objects": 1000,
+      "status_ref": "data/interim/global-pmc-20261024-01-metadata/_status.json",
+      "status_file_sha256": "fc06659ba81ca4a5c996df00789f78d0661cf866e899bfe1f147f5205059f0d7",
+      "partial_bytes_not_counted_as_verified": 0,
+      "attempt_accounting_note": "requests are recorded response/transport attempts; earliest AGRIS checksum-failure response bytes were not fully recorded; discovery probes counted separately"
+    },
+    {
+      "run_id": "global-pmc-20261024-01-fulltext",
+      "status": "acquiring",
+      "at": "2026-10-24T14:15:38+00:00",
+      "verified_objects": 117,
+      "verified_bytes": 19288737,
+      "requests": 117,
+      "transferred_bytes": 19288737,
+      "cost": 0,
+      "teacher_calls": 0,
+      "state_counts": {
+        "queued": 514,
+        "downloaded_verified": 117
+      },
+      "expected_objects": 631,
+      "status_ref": "data/interim/global-pmc-20261024-01-fulltext/_status.json",
+      "status_file_sha256": "0ddb5e206b606e772162eda53924d8b493a448bd6bb51f4e3afd1cb380f7d3db",
+      "partial_bytes_not_counted_as_verified": 0,
+      "attempt_accounting_note": "requests are recorded response/transport attempts; earliest AGRIS checksum-failure response bytes were not fully recorded; discovery probes counted separately"
+    },
+    {
+      "run_id": "global-pmc-calibration-20261024-01",
+      "status": "snapshot_complete",
+      "at": "2026-10-24T13:26:32+00:00",
+      "verified_objects": 6,
+      "verified_bytes": 1223741,
+      "requests": 6,
+      "transferred_bytes": 1223741,
+      "cost": 0,
+      "teacher_calls": 0,
+      "state_counts": {
+        "downloaded_verified": 6
+      },
+      "expected_objects": 6,
+      "status_ref": "data/interim/global-pmc-calibration-20261024-01/_status.json",
+      "status_file_sha256": "e7c31f4f5fe91f3a4e65c539bd02e824507b20feccb26d1208629e0a20e34e73",
+      "partial_bytes_not_counted_as_verified": 0,
+      "attempt_accounting_note": "requests are recorded response/transport attempts; earliest AGRIS checksum-failure response bytes were not fully recorded; discovery probes counted separately"
+    }
+  ],
+  "pmc_fulltext_physical_assets": 123,
+  "pmc_fulltext_unique_raw_sha256": 117,
+  "frozen_wave": {
+    "run_id": "global-wave01-20261024-02-full",
+    "physical_primary_files": 432,
+    "web_reprocessed": 400,
+    "agris_new_files_in_wave": 25,
+    "pmc_fulltexts": 6,
+    "wikimedia_shards": 1,
+    "counts": {
+      "benchmark_or_eval_records": 0,
+      "candidate_unique_chunks": 36556,
+      "canonical_unique_records": 80988,
+      "expert_verified": 0,
+      "formal_index_chunks": 0,
+      "formal_ordinary_qa_train": 0,
+      "formal_r3_samples": 0,
+      "formal_r4_items": 0,
+      "teacher_calls": 0
+    },
+    "validation": {
+      "chunk_id_uniqueness": true,
+      "failures": [],
+      "full_primary_denominator": 81100,
+      "group_split_leakage": false,
+      "input_conservation": true,
+      "input_records": 81100,
+      "input_terminal_states": {
+        "content_candidate": 12925,
+        "duplicate_content": 537,
+        "metadata_only": 12165,
+        "needs_review": 13574,
+        "parse_failed": 76,
+        "rejected_content": 41823
+      },
+      "original_hashes_verified": true,
+      "record_id_uniqueness": true,
+      "schema_validated": true,
+      "validated_chunk_references": 36597,
+      "validated_records": 80988
+    },
+    "per_source": {
+      "AGRIS-ODS": {
+        "candidate_unique_chunks": 36190,
+        "canonical_records": 80688,
+        "content_candidate": 12850,
+        "deduplicated_records": 80153,
+        "high_risk": 1033,
+        "input_records": 80688,
+        "input_terminal:content_candidate": 12817,
+        "input_terminal:duplicate_content": 535,
+        "input_terminal:metadata_only": 12165,
+        "input_terminal:needs_review": 13541,
+        "input_terminal:rejected_content": 41630,
+        "language:ar": 3,
+        "language:cat": 36,
+        "language:en": 74063,
+        "language:es": 1886,
+        "language:fr": 25,
+        "language:pol": 3,
+        "language:pt": 627,
+        "language:ru": 126,
+        "language:ukr": 55,
+        "language:unknown": 3861,
+        "language:zh": 3,
+        "metadata_only": 12165,
+        "needs_review": 13932,
+        "parsed_success": 80688,
+        "pending_evidence": 80688,
+        "pending_expert": 80688,
+        "pending_rights": 80688,
+        "rejected_content": 41741
+      },
+      "CrawledWeb": {
+        "candidate_unique_chunks": 208,
+        "canonical_records": 288,
+        "content_candidate": 102,
+        "deduplicated_records": 286,
+        "high_risk": 23,
+        "input_records": 400,
+        "input_terminal:content_candidate": 101,
+        "input_terminal:duplicate_content": 2,
+        "input_terminal:needs_review": 28,
+        "input_terminal:parse_failed": 76,
+        "input_terminal:rejected_content": 193,
+        "language:zh": 288,
+        "needs_review": 28,
+        "parsed_success": 324,
+        "pending_evidence": 288,
+        "pending_expert": 288,
+        "pending_rights": 288,
+        "rejected_content": 158
+      },
+      "PMC-OA-JATS": {
+        "candidate_unique_chunks": 111,
+        "canonical_records": 6,
+        "content_candidate": 2,
+        "deduplicated_records": 6,
+        "high_risk": 4,
+        "input_records": 6,
+        "input_terminal:content_candidate": 2,
+        "input_terminal:needs_review": 4,
+        "language:en": 6,
+        "needs_review": 4,
+        "parsed_success": 6,
+        "pending_evidence": 6,
+        "pending_expert": 6,
+        "pending_rights": 6
+      },
+      "Wikipedia-zh-current": {
+        "candidate_unique_chunks": 47,
+        "canonical_records": 6,
+        "content_candidate": 5,
+        "deduplicated_records": 6,
+        "high_risk": 1,
+        "input_records": 6,
+        "input_terminal:content_candidate": 5,
+        "input_terminal:needs_review": 1,
+        "language:zh": 6,
+        "needs_review": 1,
+        "parsed_success": 6,
+        "pending_evidence": 6,
+        "pending_expert": 6,
+        "pending_rights": 6
+      }
+    },
+    "summary_sha256": "d2ca387082243b46fc6921fc5276719b32e8b7f46c991b4ba0fdf272695dc950",
+    "global_exact_reconciliation": {
+      "baseline_snapshots": 1,
+      "exact_duplicate_records": 1,
+      "exact_passage_hashes": 33,
+      "matched_records": 315,
+      "near_duplicate_recall": "not_measured",
+      "translation_recall": "not_measured"
+    }
+  },
+  "index_release": {
+    "at": "2026-10-24T13:55:10+00:00",
+    "base_run": "global-wave01-20261024-02-full",
+    "corpus_sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72",
+    "cross_snapshot_metrics": {
+      "baseline_snapshots": 1,
+      "exact_duplicate_records": 1,
+      "exact_passage_hashes": 33,
+      "matched_records": 315,
+      "near_duplicate_recall": "not_measured",
+      "translation_recall": "not_measured"
+    },
+    "distillation_generated": 0,
+    "expert_calibration": "not_measured",
+    "formal_R1": 0,
+    "formal_R3": 0,
+    "formal_R4": 0,
+    "index_eligible_chunks": 111,
+    "index_quarantined_chunks": 36445,
+    "indexed_id_coverage": 1.0,
+    "ledger_sha256": "358c7a5b76397d9872f52f230c6ee1c8311e712c141de8808fd9dcaac9866787",
+    "loader_smoke_hits": [
+      {
+        "chunk_id": "9943de1f1d42c4ea79fd6e06f4ece5b12392405dfa7afc71952040f686788aed",
+        "score": 7.283296347599347
+      },
+      {
+        "chunk_id": "ffa5953a262445dc087607a2f8c0b50077e0a389f98bd2225d198c481a0fa4b9",
+        "score": 7.017446950738885
+      },
+      {
+        "chunk_id": "cf6d11886212aa32b5a4073341a7f67a19a346d4453b3ba80a1b5114e4ad5808",
+        "score": 6.711033812413987
+      },
+      {
+        "chunk_id": "7a149f540c9443ee41d2b4d19063038c960ec1d610d577a924fea777e95d0163",
+        "score": 6.625401556450885
+      },
+      {
+        "chunk_id": "25a7d54bbec714cefc391755be79ae4622703f389f9214e5f2f7b96fe78543b5",
+        "score": 6.550374326446738
+      }
+    ],
+    "near_duplicate_recall": "not_measured",
+    "output_id": "global-wave01-20261024-index",
+    "rights_quarantined_objects": [],
+    "schema_version": "acquisition-index-release-v1",
+    "scope": "article-body lexical index only",
+    "status": "partial_ready",
+    "train": 0
+  },
+  "wikipedia_relevance_recalibration": {
+    "background_entity_or_institution_excluded": 1411,
+    "domain_candidates": 2,
+    "domain_or_quality_excluded": 5624,
+    "input_sha256": "784dca7fd9f4c1ca1e83543692df558f4bc6ebcd883d70396a3661c3d6368c7e",
+    "non_main_or_redirect": 24495,
+    "rendered_plaintext": false,
+    "scanned_pages": 31532,
+    "selection_quality": "uncalibrated",
+    "titles": [
+      "中日渔业协定",
+      "热带雨林林业"
+    ]
+  },
+  "source_catalog": {
+    "families": 25,
+    "status_counts": {
+      "access_checked": 17,
+      "blocked_by_rights": 1,
+      "blocked_by_access": 6,
+      "failed": 1
+    },
+    "scope": "one official entry per family, not every member platform or licensed corpus"
+  },
+  "pmc_discovery": {
+    "query": "(wheat[Title] OR maize[Title] OR cotton[Title] OR irrigation[Title] OR \"plant disease\"[Title] OR \"soil fertility\"[Title]) AND open access[filter]",
+    "status": "selected_partitions_complete",
+    "scope": "publication-date partitions through 2026; undated/future publications not covered",
+    "selected_unique_ids": 30431,
+    "expected_ids_ref": "data/manifests/global-pmc-discovery-20261024-02/expected-pmcids.json",
+    "expected_ids_sha256": "b97d01ded0bbd71f8d9facccbf37198e5fff90a3ae0203aeeaa30d71d073fe35"
+  },
+  "processes": [
+    {
+      "run_id": "global-wikimedia-20261024-01",
+      "pid": 34615,
+      "process_exists": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/download_zhwiki.py",
+        "--run",
+        "--plan",
+        "configs/acquisition/global-20261024/wikimedia.json"
+      ],
+      "log": "data/interim/global-wikimedia-20261024-01/_worker.log"
+    },
+    {
+      "run_id": "global-agris-supervisor-20261024-01",
+      "pid": 54266,
+      "process_exists": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-20261024/agris.json",
+        "--run-id",
+        "global-agris-supervisor-20261024-01",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-agris-supervisor-20261024-01/_worker.log"
+    },
+    {
+      "run_id": "global-pmc-20261024-01",
+      "pid": 54281,
+      "process_exists": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/acquire_pmc.py",
+        "--search",
+        "data/interim/global-acquisition-20261024-01/_pmc_search",
+        "--config-dir",
+        "configs/acquisition/global-20261024"
+      ],
+      "log": "data/interim/global-pmc-20261024-01/_worker.log"
+    },
+    {
+      "run_id": "global-pmc-supervisor-20261024-02",
+      "pid": 45182,
+      "process_exists": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_pmc_waves.py",
+        "--discovery",
+        "data/manifests/global-pmc-discovery-20261024-02/search-partitions.json",
+        "--first-search",
+        "data/interim/global-acquisition-20261024-01/_pmc_search",
+        "--prior-run",
+        "global-pmc-20261024-01",
+        "--run-id",
+        "global-pmc-supervisor-20261024-02",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-pmc-supervisor-20261024-02/_worker.log"
+    },
+    {
+      "run_id": "global-wiki-supervisor-20261024-01",
+      "pid": 55007,
+      "process_exists": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_wikimedia_waves.py",
+        "--plan",
+        "configs/acquisition/global-20261024/wikimedia.json",
+        "--run-id",
+        "global-wiki-supervisor-20261024-01",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-wiki-supervisor-20261024-01/_worker.log"
+    },
+    {
+      "run_id": "global-wikimedia-download-supervisor-20261024-01",
+      "pid": 49959,
+      "process_exists": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-20261024/wikimedia.json",
+        "--run-id",
+        "global-wikimedia-download-supervisor-20261024-01",
+        "--max-hours",
+        "8"
+      ],
+      "log": "data/interim/global-wikimedia-download-supervisor-20261024-01/_worker.log"
+    },
+    {
+      "run_id": "dashboard-8767",
+      "pid": 44227,
+      "process_exists": true,
+      "command": [
+        "python",
+        "-u",
+        "-m",
+        "raed_agritrust.dashboard",
+        "--root",
+        ".",
+        "--run-id",
+        "rebuild-20261020-01-full",
+        "--port",
+        "8767"
+      ],
+      "log": "data/interim/global-acquisition-20261024-01/_dashboard.log"
+    }
+  ],
+  "dashboard_registration": {
+    "baseline_entries": 193,
+    "current_entries_at_snapshot": 1535,
+    "all_baseline_entries_unchanged": true,
+    "live_url": "http://127.0.0.1:8767/acquisition"
+  },
+  "validation": {
+    "unit_tests": 463,
+    "unit_tests_passed": true,
+    "frozen_wave_verify_only": {
+      "passed": true,
+      "verified_output_files": 26,
+      "scope": "selected_primary_inputs"
+    },
+    "no_paid_or_teacher_calls": true,
+    "global_near_duplicate_recall": "not_measured",
+    "expert_calibration": "not_measured"
+  },
+  "artifact_bindings": [
+    {
+      "path": "configs/acquisition/global-20261024/agris.json",
+      "bytes": 983029,
+      "sha256": "d3ad264a9f4304ad88f584f71f2e9712079c606b6f49f72dbdfbd30008f13de9"
+    },
+    {
+      "path": "configs/acquisition/global-20261024/pmc-calibration.json",
+      "bytes": 6442,
+      "sha256": "84e0d742089be6717bf1d73b6f92bbb27085a0bfc3f4b001101b6d04f6efefaf"
+    },
+    {
+      "path": "configs/acquisition/global-20261024/pmc-fulltext.json",
+      "bytes": 627390,
+      "sha256": "dacfeec36046c459b50f28afd9b03a35fd409e8f00e5e7744232c3b0ef1116d4"
+    },
+    {
+      "path": "configs/acquisition/global-20261024/pmc-metadata.json",
+      "bytes": 772807,
+      "sha256": "dd258265b0f712390a2b7cc1b9a368f834851236aaad4fd31fd6e7f3cbde1655"
+    },
+    {
+      "path": "configs/acquisition/global-20261024/wave01-unification.json",
+      "bytes": 56681,
+      "sha256": "a721860d0f71adbaae1f56931e3f6210443cffdecf9382fe123c0485bb76c880"
+    },
+    {
+      "path": "configs/acquisition/global-20261024/wikimedia.json",
+      "bytes": 35963,
+      "sha256": "c54b1b405950144134f8a667c2af7d3ef7da8bbae2dea70ff270f33a3b0530cb"
+    }
+  ]
+}

@@ -18,6 +18,8 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
           "/qualification": ("qualification.html", "text/html; charset=utf-8"),
+          "/acquisition": ("acquisition.html", "text/html; charset=utf-8"),
+          "/acquisition.js": ("acquisition.js", "text/javascript; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
 
 
@@ -72,6 +74,9 @@ def handler_for(snapshot: Snapshot):
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                elif parsed.path == '/api/acquisition':
+                    from .acquisition import status
+                    result = status(snapshot.root)
                 elif parsed.path == "/api/summary":
                     result = snapshot.overview()
                 elif parsed.path == "/api/status":
@@ -83,8 +88,10 @@ def handler_for(snapshot: Snapshot):
                 elif parsed.path == "/api/samples":
                     result = snapshot.samples(source=arg("source"))
                 elif parsed.path == "/api/raw-files":
+                    snapshot.refresh_raw_extensions()
                     result = snapshot.raw.list_files(source=arg("source"), query=arg("q"), page=int(arg("page", "1")), limit=int(arg("limit", "20")))
                 elif parsed.path == "/api/raw-page":
+                    snapshot.refresh_raw_extensions()
                     result = snapshot.raw.page(arg("file"), int(arg("offset", "0")),
                                                int(arg("limit", "5")),
                                                q=arg("q", ""), skip=int(arg("skip", "0")))

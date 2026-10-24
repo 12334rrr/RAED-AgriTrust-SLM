@@ -56,6 +56,11 @@ def code_state(root: Path) -> dict:
 def classify(path: Path, root: Path, cfg: dict) -> dict:
     rel = path.relative_to(root).as_posix()
     result = {"path": rel, "role": "excluded_support_asset", "exclusion_reason": "upstream_code_license_figure_or_metadata"}
+    typed = [s for s in cfg['inputs'].get('typed_inputs',[]) if s.get('path')==rel]
+    if typed:
+        if len(typed)!=1 or typed[0].get('adapter') not in {'wikimedia_xml', 'jats_xml'}:
+            raise ValueError('unknown or duplicate typed input specification')
+        return {**typed[0], 'role':'primary', 'path':rel}
     if rel.startswith(cfg["inputs"]["agris_xml_root"] + "/") and path.suffix.lower() == ".xml":
         result.update(role="primary", adapter="agris", dataset="AGRIS-ODS",
                       source_url="https://agris.fao.org/agris_ods/", revision="local_snapshot", original_split="unassigned")
@@ -161,7 +166,18 @@ def inventory(root: Path, cfg: dict, destination: Path) -> dict:
     for i, (path, entry) in enumerate(discover(root, cfg)):
         before = path.stat()
         entry.update(bytes=before.st_size, mtime_ns=before.st_mtime_ns, sha256=file_hash(path))
-        if entry.get("adapter") == "agris":
+        if entry.get('adapter') == 'jats_xml':
+            from .jats import read, content
+            content(read(path))
+            entry['parsed_records'] = 1
+        elif entry.get('adapter') == 'wikimedia_xml':
+            from .mediawiki import agricultural_pages, SELECTION_VERSION
+            selection_counts = {}
+            entry['parsed_records'] = sum(1 for _ in agricultural_pages(path, cfg, entry['language'], selection_counts))
+            entry['selection_counts'] = selection_counts
+            entry['selection_version'] = SELECTION_VERSION
+            entry['selection_unit'] = 'main_namespace_nonredirect_agricultural_candidates_by_body_rules'
+        elif entry.get("adapter") == "agris":
             try:
                 entry["parsed_records"] = sum(1 for _ in iter_agris(path))
             except Exception as exc:

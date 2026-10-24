@@ -292,7 +292,16 @@ def upstream_identifier(row: dict) -> str:
 def iter_source(root: Path, entry: dict, cfg: dict, web_links: dict, selected_xml_ids=None):
     path = root / entry["path"]
     adapter, dataset = entry["adapter"], entry.get("dataset", entry["adapter"])
-    if adapter == "agris":
+    if adapter == 'jats_xml':
+        from .jats import read, content
+        r = read(path)
+        yield 0, r, r['ids'].get('doi') or r['ids'].get('pmc') or r['ids'].get('pmcid'), content
+    elif adapter == "wikimedia_xml":
+        from functools import partial
+        from .mediawiki import agricultural_pages, content
+        for i, r in enumerate(agricultural_pages(path, cfg, entry['language'])):
+            yield i, r, r['page_id'], partial(content, language=entry['language'])
+    elif adapter == "agris":
         for r in iter_agris(path, selected_xml_ids):
             yield r["_source_ordinal"], r, r["record_id"], agris_content
     elif adapter == "mxode":

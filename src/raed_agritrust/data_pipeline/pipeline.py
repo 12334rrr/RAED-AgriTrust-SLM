@@ -89,7 +89,9 @@ def canonical(root: Path, entry: dict, pos: int, raw: dict | list, upstream: str
               registry: Registry, rules: QualityRules, store_ref: str, converter=None):
     adapter, dataset = entry["adapter"], entry["dataset"]
     source_ids = []
-    if adapter == "agris":
+    if adapter in ('wikimedia_xml', 'jats_xml'):
+        content, meta, kind, original = converter(raw)
+    elif adapter == "agris":
         content, meta, kind, original = converter(raw)
         if kind == "metadata" and not content["title"] and not meta["identifiers"]:
             meta["identifiers"] = ["xml:id=" + upstream] if upstream else []
@@ -133,14 +135,18 @@ def canonical(root: Path, entry: dict, pos: int, raw: dict | list, upstream: str
                  "crop": meta.get("crop", []), "region": meta.get("region", []), "growth_stage": meta.get("growth_stage", []),
                  "missing_fields": [k for k in ("crop", "region", "growth_stage", "validity", "factual_review") if not meta.get(k)],
                  "benchmark_or_eval_origin": bool(meta.get("benchmark_or_eval_origin", False))})
-    namespace = dataset if adapter in ("agris", "mxode", "html") else dataset + ":" + meta["revision"] + ":" + meta["original_split"]
+    namespace = dataset if adapter in ("agris", "mxode", "html", "wikimedia_xml", "jats_xml") else dataset + ":" + meta["revision"] + ":" + meta["original_split"]
     aliases = [digest(k) for k in work_keys(content, meta, upstream, namespace)]
     family = min(aliases)
     origin = [dataset, meta["revision"], meta["original_split"], upstream or digest(raw)]
     doc_id = digest([namespace, meta.get("canonical_url") or upstream or family])
     locator = {"type": adapter, "path": entry["path"], "upstream_id": upstream or None, "position": pos,
                "dataset": dataset, "revision": meta["revision"], "original_split": meta["original_split"]}
-    if adapter == "agris":
+    if adapter == 'wikimedia_xml':
+        locator['coordinate_system'] = 'page_id_revision_id_and_revision_wikitext_unicode'
+        locator['page_id'] = meta['page_id']
+        locator['revision_id'] = meta['revision_id']
+    elif adapter == "agris":
         locator["xml_fields"] = ["dc:title", "dc:description", "xml:lang"]
         locator["coordinate_system"] = "BibliographicResource_ordinal_zero_based"
     else:
@@ -353,6 +359,8 @@ def dedup_stage(root, cfg, store):
             check_resources(root, cfg)
     store.set("dedup_cursor", cursor)
     store.set("near_metrics", dict(metrics))
+    from .cross_snapshot import reconcile
+    reconcile(root,cfg,store)
     store.set("dedup_done", True)
     store.db.commit()
 
@@ -367,6 +375,9 @@ def split_stage(cfg, store):
         split = "train" if value < ratios["train"] else "dev" if value < ratios["train"] + ratios["dev"] else "test"
         store.db.execute("INSERT OR REPLACE INTO split_groups VALUES(?,?,?,?)", (family, group, split, benchmark))
     store.db.execute("UPDATE split_groups SET split='test',benchmark=1 WHERE group_id IN (SELECT group_id FROM split_groups WHERE benchmark=1)")
+    if cfg['inputs'].get('baseline_snapshots'):
+        from .cross_snapshot import constrain_splits
+        constrain_splits(store)
     store.db.execute("CREATE INDEX IF NOT EXISTS split_group_id ON split_groups(group_id)")
     store.set("split_done", True)
     store.db.commit()
@@ -410,9 +421,17 @@ def chunk_stage(root, cfg, store):
                WHERE r.rowid>? AND r.state='content_candidate' ORDER BY r.rowid"""
     for rowid, payload in store.db.execute(query, (cursor,)):
         record = final_record(store, Store.unpack(payload))
+        if cfg['inputs'].get('baseline_snapshots'):
+            from .cross_snapshot import external_exact
+            if external_exact(store,record['record_id']):
+                cursor=rowid
+                continue
         for start, end in chunk_ranges(record["content"]["text"], cfg["chunking"]):
             chunk = make_chunk(record, start, end, cfg)
             validate_chunk(chunk, record)
+            if cfg['inputs'].get('baseline_snapshots') and store.db.execute(
+                    'SELECT 1 FROM baseline_passages WHERE hash=?',(chunk['text_sha256'],)).fetchone():
+                continue
             eligible = int(purpose_decision(record, "index", benchmark_group=record["metadata"]["benchmark_group"])["eligible"])
             old = store.db.execute("SELECT chunk_id,payload,formal_index FROM chunks WHERE text_hash=?", (chunk["text_sha256"],)).fetchone()
             if old:

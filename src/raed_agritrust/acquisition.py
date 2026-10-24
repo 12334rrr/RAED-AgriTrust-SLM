@@ -1,0 +1,382 @@
+"""Persistent public asset queue. No credentials, paid APIs or teacher calls.
+
+Only explicit download=yes objects are executable. Terminal raw assets are
+registered immediately; data usage remains governed by the existing pipeline.
+"""
+from __future__ import annotations
+
+import bz2
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+import gzip
+import hashlib
+from http.client import HTTPException
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sqlite3
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+from .dashboard.registration import raw_path, register_batch
+from .data_pipeline.contract import digest, file_hash
+from .data_pipeline.inventory import atomic_json, now
+
+SCHEMA = "public-acquisition-queue-v1"
+UA = "RAED-AgriTrust-SLM/1.0 (private agricultural research; public datasets)"
+
+
+class ResourceLimit(OSError):
+    """A configured byte/disk boundary, distinct from transport/lock errors."""
+
+
+def retry_after(value, timestamp=None):
+    timestamp = time.time() if timestamp is None else timestamp
+    try:
+        return max(timestamp, timestamp + float(value))
+    except (TypeError, ValueError):
+        try:
+            return max(timestamp, parsedate_to_datetime(value).timestamp())
+        except (TypeError, ValueError, OverflowError):
+            return timestamp + 60
+
+
+def checked_url(url, hosts):
+    p = urllib.parse.urlsplit(url)
+    if (p.scheme != "https" or p.hostname not in hosts or p.username or p.password
+            or p.port not in (None, 443) or p.fragment):
+        raise ValueError("URL outside explicit HTTPS host scope")
+    if any(k.lower() in {"api_key", "key", "token", "password"}
+           for k, _ in urllib.parse.parse_qsl(p.query)):
+        raise ValueError("credential query parameters are not supported")
+    return url
+
+
+class Redirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, hosts):
+        self.hosts = hosts
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        checked_url(newurl, self.hosts)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+@contextmanager
+def lease(path):
+    """OS advisory lock releases after crash; PID is informational, never kill it."""
+    import fcntl
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError("acquisition already running") from exc
+        f.seek(0)
+        f.truncate()
+        json.dump({"pid": os.getpid(), "started_at": now()}, f)
+        f.flush()
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def validate_asset(path, spec, expanded_max):
+    actual = file_hash(path)
+    if spec.get("expected_sha256") and actual != spec["expected_sha256"]:
+        raise ValueError("upstream SHA256 mismatch")
+    if spec.get('expected_md5'):
+        md5 = hashlib.md5(usedforsecurity=False)
+        with path.open('rb') as f:
+            while block := f.read(1024*1024):
+                md5.update(block)
+        if md5.hexdigest() != spec['expected_md5']:
+            raise ValueError('upstream MD5 mismatch')
+    if spec.get("expected_bytes") is not None and path.stat().st_size != spec["expected_bytes"]:
+        raise ValueError("upstream byte count mismatch")
+    with path.open("rb") as f:
+        prefix = f.read(512).lstrip()
+    kind = spec["format"]
+    if kind == "pdf" and not prefix.startswith(b"%PDF-"):
+        raise ValueError("not a PDF signature")
+    if kind == 'json':
+        if path.stat().st_size > 16*1024*1024:
+            raise ValueError('JSON asset exceeds bounded object size')
+        json.loads(path.read_text(encoding='utf-8'))
+    if kind in ("xml", "xml.bz2", "xml.gz", "jats"):
+        opener = bz2.open if kind.endswith("bz2") else gzip.open if kind.endswith("gz") else open
+        with opener(path, "rb") as f:
+            header = f.read(65536)
+        # ElementTree never resolves external DTDs. JATS PUBLIC doctype is
+        # permitted; all ENTITY declarations/internal subsets remain forbidden.
+        unsafe = br'<!\s*ENTITY|<!DOCTYPE[^>]*\[' if kind == 'jats' else br'<!\s*(DOCTYPE|ENTITY)'
+        if not header.lstrip().startswith(b"<") or re.search(unsafe, header, re.I):
+            raise ValueError("unsafe or non-XML asset")
+        # Stream and validate the complete compressed container and XML document.
+        size, count = 0, 0
+        parser = ET.XMLPullParser(events=("start", "end"))
+        stack = []
+        with opener(path, "rb") as f:
+            tail = b""
+            while block := f.read(1024 * 1024):
+                size += len(block)
+                if size > expanded_max:
+                    raise ValueError("expanded XML budget exceeded")
+                if re.search(unsafe, tail + block, re.I):
+                    raise ValueError("unsafe XML declaration")
+                tail = block[-64:]
+                parser.feed(block)
+                for event, elem in parser.read_events():
+                    if event == "start":
+                        stack.append(elem)
+                    else:
+                        count += 1
+                        elem.clear()
+                        if len(stack) > 1:
+                            stack[-2].remove(elem)
+                        stack.pop()
+            parser.close()
+        if not count:
+            raise ValueError("empty XML document")
+    return actual
+
+
+class Queue:
+    def __init__(self, root, plan):
+        self.root, self.plan = Path(root).resolve(), plan
+        if plan["schema_version"] != SCHEMA or plan["spend_cap"] != 0:
+            raise ValueError("unsupported plan or nonzero spend cap")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,90}", plan["run_id"]):
+            raise ValueError("unsafe run ID")
+        self.directory = self.root / "data/interim" / plan["run_id"]
+        self.metrics = {"bytes": 0, "http": None}
+
+    def connect(self):
+        self.directory.mkdir(parents=True, exist_ok=True)
+        db = sqlite3.connect(self.directory / "_queue.sqlite")
+        db.row_factory = sqlite3.Row
+        db.executescript("""
+          PRAGMA journal_mode=WAL;
+          CREATE TABLE IF NOT EXISTS checkpoint(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS source(id TEXT PRIMARY KEY,spec TEXT NOT NULL,
+            blocked INTEGER NOT NULL DEFAULT 0,next_retry REAL NOT NULL DEFAULT 0);
+          CREATE TABLE IF NOT EXISTS object(id TEXT PRIMARY KEY,source_id TEXT NOT NULL,
+            spec TEXT NOT NULL,state TEXT NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,
+            next_retry REAL NOT NULL DEFAULT 0,bytes INTEGER,sha256 TEXT,error TEXT);
+          CREATE TABLE IF NOT EXISTS attempt(id INTEGER PRIMARY KEY,object_id TEXT,
+            started_at TEXT,finished_at TEXT,http INTEGER,bytes INTEGER,error TEXT);
+        """)
+        bound = db.execute("SELECT value FROM checkpoint WHERE key='plan_sha256'").fetchone()
+        if bound and bound[0] != digest(self.plan):
+            db.close()
+            raise ValueError("plan changed; create a fresh queue run ID")
+        db.execute("INSERT OR IGNORE INTO checkpoint VALUES('plan_sha256',?)", (digest(self.plan),))
+        for source in self.plan["sources"]:
+            db.execute("INSERT OR IGNORE INTO source(id,spec) VALUES(?,?)", (source["source_id"], json.dumps(source)))
+        for spec in self.plan["objects"]:
+            checked_url(spec["url"], self.plan["allowed_hosts"])
+            raw_path(self.root, spec["path"])
+            state = "queued" if spec["rights"]["download"] == "yes" else "rights_unknown"
+            db.execute("INSERT OR IGNORE INTO object(id,source_id,spec,state) VALUES(?,?,?,?)",
+                       (spec["object_id"], spec["source_id"], json.dumps(spec), state))
+        # Leased worker may have died during a download. Its .part is owned by spec hash.
+        db.execute("UPDATE object SET state='retry_wait' WHERE state='downloading'")
+        # Compatibility repair for early queue-v1 registration contention.
+        # Attempt logs stay immutable; only the recoverable object state moves.
+        db.execute("""UPDATE object SET state='retry_wait' WHERE state='blocked_by_resource'
+          AND error LIKE 'FileExistsError:%dashboard-raw-extensions.lock%'
+          AND attempts<?""",(self.plan['max_attempts'],))
+        db.commit()
+        return db
+
+    def dry_run(self):
+        """Deliberately no connection, file creation, HTTP, HEAD or DNS."""
+        executable = [s for s in self.plan["objects"] if s["rights"]["download"] == "yes"]
+        return {"mode": "dry-run", "network_requests": 0, "objects": len(executable),
+                "expected_bytes": sum(s.get("expected_bytes") or 0 for s in executable),
+                "unknown_sizes": sum(s.get("expected_bytes") is None for s in executable),
+                "disk_free": shutil.disk_usage(self.root).free, "spend_cap": 0}
+
+    def download(self, spec, opener, remaining):
+        target = raw_path(self.root, spec["path"])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            sha = validate_asset(target, spec, self.plan["expanded_max_bytes"])
+            self.register(spec)
+            return {"bytes": target.stat().st_size, "sha256": sha, "http": None, "transferred": 0}
+        part = target.with_name(target.name + ".part")
+        meta_path = self.directory / ("_partial-" + digest(spec) + ".json")
+        if part.is_symlink() or meta_path.is_symlink():
+            raise ValueError("partial path must not be a symlink")
+        old = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+        if part.exists() and old.get("spec_sha256") != digest(spec):
+            raise ValueError("unowned partial file")
+        complete_md5 = False
+        if part.exists() and spec.get('expected_md5'):
+            md5 = hashlib.md5(usedforsecurity=False)
+            with part.open('rb') as f:
+                while block := f.read(1024*1024):
+                    md5.update(block)
+            complete_md5 = md5.hexdigest() == spec['expected_md5']
+        if part.exists() and ((spec.get('expected_bytes') == part.stat().st_size
+                and spec.get('expected_sha256')) or complete_md5):
+            sha = validate_asset(part, spec, self.plan['expanded_max_bytes'])
+            os.replace(part,target)
+            self.register(spec)
+            return {'bytes':target.stat().st_size,'sha256':sha,'http':None,'transferred':0}
+        offset = part.stat().st_size if part.exists() else 0
+        etag = old.get("etag")
+        validator = etag if etag and not etag.startswith("W/") else old.get("last_modified")
+        if not validator and not spec.get("expected_sha256"):
+            offset = 0
+        headers = {"User-Agent": UA, "Accept-Encoding": "identity"}
+        if offset:
+            headers["Range"] = f"bytes={offset}-"
+            if validator:
+                headers["If-Range"] = validator
+        maximum = min(spec["max_bytes"], remaining)
+        if spec.get("expected_bytes") and spec["expected_bytes"] - offset > maximum:
+            raise ResourceLimit("object exceeds remaining byte budget")
+        if shutil.disk_usage(self.root).free < maximum + self.plan["reserve_bytes"]:
+            raise ResourceLimit("disk reserve boundary")
+        self.metrics['http'] = -1  # Request attempted, even if connection times out.
+        with opener.open(urllib.request.Request(spec["url"], headers=headers), timeout=self.plan["timeout_seconds"]) as r:
+            self.metrics['http'] = r.status
+            checked_url(r.geturl(), self.plan["allowed_hosts"])
+            resumed = r.status == 206 and offset > 0
+            if r.status not in (200, 206) or (r.status == 206 and not resumed):
+                raise ValueError("unexpected HTTP partial/status")
+            if resumed:
+                match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", r.headers.get("Content-Range", ""))
+                if not match or int(match[1]) != offset or int(match[2]) + 1 != int(match[3]):
+                    raise ValueError("Content-Range inconsistent")
+                if etag and r.headers.get("ETag") != etag:
+                    raise ValueError("ETag changed; mixed version refused")
+                if not etag and old.get("last_modified") and r.headers.get("Last-Modified") != old["last_modified"]:
+                    raise ValueError("Last-Modified changed; mixed version refused")
+            else:
+                offset = 0
+            if "html" in r.headers.get("Content-Type", "").lower() and spec["format"] not in ("html", "text"):
+                raise ValueError("HTML response instead of requested asset")
+            length = int(r.headers["Content-Length"]) if r.headers.get("Content-Length") else None
+            if length is not None and length > maximum:
+                raise ResourceLimit("Content-Length exceeds byte budget")
+            atomic_json(meta_path, {"spec_sha256": digest(spec), "etag": r.headers.get("ETag"),
+                                  "last_modified": r.headers.get("Last-Modified")})
+            count, updated = 0, time.monotonic()
+            with part.open("ab" if resumed else "wb") as f:
+                while block := r.read(1024 * 1024):
+                    count += len(block)
+                    self.metrics['bytes'] = count
+                    if count > maximum or offset + count > spec["max_bytes"]:
+                        raise ValueError("stream exceeded byte budget")
+                    f.write(block)
+                    if time.monotonic() - updated > 20:
+                        print(json.dumps({"object": spec["object_id"], "bytes": offset + count,
+                                          "phase": "downloading"}), flush=True)
+                        updated = time.monotonic()
+                f.flush()
+                os.fsync(f.fileno())
+            if count == 0 or (length is not None and count != length):
+                raise ValueError("truncated response; partial retained")
+        sha = validate_asset(part, spec, self.plan["expanded_max_bytes"])
+        os.replace(part, target)
+        self.register(spec)
+        return {"bytes": target.stat().st_size, "sha256": sha, "http": r.status, "transferred": count}
+
+    def register(self, spec):
+        for attempt in range(50):
+            try:
+                register_batch(self.root, [{"path": spec["path"], "dataset": spec["dataset"],
+                               "adapter": spec.get("dashboard_adapter", "file_asset"),
+                               "source_id": spec["source_id"], "parsed_records": None}])
+                return
+            except FileExistsError:
+                if attempt==49:
+                    raise
+                time.sleep(0.1)
+
+    def snapshot(self, db, status):
+        objects = [dict(r) for r in db.execute("SELECT * FROM object ORDER BY id")]
+        for row in objects:
+            row["spec"] = json.loads(row["spec"])
+        report = {"schema_version": SCHEMA, "run_id": self.plan["run_id"], "at": now(),
+                  "status": status, "pid": os.getpid(), "plan_sha256": digest(self.plan),
+                  "objects": objects, "requests": db.execute("SELECT COUNT(*) FROM attempt WHERE http IS NOT NULL").fetchone()[0],
+                  "transferred_bytes": db.execute("SELECT COALESCE(SUM(bytes),0) FROM attempt").fetchone()[0],
+                  "verified_objects": sum(r["state"] == "downloaded_verified" for r in objects),
+                  "verified_bytes": sum(r["bytes"] or 0 for r in objects if r["state"] == "downloaded_verified"),
+                  "cost": 0, "teacher_calls": 0}
+        atomic_json(self.directory / "_status.json", report)
+        return report
+
+    def run(self):
+        with lease(self.directory / "_worker.lock"):
+            db = self.connect()
+            opener = urllib.request.build_opener(Redirect(self.plan["allowed_hosts"]))
+            transferred = db.execute('SELECT COALESCE(SUM(bytes),0) FROM attempt').fetchone()[0]
+            requests = db.execute('SELECT COUNT(*) FROM attempt WHERE http IS NOT NULL').fetchone()[0]
+            status = "partial_ready"
+            try:
+                while requests < self.plan["max_requests"]:
+                    row = db.execute("""SELECT o.* FROM object o JOIN source s ON s.id=o.source_id
+                      WHERE o.state IN ('queued','retry_wait') AND o.next_retry<=?
+                      AND s.blocked=0 AND s.next_retry<=? AND o.attempts<? ORDER BY o.rowid LIMIT 1""",
+                      (time.time(), time.time(), self.plan["max_attempts"])).fetchone()
+                    if row is None:
+                        break
+                    if transferred >= self.plan["max_transfer_bytes"]:
+                        status = "blocked_by_resource"
+                        break
+                    spec = json.loads(row["spec"])
+                    db.execute("UPDATE object SET state='downloading',attempts=attempts+1 WHERE id=?", (row["id"],))
+                    cur = db.execute("INSERT INTO attempt(object_id,started_at) VALUES(?,?)", (row["id"], now()))
+                    db.commit()
+                    self.snapshot(db, "acquiring")
+                    http, count, error = None, 0, None
+                    self.metrics = {"bytes": 0, "http": None}
+                    try:
+                        result = self.download(spec, opener, self.plan["max_transfer_bytes"] - transferred)
+                        http, count = result["http"], result["transferred"]
+                        db.execute("UPDATE object SET state='downloaded_verified',bytes=?,sha256=?,error=NULL WHERE id=?",
+                                   (result["bytes"], result["sha256"], row["id"]))
+                    except urllib.error.HTTPError as exc:
+                        http, error = exc.code, f"HTTP {exc.code}"
+                        if exc.code in (401, 403):
+                            db.execute("UPDATE source SET blocked=1 WHERE id=?", (row["source_id"],))
+                            state, next_at = "blocked_access", 0
+                        elif exc.code in (429, 503):
+                            state = "retry_wait"
+                            next_at = retry_after(exc.headers.get("Retry-After"))
+                            db.execute("UPDATE source SET next_retry=? WHERE id=?", (next_at, row["source_id"]))
+                        else:
+                            state, next_at = "failed", 0
+                        db.execute("UPDATE object SET state=?,next_retry=?,error=? WHERE id=?", (state, next_at, error, row["id"]))
+                    except (OSError, ValueError, EOFError, ET.ParseError, HTTPException) as exc:
+                        error = type(exc).__name__ + ": " + str(exc)[:180]
+                        state = "blocked_by_resource" if isinstance(exc, ResourceLimit) else "retry_wait"
+                        if row["attempts"] + 1 >= self.plan["max_attempts"]:
+                            state = "failed"
+                        db.execute("UPDATE object SET state=?,next_retry=?,error=? WHERE id=?",
+                                   (state, time.time() + 60 * (row["attempts"] + 1), error, row["id"]))
+                    count = self.metrics['bytes']
+                    http = http if http is not None else self.metrics['http']
+                    transferred += count
+                    requests += int(http is not None)
+                    db.execute("UPDATE attempt SET finished_at=?,http=?,bytes=?,error=? WHERE id=?", (now(), http, count, error, cur.lastrowid))
+                    db.commit()
+                    self.snapshot(db, "acquiring")
+                    print(json.dumps({"object": row["id"], "http": http, "transferred": count, "error": error}), flush=True)
+                    time.sleep(self.plan["min_interval_seconds"])
+                pending = db.execute("SELECT COUNT(*) FROM object WHERE state!='downloaded_verified'").fetchone()[0]
+                if not pending:
+                    status = "snapshot_complete"
+                return self.snapshot(db, status)
+            finally:
+                db.close()

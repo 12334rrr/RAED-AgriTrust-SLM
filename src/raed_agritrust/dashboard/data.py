@@ -81,7 +81,7 @@ class Snapshot:
         if not ext_path.is_file():
             return {"accepted": accepted, "skipped": skipped, "path": None}
         data = load_json(ext_path)
-        allowed_adapters = {"json_array", "jsonl", "mxode", "agris", "html"}
+        allowed_adapters = {"json_array", "jsonl", "mxode", "agris", "html", "file_asset"}
         raw_root = (self.root / "data/raw").resolve()
         for entry in data.get("files", []):
             path = (self.root / entry.get("path", "")).resolve()
@@ -105,6 +105,17 @@ class Snapshot:
         return {"schema": "dashboard-raw-extensions-v1",
                 "accepted": [e["entry"]["path"] for e in self.raw_extensions["accepted"]],
                 "skipped": self.raw_extensions["skipped"]}
+
+    def refresh_raw_extensions(self):
+        """Read newly registered assets without rebuilding the frozen corpus."""
+        from .raw import RawReader
+        base = load_json(self.interim / 'input_manifest.json')
+        extensions = self._load_raw_extensions()
+        seen = {e['path'] for e in base.get('files',[]) if e.get('role')=='primary'}
+        manifest = {**base,'files':base.get('files',[])+[e['entry'] for e in extensions['accepted']
+                                                     if e['entry']['path'] not in seen]}
+        reader = RawReader(self.root,manifest)
+        self.raw_extensions,self.input_manifest,self.raw=extensions,manifest,reader
 
 
     def __init__(self, root: Path, run_id: str):

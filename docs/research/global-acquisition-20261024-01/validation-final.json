@@ -1,0 +1,23 @@
+{
+  "at_utc": "2026-10-24T14:30:19.128310+00:00",
+  "unit_tests": 464,
+  "unit_tests_passed": true,
+  "test_log_ref": "data/interim/global-acquisition-20261024-01/_unit-tests-final-05.log",
+  "test_log_sha256": "c0f0f6e77d6ac2e90deb3c7b6724474d15426b72db6cf547b2523e55151e0335",
+  "frozen_wave_hash_verification": {
+    "passed": true,
+    "verified_output_files": 26,
+    "scope": "selected_primary_inputs"
+  },
+  "live_dashboard": {
+    "url": "http://127.0.0.1:8767/acquisition",
+    "normalized_run": "global-wave01-20261024-02-full",
+    "browser_index_rows": 80988,
+    "pmc_records_loaded": 2,
+    "index_release_chunks": 111,
+    "index_id_coverage": 1.0
+  },
+  "root_whitelist_checked_by_tests": true,
+  "git_diff_check_passed": true,
+  "scope": "engineering tests and real loaders; not expert/agricultural topic acceptance"
+}

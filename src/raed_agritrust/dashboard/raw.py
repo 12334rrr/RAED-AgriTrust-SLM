@@ -69,7 +69,11 @@ def xml_tree(element):
 
 
 def original_rows(path: Path, adapter: str):
-    if adapter == "json_array":
+    if adapter == "file_asset":
+        yield {"original_format": "file_asset", "filename": path.name,
+               "bytes": path.stat().st_size, "preview_kind": "file_metadata_only",
+               "note": "原始资产登记；不是正文记录分页，解析状态见获取清单。"}
+    elif adapter == "json_array":
         yield from json_array(path)
     elif adapter == "jsonl":
         with path.open("rb") as handle:
@@ -141,7 +145,7 @@ class RawReader:
             if not path.is_relative_to(self.root / "data/raw"):
                 raise DashboardError("原始输入清单包含数据目录以外的路径。")
             key = hashlib.sha256(entry["path"].encode()).hexdigest()[:24]
-            format_name = {"json_array": "JSON", "jsonl": "JSONL", "mxode": "Parquet → JSON", "agris": "XML → JSON", "html": "HTML → JSON文本"}.get(entry.get("adapter"), "未支持格式")
+            format_name = {"json_array": "JSON", "jsonl": "JSONL", "mxode": "Parquet → JSON", "agris": "XML → JSON", "html": "HTML → JSON文本", "file_asset": "原件文件元数据"}.get(entry.get("adapter"), "未支持格式")
             self.files[key] = {"key": key, "name": path.name, "format": format_name, **entry}
             self.paths[entry["path"]] = key
 
@@ -183,7 +187,7 @@ class RawReader:
         else:
             deadline = time.monotonic() + 8
             items = []
-            total = 1 if entry["adapter"] == "html" else entry.get("parsed_records")
+            total = 1 if entry["adapter"] in ("html", "file_asset") else entry.get("parsed_records")
             generator = original_rows(path, entry["adapter"])
             scanned = 0
             skipped_matches = 0

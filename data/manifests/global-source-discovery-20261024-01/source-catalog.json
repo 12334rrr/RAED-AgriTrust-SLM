@@ -1,0 +1,902 @@
+{
+  "schema_version": "global-source-catalog-v1",
+  "run_id": "global-source-discovery-20261024-01",
+  "sources": [
+    {
+      "source_id": "local",
+      "source_family_name": "本机存量",
+      "country_or_region": "local",
+      "official_entry_url": null,
+      "discovered_at": "2026-10-24T13:27:03.553355+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "本仓库manifest与恢复计划",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验"
+    },
+    {
+      "source_id": "wikipedia",
+      "source_family_name": "多语维基百科",
+      "country_or_region": "global",
+      "official_entry_url": "https://wikitech.wikimedia.org/wiki/MediaWiki_Content_File_Exports",
+      "discovered_at": "2026-10-24T13:27:03.554156+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "zh/en current 2026-10-01",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://wikitech.wikimedia.org/wiki/MediaWiki_Content_File_Exports",
+      "access_checked_at": "2026-10-24T13:27:05.085095+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-wikipedia.bin",
+        "sha256": "a651569547867c8f01571c1804df7d4358ca4b09b11d87de257c798b5c4a4841",
+        "bytes": 63707
+      }
+    },
+    {
+      "source_id": "wikidata",
+      "source_family_name": "Wikidata及教材",
+      "country_or_region": "global",
+      "official_entry_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "discovered_at": "2026-10-24T13:27:05.086115+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "CC0仅结构化实体",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "access_checked_at": "2026-10-24T13:27:06.494968+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-wikidata.bin",
+        "sha256": "4d8ac6d487771432fec696c247f7e83ecede0dc2e3cfe480aeacfd6851ba6af8",
+        "bytes": 67258
+      }
+    },
+    {
+      "source_id": "baidu",
+      "source_family_name": "百度及商业百科",
+      "country_or_region": "CN",
+      "official_entry_url": "https://m.baidu.com/usrprofile?action=agreement&page=copy",
+      "discovered_at": "2026-10-24T13:27:06.496040+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "blocked_by_rights",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "未取得本项目对应批量获取/训练许可；不抓取百科正文",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://m.baidu.com/usrprofile?action=agreement&page=copy",
+      "access_checked_at": "2026-10-24T13:27:08.684893+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-baidu.bin",
+        "sha256": "e043116bee7529897cfa239b10cd298c23ab22884096e035aab4da085d54eeea",
+        "bytes": 10257
+      }
+    },
+    {
+      "source_id": "agris",
+      "source_family_name": "FAO AGRIS",
+      "country_or_region": "global",
+      "official_entry_url": "https://www.fao.org/agris/download",
+      "discovered_at": "2026-10-24T13:27:08.686062+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "元数据与全文分开",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://www.fao.org/agris/download",
+      "access_checked_at": "2026-10-24T13:27:10.424848+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-agris.bin",
+        "sha256": "8c0df87079668000e8dd08ff502e10f565f6030606f9c9593283d6767eb61005",
+        "bytes": 33057
+      }
+    },
+    {
+      "source_id": "fao-knowledge",
+      "source_family_name": "FAO知识库",
+      "country_or_region": "global",
+      "official_entry_url": "https://knowledge.fao.org/",
+      "discovered_at": "2026-10-24T13:27:10.425873+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "blocked_by_access",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "逐文档许可",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "error_type": "URLError",
+      "access_checked_at": "2026-10-24T13:27:12.385816+00:00"
+    },
+    {
+      "source_id": "faostat",
+      "source_family_name": "统计与水资源",
+      "country_or_region": "global",
+      "official_entry_url": "https://www.fao.org/faostat/en/",
+      "discovered_at": "2026-10-24T13:27:12.386139+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "table/observation,非R1正文",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://www.fao.org/faostat/en/",
+      "access_checked_at": "2026-10-24T13:27:14.715409+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-faostat.bin",
+        "sha256": "e7d6c678671ba94e79217f3ed76de34cf93d3414d9677cedecb66c84089846af",
+        "bytes": 3752
+      }
+    },
+    {
+      "source_id": "agrovoc",
+      "source_family_name": "AGROVOC术语",
+      "country_or_region": "global",
+      "official_entry_url": "https://agrovoc.fao.org/",
+      "discovered_at": "2026-10-24T13:27:14.716409+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "entity_relation,非R1正文",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://agrovoc.fao.org/",
+      "access_checked_at": "2026-10-24T13:27:16.456667+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-agrovoc.bin",
+        "sha256": "2ddfa0a9e793f5405666704dc3aae60c17c49e6875e85e834bfbb323970c1ace",
+        "bytes": 23953
+      }
+    },
+    {
+      "source_id": "doaj",
+      "source_family_name": "DOAJ",
+      "country_or_region": "global",
+      "official_entry_url": "https://doaj.org/docs/public-data-dump/",
+      "discovered_at": "2026-10-24T13:27:16.457558+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "dump需个案批准；metadata非全文",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://doaj.org/docs/public-data-dump/",
+      "access_checked_at": "2026-10-24T13:27:18.326366+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-doaj.bin",
+        "sha256": "948c71a117d24803a3e249fdbcf724740ab7bc2d310901e15fe99a0b168f47be",
+        "bytes": 55024
+      }
+    },
+    {
+      "source_id": "openalex",
+      "source_family_name": "OpenAlex/Crossref/Unpaywall",
+      "country_or_region": "global",
+      "official_entry_url": "https://help.openalex.org/api/authentication/",
+      "discovered_at": "2026-10-24T13:27:18.327334+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "无需key基本查询与需key规模分页分开",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://help.openalex.org/api/authentication/",
+      "access_checked_at": "2026-10-24T13:27:19.836272+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-openalex.bin",
+        "sha256": "73c7afab284427af1f4fa1be2208715a5508e31403508ab1487a5cca0939ce4e",
+        "bytes": 40090
+      }
+    },
+    {
+      "source_id": "pmc",
+      "source_family_name": "PMC/Europe PMC",
+      "country_or_region": "global",
+      "official_entry_url": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+      "discovered_at": "2026-10-24T13:27:19.837855+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "当前S3逐篇许可",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+      "access_checked_at": "2026-10-24T13:27:21.715255+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-pmc.bin",
+        "sha256": "113332e96e5c5082b51d5f63367ed96184d649c68c2858d0720768aec6c739b6",
+        "bytes": 94223
+      }
+    },
+    {
+      "source_id": "usda",
+      "source_family_name": "USDA PubAg/数据",
+      "country_or_region": "US",
+      "official_entry_url": "https://data.nal.usda.gov/",
+      "discovered_at": "2026-10-24T13:27:21.716408+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "逐资产许可",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://www.nal.usda.gov/services/agdatacommons",
+      "access_checked_at": "2026-10-24T13:27:26.975627+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-usda.bin",
+        "sha256": "69ca3d212ce837116c001061d01f3f644c3842a8fc364dca623040275465c599",
+        "bytes": 44104
+      }
+    },
+    {
+      "source_id": "cgiar",
+      "source_family_name": "CGIAR/CGSpace",
+      "country_or_region": "global",
+      "official_entry_url": "https://cgspace.cgiar.org/",
+      "discovered_at": "2026-10-24T13:27:26.977005+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "blocked_by_access",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "逐机构逐文档许可",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 429,
+      "error_type": "HTTPError",
+      "access_checked_at": "2026-10-24T13:27:28.615768+00:00"
+    },
+    {
+      "source_id": "extension",
+      "source_family_name": "大学农技推广",
+      "country_or_region": "US",
+      "official_entry_url": "https://extension.umn.edu/",
+      "discovered_at": "2026-10-24T13:27:28.616063+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "逐文档许可与适用地域",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://extension.umn.edu/",
+      "access_checked_at": "2026-10-24T13:27:30.385435+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-extension.bin",
+        "sha256": "92bc1e3ec493000a8db12f5a68c24e1068f312e13a5373dfb4be2a98f42b9621",
+        "bytes": 101208
+      }
+    },
+    {
+      "source_id": "plantwise",
+      "source_family_name": "CABI/Plantwise/EPPO",
+      "country_or_region": "global",
+      "official_entry_url": "https://www.cabi.org/terms-and-conditions/",
+      "discovered_at": "2026-10-24T13:27:30.386511+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "NC/ND/SA按内容分区",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://www.cabi.org/terms-and-conditions/",
+      "access_checked_at": "2026-10-24T13:27:33.667197+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-plantwise.bin",
+        "sha256": "f071237b2fe01a2a8a2d705c76a8af7d581b1afdf1cef3b245746618f3135142",
+        "bytes": 458814
+      }
+    },
+    {
+      "source_id": "china-agritech",
+      "source_family_name": "农业农村部/地方农技",
+      "country_or_region": "CN",
+      "official_entry_url": "https://www.moa.gov.cn/",
+      "discovered_at": "2026-10-24T13:27:33.668209+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "blocked_by_access",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "南疆棉花小麦林果设施蔬菜单列；既有400网页重处理",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "error_type": "URLError",
+      "access_checked_at": "2026-10-24T13:27:34.476090+00:00"
+    },
+    {
+      "source_id": "china-science",
+      "source_family_name": "农业科学院/高校/数据中心",
+      "country_or_region": "CN",
+      "official_entry_url": "https://www.caas.cn/",
+      "discovered_at": "2026-10-24T13:27:34.476227+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "blocked_by_access",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "开放入口不等于获准全量下载",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "error_type": "URLError",
+      "access_checked_at": "2026-10-24T13:27:37.495743+00:00"
+    },
+    {
+      "source_id": "icama",
+      "source_family_name": "中国登记农药标签",
+      "country_or_region": "CN",
+      "official_entry_url": "https://www.icama.org.cn/",
+      "discovered_at": "2026-10-24T13:27:37.495998+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "blocked_by_access",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "国内完整有效标签尚缺",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "error_type": "URLError",
+      "access_checked_at": "2026-10-24T13:27:57.499539+00:00"
+    },
+    {
+      "source_id": "epa",
+      "source_family_name": "EPA/国际登记标签",
+      "country_or_region": "US",
+      "official_entry_url": "https://www.epa.gov/pesticide-labels/pesticide-product-label-system-ppls-more-information",
+      "discovered_at": "2026-10-24T13:27:57.499768+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "当前与历史、国外与国内适用分开",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://www.epa.gov/pesticide-labels/pesticide-product-label-system-ppls-more-information",
+      "access_checked_at": "2026-10-24T13:27:58.906512+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-epa.bin",
+        "sha256": "e732233e51c06439b749daff7a135e6933f9288d183fb9b3937a19f36f608f8b",
+        "bytes": 56102
+      }
+    },
+    {
+      "source_id": "jmpr",
+      "source_family_name": "FAO/WHO JMPR/Codex",
+      "country_or_region": "global",
+      "official_entry_url": "https://www.fao.org/food-safety/scientific-advice/jmpr/en/",
+      "discovered_at": "2026-10-24T13:27:58.907492+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "failed",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "ADI/MRL非田间施用标签",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 404,
+      "error_type": "HTTPError",
+      "access_checked_at": "2026-10-24T13:28:00.261782+00:00"
+    },
+    {
+      "source_id": "gbif",
+      "source_family_name": "GBIF/物种资源",
+      "country_or_region": "global",
+      "official_entry_url": "https://www.gbif.org/terms",
+      "discovered_at": "2026-10-24T13:28:00.262241+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "blocked_by_access",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "记录级许可与观测质量",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 403,
+      "error_type": "HTTPError",
+      "access_checked_at": "2026-10-24T13:28:02.376628+00:00"
+    },
+    {
+      "source_id": "zenodo",
+      "source_family_name": "Zenodo/Dryad/Figshare/Dataverse",
+      "country_or_region": "global",
+      "official_entry_url": "https://developers.zenodo.org/",
+      "discovered_at": "2026-10-24T13:28:02.376853+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "条目与文件许可",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://developers.zenodo.org/",
+      "access_checked_at": "2026-10-24T13:28:04.896166+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-zenodo.bin",
+        "sha256": "bbd72463dcf7e07f597ed2b145e8019fb0e861c4811a8d22e0e5d202bde69e61",
+        "bytes": 191492
+      }
+    },
+    {
+      "source_id": "hf",
+      "source_family_name": "HF/GitHub/Kaggle农业集",
+      "country_or_region": "global",
+      "official_entry_url": "https://huggingface.co/datasets",
+      "discovered_at": "2026-10-24T13:28:04.897535+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "原发布者、来源链、固定revision；不上传私有材料",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://huggingface.co/datasets",
+      "access_checked_at": "2026-10-24T13:28:06.817227+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-hf.bin",
+        "sha256": "b2b9d75ba1e2cc59fe6d7ae9983490f64574a13a3ac850636ae29a5df7553c17",
+        "bytes": 248951
+      }
+    },
+    {
+      "source_id": "power",
+      "source_family_name": "气象/土壤/遥感/灌溉",
+      "country_or_region": "global",
+      "official_entry_url": "https://power.larc.nasa.gov/docs/services/api/",
+      "discovered_at": "2026-10-24T13:28:06.818721+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "类型化时序/空间资产；不凑R1",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://power.larc.nasa.gov/docs/services/api/",
+      "access_checked_at": "2026-10-24T13:28:08.046141+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-power.bin",
+        "sha256": "f2fee0cf08009652890eb8ed03cafa73c95c68163f289a408acfead58dc9aeda",
+        "bytes": 20121
+      }
+    },
+    {
+      "source_id": "other-languages",
+      "source_family_name": "其他国家地区与语种",
+      "country_or_region": "global",
+      "official_entry_url": "https://www.fao.org/countryprofiles/en/",
+      "discovered_at": "2026-10-24T13:28:08.047211+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "unresolved",
+      "human_review_performed": false,
+      "status": "access_checked",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "global agriculture",
+        "南疆棉花",
+        "南疆小麦",
+        "南疆林果",
+        "南疆设施蔬菜"
+      ],
+      "blocker": "未覆盖国家/语种目录，非已获取承诺",
+      "next_action": "版本、范围、逐用途许可及对象manifest核验",
+      "http_status": 200,
+      "final_url": "https://www.fao.org/about/who-we-are/worldwide-offices",
+      "access_checked_at": "2026-10-24T13:28:17.816963+00:00",
+      "response_truncated": false,
+      "access_evidence": {
+        "path": "data/interim/global-source-discovery-20261024-01/_entry-other-languages.bin",
+        "sha256": "bfd0b51a7f174a9485cb20e5c42d766e0724e01ef21b39f983a2ab54bd601d9b",
+        "bytes": 79814
+      }
+    }
+  ],
+  "notice": "访问调查不授予语料获取或其他用途权利；实际执行计划另存"
+}
