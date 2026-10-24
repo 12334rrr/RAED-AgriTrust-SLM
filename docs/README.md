@@ -6,6 +6,7 @@
 |---|---|
 | 项目运行 | [项目首页](../README.md)、[完整命令与历史参考](guides/project-reference.md) |
 | 课题与架构 | [需求及验收](requirements.md)、[架构与研究路线](architecture.md) |
+| 全项目实施提示词 | [按申请书推进数据获取、研究实现与完整验收](../prompts/PROJECT_COMPLETION_AND_DATA_ACQUISITION.zh-CN.md)、[编制依据与差异核对](research/2026-10-24-project-completion-prompt-basis.md) |
 | 差距与优化 | [课题对齐、2026 指南补充要求与优化建议](research/2026-10-20-topic-alignment-and-optimization.md) |
 | 本机数据版本 | [macOS 复现报告](research/2026-10-20-macos-reproduction.md)、[项目整合](research/2026-10-20-project-consolidation.md) |
 | 看板 | [运行与数据口径](data/dashboard.zh-CN.md) |

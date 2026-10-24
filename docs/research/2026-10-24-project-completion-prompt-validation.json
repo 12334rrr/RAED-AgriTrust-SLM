@@ -1,0 +1,54 @@
+{
+  "scope": "prompt content and source/snapshot metadata validation; no full raw data re-audit or ML execution",
+  "checks": {
+    "r1_r9_all_present": true,
+    "a1_a10_all_present": true,
+    "17_numbered_sections": true,
+    "balanced_fences": true,
+    "key_requirements_present": true,
+    "historical_source_composition": true,
+    "source_documents_unchanged": true,
+    "stable_dataset_manifest_hash": true,
+    "snapshot_counts_match": true,
+    "local_markdown_links_valid": true,
+    "root_layout_allowed": true,
+    "basic_secret_pattern_scan_clear": true
+  },
+  "all_passed": true,
+  "broken_local_links": [],
+  "root_extra": [],
+  "source_hashes": {
+    "docs/申请书.doc": "9331460871d8835b0d9bc972c3d9f90ff33fd0b38b3a2779f10896a66397c7cb",
+    "docs/application/申请书.doc": "56e690185c3d9fb13b419d8bf4332c1935ddf2ae1e7a1e588b186cedd7128420",
+    "docs/application/附件二：新疆多模态智能计算与大模型重点实验室2026年度开放课题申报指南.docx": "68ab45d8b6b87debcb51e458f21a2257315a1be0269ba22a23f555f4a1087552",
+    "docs/source/research-topics.docx": "f49cce993d10dbafd48b224e5875ef6897fd36c9c488b07960b6d7dc366c5f57"
+  },
+  "prompt": {
+    "path": "prompts/PROJECT_COMPLETION_AND_DATA_ACQUISITION.zh-CN.md",
+    "bytes": 49136,
+    "characters": 22638,
+    "lines": 526,
+    "sha256": "06931e8ad5ce0bcbb07bfcde6a9a31f5303da3edec96ef24da383c55e622ed83"
+  },
+  "render_review": {
+    "application_pages": 35,
+    "application_reviewed_pages": [
+      11,
+      12,
+      15,
+      18,
+      23,
+      25,
+      29,
+      30,
+      31
+    ],
+    "guide_pages": 28,
+    "guide_reviewed_pages": [
+      15,
+      16,
+      23,
+      24
+    ]
+  }
+}
