@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "path": "data/quarantine/near-duplicates/global-lexical-near-20261027-01/relations.jsonl",
+      "sha256": "198aa3d32ac347d0662da3e365a7baf2502e16337881d1e22a884cfd961f218f"
+    },
+    {
+      "path": "data/quarantine/near-duplicates/global-lexical-near-20261027-01/cluster-members.jsonl",
+      "sha256": "77c689a08b5418bbab2a6f4d56342237fd5288de9ac3cc10bcce142c552c9cf0"
+    }
+  ],
+  "at": "2026-10-26T16:46:10+00:00",
+  "config_sha256": "b41c9fe54d20b34941d44abd279cac6414c546a04068e733cf94067f2d239c4f",
+  "consumption_sha256": "322d050ab7cfecc4681fa56ffa439e5a0d63193e0b7fa03b6358392b7cff244c",
+  "corpus_path": "data/processed/acquisition-release/global-consolidated-20261027-01-index/knowledge_corpus.jsonl",
+  "corpus_sha256": "41b75190ece9ecb08d80655458c32d4ac2a5e93c42be87b48ab2ef1dd62f8dee",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "jaccard_threshold": 0.9,
+  "metrics": {
+    "buckets_observed": 262126,
+    "components": 457889,
+    "fingerprinted_records": 714861,
+    "lexical_near_relations": 6598,
+    "max_bucket_records": 64,
+    "observed_records": 716940,
+    "potential_cross_split_components": 174,
+    "records_in_potential_cross_split_components": 795,
+    "relations_with_number_or_condition_difference": 1050,
+    "short_records_not_in_near_search": 2079,
+    "unique_radius_candidates": 7113
+  },
+  "module_sha256": "813564d46e3c8035bac6f7db6b1290dea7430d5cabc6cccf0687ae2c27c15f83",
+  "radius_candidate_enumeration": "all eligible records, all four bands, no candidate or recent-row cap",
+  "run_id": "global-lexical-near-20261027-01",
+  "schema_version": "global-lexical-near-audit-v1",
+  "scope": "Lexical relation audit only. Short records are counted separately; translation/semantic equivalence and factual correctness are unmeasured. Existing indices, source rights and frozen splits are unchanged. Number/condition differences are not treated as equal facts. Cluster sidecar proposes conservative cross-split review/remediation; it grants no purpose.",
+  "semantic_recall": "not_measured",
+  "status": "lexical_audit_complete"
+}

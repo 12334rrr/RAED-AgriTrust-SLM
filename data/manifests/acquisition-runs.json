@@ -1,6 +1,4 @@
 {
-  "schema_version": "acquisition-dashboard-registry-v1",
-  "source_catalog": "data/manifests/global-expansion-20261024-01/source-catalog.json",
   "runs": [
     {
       "name": "中英文维基 current 2026-10-01 · 22分片",
@@ -201,6 +199,32 @@
     {
       "name": "CGSpace新增2窗TEXT/PDF关联 · 重复格式不算独立知识",
       "status_ref": "data/manifests/global-cgspace-continuation-text-pdf-20261027-01/consumption.json"
+    },
+    {
+      "name": "716,940片段 · 全库词面近重复/冻结拆分关系审计",
+      "status_ref": "data/interim/global-lexical-near-20261027-01/_status.json"
+    },
+    {
+      "name": "PMC后续完成波次 · 逐篇许可消费",
+      "status_ref": "data/interim/global-licensed-pmc-followup-20261027-01/_status.json"
+    },
+    {
+      "name": "CGSpace第3窗PDF · 106解析成功/4失败隔离",
+      "status_ref": "data/manifests/global-cgspace-docs-20261026-003-pdf-pages-v1/consumption.json"
+    },
+    {
+      "name": "PMC第12波正文预检恢复 · 原失败保留",
+      "status_ref": "data/interim/global-near-duplicate-20261027-01/_pmc12-recovery-status.json"
+    },
+    {
+      "name": "PMC新公开分区获取 · 已请求ID排除",
+      "status_ref": "data/interim/global-pmc-continuation-supervisor-20261027-01/_status.json"
+    },
+    {
+      "name": "PMC新公开分区逐篇许可消费",
+      "status_ref": "data/interim/global-licensed-pmc-public-followup-20261027-01/_status.json"
     }
-  ]
+  ],
+  "schema_version": "acquisition-dashboard-registry-v1",
+  "source_catalog": "data/manifests/global-expansion-20261024-01/source-catalog.json"
 }

@@ -1,0 +1,67 @@
+{
+  "dependency": "rebuild-20261020-01-provenance-v4-index",
+  "dependency_supersedes": "rebuild-20261020-01-provenance-v3-index",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-full-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "74df3b6ae8eebedbb8c76dc674ad74392dd8835bdb19c7a10ee66783decad1ed"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "279f9d0654e658788ba29bd6af7eea1ff8e40ab6562cbcd38a4f1b50f1c3d2ad"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "a3ce3adbab94c6b3b11be38f0e47b9011bd2be20c3e08a16ca84d463bf598720"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-access-aware-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "1a8ffe9757ca8a2608ae322ad8649c9520f07dd08cae40caefa12ae53b90b2b0"
+    }
+  ],
+  "article_config": {
+    "schema_version": "licensed-article-release-v2",
+    "terms_evidence": "data/manifests/article-open-license-terms-20261026-01/evidence.json",
+    "reserve_bytes": 107374182400,
+    "index_shards": 8,
+    "additional_risk_pattern": "\\b(?:pesticides?|herbicides?|insecticides?|fungicides?|acaricides?|nematicides?|imidacloprid|glyphosate|chlorpyrifos|abamectin|carbendazim|spraying|sprayed|LD50)\\b"
+  },
+  "schema_version": "licensed-pmc-wave-continuation-v1",
+  "wave_prefix": "global-pmc-continuation-20261027",
+  "first_wave": 2,
+  "last_wave": 186,
+  "upstream_controller_lease": "data/interim/global-pmc-continuation-supervisor-20261027-01/_controller.lock",
+  "upstream_directory": "data/interim/global-pmc-continuation-supervisor-20261027-01"
+}

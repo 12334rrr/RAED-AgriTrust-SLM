@@ -1,0 +1,71 @@
+{
+  "acquisition_failures": [],
+  "at": "2026-10-26T16:35:37+00:00",
+  "characters": 5702737,
+  "exclusions": [
+    {
+      "bitstream": "37bba38a-a1e9-4ddb-9400-78093066033e",
+      "item": "8e0289f0-32a1-445e-b886-1f425ca82389",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "bacf353b-c857-4db4-8e04-1eb04bc72b67",
+      "item": "90a8fd2c-b782-4569-a763-442f0555ab37",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "e9c5ab7a-173d-481f-95be-fa3bd21eb746",
+      "item": "90a8fd2c-b782-4569-a763-442f0555ab37",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "55ad7a2a-d223-4814-a03d-86c04cd80515",
+      "item": "90a8fd2c-b782-4569-a763-442f0555ab37",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "6905e8e7-1265-4916-8157-3694ef8fca91",
+      "item": "90a8fd2c-b782-4569-a763-442f0555ab37",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "2a54618c-7d29-4c10-8fb4-97d9b06c18df",
+      "item": "90a8fd2c-b782-4569-a763-442f0555ab37",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "72418b2d-971a-4cd8-829d-18b2fd2a0ed6",
+      "item": "90a8fd2c-b782-4569-a763-442f0555ab37",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "ea763892-58c1-40a4-82e2-bf7cbd32f045",
+      "item": "9d38ecd4-8cca-4968-94a3-612ffaa1e8a6",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "297905e8-e4d4-4d6a-a778-818908e89460",
+      "item": "a5d8f6ff-4914-4d2c-b0cd-5f3656ae4d6e",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "335c36a5-9693-499c-8b0f-ac2aa3c5400c",
+      "item": "af4f3a25-8d7a-4afa-b5f3-998a556b1593",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    }
+  ],
+  "expected_assets": 227,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "fulltext_path": "data/quarantine/cgspace/global-cgspace-docs-20261026-003/fulltext.jsonl",
+  "fulltext_records": 117,
+  "fulltext_sha256": "297b1ad53ed709d61112569e41fb8dcb9a789224b8414285dd164c11e7cf865c",
+  "run_id": "global-cgspace-docs-20261026-003",
+  "schema_version": "cgspace-fulltext-consumption-v1",
+  "scope": "Declared input page only; PDF/TEXT alignment, third-party exceptions and global dedup not yet measured",
+  "search_snapshot_sha256": "10c02dba45b0d3bd07d977a707bcf6428ca463288ec7ff6357209ca903b8b7f9",
+  "selected_items": 100,
+  "status": "partial_normalized_quarantined",
+  "verified_assets": 227
+}

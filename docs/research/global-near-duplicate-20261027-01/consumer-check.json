@@ -1,0 +1,38 @@
+{
+  "run_id": "global-consolidated-20261027-01-index",
+  "chunks": 716940,
+  "cohort_count": 12,
+  "checks": [
+    {
+      "query": null,
+      "result_count": 0,
+      "all_returned_records_have_source_attribution_and_hash": true,
+      "result_ids": []
+    },
+    {
+      "query": "wheat irrigation soil yield",
+      "result_count": 5,
+      "all_returned_records_have_source_attribution_and_hash": true,
+      "result_ids": [
+        "68216561df3c8da66da77162c96fe7f2ed4ab528e9b2d08e16b0c53c6ac967d2",
+        "f6de37b526eb4c0ee29e7f45e76d1653ad8035c9d28c71ec3c2a388031ab6dbd",
+        "2f7c04f293b897b2ba4589265ff562a8b99e6489b69f90a5ca0441d80e98b1ea",
+        "58352cc75b1c6c2ea571392df8fa462a737d30334dbc19e0f9f6c37a04e8c1dd",
+        "9470f120c7a6ac61653b6f4205a5fcb37dba2f49b61d7879eb768d4cace2cf0a"
+      ]
+    },
+    {
+      "query": "小麦灌溉",
+      "result_count": 5,
+      "all_returned_records_have_source_attribution_and_hash": true,
+      "result_ids": [
+        "748a6a52c0b817f8924267eda7d69e40af71cb23f0a2e4cbbdac556eed5ecf21",
+        "2f6bba1b8521e725e939610c3b81ae12a7ef815b9d09c9b1e997e89b45c772e9",
+        "d7e643e45f0ba036f6031f93cc4148201d0914ead71321106e193f32fa24be58",
+        "774187a0d6381a593ac93ee792c6f917ff2f8e30cd6ab7848f9a7372bcf6db25",
+        "2f08359f9b3b42d7476be9c1a6315fd7d04037831fea71804dc4c3ca1c9b75a2"
+      ]
+    }
+  ],
+  "scope": "Actual local API consumption; not expert relevance, Hit@5 or factual quality acceptance."
+}

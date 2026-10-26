@@ -1,0 +1,87 @@
+{
+  "agris_supplement": {
+    "current_union_includes_it": false,
+    "index_eligible_chunks": 18447,
+    "parent_records_checked": 10463,
+    "reference_audit_status": "passed",
+    "run_id": "global-agris-access-aware-20261026-index",
+    "source_packages_checked": 71,
+    "status": "published_separate_index"
+  },
+  "all_whitespace_unique_before_conflict_closure": 716511,
+  "at": "2026-10-26T17:21:23+00:00",
+  "canonical_quarantined_unique_texts": 103,
+  "current_index_run": "global-consolidated-canonical-20261027-01-index",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "govuk": {
+    "active_queue": "global-govuk-food-farming-20261027-01-content-008",
+    "body_records": 680,
+    "completed_window_errors": 1,
+    "completed_window_records": 699
+  },
+  "independent_all_whitespace_unique_texts": 716511,
+  "known_processes": {
+    "cgspace": {
+      "alive_now": true,
+      "pid": 78756,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n78756 /opt/anaconda3/e   02:33   1.1",
+      "reference": "data/interim/global-cgspace-document-supervisor-20261026-01/_status.json"
+    },
+    "govuk": {
+      "alive_now": true,
+      "pid": 34143,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n34143 /opt/anaconda3/e 01:13:19   0.0",
+      "reference": "data/interim/international-extension-20261026-01/_govuk-process.json"
+    },
+    "pmc_new_controller": {
+      "alive_now": true,
+      "pid": 71521,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n71521 /opt/anaconda3/e   11:27   0.0",
+      "reference": "data/interim/global-near-duplicate-20261027-01/_pmc-continuation-process.json"
+    },
+    "pmc_new_licensed_follower": {
+      "alive_now": true,
+      "pid": 71522,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n71522 /opt/anaconda3/e   11:27   0.0",
+      "reference": "data/interim/global-near-duplicate-20261027-01/_licensed-public-followup-process.json"
+    },
+    "supplement_union": {
+      "alive_now": true,
+      "pid": 76586,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n76586 /opt/anaconda3/e   05:03  81.7",
+      "reference": "data/interim/global-near-duplicate-20261027-01/_supplement-union-process.json"
+    },
+    "wiki": {
+      "alive_now": true,
+      "pid": 40699,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n40699 /opt/anaconda3/e 01:05:08  97.8",
+      "reference": "data/interim/global-wiki-recovery-supervisor-20261027-01/_child.json"
+    }
+  },
+  "native_followup_scope": {
+    "claim": "queued declared public partition, not acquired/approved count",
+    "controller_ref": "data/interim/global-pmc-continuation-supervisor-20261027-01/_status.json",
+    "new_transfer_remaining_discovered_ids": 170239
+  },
+  "near_audit_complete": true,
+  "new_pmc_recovery_index": {
+    "current_union_includes_it": false,
+    "index_eligible_chunks": 14929,
+    "raw_articles_checked": 603,
+    "reference_audit_status": "passed",
+    "run_id": "global-pmc-broad-20261024-12-body-v2-licensed-v2-index"
+  },
+  "physical_index_records": 716408,
+  "previous_turn": "progress",
+  "schema_version": "data-continuation-checkpoint-v1",
+  "scope": "Known PIDs observed now without process argument dumps; missing publishers are terminal only when their completed manifests prove it. Native ongoing work is not a claim that all sources or acceptance are finished.",
+  "terminal_observations": {
+    "agris_supplement": "completed_and_raw_reference_audit_passed",
+    "canonical_publisher": "completed_and_independent_audit_passed",
+    "original_licensed_follower": "stopped_when_upstream_OS_lease_released",
+    "original_pmc12": "exit1_no_JATS_body; preserved",
+    "pmc12_body_recovery": "published_new_version; old_failure_unchanged"
+  }
+}

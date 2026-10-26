@@ -1,0 +1,23 @@
+{
+  "schema_version": "global-lexical-relation-reference-audit-v1",
+  "run_id": "global-lexical-near-20261027-01",
+  "all_reported_relations_recomputed": 6598,
+  "edge_source_records_checked": 11132,
+  "metrics": {
+    "nonidentical_lexical_relation": 6169,
+    "different_source_family": 5416,
+    "same_split_relation": 6386,
+    "whitespace_equivalent_relation": 429,
+    "number_or_condition_difference": 1050,
+    "cross_split_relation": 212,
+    "same_source_family": 1182,
+    "sidecar_records": 716940,
+    "cross_split_sidecar_records": 795,
+    "cross_split_sidecar_components": 174
+  },
+  "all_edges_joined_to_same_sidecar_cluster": true,
+  "all_existing_families_and_groups_preserved_in_closure": true,
+  "sidecar_ids_unique": true,
+  "formal_R1": 0,
+  "scope": "Recomputed all reported lexical overlaps and checked full sidecar consistency. Candidate recall/semantic equivalence and factual calibration are not proved. Numeric differences must not be collapsed as equal facts; potential cross-split is a risk signal, not a conclusion that each pair is leaked test QA."
+}

@@ -1,0 +1,63 @@
+{
+ "schema_version": "auto-agri-rights-ledger-v2",
+ "ledger_id": "sources.auto-verified-global-agris-access-aware-20261026-index",
+ "created_at": "2026-10-26",
+ "review_mode": "auto_verified",
+ "protocol_version": "auto-agri-qualification-v2",
+ "notice": "自动权利查证台账：判定由机器证据审计得出，human_review_performed=false，不冒称 human_confirmed 或 expert_verified；unknown/no 用途继续隔离。",
+ "records": [
+  {
+   "source_id": "fao-agris-ods-20261025",
+   "status": "approved",
+   "rights": {
+    "download": "yes",
+    "index": "yes",
+    "train": "unknown",
+    "distill": "unknown",
+    "redistribute": "unknown",
+    "external_teacher": "unknown"
+   },
+   "publisher": "FAO AGRIS",
+   "title": "FAO AGRIS ODS licensed bibliographic metadata snapshot",
+   "canonical_url": "https://www.fao.org/agris/agris-ods",
+   "retrieved_at": "2026-10-25",
+   "document_type": "other",
+   "authority_level": "other",
+   "region": null,
+   "contains_personal_data": false,
+   "retention_rule": null,
+   "permission_evidence_ref": "data/interim/global-agris-access-aware-20261026-index/_source-scope-audit.json",
+   "reviewer": "automated-official-source-check:agris-metadata-v1",
+   "reviewed_at": "2026-10-26",
+   "review_due_at": "2027-01-26",
+   "rejection_reason": null,
+   "supersedes": [
+    "data/manifests/global-agris-normalized-20261025-01/sources.normalization.json#source_id=fao-agris-ods-20261025"
+   ],
+   "human_approval_required": false,
+   "new_candidate": false,
+   "protocol_version": "auto-agri-qualification-v2",
+   "review_mode": "auto_verified",
+   "review_basis": "official_source_checked",
+   "human_review_performed": false,
+   "license_family": "CC-BY",
+   "license_version": "4.0",
+   "license_version_conflict": null,
+   "obligations": {
+    "attribution": true,
+    "sharealike": false,
+    "noncommercial_only": false,
+    "ai_use_ban": false,
+    "revocable": false
+   },
+   "audit_ref": "data/interim/global-agris-access-aware-20261026-index/_source-scope-audit.json",
+   "audit_ref_sha256": "2f702f137b5fb8ff227a22c8a7c49aeb893bae947afb2267b8ab3fbea325d81c",
+   "research_evidence_ref": "data/interim/global-agris-access-aware-20261026-index/_source-research.json",
+   "research_evidence_sha256": "8c0aeb50f7e719922a7a6e6e7a657e3679fcee7847d487937671e86a479a2992",
+   "research_open_questions": [],
+   "valid_from": "2026-10-26",
+   "valid_until": "2027-01-26",
+   "notes": "Only hash-bound dc:title/description metadata; record exceptions restrict scope. No linked full text."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "pmc-public-continuation-scope-v1",
+  "reason": "Original controller terminal wave12 normalization failed on one verified metadata-only JATS; body recovery is separate. No denied access URL retried.",
+  "discovery_manifest": "data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json",
+  "discovery_sha256": "eaafae4ba4cbffc82e6339a572d1dc8eac914eec607ecfd4570a20b063059464",
+  "discovered_ids": 185957,
+  "previously_assigned_ids_in_discovery": 15718,
+  "new_transfer_remaining_ids": 170239,
+  "excluded_assigned_ids_sha256": "f367221a1b9498acbf4b529bbe1a4f7c37eda483d8261b50175acb352667a20d",
+  "prior_plan_refs": [
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-02/pmc-metadata.json",
+      "sha256": "add3b23b5541dbb89a72d0ac091e7d3b22b98d838bf23b467a6c84f7c46adab6"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-05/pmc-metadata.json",
+      "sha256": "e0c58b91dd01f3c886da0f2bb167ce7ef8a511f0ee1061851c1562b9d94c13f6"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-04/pmc-metadata.json",
+      "sha256": "5c61783797d6e22235e9b081c82885d7c0fe7d12d5754794ffd02a3724b05079"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-03/pmc-metadata.json",
+      "sha256": "1731799442d6998937d30a5808bcfd8066a25dabdfca6678bead62b361f62d18"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-10/pmc-metadata.json",
+      "sha256": "e338a71dd040608fb4dd6e5858c259843184a709bc47d60b5cb29f6461d26ae6"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-11/pmc-metadata.json",
+      "sha256": "9f42fef614cb189a8936c7c1187ca6875b575dedabf3a45aa9683eed252fcbcc"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-08/pmc-metadata.json",
+      "sha256": "fc2a1e717eb574e153cc5b6b3176359d586a49e03efbcc78196467e4ed823aba"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-06/pmc-metadata.json",
+      "sha256": "509736fad860750ecd2bf4ff2ef80ee1bc2e112f46c36b5166d316354a619d7d"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-07/pmc-metadata.json",
+      "sha256": "b8c454f92ee804d84f4e14c42d78af7ea6fccbc8c64b8a32daed8c770c226138"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-09/pmc-metadata.json",
+      "sha256": "734d4894b2504d0aa440c8c1ed28f5151bdfdf4c81c1df5b1076c8b0bad8c089"
+    },
+    {
+      "path": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-12/pmc-metadata.json",
+      "sha256": "508b6af17ad3ee60b9cd2f1222adbccf0992892d68f7426a597b8d5b156ed4eb"
+    },
+    {
+      "path": "data/interim/global-pmc-supervisor-20261024-02/_configs-wave-02/pmc-metadata.json",
+      "sha256": "058414599aa2be203e3f30727bf2d7208327a1aeaab0f392cc0843f8d61a24ea"
+    },
+    {
+      "path": "data/interim/global-pmc-supervisor-20261024-02/_configs-wave-05/pmc-metadata.json",
+      "sha256": "f90497a2a8ac1435438ae5139dbef7b97543e7aa525da1140b3cdbd28928f74d"
+    },
+    {
+      "path": "data/interim/global-pmc-supervisor-20261024-02/_configs-wave-04/pmc-metadata.json",
+      "sha256": "9e637025be6af9a6233bcbf426d30ae62b0df452f1b165420ae6f0118ec97639"
+    },
+    {
+      "path": "data/interim/global-pmc-supervisor-20261024-02/_configs-wave-03/pmc-metadata.json",
+      "sha256": "c94fb4ec615cace10ed2afbc9f332d3d75003c75cf602d6f2b7672e88ada1e82"
+    },
+    {
+      "path": "data/interim/global-pmc-supervisor-20261024-02/_configs-wave-06/pmc-metadata.json",
+      "sha256": "d7c28fcee9a07b681e186368e7a8140ee0f4b0c3185240ddfecee171bb5a58f9"
+    },
+    {
+      "path": "configs/acquisition/global-20261024/pmc-metadata.json",
+      "sha256": "dd258265b0f712390a2b7cc1b9a368f834851236aaad4fd31fd6e7f3cbde1655"
+    }
+  ],
+  "formal_R1": 0,
+  "scope": "Previously requested or fetched IDs are excluded from new transfers, not declared accepted; all old raw assets and failures retained. Remaining IDs in frozen discovered public partition, not worldwide exhaustion."
+}

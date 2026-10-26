@@ -1,0 +1,24 @@
+{
+  "schema_version": "global-near-member-source-audit-v1",
+  "all_member_ids_equal_frozen_corpus": true,
+  "all_original_families_groups_splits_checked": 716940,
+  "canonical_NFC_all_whitespace_unique_texts": 716511,
+  "canonical_duplicates": {
+    "extra_rows_after_all_whitespace_canonicalization": 429,
+    "canonical_extra_rows_with_cross_split": 18
+  },
+  "potential_cross_split_records_by_source_id": {
+    "fao-agris-current-metadata-20261026": 100,
+    "pmc-pmc3791012": 31,
+    "pmc-pmc3840735": 26,
+    "fao-agris-ods-20261025": 406,
+    "disc-mxode-chinese-qa-afaf": 115,
+    "disc-415063f52fe9b496": 34,
+    "pmc-pmc3974656": 16,
+    "pmc-pmc3984173": 21,
+    "pmc-pmc3991596": 21,
+    "pmc-pmc4087328": 25
+  },
+  "formal_R1": 0,
+  "scope": "All sidecar identity/split fields match frozen corpus. Additional whitespace canonicalization is a diagnostic comparison, not a changed index or a factual/semantic equivalence verdict. Table/layout semantics and all cross-split relations still need appropriate handling."
+}

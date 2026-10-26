@@ -57,10 +57,22 @@ Git 保存代码、配置、来源台账和报告。真实数据、索引、迁�
 英国来源使用官方公开API，保留原始JSON及正文JSON指针；附件和外站链接另待调查。恢复本轮已运行的队列前先检查报告中的实际PID/OS租约，勿重复启动。新批次命令（必须另用新的run ID，并保留配置所引用的robots证据）：
 
 ```bash
-PYTHONPATH=src python scripts/acquire_govuk_topic.py --config configs/acquisition/global-expansion-20261024/govuk-food-farming-20261027.json --run-id NEW_UNIQUE_RUN_ID --max-hours 24
+PYTHONPATH=src python scripts/acquire_govuk_topic.py --config configs/acquisition/global-expansion-20261024/govuk-food-farming-20261027.json --run-id global-govuk-food-farming-20261027-02 --max-hours 24
 ```
 
 该入口将正文保留在隔离区；通用OGL声明不能代替逐篇第三方例外、现行适用范围和用途审核。
+
+2026-10-27 索引升级：12个冻结批次716,948行，经8条精确重复移出后，716,940片段已全部建索引并完成独立全量核验；看板当前查询入口已切换。中英文实际查询均返回5个可追溯结果，仍非独立Hit@5验收。全库词面近重复/拆分关系审计及后续PMC许可消费已启动，见[本轮接续](docs/research/global-near-duplicate-20261027-01/progress.md)与[ADR-0011](docs/adr/0011-global-lexical-near-duplicate-audit.md)。
+
+全库词面关系审计入口（本轮已运行，另跑必须更换未使用的run ID）：
+
+```bash
+PYTHONPATH=src python scripts/audit_global_near_duplicates.py --config configs/acquisition/global-expansion-20261024/global-lexical-near-20261027.json --run-id global-lexical-near-20261027-02 --max-hours 24
+```
+
+该审计生成隔离侧表，保留原索引/冻结拆分；SimHash候选覆盖、词面相似、事实等价和正式知识资格分别报告。
+
+本轮全量实测发现429条空白表现重复：716,940个物理索引记录按NFC/全部空白比较为716,511种文本，尚非百万合格验收。新增空白归并及完整冻结来源族冲突闭包版本已另起重建（[ADR-0012](docs/adr/0012-whitespace-canonicalization-and-conflict-closure.md)），未完成审核前保留当前索引；AGRIS补充18,447条已实际发布，另做原XML独立核对，未提前相加到当前统一数。
 
 ## 项目结构
 
@@ -82,3 +94,5 @@ outputs/             本地运行产物、日志和迁移备份
 文档统一从[文档中心](docs/README.md)查阅；完整命令及历史说明见[详细参考](docs/guides/project-reference.md)。
 
 [贡献指南](.github/CONTRIBUTING.md) · [安全说明](.github/SECURITY.md) · [权利与第三方声明](docs/compliance/NOTICE.md)
+
+2026-10-27 空白整改完成：已激活716,408片段的严格空白归并/来源族冲突闭包索引，全部实际索引ID及独立选择审核通过；14,929条PMC正文故障恢复索引与18,447条AGRIS补充另做核验/合并，不提前混加。公开PMC剩余分区获取继续，最新状态见[本轮报告](docs/research/global-near-duplicate-20261027-01/progress.md)。

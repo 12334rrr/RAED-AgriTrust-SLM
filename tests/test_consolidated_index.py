@@ -1,6 +1,6 @@
 from pathlib import Path
 import tempfile,unittest
-from raed_agritrust.auto_release.consolidated import selection_database,register,selected
+from raed_agritrust.auto_release.consolidated import selection_database,register,selected,close_conflicts,text_key
 from raed_agritrust.data_pipeline.contract import text_hash
 
 
@@ -30,4 +30,25 @@ class ConsolidatedIndexTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'different text'):register(db,self.row(text='Different evidence.'),'b',0)
             row=self.row(cid='c');del row['source_hash']
             with self.assertRaisesRegex(ValueError,'incomplete'):register(db,row,'b',0)
+            db.close()
+
+    def test_new_whitespace_key_preserves_case_and_numeric_facts(self):
+        key=lambda value:text_key(value,'nfc-all-whitespace-v2')
+        self.assertEqual(key('Wheat\n soil   40 mg'),key('Wheat soil 40 mg'))
+        self.assertNotEqual(key('Wheat soil 40 mg'),key('Wheat soil 4 mg'))
+        self.assertNotEqual(key('Gene AbC'),key('Gene abc'))
+        self.assertNotEqual(text_key('Wheat\nsoil'),text_key('Wheat soil'))
+
+    def test_cross_split_key_propagates_to_unmatched_family_members(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            db=selection_database(Path(tmp)/'test.sqlite')
+            for i,row in enumerate([self.row(text='Wheat\nsoil',family='a',group='a'),
+                                    self.row(cid='b',text='Wheat soil',split='test',family='b',group='b'),
+                                    self.row(cid='c',text='Another statement',family='a',group='a'),
+                                    self.row(cid='d',text='Independent evidence',family='d',group='d')]):
+                register(db,row,'fixture',i,'nfc-all-whitespace-v2')
+            with self.assertRaisesRegex(ValueError,'different text'):
+                register(db,self.row(text='Wheat soil',family='a',group='a'),'fixture',4,'nfc-all-whitespace-v2')
+            close_conflicts(db)
+            self.assertEqual([row[1]for row in selected(db)],['d'])
             db.close()

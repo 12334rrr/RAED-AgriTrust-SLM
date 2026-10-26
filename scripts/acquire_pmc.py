@@ -20,6 +20,7 @@ sys.path.insert(0,str(ROOT/'src'))
 from raed_agritrust.acquisition import Queue,SCHEMA
 from raed_agritrust.data_pipeline.contract import file_hash
 from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.pmc_preflight import partition
 
 
 def base_plan(run_id,source_id,objects):
@@ -85,11 +86,15 @@ def run(root,search_path,prefix,directory,versions_path=None):
     frozen(directory/'pmc-metadata.json',plan)
     result=execute(plan)
     metadata_result=result
+    metadata_verified={o['id']:o for o in result['objects'] if o['state']=='downloaded_verified'}
     xml_objects=[];exclusions=[]
     for obj in objects:
         path=root/obj['path']
-        if not path.exists():
+        if obj['object_id'] not in metadata_verified or not path.exists():
             exclusions.append({'pmcid':obj['object_id'],'reason':'metadata_unavailable_or_version_unresolved'})
+            continue
+        if file_hash(path)!=metadata_verified[obj['object_id']]['sha256']:
+            exclusions.append({'pmcid':obj['object_id'],'reason':'verified_metadata_hash_changed'})
             continue
         meta=json.loads(path.read_text())
         license_code=meta.get('license_code')
@@ -122,7 +127,11 @@ def run(root,search_path,prefix,directory,versions_path=None):
     plan=base_plan(prefix+'-fulltext','pmc-oa-s3-fulltext',xml_objects)
     frozen(directory/'pmc-fulltext.json',plan)
     result=execute(plan)
-    available=[o for o in xml_objects if (root/o['path']).exists()]
+    available,body_exclusions=partition(root,xml_objects,result)
+    atomic_json(root/'data/manifests'/prefix/'normalization-preflight.json',dict(
+        schema_version='pmc-normalization-preflight-v1',at=now(),run_id=prefix,
+        verified_original_assets=result['verified_objects'],normalizable_fulltext_assets=len(available),
+        exclusions=body_exclusions,formal_R1=0,scope='Per-asset verified SHA/body projection; no downstream permission or factual approval. All originals retained.'))
     # Freeze a concrete selected-input config; no fabricated roles or acceptance.
     cfg=json.loads((root/'configs/acquisition/20261024/full-article.json').read_text())
     cfg['inputs']['selected_paths']=[o['path'] for o in available]

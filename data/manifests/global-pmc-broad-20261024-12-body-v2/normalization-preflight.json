@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-26T17:08:06+00:00",
+  "exclusions": [
+    {
+      "object_id": "PMC4131642.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-broad-20261024-12/xml/PMC4131642.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "876df6d5fd25e640d518a6702241e70380386e7267260191670e9a1e85a7fd36"
+    }
+  ],
+  "formal_R1": 0,
+  "normalizable_fulltext_assets": 991,
+  "plan_sha256": "7af36de7cecd06712b2149d24bfcb8924ece8ab24813b02e5ced2b5792256323",
+  "recovery_of": "global-pmc-broad-20261024-12-normalized",
+  "run_id": "global-pmc-broad-20261024-12-body-v2",
+  "schema_version": "pmc-normalization-preflight-v1",
+  "scope": "Reuse verified original JATS; strict fullbody preflight isolates individual metadata-only assets. Failed original run and originals remain unchanged. No new downloads or grants.",
+  "status_sha256": "44359e4f68f36bc0fa8b951e165e2f0fef98da3928304956ff9869e4292ee308",
+  "verified_original_assets": 992
+}

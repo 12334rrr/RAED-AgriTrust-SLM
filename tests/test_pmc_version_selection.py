@@ -19,7 +19,7 @@ class VersionSelectionTests(unittest.TestCase):
             plans=[]
             class FakeQueue:
                 def __init__(self,root,plan):plans.append(plan)
-                def run(self):return dict(verified_objects=0,status='snapshot_complete')
+                def run(self):return dict(verified_objects=0,status='snapshot_complete',objects=[])
             with patch.object(module,'Queue',FakeQueue):
                 module.run(root,search,'legacy',root/'legacy-config')
                 module.run(root,search,'new',root/'new-config',versions)
