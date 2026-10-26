@@ -1,0 +1,95 @@
+{
+  "schema_version": "consolidated-index-config-v1",
+  "inputs": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1",
+      "run_id": "global-agris-calibration-20261026-index",
+      "consumption_path": "data/manifests/global-agris-calibration-20261026-index/consumption.json",
+      "consumption_sha256": "fccd15982e668ae68145ffb3ac7d896e17d9835a0b664a631febb8d8e76dd508"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249",
+      "run_id": "global-agris-current-metadata-20261026-index",
+      "consumption_path": "data/manifests/global-agris-current-metadata-20261026-index/consumption.json",
+      "consumption_sha256": "bfaca98d74afd6f6313dc42f5aeacc4cdc2912ea1f3f8c0b090c340f97a0c4fd"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72",
+      "run_id": "global-wave01-20261024-index",
+      "consumption_path": "data/manifests/global-wave01-20261024-index/consumption.json",
+      "consumption_sha256": "2ebb485277ec92ff7483d013504d1d64751abc7d912ecd94a76acd717afb24f7",
+      "normalized_database": {
+        "path": "data/quarantine/full-unification/global-wave01-20261024-02-full/state.sqlite",
+        "sha256": "0e198033d0e49f2e9d4403db2d7c9f7f95c34614d1ac648924979b79d33446ff"
+      }
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14",
+      "run_id": "global-pmc-broad-20261024-09-licensed-v2c-index",
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-09-licensed-v2c-index/consumption.json",
+      "consumption_sha256": "16fdac4ac548f22d486c9ed240c764457855f73939ca6e67312c1b639e8c2c64"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962",
+      "run_id": "global-pmc-20261024-02-licensed-v2-index",
+      "consumption_path": "data/manifests/global-pmc-20261024-02-licensed-v2-index/consumption.json",
+      "consumption_sha256": "e4fedf668b85e2151046443f56e1050321857925ec1e1d6c6294a1b6fca3b0b8"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd",
+      "run_id": "global-pmc-20261024-03-licensed-v2-index",
+      "consumption_path": "data/manifests/global-pmc-20261024-03-licensed-v2-index/consumption.json",
+      "consumption_sha256": "1e1483217c1ca16c8badbfd52c767bd5ea0f582d2249391cc2ed7133ead16e09"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942",
+      "run_id": "global-pmc-broad-20261024-02-licensed-v2-index",
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-02-licensed-v2-index/consumption.json",
+      "consumption_sha256": "03aa91d57ea4fb53fbe1bee885063e3dbd6ed9b4e6c1dd08d8cfb695abca2db4"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080",
+      "run_id": "global-pmc-20261024-01-licensed-v2-index",
+      "consumption_path": "data/manifests/global-pmc-20261024-01-licensed-v2-index/consumption.json",
+      "consumption_sha256": "1b1ca3a40815ed3a685befcf2cb17b4ef3a0663837bd557278cd91e73e4473eb"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-full-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "74df3b6ae8eebedbb8c76dc674ad74392dd8835bdb19c7a10ee66783decad1ed",
+      "run_id": "global-agris-full-metadata-20261026-index",
+      "consumption_path": "data/manifests/global-agris-full-metadata-20261026-index/consumption.json",
+      "consumption_sha256": "ea8402fa2ce0bd40f36ceb324d7d77323c48e1bfc4ff558ce285e2532f0794b1"
+    },
+    {
+      "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v4-index/knowledge_corpus.jsonl",
+      "sha256": "3b3e0d2f0a42fb507b9a94103e68a73684194cff3a83e9cf91d1c26ba37ba074",
+      "run_id": "rebuild-20261020-01-provenance-v4-index",
+      "consumption_path": "data/manifests/rebuild-20261020-01-provenance-v4-index/consumption.json",
+      "consumption_sha256": "62d3d442f3e9067a2f25f8fde2ae07354cbfdb5474d9e4d9af9099392ec5309f"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "279f9d0654e658788ba29bd6af7eea1ff8e40ab6562cbcd38a4f1b50f1c3d2ad",
+      "run_id": "global-pmc-broad-20261024-10-licensed-v2-index",
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-10-licensed-v2-index/consumption.json",
+      "consumption_sha256": "be435d28fe952daebfe99993d7a50ef610175c875c61089467f676001a903b78"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "a3ce3adbab94c6b3b11be38f0e47b9011bd2be20c3e08a16ca84d463bf598720",
+      "run_id": "global-pmc-broad-20261024-11-licensed-v2-index",
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-11-licensed-v2-index/consumption.json",
+      "consumption_sha256": "f6988bd9f3af98b294ab26681e670904b621d60ed965972e9bdf6f6178c01509"
+    }
+  ],
+  "index_shards": 32,
+  "reserve_bytes": 107374182400
+}

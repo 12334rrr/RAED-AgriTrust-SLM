@@ -1,0 +1,118 @@
+{
+  "schema_version": "govuk-taxonomy-enumeration-audit-v1",
+  "raw_search_pages": [
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-000000.json",
+      "sha256": "c551d009153a872266e780148f225a0bb1a73ffb146bc2c881d9291551e0784c",
+      "start": 0,
+      "result_rows": 1000,
+      "advertised_total": 7187
+    },
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-001000.json",
+      "sha256": "19ec55492770d59e76df2db38047c5a733fe82e3cd26b48f2c0fbfa32a551cb5",
+      "start": 1000,
+      "result_rows": 1000,
+      "advertised_total": 7187
+    },
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-002000.json",
+      "sha256": "05014ac76a1ffeb9df3915aaf1712365ef5adae0cdf6e5373913c546ecbd21c6",
+      "start": 2000,
+      "result_rows": 1000,
+      "advertised_total": 7187
+    },
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-003000.json",
+      "sha256": "46c9999a1e3b5596c14abc34104a3fb413a427f17611a90fff15eab578419c0c",
+      "start": 3000,
+      "result_rows": 1000,
+      "advertised_total": 7187
+    },
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-004000.json",
+      "sha256": "af0c13e92d84c3f5fd0fb158308d59682df1c27e8b3f5ade19544ccf8b0921af",
+      "start": 4000,
+      "result_rows": 1000,
+      "advertised_total": 7187
+    },
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-005000.json",
+      "sha256": "82dd06ea578bb4fc471a6dd95f8acf206964fe6fc7c4e24b237937f2c2177384",
+      "start": 5000,
+      "result_rows": 1000,
+      "advertised_total": 7187
+    },
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-006000.json",
+      "sha256": "9ed30ec6388ac622f2b0e5e347680e045c7b655202cbc417b4b55ff9eea6d74b",
+      "start": 6000,
+      "result_rows": 1000,
+      "advertised_total": 7187
+    },
+    {
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-007000.json",
+      "sha256": "892fd5426d447a8cfcc58f17d1df4836330ef977e87c9f520165b44f913382eb",
+      "start": 7000,
+      "result_rows": 187,
+      "advertised_total": 7187
+    }
+  ],
+  "result_rows": 7187,
+  "unique_content_paths": 7187,
+  "advertised_total_stable": true,
+  "all_discovered_paths_selected": true,
+  "by_document_type": {
+    "transaction": 4,
+    "detailed_guide": 543,
+    "guidance": 1482,
+    "answer": 5,
+    "guide": 6,
+    "news_story": 526,
+    "research": 438,
+    "recruitment": 2,
+    "policy_paper": 271,
+    "document_collection": 161,
+    "press_release": 861,
+    "form": 277,
+    "statistical_data_set": 99,
+    "national_statistics": 816,
+    "smart_answer": 1,
+    "transparency": 56,
+    "manual": 1,
+    "official_statistics": 233,
+    "regulation": 1,
+    "complaints_procedure": 2,
+    "statutory_guidance": 52,
+    "open_consultation": 3,
+    "foi_release": 359,
+    "hmrc_manual": 2,
+    "consultation_outcome": 141,
+    "independent_report": 80,
+    "our_governance": 2,
+    "government_response": 20,
+    "corporate_report": 144,
+    "about": 5,
+    "closed_consultation": 28,
+    "publication_scheme": 1,
+    "official_statistics_announcement": 103,
+    "promotional": 15,
+    "correspondence": 50,
+    "speech": 108,
+    "notice": 57,
+    "national_statistics_announcement": 122,
+    "terms_of_reference": 1,
+    "decision": 10,
+    "ministerial_role": 2,
+    "case_study": 5,
+    "world_news_story": 73,
+    "closed_call_for_evidence": 3,
+    "impact_assessment": 4,
+    "call_for_evidence_outcome": 6,
+    "written_statement": 2,
+    "international_treaty": 3,
+    "social_media_use": 1
+  },
+  "formal_R1": 0,
+  "scope": "All 8 live API pages returned 7,187 unique local paths with stable totals. Not a transactionally frozen server snapshot or all UK/world agriculture; attachments, other taxonomies/sites, unpublished and unavailable versions are outside this partition."
+}

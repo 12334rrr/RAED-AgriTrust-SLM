@@ -1,0 +1,59 @@
+{
+  "schema_version": "known-worker-observation-v1",
+  "previous_turn": "progress",
+  "runs": {
+    "pmc_series": {
+      "ref": "data/interim/global-pmc-broad-supervisor-20261024-01/_status.json",
+      "status": "running",
+      "pid": 1343,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n 1343 /opt/anaconda3/e 01:14:18   6.1",
+      "alive_now": true
+    },
+    "cgspace_series": {
+      "ref": "data/interim/global-cgspace-document-supervisor-20261026-01/_status.json",
+      "status": "acquiring_window",
+      "pid": 19495,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n19495 /opt/anaconda3/e   32:43   1.3",
+      "alive_now": true
+    },
+    "pdf_watcher": {
+      "ref": "data/interim/global-pdf-wave-supervisor-20261026-01/_status.json",
+      "status": "waiting_for_terminal_document_windows",
+      "pid": 44869,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n44869 /opt/anaconda3/e 03:09:04   0.0",
+      "alive_now": true
+    },
+    "wiki_consumer": {
+      "ref": "data/interim/global-wiki-recovery-supervisor-20261027-01/_child.json",
+      "status": null,
+      "pid": 40699,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n40699 /opt/anaconda3/e   03:48  57.1",
+      "alive_now": true
+    },
+    "agris_supplement": {
+      "ref": "data/interim/global-index-20261026-01/_access-supplement-process.json",
+      "pid": 70296,
+      "alive_now": true,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n70296 /opt/anaconda3/e 02:30:13  54.6"
+    },
+    "govuk": {
+      "ref": "data/interim/international-extension-20261026-01/_govuk-process.json",
+      "pid": 34143,
+      "alive_now": true,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n34143 /opt/anaconda3/e   11:59   0.0"
+    },
+    "new_consolidation": {
+      "ref": "data/interim/international-extension-20261026-01/_consolidated-process.json",
+      "pid": 35317,
+      "alive_now": true,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n35317 /opt/anaconda3/e   10:21  42.4"
+    },
+    "new_consolidation_audit": {
+      "ref": "data/interim/international-extension-20261026-01/_activation-process.json",
+      "pid": 35672,
+      "alive_now": true,
+      "process_observation": "PID COMM             ELAPSED  %CPU\n35672 /opt/anaconda3/e   09:54   0.0"
+    }
+  },
+  "scope": "Known project-owned PIDs observed without dumping process arguments. Status files alone are not proof of live work. Missing terminal publishers are not restarted."
+}

@@ -52,6 +52,16 @@ Git 保存代码、配置、来源台账和报告。真实数据、索引、迁�
 
 2026-10-26 统一消费：11个冻结批次702,903行移出8条精确重复，形成702,895片段的实际统一索引并接通[本地检索](http://127.0.0.1:8767/acquisition)。独立来源/字段及全索引ID审计通过；仍为工程语料，不是百万合格验收。TEXT/PDF实际计数已纠正并补做空白页故障，新元数据审核继续，见[报告](docs/research/global-index-20261026-01/progress.md)。
 
+2026-10-27 国际来源续跑：PMC第11批新版实际索引14,045片段并通过全部原文位置/哈希核对；维基22/22分片共51,399,999,254字节已校验，英文消费继续。英国GOV.UK食品与农业主题8页目录包含7,187个唯一页面，已启动正文分窗获取及隔离规范化；澳大利亚两个农业站点403如实记账。正式R1/R3/R4仍未验收，详见[本轮报告](docs/research/international-extension-20261027-01/progress.md)。
+
+英国来源使用官方公开API，保留原始JSON及正文JSON指针；附件和外站链接另待调查。恢复本轮已运行的队列前先检查报告中的实际PID/OS租约，勿重复启动。新批次命令（必须另用新的run ID，并保留配置所引用的robots证据）：
+
+```bash
+PYTHONPATH=src python scripts/acquire_govuk_topic.py --config configs/acquisition/global-expansion-20261024/govuk-food-farming-20261027.json --run-id NEW_UNIQUE_RUN_ID --max-hours 24
+```
+
+该入口将正文保留在隔离区；通用OGL声明不能代替逐篇第三方例外、现行适用范围和用途审核。
+
 ## 项目结构
 
 ```text

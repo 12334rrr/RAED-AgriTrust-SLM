@@ -923,6 +923,110 @@
         "sha256": "bfd0b51a7f174a9485cb20e5c42d766e0724e01ef21b39f983a2ab54bd601d9b",
         "bytes": 79814
       }
+    },
+    {
+      "source_id": "govuk-food-farming",
+      "source_family_name": "英国GOV.UK农业/食品主题公开API",
+      "country_or_region": "UK",
+      "official_entry_url": "https://www.gov.uk/environment/food-and-farming",
+      "discovered_at": "2026-10-26T16:12:29.225178+00:00",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "official_public_API_and_access_probe; downstream scope unapproved",
+      "human_review_performed": false,
+      "status": "acquiring_public_partition",
+      "http_status": 200,
+      "blocker": null,
+      "next_action": "7,187条主题目录已完整分页取得；按100页窗口获取正文并隔离，逐篇例外/用途/地域/有效期及全局近重复待审",
+      "expected_objects": 7187,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "declared public agricultural source partition; not worldwide exhaustion"
+      ]
+    },
+    {
+      "source_id": "agriculture-victoria-main",
+      "source_family_name": "澳大利亚Agriculture Victoria主站",
+      "country_or_region": "Australia",
+      "official_entry_url": "https://agriculture.vic.gov.au/",
+      "discovered_at": "2026-10-26T16:12:29.225178+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "official_public_API_and_access_probe; downstream scope unapproved",
+      "human_review_performed": false,
+      "status": "blocked_access",
+      "http_status": 403,
+      "blocker": "robots.txt普通HTTPS请求403；停止主站访问，不绕过。通用条款限个人/内部/非商业，不等于任意用途已授权。",
+      "next_action": "保留403证据；如以后有官方公开分发或许可证据再评估",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "declared public agricultural source partition; not worldwide exhaustion"
+      ]
+    },
+    {
+      "source_id": "agriculture-victoria-vro",
+      "source_family_name": "澳大利亚Victorian Resources Online",
+      "country_or_region": "Australia",
+      "official_entry_url": "https://vro.agriculture.vic.gov.au/",
+      "discovered_at": "2026-10-26T16:12:29.225178+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "official_public_API_and_access_probe; downstream scope unapproved",
+      "human_review_performed": false,
+      "status": "blocked_access",
+      "http_status": 403,
+      "blocker": "robots.txt普通HTTPS请求403；官网搜索结果显示CC BY4并排除部分图片，未取得本机原页核验。",
+      "next_action": "不以搜索摘要放行用途，不绕过访问控制",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "declared public agricultural source partition; not worldwide exhaustion"
+      ]
+    },
+    {
+      "source_id": "mpi-new-zealand",
+      "source_family_name": "新西兰Ministry for Primary Industries",
+      "country_or_region": "New Zealand",
+      "official_entry_url": "https://www.mpi.govt.nz/about-this-site/mpi-copyright",
+      "discovered_at": "2026-10-26T16:12:29.225178+00:00",
+      "rights": {
+        "download": "unknown",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "official_public_API_and_access_probe; downstream scope unapproved",
+      "human_review_performed": false,
+      "status": "rights_discovered_access_not_verified",
+      "http_status": null,
+      "blocker": "官方搜索结果显示CC BY4、第三方内容除外；web工具打开版权及农业入口403，未将摘要作逐篇授权。",
+      "next_action": "保留工具访问失败；继续其他可执行来源，后续仅依官方公开通道",
+      "expected_objects": null,
+      "expected_bytes": null,
+      "coverage_targets": [
+        "declared public agricultural source partition; not worldwide exhaustion"
+      ]
     }
   ],
   "notice": "访问调查不授予语料获取或其他用途权利；实际执行计划另存",

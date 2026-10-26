@@ -1,0 +1,70 @@
+{
+  "acquisition_failures": [
+    {
+      "attempts": 3,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+      "id": "096c7ecd-6115-4912-a399-09de183d613a",
+      "state": "failed"
+    },
+    {
+      "attempts": 3,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+      "id": "77ff58dd-4b62-4495-8f62-997370bc1d5a",
+      "state": "failed"
+    },
+    {
+      "attempts": 3,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+      "id": "e0a30278-04ea-4c5b-bf40-ffb69c8eb6c9",
+      "state": "failed"
+    }
+  ],
+  "at": "2026-10-26T14:42:30+00:00",
+  "characters": 5935079,
+  "exclusions": [
+    {
+      "bitstream": "345a8607-785e-427e-863d-a7bacb2cd989",
+      "item": "18a0fc9a-7d2c-40dd-8b05-9eb1ec82a83c",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "fa10248c-67f7-4841-a254-c492aecefdc9",
+      "item": "18a0fc9a-7d2c-40dd-8b05-9eb1ec82a83c",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "953483e9-6bc6-4a6f-a791-96cb82b2f409",
+      "item": "18a0fc9a-7d2c-40dd-8b05-9eb1ec82a83c",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "fe0b603c-672b-4d80-93f2-2c0027974f17",
+      "item": "18a0fc9a-7d2c-40dd-8b05-9eb1ec82a83c",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "f59c846e-7595-4916-affe-742676bb8716",
+      "item": "18a0fc9a-7d2c-40dd-8b05-9eb1ec82a83c",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "c574fcee-5491-4520-965c-8947b95c8315",
+      "item": "46f47c04-4316-453f-a7f1-07f6b233ab0e",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    }
+  ],
+  "expected_assets": 211,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "fulltext_path": "data/quarantine/cgspace/global-cgspace-docs-20261026-001/fulltext.jsonl",
+  "fulltext_records": 112,
+  "fulltext_sha256": "343d90d710ecb32283c7f4d3d9e6a7e1366638b14bf6690fb3b543a06ef12a9c",
+  "run_id": "global-cgspace-docs-20261026-001",
+  "schema_version": "cgspace-fulltext-consumption-v1",
+  "scope": "Declared input page only; PDF/TEXT alignment, third-party exceptions and global dedup not yet measured",
+  "search_snapshot_sha256": "9e2fcdd6424422c70ed06a59a6c0f2ff37b8997251c4bf3f1516e8ee1f1cb7c5",
+  "selected_items": 100,
+  "status": "partial_normalized_quarantined",
+  "verified_assets": 208
+}
