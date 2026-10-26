@@ -1,0 +1,83 @@
+{
+  "schema_version": "legacy-provenance-release-v1",
+  "base_run": "rebuild-20261020-01-full",
+  "supersedes": "rebuild-20261020-01-release",
+  "inputs": {
+    "release_manifest": {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/release_manifest.json",
+      "sha256": "76ad13f863fac632bfa609c2654fc85b142810de5ec6a5ed460668da762d1c29"
+    },
+    "full_corpus": {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/corpus/chunks.jsonl",
+      "sha256": "9e2e23c972950c6248af162f4b10129954d83b72e86c02cf73e664e95911aee6"
+    },
+    "retrieval": {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db"
+    },
+    "database": {
+      "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+      "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+    },
+    "eligibility": {
+      "path": "data/interim/auto-release/rebuild-20261020-01-release/elig-v2.sqlite",
+      "sha256": "fb243d928433333affa8fd813bfa180bf298bda5ef6d41c96e7156bcfca93f09"
+    },
+    "researched_ledger": {
+      "path": "data/manifests/qualification-20261009-01/sources.researched-20261009.json",
+      "sha256": "dda2c55f6a478ea518062ce8b54599fb9f1eb13ef6d7a81b290c1e31bad83277"
+    },
+    "v2_ledger": {
+      "path": "data/manifests/rebuild-20261020-01-release/sources.auto-verified-rebuild-20261020-01-release.json",
+      "sha256": "96de693be1399ed25e92ee31eaec90974224d487a02c6733cfa9338d82b9ff2c"
+    }
+  },
+  "baseline_ledgers": [
+    "data/manifests/sources.benchmarks-2026-10-06.json",
+    "data/manifests/sources.datasets-2026-10-06.json",
+    "data/manifests/sources.discovered-2026-10-06-r2.json",
+    "data/manifests/sources.discovered-2026-10-06-r3.json",
+    "data/manifests/sources.discovered-2026-10-06-r3b.json",
+    "data/manifests/sources.discovered-2026-10-06-r3c.json",
+    "data/manifests/sources.discovered-2026-10-06.json",
+    "data/manifests/sources.discovered-2026-10-07-agris.json",
+    "data/manifests/sources.example.json"
+  ],
+  "baseline_corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+      "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "index_shards": 16,
+  "additional_risk_pattern": "\\b(?:pesticides?|herbicides?|insecticides?|fungicides?|acaricides?|nematicides?|imidacloprid|glyphosate|chlorpyrifos|abamectin|carbendazim|spraying|sprayed|LD50)\\b"
+}

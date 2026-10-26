@@ -12,6 +12,7 @@ import sqlite3
 from pathlib import Path
 
 from .index_v2 import ShardedBM25Index
+from .index_versions import replacement
 
 RELEASE_ROOT = "data/processed/auto-release"
 
@@ -45,7 +46,8 @@ def load_role(root: Path, run_id: str, role: str, *, limit: int = 5) -> dict:
     }
     if role not in role_files:
         raise ValueError(f"unknown role {role!r}; expected one of {sorted(role_files)}")
-    path = processed / role_files[role]
+    active = replacement(root, run_id) if role in ('knowledge_corpus','retrieval_corpus') else None
+    path = active['corpus'] if active else processed / role_files[role]
     if not path.exists():
         raise FileNotFoundError(f"role file missing: {path}")
     rows = []
@@ -60,7 +62,8 @@ def load_role(root: Path, run_id: str, role: str, *, limit: int = 5) -> dict:
                 row = json.loads(line)
                 _validate_row(role, row, seen_ids)
                 rows.append(row)
-    return {"role": role, "file": role_files[role], "total_rows": total,
+    return {"role": role, "file": str(path.relative_to(root)) if active else role_files[role], "total_rows": total,
+            "requested_run_id": run_id, "effective_index_run_id": active['output_id'] if active else run_id,
             "validated_sample_rows": len(rows), "rows": rows}
 
 
@@ -100,13 +103,14 @@ def _validate_row(role: str, row: dict, seen: set[str]):
 
 def query_index(root: Path, run_id: str, query: str, *, top_k: int = 5) -> dict:
     processed = _release_dir(root, run_id)
-    index_dir = processed / "retrieval" / "index"
+    active = replacement(root, run_id)
+    index_dir = active['index'] if active else processed / "retrieval" / "index"
     if not (index_dir / "manifest.json").exists():
         raise FileNotFoundError("index not built; run the index stage first")
     index = ShardedBM25Index(index_dir)
     try:
         hits = index.search(query, top_k=top_k)
-        corpus = processed / "retrieval" / "retrieval-corpus.jsonl"
+        corpus = active['corpus'] if active else processed / "retrieval" / "retrieval-corpus.jsonl"
         wanted = {h.chunk_id for h in hits}
         texts: dict[str, dict] = {}
         with corpus.open("r", encoding="utf-8") as fh:
@@ -118,6 +122,8 @@ def query_index(root: Path, run_id: str, query: str, *, top_k: int = 5) -> dict:
                         "doc_id": row.get("doc_id"), "split": row.get("split"),
                         "source_id": row.get("source_id"),
                     }
+                    if active:
+                        texts[row['chunk_id']].update({k:row[k] for k in ('record_id','source_family','char_start','char_end','source_hash','upstream_locator')})
                     if len(texts) == len(wanted):
                         break
         # Older baseline chunks can carry a null source_id even after v2
@@ -144,6 +150,7 @@ def query_index(root: Path, run_id: str, query: str, *, top_k: int = 5) -> dict:
                             break
         return {
             "query": query, "retriever": index.retriever_id,
+            "requested_run_id": run_id, "effective_index_run_id": active['output_id'] if active else run_id,
             "tokenizer": index.tokenizer_id,
             "results": [{"rank": h.rank, "chunk_id": h.chunk_id,
                          "score": round(h.score, 4), **texts.get(h.chunk_id, {})}
@@ -161,12 +168,15 @@ def status(root: Path, run_id: str) -> dict:
         raise FileNotFoundError("release_manifest.json missing; run not finished")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     ready = json.loads(ready_path.read_text(encoding="utf-8")) if ready_path.exists() else None
+    active = replacement(root, run_id)
     return {
         "run_id": run_id,
         "overall_status": manifest.get("overall_status"),
         "role_status": manifest.get("role_status"),
         "role_counts": (ready or {}).get("counts") or {},
         "release_version": manifest.get("release_version"),
+        "active_index": ({'run_id':active['output_id'],'chunks':active['consumption']['index_eligible_chunks'],
+                          'notice':'Legacy role counts below are historical; the current local index uses this replacement.'} if active else None),
         "limitations": manifest.get("limitations"),
         "files": {rel: {"rows": f.get("rows"), "bytes": f.get("bytes")}
                   for rel, f in (manifest.get("files") or {}).items()},

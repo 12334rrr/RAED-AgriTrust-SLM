@@ -1,0 +1,115 @@
+{
+  "at": "2026-10-26T12:42:40+00:00",
+  "base_run": "global-agris-normalized-20261025-01",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "rows": 254241,
+      "rows_without_family": 254241,
+      "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "rows": 14,
+      "rows_without_family": 0,
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "rows": 24527,
+      "rows_without_family": 0,
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+      "rows": 4311,
+      "rows_without_family": 0,
+      "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+      "rows": 146,
+      "rows_without_family": 0,
+      "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+      "rows": 497,
+      "rows_without_family": 0,
+      "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "rows": 111,
+      "rows_without_family": 0,
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    }
+  ],
+  "config_sha256": "f70a24e3ecd25dd0f1bcd0745e56f1683a91135f0ca16fe3c2902b54af2d82b6",
+  "corpus_sha256": "74df3b6ae8eebedbb8c76dc674ad74392dd8835bdb19c7a10ee66783decad1ed",
+  "cross_snapshot_metrics": {
+    "baseline_snapshots": 4,
+    "exact_duplicate_records": 81782,
+    "exact_passage_hashes": 36653,
+    "matched_records": 89905,
+    "near_duplicate_recall": "not_measured",
+    "translation_recall": "not_measured"
+  },
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 357543,
+  "index_quarantined_chunks": 687479,
+  "indexed_id_coverage": 1.0,
+  "input_database_sha256": "eee89bab2463807fb72a0fe417ce01ab860e4423d079543a0deeb032ff594e16",
+  "input_packages": 982,
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "93dfd453ca9e3d98fc7e7685190a91ea8e36909e79ccf55a62a9163f76a85fc0",
+      "score": 14.592993194313223
+    },
+    {
+      "chunk_id": "44198282c299c497cc44b9c566b3a52de6059b48f466924bb1e084f82b174c32",
+      "score": 14.416558517035764
+    },
+    {
+      "chunk_id": "adabeb9b543bbaaca263ac0d22710abec553e99a2583b2105b725265d96bf060",
+      "score": 14.386132695524129
+    },
+    {
+      "chunk_id": "4a0244300b482a34dcba2df9333a9fa4d1656bc74fc5173ade8d9d046a28549a",
+      "score": 14.32669524110106
+    },
+    {
+      "chunk_id": "09e2fb759c1024bdfbd93b9d44b5a86fc6ee35b0ee93d847576cdd5b1865dad5",
+      "score": 14.257430752174253
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "output_id": "global-agris-full-metadata-20261026-index",
+  "quarantine_reason_counts": {
+    "abstract_rights_notice_requires_scope_check": 8630,
+    "benchmark_or_eval_origin_excluded": 825,
+    "chunk_contains_unvalidated_abstract_field": 325875,
+    "chunk_has_insufficient_abstract_context": 132652,
+    "exact_text_in_prior_frozen_corpus": 27,
+    "pesticide_or_application_context_not_approved": 47007,
+    "quality_v2_placeholder_signal": 23,
+    "quality_v2_too_short": 80,
+    "record_rights_exception_or_unknown": 543286,
+    "substantive_supported_abstract_not_demonstrated": 35703
+  },
+  "record_states": {
+    "content_candidate": 548398,
+    "metadata_only": 1331665,
+    "needs_review": 468422,
+    "rejected_content": 1483024
+  },
+  "release_module_sha256": "c8db14fe377b58146e30e67962b2dae6f290ecac87df6dae75490a7d352cb64e",
+  "schema_version": "agris-metadata-index-release-v1",
+  "scope": "Versioned AGRIS descriptive metadata only; not publication full text or operational pesticide advice",
+  "status": "partial_ready",
+  "train": 0
+}

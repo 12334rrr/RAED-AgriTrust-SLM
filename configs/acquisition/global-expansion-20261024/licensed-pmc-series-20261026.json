@@ -1,0 +1,107 @@
+{
+  "schema_version": "licensed-article-series-v1",
+  "dependency": "rebuild-20261020-01-provenance-v3-index",
+  "dependency_supersedes": "rebuild-20261020-01-release",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db",
+      "rows": 254241,
+      "exact_text_already_in_previous_corpus": 2,
+      "rows_without_source_family": 254241
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1",
+      "rows": 14,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249",
+      "rows": 52072,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a",
+      "rows": 24527,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06",
+      "rows": 4311,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+      "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822",
+      "rows": 146,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5",
+      "rows": 497,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72",
+      "rows": 111,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14",
+      "rows": 15046,
+      "exact_text_already_in_previous_corpus": 0,
+      "rows_without_source_family": 0
+    }
+  ],
+  "article_config": {
+    "schema_version": "licensed-article-release-v2",
+    "terms_evidence": "data/manifests/article-open-license-terms-20261026-01/evidence.json",
+    "reserve_bytes": 107374182400,
+    "index_shards": 8,
+    "additional_risk_pattern": "\\b(?:pesticides?|herbicides?|insecticides?|fungicides?|acaricides?|nematicides?|imidacloprid|glyphosate|chlorpyrifos|abamectin|carbendazim|spraying|sprayed|LD50)\\b"
+  },
+  "jobs": [
+    {
+      "base_run": "global-pmc-20261024-02-normalized",
+      "output_id": "global-pmc-20261024-02-licensed-v2-index",
+      "supersedes": "global-pmc-20261024-02-index",
+      "plan": "data/interim/global-pmc-supervisor-20261024-02/_configs-wave-02/pmc-fulltext.json",
+      "source_ledger": "data/manifests/global-pmc-20261024-02/sources.normalization.json"
+    },
+    {
+      "base_run": "global-pmc-20261024-03-normalized",
+      "output_id": "global-pmc-20261024-03-licensed-v2-index",
+      "supersedes": "global-pmc-20261024-03-index",
+      "plan": "data/interim/global-pmc-supervisor-20261024-02/_configs-wave-03/pmc-fulltext.json",
+      "source_ledger": "data/manifests/global-pmc-20261024-03/sources.normalization.json"
+    },
+    {
+      "base_run": "global-pmc-broad-20261024-02-normalized",
+      "output_id": "global-pmc-broad-20261024-02-licensed-v2-index",
+      "supersedes": "global-pmc-broad-20261024-02-index",
+      "plan": "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-02/pmc-fulltext.json",
+      "source_ledger": "data/manifests/global-pmc-broad-20261024-02/sources.normalization.json"
+    },
+    {
+      "base_run": "global-pmc-20261024-01-normalized",
+      "output_id": "global-pmc-20261024-01-licensed-v2-index",
+      "supersedes": "global-pmc-20261024-01-index",
+      "plan": "configs/acquisition/global-20261024/pmc-fulltext.json",
+      "source_ledger": "data/manifests/global-pmc-20261024-01/sources.normalization.json"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "approved_article_sources": 602,
+  "at": "2026-10-26T12:58:03+00:00",
+  "base_run": "global-pmc-20261024-01-normalized",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "rows": 14,
+      "rows_without_family": 0,
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "rows": 52072,
+      "rows_without_family": 0,
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "rows": 111,
+      "rows_without_family": 0,
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "rows": 15046,
+      "rows_without_family": 0,
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    },
+    {
+      "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v3-index/knowledge_corpus.jsonl",
+      "rows": 251495,
+      "rows_without_family": 0,
+      "sha256": "b19c81252c663c67611f520d9fe87fa166b43d2a55d7de682a419ea123114df6"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 10598,
+      "rows_without_family": 0,
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 357,
+      "rows_without_family": 0,
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 1836,
+      "rows_without_family": 0,
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942"
+    }
+  ],
+  "by_license": {
+    "CC-BY-3.0": 88,
+    "CC-BY-4.0": 17444,
+    "CC0-1.0": 24
+  },
+  "config_sha256": "6eec0a32d267358c2c77152158800f06c4e6fa5a540081814250e5fdf1e9944a",
+  "corpus_sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080",
+  "cross_snapshot_metrics": {
+    "baseline_snapshots": 2,
+    "exact_duplicate_records": 6,
+    "exact_passage_hashes": 111,
+    "matched_records": 8,
+    "near_duplicate_recall": "not_measured",
+    "translation_recall": "not_measured"
+  },
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 17556,
+  "index_quarantined_chunks": 7250,
+  "indexed_id_coverage": 1.0,
+  "input_database_sha256": "e63807fea47b360c5d96e3a8c9bb94b15645dc1e55f31fdd5eae0fc35fd91ba2",
+  "ledger_sha256": "bc558a675c6ac83d0de17e4ab28cee1ac80ece03f38cb127928465201270be44",
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "661edb84f5761b530277520cd361eb65c00846353f830521f84904c45a337944",
+      "score": 12.65442071660075
+    },
+    {
+      "chunk_id": "0956fc4347918466427f8a519dbc9ff125b47d07491339f5eda3c43ef53546a9",
+      "score": 11.402835624300588
+    },
+    {
+      "chunk_id": "55b82eceac0eeb6a6cb13fe08d840e821bb399c8590bef9f3d8b5fe139ea1406",
+      "score": 11.309421285921669
+    },
+    {
+      "chunk_id": "8515fd72c011b48824aaa7b903d34d09033ef4d9376fd51ed18689c0122558a6",
+      "score": 11.301159634243842
+    },
+    {
+      "chunk_id": "e66ae060512d7f8882745357627669048d9cd14a3dc3992e5acf8e19b885933c",
+      "score": 11.213911950007398
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "newly_indexed_vs_prior": 112,
+  "output_id": "global-pmc-20261024-01-licensed-v2-index",
+  "plan_sha256": "dacfeec36046c459b50f28afd9b03a35fd409e8f00e5e7744232c3b0ef1116d4",
+  "prior_corpus_sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a",
+  "quarantine_reason_counts": {
+    "application_or_pesticide_conditions_not_approved": 3640,
+    "media_table_or_caption_scope_excluded": 3839,
+    "status_not_approved:pmc-pmc12332327": 45,
+    "status_not_approved:pmc-pmc13176796": 2,
+    "status_not_approved:pmc-pmc13470663": 1,
+    "status_not_approved:pmc-pmc13470863": 5,
+    "status_not_approved:pmc-pmc13492579": 26,
+    "status_not_approved:pmc-pmc13498565": 2,
+    "status_not_approved:pmc-pmc13504443": 3,
+    "status_not_approved:pmc-pmc13524095": 6,
+    "status_not_approved:pmc-pmc13524096": 7,
+    "status_not_approved:pmc-pmc13526488": 14,
+    "status_not_approved:pmc-pmc13545189": 24,
+    "status_not_approved:pmc-pmc13562999": 7,
+    "status_not_approved:pmc-pmc13571303": 26,
+    "status_not_approved:pmc-pmc13572293": 14,
+    "status_not_approved:pmc-pmc13574828": 62,
+    "status_not_approved:pmc-pmc13586772": 7,
+    "status_not_approved:pmc-pmc13591272": 8,
+    "status_not_approved:pmc-pmc13597886": 20,
+    "status_not_approved:pmc-pmc13614566": 49,
+    "status_not_approved:pmc-pmc13646378": 1,
+    "status_not_approved:pmc-pmc13652262": 49,
+    "status_not_approved:pmc-pmc13669619": 5,
+    "status_not_approved:pmc-pmc13673024": 18,
+    "status_not_approved:pmc-pmc13674109": 8,
+    "status_not_approved:pmc-pmc13675445": 20,
+    "status_not_approved:pmc-pmc13685545": 1
+  },
+  "release_module_sha256": "b572ae9d7b4dfb0112359e3afc93989f477dae84265e070218ce4b2e4a33d19d",
+  "removed_vs_prior": 7083,
+  "retained_vs_prior": 17444,
+  "rights_quarantined_objects": [
+    {
+      "object_id": "PMC13685545.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13675445.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13673024.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13669619.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13674109.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13652262.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC13646378.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13645078.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC13614566.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC13597886.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13591272.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13586772.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13574828.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13572293.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13571303.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13562999.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13546110.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13545189.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13526488.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13524095.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13524096.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13504443.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13492579.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13176796.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC12332327.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC11752166.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13498565.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13470863.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC13470663.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    }
+  ],
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Narrative research text only; no tables/media, unsafe application advice or teacher/training grant",
+  "status": "partial_ready",
+  "supersedes": [
+    "global-pmc-20261024-01-index"
+  ],
+  "terms_evidence_sha256": "a4a42a4f398377d7e77f342f2d165293c036fcb9ba20aeaddb0f7bf13c4b85eb",
+  "train": 0
+}

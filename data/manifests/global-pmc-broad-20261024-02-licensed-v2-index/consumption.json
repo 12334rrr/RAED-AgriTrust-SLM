@@ -1,0 +1,332 @@
+{
+  "approved_article_sources": 117,
+  "at": "2026-10-26T12:54:21+00:00",
+  "base_run": "global-pmc-broad-20261024-02-normalized",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "rows": 14,
+      "rows_without_family": 0,
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "rows": 52072,
+      "rows_without_family": 0,
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "rows": 24527,
+      "rows_without_family": 0,
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "rows": 111,
+      "rows_without_family": 0,
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "rows": 15046,
+      "rows_without_family": 0,
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    },
+    {
+      "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v3-index/knowledge_corpus.jsonl",
+      "rows": 251495,
+      "rows_without_family": 0,
+      "sha256": "b19c81252c663c67611f520d9fe87fa166b43d2a55d7de682a419ea123114df6"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 10598,
+      "rows_without_family": 0,
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 357,
+      "rows_without_family": 0,
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd"
+    }
+  ],
+  "by_license": {
+    "CC-BY-2.0": 1522,
+    "CC-BY-4.0": 314
+  },
+  "config_sha256": "7225dfff4a108f9c63e56cadb56ed4a0b2b5cb7c36bfeb1889a39c026d8bf292",
+  "corpus_sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942",
+  "cross_snapshot_metrics": {
+    "baseline_snapshots": 5,
+    "exact_duplicate_records": 0,
+    "exact_passage_hashes": 0,
+    "matched_records": 0,
+    "near_duplicate_recall": "not_measured",
+    "translation_recall": "not_measured"
+  },
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 1836,
+  "index_quarantined_chunks": 1429,
+  "indexed_id_coverage": 1.0,
+  "input_database_sha256": "fe5255822284bde7a4c290fd996dd354764797c173892ccad1dfceb654a0e0ad",
+  "ledger_sha256": "9cc2fa0e585896de8ab35ead8957870890a5facdb8eb01df990dabaf5da404fb",
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "700291ed573ac0d4101970066f46b53008e73e6c44e677d998f0b0f646ae445b",
+      "score": 11.379901026756928
+    },
+    {
+      "chunk_id": "101da78b95dd8a029ea82b07d310dbdc6ef954f0acddf9d7e9086ed4c917ce52",
+      "score": 11.133725981506206
+    },
+    {
+      "chunk_id": "e1eaddc7e07719ce72dfaf5fb9f2f0caa41ddfc784ab712f9dda79ba502381cb",
+      "score": 11.133725981506206
+    },
+    {
+      "chunk_id": "cb043871f7afec3c7a09a79a04cfb00a593d4012bd22b3a547cc64a86ec5bfd1",
+      "score": 8.92394032528264
+    },
+    {
+      "chunk_id": "6d0fabcd4549f5a31f20ac73a3a422b2eea09b6636cc70b07fca6a0e373e4ba9",
+      "score": 8.258699670056103
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "newly_indexed_vs_prior": 1522,
+  "output_id": "global-pmc-broad-20261024-02-licensed-v2-index",
+  "plan_sha256": "93d921bbabe9aabde21e5d02c96ceb88dddf8e5f36cc9232cd28a4f55683e732",
+  "prior_corpus_sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5",
+  "quarantine_reason_counts": {
+    "application_or_pesticide_conditions_not_approved": 482,
+    "media_table_or_caption_scope_excluded": 720,
+    "status_not_approved:pmc-pmc1167557": 17,
+    "status_not_approved:pmc-pmc1247188": 33,
+    "status_not_approved:pmc-pmc1247526": 27,
+    "status_not_approved:pmc-pmc1247553": 3,
+    "status_not_approved:pmc-pmc1247588": 18,
+    "status_not_approved:pmc-pmc1253748": 26,
+    "status_not_approved:pmc-pmc1257547": 20,
+    "status_not_approved:pmc-pmc1257574": 3,
+    "status_not_approved:pmc-pmc1277855": 24,
+    "status_not_approved:pmc-pmc1278485": 32,
+    "status_not_approved:pmc-pmc1278517": 3,
+    "status_not_approved:pmc-pmc1280389": 8,
+    "status_not_approved:pmc-pmc1287510": 5,
+    "status_not_approved:pmc-pmc1310909": 24,
+    "status_not_approved:pmc-pmc1310922": 36,
+    "status_not_approved:pmc-pmc1310925": 33,
+    "status_not_approved:pmc-pmc1314920": 23,
+    "status_not_approved:pmc-pmc1314930": 42,
+    "status_not_approved:pmc-pmc1367837": 21,
+    "status_not_approved:pmc-pmc1440786": 28,
+    "status_not_approved:pmc-pmc546041": 3
+  },
+  "release_module_sha256": "b572ae9d7b4dfb0112359e3afc93989f477dae84265e070218ce4b2e4a33d19d",
+  "removed_vs_prior": 183,
+  "retained_vs_prior": 314,
+  "rights_quarantined_objects": [
+    {
+      "object_id": "PMC546041.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1090558.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1167557.2.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1247188.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1247526.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1247553.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1247588.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1247644.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1247645.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1253670.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1253709.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1253748.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1253753.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1257547.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1257574.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1257596.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1257605.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1257649.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1277855.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1278476.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1278485.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1278494.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1278517.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1280389.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1280395.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1280399.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1280437.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1287510.2.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1310909.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1310922.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1310925.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1310933.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1314901.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1314920.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1314925.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1314930.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1351926.2.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1367837.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1367841.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1367842.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1392245.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1392255.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC1440786.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1440787.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1459921.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1480495.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC1480526.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    }
+  ],
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Narrative research text only; no tables/media, unsafe application advice or teacher/training grant",
+  "status": "partial_ready",
+  "supersedes": [
+    "global-pmc-broad-20261024-02-index"
+  ],
+  "terms_evidence_sha256": "a4a42a4f398377d7e77f342f2d165293c036fcb9ba20aeaddb0f7bf13c4b85eb",
+  "train": 0
+}

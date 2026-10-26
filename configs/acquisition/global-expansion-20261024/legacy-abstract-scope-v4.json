@@ -1,0 +1,31 @@
+{
+  "schema_version": "legacy-abstract-scope-release-v1",
+  "supersedes": "rebuild-20261020-01-provenance-v3-index",
+  "inputs": {
+    "database": {
+      "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+      "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+    },
+    "corpus": {
+      "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v3-index/knowledge_corpus.jsonl",
+      "sha256": "b19c81252c663c67611f520d9fe87fa166b43d2a55d7de682a419ea123114df6"
+    },
+    "consumption": {
+      "path": "data/manifests/rebuild-20261020-01-provenance-v3-index/consumption.json",
+      "sha256": "317ad172a19f8282c833b0a18fa797d0d85716fd17b71c7b03dcd7b1a484a13c"
+    }
+  },
+  "rules": {
+    "additional_high_risk_pattern": "\\b(?:pesticides?|herbicides?|insecticides?|fungicides?|acaricides?|nematicides?|imidacloprid|glyphosate|chlorpyrifos|abamectin|carbendazim|spraying|sprayed|LD50)\\b",
+    "compatible_record_licenses": [
+      "CC-BY-4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "minimum_chinese_characters": 60,
+    "minimum_chunk_abstract_overlap_chars": 100,
+    "minimum_english_abstract_chars": 200,
+    "minimum_english_function_words": 4,
+    "minimum_english_words": 30
+  },
+  "index_shards": 16
+}

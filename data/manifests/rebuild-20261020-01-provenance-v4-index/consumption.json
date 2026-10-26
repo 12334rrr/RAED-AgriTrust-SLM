@@ -1,0 +1,156 @@
+{
+  "abstract_chunks_scope_checked": 44263,
+  "at": "2026-10-26T13:01:02+00:00",
+  "base_run": "rebuild-20261020-01-full",
+  "by_dataset": {
+    "AGRIS-ODS": 24486,
+    "Mxode": 207232
+  },
+  "corpus_sha256": "3b3e0d2f0a42fb507b9a94103e68a73684194cff3a83e9cf91d1c26ba37ba074",
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 231718,
+  "index_quarantined_chunks": 19777,
+  "indexed_id_coverage": 1.0,
+  "inputs": {
+    "classifier": {
+      "path": "src/raed_agritrust/auto_release/agris_metadata.py",
+      "sha256": "c8db14fe377b58146e30e67962b2dae6f290ecac87df6dae75490a7d352cb64e"
+    },
+    "config": {
+      "path": "configs/acquisition/global-expansion-20261024/legacy-abstract-scope-v4.json",
+      "sha256": "204d7144a8d90567825f4dba67b5985e6b9211fd24dba5b0bf5a37b3dcdbe793"
+    },
+    "consumption": {
+      "path": "data/manifests/rebuild-20261020-01-provenance-v3-index/consumption.json",
+      "sha256": "317ad172a19f8282c833b0a18fa797d0d85716fd17b71c7b03dcd7b1a484a13c"
+    },
+    "corpus": {
+      "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v3-index/knowledge_corpus.jsonl",
+      "sha256": "b19c81252c663c67611f520d9fe87fa166b43d2a55d7de682a419ea123114df6"
+    },
+    "database": {
+      "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+      "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+    },
+    "module": {
+      "path": "src/raed_agritrust/auto_release/legacy_scope.py",
+      "sha256": "c81f313c8d9721b1812b4daabbf65c95cdfc1635589c05427f0750fe6a2c5dde"
+    }
+  },
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "d8f6e1f90ef02a309b3243837181984e33bffac5d1d96467104548b5daf0d7a6",
+      "score": 23.966427435261494
+    },
+    {
+      "chunk_id": "dd751ed21d414831c6687d7440a29ec1d8fbe779b08b1331850e84cf76cc7f2f",
+      "score": 23.549504217899948
+    },
+    {
+      "chunk_id": "64e0d792c84617f61d6357a7fb423bb0866d8db396af43996fc493ce88b74173",
+      "score": 23.491014608956743
+    },
+    {
+      "chunk_id": "9bc9d7a9ee503c7f188b62fe6e6060920574d96e844de8298287af5e5e2c1406",
+      "score": 23.475480348410205
+    },
+    {
+      "chunk_id": "4ad105ab801c534288cb1af94cd5894e63a09b2a5d08f2a6995b1fdd07077c11",
+      "score": 23.413918365817967
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "newly_indexed_vs_prior": 0,
+  "output_id": "rebuild-20261020-01-provenance-v4-index",
+  "prior_corpus_sha256": "b19c81252c663c67611f520d9fe87fa166b43d2a55d7de682a419ea123114df6",
+  "quarantine_reason_counts": {
+    "abstract_rights_notice_requires_scope_check": 836,
+    "chunk_contains_unvalidated_abstract_field": 7099,
+    "chunk_has_insufficient_abstract_context": 1435,
+    "record_rights_exception_or_unknown": 16935,
+    "substantive_supported_abstract_not_demonstrated": 2776
+  },
+  "raw_package_hashes": {
+    "data/raw/external/agris_ods/AGRIS.ODS.AB0.xml": "cef9b8fc0d2b121c7bfe0bea809d8b8ccfbc6db758f570f66ccf9fa3efd2dd20",
+    "data/raw/external/agris_ods/AGRIS.ODS.AE2.xml": "286c04d0a1d32fbd45b1041a31c61aed23239749aff0d0ad751f7dab51026d34",
+    "data/raw/external/agris_ods/AGRIS.ODS.AE3.xml": "87ce8ae97f9d246a4cf5bdef8ae0e8926b499b087bb688808749604beb8cb75b",
+    "data/raw/external/agris_ods/AGRIS.ODS.AE4.xml": "8683002e5356d0fc12d3234dad93f743f9c50dde890d83339e23f990b4d3d7dd",
+    "data/raw/external/agris_ods/AGRIS.ODS.AL1.xml": "cae8bfca8c36be75a86dc3a6490e6445e128c2deb53a73128c403e0260c68bb7",
+    "data/raw/external/agris_ods/AGRIS.ODS.BDC.xml": "dc3ca9fe547d0388018d7ff5ce2a811f080bd5b3bb8f70429744cebb6a325913",
+    "data/raw/external/agris_ods/AGRIS.ODS.BDD.xml": "7113edd5b845580b87f5c70ded232143731987a28d24f5e730da8388c67e4651",
+    "data/raw/external/agris_ods/AGRIS.ODS.BDE.xml": "3d7d56cd16f2b65c7cdcd17185eccc33ac004268f3eedc251861160b2d399071",
+    "data/raw/external/agris_ods/AGRIS.ODS.BLY.xml": "ba01f91ed672c0aa996fbd612466992add2a64115283df50267177291a1d612b",
+    "data/raw/external/agris_ods/AGRIS.ODS.BO5.xml": "97962d6c790437bfa995daf79a7d9dc7246e49719c067f5f31d2f97d661c746a",
+    "data/raw/external/agris_ods/AGRIS.ODS.CAY.xml": "bda56b35a0423d2fdeb064a9cb378a50ecc5bdc93e9bc70d9ae3db028b72f39f",
+    "data/raw/external/agris_ods/AGRIS.ODS.CC1.xml": "606def9057b6af63c19ce8ce3ed1669a20104656da00a76844c8a12c4d1f3b18",
+    "data/raw/external/agris_ods/AGRIS.ODS.CD1.xml": "48a4ce626d3e4a3de68d04af158b1baac20508c2b22a76dc50aaa9b1dd91644f",
+    "data/raw/external/agris_ods/AGRIS.ODS.CI2.xml": "2427214bb89edbba7da2952e517c9e4b36236d08ee670234bf0befb7141fa873",
+    "data/raw/external/agris_ods/AGRIS.ODS.CI3.xml": "a3fc60baaae833d492fd5fe8767180bdb7c8f9f4467a14da143849a3b73ffea6",
+    "data/raw/external/agris_ods/AGRIS.ODS.CKU.xml": "4bd5b0323a047f323fa94ad88fcd57d86f99eb6d73c5dc943eb677f2a6e55ae9",
+    "data/raw/external/agris_ods/AGRIS.ODS.DGE.xml": "27bf89ea71988e311cca15dfa5910307d6bfd656ab550ece52e3c938a1efb8fd",
+    "data/raw/external/agris_ods/AGRIS.ODS.DGH.xml": "8fdde90c8d2d3890c94e731b5585d1425f181aeb3a71411e08cc8ca9d989c2ec",
+    "data/raw/external/agris_ods/AGRIS.ODS.DGM.xml": "6c38c629c6c07e41f1cd76daf9d87c0d56e47ac668f5611b8b2916c2e0f62950",
+    "data/raw/external/agris_ods/AGRIS.ODS.DH1.xml": "f83db6cc2931e4b5b3f0675a02adbb0a1d176c21408fb403f05b3abda5b85ce3",
+    "data/raw/external/agris_ods/AGRIS.ODS.DK1.xml": "e79dcc0dbb7675f370749721e840d2cafd3dbc5581f3d42458eff6aebe4e64d4",
+    "data/raw/external/agris_ods/AGRIS.ODS.DK4.xml": "018837632b9fdb988618622181b80bbf8c1c9633464ad86c72f378b1343d6f1c",
+    "data/raw/external/agris_ods/AGRIS.ODS.DK5.xml": "6f7976748ae7826c2db7713a7e8dae665a8edcf2ad6ba8e54160f6fe39ece31b",
+    "data/raw/external/agris_ods/AGRIS.ODS.E33.xml": "47518876adb65577fb8e119a51f6794cf748b17efbaa3eeb660deb9fe6f6924d",
+    "data/raw/external/agris_ods/AGRIS.ODS.E34.xml": "e15ee8ba0054f7f253ffec378f954da09e1786cb42ae74f452671dc605dddf9b",
+    "data/raw/external/agris_ods/AGRIS.ODS.ES4.xml": "fd0d3ed194e11b643a3770c67b4241baaad23e2d5d459209b0df6ffefc1c1e14",
+    "data/raw/external/agris_ods/AGRIS.ODS.ES8.xml": "bd1120e6bb11ca316b474ebea2d1d109324257e6a5ebe1d762cf25cdaf499c5b",
+    "data/raw/external/agris_ods/AGRIS.ODS.ES9.xml": "b462effa5d9ee2560ac82ef8c83058178e6100eb12c2a7a480f5c43c2dbe835a",
+    "data/raw/external/agris_ods/AGRIS.ODS.ET5.xml": "80f9a66095b72ac44eaeab84f5d4267cec449aa3e3e664cdefb9514d8ed2ccff",
+    "data/raw/external/agris_ods/AGRIS.ODS.ET6.xml": "3ecbff1c3adaaeaac87ec96f103dd07cfbac51d429495c5922777a5d3067c820",
+    "data/raw/external/agris_ods/AGRIS.ODS.ET7.xml": "93d52676a287b35b4243e2e5fa9faf5f82ec835824505354fe06a52fd5541f5b",
+    "data/raw/external/agris_ods/AGRIS.ODS.ET8.xml": "230ceaa5e18ff92f925febfbc3e1c3818aab42c6ff7fedc78600077ffa1b7d78",
+    "data/raw/external/agris_ods/AGRIS.ODS.ET9.xml": "4138e9f50dfa5647c68be401f0f56e64debca1dc58fe9cdebfdc4ff832d72eda",
+    "data/raw/external/agris_ods/AGRIS.ODS.ETA.xml": "f052930d4aa714012e673e309bd68594098ae2d7da35723c5230eca5b23c9792",
+    "data/raw/external/agris_ods/AGRIS.ODS.ETB.xml": "70f372a136d5b8014e068bf5800bb7c06da61fad7123c4db32c4bf3ecae6eb1b",
+    "data/raw/external/agris_ods/AGRIS.ODS.ETC.xml": "07b18bc8e9ea26c589edb688e7d4c51dce9b80506c5e752671b0cfb572001a31",
+    "data/raw/external/agris_ods/AGRIS.ODS.ETD.xml": "4ebbb0370c5cdc40f2061cd4a5fe83c4b58964247eb8a411bae5eb30c55315b1",
+    "data/raw/external/agris_ods/AGRIS.ODS.ETE.xml": "019263602265108af8657d2283a423779eaa24bcd63f70018005477ac7f9bbd3",
+    "data/raw/external/agris_ods/AGRIS.ODS.GEH.xml": "59ea7fd0f2bcbccdb6007562f011b0d8949d5b87886608f8949a2fe502b2961e",
+    "data/raw/external/agris_ods/AGRIS.ODS.GH3.xml": "157b1e3b2c259a22c3eda444e93120e839d7927e8b1d5051455fd250cec08194",
+    "data/raw/external/agris_ods/AGRIS.ODS.GH4.xml": "fe6fb0aa1b43d0a504305fee3ebed68a3a62314a734e45e2f6f61e3d1f4d94ca",
+    "data/raw/external/agris_ods/AGRIS.ODS.GH5.xml": "2e09e427a258b0030691c9080f781471ce41aa448f97c6451830b2387bc47ebd",
+    "data/raw/external/agris_ods/AGRIS.ODS.GR4.xml": "8393e219168513cf4249c7badee383feea330e3615102dd873997abfedf93897",
+    "data/raw/external/agris_ods/AGRIS.ODS.ID5.xml": "9bda7eb1092ebe8cf1570ada8502c42ee9661bdf625f53ac5b499c70502b9421",
+    "data/raw/external/agris_ods/AGRIS.ODS.ID7.xml": "2b85cd19ec7f297527bc3b23dd5abd03b5d77db55a5b4787e8a8c63241d0293e",
+    "data/raw/external/agris_ods/AGRIS.ODS.ID8.xml": "43c36f33faf1763d6e21466c73098655ed79f49e38a410322617f4b810d2a1ba",
+    "data/raw/external/agris_ods/AGRIS.ODS.IFR.xml": "f82c4d75dbb1fd2e5869c2ad3596eccd4f96619088f37a971b8fe98be94e80db",
+    "data/raw/external/agris_ods/AGRIS.ODS.IFS.xml": "5e74a2486eef742d6d6b562cd5be8c94d388063827f93940cc240e82abc65c7e",
+    "data/raw/external/agris_ods/AGRIS.ODS.IFT.xml": "ce1ed3047324dcf8de77b5bd355ca6ff9f41e258937eca3e2a1c5cb1a134f774",
+    "data/raw/external/agris_ods/AGRIS.ODS.IMD.xml": "aa43110ac40fc88785a505ba97b9275d86f19c98b105d1755feb8bd20028c6ba",
+    "data/raw/external/agris_ods/AGRIS.ODS.IME.xml": "2139532466f76c999a2af32f4722d1dfe76d7cc90738f57484cb99416aa08e3b",
+    "data/raw/external/agris_ods/AGRIS.ODS.IMG.xml": "918f672e428a59117116023ad224ffe90cf78c5010154d336df46fa5eeb40c8f",
+    "data/raw/external/agris_ods/AGRIS.ODS.IMH.xml": "3ee411aa31fd10e43aebf4ece0c6a59dec1beccb213b7dc01f881fb981239041",
+    "data/raw/external/agris_ods/AGRIS.ODS.IQ4.xml": "1f9212b3603538e6bf32a4f31b0d075ab787821da17bf5dd26d94887c65f4461",
+    "data/raw/external/agris_ods/AGRIS.ODS.IQ6.xml": "4a30a0c87e50425e21254cb313226f4633e5368b2a8b36d5ba7d5cfe7153ec77",
+    "data/raw/external/agris_ods/AGRIS.ODS.IQ7.xml": "50857437f8ce3016666533286d228755d6ad6a50d2f611bd94fdc9c0736064f0",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRE.xml": "7e04564a7f7f8ebd68e4529808a3a8c12012d3bda868908264afdc354549981f",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRJ.xml": "281f6c709a42343371a1a6daea70cd085bc99a17f2846166bec6f8e68f47032d",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRK.xml": "48159366760be705820d5deac9e3c1fc5a6e79b6ca02918cc5791eff2ef5cd08",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRL.xml": "193cc5ff9a813f09d308aecf99e8308cdf95bdc818a26319b4c44b770edefe4e",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRM.xml": "3531fa0cd178b7dac8f70cad0e3c6d13df544c0fbe8373ce4ec1665f78272290",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRN.xml": "0db3453ea5f02328e7081b1b1ce195e6701b3edf80fd113b4aede4002dcdd2b5",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRO.xml": "a52c13788c862e8f369106717af446807369c3bd3bbf9a66c7ffe6ce72dd2c3d",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRQ.xml": "d41dde1ec4774157aa7440bab4563b320672b9e43ef64e2a4e0e31d29002c70e",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRU.xml": "0796d7761f64668f3a14b199c205c12e8eb3928986d42fc6341bdae8cfaf961d",
+    "data/raw/external/agris_ods/AGRIS.ODS.IRV.xml": "d17053abad5b89a5bf0cd245a50266fa101831b76049f3e38a7b66f2c1478433",
+    "data/raw/external/agris_ods/AGRIS.ODS.IS0.xml": "633c65328a1505b93587829b5b8d9c98ed9b6d57362cc12d343a4a341e32b59c"
+  },
+  "removed_vs_prior": 19777,
+  "retained_vs_prior": 231718,
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Verified legacy provenance plus restrictive per-field AGRIS metadata rules; QA remains uncalibrated. No new downstream-purpose grant.",
+  "source_packages_checked": 67,
+  "status": "partial_ready",
+  "supersedes": [
+    "rebuild-20261020-01-provenance-v3-index"
+  ],
+  "train": 0
+}

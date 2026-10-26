@@ -1,0 +1,22 @@
+{
+  "schema_version": "legacy-independent-raw-reference-audit-v1",
+  "status": "passed",
+  "run_id": "rebuild-20261020-01-provenance-v4-index",
+  "corpus_sha256": "3b3e0d2f0a42fb507b9a94103e68a73684194cff3a83e9cf91d1c26ba37ba074",
+  "all_raw_span_checks": {
+    "Mxode": 207232,
+    "AGRIS-ODS": 24486
+  },
+  "parent_records_checked": {
+    "Mxode": 207232,
+    "AGRIS-ODS": 13789
+  },
+  "raw_files_checked": 42,
+  "actual_index_ids": 231718,
+  "source_family_split_conflicts": 0,
+  "raw_parquet_qa_original_hashes_checked": true,
+  "scope": "Raw Parquet question/answer+row IDs and raw AGRIS XML title/description+ordinal/IDs, full doc/span hashes and all index IDs. Not factual calibration or R1 acceptance.",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0
+}

@@ -125,6 +125,42 @@
     {
       "name": "维基继承13份原验证 · 恢复9份失败 · 非知识准入",
       "status_ref": "data/interim/global-wikimedia-recovery-20261026-01/_status.json"
+    },
+    {
+      "name": "PMC逐许可版本串行发布 · 等待来源族恢复后执行",
+      "status_ref": "data/interim/global-pmc-license-series-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace第41窗 · 未请求附件恢复（排除401对象）",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-041-untried-recovery/_status.json"
+    },
+    {
+      "name": "CGSpace第41窗 · 中断前已验证PDF的部分批次解析（隔离）",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-041-partial-pdf-pages-v1/_status.json"
+    },
+    {
+      "name": "CGSpace第41窗 · 排除含受限附件作品后其余94个未请求附件",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-041-public-remainder/_status.json"
+    },
+    {
+      "name": "CGSpace恢复附件PDF解析 · global-cgspace-041-recovery5-pdf-20261026-01（隔离）",
+      "status_ref": "data/interim/global-cgspace-041-recovery5-pdf-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace恢复附件PDF解析 · global-cgspace-041-remainder-pdf-20261026-01（隔离）",
+      "status_ref": "data/interim/global-cgspace-041-remainder-pdf-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace未分配作品接续 · documents",
+      "status_ref": "data/interim/global-cgspace-document-supervisor-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace未分配作品接续 · pdfs",
+      "status_ref": "data/interim/global-pdf-wave-supervisor-20261026-01/_status.json"
+    },
+    {
+      "name": "PMC新增第10波 · 使用最新全量AGRIS及旧库修正版重新审核",
+      "status_ref": "data/interim/global-pmc-license-series-wave10-20261026-01/_status.json"
     }
   ]
 }

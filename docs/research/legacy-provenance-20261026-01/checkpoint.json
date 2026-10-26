@@ -1,0 +1,350 @@
+{
+  "at": "2026-10-26T13:21:31.688552+00:00",
+  "previous_turn_classification": "progress: PMC wave09 replacement released 15046 verified indexed chunks, net +5118; private commit 2d598a1 pushed",
+  "completed": {
+    "rebuild-20261020-01-provenance-v3-index": {
+      "status": "partial_ready",
+      "at": "2026-10-26T12:46:37+00:00",
+      "index_eligible_chunks": 251495,
+      "index_quarantined_chunks": 2746,
+      "parsed_pdfs": null,
+      "failed_pdfs": null,
+      "pages": null,
+      "exact_fragment_mapping_pages": null,
+      "consumption_sha256": "317ad172a19f8282c833b0a18fa797d0d85716fd17b71c7b03dcd7b1a484a13c"
+    },
+    "rebuild-20261020-01-provenance-v4-index": {
+      "status": "partial_ready",
+      "at": "2026-10-26T13:01:02+00:00",
+      "index_eligible_chunks": 231718,
+      "index_quarantined_chunks": 19777,
+      "parsed_pdfs": null,
+      "failed_pdfs": null,
+      "pages": null,
+      "exact_fragment_mapping_pages": null,
+      "consumption_sha256": "62d3d442f3e9067a2f25f8fde2ae07354cbfdb5474d9e4d9af9099392ec5309f"
+    },
+    "global-agris-full-metadata-20261026-index": {
+      "status": "partial_ready",
+      "at": "2026-10-26T12:42:40+00:00",
+      "index_eligible_chunks": 357543,
+      "index_quarantined_chunks": 687479,
+      "parsed_pdfs": null,
+      "failed_pdfs": null,
+      "pages": null,
+      "exact_fragment_mapping_pages": null,
+      "consumption_sha256": "ea8402fa2ce0bd40f36ceb324d7d77323c48e1bfc4ff558ce285e2532f0794b1"
+    },
+    "global-cgspace-docs-20261025-041-partial-pdf-pages-v1": {
+      "status": "selected_pdfs_parsed_quarantined",
+      "at": "2026-10-26T12:49:02+00:00",
+      "index_eligible_chunks": null,
+      "index_quarantined_chunks": null,
+      "parsed_pdfs": 34,
+      "failed_pdfs": 1,
+      "pages": 2418,
+      "exact_fragment_mapping_pages": 2083,
+      "consumption_sha256": "657f62ed69824db6fd4cfc422e1cf88f9fb5f4f818920b8c38f39b4c9b28855a"
+    },
+    "global-cgspace-041-recovery5-pdf-20261026-01": {
+      "status": "selected_pdfs_parsed_quarantined",
+      "at": "2026-10-26T13:05:49+00:00",
+      "index_eligible_chunks": null,
+      "index_quarantined_chunks": null,
+      "parsed_pdfs": 1,
+      "failed_pdfs": 0,
+      "pages": 576,
+      "exact_fragment_mapping_pages": 575,
+      "consumption_sha256": "db869f8802f52e47a28078b1f07ed55616b5c830744f36b4ae2e49f39fcaea2d"
+    },
+    "global-cgspace-041-remainder-pdf-20261026-01": {
+      "status": "selected_pdfs_parsed_quarantined",
+      "at": "2026-10-26T13:06:12+00:00",
+      "index_eligible_chunks": null,
+      "index_quarantined_chunks": null,
+      "parsed_pdfs": 47,
+      "failed_pdfs": 0,
+      "pages": 1185,
+      "exact_fragment_mapping_pages": 904,
+      "consumption_sha256": "e1306997f306b2f5625482eb7ef4741d3cf36012223ee6f7520976087ba0a7fe"
+    }
+  },
+  "active_workers": {
+    "global-pmc-license-series-wave10-20261026-01": {
+      "status": "running_serial_replacement",
+      "at": "2026-10-26T13:21:29+00:00",
+      "pid": 53595,
+      "output_id": "global-pmc-broad-20261024-10-licensed-v2-index",
+      "run_id": "global-pmc-license-series-wave10-20261026-01",
+      "verified_objects": null,
+      "verified_bytes": null,
+      "wave": null,
+      "remaining_ids": null,
+      "completed": [],
+      "observed_process": "PID COMM             ELAPSED  %CPU\n53595 /opt/anaconda3/e   01:22  92.5",
+      "process_present": true
+    },
+    "global-cgspace-document-supervisor-20261026-01": {
+      "status": "acquiring_window",
+      "at": "2026-10-26T13:11:08+00:00",
+      "pid": 45145,
+      "output_id": null,
+      "run_id": "global-cgspace-docs-20261026-001",
+      "verified_objects": null,
+      "verified_bytes": null,
+      "wave": null,
+      "remaining_ids": null,
+      "completed": null,
+      "observed_process": "PID COMM             ELAPSED  %CPU\n45145 /opt/anaconda3/e   10:23  43.5",
+      "process_present": true
+    },
+    "global-pdf-wave-supervisor-20261026-01": {
+      "status": "waiting_for_terminal_document_windows",
+      "at": "2026-10-26T13:21:30+00:00",
+      "pid": 44869,
+      "output_id": null,
+      "run_id": null,
+      "verified_objects": null,
+      "verified_bytes": null,
+      "wave": null,
+      "remaining_ids": null,
+      "completed": null,
+      "observed_process": "PID COMM             ELAPSED  %CPU\n44869 /opt/anaconda3/e   10:32   0.0",
+      "process_present": true
+    },
+    "global-pmc-broad-supervisor-20261024-01": {
+      "status": "running",
+      "at": "2026-10-26T12:38:34+00:00",
+      "pid": 22223,
+      "output_id": null,
+      "run_id": null,
+      "verified_objects": null,
+      "verified_bytes": null,
+      "wave": 11,
+      "remaining_ids": 151998,
+      "completed": null,
+      "observed_process": "PID COMM             ELAPSED  %CPU\n22223 /opt/anaconda3/e   42:57   1.7",
+      "process_present": true
+    },
+    "global-wikimedia-recovery-20261026-01": {
+      "status": "acquiring",
+      "at": "2026-10-26T13:01:33+00:00",
+      "pid": 74589,
+      "output_id": null,
+      "run_id": "global-wikimedia-recovery-20261026-01",
+      "verified_objects": 19,
+      "verified_bytes": 43176699052,
+      "wave": null,
+      "remaining_ids": null,
+      "completed": null,
+      "observed_process": "PID COMM              ELAPSED  %CPU\n74589 /opt/anaconda3/e 02:35:24  92.4",
+      "process_present": true
+    }
+  },
+  "failures": [
+    "One draft recovery assertion expected95 eligible remaining objects; actual was94 after excluding another unrequested asset of the protected item. No queue was created before the failed assertion. Recomputed exact set and launched94.",
+    "CGSpace recovery101 stopped after another HTTP401 for TEXT of the same item; preserved all denials. Excluded whole item in94-object recovery, which completed with94 verified.",
+    "A final documentation helper initially omitted PYTHONPATH=src and failed at import before any mutation; reran with the correct environment. Initial immutable session preserved; additive final session records this update."
+  ],
+  "raw_registry": {
+    "old_entries": 14511,
+    "new_entries": 15868,
+    "old_prefix_unchanged": true,
+    "sha256_at_observation": "2a1182a9e99b19f465bb309dea6e5fadce90376e6b5b7676d8e026233becf895"
+  },
+  "process_records": {
+    "_process.json": {
+      "pid": 21680,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/restore_legacy_provenance.py",
+        "--output-id",
+        "rebuild-20261020-01-provenance-v3-index",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/legacy-provenance-v3.json"
+      ]
+    },
+    "_scope-process.json": {
+      "pid": 36119,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/restrict_legacy_abstracts.py",
+        "--config",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/configs/acquisition/global-expansion-20261024/legacy-abstract-scope-v4.json",
+        "--output-id",
+        "rebuild-20261020-01-provenance-v4-index"
+      ]
+    },
+    "_cgspace-untried-process.json": {
+      "pid": 24379,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-expansion-20261024/cgspace-window041-untried-recovery.json",
+        "--run-id",
+        "global-cgspace-docs-20261025-041-untried-recovery-supervisor",
+        "--max-hours",
+        "24"
+      ]
+    },
+    "_cgspace-remainder-process.json": {
+      "pid": 27645,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-expansion-20261024/cgspace-window041-public-remainder.json",
+        "--run-id",
+        "global-cgspace-docs-20261025-041-public-remainder-supervisor",
+        "--max-hours",
+        "24"
+      ]
+    },
+    "_cgspace-continuation-processes.json": [
+      {
+        "name": "documents",
+        "run_id": "global-cgspace-document-supervisor-20261026-01",
+        "pid": 44868,
+        "command": [
+          "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+          "-u",
+          "scripts/run_cgspace_catalog_waves.py",
+          "--config",
+          "configs/acquisition/global-expansion-20261024/cgspace-document-continuation-20261026.json",
+          "--run-id",
+          "global-cgspace-document-supervisor-20261026-01",
+          "--max-hours",
+          "24"
+        ]
+      },
+      {
+        "name": "pdfs",
+        "run_id": "global-pdf-wave-supervisor-20261026-01",
+        "pid": 44869,
+        "command": [
+          "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+          "-u",
+          "scripts/run_pdf_waves.py",
+          "--window-prefix",
+          "global-cgspace-docs-20261026",
+          "--pdf-python",
+          "/Users/wangchunbo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "--run-id",
+          "global-pdf-wave-supervisor-20261026-01",
+          "--max-hours",
+          "24"
+        ]
+      }
+    ],
+    "_recovery-pdf-processes.json": [
+      {
+        "pid": 39753,
+        "command": [
+          "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+          "-u",
+          "scripts/normalize_cgspace_pdfs.py",
+          "--source-run",
+          "global-cgspace-docs-20261025-041-untried-recovery",
+          "--run-id",
+          "global-cgspace-041-recovery5-pdf-20261026-01",
+          "--pdf-python",
+          "/Users/wangchunbo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "--plan",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/configs/acquisition/global-expansion-20261024/cgspace-window041-untried-recovery.json",
+          "--source-status",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-cgspace-docs-20261025-041-untried-recovery/_status.json"
+        ],
+        "run_id": "global-cgspace-041-recovery5-pdf-20261026-01"
+      },
+      {
+        "pid": 39754,
+        "command": [
+          "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+          "-u",
+          "scripts/normalize_cgspace_pdfs.py",
+          "--source-run",
+          "global-cgspace-docs-20261025-041-public-remainder",
+          "--run-id",
+          "global-cgspace-041-remainder-pdf-20261026-01",
+          "--pdf-python",
+          "/Users/wangchunbo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "--plan",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/configs/acquisition/global-expansion-20261024/cgspace-window041-public-remainder.json",
+          "--source-status",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-cgspace-docs-20261025-041-public-remainder/_status.json"
+        ],
+        "run_id": "global-cgspace-041-remainder-pdf-20261026-01"
+      }
+    ],
+    "_full-agris-audit-process.json": {
+      "pid": 42137,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/legacy-provenance-20261026-01/_audit_full_agris.py"
+      ]
+    }
+  },
+  "validation": {
+    "full_regression_tests": 516,
+    "regression": "passed",
+    "local_log": "data/interim/legacy-provenance-20261026-01/_tests-final516.log",
+    "teacher_calls": 0,
+    "paid_calls": 0,
+    "training_runs": 0
+  },
+  "local_evidence": [
+    {
+      "path": "data/interim/legacy-provenance-20261026-01/_audit_restored_raw.py",
+      "sha256": "4e2de5afaf03cf7c764e28e8a051dd177f8ca6a8efa7db30ca60d1ec9cc2a345",
+      "bytes": 4807
+    },
+    {
+      "path": "data/interim/legacy-provenance-20261026-01/_audit_full_agris.py",
+      "sha256": "4b47b436aff894b168138962334231d9843fdbf0c0bd2320f9e2ccfc787b44e7",
+      "bytes": 3672
+    },
+    {
+      "path": "data/interim/legacy-provenance-20261026-01/_audit_article_release.py",
+      "sha256": "b427e7e1db5b14391e61c18e3dad2d123bd13e147e5f209e093e6e9188d9621f",
+      "bytes": 4175
+    },
+    {
+      "path": "data/interim/legacy-provenance-20261026-01/_agris-scope-diagnostic.json",
+      "sha256": "d832fc98fe565b66bf6a35ab3107d5e68aed2ef16fdc44152cd6ecbc64b8baf6",
+      "bytes": 503
+    },
+    {
+      "path": "data/interim/legacy-provenance-20261026-01/_reconcile_final.py",
+      "sha256": "c539b938171fe2d70643623058f4a00b039de086a62283ebab704b63e1f3e9dc",
+      "bytes": 2121
+    }
+  ],
+  "dashboard_check": "docs/research/legacy-provenance-20261026-01/dashboard-check.json",
+  "dashboard_process": {
+    "pid": 55584,
+    "previous_pid": 16753,
+    "command": [
+      "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+      "-u",
+      "-m",
+      "raed_agritrust.dashboard",
+      "--root",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+      "--run-id",
+      "global-wave01-20261024-02-full",
+      "--port",
+      "8767"
+    ]
+  },
+  "dashboard_verification_sha256": "6b2571d7edb3111ad28826ef026e24012de2caf1c0c302063286695c5c8d34b0",
+  "source_pipeline_limitations": [
+    "87 CGSpace TEXT derivatives retained as raw; unified TEXT/PDF correspondence still to be built, not counted as independent knowledge.",
+    "New PMC wave10 v1 has11213 automatic index chunks; excluded from this10-corpus reviewed inventory, latest-version release active."
+  ]
+}

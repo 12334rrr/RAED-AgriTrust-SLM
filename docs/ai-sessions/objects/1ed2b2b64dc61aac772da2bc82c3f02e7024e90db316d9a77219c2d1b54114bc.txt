@@ -1,0 +1,26 @@
+{
+  "schema_version": "active-index-versions-v1",
+  "replacements": {
+    "rebuild-20261020-01-release": {
+      "output_id": "rebuild-20261020-01-provenance-v4-index",
+      "consumption_path": "data/manifests/rebuild-20261020-01-provenance-v4-index/consumption.json",
+      "consumption_sha256": "62d3d442f3e9067a2f25f8fde2ae07354cbfdb5474d9e4d9af9099392ec5309f",
+      "prior_corpus_path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "prior_corpus_sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db",
+      "corpus_path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v4-index/knowledge_corpus.jsonl",
+      "index_path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v4-index/index",
+      "lineage": [
+        {
+          "output_id": "rebuild-20261020-01-provenance-v3-index",
+          "consumption_path": "data/manifests/rebuild-20261020-01-provenance-v3-index/consumption.json",
+          "consumption_sha256": "317ad172a19f8282c833b0a18fa797d0d85716fd17b71c7b03dcd7b1a484a13c"
+        },
+        {
+          "output_id": "rebuild-20261020-01-provenance-v4-index",
+          "consumption_path": "data/manifests/rebuild-20261020-01-provenance-v4-index/consumption.json",
+          "consumption_sha256": "62d3d442f3e9067a2f25f8fde2ae07354cbfdb5474d9e4d9af9099392ec5309f"
+        }
+      ]
+    }
+  }
+}

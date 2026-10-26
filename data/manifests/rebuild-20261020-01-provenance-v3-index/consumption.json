@@ -1,0 +1,145 @@
+{
+  "at": "2026-10-26T12:46:37+00:00",
+  "base_run": "rebuild-20261020-01-full",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "rows": 14,
+      "rows_without_family": 0,
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "rows": 52072,
+      "rows_without_family": 0,
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "rows": 24527,
+      "rows_without_family": 0,
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+      "rows": 4311,
+      "rows_without_family": 0,
+      "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+      "rows": 146,
+      "rows_without_family": 0,
+      "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+      "rows": 497,
+      "rows_without_family": 0,
+      "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "rows": 111,
+      "rows_without_family": 0,
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "rows": 15046,
+      "rows_without_family": 0,
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    }
+  ],
+  "by_dataset": {
+    "AGRIS-ODS": 44263,
+    "Mxode": 207232
+  },
+  "by_source": {
+    "disc-415063f52fe9b496": 44263,
+    "disc-mxode-chinese-qa-afaf": 207232
+  },
+  "config_sha256": "6bfa1d08575f43e32bacaeb2c9cf2a8496cfcefc629d5057cab5d1c1aa4b0ffb",
+  "corpus_sha256": "b19c81252c663c67611f520d9fe87fa166b43d2a55d7de682a419ea123114df6",
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 251495,
+  "index_quarantined_chunks": 2746,
+  "indexed_id_coverage": 1.0,
+  "inputs": {
+    "database": {
+      "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+      "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+    },
+    "eligibility": {
+      "path": "data/interim/auto-release/rebuild-20261020-01-release/elig-v2.sqlite",
+      "sha256": "fb243d928433333affa8fd813bfa180bf298bda5ef6d41c96e7156bcfca93f09"
+    },
+    "full_corpus": {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/corpus/chunks.jsonl",
+      "sha256": "9e2e23c972950c6248af162f4b10129954d83b72e86c02cf73e664e95911aee6"
+    },
+    "release_manifest": {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/release_manifest.json",
+      "sha256": "76ad13f863fac632bfa609c2654fc85b142810de5ec6a5ed460668da762d1c29"
+    },
+    "researched_ledger": {
+      "path": "data/manifests/qualification-20261009-01/sources.researched-20261009.json",
+      "sha256": "dda2c55f6a478ea518062ce8b54599fb9f1eb13ef6d7a81b290c1e31bad83277"
+    },
+    "retrieval": {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db"
+    },
+    "v2_ledger": {
+      "path": "data/manifests/rebuild-20261020-01-release/sources.auto-verified-rebuild-20261020-01-release.json",
+      "sha256": "96de693be1399ed25e92ee31eaec90974224d487a02c6733cfa9338d82b9ff2c"
+    }
+  },
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "75085a370d50218841ab5ab1e66942054b18a8841237535c0dbee4b55d2dffd7",
+      "score": 40.789343131732835
+    },
+    {
+      "chunk_id": "9bea558986fea839f8c4205906cde8e81ffc2a54d2fa7a4919b055964aaaa509",
+      "score": 38.11659686569404
+    },
+    {
+      "chunk_id": "b455d66e579e7ae22f1f6bb6f167350c146ccb08cfa53e2e9b6b0cad4edd88d9",
+      "score": 36.61852242007641
+    },
+    {
+      "chunk_id": "c32a8d948371a6eb5c1a0b09fd10fb7d2ed3c0b1806732ad04f323d4217b1310",
+      "score": 35.853492990705305
+    },
+    {
+      "chunk_id": "db489634880c9cd0d41df022657ff55ecbd9fd89a9544e39b094b0313ef320e6",
+      "score": 35.60609818051524
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "newly_indexed_vs_prior": 0,
+  "original_files_checked": 68,
+  "original_files_digest": "1ddfcdc68f9a72fc99ed7f24d2af868a99150e7b964603d29f9947e4682d8d69",
+  "output_id": "rebuild-20261020-01-provenance-v3-index",
+  "prior_corpus_sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db",
+  "quarantine_reason_counts": {
+    "application_or_pesticide_conditions_not_approved": 2725,
+    "benchmark_or_eval_origin_excluded": 19,
+    "exact_text_in_frozen_or_current_corpus": 2
+  },
+  "release_module_sha256": "68552e5ed95a2d07b341ab880abe1b2fde8baef01b75ea40df7dc99c4780042a",
+  "removed_vs_prior": 2746,
+  "retained_vs_prior": 251495,
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Legacy QA/document provenance restored and locally indexed; no independent factual calibration, new training grant or teacher generation.",
+  "status": "partial_ready",
+  "supersedes": [
+    "rebuild-20261020-01-release"
+  ],
+  "train": 0
+}

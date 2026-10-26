@@ -15,17 +15,24 @@ from raed_agritrust.data_pipeline.inventory import atomic_json,now
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--source-run',required=True)
     ap.add_argument('--run-id',required=True);ap.add_argument('--pdf-python',required=True,type=Path)
+    ap.add_argument('--plan',type=Path,help='Explicit frozen recovery plan')
+    ap.add_argument('--source-status',type=Path,help='Actual recovery queue status; no synthetic queue aliases')
     args=ap.parse_args();directory=ROOT/'data/interim'/args.run_id
     manifest=ROOT/'data/manifests'/args.run_id/'consumption.json'
     if manifest.exists():raise FileExistsError('completed PDF normalization already frozen')
-    plan_path=ROOT/'data/interim'/args.source_run/'_configs/assets.json'
-    plan=json.loads(plan_path.read_text());source_status=ROOT/'data/interim'/(args.source_run+'-assets')/'_status.json'
+    plan_path=args.plan.resolve() if args.plan else ROOT/'data/interim'/args.source_run/'_configs/assets.json'
+    source_status=ROOT/'data/interim'/(args.source_run+'-assets')/'_status.json'
+    if args.source_status:source_status=args.source_status.resolve()
+    if not plan_path.resolve().is_relative_to(ROOT) or not source_status.resolve().is_relative_to(ROOT):raise ValueError('PDF evidence must stay inside the private workspace')
+    plan=json.loads(plan_path.read_text())
     status=json.loads(source_status.read_text());verified={o['id']:o for o in status['objects'] if o['state']=='downloaded_verified'}
     specs=[o for o in plan['objects'] if o['format']=='pdf' and o['object_id'] in verified]
     with lease(directory/'_worker.lock'):
         binding=dict(plan_sha256=digest(plan),pdf_python=str(args.pdf_python.resolve()),
                      source_run=args.source_run,extractor_sha256=file_hash(ROOT/'scripts/extract_pdf_asset.py'),
                      module_sha256=file_hash(ROOT/'src/raed_agritrust/pdf_assets.py'))
+        if args.plan or args.source_status:
+            binding.update(plan_path=str(plan_path.relative_to(ROOT)),source_status_path=str(source_status.relative_to(ROOT)),source_status_sha256=file_hash(source_status))
         checkpoint=directory/'_checkpoint.json'
         state=json.loads(checkpoint.read_text()) if checkpoint.exists() else dict(binding=binding,completed={},failed={})
         if state['binding']!=binding:raise ValueError('PDF parser/source binding changed; create a fresh run ID')
@@ -71,6 +78,7 @@ if __name__=='__main__':
             except (ValueError,OSError,subprocess.TimeoutExpired) as exc:
                 state['failed'][key]=dict(error_type=type(exc).__name__,error=str(exc),exit_code=code,at=now())
             atomic_json(checkpoint,state)
+        if (args.plan or args.source_status) and file_hash(source_status)!=binding['source_status_sha256']:raise ValueError('recovery queue snapshot changed during PDF extraction')
         report=dict(schema_version='pdf-window-consumption-v1',status='selected_pdfs_parsed_quarantined',at=now(),
             run_id=args.run_id,binding=binding,expected_verified_pdfs=len(specs),parsed_pdfs=len(state['completed']),
             failed_pdfs=len(state['failed']),pages=sum(x['pages'] for x in state['completed'].values()),

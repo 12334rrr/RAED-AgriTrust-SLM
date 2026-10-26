@@ -1,95 +1,180 @@
 {
-  "at": "2026-10-26T12:26:31+00:00",
+  "at": "2026-10-26T13:28:37+00:00",
   "changed_items": 0,
   "database": "data/quarantine/cgspace-catalog/global-cgspace-normalized-20261025-01/catalog.sqlite",
   "database_frozen": false,
   "expected_pages": 1608,
-  "failures": {},
+  "failures": {
+    "1484": {
+      "error": "metadata value must be text",
+      "error_type": "ValueError"
+    },
+    "1503": {
+      "error": "metadata value must be text",
+      "error_type": "ValueError"
+    },
+    "1589": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1590": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1591": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1592": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1593": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1594": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1595": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1596": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1597": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1598": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1599": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1600": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1601": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1602": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1603": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1604": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1605": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    },
+    "1607": {
+      "error": "unknown item identity/metadata schema",
+      "error_type": "ValueError"
+    }
+  },
   "formal_R1": 0,
   "formal_R3": 0,
   "formal_R4": 0,
   "initial_advertised_items": 160775,
-  "item_versions": 143900,
+  "item_versions": 158800,
   "license_distribution": {
     "ATR": 1,
+    "All right reserved": 2,
     "All rights reserved": 1,
-    "All rights reserved; no re-use allowed": 173,
-    "All rights reserved; self-archive copy only": 38,
+    "All rights reserved; no re-use allowed": 191,
+    "All rights reserved; self-archive copy only": 49,
     "CC BY 4.0": 1,
     "CC BY-NC-ND": 1,
     "CC BY-NC-ND 4.0": 4,
-    "CC-BY": 44,
-    "CC-BY-2.0": 108,
+    "CC-BY": 48,
+    "CC-BY-2.0": 112,
     "CC-BY-2.5-ZA": 1,
-    "CC-BY-3.0": 566,
-    "CC-BY-3.0-IGO": 85,
-    "CC-BY-4.0": 26080,
+    "CC-BY-3.0": 585,
+    "CC-BY-3.0-IGO": 95,
+    "CC-BY-4.0": 30513,
     "CC-BY-4.0 ": 2,
-    "CC-BY-NC": 84,
+    "CC-BY-NC": 88,
     "CC-BY-NC ": 1,
-    "CC-BY-NC-2.0": 29,
+    "CC-BY-NC-2.0": 34,
     "CC-BY-NC-2.0-UK": 5,
     "CC-BY-NC-2.5": 18,
     "CC-BY-NC-2.5-UK": 1,
-    "CC-BY-NC-3.0": 222,
+    "CC-BY-NC-3.0": 230,
     "CC-BY-NC-3.0-IGO": 1,
-    "CC-BY-NC-4.0": 3372,
+    "CC-BY-NC-4.0": 3862,
     "CC-BY-NC-4.0 ": 1,
-    "CC-BY-NC-ND": 126,
+    "CC-BY-NC-ND": 131,
     "CC-BY-NC-ND 4.0": 2,
     "CC-BY-NC-ND-2.0": 6,
     "CC-BY-NC-ND-2.5": 2,
-    "CC-BY-NC-ND-3.0": 255,
-    "CC-BY-NC-ND-3.0-IGO": 11,
-    "CC-BY-NC-ND-4.0": 2675,
-    "CC-BY-NC-SA": 1004,
+    "CC-BY-NC-ND-3.0": 277,
+    "CC-BY-NC-ND-3.0-IGO": 15,
+    "CC-BY-NC-ND-4.0": 3017,
+    "CC-BY-NC-SA": 1014,
     "CC-BY-NC-SA 4.0": 4,
-    "CC-BY-NC-SA-3.0": 1096,
-    "CC-BY-NC-SA-3.0-IGO": 81,
-    "CC-BY-NC-SA-4.0": 1019,
+    "CC-BY-NC-SA-2.5": 1,
+    "CC-BY-NC-SA-3.0": 1400,
+    "CC-BY-NC-SA-3.0-IGO": 83,
+    "CC-BY-NC-SA-4.0": 1135,
     "CC-BY-NC-SA-4.0-IGO": 3,
     "CC-BY-ND-3.0": 1,
     "CC-BY-ND-3.0-IGO": 1,
-    "CC-BY-ND-4.0": 324,
+    "CC-BY-ND-4.0": 371,
     "CC-BY-SA": 4,
+    "CC-BY-SA-2.0": 3,
     "CC-BY-SA-2.5": 1,
     "CC-BY-SA-3.0": 15,
     "CC-BY-SA-3.0 IGO": 1,
-    "CC-BY-SA-3.0-IGO": 43,
-    "CC-BY-SA-4.0": 336,
-    "CC0-1.0": 164,
+    "CC-BY-SA-3.0-IGO": 57,
+    "CC-BY-SA-4.0": 604,
+    "CC0-1.0": 182,
     "Copyright; all rights reserved": 1,
     "Copyright; all rights reserved\n ": 1,
     "Copyrighted": 1,
     "Copyrighted, all rights reserved": 1,
     "Copyrighted: All rights reserved": 1,
     "Copyrighted; All rights reserved": 1,
-    "Copyrighted; Non-commercial educational use only": 83,
-    "Copyrighted; Non-commercial use only": 653,
-    "Copyrighted; all rights reserved": 17438,
+    "Copyrighted; Non-commercial educational use only": 141,
+    "Copyrighted; Non-commercial use only": 701,
+    "Copyrighted; all rights reserved": 18929,
     "Creative Commons Attribution 4.0 (CC BY 4.0)": 5,
     "Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)": 1,
     "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0)": 1,
-    "GPL-3.0-only": 19,
+    "GPL-3.0-only": 21,
     "LGPL-3.0": 1,
-    "MIT": 4,
-    "No known copyright restrictions": 1,
+    "MIT": 9,
+    "No known copyright restrictions": 2,
     "OGL-UK-3.0": 3,
-    "Other": 14056,
+    "Other": 15195,
     "Other\n": 1,
     "Public Domain": 1,
     "Public domain": 2,
     "all rights reserved": 1
   },
-  "metadata_items": 143900,
-  "normalized_pages": 1439,
+  "metadata_items": 158800,
+  "normalized_pages": 1588,
   "observed_live_totals": [
     160775,
     160784,
     160785,
-    160786
+    160786,
+    160791
   ],
-  "page_occurrences": 143900,
+  "page_occurrences": 158800,
   "pid": 69145,
   "plan_sha256": "b751026e733c527d1acd32453109f68c08c2e76f75f0132a56f3983b1f5467ca",
   "recovery_plans": {

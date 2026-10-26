@@ -1,0 +1,88 @@
+{
+  "schema_version": "active-engineering-corpus-inventory-v2",
+  "at": "2026-10-26T13:19:57.912567+00:00",
+  "corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1",
+      "rows": 14,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249",
+      "rows": 52072,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72",
+      "rows": 111,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14",
+      "rows": 15046,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962",
+      "rows": 10598,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd",
+      "rows": 357,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942",
+      "rows": 1836,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080",
+      "rows": 17556,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v4-index/knowledge_corpus.jsonl",
+      "sha256": "3b3e0d2f0a42fb507b9a94103e68a73684194cff3a83e9cf91d1c26ba37ba074",
+      "rows": 231718,
+      "exact_duplicate_rows_vs_previous": 0,
+      "rows_without_source_family": 0
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-full-metadata-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "74df3b6ae8eebedbb8c76dc674ad74392dd8835bdb19c7a10ee66783decad1ed",
+      "rows": 357543,
+      "exact_duplicate_rows_vs_previous": 8,
+      "rows_without_source_family": 0
+    }
+  ],
+  "corpus_count": 10,
+  "raw_published_rows": 686851,
+  "exact_normalized_unique_texts": 686843,
+  "exact_duplicate_rows": 8,
+  "rows_without_source_family": 0,
+  "observed_source_family_split_conflicts": 0,
+  "semantic_duplicate_recall": "not_measured",
+  "translation_recall": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "notice": "Engineering current versions only; original legacy/v3 and superseded PMC versions excluded. Independent factual quality and final global near-dedup remain unproven."
+}

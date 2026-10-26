@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-26T13:05:49+00:00",
+  "binding": {
+    "extractor_sha256": "59d693de695f0e0314f1c78a6ac41bebdc50302bf4d155e28088b61ef8e0d34d",
+    "module_sha256": "48eb6d41d7d2290f1ee9bd16948664b4ef98ceacf8bb679b13ae8dc3146d80d6",
+    "pdf_python": "/Users/wangchunbo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "plan_path": "configs/acquisition/global-expansion-20261024/cgspace-window041-untried-recovery.json",
+    "plan_sha256": "8f736858e64b9339e0f32f40b6c559a88dda5e613e0467bdd648f5d13e132f73",
+    "source_run": "global-cgspace-docs-20261025-041-untried-recovery",
+    "source_status_path": "data/interim/global-cgspace-docs-20261025-041-untried-recovery/_status.json",
+    "source_status_sha256": "7425605357e3dcc626a4860c9f01cc306119c872df4d40bd7fa3db3ec0311063"
+  },
+  "characters": 1247882,
+  "exact_fragment_mapping_pages": 575,
+  "expected_verified_pdfs": 1,
+  "failed_pdfs": 0,
+  "failures": {},
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "pages": 576,
+  "parsed_pdfs": 1,
+  "records": {
+    "c1d366d0-ed16-4eac-ba9b-26f648316629": {
+      "at": "2026-10-26T13:05:49+00:00",
+      "characters": 1247882,
+      "empty_or_scan_candidate_pages": [
+        3,
+        9,
+        27,
+        49,
+        73,
+        151,
+        201,
+        275,
+        309,
+        339,
+        371,
+        469,
+        575
+      ],
+      "exact_fragment_mapping_pages": 575,
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0,
+      "fragments": 57469,
+      "geometry": "operator_matrices_only_uncalibrated",
+      "index": 0,
+      "item_uuid": "5c935458-13ab-43cf-a9cf-948891778a8a",
+      "nul_characters": 0,
+      "ocr": "not_run",
+      "os_resource_limits": {
+        "inherited_hard": 9223372036854775807,
+        "inherited_soft": 9223372036854775807,
+        "reason": "current limit exceeds maximum limit",
+        "requested_soft": 1610612736,
+        "setrlimit_status": "unsupported_in_this_runtime"
+      },
+      "output": "data/quarantine/pdf-pages/global-cgspace-041-recovery5-pdf-20261026-01/c1d366d0-ed16-4eac-ba9b-26f648316629",
+      "page_ids_sha256": "70a6bc833f255d94b20c144f4e34577cb2789bee2ee2731231a1003b3f825a24",
+      "pages": 576,
+      "pages_sha256": "a54733dcc6925b3176a3419416cc34e8a217d31d5b5a16d600dbf7f13b37b472",
+      "parser_version": "pdf-page-visitor-v1",
+      "peak_observed_rss_kib": 209952,
+      "pypdf_modules_sha256": "5c9a8e1a5557242b104d5e33a497049589b506ef82fade340169075c6872e0e2",
+      "pypdf_version": "6.10.0",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "schema_version": "pdf-extraction-v1",
+      "source_metadata_refs": [
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/items/5c935458-13ab-43cf-a9cf-948891778a8a.json",
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/bitstreams/b211cb36-7b4c-4de3-8fe0-6a83154e59d2.json"
+      ],
+      "source_path": "data/raw/external/cgspace/global-cgspace-docs-20261025-041-untried-recovery/assets/c1d366d0-ed16-4eac-ba9b-26f648316629.pdf",
+      "source_sha256": "fb062dbe0e489d8c92c689e07a95c10b8b6fb2928b5682ac43695921a9053444",
+      "status": "parsed_quarantined",
+      "tables": "not_validated",
+      "train": 0
+    }
+  },
+  "run_id": "global-cgspace-041-recovery5-pdf-20261026-01",
+  "schema_version": "pdf-window-consumption-v1",
+  "scope": "Whole PDF originals retained; page text and operator fragments mapped; table/cell and rendered-layout accuracy not calibrated. No consultation index/training approval.",
+  "status": "selected_pdfs_parsed_quarantined"
+}
