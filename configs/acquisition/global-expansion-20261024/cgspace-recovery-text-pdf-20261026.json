@@ -1,0 +1,21 @@
+{
+  "asset_queues": [
+    {
+      "plan": "data/interim/global-cgspace-docs-20261025-041/_configs/assets.json",
+      "status": "data/interim/global-cgspace-docs-20261025-041-assets/_status.json"
+    },
+    {
+      "plan": "configs/acquisition/global-expansion-20261024/cgspace-window041-untried-recovery.json",
+      "status": "data/interim/global-cgspace-docs-20261025-041-untried-recovery/_status.json"
+    },
+    {
+      "plan": "configs/acquisition/global-expansion-20261024/cgspace-window041-public-remainder.json",
+      "status": "data/interim/global-cgspace-docs-20261025-041-public-remainder/_status.json"
+    }
+  ],
+  "pdf_manifests": [
+    "data/manifests/global-cgspace-docs-20261025-041-partial-pdf-pages-v1/consumption.json",
+    "data/manifests/global-cgspace-041-recovery5-pdf-20261026-01/consumption.json",
+    "data/manifests/global-cgspace-041-remainder-pdf-20261026-01/consumption.json"
+  ]
+}

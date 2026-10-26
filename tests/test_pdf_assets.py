@@ -51,5 +51,14 @@ class PDFAssetsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'version'):extract(self.path,self.root/'version',expected_sha256=file_hash(self.path),required_version='unknown')
         with self.assertRaisesRegex(ValueError,'nonfinite'):matrix([1,0,0,1,float('nan'),0])
 
+    def test_absent_page_content_is_a_preserved_empty_page(self):
+        def forbidden(**kwargs):raise AssertionError('blank page extraction must not enter the layout parser')
+        self.reader(SimpleNamespace(get_contents=lambda:None,extract_text=forbidden));result=extract(self.path,self.root/'blank',expected_sha256=file_hash(self.path));row=json.loads((self.root/'blank/pages.jsonl').read_text())
+        self.assertEqual(row['text'],'');self.assertEqual(row['fragments'],[]);self.assertTrue(row['content_stream_absent']);self.assertEqual(result['pages'],1);self.assertEqual(result['empty_or_scan_candidate_pages'],[1])
+
+    def test_encryption_does_not_become_a_blank_page_workaround(self):
+        self.module.PdfReader=lambda *a,**k:SimpleNamespace(is_encrypted=True)
+        with self.assertRaisesRegex(ValueError,'encrypted PDF'):extract(self.path,self.root/'encrypted',expected_sha256=file_hash(self.path))
+
 
 if __name__=='__main__':unittest.main()

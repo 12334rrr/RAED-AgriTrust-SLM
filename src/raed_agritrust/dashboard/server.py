@@ -77,6 +77,10 @@ def handler_for(snapshot: Snapshot):
                 elif parsed.path == '/api/acquisition':
                     from .acquisition import status
                     result = status(snapshot.root)
+                elif parsed.path == '/api/global-index':
+                    from .global_index import current
+                    try:result=current(snapshot.root,arg('q'))
+                    except (ValueError,OSError,KeyError):raise DashboardError('统一索引尚不可用或版本校验未通过。')
                 elif parsed.path == "/api/summary":
                     result = snapshot.overview()
                 elif parsed.path == "/api/status":

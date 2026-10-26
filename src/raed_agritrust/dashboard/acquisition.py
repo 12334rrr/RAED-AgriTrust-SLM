@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 RELEASE_SCHEMAS = ('acquisition-index-release-v1', 'acquisition-index-release-v2',
-                   'agris-metadata-index-release-v1')
+                   'agris-metadata-index-release-v1','consolidated-index-release-v1')
 
 def live_lease(path):
     """Observe an actual exclusive OS lease, never a historical PID/lock file."""
@@ -77,7 +77,8 @@ def status(root: Path):
              'parsed_pdfs','expected_verified_pdfs','failed_pdfs','pages','exact_fragment_mapping_pages',
              'fulltext_records','characters','verified_assets','expected_assets','observed_status',
              'normalization_completed','normalized_records','candidate_unique_chunks','live_lease','staged_corpus_bytes',
-             'output_id','supersedes','retained_vs_prior','newly_indexed_vs_prior','removed_vs_prior','by_license')},
+             'output_id','supersedes','retained_vs_prior','newly_indexed_vs_prior','removed_vs_prior','by_license',
+             'index_role','cohort_count','input_cohorts','exact_duplicate_rows','index_quarantined_unique_texts')},
              'name':spec['name'],'expected_objects':len(objects) if objects else None,
              'object_states':dict(Counter(o['state'] for o in objects)),
              'failures':[{'id':o['id'],'state':o['state'],'reason':o['error'],'next_retry_at':o.get('next_retry')}

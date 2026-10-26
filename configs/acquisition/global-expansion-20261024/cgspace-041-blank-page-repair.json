@@ -1,0 +1,61 @@
+{
+  "allowed_hosts": [
+    "cgspace.cgiar.org"
+  ],
+  "expanded_max_bytes": 67108864,
+  "max_attempts": 3,
+  "max_requests": 516,
+  "max_transfer_bytes": 4294967296,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "bundle": "ORIGINAL",
+      "dataset": "CGSpace\u9010\u9879\u8bb8\u53ef\u5168\u6587[CC BY 4.0:\u4e0b\u6e38\u5f85\u5ba1]",
+      "expected_bytes": 847432,
+      "expected_md5": "2c339b0c44c6293fd7e7825867ccfc26",
+      "expected_sha256": null,
+      "format": "pdf",
+      "item_uuid": "5c8c156a-51d1-4f40-9a44-7ab5697974b0",
+      "max_bytes": 67108864,
+      "object_id": "4c8e7fbe-9c66-41ee-b52e-4883e5a9716c",
+      "original_filename": "us20213.pdf",
+      "path": "data/raw/external/cgspace/global-cgspace-docs-20261025-041/assets/4c8e7fbe-9c66-41ee-b52e-4883e5a9716c.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/items/5c8c156a-51d1-4f40-9a44-7ab5697974b0.json",
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/bitstreams/3c5b367b-4a15-4184-bac7-0dab137e4056.json"
+      ],
+      "source_id": "cgspace-ccby4-window",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/4c8e7fbe-9c66-41ee-b52e-4883e5a9716c/content"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-cgspace-docs-20261025-041-assets",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://cgspace.cgiar.org/server/api",
+      "review_method": "official_source_checked",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "scope": "CC-BY-4.0 item metadata selection; per-file exceptions unresolved",
+      "source_id": "cgspace-ccby4-window"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 60
+}

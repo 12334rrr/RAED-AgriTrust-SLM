@@ -11,7 +11,7 @@ from pathlib import Path
 from .data_pipeline.contract import digest,file_hash,text_hash
 from .data_pipeline.inventory import atomic_json,now
 
-VERSION='pdf-page-visitor-v1'
+VERSION='pdf-page-visitor-v2'
 
 
 def matrix(values):
@@ -58,9 +58,9 @@ def extract(path,output,*,expected_sha256,required_version='6.10.0',max_pages=20
                     user_matrix=matrix(cm),text_matrix=matrix(tm),font_size=float(size),
                     base_font=str(font.get('/BaseFont')) if font else None))
                 offset+=len(text)
-            text=page.extract_text(visitor_text=visit) or ''
+            text=(page.extract_text(visitor_text=visit) or '') if contents is not None else ''
             fragment_text=''.join(f['text'] for f in fragments)
-            layout=page.extract_text(extraction_mode='layout') or ''
+            layout=(page.extract_text(extraction_mode='layout') or '') if contents is not None else ''
             count+=len(text)
             if count>total_text_max or len(layout)>2**20:raise ValueError('PDF total text/layout budget exceeded')
             if not text.strip():empty.append(number)
@@ -71,6 +71,7 @@ def extract(path,output,*,expected_sha256,required_version='6.10.0',max_pages=20
                 parser_version=VERSION,pypdf_version=required_version,page_number=number,
                 source_page_index_zero_based=number-1,page_label=labels[number-1],text=text,text_sha256=text_hash(text),
                 layout_text=layout,visitor_text=fragment_text,fragments=fragments,
+                content_stream_absent=contents is None,
                 fragment_mapping_exact=aligned,coordinate_system='page_extracted_text_unicode_half_open',
                 matrix_scope='Raw PDF text and user matrices; not verified word bounding boxes',
                 table_structure='not_validated',ocr='not_run',consultation_eligible=False,formal_R1=0)

@@ -1,0 +1,206 @@
+{
+  "at": "2026-10-26T14:41:57.871882+00:00",
+  "previous_goal_turn_classification": "progress: full AGRIS357543 and legacy231718 source/index audits, four PMC replacements and private commit2fabbbd pushed.",
+  "publication": "data/manifests/global-consolidated-20261026-01-index/consumption.json",
+  "independent_audit": "docs/research/global-index-20261026-01/global-audit.json",
+  "consumer": "docs/research/global-index-20261026-01/consumer-check.json",
+  "pdf_correction": {
+    "verified_assets": 169,
+    "actual_pdf_assets": 83,
+    "actual_text_assets": 86,
+    "prior_parsed_pdfs": 82,
+    "prior_failed_pdfs": 1,
+    "prior_text_estimate": 87,
+    "corrected_text_records": 86,
+    "repair_pages": 20,
+    "blank_pages_without_contents": 1,
+    "total_parsed_pdf_pages": 4199,
+    "associated_pdfs": 83,
+    "text_records_with_pdf": 84,
+    "original_failure_preserved": true
+  },
+  "validation": {
+    "full_regression_tests": 524,
+    "result": "passed",
+    "browser_chinese_results": 5,
+    "browser_english_results": 5,
+    "credit_details_visible": 5,
+    "teacher_calls": 0,
+    "training_runs": 0,
+    "paid_calls": 0
+  },
+  "local_failures": [
+    "Initial inventory probe indexed payload[0] after tuple unpacking; fixed to unpack the bytes directly. It produced no decision or published data.",
+    "Existing IAB tab was absent; used an agent-created hidden local verification tab. No user tab closed.",
+    "Old PDF failure was misreported as0 and TEXT count inferred87; exact reconciliation found83PDF+86TEXT, one blank-page parser failure. Current report corrected; immutable old evidence retained."
+  ],
+  "ongoing": {
+    "global-agris-access-aware-20261026-index": {
+      "status": null,
+      "pid": null,
+      "run_id": null,
+      "wave": null,
+      "verified_objects": null,
+      "verified_bytes": null,
+      "live_release_lease": true
+    },
+    "global-pmc-broad-supervisor-20261024-01": {
+      "status": "running",
+      "pid": 22223,
+      "run_id": null,
+      "wave": 11,
+      "verified_objects": null,
+      "verified_bytes": null,
+      "live_release_lease": false,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n22223 /opt/anaconda3/e 02:03:23  14.8"
+    },
+    "global-cgspace-document-supervisor-20261026-01": {
+      "status": "acquiring_window",
+      "pid": 45145,
+      "run_id": "global-cgspace-docs-20261026-001",
+      "wave": null,
+      "verified_objects": null,
+      "verified_bytes": null,
+      "live_release_lease": true,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n45145 /opt/anaconda3/e 01:30:49   0.0"
+    },
+    "global-pdf-wave-supervisor-20261026-01": {
+      "status": "waiting_for_terminal_document_windows",
+      "pid": 44869,
+      "run_id": null,
+      "wave": null,
+      "verified_objects": null,
+      "verified_bytes": null,
+      "live_release_lease": true,
+      "process_observation": "PID COMM              ELAPSED  %CPU\n44869 /opt/anaconda3/e 01:30:58   0.0"
+    },
+    "global-wikimedia-recovery-20261026-01": {
+      "status": "partial_ready",
+      "pid": 83315,
+      "run_id": "global-wikimedia-recovery-20261026-01",
+      "wave": null,
+      "verified_objects": 21,
+      "verified_bytes": 48592720861,
+      "live_release_lease": false,
+      "process_observation": "PID COMM ELAPSED  %CPU"
+    }
+  },
+  "process_records": {
+    "_process.json": {
+      "pid": 66800,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/consolidate_indexes.py",
+        "--config",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/configs/acquisition/global-expansion-20261024/consolidated-index-20261026.json",
+        "--run-id",
+        "global-consolidated-20261026-01-index"
+      ]
+    },
+    "_access-supplement-process.json": {
+      "pid": 70296,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/release_agris_metadata.py",
+        "--base-run",
+        "global-agris-normalized-20261025-01",
+        "--output-id",
+        "global-agris-access-aware-20261026-index",
+        "--config",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/configs/acquisition/global-expansion-20261024/agris-access-marker-supplement-20261026.json",
+        "--wait-hours",
+        "24"
+      ]
+    },
+    "_blankpage-repair-process.json": {
+      "pid": 74345,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_cgspace_pdfs.py",
+        "--source-run",
+        "global-cgspace-docs-20261025-041",
+        "--run-id",
+        "global-cgspace-041-pdf-blankpage-v2",
+        "--pdf-python",
+        "/Users/wangchunbo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "--plan",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/configs/acquisition/global-expansion-20261024/cgspace-041-blank-page-repair.json",
+        "--source-status",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-cgspace-docs-20261025-041-assets/_status.json"
+      ]
+    },
+    "_audit-process.json": {
+      "pid": 80723,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-index-20261026-01/_audit_global.py"
+      ]
+    },
+    "_dashboard-process.json": {
+      "pid": 77395,
+      "previous_pid": 55584,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "-m",
+        "raed_agritrust.dashboard",
+        "--root",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+        "--run-id",
+        "global-wave01-20261024-02-full",
+        "--port",
+        "8767"
+      ]
+    }
+  },
+  "local_evidence": [
+    {
+      "path": "data/interim/global-index-20261026-01/_audit_global.py",
+      "sha256": "e0ec4f8d25daa097de35de3ac9a4c9f3f138aefffbddbf03c4166c7ddda5e0e7",
+      "bytes": 3858
+    },
+    {
+      "path": "data/interim/global-index-20261026-01/_license_inventory.py",
+      "sha256": "d0d29c4f8dd7ca0dd1ac4963a008514c3655030c23f8bbe7dcc3c98809f4a9dc",
+      "bytes": 2253
+    },
+    {
+      "path": "data/interim/global-index-20261026-01/_asset-format-reconciliation.json",
+      "sha256": "09ced80e6220478776d9d58e4ee0c573ac13511126cbb53aa0d0b60fa34b0ea8",
+      "bytes": 442
+    },
+    {
+      "path": "data/interim/global-index-20261026-01/_tests-final.log",
+      "sha256": "e8268ba551df16e2ba3949587c565d72330f8176676a65e57a65b13d72d6f0a7",
+      "bytes": 82909
+    },
+    {
+      "path": "data/interim/global-index-20261026-01/_global-audit.log",
+      "sha256": "ebc9b7da9829d3f53a85495ca541b8db91492258ba0dbda49930c1399bdaf80d",
+      "bytes": 1311
+    }
+  ],
+  "raw_registry": {
+    "old_entries": 16087,
+    "new_entries": 17283,
+    "old_prefix_unchanged": true,
+    "sha256_at_observation": "2fd933193f54abd3fb532805df893f12ebafff7d66175f2aaa697ed760f0604c"
+  },
+  "final_evidence_at": "2026-10-26T14:52:36.653061+00:00",
+  "consolidated_publisher_process_present": false,
+  "supplement_worker_lease_live": true,
+  "browser_verification": {
+    "chinese_results": 5,
+    "english_results": 5,
+    "credit_details": 5,
+    "displayed_current_chunks": 702895,
+    "ordinary_qa_marked_unverified": true,
+    "background_only": true
+  },
+  "active_pointer_sha256": "9312e7123bec9a1e479efde6f23aaf75e224decf0e4687f919ec60a55b42782e",
+  "scope_limited_validation": "Input/output critical provenance and usage fields, exact text and actual IDs; not semantic near-duplicate recall, factual quality or independent retrieval hit rate."
+}
