@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-24T16:29:41.666466+00:00",
+  "prior_consumption": "data/manifests/global-cgspace-wheat-20261024-01/consumption.json",
+  "prior_consumption_sha256": "9890aca983c6413b8b7c2548dd976af39128bb6c8d8ba4275fb4772ccc7bf9c9",
+  "failures": [
+    {
+      "id": "bf4e083a-397c-4442-8eea-ca8f9ddf191e",
+      "state": "failed",
+      "attempts": 3,
+      "error": "ValueError: HTML or NUL instead of plain text"
+    },
+    {
+      "id": "94554a12-33a8-4539-b091-aad9d28bf96d",
+      "state": "failed",
+      "attempts": 3,
+      "error": "ValueError: HTML or NUL instead of plain text"
+    }
+  ],
+  "scope": "Companion failure audit; prior completed window bytes unchanged. Renewed retries require a fresh run ID."
+}

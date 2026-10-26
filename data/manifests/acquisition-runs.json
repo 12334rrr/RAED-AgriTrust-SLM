@@ -69,6 +69,34 @@
     {
       "name": "CGSpace小麦全文消费 · 下游用途待审",
       "status_ref": "data/manifests/global-cgspace-wheat-20261024-01/consumption.json"
+    },
+    {
+      "name": "CGSpace目录消费 · 元数据不计R1",
+      "status_ref": "data/manifests/global-cgspace-normalized-20261025-01/consumption.json"
+    },
+    {
+      "name": "CGSpace原始PDF页/片段定位 · 未放行咨询",
+      "status_ref": "data/manifests/global-cgspace-pdf-pages-20261025-02/consumption.json"
+    },
+    {
+      "name": "CGSpace推广/手册第一窗 · 100项元数据",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-001-items/_status.json"
+    },
+    {
+      "name": "CGSpace推广/手册第一窗 · 附件获取",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-001-assets/_status.json"
+    },
+    {
+      "name": "PMC第二波研究全文索引 · 自动审核",
+      "status_ref": "data/manifests/global-pmc-20261024-02-index/consumption.json"
+    },
+    {
+      "name": "AGRIS当前目录新版本 · 172分发+1目录",
+      "status_ref": "data/interim/global-agris-refresh-20261025-01/_status.json"
+    },
+    {
+      "name": "AGRIS已验证982文件全量规范化 · 进行中",
+      "status_ref": "data/interim/global-agris-normalized-20261025-01/_status.json"
     }
   ]
 }

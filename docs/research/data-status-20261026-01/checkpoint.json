@@ -1,0 +1,269 @@
+{
+  "at": "2026-10-26T09:30:36.697061+00:00",
+  "queues": {
+    "global-agris-refresh-20261025-01": {
+      "downloaded_verified": 148,
+      "failed": 25
+    },
+    "global-cgspace-catalog-20261024-01": {
+      "downloaded_verified": 572,
+      "failed": 1036
+    },
+    "global-wikimedia-20261024-01": {
+      "downloaded_verified": 13,
+      "failed": 9
+    },
+    "global-pmc-broad-20261024-09-metadata": {
+      "downloaded_verified": 150,
+      "downloading": 1,
+      "failed": 152,
+      "queued": 697
+    }
+  },
+  "processes": [
+    {
+      "previous_process_ref": "data/interim/global-agris-normalized-20261025-01/_process.json",
+      "previous_pid": 18603,
+      "pid": 13451,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_agris_snapshot.py",
+        "--plan",
+        "configs/acquisition/global-20261024/agris.json",
+        "--header-audit",
+        "data/interim/global-normalization-20261025-01/_agris-header-audit.json",
+        "--run-id",
+        "global-agris-normalized-20261025-01"
+      ],
+      "log": "data/interim/data-status-20261026-01/_global-agris-normalized-20261025-01.log",
+      "at": "2026-10-26T08:04:21.395201+00:00",
+      "confirmed_live": true
+    },
+    {
+      "previous_process_ref": "data/interim/global-cgspace-normalized-20261025-01/_process.json",
+      "previous_pid": 2589,
+      "pid": 13452,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_cgspace_catalog.py",
+        "--plan",
+        "configs/acquisition/global-expansion-20261024/cgspace-catalog.json",
+        "--run-id",
+        "global-cgspace-normalized-20261025-01",
+        "--max-hours",
+        "24"
+      ],
+      "log": "data/interim/data-status-20261026-01/_global-cgspace-normalized-20261025-01.log",
+      "at": "2026-10-26T08:04:21.396573+00:00",
+      "confirmed_live": true
+    },
+    {
+      "previous_process_ref": "data/interim/global-pdf-wave-supervisor-20261025-01/_process.json",
+      "previous_pid": 12201,
+      "pid": 13453,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_pdf_waves.py",
+        "--window-prefix",
+        "global-cgspace-docs-20261025",
+        "--run-id",
+        "global-pdf-wave-supervisor-20261025-01",
+        "--pdf-python",
+        "/Users/wangchunbo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "--max-hours",
+        "24"
+      ],
+      "log": "data/interim/data-status-20261026-01/_global-pdf-wave-supervisor-20261025-01.log",
+      "at": "2026-10-26T08:04:21.397586+00:00",
+      "confirmed_live": true
+    },
+    {
+      "previous_process_ref": "data/interim/global-normalization-20261025-01/_dashboard-process.json",
+      "previous_pid": 28203,
+      "pid": 13454,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "-m",
+        "raed_agritrust.dashboard",
+        "--root",
+        ".",
+        "--run-id",
+        "global-wave01-20261024-02-full",
+        "--port",
+        "8767"
+      ],
+      "log": "data/interim/data-status-20261026-01/_global-normalization-20261025-01.log",
+      "at": "2026-10-26T08:04:21.398633+00:00",
+      "confirmed_live": true
+    },
+    {
+      "previous_process_ref": "data/interim/global-cgspace-document-supervisor-20261025-01/_process.json",
+      "previous_pid": 5634,
+      "pid": 13800,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_cgspace_catalog_waves.py",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/cgspace-document-waves.json",
+        "--run-id",
+        "global-cgspace-document-supervisor-20261025-01",
+        "--max-hours",
+        "24"
+      ],
+      "log": "data/interim/data-status-20261026-01/_global-cgspace-document-supervisor-20261025-01.log",
+      "at": "2026-10-26T08:05:34.138352+00:00",
+      "confirmed_live": true
+    },
+    {
+      "previous_process_ref": "data/interim/global-pmc-broad-supervisor-20261024-01/_process.json",
+      "previous_pid": 90086,
+      "pid": 13801,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_pmc_waves.py",
+        "--discovery",
+        "data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json",
+        "--first-search",
+        "data/interim/global-pmc-discovery-20261024-02/_search-all-selected.json",
+        "--prior-run",
+        "global-pmc-20261024-01",
+        "--run-id",
+        "global-pmc-broad-supervisor-20261024-01",
+        "--max-hours",
+        "24",
+        "--wave-prefix",
+        "global-pmc-broad-20261024",
+        "--versions",
+        "data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+      ],
+      "log": "data/interim/data-status-20261026-01/_global-pmc-broad-supervisor-20261024-01.log",
+      "at": "2026-10-26T08:05:34.139569+00:00",
+      "confirmed_live": true
+    }
+  ],
+  "global-agris-normalized-20261025-01": {
+    "at": "2026-10-26T08:04:21+00:00",
+    "command": [
+      "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+      "-u",
+      "-m",
+      "raed_agritrust.cli",
+      "data-unify",
+      "--root",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+      "--config",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-agris-normalized-20261025-01/_unification.json",
+      "--run-id",
+      "global-agris-normalized-20261025-01",
+      "--resume"
+    ],
+    "input_files": 982,
+    "pid": 13455,
+    "status": "normalizing"
+  },
+  "global-pmc-broad-supervisor-20261024-01": {
+    "at": "2026-10-26T08:40:06+00:00",
+    "command": [
+      "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+      "-u",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_pmc.py",
+      "--root",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+      "--search",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-broad-supervisor-20261024-01/_search-wave-09.json",
+      "--run-id",
+      "global-pmc-broad-20261024-09",
+      "--config-dir",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-09",
+      "--versions",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+    ],
+    "deadline": 1793088334.199836,
+    "log": "data/interim/global-pmc-broad-supervisor-20261024-01/_wave-09.log",
+    "pid": 17046,
+    "remaining_ids": 153998,
+    "status": "running",
+    "wave": 9
+  },
+  "global-cgspace-document-supervisor-20261025-01": {
+    "at": "2026-10-26T08:05:34+00:00",
+    "command": [
+      "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+      "-u",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_cgspace_articles.py",
+      "--search",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-cgspace-document-supervisor-20261025-01/_search-038.json",
+      "--run-id",
+      "global-cgspace-docs-20261025-038",
+      "--max-hours",
+      "24"
+    ],
+    "log": "data/interim/global-cgspace-document-supervisor-20261025-01/_window-038.log",
+    "pid": 13802,
+    "run_id": "global-cgspace-docs-20261025-038",
+    "status": "acquiring_window",
+    "window": 38
+  },
+  "cgspace_pdf_windows": {
+    "windows": 37,
+    "parsed_pdfs": 130,
+    "failed_pdfs": 2,
+    "pages": 3458,
+    "characters": 7728593,
+    "includes_initial_wheat_window": false,
+    "formal_R1": 0
+  },
+  "global-faostat-normalized-20261024-01": {
+    "status": "selected_archives_processed_quarantined",
+    "at": "2026-10-24T16:25:12+00:00",
+    "normalized_datasets": 69,
+    "observation_rows": 171051776,
+    "catalog_count_mismatch_datasets": 20,
+    "metadata_items": null,
+    "normalized_pages": null,
+    "expected_pages": null,
+    "formal_R1": 0
+  },
+  "global-cgspace-normalized-20261025-01": {
+    "status": "partial_metadata_only",
+    "at": "2026-10-26T09:30:09+00:00",
+    "normalized_datasets": null,
+    "observation_rows": null,
+    "catalog_count_mismatch_datasets": null,
+    "metadata_items": 57200,
+    "normalized_pages": 572,
+    "expected_pages": 1608,
+    "formal_R1": 0
+  },
+  "dashboard_api": {
+    "http": 200,
+    "runs": 24
+  },
+  "network_probes": [
+    {
+      "url": "https://cgspace.cgiar.org/server/api/core/items/09da4042-c73a-4a58-b5c6-ad8edccc7953",
+      "http": 200,
+      "read_bytes": 2048
+    },
+    {
+      "url": "https://www.fao.org/agris/agris-ods",
+      "http": 200,
+      "read_bytes": 2048
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/",
+      "http": 200,
+      "read_bytes": 2048
+    }
+  ],
+  "audit_script": {
+    "path": "data/interim/data-status-20261026-01/_audit_current.py",
+    "sha256": "bc69451855d26311524cf8b3e1986734b0fb70f2f747be3eddddf20ce1ded6ca"
+  }
+}

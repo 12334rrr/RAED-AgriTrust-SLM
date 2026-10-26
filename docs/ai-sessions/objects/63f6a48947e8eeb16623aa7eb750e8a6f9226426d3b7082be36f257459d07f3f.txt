@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-26T09:28:39.069152+00:00",
+  "client_date": "2026-10-26",
+  "scope": "All currently non-empty automatic release corpora; exact text/IDs only. Not global semantic uniqueness, source-cluster leakage proof, factual calibration or formal R1.",
+  "corpora": [
+    {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db",
+      "rows": 254241,
+      "exact_unique_texts": 254241,
+      "id_list_set_rechecked": false
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a",
+      "rows": 24527,
+      "exact_unique_texts": 24527,
+      "id_list_set_rechecked": true
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06",
+      "rows": 4311,
+      "exact_unique_texts": 4311,
+      "id_list_set_rechecked": true
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+      "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822",
+      "rows": 146,
+      "exact_unique_texts": 146,
+      "id_list_set_rechecked": true
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5",
+      "rows": 497,
+      "exact_unique_texts": 497,
+      "id_list_set_rechecked": true
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72",
+      "rows": 111,
+      "exact_unique_texts": 111,
+      "id_list_set_rechecked": true
+    }
+  ],
+  "total_corpus_rows": 283833,
+  "unique_chunk_ids": 283833,
+  "unique_exact_texts": 283833,
+  "unique_nfc_whitespace_texts": 283778,
+  "exact_texts_with_multiple_split_labels": 0,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "R2": "not_measured_independently",
+  "R3_grounding": "not_measured",
+  "global_near_duplicate_recall": "not_measured",
+  "translation_duplicate_recall": "not_measured",
+  "teacher_distillation": 0,
+  "automatic_dev_evaluation": 500,
+  "requirements_met": false,
+  "source_refs": [
+    {
+      "path": "docs/requirements.md",
+      "sha256": "f00f703259fb4a278550df0e27e063c45b3ab326c5fa59343c929947fbe5dc17"
+    },
+    {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/READY.json",
+      "sha256": "b88c583da8b993b1c9d6cf6683c7a2f81289e3d0129ce4e58aeac14349d6ae33"
+    },
+    {
+      "path": "docs/research/2026-10-20-full-unification-completion-audit.json",
+      "sha256": "d0a244a042fe5ce598095bc06e938ba069b795fea7437b97883be3351c2d9a0d"
+    },
+    {
+      "path": "data/manifests/global-pmc-20261024-01-index/consumption.json",
+      "sha256": "b434449cca6b7d8b2fadb1d3d0b2b07a0faa790217db255d3f9f4aa12b9144b4"
+    },
+    {
+      "path": "data/manifests/global-pmc-20261024-02-index/consumption.json",
+      "sha256": "b176a8feb1ab7f5b53ee550a3c5970021dcf28158d263a910fee6be4ef0654b7"
+    },
+    {
+      "path": "data/manifests/global-pmc-20261024-03-index/consumption.json",
+      "sha256": "030c35d221f6e8649c8ecbf444887cc1f794f483fc4816740cf278f524b46381"
+    },
+    {
+      "path": "data/manifests/global-pmc-broad-20261024-02-index/consumption.json",
+      "sha256": "f7d4b74cd2fce33d0a2cfe1dcafbef96d13ed33db44629e40867478935369752"
+    },
+    {
+      "path": "data/manifests/global-wave01-20261024-index/consumption.json",
+      "sha256": "2ebb485277ec92ff7483d013504d1d64751abc7d912ecd94a76acd717afb24f7"
+    }
+  ]
+}

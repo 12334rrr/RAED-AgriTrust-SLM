@@ -40,7 +40,11 @@ Git 保存代码、配置、来源台账和报告。真实数据、索引、迁�
 
 2026-10-25 持续扩源：FAOSTAT 69个数据集原件已完整取得，AGROVOC CORE 738万三元组已类型化解析；统计/词项不计R1。PMC扩展检索185,957个ID并连接完整每日版本库存，新增正文队列与CGSpace全目录/全文正在执行。目标保持active，数据阶段未达标；见[本轮报告与恢复入口](docs/research/global-expansion-20261024-01/acquisition-report.md)。
 
+2026-10-25 规范化续跑：CGSpace目录已按UUID/分页入库，23份PDF的298页与原件/文字片段绑定，FAOSTAT69个归档全文件处理完成；982份AGRIS验证包的全量统一处理及172份不匹配旧哈希分发的新快照获取已启动。正式目标未达标，详见[执行报告](docs/research/global-normalization-20261025-01/progress.md)。
+
 ## 项目结构
+
+2026-10-26 数据核对：六份非空自动检索语料共283,833行，NFC及空白归并后283,778种文本；未完成最终语义去重/质量验收，不能计作百万合格库。R3蒸馏为0、正式独立R2/R4尚未证明。已恢复确认退出的处理断点，持续目标保持active；见[核验报告](docs/research/data-status-20261026-01/status.md)。
 
 ```text
 src/raed_agritrust/   系统实现：数据管线、检索、审核、发布、看板

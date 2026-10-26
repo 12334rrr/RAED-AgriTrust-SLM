@@ -26,7 +26,10 @@ def status(root: Path):
             ('status','at','run_id','verified_objects','verified_bytes','requests','transferred_bytes','cost','teacher_calls',
              'index_eligible_chunks','index_quarantined_chunks','indexed_id_coverage','formal_R1','formal_R3','formal_R4',
              'expected_datasets','normalized_datasets','observation_rows','total_table_rows','triples','label_rows',
-             'distinct_concepts_with_labels','scope','usage_status','catalog_count_mismatch_datasets','count_notice')},
+             'distinct_concepts_with_labels','scope','usage_status','catalog_count_mismatch_datasets','count_notice',
+             'metadata_items','normalized_pages','expected_pages','item_versions','repeated_occurrences','changed_items',
+             'parsed_pdfs','expected_verified_pdfs','failed_pdfs','pages','exact_fragment_mapping_pages',
+             'fulltext_records','characters','verified_assets','expected_assets')},
              'name':spec['name'],'expected_objects':len(objects) if objects else None,
              'object_states':dict(Counter(o['state'] for o in objects)),
              'failures':[{'id':o['id'],'state':o['state'],'reason':o['error'],'next_retry_at':o.get('next_retry')}

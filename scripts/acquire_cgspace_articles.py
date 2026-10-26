@@ -7,6 +7,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sqlite3
 import sys
 import time
 from urllib.parse import urlsplit
@@ -45,6 +46,9 @@ def run(args):
         atomic_json(directory/'_status.json',dict(status=result['status'],phase=name,at=now(),verified_objects=result['verified_objects'],expected_objects=len(objects)))
         return result
     def pending(result):
+        with sqlite3.connect(ROOT/'data/interim'/result['run_id']/'_queue.sqlite') as db:
+            if db.execute('SELECT COUNT(*) FROM source WHERE blocked=1').fetchone()[0]:
+                raise ValueError('CGSpace host access denied; stop this window without requesting other phases')
         return any(o['state'] in ('queued','retry_wait','downloading') and o['attempts']<3 for o in result['objects'])
     payload=json.loads(args.search.read_text())
     hits=payload['_embedded']['searchResult']['_embedded']['objects']
@@ -103,6 +107,7 @@ def run(args):
     atomic_json(ROOT/'data/manifests'/args.run_id/'consumption.json',dict(schema_version='cgspace-fulltext-consumption-v1',
         status='partial_normalized_quarantined',at=now(),run_id=args.run_id,selected_items=len(selected),
         expected_assets=len(assets),verified_assets=result['verified_objects'],fulltext_records=bodies,characters=characters,
+        acquisition_failures=[dict(id=o['id'],state=o['state'],error=o['error'],attempts=o['attempts']) for o in result['objects'] if o['state']!='downloaded_verified'],
         fulltext_path=str(output.relative_to(ROOT)),fulltext_sha256=file_hash(output),formal_R1=0,formal_R3=0,formal_R4=0,
         exclusions=exclusions,search_snapshot_sha256=file_hash(args.search),scope='Declared input page only; PDF/TEXT alignment, third-party exceptions and global dedup not yet measured'))
     return True
@@ -114,7 +119,14 @@ if __name__=='__main__':
     args=ap.parse_args()
     if not 0<args.max_hours<=24:ap.error('time cap must be in (0,24]')
     with lease(ROOT/'data/interim'/args.run_id/'_controller.lock'):
+        if (ROOT/'data/manifests'/args.run_id/'consumption.json').exists():
+            print('Completed declared window is frozen; use a fresh run ID for changed scope or renewed retries.')
+            raise SystemExit(0)
         deadline=time.time()+args.max_hours*3600
+        completed=False
         while time.time()<deadline:
-            if run(args):break
+            if run(args):completed=True;break
             time.sleep(30)
+        if not completed:
+            atomic_json(ROOT/'data/interim'/args.run_id/'_status.json',dict(status='time_cap_checkpoint',at=now()))
+            raise SystemExit(2)

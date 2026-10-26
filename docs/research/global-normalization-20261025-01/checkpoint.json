@@ -1,0 +1,319 @@
+{
+  "at": "2026-10-24T17:05:43.826197+00:00",
+  "previous_goal_turn": "progress",
+  "previous_commit": "ca9b8aa",
+  "goal_status": "active",
+  "goal_complete": false,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "queues": [
+    {
+      "status": "partial_metadata_only",
+      "run_id": "global-cgspace-normalized-20261025-01",
+      "at": "2026-10-24T17:05:32+00:00",
+      "metadata_items": 54000,
+      "normalized_pages": 540,
+      "expected_pages": 1608,
+      "reference": "data/interim/global-cgspace-normalized-20261025-01/_status.json",
+      "sha256": "43245644a4e3a7e81b86f2881d388ab0816a62eceec55224743f493971f32563"
+    },
+    {
+      "status": "acquiring",
+      "run_id": "global-cgspace-catalog-20261024-01",
+      "at": "2026-10-24T17:05:40+00:00",
+      "verified_objects": 544,
+      "verified_bytes": 662022947,
+      "requests": 545,
+      "transferred_bytes": 662022947,
+      "reference": "data/interim/global-cgspace-catalog-20261024-01/_status.json",
+      "sha256": "0b56b1e0125037184d62216a2d26a80dc9002bccb17c496d4bd6f5f5ae34781f",
+      "expected_objects": 1608
+    },
+    {
+      "status": "acquiring_window",
+      "run_id": "global-cgspace-docs-20261025-001",
+      "at": "2026-10-24T16:28:37+00:00",
+      "reference": "data/interim/global-cgspace-document-supervisor-20261025-01/_status.json",
+      "sha256": "04eb82853eb346a3dc674bd8417b6f3cfdb1e40ac2c5eccfc881e8e3b209d787"
+    },
+    {
+      "status": "snapshot_complete",
+      "run_id": "global-cgspace-docs-20261025-001-items",
+      "at": "2026-10-24T16:36:11+00:00",
+      "verified_objects": 100,
+      "verified_bytes": 911025,
+      "requests": 100,
+      "transferred_bytes": 911025,
+      "reference": "data/interim/global-cgspace-docs-20261025-001-items/_status.json",
+      "sha256": "8864728f0a79631a2e381220cfe082edeb92b988a1a415911bfcbb58006dcfef",
+      "expected_objects": 100
+    },
+    {
+      "status": "snapshot_complete",
+      "run_id": "global-cgspace-docs-20261025-001-bundles",
+      "at": "2026-10-24T16:43:41+00:00",
+      "verified_objects": 100,
+      "verified_bytes": 380451,
+      "requests": 100,
+      "transferred_bytes": 380451,
+      "reference": "data/interim/global-cgspace-docs-20261025-001-bundles/_status.json",
+      "sha256": "bd115f36690e54c2b48a8b65d0c15d85fd594bb74529774e3a55dc86834b6eda",
+      "expected_objects": 100
+    },
+    {
+      "status": "snapshot_complete",
+      "run_id": "global-cgspace-docs-20261025-001-bitstreams",
+      "at": "2026-10-24T16:57:23+00:00",
+      "verified_objects": 183,
+      "verified_bytes": 448975,
+      "requests": 183,
+      "transferred_bytes": 448975,
+      "reference": "data/interim/global-cgspace-docs-20261025-001-bitstreams/_status.json",
+      "sha256": "3434d0716829aef5c0d3fed3e8b059c1216b017b2917f6e609418953b4d2f994",
+      "expected_objects": 183
+    },
+    {
+      "status": "acquiring",
+      "run_id": "global-cgspace-docs-20261025-001-assets",
+      "at": "2026-10-24T17:05:41+00:00",
+      "verified_objects": 81,
+      "verified_bytes": 255052703,
+      "requests": 82,
+      "transferred_bytes": 255052703,
+      "reference": "data/interim/global-cgspace-docs-20261025-001-assets/_status.json",
+      "sha256": "601a7f793106a522c6ccfcb0543854f2fcb6e5b5e201c7f16d0116c6e9351a45",
+      "expected_objects": 207
+    },
+    {
+      "status": "normalizing",
+      "at": "2026-10-24T16:50:00+00:00",
+      "reference": "data/interim/global-agris-normalized-20261025-01/_status.json",
+      "sha256": "451778bf0394ee338cc65866c154fe9f0d567f62fcfafc64964ce65b7fbed224"
+    },
+    {
+      "status": "acquiring",
+      "run_id": "global-agris-refresh-20261025-01",
+      "at": "2026-10-24T17:05:43+00:00",
+      "verified_objects": 115,
+      "verified_bytes": 728956754,
+      "requests": 116,
+      "transferred_bytes": 728956754,
+      "reference": "data/interim/global-agris-refresh-20261025-01/_status.json",
+      "sha256": "d09798aea8bee30b3b6c4ca71a88462c11d3e6b00f90b71730a6b99794328131",
+      "expected_objects": 173
+    },
+    {
+      "status": "acquiring",
+      "run_id": "global-pmc-20261024-03-metadata",
+      "at": "2026-10-24T17:05:42+00:00",
+      "verified_objects": 940,
+      "verified_bytes": 1614867,
+      "requests": 942,
+      "transferred_bytes": 1614867,
+      "reference": "data/interim/global-pmc-20261024-03-metadata/_status.json",
+      "sha256": "16a96535b68f1fad8795f34e7efa0f432de6d7b29613b3a3e9d9876eafddbf3c",
+      "expected_objects": 1000
+    },
+    {
+      "status": "snapshot_complete",
+      "run_id": "global-pmc-broad-20261024-02-metadata",
+      "at": "2026-10-24T16:58:44+00:00",
+      "verified_objects": 1000,
+      "verified_bytes": 1325824,
+      "requests": 1004,
+      "transferred_bytes": 1325824,
+      "reference": "data/interim/global-pmc-broad-20261024-02-metadata/_status.json",
+      "sha256": "b5845c46ccf7554e464590a80d329b87ea3e3eda7707564a05c929854e26572a",
+      "expected_objects": 1000
+    },
+    {
+      "status": "acquiring",
+      "run_id": "global-pmc-broad-20261024-02-fulltext",
+      "at": "2026-10-24T17:05:43+00:00",
+      "verified_objects": 105,
+      "verified_bytes": 9876988,
+      "requests": 105,
+      "transferred_bytes": 9876988,
+      "reference": "data/interim/global-pmc-broad-20261024-02-fulltext/_status.json",
+      "sha256": "018dae6139c2bfdab3b7d96330323058ca9538bd16f8f7d55a7042c70ebba8bf",
+      "expected_objects": 991
+    },
+    {
+      "status": "acquiring",
+      "run_id": "global-wikimedia-20261024-01",
+      "at": "2026-10-24T17:01:23+00:00",
+      "verified_objects": 12,
+      "verified_bytes": 25516875244,
+      "requests": 14,
+      "reference": "data/interim/global-wikimedia-20261024-01/_status.json",
+      "sha256": "6b517ae93191c2510ddedf08203e566d624dc2771dd42342be1003a6925235cf",
+      "expected_objects": 22
+    }
+  ],
+  "consumption": [
+    {
+      "reference": "data/manifests/global-faostat-normalized-20261024-01/consumption.json",
+      "sha256": "3704fc340186fce5521065137683a76c48d485f5742ed7d47f75101c9a87de2e",
+      "status": "selected_archives_processed_quarantined",
+      "at": "2026-10-24T16:25:12+00:00",
+      "normalized_datasets": 69,
+      "observation_rows": 171051776,
+      "total_table_rows": 171075799,
+      "catalog_count_mismatch_datasets": 20,
+      "failed_datasets": 0
+    },
+    {
+      "reference": "data/manifests/global-cgspace-pdf-pages-20261025-01/consumption.json",
+      "sha256": "bdbfba1dbe66fdd2b36f42804f989cf7d790dd5352f9b4a6420faa8f17ae1749",
+      "status": "selected_pdfs_parsed_quarantined",
+      "at": "2026-10-24T16:32:26+00:00",
+      "parsed_pdfs": 0,
+      "expected_verified_pdfs": 23,
+      "failed_pdfs": 23,
+      "pages": 0,
+      "characters": 0,
+      "exact_fragment_mapping_pages": 0
+    },
+    {
+      "reference": "data/manifests/global-cgspace-pdf-pages-20261025-02/consumption.json",
+      "sha256": "d238fe6486430e5ccec6e08c8f854bd3059dc959831e82e56b8fe19a87e59d90",
+      "status": "selected_pdfs_parsed_quarantined",
+      "at": "2026-10-24T16:37:57+00:00",
+      "parsed_pdfs": 23,
+      "expected_verified_pdfs": 23,
+      "failed_pdfs": 0,
+      "pages": 298,
+      "characters": 995485,
+      "exact_fragment_mapping_pages": 256
+    },
+    {
+      "reference": "data/manifests/global-cgspace-text-bytes-20261025-01/consumption.json",
+      "sha256": "18d22bd3ce0bafa7cc99bcc2343ced8472fc1c3f82dba19c8944781b5642c0ce",
+      "status": "raw_verified_text_quarantined",
+      "at": "2026-10-24T16:36:56+00:00",
+      "verified_objects": 2,
+      "requests": 0
+    },
+    {
+      "reference": "data/manifests/global-pmc-20261024-02-index/consumption.json",
+      "sha256": "b176a8feb1ab7f5b53ee550a3c5970021dcf28158d263a910fee6be4ef0654b7",
+      "status": "partial_ready",
+      "at": "2026-10-24T16:15:47+00:00",
+      "index_eligible_chunks": 4311,
+      "index_quarantined_chunks": 12344,
+      "indexed_id_coverage": 1.0
+    }
+  ],
+  "processes": [
+    {
+      "reference": "data/interim/global-cgspace-normalized-20261025-01/_process.json",
+      "pid": 2589,
+      "live_python_process": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_cgspace_catalog.py",
+        "--plan",
+        "configs/acquisition/global-expansion-20261024/cgspace-catalog.json",
+        "--run-id",
+        "global-cgspace-normalized-20261025-01",
+        "--max-hours",
+        "24"
+      ]
+    },
+    {
+      "reference": "data/interim/global-cgspace-document-supervisor-20261025-01/_process.json",
+      "pid": 5634,
+      "live_python_process": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_cgspace_catalog_waves.py",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/cgspace-document-waves.json",
+        "--run-id",
+        "global-cgspace-document-supervisor-20261025-01",
+        "--max-hours",
+        "24"
+      ]
+    },
+    {
+      "reference": "data/interim/global-pdf-wave-supervisor-20261025-01/_process.json",
+      "pid": 12201,
+      "live_python_process": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_pdf_waves.py",
+        "--window-prefix",
+        "global-cgspace-docs-20261025",
+        "--run-id",
+        "global-pdf-wave-supervisor-20261025-01",
+        "--pdf-python",
+        "/Users/wangchunbo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "--max-hours",
+        "24"
+      ]
+    },
+    {
+      "reference": "data/interim/global-agris-normalized-20261025-01/_process.json",
+      "pid": 18603,
+      "live_python_process": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_agris_snapshot.py",
+        "--plan",
+        "configs/acquisition/global-20261024/agris.json",
+        "--header-audit",
+        "data/interim/global-normalization-20261025-01/_agris-header-audit.json",
+        "--run-id",
+        "global-agris-normalized-20261025-01"
+      ]
+    },
+    {
+      "reference": "data/interim/global-agris-refresh-supervisor-20261025-01/_process.json",
+      "pid": 20266,
+      "live_python_process": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-expansion-20261024/agris-current-refresh.json",
+        "--run-id",
+        "global-agris-refresh-supervisor-20261025-01",
+        "--max-hours",
+        "24"
+      ]
+    },
+    {
+      "reference": "data/interim/global-normalization-20261025-01/_dashboard-process.json",
+      "pid": 28203,
+      "live_python_process": true,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "-m",
+        "raed_agritrust.dashboard",
+        "--root",
+        ".",
+        "--run-id",
+        "global-wave01-20261024-02-full",
+        "--port",
+        "8767"
+      ]
+    }
+  ],
+  "raw_registry": {
+    "append_only_prefix_check": true,
+    "baseline_entries": 4994,
+    "entries": 7790
+  },
+  "dashboard": {
+    "url": "http://127.0.0.1:8767/acquisition",
+    "api_runs": 24,
+    "typed_counts_visible": true
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "config_sha256": "06b82d86c695059714f8513881df1f984d6f7c10ef46ae4dd26371a805724e7d",
+  "consumer_checks": {
+    "r4-evalset-v1": {
+      "error": "评测集为空。",
+      "expected_block": true,
+      "passed": false
+    },
+    "retrieval-eval-v1": {
+      "error": "语料为空",
+      "expected_block": true,
+      "passed": false
+    },
+    "training-messages": {
+      "consumer": "trl-0.23.1-conversational-jsonl",
+      "framework_runtime_test": "not_executed_empty_accepted_set_no_pinned_model",
+      "passed": true,
+      "result_scope": "format_adapter_validation",
+      "rows": 0,
+      "training_executed": false
+    }
+  },
+  "counts": {
+    "benchmark_or_eval_records": 0,
+    "candidate_unique_chunks": 9692,
+    "canonical_unique_records": 1578,
+    "expert_verified": 0,
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0,
+    "teacher_calls": 0
+  },
+  "distribution_note": "domain terms and multiple publication years may overlap; authority class is source type, not expert endorsement",
+  "distributions": {
+    "authority_levels": {
+      "encyclopedia_background": 1578
+    },
+    "character_lengths": {
+      "1200-1999": 166,
+      "200-1199": 295,
+      "2000-7999": 699,
+      "25-199": 6,
+      "8000+": 412
+    },
+    "crop_slots": {
+      "unknown": 1578
+    },
+    "domain_signals": {
+      "Agronomic": 1,
+      "Agronomy": 26,
+      "Aquaculture": 31,
+      "CROPS": 1,
+      "CULTIVARS": 1,
+      "Crop": 95,
+      "Crops": 84,
+      "Cultivar": 36,
+      "Cultivars": 6,
+      "Dairy": 17,
+      "FERTILISER": 1,
+      "FERTILIZER": 1,
+      "Fertiliser": 3,
+      "Fertilization": 3,
+      "Fertilizer": 25,
+      "Fertilizers": 8,
+      "Fungicide": 3,
+      "Fungicides": 3,
+      "GREENHOUSE": 3,
+      "Greenhouse": 32,
+      "Greenhouses": 5,
+      "HERBICIDE": 2,
+      "Harvesting": 12,
+      "Herbicide": 10,
+      "Herbicides": 9,
+      "IRRIGATION": 2,
+      "Insecticide": 7,
+      "Insecticides": 6,
+      "Irrigation": 37,
+      "LIVESTOCK": 2,
+      "Livestock": 47,
+      "Maize": 23,
+      "PESTICIDES": 3,
+      "Pasture": 2,
+      "Pastures": 3,
+      "Pesticide": 53,
+      "Pesticides": 27,
+      "Plant Pathology": 8,
+      "Plant pathology": 1,
+      "Poultry": 22,
+      "RICE CULTIVATION": 1,
+      "Rice Production": 4,
+      "Rice field": 1,
+      "Rice fields": 1,
+      "Rice production": 3,
+      "SOYBEAN": 2,
+      "SWINE": 1,
+      "Soybean": 19,
+      "Soybeans": 4,
+      "Swine": 17,
+      "VETERINARY": 2,
+      "Veterinary": 41,
+      "WHEAT": 1,
+      "Wheat": 41,
+      "agronomic": 5,
+      "agronomy": 6,
+      "aquaculture": 27,
+      "crop": 89,
+      "crops": 89,
+      "cultivar": 52,
+      "cultivars": 14,
+      "dairy": 22,
+      "fertilisation": 1,
+      "fertiliser": 4,
+      "fertilisers": 2,
+      "fertilization": 6,
+      "fertilizer": 21,
+      "fertilizers": 11,
+      "fungicide": 4,
+      "fungicides": 1,
+      "greenhouse": 27,
+      "greenhouses": 7,
+      "harvesting": 18,
+      "herbicide": 7,
+      "herbicides": 2,
+      "insecticide": 5,
+      "insecticides": 7,
+      "irrigation": 27,
+      "livestock": 21,
+      "maize": 31,
+      "none": 127,
+      "pasture": 4,
+      "pastures": 2,
+      "pesticide": 22,
+      "pesticides": 39,
+      "poultry": 14,
+      "rice cultivation": 1,
+      "rice fields": 1,
+      "rice plant": 1,
+      "rice plants": 1,
+      "rice production": 3,
+      "soybean": 11,
+      "soybeans": 3,
+      "swine": 16,
+      "veterinary": 9,
+      "wheat": 45,
+      "亩产": 29,
+      "养殖": 217,
+      "养牛": 16,
+      "养猪": 48,
+      "养羊": 7,
+      "养鱼": 31,
+      "养鸡": 20,
+      "兽医": 90,
+      "农作物": 184,
+      "农机": 45,
+      "农药": 91,
+      "大豆": 149,
+      "嫁接": 40,
+      "孵化": 45,
+      "害虫": 55,
+      "小麦": 214,
+      "授粉": 68,
+      "播种": 101,
+      "施肥": 86,
+      "杀菌剂": 7,
+      "杀虫剂": 67,
+      "果园": 55,
+      "栽培": 460,
+      "植保": 16,
+      "水产": 154,
+      "水稻": 244,
+      "灌溉": 189,
+      "玉米": 340,
+      "畜牧": 240,
+      "病虫害": 60,
+      "种植": 483,
+      "肥料": 171,
+      "育种": 114,
+      "育苗": 45,
+      "茶叶": 57,
+      "虫害": 28,
+      "追肥": 6,
+      "除草剂": 51,
+      "饲料": 162
+    },
+    "publication_years": {
+      "2012": 2,
+      "2014": 5,
+      "2016": 3,
+      "2017": 3,
+      "2018": 14,
+      "2019": 19,
+      "2020": 48,
+      "2021": 28,
+      "2022": 104,
+      "2023": 105,
+      "2024": 114,
+      "2025": 327,
+      "2026": 806
+    },
+    "region_slots": {
+      "unknown": 1578
+    }
+  },
+  "expert_error_rates": "not_measured",
+  "facts_accuracy": "not_measured",
+  "grounding_rate": "not_measured",
+  "id_mapping": {
+    "status": "skipped_outside_selected_batch"
+  },
+  "index_coverage": {
+    "candidate_denominator": 9692,
+    "coverage": null,
+    "eligible_denominator": 0,
+    "indexed": 0,
+    "row_truncation": false
+  },
+  "input_manifest_sha256": "77017d4c27190f556df661ca5217003f48dba0a8bc41e1b1802805972cceec83",
+  "limitations": [
+    "automated_quality_signals_not_fact_certification",
+    "near_duplicate_global_recall_not_validated",
+    "translations_and_semantic_paraphrases_not_certified",
+    "rights_status_not_modified",
+    "no_external_teacher_embedding_new_collection_gpu_or_training",
+    "no_pinned_tokenizer_character_units_only",
+    "formal_empty_sets_are_blocks_not_successful_research_evaluations"
+  ],
+  "near_duplicate": {
+    "action": "preserve_variants_group_splits",
+    "algorithm": "global_disk_anchor_candidates_verified_sequence_similarity",
+    "candidate_cap": 16,
+    "global_recall": "not_measured",
+    "protected_condition_mismatch": 22,
+    "sketched_records": 1578,
+    "translation_or_semantic_rewrite_recall": "not_measured"
+  },
+  "per_source": {
+    "Wikipedia-zh-current": {
+      "candidate_unique_chunks": 9692,
+      "canonical_records": 1578,
+      "content_candidate": 1388,
+      "deduplicated_records": 1578,
+      "high_risk": 190,
+      "input_records": 1578,
+      "input_terminal:content_candidate": 1388,
+      "input_terminal:needs_review": 190,
+      "language:zh": 1578,
+      "needs_review": 190,
+      "parsed_success": 1578,
+      "pending_evidence": 1578,
+      "pending_expert": 1578,
+      "pending_rights": 1578
+    }
+  },
+  "pipeline_version": "full-unification-v1",
+  "purpose_decisions": {
+    "distill": {
+      "blocked": 1578,
+      "reason:claims_support_pending": 1578,
+      "reason:quality_pending_expert": 1578,
+      "reason:status_not_approved": 1578,
+      "reason:three_filters_not_passed": 1578
+    },
+    "download": {
+      "blocked": 1578,
+      "reason:status_not_approved": 1578
+    },
+    "external_teacher": {
+      "blocked": 1578,
+      "reason:status_not_approved": 1578
+    },
+    "index": {
+      "blocked": 1578,
+      "reason:claims_support_pending": 1578,
+      "reason:quality_pending_expert": 1578,
+      "reason:status_not_approved": 1578
+    },
+    "redistribute": {
+      "blocked": 1578,
+      "reason:status_not_approved": 1578
+    },
+    "train": {
+      "blocked": 1578,
+      "reason:claims_support_pending": 1578,
+      "reason:quality_pending_expert": 1578,
+      "reason:status_not_approved": 1578
+    }
+  },
+  "r4_migration": {
+    "formal_r4": 0,
+    "legacy_rows": 0,
+    "status": "skipped_outside_selected_batch",
+    "unique_pending_questions": 0
+  },
+  "requirements": {
+    "R1": {
+      "gap": 1000000,
+      "qualified": 0,
+      "status": "blocked_by_rights"
+    },
+    "R2": "not_measured",
+    "R3": {
+      "gap": 20000,
+      "grounding_rate": "not_measured",
+      "qualified": 0,
+      "status": "blocked_by_rights_and_evidence"
+    },
+    "R4": {
+      "gap": 500,
+      "qualified": 0,
+      "status": "pending_expert_review"
+    },
+    "R5": "not_measured",
+    "R6": "not_measured",
+    "R7": "pending_metric_definition"
+  },
+  "scope": "selected_primary_inputs",
+  "validation": {
+    "chunk_id_uniqueness": true,
+    "failures": [],
+    "full_primary_denominator": 1578,
+    "group_split_leakage": false,
+    "input_conservation": true,
+    "input_records": 1578,
+    "input_terminal_states": {
+      "content_candidate": 1388,
+      "needs_review": 190
+    },
+    "original_hashes_verified": true,
+    "record_id_uniqueness": true,
+    "schema_validated": true,
+    "validated_chunk_references": 9693,
+    "validated_records": 1578
+  }
+}

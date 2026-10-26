@@ -11,3 +11,5 @@
 全量数据管线复用本机安装的 Apache Arrow / pyarrow 21.0.0，采用其公开 `ParquetFile.iter_batches` API；没有复制库源码、安装新包或将二进制分发进 Git。若后续分发运行时，应随包保留该版本 LICENSE、NOTICE 和附带第三方声明。训练适配器只采用 TRL 0.23.1 的公开 messages 数据格式，没有复制训练代码或安装/执行 TRL。对应版本与官方来源登记在 dependencies.csv。
 
 本地数据看板包含未修改的 Apache ECharts 6.1.0 浏览器 bundle，上游提交 `c5a48f5f97d23e5379720870b8444cd05b50ffb4`。文件位于 `src/raed_agritrust/dashboard/static/vendor/`，随附上游 `LICENSE.echarts.txt`、`NOTICE.echarts.txt` 与嵌入 d3 代码所需的 `LICENSE.d3.txt`。精确下载地址、npm 包 SHA-512 完整性值与各文件 SHA-256 见该目录 `provenance.json`。仅使用本地静态资源，没有运行时 CDN 或外部数据发送。
+
+PDF原件定位解析可选调用本机已存在的pypdf 6.10.0（BSD-3-Clause）隔离进程；不复制库源码或二进制，不安装新依赖，不改变基础零依赖测试路径。解析器版本、包源码树哈希与运行时路径绑定到每批输入。若将来分发该运行时，须保留对应版本版权、许可和免责声明；具体文本位置、表格与OCR质量按实际测量报告。

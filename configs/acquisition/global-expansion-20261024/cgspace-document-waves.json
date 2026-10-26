@@ -1,0 +1,10 @@
+{
+  "schema_version": "cgspace-document-waves-v1",
+  "catalog_database": "data/quarantine/cgspace-catalog/global-cgspace-normalized-20261025-01/catalog.sqlite",
+  "catalog_queue": "data/interim/global-cgspace-catalog-20261024-01/_queue.sqlite",
+  "window_prefix": "global-cgspace-docs-20261025",
+  "window_size": 100,
+  "document_type_priority": ["Manual", "Extension Material", "Training Material", "Factsheet", "Book", "Book Chapter", "Brochure", "Report", "Brief", "Case Study", "Journal Article"],
+  "excluded_item_plans": ["data/interim/global-cgspace-wheat-20261024-01/_configs/items.json"],
+  "scope": "Every catalog-discovered item with unanimous exact CC-BY-4.0 across observed versions in declared document types. Other rights/metadata types retained for separate review. Download only, no downstream approval."
+}

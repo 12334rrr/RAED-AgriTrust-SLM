@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-24T17:25:14+00:00",
+  "characters": 3268214,
+  "exclusions": [
+    {
+      "bitstream": "5ece6507-d6fe-4000-9b71-19f8f558d884",
+      "item": "071bdf4e-05e7-4551-8001-a18514966a4b",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "aa3e85f4-4c7f-4a15-a375-c4f1261f8644",
+      "item": "0c79d9be-b712-436e-9fab-a416fff7a055",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "6019fb9f-007f-4de7-836a-ab5362aa938f",
+      "item": "0decb645-c2ed-4ed5-8f9c-e5f5532ac3ad",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "e8dfbc81-4596-46a8-8936-498141b4c6df",
+      "item": "0e74e9cd-8561-4892-9193-278c85b2336a",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "c877a9ef-ed63-49fe-9c84-3ce7604d0af0",
+      "item": "1611d1a3-2a03-4eaf-bbdf-7ad589453b72",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "23ca25f6-00c8-4698-a364-32b0c4444260",
+      "item": "27ba16b4-3464-4b1c-afbb-f580f58d26a5",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "cc5a1cf4-4303-4639-9d69-24ccc172e022",
+      "item": "2eab5bda-a865-411f-8db6-d0d4238cba6d",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    }
+  ],
+  "expected_assets": 207,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "fulltext_path": "data/quarantine/cgspace/global-cgspace-docs-20261025-001/fulltext.jsonl",
+  "fulltext_records": 63,
+  "fulltext_sha256": "098bb5c166d4c0e5d9c488e9655ddb1f5b43cae3d0bb2fbf5019c3d3497bba5b",
+  "run_id": "global-cgspace-docs-20261025-001",
+  "schema_version": "cgspace-fulltext-consumption-v1",
+  "scope": "Declared input page only; PDF/TEXT alignment, third-party exceptions and global dedup not yet measured",
+  "search_snapshot_sha256": "f5431c39c91665f5250231f1db982012b686b3cd80655aacf9ef7d77077e5a9c",
+  "selected_items": 100,
+  "status": "partial_normalized_quarantined",
+  "verified_assets": 119
+}

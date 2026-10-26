@@ -1,0 +1,88 @@
+{
+  "allowed_hosts": [
+    "cgspace.cgiar.org"
+  ],
+  "expanded_max_bytes": 67108864,
+  "max_attempts": 3,
+  "max_requests": 138,
+  "max_transfer_bytes": 4294967296,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "bundle": "TEXT",
+      "dataset": "CGSpace仓库TEXT原始字节[隔离:原始NUL字符]",
+      "expected_bytes": 25843,
+      "expected_md5": "80e27b82da0dd4f94d74f82e036f2b7d",
+      "expected_sha256": "26c4bfd46f27557f47a938487d4dc330e6ae60173d6ddcfccd5987c65cf7f5f9",
+      "format": "binary",
+      "item_uuid": "b5520969-7585-4dd0-a224-b9ea946cd4e2",
+      "max_bytes": 8388608,
+      "object_id": "bf4e083a-397c-4442-8eea-ca8f9ddf191e",
+      "original_filename": "V1 EiA Agronomy Profile Climate-Sensitive Multi-Scale Agronomy Decision Support Approach for Wheat Production Systems in Ethiopia.pdf.txt",
+      "path": "data/raw/external/cgspace/global-cgspace-text-bytes-20261025-01/bf4e083a-397c-4442-8eea-ca8f9ddf191e.txt.source",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/cgspace/global-cgspace-wheat-20261024-01/items/b5520969-7585-4dd0-a224-b9ea946cd4e2.json",
+        "data/raw/external/cgspace/global-cgspace-wheat-20261024-01/bitstreams/0833a34c-d434-443a-aaf8-3b5ba99b060c.json"
+      ],
+      "source_id": "cgspace-original-text-bytes",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/bf4e083a-397c-4442-8eea-ca8f9ddf191e/content",
+      "recovery_method": "verified_local_copy_of_owned_complete_partial_no_HTTP"
+    },
+    {
+      "bundle": "TEXT",
+      "dataset": "CGSpace仓库TEXT原始字节[隔离:原始NUL字符]",
+      "expected_bytes": 39838,
+      "expected_md5": "f4857f38251e22ebc345a78074dcdd8f",
+      "expected_sha256": "cfe5ebada2989d644509bf749fa9623271bf7397c6fb197bec34a07496a7ffcb",
+      "format": "binary",
+      "item_uuid": "9f662620-b92d-454c-b15b-b79b24c35455",
+      "max_bytes": 8388608,
+      "object_id": "94554a12-33a8-4539-b091-aad9d28bf96d",
+      "original_filename": "V1 EiA Agronomy Innovation Profile Gender-Sensitive Dynamic and Integrated Rice and Wheat Production Management Toolkit India Bihar.pdf.txt",
+      "path": "data/raw/external/cgspace/global-cgspace-text-bytes-20261025-01/94554a12-33a8-4539-b091-aad9d28bf96d.txt.source",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/cgspace/global-cgspace-wheat-20261024-01/items/9f662620-b92d-454c-b15b-b79b24c35455.json",
+        "data/raw/external/cgspace/global-cgspace-wheat-20261024-01/bitstreams/2dc1892f-7f95-4d12-8233-950396cd2e34.json"
+      ],
+      "source_id": "cgspace-original-text-bytes",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/94554a12-33a8-4539-b091-aad9d28bf96d/content",
+      "recovery_method": "verified_local_copy_of_owned_complete_partial_no_HTTP"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-cgspace-text-bytes-20261025-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "source_id": "cgspace-original-text-bytes",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "official_entry_url": "https://cgspace.cgiar.org/server/api",
+      "scope": "Exact original TEXT bitstream bytes only; NUL source content not approved as plain text; no new HTTP required"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 60
+}

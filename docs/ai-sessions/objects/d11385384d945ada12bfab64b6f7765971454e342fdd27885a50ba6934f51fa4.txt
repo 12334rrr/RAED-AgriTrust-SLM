@@ -1,0 +1,29 @@
+{
+  "unit_tests": {
+    "count": 486,
+    "passed": true,
+    "log": "data/interim/global-normalization-20261025-01/_unit-tests-final.log",
+    "sha256": "b855f5c5e6c274ac91a872dd00cb1efe045d90ff2575706ed9707c744fe67a8f"
+  },
+  "catalog_targeted_retest": "data/interim/global-normalization-20261025-01/_catalog-tests-final.log",
+  "pdf_full_audit": {
+    "status": "passed",
+    "counts": {
+      "documents": 23,
+      "pages": 298,
+      "exact_mapping_pages": 256,
+      "nonexact_mapping_pages": 42,
+      "fragments": 91145,
+      "characters": 995485
+    },
+    "scope": "All 23 source hashes, all page-file hashes, all 298 page identities, every visitor fragment span; not geometry/table/consultation factual approval",
+    "formal_R1": 0
+  },
+  "pdf_actual_query": "data/interim/global-normalization-20261025-01/_pdf-page-query.json",
+  "pmc_actual_index_query": "data/interim/global-normalization-20261025-01/_pmc-wave02-query.json",
+  "paid_calls": 0,
+  "teacher_calls": 0,
+  "correspondence_messages_sent": 0,
+  "dependency_installations": 0,
+  "processing_core_modified": false
+}

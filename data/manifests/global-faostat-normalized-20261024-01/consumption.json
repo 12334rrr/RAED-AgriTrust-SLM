@@ -1,7 +1,10 @@
 {
-  "at": "2026-10-24T16:07:54+00:00",
+  "at": "2026-10-24T16:25:12+00:00",
+  "catalog_count_mismatch_datasets": 20,
+  "count_notice": "All acquired archive records retained; mismatches with advertised catalog row counts remain unresolved and quarantined",
   "datasets": {
     "AE": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:35:56+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/AE.sqlite",
@@ -44,6 +47,7 @@
             "Note"
           ],
           "name": "ASTI_Expenditures_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 7789,
           "table": "data_0"
         },
@@ -54,6 +58,7 @@
             "Area"
           ],
           "name": "ASTI_Expenditures_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 163,
           "table": "data_1"
         },
@@ -63,6 +68,7 @@
             "Cost Category"
           ],
           "name": "ASTI_Expenditures_E_CostCategorys.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_2"
         },
@@ -72,6 +78,7 @@
             " Description"
           ],
           "name": "ASTI_Expenditures_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 5,
           "table": "data_3"
         },
@@ -81,6 +88,7 @@
             "Indicator"
           ],
           "name": "ASTI_Expenditures_E_Indicators.csv",
+          "role": "codebook_or_metadata",
           "rows": 5,
           "table": "data_4"
         },
@@ -90,6 +98,7 @@
             "Institution"
           ],
           "name": "ASTI_Expenditures_E_Institutions.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_5"
         }
@@ -112,6 +121,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "AF": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:35:56+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/AF.sqlite",
@@ -157,6 +167,7 @@
             "Note"
           ],
           "name": "ASTI_Researchers_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 3800,
           "table": "data_0"
         },
@@ -167,6 +178,7 @@
             "Area"
           ],
           "name": "ASTI_Researchers_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 168,
           "table": "data_1"
         },
@@ -176,6 +188,7 @@
             "Degree"
           ],
           "name": "ASTI_Researchers_E_Degrees.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_2"
         },
@@ -185,6 +198,7 @@
             " Description"
           ],
           "name": "ASTI_Researchers_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 4,
           "table": "data_3"
         },
@@ -194,6 +208,7 @@
             "Indicator"
           ],
           "name": "ASTI_Researchers_E_Indicators.csv",
+          "role": "codebook_or_metadata",
           "rows": 2,
           "table": "data_4"
         },
@@ -203,6 +218,7 @@
             "Institution"
           ],
           "name": "ASTI_Researchers_E_Institutions.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_5"
         },
@@ -212,6 +228,7 @@
             "Sex"
           ],
           "name": "ASTI_Researchers_E_Sexes.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_6"
         }
@@ -234,6 +251,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "BE": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:35:58+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/BE.sqlite",
@@ -273,6 +291,7 @@
             "Flag"
           ],
           "name": "Environment_Bioenergy_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 128457,
           "table": "data_0"
         },
@@ -283,6 +302,7 @@
             "Area"
           ],
           "name": "Environment_Bioenergy_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 288,
           "table": "data_1"
         },
@@ -292,6 +312,7 @@
             "Element"
           ],
           "name": "Environment_Bioenergy_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 2,
           "table": "data_2"
         },
@@ -301,6 +322,7 @@
             " Description"
           ],
           "name": "Environment_Bioenergy_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 6,
           "table": "data_3"
         },
@@ -310,6 +332,7 @@
             "Item"
           ],
           "name": "Environment_Bioenergy_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 15,
           "table": "data_4"
         }
@@ -332,6 +355,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "CAHD": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:35:58+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/CAHD.sqlite",
@@ -373,6 +397,7 @@
             "Flag"
           ],
           "name": "Cost_Affordability_Healthy_Diet_(CoAHD)_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 10320,
           "table": "data_0"
         },
@@ -383,6 +408,7 @@
             "Area"
           ],
           "name": "Cost_Affordability_Healthy_Diet_(CoAHD)_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 252,
           "table": "data_1"
         },
@@ -392,6 +418,7 @@
             "Element"
           ],
           "name": "Cost_Affordability_Healthy_Diet_(CoAHD)_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 4,
           "table": "data_2"
         },
@@ -401,6 +428,7 @@
             " Description"
           ],
           "name": "Cost_Affordability_Healthy_Diet_(CoAHD)_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 4,
           "table": "data_3"
         },
@@ -410,6 +438,7 @@
             "Item"
           ],
           "name": "Cost_Affordability_Healthy_Diet_(CoAHD)_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 30,
           "table": "data_4"
         },
@@ -419,6 +448,7 @@
             "Release"
           ],
           "name": "Cost_Affordability_Healthy_Diet_(CoAHD)_E_Releases.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_5"
         }
@@ -441,6 +471,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "CB": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:36:00+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/CB.sqlite",
@@ -482,6 +513,7 @@
             "Note"
           ],
           "name": "CommodityBalances_(non-food)_(2010-)_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 127558,
           "table": "data_0"
         },
@@ -492,6 +524,7 @@
             "Area"
           ],
           "name": "CommodityBalances_(non-food)_(2010-)_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 213,
           "table": "data_1"
         },
@@ -501,6 +534,7 @@
             "Element"
           ],
           "name": "CommodityBalances_(non-food)_(2010-)_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 7,
           "table": "data_2"
         },
@@ -510,6 +544,7 @@
             " Description"
           ],
           "name": "CommodityBalances_(non-food)_(2010-)_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 5,
           "table": "data_3"
         },
@@ -520,6 +555,7 @@
             "Item"
           ],
           "name": "CommodityBalances_(non-food)_(2010-)_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 13,
           "table": "data_4"
         }
@@ -542,6 +578,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "CBH": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:47:09+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/CBH.sqlite",
@@ -665,6 +702,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "CP": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:36:05+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/CP.sqlite",
@@ -707,6 +745,7 @@
             "Note"
           ],
           "name": "ConsumerPriceIndices_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 266292,
           "table": "data_0"
         },
@@ -717,6 +756,7 @@
             "Area"
           ],
           "name": "ConsumerPriceIndices_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 252,
           "table": "data_1"
         },
@@ -726,6 +766,7 @@
             "Element"
           ],
           "name": "ConsumerPriceIndices_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 2,
           "table": "data_2"
         },
@@ -735,6 +776,7 @@
             " Description"
           ],
           "name": "ConsumerPriceIndices_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 5,
           "table": "data_3"
         },
@@ -744,6 +786,7 @@
             "Item"
           ],
           "name": "ConsumerPriceIndices_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 9,
           "table": "data_4"
         }
@@ -766,6 +809,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "CS": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:36:07+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/CS.sqlite",
@@ -806,6 +850,7 @@
             "Note"
           ],
           "name": "Investment_CapitalStock_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 144944,
           "table": "data_0"
         },
@@ -816,6 +861,7 @@
             " Area"
           ],
           "name": "Investment_CapitalStock_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 232,
           "table": "data_1"
         },
@@ -825,6 +871,7 @@
             " Element"
           ],
           "name": "Investment_CapitalStock_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 16,
           "table": "data_2"
         },
@@ -834,6 +881,7 @@
             " Description"
           ],
           "name": "Investment_CapitalStock_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 5,
           "table": "data_3"
         },
@@ -844,6 +892,7 @@
             " Item"
           ],
           "name": "Investment_CapitalStock_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 0,
           "table": "data_4"
         }
@@ -866,6 +915,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "EA": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:40:22+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/EA.sqlite",
@@ -911,6 +961,7 @@
             "Note"
           ],
           "name": "Development_Assistance_to_Agriculture_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 13020275,
           "table": "data_0"
         },
@@ -920,6 +971,7 @@
             " Element"
           ],
           "name": "Development_Assistance_to_Agriculture_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 4,
           "table": "data_1"
         },
@@ -929,6 +981,7 @@
             " Description"
           ],
           "name": "Development_Assistance_to_Agriculture_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 2,
           "table": "data_2"
         },
@@ -939,6 +992,7 @@
             " Item"
           ],
           "name": "Development_Assistance_to_Agriculture_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 0,
           "table": "data_3"
         },
@@ -948,6 +1002,7 @@
             " Purpose"
           ],
           "name": "Development_Assistance_to_Agriculture_E_Purposes.csv",
+          "role": "codebook_or_metadata",
           "rows": 58,
           "table": "data_4"
         }
@@ -970,6 +1025,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "EI": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:40:32+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/EI.sqlite",
@@ -1010,6 +1066,7 @@
             "Flag"
           ],
           "name": "Environment_Emissions_intensities_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 409511,
           "table": "data_0"
         },
@@ -1020,6 +1077,7 @@
             "Area"
           ],
           "name": "Environment_Emissions_intensities_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 289,
           "table": "data_1"
         },
@@ -1029,6 +1087,7 @@
             "Element"
           ],
           "name": "Environment_Emissions_intensities_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 3,
           "table": "data_2"
         },
@@ -1038,6 +1097,7 @@
             " Description"
           ],
           "name": "Environment_Emissions_intensities_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 4,
           "table": "data_3"
         },
@@ -1048,6 +1108,7 @@
             "Item"
           ],
           "name": "Environment_Emissions_intensities_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 14,
           "table": "data_4"
         }
@@ -1070,6 +1131,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "EK": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:40:38+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/EK.sqlite",
@@ -1110,6 +1172,7 @@
             "Flag"
           ],
           "name": "Environment_LivestockPatterns_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 470577,
           "table": "data_0"
         },
@@ -1120,6 +1183,7 @@
             " Area"
           ],
           "name": "Environment_LivestockPatterns_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 274,
           "table": "data_1"
         },
@@ -1129,6 +1193,7 @@
             " Element"
           ],
           "name": "Environment_LivestockPatterns_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 3,
           "table": "data_2"
         },
@@ -1138,6 +1203,7 @@
             " Description"
           ],
           "name": "Environment_LivestockPatterns_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_3"
         },
@@ -1148,6 +1214,7 @@
             " Item"
           ],
           "name": "Environment_LivestockPatterns_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 14,
           "table": "data_4"
         }
@@ -1170,6 +1237,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "EM": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:40:46+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/EM.sqlite",
@@ -1209,6 +1277,7 @@
             "Flag"
           ],
           "name": "Climate_change_Emissions_indicators_E_All_Data_(Normalized).csv",
+          "role": "observations",
           "rows": 678370,
           "table": "data_0"
         },
@@ -1219,6 +1288,7 @@
             " Area"
           ],
           "name": "Climate_change_Emissions_indicators_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 279,
           "table": "data_1"
         },
@@ -1228,6 +1298,7 @@
             " Element"
           ],
           "name": "Climate_change_Emissions_indicators_E_Elements.csv",
+          "role": "codebook_or_metadata",
           "rows": 10,
           "table": "data_2"
         },
@@ -1237,6 +1308,7 @@
             " Description"
           ],
           "name": "Climate_change_Emissions_indicators_E_Flags.csv",
+          "role": "codebook_or_metadata",
           "rows": 1,
           "table": "data_3"
         },
@@ -1247,6 +1319,7 @@
             " Item"
           ],
           "name": "Climate_change_Emissions_indicators_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
           "rows": 0,
           "table": "data_4"
         }
@@ -1269,6 +1342,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "EMN": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:41:38+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/EMN.sqlite",
@@ -1380,6 +1454,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "ESB": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:41:51+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/ESB.sqlite",
@@ -1490,6 +1565,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "ET": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:41:58+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/ET.sqlite",
@@ -1587,6 +1663,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "FA": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:47:10+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FA.sqlite",
@@ -1698,6 +1775,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "FBS": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:43:13+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FBS.sqlite",
@@ -1809,6 +1887,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "FBSH": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:49:51+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FBSH.sqlite",
@@ -1932,6 +2011,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "FDI": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:43:35+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FDI.sqlite",
@@ -2041,7 +2121,187 @@
       "typed_role": "statistical_observations_not_document_chunks",
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
+    "FDIQ": {
+      "at": "2026-10-24T16:25:11+00:00",
+      "catalog_count_matches": true,
+      "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FDIQ.sqlite",
+      "database_bytes": 428482560,
+      "database_sha256": "ad7b2d082e4cc0f3eaeae6282cabb324d71b63af3343a99d5dc44a6d8422f09c",
+      "dataset_metadata": {
+        "CompressionFormat": "zip",
+        "Contact": "Food and Agriculture Organization of the United Nations (FAO): Food and Nutrition Division (ESN)",
+        "DatasetCode": "FDIQ",
+        "DatasetDescription": "The quantitative food consumption and nutrient intake statistics were computed by the Food and Nutrition Division (ESN) from representative individual quantitative dietary data available in the FAO/WHO GIFT platform (https://www.fao.org/gift-individual-food-consumption/en). The individual quantitative dietary data is collected through 24-hour recalls or food records, including detailed information on all foods and beverages actually consumed by individuals, at-home and away from home, in a reference period (usually the past 24 hours). Individual quantitative dietary data have the unique benefit to provide sex-age disaggregated detailed information to develop targeted agricultural-, nutrition- and food-related evidence-based policies and programs, food based dietary guidelines, food fortification programs and to study diet-disease associations. Individual quantitative dietary data are also essential for dietary exposure assessments in the area of food safety and have been used for a variety of other purposes such as estimating the environmental impact of diets and identifying less resource-intensive food consumption patterns.",
+        "DatasetName": "Food and Diet: Intake (based on individual quantitative dietary surveys)",
+        "DateUpdate": "2025-10-28T00:00:00",
+        "Email": "Nutrition-assessment@fao.org",
+        "FileLocation": "https://bulks-faostat.fao.org/production/Individual_Quantitative_Dietary_Data_Food_and_Diet_E_All_Data_(Normalized).zip",
+        "FileRows": 2191084,
+        "FileSize": "17701KB",
+        "FileType": "csv",
+        "Topic": "The dataset provides indicators for eight surveys from five countries. Depending on the dataset, the whole population is disaggregated by age, sex, area type and geographical level. In addition, depending on the survey, specific population groups in terms of age and sex can be covered."
+      },
+      "declared_catalog_rows": 2191084,
+      "formal_R1": 0,
+      "invalid_numeric_values": 234533,
+      "members": [
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Survey Code",
+            "Survey",
+            "Geographic Level Code",
+            "Geographic Level",
+            "Population Age Group Code",
+            "Population Age Group",
+            "Food Group Code",
+            "Food Group",
+            "Indicator Code",
+            "Indicator",
+            "Element Code",
+            "Element",
+            "Sex Code",
+            "Sex",
+            "Unit",
+            "Value",
+            "Flag",
+            "Note"
+          ],
+          "internal_columns": [
+            "Survey Code",
+            "Survey",
+            "Geographic Level Code",
+            "Geographic Level",
+            "Population Age Group Code",
+            "Population Age Group",
+            "Food Group Code",
+            "Food Group",
+            "Indicator Code",
+            "Indicator",
+            "Element Code",
+            "Element",
+            "Sex Code",
+            "Sex",
+            "Unit",
+            "Value",
+            "Flag",
+            "Note"
+          ],
+          "name": "Individual_Quantitative_Dietary_Data_Food_and_Diet_E_All_Data_(Normalized).csv",
+          "role": "observations",
+          "rows": 2191084,
+          "table": "data_0"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            " Element Code",
+            " Element"
+          ],
+          "internal_columns": [
+            " Element Code",
+            " Element"
+          ],
+          "name": "Individual_Quantitative_Dietary_Data_Food_and_Diet_E_Elements.csv",
+          "role": "codebook_or_metadata",
+          "rows": 6,
+          "table": "data_1"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            " Flag",
+            " Description"
+          ],
+          "internal_columns": [
+            " Flag",
+            " Description"
+          ],
+          "name": "Individual_Quantitative_Dietary_Data_Food_and_Diet_E_Flags.csv",
+          "role": "codebook_or_metadata",
+          "rows": 1,
+          "table": "data_2"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            " Indicator Code",
+            " Indicator"
+          ],
+          "internal_columns": [
+            " Indicator Code",
+            " Indicator"
+          ],
+          "name": "Individual_Quantitative_Dietary_Data_Food_and_Diet_E_Indicators.csv",
+          "role": "codebook_or_metadata",
+          "rows": 27,
+          "table": "data_3"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            " Population Age Group",
+            " Population Age Group"
+          ],
+          "internal_columns": [
+            "_column_0",
+            "_column_1"
+          ],
+          "name": "Individual_Quantitative_Dietary_Data_Food_and_Diet_E_PopulationAgeGroups.csv",
+          "role": "codebook_or_metadata",
+          "rows": 11,
+          "table": "data_4"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            " Sex Code",
+            " Sex"
+          ],
+          "internal_columns": [
+            " Sex Code",
+            " Sex"
+          ],
+          "name": "Individual_Quantitative_Dietary_Data_Food_and_Diet_E_Sexs.csv",
+          "role": "codebook_or_metadata",
+          "rows": 3,
+          "table": "data_5"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            " Survey Code",
+            " Survey"
+          ],
+          "internal_columns": [
+            " Survey Code",
+            " Survey"
+          ],
+          "name": "Individual_Quantitative_Dietary_Data_Food_and_Diet_E_Surveys.csv",
+          "role": "codebook_or_metadata",
+          "rows": 8,
+          "table": "data_6"
+        }
+      ],
+      "observation_rows": 2191084,
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rows": 2191140,
+      "schema_version": "faostat-table-v1",
+      "source_path": "data/raw/external/faostat/global-faostat-20261024-01/FDIQ.zip",
+      "source_sha256": "5fd343800f399282987a63bd807bc143c8e45feec5f45531ea1dfba1cb07ea4c",
+      "status": "normalized_quarantined",
+      "typed_role": "statistical_observations_not_document_chunks",
+      "usage_status": "quarantine_pending_dataset_specific_rights"
+    },
     "FO": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:44:37+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FO.sqlite",
@@ -2151,6 +2411,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "FOP": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:44:38+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FOP.sqlite",
@@ -2259,6 +2520,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "FS": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:44:42+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FS.sqlite",
@@ -2368,6 +2630,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "FT": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:50:34+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/FT.sqlite",
@@ -2494,6 +2757,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GCE": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:44:53+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GCE.sqlite",
@@ -2618,6 +2882,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GF": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:44:54+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GF.sqlite",
@@ -2740,6 +3005,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GFDI": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:50:37+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GFDI.sqlite",
@@ -2854,6 +3120,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GI": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:45:02+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GI.sqlite",
@@ -2976,6 +3243,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GLE": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:46:51+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GLE.sqlite",
@@ -3100,6 +3368,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GN": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:50:38+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GN.sqlite",
@@ -3209,6 +3478,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GPP": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:50:44+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GPP.sqlite",
@@ -3317,6 +3587,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GT": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:13+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GT.sqlite",
@@ -3440,6 +3711,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "GV": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:15+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/GV.sqlite",
@@ -3563,6 +3835,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "HCES": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:32+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/HCES.sqlite",
@@ -3605,7 +3878,7 @@
             "Note"
           ],
           "name": "Household_Consumption_and_Expenditure_Surveys_Food_and_Diet_E_All_Data_(Normalized).csv",
-          "role": "codebook_or_metadata",
+          "role": "observations",
           "rows": 1166330,
           "table": "data_0"
         },
@@ -3666,7 +3939,7 @@
           "table": "data_5"
         }
       ],
-      "observation_rows": 0,
+      "observation_rows": 1166330,
       "rights": {
         "distill": "unknown",
         "download": "yes",
@@ -3684,8 +3957,9 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "HS": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:35+00:00",
-      "catalog_count_matches": false,
+      "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/HS.sqlite",
       "database_bytes": 33492992,
       "database_sha256": "71b322cbe3a1f8865be6ecef8e3d08350bc4c71679643658ecf70eab7f5e8637",
@@ -3742,7 +4016,7 @@
             "Flag"
           ],
           "name": "Indicators_from_Household_Surveys_E_All_Data_(Normalized).csv",
-          "role": "codebook_or_metadata",
+          "role": "observations",
           "rows": 148620,
           "table": "data_0"
         },
@@ -3758,7 +4032,7 @@
           "table": "data_1"
         }
       ],
-      "observation_rows": 0,
+      "observation_rows": 148620,
       "rights": {
         "distill": "unknown",
         "download": "yes",
@@ -3776,6 +4050,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "IC": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:36+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/IC.sqlite",
@@ -3884,6 +4159,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "IG": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:38+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/IG.sqlite",
@@ -3993,6 +4269,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "LC": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:40+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/LC.sqlite",
@@ -4101,6 +4378,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "MDDW": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:41+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/MDDW.sqlite",
@@ -4142,7 +4420,7 @@
             "Flag"
           ],
           "name": "Minimum_Dietary_Diversity_for_Women_(MDD-W)_Food_and_Diet_E_All_Data_(Normalized).csv",
-          "role": "codebook_or_metadata",
+          "role": "observations",
           "rows": 1223,
           "table": "data_0"
         },
@@ -4191,7 +4469,7 @@
           "table": "data_4"
         }
       ],
-      "observation_rows": 0,
+      "observation_rows": 1223,
       "rights": {
         "distill": "unknown",
         "download": "yes",
@@ -4209,6 +4487,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "MK": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:50+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/MK.sqlite",
@@ -4318,6 +4597,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "OA": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:52+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/OA.sqlite",
@@ -4427,6 +4707,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "OEA": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:56+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/OEA.sqlite",
@@ -4562,6 +4843,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "OER": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:51:58+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/OER.sqlite",
@@ -4697,6 +4979,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "PA": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:52:00+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/PA.sqlite",
@@ -4807,6 +5090,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "PD": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:52:01+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/PD.sqlite",
@@ -4916,6 +5200,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "PE": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:52:03+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/PE.sqlite",
@@ -5026,6 +5311,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "PP": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:52:22+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/PP.sqlite",
@@ -5138,6 +5424,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "QCL": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:53:14+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/QCL.sqlite",
@@ -5249,6 +5536,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "QI": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:53:40+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/QI.sqlite",
@@ -5359,6 +5647,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "QV": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:54:30+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/QV.sqlite",
@@ -5469,6 +5758,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RA": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:54:33+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RA.sqlite",
@@ -5579,6 +5869,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RFB": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:54:37+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RFB.sqlite",
@@ -5687,6 +5978,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RFM": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:23+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RFM.sqlite",
@@ -5812,6 +6104,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RFN": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:28+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RFN.sqlite",
@@ -5921,6 +6214,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RL": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:32+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RL.sqlite",
@@ -6030,8 +6324,9 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RLIS": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:33+00:00",
-      "catalog_count_matches": false,
+      "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RLIS.sqlite",
       "database_bytes": 8474624,
       "database_sha256": "437bdfde19d8943e4ee2bea45d317dff30e720f685978756ddfc1225d6c4e471",
@@ -6072,7 +6367,7 @@
             "Note"
           ],
           "name": "Rural_Livelihoods_Indicators_E_All_Data_(Normalized).csv",
-          "role": "codebook_or_metadata",
+          "role": "observations",
           "rows": 38918,
           "table": "data_0"
         },
@@ -6143,7 +6438,7 @@
           "table": "data_6"
         }
       ],
-      "observation_rows": 0,
+      "observation_rows": 38918,
       "rights": {
         "distill": "unknown",
         "download": "yes",
@@ -6161,6 +6456,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RM": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:34+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RM.sqlite",
@@ -6272,6 +6568,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RP": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:36+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RP.sqlite",
@@ -6381,6 +6678,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RT": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:38+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RT.sqlite",
@@ -6489,6 +6787,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "RY": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:56:42+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/RY.sqlite",
@@ -6598,6 +6897,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "SCL": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:59:42+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/SCL.sqlite",
@@ -6709,6 +7009,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "SDGB": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T15:59:53+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/SDGB.sqlite",
@@ -6820,6 +7121,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "SUA": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T16:00:03+00:00",
       "catalog_count_matches": false,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/SUA.sqlite",
@@ -6931,6 +7233,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "SXS": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T16:00:10+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/SXS.sqlite",
@@ -7096,6 +7399,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "TCL": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T16:04:51+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/TCL.sqlite",
@@ -7207,6 +7511,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "TCLI": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T16:04:56+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/TCLI.sqlite",
@@ -7318,6 +7623,7 @@
       "usage_status": "quarantine_pending_dataset_specific_rights"
     },
     "TI": {
+      "aggregation_revision": "statistical-value-column-v2",
       "at": "2026-10-24T16:07:51+00:00",
       "catalog_count_matches": true,
       "database": "data/processed/statistics/global-faostat-normalized-20261024-01/TI.sqlite",
@@ -7426,24 +7732,257 @@
       "status": "normalized_quarantined",
       "typed_role": "statistical_observations_not_document_chunks",
       "usage_status": "quarantine_pending_dataset_specific_rights"
+    },
+    "TM": {
+      "aggregation_revision": "statistical-value-column-v2",
+      "at": "2026-10-24T16:24:08+00:00",
+      "catalog_count_matches": true,
+      "database": "data/processed/statistics/global-faostat-normalized-20261024-01/TM.sqlite",
+      "database_bytes": 10399698944,
+      "database_sha256": "ac51f626bbedae123b0b8f8317233ad9250ee7e5d6970d40d26a57989f331a7b",
+      "dataset_metadata": {
+        "CompressionFormat": "zip",
+        "Contact": "Food and Agriculture Organization of the United Nations (FAO): Statistics Division (ESS), Crops, Livestock and Food Statistics Team",
+        "DatasetCode": "TM",
+        "DatasetDescription": "The food and agricultural trade dataset is collected, processed and disseminated by FAO according to the standard International Merchandise Trade Statistics (IMTS) Methodology. The data is mainly provided by UNSD, Eurostat, and other national authorities as needed. The source data is checked for outliers, trade partner data is used for non-reporting countries or missing cells, and data on food aid is added to take total cross-border trade flows into account. The trade database includes the following variables: export quantity, export value, import quantity, and import value. It includes all food and agricultural products imported/exported annually by all the countries in the world.",
+        "DatasetName": "Trade: Detailed trade matrix",
+        "DateUpdate": "2025-12-23T00:00:00",
+        "Email": "faostat@fao.org",
+        "FileLocation": "https://bulks-faostat.fao.org/production/Trade_DetailedTradeMatrix_E_All_Data_(Normalized).zip",
+        "FileRows": 52410630,
+        "FileSize": "410792KB",
+        "FileType": "csv",
+        "Topic": "FAO strives to provide data for all countries, and for all crops, livestock and food commodities in terms of traded quantities and dollar values. This dataset includes only those countries officially trade data reporter."
+      },
+      "declared_catalog_rows": 52410630,
+      "formal_R1": 0,
+      "invalid_numeric_values": 0,
+      "members": [
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Reporter Country Code",
+            "Reporter Country Code (M49)",
+            "Reporter Countries",
+            "Partner Country Code",
+            "Partner Country Code (M49)",
+            "Partner Countries",
+            "Item Code",
+            "Item Code (CPC)",
+            "Item",
+            "Element Code",
+            "Element",
+            "Year Code",
+            "Year",
+            "Unit",
+            "Value",
+            "Flag"
+          ],
+          "name": "Trade_DetailedTradeMatrix_E_All_Data_(Normalized).csv",
+          "role": "observations",
+          "rows": 52410630,
+          "table": "data_0"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Element Code",
+            "Element"
+          ],
+          "name": "Trade_DetailedTradeMatrix_E_Elements.csv",
+          "role": "codebook_or_metadata",
+          "rows": 10,
+          "table": "data_1"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Flag",
+            " Description"
+          ],
+          "name": "Trade_DetailedTradeMatrix_E_Flags.csv",
+          "role": "codebook_or_metadata",
+          "rows": 4,
+          "table": "data_2"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Item Code",
+            "CPC Code",
+            "Item"
+          ],
+          "name": "Trade_DetailedTradeMatrix_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
+          "rows": 572,
+          "table": "data_3"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Partner Country Code",
+            "M49 Code",
+            "Partner Countries"
+          ],
+          "name": "Trade_DetailedTradeMatrix_E_PartnerCountries.csv",
+          "role": "codebook_or_metadata",
+          "rows": 255,
+          "table": "data_4"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Reporter Country Code",
+            "M49 Code",
+            "Reporter Countries"
+          ],
+          "name": "Trade_DetailedTradeMatrix_E_ReporterCountries.csv",
+          "role": "codebook_or_metadata",
+          "rows": 232,
+          "table": "data_5"
+        }
+      ],
+      "observation_rows": 52410630,
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rows": 52411703,
+      "schema_version": "faostat-table-v1",
+      "source_path": "data/raw/external/faostat/global-faostat-20261024-01/TM.zip",
+      "source_sha256": "75b7ff8de04e7ae01f4b68150353cc0961fcbd5b0497c5f81338844345e348ec",
+      "status": "normalized_quarantined",
+      "typed_role": "statistical_observations_not_document_chunks",
+      "usage_status": "quarantine_pending_dataset_specific_rights"
+    },
+    "WCAD": {
+      "aggregation_revision": "statistical-value-column-v2",
+      "at": "2026-10-24T16:24:21+00:00",
+      "catalog_count_matches": true,
+      "database": "data/processed/statistics/global-faostat-normalized-20261024-01/WCAD.sqlite",
+      "database_bytes": 6283264,
+      "database_sha256": "90417387c8a2a36f534e424d9e46d47d3707d1fd1403ecdcc4517a88c9771b10",
+      "dataset_metadata": {
+        "CompressionFormat": "zip",
+        "Contact": "Food and Agriculture Organization of the United Nations (FAO): Statistics Division (ESS), Agricultural Census Team",
+        "DatasetCode": "WCAD",
+        "DatasetDescription": "Data from censuses of agriculture are collected at the holding level and provide information about the structure of agriculture of a country or a territory (e.g. size and number of holdings, land tenure, legal status, and sex of the holder). However, countries may apply their own definitions of agricultural holdings, which could affect the international comparability of census data. National censuses are conducted at least once every ten years. The \"Structural data from agricultural censuses\" domain in FAOSTAT provides structural data from the WCA rounds (WCA 1930, 1950, 1960, 1970, 1980, 1990, 2000, 2010 and 2020) for each participating country and territory, to the extent possible. The data are prepared based on the national census reports and other dissemination products available in the public domain or directly provided by member countries to FAO, also disseminated by FAO through its census-related publications, and recent methodological review of the available country census data of the WCA 2020 round.",
+        "DatasetName": "World Census of Agriculture: Structural data from agricultural censuses",
+        "DateUpdate": "2026-04-27T00:00:00",
+        "Email": "faostat@fao.org",
+        "FileLocation": "https://bulks-faostat.fao.org/production/World_Census_Agriculture_E_All_Data_(Normalized).zip",
+        "FileRows": 28565,
+        "FileSize": "378KB",
+        "FileType": "csv",
+        "Topic": "This domain provides access to structural data from censuses of agriculture conducted by FAO member countries and territories during various WCA rounds (WCA 1930, 1950, 1960, 1970, 1980, 1990, 2000, 2010 and 2020). Disseminated indicators include the number and area of holdings by land size classes; number of parcels and average number of parcels per holding; sex of agricultural holders; holders by age group and sex, holdings by number of parcels, holdings by household size; number and area of holdings by land tenure types; number and area of holdings by legal status of the holder; demography of farms and source of farm labour. The domain also includes the number of holdings, total area of holdings and average area of holdings. Data are aggregated at the national level."
+      },
+      "declared_catalog_rows": 28565,
+      "formal_R1": 0,
+      "invalid_numeric_values": 0,
+      "members": [
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Area Code",
+            "Area Code (M49)",
+            "Area",
+            "Item Code",
+            "Item",
+            "Element Code",
+            "Element",
+            "WCA Round code",
+            "WCA Round",
+            "Census Year Code",
+            "Census Year",
+            "Unit",
+            "Value",
+            "Flag",
+            "Note"
+          ],
+          "name": "World_Census_Agriculture_E_All_Data_(Normalized).csv",
+          "role": "observations",
+          "rows": 28565,
+          "table": "data_0"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Area Code",
+            "M49 Code",
+            "Area"
+          ],
+          "name": "World_Census_Agriculture_E_AreaCodes.csv",
+          "role": "codebook_or_metadata",
+          "rows": 225,
+          "table": "data_1"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Element Code",
+            "Element"
+          ],
+          "name": "World_Census_Agriculture_E_Elements.csv",
+          "role": "codebook_or_metadata",
+          "rows": 10,
+          "table": "data_2"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Flag",
+            " Description"
+          ],
+          "name": "World_Census_Agriculture_E_Flags.csv",
+          "role": "codebook_or_metadata",
+          "rows": 2,
+          "table": "data_3"
+        },
+        {
+          "encoding": "utf-8-sig",
+          "headers": [
+            "Item Code",
+            "Item"
+          ],
+          "name": "World_Census_Agriculture_E_ItemCodes.csv",
+          "role": "codebook_or_metadata",
+          "rows": 80,
+          "table": "data_4"
+        }
+      ],
+      "observation_rows": 28565,
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rows": 28882,
+      "schema_version": "faostat-table-v1",
+      "source_path": "data/raw/external/faostat/global-faostat-20261024-01/WCAD.zip",
+      "source_sha256": "a266d08687d42963617111376dc8297fb806a4588a6d43e82643ecd09216078e",
+      "status": "normalized_quarantined",
+      "typed_role": "statistical_observations_not_document_chunks",
+      "usage_status": "quarantine_pending_dataset_specific_rights"
     }
   },
   "expected_datasets": 69,
-  "failures": {
-    "FDIQ": {
-      "at": "2026-10-24T15:44:05+00:00",
-      "error": "invalid or duplicate CSV columns",
-      "error_type": "ValueError"
-    }
-  },
+  "failed_datasets": 0,
+  "failures": {},
   "formal_R1": 0,
   "formal_R3": 0,
   "formal_R4": 0,
-  "normalized_datasets": 66,
-  "observation_rows": 115066406,
+  "normalized_datasets": 69,
+  "observation_rows": 171051776,
   "run_id": "global-faostat-normalized-20261024-01",
   "schema_version": "statistics-consumption-v1",
-  "status": "partial_normalized_quarantined",
+  "status": "selected_archives_processed_quarantined",
   "teacher_calls": 0,
-  "total_table_rows": 116444074
+  "total_table_rows": 171075799
 }
