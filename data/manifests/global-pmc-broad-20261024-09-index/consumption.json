@@ -1,0 +1,2148 @@
+{
+  "at": "2026-10-26T10:48:52+00:00",
+  "base_run": "global-pmc-broad-20261024-09-normalized",
+  "corpus_sha256": "99b112ac4967ca59d5a3962d18f74fc0d77f649e6102b367a013108018e05336",
+  "cross_snapshot_metrics": {
+    "baseline_snapshots": 6,
+    "exact_duplicate_records": 0,
+    "exact_passage_hashes": 2,
+    "matched_records": 3,
+    "near_duplicate_recall": "not_measured",
+    "translation_recall": "not_measured"
+  },
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 9928,
+  "index_quarantined_chunks": 13811,
+  "indexed_id_coverage": 1.0,
+  "ledger_sha256": "8d39807fe885c173efe3080cd0151461bc04e65a38a2018fced43a9972a65601",
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "48c01a2eca0fead3edc4fc4b736aba83843fafc74b2d8ce881a6e9f7281b3fcf",
+      "score": 13.654532322796312
+    },
+    {
+      "chunk_id": "4c8f73056d82130f306a59028bcb013cf33d15ceaa13a16779a54856911813bd",
+      "score": 8.836407853903076
+    },
+    {
+      "chunk_id": "9ccc706b6547246459a4f5692fe9a0c78964cb8eab1f4a34bf53fb55deffe56f",
+      "score": 8.585960983330796
+    },
+    {
+      "chunk_id": "cfaa6804dbb3ef4bdd0c483970dd91128e4c8fe62ad8e8310eb2f38834992a76",
+      "score": 8.151360304180724
+    },
+    {
+      "chunk_id": "26cd4e358b7242675b31fb698be32386fb1413466d713a0646f43ba0df015632",
+      "score": 7.884727788951857
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "output_id": "global-pmc-broad-20261024-09-index",
+  "rights_quarantined_objects": [
+    {
+      "object_id": "PMC3766826.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771022.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771073.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771221.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771242.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771406.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771426.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771427.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3771438.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3772312.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3772341.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3773102.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3773394.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3773424.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3773436.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3774442.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3774447.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3775148.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3775244.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3775245.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3775252.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3775527.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3775532.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3776297.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3776298.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3776553.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3776805.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3778163.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC3778203.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3778396.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3778835.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3778846.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3779096.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3779173.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3779858.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3780655.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3781261.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3781299.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3781341.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3782124.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3782648.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3782757.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3782827.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3783189.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3783237.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3784412.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3784776.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3785031.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3785675.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3785685.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3785686.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3785906.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3786222.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3787303.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3787430.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3787446.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3787543.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3787547.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3787589.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3787591.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3788360.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3789323.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3789690.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3789801.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790072.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790086.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790135.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790534.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790556.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790658.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790907.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790976.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3790990.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3791012.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3791636.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3791690.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3791807.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3791813.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3791816.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3791822.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3792545.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3793123.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3793129.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3793214.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3793392.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3794016.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3794702.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3794754.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3794804.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3794805.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3794836.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3795035.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3795213.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3795266.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3795537.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3795637.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3795880.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797463.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797482.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797492.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797504.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797519.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797527.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797912.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797915.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797967.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797975.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3797977.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3798044.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3798118.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3798811.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3798862.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3798874.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3798893.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3798894.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3799505.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3799523.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3799527.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3800809.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3800984.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3801088.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3804236.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3804237.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3804238.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3804241.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3804295.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3804455.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3805956.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3806163.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3806538.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3806890.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC3807087.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3807726.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808307.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808308.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808311.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808315.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808319.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808320.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808326.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808330.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808331.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808565.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808673.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808706.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3808719.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3809110.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3809112.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3809366.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3810037.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3810056.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3810191.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3810724.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3810867.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3810876.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3812590.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3812630.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3812647.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3812653.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3812713.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3812866.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813019.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813029.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813060.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813078.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813106.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813143.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813157.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813182.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813227.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813287.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813290.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813360.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813893.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813906.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3813988.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3814051.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3814071.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3814184.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3814290.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3814374.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3814790.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3814916.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3815057.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3815063.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3815917.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3815938.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3816045.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3816585.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3816612.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3816657.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3817361.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3817586.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3817663.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3817805.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3817843.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3817922.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3818228.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3818429.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3818573.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3819509.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3819662.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3819663.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3819742.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3820047.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3820441.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3820493.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3820574.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3820773.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3820775.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3821306.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3821323.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3821358.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3821611.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3821619.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3821634.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3821926.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3822128.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823068.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823308.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823317.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823334.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823339.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823342.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823605.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3823699.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3824061.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3824108.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3824204.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3824206.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3824567.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3824716.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825057.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825065.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825066.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825084.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825128.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825228.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825826.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC3825931.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3825972.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3826065.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3826137.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3826533.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3827546.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3827551.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3827920.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3827939.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828160.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828188.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828316.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828415.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC3828575.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828578.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828656.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828665.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828762.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3828926.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829385.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829564.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829576.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829657.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829697.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829703.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829706.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3829880.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830200.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830475.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830477.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830479.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830482.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830483.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830488.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830491.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830513.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3830742.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3831303.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3831592.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3831634.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3831826.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3831869.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3832681.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3833013.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3833321.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3833793.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3833815.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834285.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834477.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834488.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834489.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834490.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834507.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834508.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834885.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3834917.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835031.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835038.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835044.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835046.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835049.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835478.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835622.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835652.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835799.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3835881.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3836001.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3836416.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3836420.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3836452.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3836458.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3837170.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3837175.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3837179.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3838393.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3838624.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3839294.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840497.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840565.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840582.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840595.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840615.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840621.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840698.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840735.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3840736.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3841069.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3841915.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3842071.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3842643.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3842825.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3842831.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3843109.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3843224.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3843505.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3843593.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3844219.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3844357.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3844358.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3844463.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3844514.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3844521.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3844859.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3845246.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3845510.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3845723.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3846216.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3846447.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3846481.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3846542.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3846644.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3846939.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847120.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847160.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847174.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847450.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847483.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847494.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847548.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847620.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847666.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847679.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847682.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847719.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847748.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847752.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3847968.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848262.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848454.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848472.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848638.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848686.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848691.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848692.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848732.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848748.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848945.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3848997.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849040.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849078.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849089.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849207.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849270.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849295.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849562.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849603.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849782.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849798.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849887.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849955.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3849958.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850513.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850529.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850535.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850545.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850671.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850689.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850782.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3850935.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851006.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851161.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851208.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851253.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851271.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851275.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851432.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851437.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851531.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851691.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851823.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3851913.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852030.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852112.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852227.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852229.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852238.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852263.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852272.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852278.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852298.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852305.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852311.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852365.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852376.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852387.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852473.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852544.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852553.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852609.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852631.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852700.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852768.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852788.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852838.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852862.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3852942.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853003.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853006.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853031.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853047.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853048.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853051.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853056.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853066.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853158.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853194.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853248.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853322.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853343.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853546.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853562.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853564.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853733.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3853753.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3854066.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3854107.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3854569.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3854573.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3854800.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3854848.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3855978.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3855982.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3855984.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856029.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856036.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856046.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856076.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856455.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856742.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856759.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3856857.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3857521.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3857554.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3858374.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC3858592.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3858863.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3859262.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3859729.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC3860002.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3862066.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3862908.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3863402.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3863505.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3863851.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3863877.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3865944.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866269.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866401.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866476.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866497.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866513.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866546.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866709.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866723.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3866880.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3867336.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3867737.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3867738.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3867904.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3867911.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3868413.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3868918.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3869480.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3870096.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3870866.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871081.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871107.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871126.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871132.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871718.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871764.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871807.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871814.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871822.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3871824.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3872016.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3872028.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3872047.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3872286.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3872737.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3872818.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3873612.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3873688.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3874107.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC3874300.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    }
+  ],
+  "schema_version": "acquisition-index-release-v1",
+  "scope": "article-body lexical index only",
+  "status": "partial_ready",
+  "train": 0
+}

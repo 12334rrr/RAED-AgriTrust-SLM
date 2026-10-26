@@ -12,6 +12,29 @@ import sqlite3
 from .data_pipeline.contract import digest,file_hash
 
 
+def recovery_sources(original, recoveries):
+    """Allow retries of the same catalog requests, never relaxed rights/hash caps."""
+    originals={o['object_id']:o for o in original['objects']}
+    for plan in recoveries:
+        if (plan.get('recovery_of')!={'run_id':original['run_id'],'plan_sha256':digest(original)}
+                or plan['spend_cap']!=0 or plan['allowed_hosts']!=original['allowed_hosts']
+                or plan['max_attempts']>original['max_attempts']
+                or plan['max_transfer_bytes']>original['max_transfer_bytes']
+                or plan['min_interval_seconds']<original['min_interval_seconds']):
+            raise ValueError('recovery must preserve original source scope and limits')
+        seen=set()
+        for spec in plan['objects']:
+            oid=spec['object_id'];previous=originals.get(oid)
+            if not previous or oid in seen:raise ValueError('unknown or duplicate recovery object')
+            seen.add(oid)
+            core=lambda o:{k:v for k,v in o.items() if k not in ('path','dataset','recovery_attempt_evidence')}
+            path=Path(spec['path'])
+            if (core(previous)!=core(spec) or spec['path']==previous['path']
+                    or path.is_absolute() or '..' in path.parts or not spec['path'].startswith('data/raw/')):
+                raise ValueError('recovery object changes original request/rights/validation')
+    return [original]+list(recoveries)
+
+
 def connect(path,plan_hash):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     db=sqlite3.connect(path)

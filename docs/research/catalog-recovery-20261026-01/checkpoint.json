@@ -1,0 +1,473 @@
+{
+  "at": "2026-10-26T11:18:19.175118+00:00",
+  "base_commit": "e0d753a",
+  "previous_turn": "progress",
+  "goal_status": "active",
+  "agris_completed_marker": {
+    "dataset_manifest_sha256": "dff59e304e25737257aa10cb5ee7b69cd046a612fc232559f6de82531774b113",
+    "run_manifest_sha256": "30ee4439a30759d2736a7db512c3814d676d6078170e3b35b5d5b91ebd1e2b44",
+    "scope": "selected_primary_inputs"
+  },
+  "agris_stable_counts": {
+    "benchmark_or_eval_records": 0,
+    "candidate_unique_chunks": 1045022,
+    "canonical_unique_records": 3831509,
+    "expert_verified": 0,
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0,
+    "teacher_calls": 0
+  },
+  "agris_current_status": {
+    "at": "2026-10-26T10:52:00+00:00",
+    "command": [
+      "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+      "-u",
+      "-m",
+      "raed_agritrust.cli",
+      "data-unify",
+      "--root",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+      "--config",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-agris-current-normalized-20261026-01/_unification.json",
+      "--run-id",
+      "global-agris-current-normalized-20261026-01"
+    ],
+    "input_files": 172,
+    "pid": 77012,
+    "status": "normalizing"
+  },
+  "catalog": {
+    "at": "2026-10-26T11:17:49+00:00",
+    "changed_items": 0,
+    "database": "data/quarantine/cgspace-catalog/global-cgspace-normalized-20261025-01/catalog.sqlite",
+    "database_frozen": false,
+    "expected_pages": 1608,
+    "failures": {},
+    "formal_R1": 0,
+    "formal_R3": 0,
+    "formal_R4": 0,
+    "initial_advertised_items": 160775,
+    "item_versions": 93800,
+    "metadata_items": 93800,
+    "normalized_pages": 938,
+    "observed_live_totals": [
+      160775,
+      160784
+    ],
+    "page_occurrences": 93800,
+    "pid": 69145,
+    "plan_sha256": "b751026e733c527d1acd32453109f68c08c2e76f75f0132a56f3983b1f5467ca",
+    "recovery_plans": {
+      "configs/acquisition/global-expansion-20261024/cgspace-catalog-recovery-20261026.json": "cd58dad3099530d47c01c4a3263d2dbf6fb6480e36f8016fec6de0009d3f7ab5"
+    },
+    "repeated_occurrences": 0,
+    "run_id": "global-cgspace-normalized-20261025-01",
+    "schema_version": "cgspace-catalog-consumption-v1",
+    "scope": "Public item metadata, not article body. Live pagination lacks a transactional snapshot; count equality alone does not prove all items covered.",
+    "status": "partial_metadata_only",
+    "unique_matches_initial_count": false
+  },
+  "catalog_independent_audit": {
+    "status": "passed",
+    "scope": "Every observed consumed raw-page SHA and every per-page occurrence identity/hash independently checked; metadata only, no R1 or all-site coverage proof",
+    "catalog_pages": 592,
+    "original_frozen_pages_preserved": 572,
+    "recovery_pages_consumed": 20,
+    "occurrences": 59200,
+    "observed_live_totals": [
+      160775,
+      160784
+    ],
+    "formal_R1": 0
+  },
+  "global-cgspace-catalog-20261024-01": {
+    "states": {
+      "downloaded_verified": 572,
+      "failed": 1036
+    },
+    "verified_bytes": 696147665
+  },
+  "global-cgspace-catalog-recovery-20261026-01": {
+    "states": {
+      "downloaded_verified": 371,
+      "downloading": 1,
+      "queued": 664
+    },
+    "verified_bytes": 451407594
+  },
+  "global-wikimedia-20261024-01": {
+    "states": {
+      "downloaded_verified": 13,
+      "failed": 9
+    },
+    "verified_bytes": 27924764143
+  },
+  "global-wikimedia-recovery-20261026-01": {
+    "states": {
+      "downloaded_verified": 15,
+      "downloading": 1,
+      "queued": 5,
+      "retry_wait": 1
+    },
+    "verified_bytes": 32880160168
+  },
+  "wiki_import": {
+    "imported_validated_objects": 13,
+    "adopted_owned_partials": [
+      {
+        "bytes": 2332753548,
+        "metadata_sha256": "715764408553587b95a2220e51c26646ac610e8eb317052f6b5b2d27d0dba94d",
+        "path": "data/raw/external/wikipedia/enwiki/2026-10-01/enwiki-2026-10-01-p28683998p33770542.xml.bz2.part",
+        "spec_sha256": "606a40199e69e54917c2464cdfec58a2de01b1f73cf499e3062c2bac4b380613"
+      }
+    ],
+    "import_requests": 0,
+    "original_plan_sha256": "f29b0545c20898842c813400e3ab032cd9529718aa714585dfb934e9aa118bda"
+  },
+  "new_pmc_index": {
+    "at": "2026-10-26T10:48:52+00:00",
+    "base_run": "global-pmc-broad-20261024-09-normalized",
+    "corpus_sha256": "99b112ac4967ca59d5a3962d18f74fc0d77f649e6102b367a013108018e05336",
+    "cross_snapshot_metrics": {
+      "baseline_snapshots": 6,
+      "exact_duplicate_records": 0,
+      "exact_passage_hashes": 2,
+      "matched_records": 3,
+      "near_duplicate_recall": "not_measured",
+      "translation_recall": "not_measured"
+    },
+    "distillation_generated": 0,
+    "expert_calibration": "not_measured",
+    "formal_R1": 0,
+    "formal_R3": 0,
+    "formal_R4": 0,
+    "index_eligible_chunks": 9928,
+    "index_quarantined_chunks": 13811,
+    "indexed_id_coverage": 1.0,
+    "ledger_sha256": "8d39807fe885c173efe3080cd0151461bc04e65a38a2018fced43a9972a65601",
+    "loader_smoke_hits": [
+      {
+        "chunk_id": "48c01a2eca0fead3edc4fc4b736aba83843fafc74b2d8ce881a6e9f7281b3fcf",
+        "score": 13.654532322796312
+      },
+      {
+        "chunk_id": "4c8f73056d82130f306a59028bcb013cf33d15ceaa13a16779a54856911813bd",
+        "score": 8.836407853903076
+      },
+      {
+        "chunk_id": "9ccc706b6547246459a4f5692fe9a0c78964cb8eab1f4a34bf53fb55deffe56f",
+        "score": 8.585960983330796
+      },
+      {
+        "chunk_id": "cfaa6804dbb3ef4bdd0c483970dd91128e4c8fe62ad8e8310eb2f38834992a76",
+        "score": 8.151360304180724
+      },
+      {
+        "chunk_id": "26cd4e358b7242675b31fb698be32386fb1413466d713a0646f43ba0df015632",
+        "score": 7.884727788951857
+      }
+    ],
+    "near_duplicate_recall": "not_measured",
+    "output_id": "global-pmc-broad-20261024-09-index",
+    "schema_version": "acquisition-index-release-v1",
+    "scope": "article-body lexical index only",
+    "status": "partial_ready",
+    "train": 0
+  },
+  "new_pmc_consumption_check": {
+    "status": "passed",
+    "actual_index_ids": 9928,
+    "coverage": 1.0,
+    "query": "wheat irrigation soil yield",
+    "hits": [
+      {
+        "chunk_id": "c428c365eca5463a2225750a9166c72eb601ceb2b340e08070d00b2b58676e48",
+        "score": 18.623665489581462
+      },
+      {
+        "chunk_id": "23d893bf4d2db6ccaa12a1e429ef502cca98624b9915a4a6bbfcc979e3f709a0",
+        "score": 16.02690599868707
+      },
+      {
+        "chunk_id": "ebf07de207f70e63d57d89352c808ad95a409dd93a4c94016902dac48a3f9c2a",
+        "score": 15.927778670859908
+      },
+      {
+        "chunk_id": "9cd40c2e7cf4864b547680cdb43776e8037bfa59e17191866c8b189127a4f5fe",
+        "score": 15.787454225388219
+      },
+      {
+        "chunk_id": "403b11a25b034911b1a0179383e9b029c8b384c2188dead09f2ea63ccd15d64a",
+        "score": 15.313463204600286
+      }
+    ],
+    "formal_R2": "not_measured"
+  },
+  "current_index_maintenance": {
+    "status": "added_empty_table_index_before_split",
+    "statement": "CREATE INDEX IF NOT EXISTS split_group_id ON split_groups(group_id)",
+    "bound_meta_unchanged": true,
+    "prior_split_rows": 0,
+    "before_plan": [
+      [
+        4,
+        0,
+        216,
+        "SCAN split_groups"
+      ]
+    ],
+    "after_plan": [
+      [
+        5,
+        0,
+        54,
+        "SEARCH split_groups USING INDEX split_group_id (group_id=?)"
+      ]
+    ],
+    "processing_code_changed": false
+  },
+  "agris_draft_diagnostics": {
+    "scope": "First 100000 completed draft decisions only; preflight diagnostics, not a published release or full counts",
+    "rows": 100000,
+    "scope_gate_eligible_in_prefix": 5551,
+    "index_reason_counts": {
+      "chunk_contains_unvalidated_abstract_field": 63206,
+      "substantive_supported_abstract_not_demonstrated": 1623,
+      "exact_text_in_prior_frozen_corpus": 14,
+      "pesticide_or_application_context_not_approved": 4992,
+      "record_rights_exception_or_unknown": 90431,
+      "chunk_has_insufficient_abstract_context": 33202,
+      "benchmark_or_eval_origin_excluded": 27,
+      "abstract_rights_notice_requires_scope_check": 263
+    }
+  },
+  "named_pesticide_preflight": [
+    {
+      "term": "fipronil",
+      "checked_chunks": 15,
+      "scope_gate_would_allow": 0
+    },
+    {
+      "term": "deltamethrin",
+      "checked_chunks": 15,
+      "scope_gate_would_allow": 0
+    },
+    {
+      "term": "chlorantraniliprole",
+      "checked_chunks": 15,
+      "scope_gate_would_allow": 0
+    },
+    {
+      "term": "azadirachtin",
+      "checked_chunks": 15,
+      "scope_gate_would_allow": 0
+    },
+    {
+      "term": "bifenthrin",
+      "checked_chunks": 15,
+      "scope_gate_would_allow": 0
+    }
+  ],
+  "pmc_license_discovery": {
+    "objects": 840,
+    "counts": {
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'review-article')": 40,
+      "('CC BY', ('http://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by/4.0/'), 'research-article')": 298,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'https://creativecommons.org/licenses/by/2.0/'), 'research-article')": 140,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'research-article')": 107,
+      "('CC BY', ('https://creativecommons.org/licenses/by/3.0/',), 'research-article')": 73,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0/', 'https://creativecommons.org/licenses/by/2.0/'), 'research-article')": 4,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'https://creativecommons.org/licenses/by/2.0/'), 'brief-report')": 3,
+      "('CC0', ('https://creativecommons.org/publicdomain/zero/1.0/',), 'research-article')": 20,
+      "('CC BY', ('http://creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org/licenses/by/4.0/'), 'correction')": 6,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'brief-report')": 17,
+      "('CC BY', ('https://creativecommons.org/licenses/by/2.0/',), 'research-article')": 9,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.5/', 'https://creativecommons.org/licenses/by/2.5/'), 'research-article')": 37,
+      "('CC BY', ('https://creativecommons.org/licenses/by/4.0/',), 'research-article')": 8,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0', 'https://creativecommons.org/licenses/by/3.0/'), 'research-article')": 4,
+      "('CC BY', ('https://creativecommons.org/licenses/by/2.0/',), 'review-article')": 2,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0', 'http://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'research-article')": 23,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0', 'http://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'review-article')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.5/', 'https://creativecommons.org/licenses/by/2.5/'), 'review-article')": 3,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'editorial')": 5,
+      "('CC BY', ('https://creativecommons.org/licenses/by/3.0/',), 'review-article')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'other')": 3,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3/', 'https://creativecommons.org/licenses/by/3.0/'), 'research-article')": 1,
+      "('CC BY', ('https://creativecommons.org/licenses/by/4.0/',), 'brief-report')": 7,
+      "('CC BY', ('https://creativecommons.org/licenses/by/4.0/',), 'letter')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0/', 'http://creativecommons.org/publicdomain/zero/1.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'research-article')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'https://creativecommons.org/licenses/by/2.0/'), 'case-report')": 3,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'http://creativecommons.org/publicdomain/zero/1.0/', 'https://creativecommons.org/licenses/by/2.0/'), 'research-article')": 5,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'https://creativecommons.org/licenses/by/2.0/'), 'review-article')": 7,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0',), 'research-article')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0',), 'review-article')": 1,
+      "('CC BY', ('https://creativecommons.org/licenses/by/4.0/',), 'review-article')": 2,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'http://creativecommons.org/publicdomain/zero/1.0/', 'https://creativecommons.org/licenses/by/2.0/'), 'product-review')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'https://creativecommons.org/licenses/by/2.0/'), 'product-review')": 2,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'http://creativecommons.org/publicdomain/zero/1.0/', 'https://creativecommons.org/licenses/by/2.0/'), 'review-article')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.0', 'http://creativecommons.org/publicdomain/zero/1.0/', 'https://creativecommons.org/licenses/by/2.0/'), 'other')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/2.5/', 'https://creativecommons.org/licenses/by/2.5/'), 'correction')": 1,
+      "('CC BY', ('http://creativecommons.org/licenses/by/3.0/', 'http://creativecommons.org/publicdomain/zero/1.0/', 'https://creativecommons.org/licenses/by/3.0/'), 'review-article')": 1
+    },
+    "not_a_permission_approval": true
+  },
+  "processes": [
+    {
+      "name": "catalog-consumer",
+      "pid": 69145,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_cgspace_catalog.py",
+        "--plan",
+        "configs/acquisition/global-expansion-20261024/cgspace-catalog.json",
+        "--run-id",
+        "global-cgspace-normalized-20261025-01",
+        "--recovery-plan",
+        "configs/acquisition/global-expansion-20261024/cgspace-catalog-recovery-20261026.json",
+        "--max-hours",
+        "24"
+      ],
+      "log": "data/interim/catalog-recovery-20261026-01/_catalog-consumer.log",
+      "confirmed_live": true
+    },
+    {
+      "name": "catalog-acquisition",
+      "pid": 69146,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-expansion-20261024/cgspace-catalog-recovery-20261026.json",
+        "--run-id",
+        "global-cgspace-catalog-recovery-supervisor-20261026-01",
+        "--max-hours",
+        "24"
+      ],
+      "log": "data/interim/catalog-recovery-20261026-01/_catalog-acquisition.log",
+      "confirmed_live": true
+    },
+    {
+      "name": "wikimedia-recovery",
+      "pid": 74388,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/catalog-recovery-20261026-01/_recover_wikipedia.py"
+      ],
+      "confirmed_live": true
+    },
+    {
+      "name": "wikimedia-consumer",
+      "pid": 74406,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_wikimedia_waves.py",
+        "--plan",
+        "configs/acquisition/global-expansion-20261024/wikimedia-recovery-20261026.json",
+        "--run-id",
+        "global-wiki-recovery-supervisor-20261026-01",
+        "--max-hours",
+        "24",
+        "--retrieved-at",
+        "2026-10-26"
+      ],
+      "confirmed_live": true
+    },
+    {
+      "pid": 84058,
+      "previous_pid": 13454,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "-m",
+        "raed_agritrust.dashboard",
+        "--root",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+        "--run-id",
+        "global-wave01-20261024-02-full",
+        "--port",
+        "8767"
+      ],
+      "confirmed_live": true
+    }
+  ],
+  "dashboard": {
+    "http": 200,
+    "runs": 34,
+    "agris_visible": [
+      {
+        "at": "2026-10-26T10:51:28+00:00",
+        "status": "normalization_completed",
+        "observed_status": "normalizing",
+        "normalization_completed": true,
+        "normalized_records": 3831509,
+        "candidate_unique_chunks": 1045022,
+        "name": "AGRIS已验证982文件全量规范化 · 候选资格分列",
+        "expected_objects": null,
+        "object_states": {},
+        "failures": []
+      },
+      {
+        "at": "2026-10-26T10:51:13+00:00",
+        "status": "release_in_progress",
+        "observed_status": "waiting_for_completed_normalization",
+        "live_lease": true,
+        "staged_corpus_bytes": 166161722,
+        "name": "AGRIS982包摘要自动发布 · 完成规范化后消费",
+        "expected_objects": null,
+        "object_states": {},
+        "failures": []
+      },
+      {
+        "at": "2026-10-26T11:15:51+00:00",
+        "status": "normalization_completed",
+        "observed_status": "normalizing",
+        "normalization_completed": true,
+        "normalized_records": 403024,
+        "candidate_unique_chunks": 135943,
+        "name": "AGRIS172份当前版本完整规范化 · 等待前序冻结",
+        "expected_objects": null,
+        "object_states": {},
+        "failures": []
+      }
+    ]
+  },
+  "unit_tests": {
+    "count": 498,
+    "passed": true
+  },
+  "teacher_calls": 0,
+  "paid_calls": 0,
+  "processing_core_changed": false,
+  "local_evidence": [
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_recover_wikipedia.py",
+      "sha256": "b2e0f8260a9132c05ef4c1818b20d8917019ca67e5f17a5578112adcbeed5e52"
+    },
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_audit_catalog_sources.py",
+      "sha256": "6be716259ec84ca45742840aa3d7145dcd200cf546ddb09e07a24f3aac68fc61"
+    },
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_catalog-source-audit.json",
+      "sha256": "777a3732a4df86bbe7ada0219006d0d38900823a0e9ab1966325217e7dd4a636"
+    },
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_all-tests-final.log",
+      "sha256": "d8e83c768ffcfda6aca4c2d2dff0c688ef8eb3f011f2fe78a806a6822b1f5400"
+    },
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_pmc_license_inventory.py",
+      "sha256": "ff558f866f07bf034c1ca1c89219637aa64167cad99367b0fbff4691b304e979"
+    },
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_agris-rights-declaration-diagnostics.json",
+      "sha256": "53b2820964c28636dbf3a9f35ce0cc3bd8815517af0bd521f7902d403a11635a"
+    }
+  ]
+}

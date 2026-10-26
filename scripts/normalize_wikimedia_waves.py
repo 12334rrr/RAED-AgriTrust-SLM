@@ -22,6 +22,7 @@ def main():
     ap.add_argument('--plan',type=Path,required=True)
     ap.add_argument('--run-id',required=True)
     ap.add_argument('--max-hours',type=float,default=8)
+    ap.add_argument('--retrieved-at',default='2026-10-24')
     args=ap.parse_args()
     if not 0<args.max_hours<=24:ap.error('time cap must be in (0,24] hours')
     plan=json.loads(args.plan.read_text());directory=ROOT/'data/interim'/args.run_id
@@ -44,23 +45,32 @@ def main():
                         source_url='https://'+language+'.wikipedia.org/',revision=o['upstream_release'],original_split='unassigned',language=language) for o in objects])
                 rights={p:('yes' if p=='download' else 'unknown') for p in ['download','index','train','distill','redistribute','external_teacher']}
                 source_row=dict(source_id=sid,status='rights_review',rights=rights,publisher='Wikimedia contributors',
-                    title='Wikipedia current '+language,canonical_url='https://'+language+'.wikipedia.org/',retrieved_at='2026-10-24',
+                    title='Wikipedia current '+language,canonical_url='https://'+language+'.wikipedia.org/',retrieved_at=args.retrieved_at,
                     document_type='other',authority_level='other',contains_personal_data=False,
                     permission_evidence_ref='https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use',
                     reviewer=None,reviewed_at=None,review_due_at=None,retention_rule=None)
                 ledger=ROOT/'data/manifests'/run_id/'sources.normalization.json'
-                atomic_json(ledger,{'schema_version':'1.0','records':[source_row]})
+                if ledger.exists():
+                    if json.loads(ledger.read_text())['records']!=[source_row]:raise ValueError('frozen source ledger differs')
+                else:atomic_json(ledger,{'schema_version':'1.0','records':[source_row]})
                 cfg['inputs']['source_ledgers']=[ledger.relative_to(ROOT).as_posix()]
                 refs=[]
                 for marker in sorted((ROOT/'data/processed/full-unification').glob('*/COMPLETED')):
                     old=marker.parent.name
-                    if old=='rebuild-20261020-01-full' or old.startswith(('global-wave','global-pmc-','global-wiki-')):
+                    if old=='rebuild-20261020-01-full' or old.startswith(('global-wave','global-pmc-','global-wiki-','global-agris-')):
                         path=ROOT/'data/quarantine/full-unification'/old/'state.sqlite'
                         refs.append(dict(path=path.relative_to(ROOT).as_posix(),sha256=file_hash(path)))
                 cfg['inputs']['baseline_snapshots']=refs;cfg['execution']['min_free_disk_gib']=80
-                config=directory/('_config-'+language+'.json');atomic_json(config,cfg)
+                config=directory/('_config-'+language+'.json')
+                if config.exists():
+                    frozen=json.loads(config.read_text())
+                    if any(frozen['inputs'][key]!=cfg['inputs'][key] for key in ('selected_paths','typed_inputs','source_ledgers')):
+                        raise ValueError('frozen Wikipedia inputs changed; use a new run ID')
+                    cfg=frozen  # Keep original completed-baseline bindings on resume.
+                else:atomic_json(config,cfg)
                 command=[sys.executable,'-u','-m','raed_agritrust.cli','data-unify','--root',str(ROOT),
                     '--config',str(config),'--run-id',run_id]
+                if (ROOT/'data/quarantine/full-unification'/run_id/'state.sqlite').exists():command.append('--resume')
                 atomic_json(directory/'_status.json',dict(status='normalizing',language=language,at=now(),command=command))
                 with (directory/('_normalize-'+language+'.log')).open('ab') as log:
                     proc=subprocess.Popen(command,cwd=ROOT,env={**os.environ,'PYTHONPATH':str(ROOT/'src')},stdout=log,stderr=subprocess.STDOUT)

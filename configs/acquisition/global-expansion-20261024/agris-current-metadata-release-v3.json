@@ -1,0 +1,55 @@
+{
+  "baseline_corpora": [
+    {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+      "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+      "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-index/knowledge_corpus.jsonl",
+      "sha256": "99b112ac4967ca59d5a3962d18f74fc0d77f649e6102b367a013108018e05336"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    }
+  ],
+  "index_shards": 16,
+  "reserve_bytes": 107374182400,
+  "reviewed_at": "2026-10-26",
+  "rules": {
+    "additional_high_risk_pattern": "\\b(?:pesticides?|herbicides?|insecticides?|fungicides?|acaricides?|nematicides?|imidacloprid|glyphosate|chlorpyrifos|abamectin|carbendazim|spraying|sprayed|LD50)\\b",
+    "compatible_record_licenses": [
+      "CC-BY-4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "minimum_chinese_characters": 60,
+    "minimum_chunk_abstract_overlap_chars": 100,
+    "minimum_english_abstract_chars": 200,
+    "minimum_english_function_words": 4,
+    "minimum_english_words": 30
+  },
+  "schema_version": "agris-metadata-index-release-v1",
+  "scope_evidence": "data/manifests/global-agris-current-metadata-scope-20261026-01/evidence.json",
+  "source_ledger": "data/manifests/global-agris-current-normalized-20261026-01/sources.normalization.json",
+  "valid_until": "2027-01-26"
+}

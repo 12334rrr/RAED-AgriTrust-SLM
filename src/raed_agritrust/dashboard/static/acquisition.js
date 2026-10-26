@@ -16,6 +16,8 @@ async function refresh(){
    if(run.metadata_items!=null)section.append(element('p','已解析目录分页 '+number(run.normalized_pages)+' / '+number(run.expected_pages)+'；唯一元数据作品 '+number(run.metadata_items)+'；观测版本 '+number(run.item_versions)+'。元数据不计R1，活目录覆盖仍须核对。'));
    if(run.parsed_pdfs!=null)section.append(element('p','已解析PDF '+number(run.parsed_pdfs)+' / '+number(run.expected_verified_pdfs)+'；失败 '+number(run.failed_pdfs)+'；总页数 '+number(run.pages)+'；文本片段精确映射页 '+number(run.exact_fragment_mapping_pages)+'。版式/表格/咨询用途未放行。'));
    if(run.fulltext_records!=null)section.append(element('p','仓库全文派生记录 '+number(run.fulltext_records)+'；附件校验 '+number(run.verified_assets)+' / '+number(run.expected_assets)+'。全文仍隔离，不计合格知识。'));
+   if(run.normalization_completed)section.append(element('p','规范化已完成：'+number(run.normalized_records)+' 条规范记录、'+number(run.candidate_unique_chunks)+' 个候选片段。完成标记已确认；候选数不等于正式R1。'));
+   if(run.status==='release_in_progress')section.append(element('p','已确认自动发布工作租约仍存活；正在构建，尚未发布。暂存语料 '+number(run.staged_corpus_bytes)+' 字节，不计合格片段。'));
    section.append(element('p',JSON.stringify(run.object_states||{})));
    if(run.failures?.length){const details=element('details','');details.append(element('summary','失败与冷却对象（最多30项）'));const list=element('ul','');for(const f of run.failures)list.append(element('li',f.id+' · '+f.state+' · '+f.reason));details.append(list);section.append(details);}
    host.append(section);
