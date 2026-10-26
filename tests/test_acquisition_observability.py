@@ -51,3 +51,15 @@ class AcquisitionObservabilityTests(unittest.TestCase):
             self.assertEqual(len(rows),2)
             self.assertEqual(rows[1]['index_eligible_chunks'],12)
             self.assertEqual(rows[1]['formal_R1'],0)
+
+    def test_published_consumption_replaces_same_run_interim_without_duplicate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();write=self.setup_run(root,'waiting_for_completed_normalization')
+            write('data/manifests/acquisition-runs.json',{'source_catalog':'data/manifests/catalog.json','runs':[{'name':'Known release','status_ref':'data/interim/known-index/_status.json'}]})
+            write('data/interim/known-index/_status.json',{'status':'waiting_for_completed_normalization'})
+            write('data/manifests/known-index/consumption.json',{'schema_version':'acquisition-index-release-v1','status':'partial_ready','index_eligible_chunks':12,'formal_R1':0})
+            rows=status(root)['runs']
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]['name'],'Known release')
+            self.assertEqual(rows[0]['status'],'partial_ready')
+            self.assertEqual(rows[0]['index_eligible_chunks'],12)

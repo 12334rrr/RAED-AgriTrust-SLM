@@ -1,0 +1,193 @@
+{
+  "at": "2026-10-26T11:36:22.206404+00:00",
+  "prior_commit": "19fc361",
+  "current_release": {
+    "at": "2026-10-26T11:24:32+00:00",
+    "base_run": "global-agris-current-normalized-20261026-01",
+    "baseline_corpora": [
+      {
+        "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+        "rows": 254241,
+        "rows_without_family": 254241,
+        "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db"
+      },
+      {
+        "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+        "rows": 14,
+        "rows_without_family": 0,
+        "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+      },
+      {
+        "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+        "rows": 24527,
+        "rows_without_family": 0,
+        "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a"
+      },
+      {
+        "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+        "rows": 4311,
+        "rows_without_family": 0,
+        "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06"
+      },
+      {
+        "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+        "rows": 146,
+        "rows_without_family": 0,
+        "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822"
+      },
+      {
+        "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+        "rows": 497,
+        "rows_without_family": 0,
+        "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5"
+      },
+      {
+        "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-index/knowledge_corpus.jsonl",
+        "rows": 9928,
+        "rows_without_family": 0,
+        "sha256": "99b112ac4967ca59d5a3962d18f74fc0d77f649e6102b367a013108018e05336"
+      },
+      {
+        "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+        "rows": 111,
+        "rows_without_family": 0,
+        "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+      }
+    ],
+    "config_sha256": "b84d2d9335a0e5d8862f65bc74017c1812aa228d76115acc5dfbcadaeae720a0",
+    "corpus_sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249",
+    "cross_snapshot_metrics": {
+      "baseline_snapshots": 10,
+      "exact_duplicate_records": 3395,
+      "exact_passage_hashes": 2624,
+      "matched_records": 19019,
+      "near_duplicate_recall": "not_measured",
+      "translation_recall": "not_measured"
+    },
+    "distillation_generated": 0,
+    "expert_calibration": "not_measured",
+    "formal_R1": 0,
+    "formal_R3": 0,
+    "formal_R4": 0,
+    "index_eligible_chunks": 52072,
+    "index_quarantined_chunks": 83871,
+    "indexed_id_coverage": 1.0,
+    "input_database_sha256": "739a702e4a07bd691c9b4429f3cfc8c589caaccb0a14d8afe46922366857f400",
+    "input_packages": 172,
+    "loader_smoke_hits": [
+      {
+        "chunk_id": "d3ad55e71b3c9095afef38690d2d4db938e848b4b41c7641bf7ab2c297ae0139",
+        "score": 12.822881140882144
+      },
+      {
+        "chunk_id": "a9b00246f845570c65de7a090a7eafa5dda75255b796cb6f9fa44ad44b3ca7db",
+        "score": 12.72199084860756
+      },
+      {
+        "chunk_id": "2a8161dcd6cf0307bdefd279bfd5a8ae08fda72a7522409526bab5c005e2fe52",
+        "score": 12.623209509891188
+      },
+      {
+        "chunk_id": "9470f120c7a6ac61653b6f4205a5fcb37dba2f49b61d7879eb768d4cace2cf0a",
+        "score": 12.37807732375223
+      },
+      {
+        "chunk_id": "4b0f682b6c94fd33faf863fd10874567af978f81c4027c2bf7c04f79bc93bf29",
+        "score": 12.36687339646399
+      }
+    ],
+    "near_duplicate_recall": "not_measured",
+    "output_id": "global-agris-current-metadata-20261026-index",
+    "quarantine_reason_counts": {
+      "abstract_rights_notice_requires_scope_check": 469,
+      "benchmark_or_eval_origin_excluded": 476,
+      "chunk_contains_unvalidated_abstract_field": 42894,
+      "chunk_has_insufficient_abstract_context": 21946,
+      "exact_text_in_prior_frozen_corpus": 5,
+      "pesticide_or_application_context_not_approved": 5510,
+      "quality_v2_boilerplate_head": 45,
+      "quality_v2_placeholder_signal": 4,
+      "quality_v2_too_short": 12,
+      "record_rights_exception_or_unknown": 74009,
+      "substantive_supported_abstract_not_demonstrated": 1697
+    },
+    "record_states": {
+      "content_candidate": 61828,
+      "metadata_only": 98728,
+      "needs_review": 43605,
+      "rejected_content": 198863
+    },
+    "release_module_sha256": "c8db14fe377b58146e30e67962b2dae6f290ecac87df6dae75490a7d352cb64e",
+    "schema_version": "agris-metadata-index-release-v1",
+    "scope": "Versioned AGRIS descriptive metadata only; not publication full text or operational pesticide advice",
+    "status": "partial_ready",
+    "train": 0
+  },
+  "reference_audit": {
+    "status": "passed",
+    "scope": "All accepted current AGRIS chunks, independently traversed raw XML title/description+ordinal/id, exact doc/span hashes and all actual index IDs. Not factual or independent R2 calibration.",
+    "chunks_checked": 52072,
+    "parent_records_checked": 31807,
+    "source_packages_checked": 81,
+    "actual_index_ids": 52072,
+    "index_coverage": 1.0,
+    "hits": [
+      {
+        "chunk_id": "9470f120c7a6ac61653b6f4205a5fcb37dba2f49b61d7879eb768d4cace2cf0a",
+        "score": 15.305788022504837
+      },
+      {
+        "chunk_id": "1e09f4dc4af0300b5a91a77d2154a2d08cb936943ea4eb395d9c95a37235f046",
+        "score": 15.237272865361668
+      },
+      {
+        "chunk_id": "d3ad55e71b3c9095afef38690d2d4db938e848b4b41c7641bf7ab2c297ae0139",
+        "score": 15.007743049448969
+      },
+      {
+        "chunk_id": "1384a0e377be440c6c9facfa56b80ae509e8a1ec6bb1596d9a91a21ac1704ca9",
+        "score": 14.94384476404536
+      },
+      {
+        "chunk_id": "4188644b2762819fcb3e445dd38722d7b1eb3a94f97362a245944be37a2c59c7",
+        "score": 14.923036075123514
+      }
+    ],
+    "formal_R1": 0,
+    "formal_R2": "not_measured"
+  },
+  "api_current_single_entry": {
+    "at": "2026-10-26T11:24:32+00:00",
+    "formal_R1": 0,
+    "formal_R3": 0,
+    "formal_R4": 0,
+    "index_eligible_chunks": 52072,
+    "index_quarantined_chunks": 83871,
+    "indexed_id_coverage": 1.0,
+    "scope": "Versioned AGRIS descriptive metadata only; not publication full text or operational pesticide advice",
+    "status": "partial_ready",
+    "name": "AGRIS当前版本摘要发布 · 逐记录规则",
+    "expected_objects": null,
+    "object_states": {},
+    "failures": []
+  },
+  "api_runs": 34,
+  "tests": {
+    "count": 499,
+    "passed": true
+  },
+  "local_evidence": [
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_audit_current_agris.py",
+      "sha256": "04efa19a092ef69ed631c160632e22ef253b355e2158af90bda427191a81e253"
+    },
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_current-agris-reference-audit.json",
+      "sha256": "bbaf2d8dbde541732bc448eca4f5deb0db8ee3beb92f69fc65bcff3be9c62fa9"
+    },
+    {
+      "path": "data/interim/catalog-recovery-20261026-01/_all-tests-post-completion.log",
+      "sha256": "813618938f5368bbd216d0e1abc26aa3cdd428fe4ce8042afca60cb793d85b41"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ def status(root: Path):
                 or not p.resolve().is_relative_to(root.resolve())):
             raise ValueError('invalid acquisition status reference')
         return json.loads(p.read_text()) if p.exists() else None
-    specs=list(config.get('runs',[]));known={s['status_ref'] for s in specs}
+    specs=[dict(s) for s in config.get('runs',[])];known={s['status_ref'] for s in specs}
     # Consumption is atomically published only after the real index-ID check.
     # Discover finished waves that were not yet manually added to the registry.
     for path in sorted((root/'data/manifests').glob('*index/consumption.json')):
@@ -37,7 +37,10 @@ def status(root: Path):
         if rel not in known:
             published=read(rel)
             if published and published.get('schema_version') in ('acquisition-index-release-v1','agris-metadata-index-release-v1'):
-                specs.append({'name':path.parent.name+' · 自动索引发布（非课题验收）','status_ref':rel})
+                previous=next((s for s in specs if Path(s['status_ref']).parent.name==path.parent.name),None)
+                if previous:
+                    previous['status_ref']=rel  # Prefer terminal consumption over its former interim phase.
+                else:specs.append({'name':path.parent.name+' · 自动索引发布（非课题验收）','status_ref':rel})
     runs=[]
     for spec in specs:
         payload=read(spec['status_ref'])
