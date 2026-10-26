@@ -1,0 +1,14 @@
+"""Frozen engineering corpus inventory, explicitly not an R1 acceptance."""
+from pathlib import Path
+import json,collections,datetime
+from raed_agritrust.data_pipeline.contract import file_hash,normalize,digest
+root=Path.cwd();cfg=json.loads((root/'configs/acquisition/global-expansion-20261024/pmc-wave09-licensed-v2.json').read_text());run='global-pmc-broad-20261024-09-licensed-v2c-index';manifest=root/'data/manifests'/run/'consumption.json';new=json.loads(manifest.read_text());refs=cfg['baseline_corpora']+[dict(path=f'data/processed/acquisition-release/{run}/knowledge_corpus.jsonl',sha256=new['corpus_sha256'])];seen=set();family_splits={};rows=[];total=0;unbound=0
+for ref in refs:
+ path=root/ref['path'];assert file_hash(path)==ref['sha256'];count=duplicates=missing=0
+ for line in path.open():
+  row=json.loads(line);key=digest(normalize(row['text']));duplicates+=int(key in seen);seen.add(key);count+=1
+  if row.get('source_family'):family_splits.setdefault(row['source_family'],set()).add(row['split'])
+  else:missing+=1
+ assert file_hash(path)==ref['sha256'];rows.append({**ref,'rows':count,'exact_text_already_in_previous_corpus':duplicates,'rows_without_source_family':missing});total+=count;unbound+=missing
+out=dict(schema_version='active-engineering-corpus-inventory-v1',at=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope='Eight frozen predecessor cohorts plus final replacement wave09; superseded wave09 v1/v2b excluded; running AGRIS output excluded. Not a complete global source census or R1 acceptance.',corpora=rows,corpus_count=len(rows),raw_published_rows=total,exact_normalized_unique_texts=len(seen),exact_duplicate_rows=total-len(seen),observed_source_family_split_conflicts=sum(len(v)>1 for v in family_splits.values()),rows_without_source_family=unbound,semantic_duplicate_recall='not_measured',translation_duplicate_recall='not_measured',rights_quality_independent_calibration='not_measured',formal_R1=0,formal_R3=0,formal_R4=0)
+dest=root/'docs/research/article-license-20261026-01/active-corpora.json';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');print(json.dumps(out,ensure_ascii=False,indent=2))

@@ -9,6 +9,8 @@ async function refresh(){
   for(const run of data.runs){
    const section=element('section','');section.style.cssText='background:white;border:1px solid #dbe5dd;border-radius:12px;margin:16px 0;padding:20px';
    section.append(element('h2',run.name),element('p','状态：'+run.status+' · 数据时间：'+(run.at||'未开始')));
+   if(run.active_release===false)section.append(element('p','历史发布，已由 '+run.superseded_by.join('、')+' 替换；以下历史数量不再叠加计数。'));
+   if(run.supersedes?.length)section.append(element('p','替换发布 '+run.supersedes.join('、')+'：保留 '+number(run.retained_vs_prior)+'，新纳入 '+number(run.newly_indexed_vs_prior)+'，移出 '+number(run.removed_vs_prior)+'。本版本与旧版本不可相加，也不代表全库已完成语义去重。'));
    if(run.expected_objects!=null)section.append(element('p','已校验原件 '+number(run.verified_objects)+' / '+number(run.expected_objects)+'；'+number(run.verified_bytes)+' 字节；已记录请求 '+number(run.requests)));
    if(run.index_eligible_chunks!=null)section.append(element('p','自动许可/质量规则允许索引 '+number(run.index_eligible_chunks)+' 片段；隔离 '+number(run.index_quarantined_chunks)+'；索引ID覆盖 '+number(run.indexed_id_coverage==null?null:run.indexed_id_coverage*100)+'%'));
    if(run.normalized_datasets!=null)section.append(element('p','已全文件解析的统计数据集 '+number(run.normalized_datasets)+' / '+number(run.expected_datasets)+'；观测 '+number(run.observation_rows)+' 条；包括代码表在内的总表行 '+number(run.total_table_rows)+'。与目录标称行数不一致 '+number(run.catalog_count_mismatch_datasets)+' 个，保持隔离；统计记录不计入R1。'));

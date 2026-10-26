@@ -63,3 +63,18 @@ class AcquisitionObservabilityTests(unittest.TestCase):
             self.assertEqual(rows[0]['name'],'Known release')
             self.assertEqual(rows[0]['status'],'partial_ready')
             self.assertEqual(rows[0]['index_eligible_chunks'],12)
+
+    def test_versioned_article_replacement_preserves_history_without_addition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();write=self.setup_run(root,'normalizing')
+            write('data/manifests/old-index/consumption.json',dict(schema_version='acquisition-index-release-v1',base_run='same-base',corpus_sha256='old-hash',index_eligible_chunks=12))
+            new=dict(schema_version='acquisition-index-release-v2',base_run='same-base',corpus_sha256='new-hash',prior_corpus_sha256='old-hash',supersedes=['old-index'],index_eligible_chunks=20,retained_vs_prior=10,newly_indexed_vs_prior=10,removed_vs_prior=2,formal_R1=0)
+            write('data/manifests/new-index/consumption.json',new)
+            rows=status(root)['runs'];old=next(r for r in rows if r['name'].startswith('old-index'));current=next(r for r in rows if r['name'].startswith('new-index'))
+            self.assertFalse(old['active_release']);self.assertEqual(old['superseded_by'],['new-index'])
+            self.assertTrue(current['active_release']);self.assertEqual(current['index_eligible_chunks'],20)
+            self.assertEqual(current['retained_vs_prior'],10);self.assertEqual(current['formal_R1'],0)
+            for key,value in [('base_run','unrelated-base'),('prior_corpus_sha256','mismatch')]:
+                bad={**new,key:value};write('data/manifests/new-index/consumption.json',bad)
+                old=next(r for r in status(root)['runs'] if r['name'].startswith('old-index'))
+                self.assertTrue(old['active_release']);self.assertNotIn('superseded_by',old)

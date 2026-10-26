@@ -1,0 +1,73 @@
+{
+  "at": "2026-10-26T12:25:55.652828+00:00",
+  "full_agris_release": {
+    "run_id": "global-agris-full-metadata-20261026-index",
+    "live_os_lease": true,
+    "consumption_published": false
+  },
+  "prior_checkpoint": {
+    "at": "2026-10-26T12:16:57.029784+00:00",
+    "previous_turn_classification": "measurable_progress: current AGRIS 52072 actual indexed references verified and private commit efb3aa5 pushed",
+    "workers": {
+      "global-agris-full-metadata-20261026-index": {
+        "live_os_lease": true,
+        "published": false,
+        "staged_bytes": 881383714
+      },
+      "global-pmc-broad-20261024-09-licensed-v2c-index": {
+        "live_os_lease": true,
+        "published": false,
+        "staged_bytes": 3171849
+      }
+    },
+    "global-wikimedia-recovery-20261026-01": {
+      "at": "2026-10-26T12:11:13+00:00",
+      "status": "acquiring",
+      "verified_objects": 17,
+      "verified_bytes": 37970624921,
+      "requests": 5,
+      "transferred_bytes": 7713107230,
+      "teacher_calls": 0,
+      "cost": 0,
+      "states": {
+        "queued": 4,
+        "downloaded_verified": 17,
+        "downloading": 1
+      }
+    },
+    "global-cgspace-catalog-recovery-20261026-01": {
+      "at": "2026-10-26T12:16:54+00:00",
+      "status": "acquiring",
+      "verified_objects": 795,
+      "verified_bytes": 970243655,
+      "requests": 795,
+      "transferred_bytes": 970243655,
+      "teacher_calls": 0,
+      "cost": 0,
+      "states": {
+        "downloaded_verified": 795,
+        "downloading": 1,
+        "queued": 240
+      }
+    },
+    "cgspace_catalog": {
+      "at": "2026-10-26T12:16:37+00:00",
+      "normalized_pages": 1363,
+      "metadata_items": 136300,
+      "database_frozen": false,
+      "status": "partial_metadata_only"
+    },
+    "cgspace_document_supervisor": {
+      "at": "2026-10-26T11:06:41+00:00",
+      "status": "host_access_blocked",
+      "window": 41
+    }
+  },
+  "raw_registry": {
+    "old_entries": 13023,
+    "new_entries": 14494,
+    "old_prefix_unchanged": true,
+    "observed_sha256": "b648f02f4365c46513db6227d6c53c9c22e1848f81e870ef700594beb9e3ceef",
+    "notice": "Live append-only registry; later completed raw assets may append after this observation."
+  }
+}

@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 
+RELEASE_SCHEMAS = ('acquisition-index-release-v1', 'acquisition-index-release-v2',
+                   'agris-metadata-index-release-v1')
 
 def live_lease(path):
     """Observe an actual exclusive OS lease, never a historical PID/lock file."""
@@ -36,12 +38,12 @@ def status(root: Path):
         rel=path.relative_to(root).as_posix()
         if rel not in known:
             published=read(rel)
-            if published and published.get('schema_version') in ('acquisition-index-release-v1','agris-metadata-index-release-v1'):
+            if published and published.get('schema_version') in RELEASE_SCHEMAS:
                 previous=next((s for s in specs if Path(s['status_ref']).parent.name==path.parent.name),None)
                 if previous:
                     previous['status_ref']=rel  # Prefer terminal consumption over its former interim phase.
                 else:specs.append({'name':path.parent.name+' · 自动索引发布（非课题验收）','status_ref':rel})
-    runs=[]
+    runs=[];releases={}
     for spec in specs:
         payload=read(spec['status_ref'])
         if payload is None:
@@ -63,6 +65,9 @@ def status(root: Path):
                 payload={**payload,'observed_status':payload['status'],'status':'release_in_progress',
                          'live_lease':True,'staged_corpus_bytes':corpus.stat().st_size if corpus.is_file() and not corpus.is_symlink() else None}
         objects=payload.get('objects',[])
+        release_id=Path(spec['status_ref']).parent.name
+        if payload.get('schema_version') in RELEASE_SCHEMAS:
+            releases[release_id]=(payload,len(runs))
         runs.append({**{k:v for k,v in payload.items() if k in
             ('status','at','run_id','verified_objects','verified_bytes','requests','transferred_bytes','cost','teacher_calls',
              'index_eligible_chunks','index_quarantined_chunks','indexed_id_coverage','formal_R1','formal_R3','formal_R4',
@@ -71,11 +76,25 @@ def status(root: Path):
              'metadata_items','normalized_pages','expected_pages','item_versions','repeated_occurrences','changed_items',
              'parsed_pdfs','expected_verified_pdfs','failed_pdfs','pages','exact_fragment_mapping_pages',
              'fulltext_records','characters','verified_assets','expected_assets','observed_status',
-             'normalization_completed','normalized_records','candidate_unique_chunks','live_lease','staged_corpus_bytes')},
+             'normalization_completed','normalized_records','candidate_unique_chunks','live_lease','staged_corpus_bytes',
+             'output_id','supersedes','retained_vs_prior','newly_indexed_vs_prior','removed_vs_prior','by_license')},
              'name':spec['name'],'expected_objects':len(objects) if objects else None,
              'object_states':dict(Counter(o['state'] for o in objects)),
              'failures':[{'id':o['id'],'state':o['state'],'reason':o['error'],'next_retry_at':o.get('next_retry')}
                          for o in objects if o.get('error')][:30]})
+    # Preserve history while marking replacement versions as a single cohort.
+    # A name alone is not enough: both immutable corpus and base must agree.
+    for release_id,(payload,index) in releases.items():
+        runs[index]['active_release']=True
+    for release_id,(payload,index) in releases.items():
+        for prior_id in payload.get('supersedes',[]):
+            prior=releases.get(prior_id)
+            if (prior and prior_id!=release_id and payload.get('base_run')
+                    and payload['base_run']==prior[0].get('base_run')
+                    and payload.get('prior_corpus_sha256')
+                    and payload['prior_corpus_sha256']==prior[0].get('corpus_sha256')):
+                runs[prior[1]]['active_release']=False
+                runs[prior[1]].setdefault('superseded_by',[]).append(release_id)
     catalog=read(config['source_catalog'])
     return {'schema_version':'acquisition-dashboard-v1','runs':runs,
             'sources':[{k:s.get(k) for k in ('source_family_name','status','http_status','blocker','next_action')}

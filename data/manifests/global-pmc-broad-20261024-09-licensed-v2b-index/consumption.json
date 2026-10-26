@@ -1,0 +1,4049 @@
+{
+  "approved_article_sources": 30,
+  "at": "2026-10-26T12:14:23+00:00",
+  "base_run": "global-pmc-broad-20261024-09-normalized",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/auto-release/rebuild-20261020-01-release/retrieval/retrieval-corpus.jsonl",
+      "rows": 254241,
+      "rows_without_family": 254241,
+      "sha256": "04365d986639d013d903141b5d2c2aee7730e2ab7aae10efc41e302555f2c7db"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-20261026-index/knowledge_corpus.jsonl",
+      "rows": 14,
+      "rows_without_family": 0,
+      "sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+      "rows": 52072,
+      "rows_without_family": 0,
+      "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-index/knowledge_corpus.jsonl",
+      "rows": 24527,
+      "rows_without_family": 0,
+      "sha256": "4c96a45dadbbc92e8027e1b36b4f424a44dfdf3f74ebc8f6f407a5896306691a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-index/knowledge_corpus.jsonl",
+      "rows": 4311,
+      "rows_without_family": 0,
+      "sha256": "a35601193f9afcb8094dc3349807a801042797f6a911c7f81995c9a263398f06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-index/knowledge_corpus.jsonl",
+      "rows": 146,
+      "rows_without_family": 0,
+      "sha256": "15607dfbe484af5f425d1ae3f86b143ed960dcfec4e60db2ea15a638b68d1822"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-index/knowledge_corpus.jsonl",
+      "rows": 497,
+      "rows_without_family": 0,
+      "sha256": "6ecd3f69be331299f7bbd8afae67be5f230a1a6acdd0d9ff67760c3b4c4b1ec5"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "rows": 111,
+      "rows_without_family": 0,
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    }
+  ],
+  "by_license": {
+    "CC-BY-2.0": 268,
+    "CC-BY-3.0": 365
+  },
+  "config_sha256": "60056c1e40ad2088a55816fb682348971056c0cdc1a174445b488d43c33b3115",
+  "corpus_sha256": "7bcca322bc306011d1bffb885709ca3266072def44c3d09a431346b374b3e6c5",
+  "cross_snapshot_metrics": {
+    "baseline_snapshots": 6,
+    "exact_duplicate_records": 0,
+    "exact_passage_hashes": 2,
+    "matched_records": 3,
+    "near_duplicate_recall": "not_measured",
+    "translation_recall": "not_measured"
+  },
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 633,
+  "index_quarantined_chunks": 23106,
+  "indexed_id_coverage": 1.0,
+  "input_database_sha256": "e5160983415e04d4dcd7b4ed0372b192600a30afee3391c96f1d53c31106d582",
+  "ledger_sha256": "43b17eb746a4737edd2d705a7e05af9485b2eb536586a2f75483cac5dda6f2b6",
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "4087894ff1a38b6da228e3382277d712ff981285fade626181c1da2a9042580b",
+      "score": 8.187311972963187
+    },
+    {
+      "chunk_id": "b5b3cb6c3b7bbba68b91a2fae6d8b2ab022a0991b57ae45514e980a639f53533",
+      "score": 7.71874992487543
+    },
+    {
+      "chunk_id": "478fd4708a8350d426a328f759504231113869e87253f74d42bad75f6945a942",
+      "score": 6.784085932760861
+    },
+    {
+      "chunk_id": "b58f14bb8754c106e7f137ba29044039af09c0f2d06bfa19f990fbc010aa1346",
+      "score": 6.326749648003153
+    },
+    {
+      "chunk_id": "64541d8d1f698fb44eeafc1917ea46613067af9a3104c152b260f5923136a2c4",
+      "score": 6.316601505880265
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "newly_indexed_vs_prior": 633,
+  "output_id": "global-pmc-broad-20261024-09-licensed-v2b-index",
+  "plan_sha256": "a656af02ff4dca0af19cbf0a5fef533fad044202121c883701355cb0dff9e40b",
+  "prior_corpus_sha256": "99b112ac4967ca59d5a3962d18f74fc0d77f649e6102b367a013108018e05336",
+  "quarantine_reason_counts": {
+    "application_or_pesticide_conditions_not_approved": 2525,
+    "exact_text_in_other_frozen_corpus": 1,
+    "media_table_or_caption_scope_excluded": 6448,
+    "status_not_approved:pmc-pmc3767616": 41,
+    "status_not_approved:pmc-pmc3767624": 47,
+    "status_not_approved:pmc-pmc3767635": 27,
+    "status_not_approved:pmc-pmc3767642": 25,
+    "status_not_approved:pmc-pmc3767801": 35,
+    "status_not_approved:pmc-pmc3767815": 41,
+    "status_not_approved:pmc-pmc3769248": 41,
+    "status_not_approved:pmc-pmc3769310": 38,
+    "status_not_approved:pmc-pmc3769392": 39,
+    "status_not_approved:pmc-pmc3770547": 39,
+    "status_not_approved:pmc-pmc3770565": 37,
+    "status_not_approved:pmc-pmc3770595": 22,
+    "status_not_approved:pmc-pmc3770630": 44,
+    "status_not_approved:pmc-pmc3770649": 49,
+    "status_not_approved:pmc-pmc3770675": 29,
+    "status_not_approved:pmc-pmc3771022": 14,
+    "status_not_approved:pmc-pmc3771242": 15,
+    "status_not_approved:pmc-pmc3771406": 30,
+    "status_not_approved:pmc-pmc3771426": 19,
+    "status_not_approved:pmc-pmc3771427": 27,
+    "status_not_approved:pmc-pmc3771438": 12,
+    "status_not_approved:pmc-pmc3772036": 24,
+    "status_not_approved:pmc-pmc3772041": 57,
+    "status_not_approved:pmc-pmc3772071": 25,
+    "status_not_approved:pmc-pmc3772072": 25,
+    "status_not_approved:pmc-pmc3772341": 22,
+    "status_not_approved:pmc-pmc3772797": 32,
+    "status_not_approved:pmc-pmc3772808": 54,
+    "status_not_approved:pmc-pmc3772884": 68,
+    "status_not_approved:pmc-pmc3772945": 46,
+    "status_not_approved:pmc-pmc3773102": 37,
+    "status_not_approved:pmc-pmc3773394": 24,
+    "status_not_approved:pmc-pmc3773424": 10,
+    "status_not_approved:pmc-pmc3773436": 36,
+    "status_not_approved:pmc-pmc3774442": 31,
+    "status_not_approved:pmc-pmc3774447": 37,
+    "status_not_approved:pmc-pmc3774692": 30,
+    "status_not_approved:pmc-pmc3774741": 16,
+    "status_not_approved:pmc-pmc3775244": 40,
+    "status_not_approved:pmc-pmc3775245": 23,
+    "status_not_approved:pmc-pmc3775252": 26,
+    "status_not_approved:pmc-pmc3775527": 23,
+    "status_not_approved:pmc-pmc3775532": 21,
+    "status_not_approved:pmc-pmc3775746": 43,
+    "status_not_approved:pmc-pmc3775756": 34,
+    "status_not_approved:pmc-pmc3776045": 37,
+    "status_not_approved:pmc-pmc3776297": 8,
+    "status_not_approved:pmc-pmc3776553": 9,
+    "status_not_approved:pmc-pmc3776784": 37,
+    "status_not_approved:pmc-pmc3776793": 32,
+    "status_not_approved:pmc-pmc3776803": 41,
+    "status_not_approved:pmc-pmc3776805": 38,
+    "status_not_approved:pmc-pmc3776822": 32,
+    "status_not_approved:pmc-pmc3777888": 35,
+    "status_not_approved:pmc-pmc3777977": 31,
+    "status_not_approved:pmc-pmc3777998": 51,
+    "status_not_approved:pmc-pmc3778203": 3,
+    "status_not_approved:pmc-pmc3778846": 45,
+    "status_not_approved:pmc-pmc3779162": 45,
+    "status_not_approved:pmc-pmc3779173": 32,
+    "status_not_approved:pmc-pmc3780655": 20,
+    "status_not_approved:pmc-pmc3781039": 31,
+    "status_not_approved:pmc-pmc3781040": 57,
+    "status_not_approved:pmc-pmc3781078": 60,
+    "status_not_approved:pmc-pmc3781131": 30,
+    "status_not_approved:pmc-pmc3781261": 37,
+    "status_not_approved:pmc-pmc3781269": 19,
+    "status_not_approved:pmc-pmc3781271": 21,
+    "status_not_approved:pmc-pmc3782124": 15,
+    "status_not_approved:pmc-pmc3782514": 43,
+    "status_not_approved:pmc-pmc3782827": 28,
+    "status_not_approved:pmc-pmc3783237": 44,
+    "status_not_approved:pmc-pmc3783371": 53,
+    "status_not_approved:pmc-pmc3783431": 62,
+    "status_not_approved:pmc-pmc3783465": 27,
+    "status_not_approved:pmc-pmc3784398": 33,
+    "status_not_approved:pmc-pmc3784401": 45,
+    "status_not_approved:pmc-pmc3784402": 71,
+    "status_not_approved:pmc-pmc3784412": 48,
+    "status_not_approved:pmc-pmc3784558": 70,
+    "status_not_approved:pmc-pmc3784776": 4,
+    "status_not_approved:pmc-pmc3785031": 40,
+    "status_not_approved:pmc-pmc3785503": 22,
+    "status_not_approved:pmc-pmc3785685": 17,
+    "status_not_approved:pmc-pmc3785686": 11,
+    "status_not_approved:pmc-pmc3785906": 9,
+    "status_not_approved:pmc-pmc3786222": 74,
+    "status_not_approved:pmc-pmc3786606": 20,
+    "status_not_approved:pmc-pmc3786913": 37,
+    "status_not_approved:pmc-pmc3786968": 23,
+    "status_not_approved:pmc-pmc3787303": 49,
+    "status_not_approved:pmc-pmc3787430": 22,
+    "status_not_approved:pmc-pmc3787446": 38,
+    "status_not_approved:pmc-pmc3787589": 27,
+    "status_not_approved:pmc-pmc3787591": 28,
+    "status_not_approved:pmc-pmc3787945": 28,
+    "status_not_approved:pmc-pmc3788028": 63,
+    "status_not_approved:pmc-pmc3788101": 60,
+    "status_not_approved:pmc-pmc3788728": 38,
+    "status_not_approved:pmc-pmc3789660": 26,
+    "status_not_approved:pmc-pmc3789685": 65,
+    "status_not_approved:pmc-pmc3789690": 39,
+    "status_not_approved:pmc-pmc3789717": 63,
+    "status_not_approved:pmc-pmc3789743": 25,
+    "status_not_approved:pmc-pmc3789801": 28,
+    "status_not_approved:pmc-pmc3790072": 50,
+    "status_not_approved:pmc-pmc3790086": 4,
+    "status_not_approved:pmc-pmc3790658": 14,
+    "status_not_approved:pmc-pmc3790670": 27,
+    "status_not_approved:pmc-pmc3790690": 39,
+    "status_not_approved:pmc-pmc3790784": 25,
+    "status_not_approved:pmc-pmc3790826": 30,
+    "status_not_approved:pmc-pmc3790854": 36,
+    "status_not_approved:pmc-pmc3790907": 11,
+    "status_not_approved:pmc-pmc3790976": 11,
+    "status_not_approved:pmc-pmc3791012": 31,
+    "status_not_approved:pmc-pmc3791636": 25,
+    "status_not_approved:pmc-pmc3791690": 31,
+    "status_not_approved:pmc-pmc3791807": 16,
+    "status_not_approved:pmc-pmc3791813": 14,
+    "status_not_approved:pmc-pmc3791816": 27,
+    "status_not_approved:pmc-pmc3791822": 22,
+    "status_not_approved:pmc-pmc3792140": 33,
+    "status_not_approved:pmc-pmc3792545": 19,
+    "status_not_approved:pmc-pmc3792893": 29,
+    "status_not_approved:pmc-pmc3792961": 51,
+    "status_not_approved:pmc-pmc3793129": 29,
+    "status_not_approved:pmc-pmc3793214": 17,
+    "status_not_approved:pmc-pmc3793392": 15,
+    "status_not_approved:pmc-pmc3793998": 43,
+    "status_not_approved:pmc-pmc3794016": 51,
+    "status_not_approved:pmc-pmc3794021": 32,
+    "status_not_approved:pmc-pmc3794041": 39,
+    "status_not_approved:pmc-pmc3794702": 21,
+    "status_not_approved:pmc-pmc3794754": 25,
+    "status_not_approved:pmc-pmc3794804": 43,
+    "status_not_approved:pmc-pmc3794805": 24,
+    "status_not_approved:pmc-pmc3794836": 32,
+    "status_not_approved:pmc-pmc3794918": 29,
+    "status_not_approved:pmc-pmc3795035": 40,
+    "status_not_approved:pmc-pmc3795056": 55,
+    "status_not_approved:pmc-pmc3795066": 52,
+    "status_not_approved:pmc-pmc3795074": 60,
+    "status_not_approved:pmc-pmc3795213": 4,
+    "status_not_approved:pmc-pmc3795537": 7,
+    "status_not_approved:pmc-pmc3795622": 27,
+    "status_not_approved:pmc-pmc3795637": 42,
+    "status_not_approved:pmc-pmc3795732": 44,
+    "status_not_approved:pmc-pmc3795740": 24,
+    "status_not_approved:pmc-pmc3795880": 24,
+    "status_not_approved:pmc-pmc3796489": 50,
+    "status_not_approved:pmc-pmc3796496": 25,
+    "status_not_approved:pmc-pmc3796531": 40,
+    "status_not_approved:pmc-pmc3796552": 38,
+    "status_not_approved:pmc-pmc3796553": 51,
+    "status_not_approved:pmc-pmc3796555": 46,
+    "status_not_approved:pmc-pmc3796566": 43,
+    "status_not_approved:pmc-pmc3797049": 24,
+    "status_not_approved:pmc-pmc3797103": 34,
+    "status_not_approved:pmc-pmc3797105": 38,
+    "status_not_approved:pmc-pmc3797122": 31,
+    "status_not_approved:pmc-pmc3797482": 32,
+    "status_not_approved:pmc-pmc3797492": 32,
+    "status_not_approved:pmc-pmc3797504": 40,
+    "status_not_approved:pmc-pmc3797734": 45,
+    "status_not_approved:pmc-pmc3797736": 48,
+    "status_not_approved:pmc-pmc3797755": 35,
+    "status_not_approved:pmc-pmc3797763": 44,
+    "status_not_approved:pmc-pmc3797827": 67,
+    "status_not_approved:pmc-pmc3797912": 21,
+    "status_not_approved:pmc-pmc3797967": 6,
+    "status_not_approved:pmc-pmc3797975": 43,
+    "status_not_approved:pmc-pmc3798044": 27,
+    "status_not_approved:pmc-pmc3798118": 42,
+    "status_not_approved:pmc-pmc3798312": 33,
+    "status_not_approved:pmc-pmc3798605": 46,
+    "status_not_approved:pmc-pmc3798811": 31,
+    "status_not_approved:pmc-pmc3798874": 16,
+    "status_not_approved:pmc-pmc3798893": 23,
+    "status_not_approved:pmc-pmc3798894": 40,
+    "status_not_approved:pmc-pmc3799505": 32,
+    "status_not_approved:pmc-pmc3799523": 54,
+    "status_not_approved:pmc-pmc3799527": 30,
+    "status_not_approved:pmc-pmc3799618": 54,
+    "status_not_approved:pmc-pmc3799739": 53,
+    "status_not_approved:pmc-pmc3799751": 50,
+    "status_not_approved:pmc-pmc3799976": 31,
+    "status_not_approved:pmc-pmc3800809": 21,
+    "status_not_approved:pmc-pmc3801088": 44,
+    "status_not_approved:pmc-pmc3804238": 30,
+    "status_not_approved:pmc-pmc3804241": 58,
+    "status_not_approved:pmc-pmc3804295": 6,
+    "status_not_approved:pmc-pmc3804455": 28,
+    "status_not_approved:pmc-pmc3804491": 35,
+    "status_not_approved:pmc-pmc3804501": 42,
+    "status_not_approved:pmc-pmc3804526": 31,
+    "status_not_approved:pmc-pmc3805524": 39,
+    "status_not_approved:pmc-pmc3806163": 23,
+    "status_not_approved:pmc-pmc3806538": 34,
+    "status_not_approved:pmc-pmc3806735": 52,
+    "status_not_approved:pmc-pmc3806818": 20,
+    "status_not_approved:pmc-pmc3806890": 1,
+    "status_not_approved:pmc-pmc3807087": 49,
+    "status_not_approved:pmc-pmc3807726": 8,
+    "status_not_approved:pmc-pmc3808273": 31,
+    "status_not_approved:pmc-pmc3808287": 37,
+    "status_not_approved:pmc-pmc3808307": 40,
+    "status_not_approved:pmc-pmc3808308": 38,
+    "status_not_approved:pmc-pmc3808311": 44,
+    "status_not_approved:pmc-pmc3808315": 44,
+    "status_not_approved:pmc-pmc3808319": 47,
+    "status_not_approved:pmc-pmc3808320": 39,
+    "status_not_approved:pmc-pmc3808326": 69,
+    "status_not_approved:pmc-pmc3808330": 35,
+    "status_not_approved:pmc-pmc3808331": 35,
+    "status_not_approved:pmc-pmc3808565": 4,
+    "status_not_approved:pmc-pmc3808673": 11,
+    "status_not_approved:pmc-pmc3808719": 19,
+    "status_not_approved:pmc-pmc3809110": 24,
+    "status_not_approved:pmc-pmc3809112": 14,
+    "status_not_approved:pmc-pmc3809366": 17,
+    "status_not_approved:pmc-pmc3810056": 10,
+    "status_not_approved:pmc-pmc3810145": 44,
+    "status_not_approved:pmc-pmc3810191": 16,
+    "status_not_approved:pmc-pmc3810724": 24,
+    "status_not_approved:pmc-pmc3810757": 10,
+    "status_not_approved:pmc-pmc3810867": 32,
+    "status_not_approved:pmc-pmc3810876": 38,
+    "status_not_approved:pmc-pmc3810905": 3,
+    "status_not_approved:pmc-pmc3810917": 12,
+    "status_not_approved:pmc-pmc3810925": 36,
+    "status_not_approved:pmc-pmc3811982": 32,
+    "status_not_approved:pmc-pmc3811991": 12,
+    "status_not_approved:pmc-pmc3812012": 46,
+    "status_not_approved:pmc-pmc3812160": 55,
+    "status_not_approved:pmc-pmc3812227": 41,
+    "status_not_approved:pmc-pmc3812276": 50,
+    "status_not_approved:pmc-pmc3812590": 28,
+    "status_not_approved:pmc-pmc3812630": 42,
+    "status_not_approved:pmc-pmc3812647": 37,
+    "status_not_approved:pmc-pmc3812713": 47,
+    "status_not_approved:pmc-pmc3813029": 12,
+    "status_not_approved:pmc-pmc3813060": 27,
+    "status_not_approved:pmc-pmc3813106": 12,
+    "status_not_approved:pmc-pmc3813143": 30,
+    "status_not_approved:pmc-pmc3813182": 4,
+    "status_not_approved:pmc-pmc3813287": 28,
+    "status_not_approved:pmc-pmc3813360": 15,
+    "status_not_approved:pmc-pmc3813443": 26,
+    "status_not_approved:pmc-pmc3813512": 17,
+    "status_not_approved:pmc-pmc3813672": 42,
+    "status_not_approved:pmc-pmc3813714": 44,
+    "status_not_approved:pmc-pmc3813733": 19,
+    "status_not_approved:pmc-pmc3813893": 74,
+    "status_not_approved:pmc-pmc3813906": 29,
+    "status_not_approved:pmc-pmc3813988": 44,
+    "status_not_approved:pmc-pmc3814051": 17,
+    "status_not_approved:pmc-pmc3814071": 14,
+    "status_not_approved:pmc-pmc3814184": 38,
+    "status_not_approved:pmc-pmc3814290": 66,
+    "status_not_approved:pmc-pmc3814374": 44,
+    "status_not_approved:pmc-pmc3814790": 53,
+    "status_not_approved:pmc-pmc3814813": 64,
+    "status_not_approved:pmc-pmc3814916": 34,
+    "status_not_approved:pmc-pmc3815046": 51,
+    "status_not_approved:pmc-pmc3815057": 37,
+    "status_not_approved:pmc-pmc3815063": 57,
+    "status_not_approved:pmc-pmc3815200": 22,
+    "status_not_approved:pmc-pmc3815298": 17,
+    "status_not_approved:pmc-pmc3815305": 34,
+    "status_not_approved:pmc-pmc3815917": 18,
+    "status_not_approved:pmc-pmc3815938": 33,
+    "status_not_approved:pmc-pmc3816585": 34,
+    "status_not_approved:pmc-pmc3816612": 29,
+    "status_not_approved:pmc-pmc3817132": 55,
+    "status_not_approved:pmc-pmc3817171": 44,
+    "status_not_approved:pmc-pmc3817242": 32,
+    "status_not_approved:pmc-pmc3817243": 33,
+    "status_not_approved:pmc-pmc3817314": 30,
+    "status_not_approved:pmc-pmc3817361": 12,
+    "status_not_approved:pmc-pmc3817805": 40,
+    "status_not_approved:pmc-pmc3817843": 21,
+    "status_not_approved:pmc-pmc3817922": 53,
+    "status_not_approved:pmc-pmc3818228": 40,
+    "status_not_approved:pmc-pmc3818285": 40,
+    "status_not_approved:pmc-pmc3818351": 59,
+    "status_not_approved:pmc-pmc3818429": 24,
+    "status_not_approved:pmc-pmc3818573": 33,
+    "status_not_approved:pmc-pmc3819283": 25,
+    "status_not_approved:pmc-pmc3819290": 46,
+    "status_not_approved:pmc-pmc3819356": 31,
+    "status_not_approved:pmc-pmc3819370": 29,
+    "status_not_approved:pmc-pmc3819509": 40,
+    "status_not_approved:pmc-pmc3819662": 11,
+    "status_not_approved:pmc-pmc3819663": 39,
+    "status_not_approved:pmc-pmc3819742": 59,
+    "status_not_approved:pmc-pmc3820035": 39,
+    "status_not_approved:pmc-pmc3820047": 29,
+    "status_not_approved:pmc-pmc3820493": 45,
+    "status_not_approved:pmc-pmc3820574": 92,
+    "status_not_approved:pmc-pmc3820706": 36,
+    "status_not_approved:pmc-pmc3820773": 4,
+    "status_not_approved:pmc-pmc3820775": 4,
+    "status_not_approved:pmc-pmc3821306": 42,
+    "status_not_approved:pmc-pmc3821323": 74,
+    "status_not_approved:pmc-pmc3821611": 23,
+    "status_not_approved:pmc-pmc3821619": 50,
+    "status_not_approved:pmc-pmc3821634": 31,
+    "status_not_approved:pmc-pmc3821862": 38,
+    "status_not_approved:pmc-pmc3821926": 27,
+    "status_not_approved:pmc-pmc3822128": 15,
+    "status_not_approved:pmc-pmc3823308": 47,
+    "status_not_approved:pmc-pmc3823317": 46,
+    "status_not_approved:pmc-pmc3823334": 38,
+    "status_not_approved:pmc-pmc3823339": 36,
+    "status_not_approved:pmc-pmc3823342": 44,
+    "status_not_approved:pmc-pmc3823567": 24,
+    "status_not_approved:pmc-pmc3823575": 35,
+    "status_not_approved:pmc-pmc3823605": 37,
+    "status_not_approved:pmc-pmc3823650": 41,
+    "status_not_approved:pmc-pmc3823699": 28,
+    "status_not_approved:pmc-pmc3823802": 30,
+    "status_not_approved:pmc-pmc3823834": 34,
+    "status_not_approved:pmc-pmc3823866": 42,
+    "status_not_approved:pmc-pmc3823965": 26,
+    "status_not_approved:pmc-pmc3824061": 38,
+    "status_not_approved:pmc-pmc3824204": 36,
+    "status_not_approved:pmc-pmc3824206": 36,
+    "status_not_approved:pmc-pmc3824716": 23,
+    "status_not_approved:pmc-pmc3825057": 11,
+    "status_not_approved:pmc-pmc3825065": 26,
+    "status_not_approved:pmc-pmc3825084": 48,
+    "status_not_approved:pmc-pmc3825228": 17,
+    "status_not_approved:pmc-pmc3825826": 1,
+    "status_not_approved:pmc-pmc3825931": 9,
+    "status_not_approved:pmc-pmc3825972": 7,
+    "status_not_approved:pmc-pmc3826137": 43,
+    "status_not_approved:pmc-pmc3826533": 26,
+    "status_not_approved:pmc-pmc3827046": 45,
+    "status_not_approved:pmc-pmc3827086": 37,
+    "status_not_approved:pmc-pmc3827184": 31,
+    "status_not_approved:pmc-pmc3827265": 28,
+    "status_not_approved:pmc-pmc3827290": 21,
+    "status_not_approved:pmc-pmc3827303": 37,
+    "status_not_approved:pmc-pmc3827356": 97,
+    "status_not_approved:pmc-pmc3827546": 70,
+    "status_not_approved:pmc-pmc3827551": 12,
+    "status_not_approved:pmc-pmc3827920": 11,
+    "status_not_approved:pmc-pmc3827939": 51,
+    "status_not_approved:pmc-pmc3828156": 44,
+    "status_not_approved:pmc-pmc3828160": 37,
+    "status_not_approved:pmc-pmc3828316": 4,
+    "status_not_approved:pmc-pmc3828327": 16,
+    "status_not_approved:pmc-pmc3828371": 36,
+    "status_not_approved:pmc-pmc3828575": 29,
+    "status_not_approved:pmc-pmc3828578": 26,
+    "status_not_approved:pmc-pmc3828656": 26,
+    "status_not_approved:pmc-pmc3828665": 28,
+    "status_not_approved:pmc-pmc3828762": 48,
+    "status_not_approved:pmc-pmc3829564": 53,
+    "status_not_approved:pmc-pmc3829576": 21,
+    "status_not_approved:pmc-pmc3829657": 53,
+    "status_not_approved:pmc-pmc3829697": 35,
+    "status_not_approved:pmc-pmc3829703": 18,
+    "status_not_approved:pmc-pmc3829706": 36,
+    "status_not_approved:pmc-pmc3829848": 27,
+    "status_not_approved:pmc-pmc3829854": 37,
+    "status_not_approved:pmc-pmc3829880": 61,
+    "status_not_approved:pmc-pmc3829881": 42,
+    "status_not_approved:pmc-pmc3829965": 29,
+    "status_not_approved:pmc-pmc3829967": 19,
+    "status_not_approved:pmc-pmc3830475": 40,
+    "status_not_approved:pmc-pmc3830479": 43,
+    "status_not_approved:pmc-pmc3830482": 46,
+    "status_not_approved:pmc-pmc3830483": 35,
+    "status_not_approved:pmc-pmc3830488": 40,
+    "status_not_approved:pmc-pmc3830513": 46,
+    "status_not_approved:pmc-pmc3831303": 23,
+    "status_not_approved:pmc-pmc3831592": 33,
+    "status_not_approved:pmc-pmc3831634": 22,
+    "status_not_approved:pmc-pmc3831826": 51,
+    "status_not_approved:pmc-pmc3831869": 22,
+    "status_not_approved:pmc-pmc3832657": 30,
+    "status_not_approved:pmc-pmc3832681": 26,
+    "status_not_approved:pmc-pmc3833013": 17,
+    "status_not_approved:pmc-pmc3833321": 16,
+    "status_not_approved:pmc-pmc3833793": 28,
+    "status_not_approved:pmc-pmc3833927": 51,
+    "status_not_approved:pmc-pmc3833943": 33,
+    "status_not_approved:pmc-pmc3833947": 29,
+    "status_not_approved:pmc-pmc3834038": 41,
+    "status_not_approved:pmc-pmc3834285": 27,
+    "status_not_approved:pmc-pmc3834330": 30,
+    "status_not_approved:pmc-pmc3834477": 31,
+    "status_not_approved:pmc-pmc3834488": 42,
+    "status_not_approved:pmc-pmc3834489": 8,
+    "status_not_approved:pmc-pmc3834508": 31,
+    "status_not_approved:pmc-pmc3834885": 32,
+    "status_not_approved:pmc-pmc3834917": 50,
+    "status_not_approved:pmc-pmc3835031": 28,
+    "status_not_approved:pmc-pmc3835044": 22,
+    "status_not_approved:pmc-pmc3835049": 22,
+    "status_not_approved:pmc-pmc3835478": 13,
+    "status_not_approved:pmc-pmc3835622": 20,
+    "status_not_approved:pmc-pmc3835652": 18,
+    "status_not_approved:pmc-pmc3835786": 32,
+    "status_not_approved:pmc-pmc3835799": 32,
+    "status_not_approved:pmc-pmc3835850": 33,
+    "status_not_approved:pmc-pmc3835881": 26,
+    "status_not_approved:pmc-pmc3835893": 43,
+    "status_not_approved:pmc-pmc3836416": 29,
+    "status_not_approved:pmc-pmc3836420": 17,
+    "status_not_approved:pmc-pmc3836452": 18,
+    "status_not_approved:pmc-pmc3836458": 10,
+    "status_not_approved:pmc-pmc3836758": 42,
+    "status_not_approved:pmc-pmc3836760": 31,
+    "status_not_approved:pmc-pmc3836786": 42,
+    "status_not_approved:pmc-pmc3836849": 34,
+    "status_not_approved:pmc-pmc3836874": 26,
+    "status_not_approved:pmc-pmc3837170": 4,
+    "status_not_approved:pmc-pmc3837179": 4,
+    "status_not_approved:pmc-pmc3837642": 22,
+    "status_not_approved:pmc-pmc3837657": 9,
+    "status_not_approved:pmc-pmc3837675": 19,
+    "status_not_approved:pmc-pmc3838402": 23,
+    "status_not_approved:pmc-pmc3838624": 31,
+    "status_not_approved:pmc-pmc3839294": 39,
+    "status_not_approved:pmc-pmc3840007": 27,
+    "status_not_approved:pmc-pmc3840019": 43,
+    "status_not_approved:pmc-pmc3840256": 50,
+    "status_not_approved:pmc-pmc3840497": 28,
+    "status_not_approved:pmc-pmc3840565": 33,
+    "status_not_approved:pmc-pmc3840582": 53,
+    "status_not_approved:pmc-pmc3840595": 35,
+    "status_not_approved:pmc-pmc3840615": 26,
+    "status_not_approved:pmc-pmc3840621": 35,
+    "status_not_approved:pmc-pmc3840698": 33,
+    "status_not_approved:pmc-pmc3840735": 36,
+    "status_not_approved:pmc-pmc3840736": 63,
+    "status_not_approved:pmc-pmc3840856": 23,
+    "status_not_approved:pmc-pmc3840857": 8,
+    "status_not_approved:pmc-pmc3840865": 10,
+    "status_not_approved:pmc-pmc3840869": 11,
+    "status_not_approved:pmc-pmc3840871": 29,
+    "status_not_approved:pmc-pmc3841069": 21,
+    "status_not_approved:pmc-pmc3841915": 45,
+    "status_not_approved:pmc-pmc3842071": 18,
+    "status_not_approved:pmc-pmc3842250": 32,
+    "status_not_approved:pmc-pmc3842280": 36,
+    "status_not_approved:pmc-pmc3842282": 36,
+    "status_not_approved:pmc-pmc3842349": 40,
+    "status_not_approved:pmc-pmc3842383": 22,
+    "status_not_approved:pmc-pmc3842643": 11,
+    "status_not_approved:pmc-pmc3842825": 50,
+    "status_not_approved:pmc-pmc3843109": 28,
+    "status_not_approved:pmc-pmc3843224": 30,
+    "status_not_approved:pmc-pmc3843505": 32,
+    "status_not_approved:pmc-pmc3843709": 42,
+    "status_not_approved:pmc-pmc3843720": 40,
+    "status_not_approved:pmc-pmc3843731": 45,
+    "status_not_approved:pmc-pmc3843740": 29,
+    "status_not_approved:pmc-pmc3844219": 14,
+    "status_not_approved:pmc-pmc3844357": 34,
+    "status_not_approved:pmc-pmc3844358": 25,
+    "status_not_approved:pmc-pmc3844463": 35,
+    "status_not_approved:pmc-pmc3844514": 36,
+    "status_not_approved:pmc-pmc3844521": 36,
+    "status_not_approved:pmc-pmc3844859": 33,
+    "status_not_approved:pmc-pmc3845246": 18,
+    "status_not_approved:pmc-pmc3845510": 17,
+    "status_not_approved:pmc-pmc3845723": 17,
+    "status_not_approved:pmc-pmc3846216": 12,
+    "status_not_approved:pmc-pmc3846447": 44,
+    "status_not_approved:pmc-pmc3846481": 89,
+    "status_not_approved:pmc-pmc3846542": 31,
+    "status_not_approved:pmc-pmc3846554": 28,
+    "status_not_approved:pmc-pmc3846644": 35,
+    "status_not_approved:pmc-pmc3846680": 73,
+    "status_not_approved:pmc-pmc3846826": 32,
+    "status_not_approved:pmc-pmc3847120": 38,
+    "status_not_approved:pmc-pmc3847160": 36,
+    "status_not_approved:pmc-pmc3847450": 30,
+    "status_not_approved:pmc-pmc3847483": 50,
+    "status_not_approved:pmc-pmc3847494": 40,
+    "status_not_approved:pmc-pmc3847548": 14,
+    "status_not_approved:pmc-pmc3847620": 35,
+    "status_not_approved:pmc-pmc3847682": 31,
+    "status_not_approved:pmc-pmc3847719": 17,
+    "status_not_approved:pmc-pmc3847748": 23,
+    "status_not_approved:pmc-pmc3847752": 47,
+    "status_not_approved:pmc-pmc3847968": 24,
+    "status_not_approved:pmc-pmc3848262": 59,
+    "status_not_approved:pmc-pmc3848454": 23,
+    "status_not_approved:pmc-pmc3848472": 24,
+    "status_not_approved:pmc-pmc3848638": 40,
+    "status_not_approved:pmc-pmc3848686": 24,
+    "status_not_approved:pmc-pmc3848691": 29,
+    "status_not_approved:pmc-pmc3848692": 42,
+    "status_not_approved:pmc-pmc3848732": 37,
+    "status_not_approved:pmc-pmc3848748": 44,
+    "status_not_approved:pmc-pmc3848945": 21,
+    "status_not_approved:pmc-pmc3848980": 28,
+    "status_not_approved:pmc-pmc3849037": 29,
+    "status_not_approved:pmc-pmc3849040": 102,
+    "status_not_approved:pmc-pmc3849078": 35,
+    "status_not_approved:pmc-pmc3849089": 34,
+    "status_not_approved:pmc-pmc3849207": 27,
+    "status_not_approved:pmc-pmc3849249": 37,
+    "status_not_approved:pmc-pmc3849295": 27,
+    "status_not_approved:pmc-pmc3849359": 38,
+    "status_not_approved:pmc-pmc3849376": 23,
+    "status_not_approved:pmc-pmc3849492": 48,
+    "status_not_approved:pmc-pmc3849562": 33,
+    "status_not_approved:pmc-pmc3849603": 21,
+    "status_not_approved:pmc-pmc3849782": 22,
+    "status_not_approved:pmc-pmc3849798": 23,
+    "status_not_approved:pmc-pmc3849887": 34,
+    "status_not_approved:pmc-pmc3849955": 32,
+    "status_not_approved:pmc-pmc3849958": 39,
+    "status_not_approved:pmc-pmc3850513": 30,
+    "status_not_approved:pmc-pmc3850529": 30,
+    "status_not_approved:pmc-pmc3850535": 23,
+    "status_not_approved:pmc-pmc3850545": 33,
+    "status_not_approved:pmc-pmc3850689": 20,
+    "status_not_approved:pmc-pmc3850782": 24,
+    "status_not_approved:pmc-pmc3850935": 57,
+    "status_not_approved:pmc-pmc3851006": 28,
+    "status_not_approved:pmc-pmc3851161": 33,
+    "status_not_approved:pmc-pmc3851208": 9,
+    "status_not_approved:pmc-pmc3851253": 40,
+    "status_not_approved:pmc-pmc3851271": 37,
+    "status_not_approved:pmc-pmc3851275": 66,
+    "status_not_approved:pmc-pmc3851432": 38,
+    "status_not_approved:pmc-pmc3851437": 53,
+    "status_not_approved:pmc-pmc3851691": 34,
+    "status_not_approved:pmc-pmc3851823": 32,
+    "status_not_approved:pmc-pmc3851913": 25,
+    "status_not_approved:pmc-pmc3852028": 40,
+    "status_not_approved:pmc-pmc3852112": 26,
+    "status_not_approved:pmc-pmc3852227": 22,
+    "status_not_approved:pmc-pmc3852229": 32,
+    "status_not_approved:pmc-pmc3852238": 36,
+    "status_not_approved:pmc-pmc3852263": 66,
+    "status_not_approved:pmc-pmc3852272": 26,
+    "status_not_approved:pmc-pmc3852298": 58,
+    "status_not_approved:pmc-pmc3852305": 28,
+    "status_not_approved:pmc-pmc3852311": 28,
+    "status_not_approved:pmc-pmc3852365": 40,
+    "status_not_approved:pmc-pmc3852376": 66,
+    "status_not_approved:pmc-pmc3852473": 21,
+    "status_not_approved:pmc-pmc3852530": 40,
+    "status_not_approved:pmc-pmc3852544": 43,
+    "status_not_approved:pmc-pmc3852553": 39,
+    "status_not_approved:pmc-pmc3852700": 29,
+    "status_not_approved:pmc-pmc3852756": 24,
+    "status_not_approved:pmc-pmc3852768": 27,
+    "status_not_approved:pmc-pmc3852788": 56,
+    "status_not_approved:pmc-pmc3852838": 14,
+    "status_not_approved:pmc-pmc3852862": 42,
+    "status_not_approved:pmc-pmc3852942": 43,
+    "status_not_approved:pmc-pmc3853003": 37,
+    "status_not_approved:pmc-pmc3853031": 50,
+    "status_not_approved:pmc-pmc3853047": 4,
+    "status_not_approved:pmc-pmc3853048": 4,
+    "status_not_approved:pmc-pmc3853051": 4,
+    "status_not_approved:pmc-pmc3853056": 4,
+    "status_not_approved:pmc-pmc3853158": 8,
+    "status_not_approved:pmc-pmc3853194": 32,
+    "status_not_approved:pmc-pmc3853248": 23,
+    "status_not_approved:pmc-pmc3853322": 29,
+    "status_not_approved:pmc-pmc3853343": 44,
+    "status_not_approved:pmc-pmc3853562": 31,
+    "status_not_approved:pmc-pmc3853564": 44,
+    "status_not_approved:pmc-pmc3853753": 35,
+    "status_not_approved:pmc-pmc3854066": 45,
+    "status_not_approved:pmc-pmc3854107": 35,
+    "status_not_approved:pmc-pmc3854569": 40,
+    "status_not_approved:pmc-pmc3854573": 20,
+    "status_not_approved:pmc-pmc3854695": 73,
+    "status_not_approved:pmc-pmc3854800": 30,
+    "status_not_approved:pmc-pmc3854848": 34,
+    "status_not_approved:pmc-pmc3855332": 39,
+    "status_not_approved:pmc-pmc3855640": 23,
+    "status_not_approved:pmc-pmc3855750": 32,
+    "status_not_approved:pmc-pmc3855777": 56,
+    "status_not_approved:pmc-pmc3855978": 45,
+    "status_not_approved:pmc-pmc3855982": 33,
+    "status_not_approved:pmc-pmc3855984": 9,
+    "status_not_approved:pmc-pmc3856029": 22,
+    "status_not_approved:pmc-pmc3856036": 23,
+    "status_not_approved:pmc-pmc3856046": 23,
+    "status_not_approved:pmc-pmc3856076": 38,
+    "status_not_approved:pmc-pmc3856455": 33,
+    "status_not_approved:pmc-pmc3856742": 36,
+    "status_not_approved:pmc-pmc3856759": 2,
+    "status_not_approved:pmc-pmc3856857": 58,
+    "status_not_approved:pmc-pmc3857206": 47,
+    "status_not_approved:pmc-pmc3857283": 31,
+    "status_not_approved:pmc-pmc3857293": 52,
+    "status_not_approved:pmc-pmc3857554": 54,
+    "status_not_approved:pmc-pmc3857777": 11,
+    "status_not_approved:pmc-pmc3857812": 47,
+    "status_not_approved:pmc-pmc3857817": 24,
+    "status_not_approved:pmc-pmc3857821": 45,
+    "status_not_approved:pmc-pmc3857842": 34,
+    "status_not_approved:pmc-pmc3858592": 21,
+    "status_not_approved:pmc-pmc3858863": 25,
+    "status_not_approved:pmc-pmc3859589": 51,
+    "status_not_approved:pmc-pmc3859606": 21,
+    "status_not_approved:pmc-pmc3859672": 55,
+    "status_not_approved:pmc-pmc3860002": 35,
+    "status_not_approved:pmc-pmc3861047": 60,
+    "status_not_approved:pmc-pmc3861252": 47,
+    "status_not_approved:pmc-pmc3861439": 31,
+    "status_not_approved:pmc-pmc3861472": 74,
+    "status_not_approved:pmc-pmc3861505": 33,
+    "status_not_approved:pmc-pmc3862681": 33,
+    "status_not_approved:pmc-pmc3862908": 7,
+    "status_not_approved:pmc-pmc3863402": 25,
+    "status_not_approved:pmc-pmc3863505": 20,
+    "status_not_approved:pmc-pmc3863851": 31,
+    "status_not_approved:pmc-pmc3863877": 34,
+    "status_not_approved:pmc-pmc3864904": 27,
+    "status_not_approved:pmc-pmc3865094": 34,
+    "status_not_approved:pmc-pmc3865309": 20,
+    "status_not_approved:pmc-pmc3865944": 59,
+    "status_not_approved:pmc-pmc3866269": 58,
+    "status_not_approved:pmc-pmc3866401": 30,
+    "status_not_approved:pmc-pmc3866476": 23,
+    "status_not_approved:pmc-pmc3866497": 33,
+    "status_not_approved:pmc-pmc3866513": 24,
+    "status_not_approved:pmc-pmc3866546": 31,
+    "status_not_approved:pmc-pmc3866723": 12,
+    "status_not_approved:pmc-pmc3867309": 47,
+    "status_not_approved:pmc-pmc3867336": 62,
+    "status_not_approved:pmc-pmc3867367": 33,
+    "status_not_approved:pmc-pmc3867410": 19,
+    "status_not_approved:pmc-pmc3867500": 60,
+    "status_not_approved:pmc-pmc3867737": 27,
+    "status_not_approved:pmc-pmc3867738": 10,
+    "status_not_approved:pmc-pmc3867904": 41,
+    "status_not_approved:pmc-pmc3867911": 38,
+    "status_not_approved:pmc-pmc3868413": 27,
+    "status_not_approved:pmc-pmc3868553": 35,
+    "status_not_approved:pmc-pmc3868579": 37,
+    "status_not_approved:pmc-pmc3868660": 45,
+    "status_not_approved:pmc-pmc3869480": 49,
+    "status_not_approved:pmc-pmc3869664": 41,
+    "status_not_approved:pmc-pmc3869715": 33,
+    "status_not_approved:pmc-pmc3869716": 35,
+    "status_not_approved:pmc-pmc3869730": 25,
+    "status_not_approved:pmc-pmc3869732": 32,
+    "status_not_approved:pmc-pmc3869746": 23,
+    "status_not_approved:pmc-pmc3869819": 48,
+    "status_not_approved:pmc-pmc3869907": 37,
+    "status_not_approved:pmc-pmc3870096": 9,
+    "status_not_approved:pmc-pmc3870866": 28,
+    "status_not_approved:pmc-pmc3871081": 52,
+    "status_not_approved:pmc-pmc3871107": 23,
+    "status_not_approved:pmc-pmc3871126": 13,
+    "status_not_approved:pmc-pmc3871535": 52,
+    "status_not_approved:pmc-pmc3871650": 35,
+    "status_not_approved:pmc-pmc3871659": 41,
+    "status_not_approved:pmc-pmc3871663": 42,
+    "status_not_approved:pmc-pmc3871718": 32,
+    "status_not_approved:pmc-pmc3871764": 28,
+    "status_not_approved:pmc-pmc3871807": 42,
+    "status_not_approved:pmc-pmc3871814": 36,
+    "status_not_approved:pmc-pmc3871824": 52,
+    "status_not_approved:pmc-pmc3872047": 40,
+    "status_not_approved:pmc-pmc3872286": 48,
+    "status_not_approved:pmc-pmc3872737": 60,
+    "status_not_approved:pmc-pmc3872818": 29,
+    "status_not_approved:pmc-pmc3873077": 52,
+    "status_not_approved:pmc-pmc3873276": 62,
+    "status_not_approved:pmc-pmc3873396": 29,
+    "status_not_approved:pmc-pmc3873612": 4,
+    "status_not_approved:pmc-pmc3873688": 26,
+    "status_not_approved:pmc-pmc3873907": 35,
+    "status_not_approved:pmc-pmc3873917": 53,
+    "status_not_approved:pmc-pmc3873919": 44,
+    "status_not_approved:pmc-pmc3873955": 47,
+    "status_not_approved:pmc-pmc3874011": 32,
+    "status_not_approved:pmc-pmc3874107": 9,
+    "status_not_approved:pmc-pmc3874300": 48
+  },
+  "release_module_sha256": "45bd079d21341d74937dc0701c084cfd8e3ede1ba3a7f4b3e3f80dcd8627ab91",
+  "removed_vs_prior": 9928,
+  "retained_vs_prior": 0,
+  "rights_quarantined_objects": [
+    {
+      "object_id": "PMC3767616.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767624.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767635.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767642.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767669.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767681.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767759.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767801.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3767815.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3769248.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3769310.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3769392.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3769397.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3770547.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3770565.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3770595.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3770630.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3770646.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3770649.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3770675.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3771022.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3771221.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3771242.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3771406.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3771426.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3771427.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3771438.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772036.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772041.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772071.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772072.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772341.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772797.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772808.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772884.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3772945.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3773102.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3773394.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3773424.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3773436.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3774442.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3774447.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3774639.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3774692.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3774741.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775244.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775245.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775252.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775527.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775532.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775746.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775756.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3775801.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776045.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776297.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776298.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776553.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776772.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776784.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776793.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776803.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776805.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3776822.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3777888.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3777977.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3777998.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3778163.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3778203.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3778846.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3779096.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3779162.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3779173.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3779858.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3780655.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3781039.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3781040.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3781078.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3781131.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3781261.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3781269.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3781271.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3782124.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3782514.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3782757.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3782827.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3783189.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3783237.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3783371.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3783431.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3783440.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3783465.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3783474.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3784398.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3784401.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3784402.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3784412.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3784558.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3784776.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3785031.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3785503.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3785675.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3785685.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3785686.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3785906.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3786222.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3786606.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3786913.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3786934.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3786968.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3787011.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3787303.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3787430.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3787446.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3787589.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3787591.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3787945.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3788025.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3788028.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3788055.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3788101.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3788728.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789323.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789660.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789685.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789690.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789717.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789728.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789743.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3789801.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790072.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790086.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790534.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790556.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790658.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790670.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790690.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790784.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790786.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790826.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790849.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790854.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790869.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790907.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790976.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3790990.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3791012.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3791636.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3791690.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3791807.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3791813.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3791816.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3791822.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3792140.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3792160.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3792545.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3792893.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3792961.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3793129.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3793214.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3793392.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3793998.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794016.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794021.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794041.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794702.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794754.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794804.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794805.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794836.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3794918.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795035.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795056.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795066.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795074.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795213.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795266.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795537.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795622.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795637.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795732.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795740.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3795880.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796489.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796496.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796531.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796551.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796552.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796553.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796555.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3796566.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797043.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797049.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797103.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797105.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797122.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797482.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797492.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797504.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797734.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797736.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797755.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797763.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797827.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797912.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797915.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3797967.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3797975.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798044.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798118.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798267.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798312.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798605.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798811.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798862.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798874.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798893.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3798894.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3799505.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3799523.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3799527.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3799618.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3799739.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3799751.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3799976.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3800809.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3800984.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3801088.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804236.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804237.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804238.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804241.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804295.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804455.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804491.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804501.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3804526.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3805524.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3806163.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3806538.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3806735.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3806756.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3806818.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3806890.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3807087.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3807726.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808273.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808287.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808307.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808308.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808311.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808315.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808319.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808320.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808326.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808330.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808331.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808565.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3808673.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808706.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3808719.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3809110.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3809112.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3809366.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810037.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810056.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810145.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810191.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810724.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810757.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810867.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810876.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810905.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3810917.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3810925.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3811974.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3811982.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3811991.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812012.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812019.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812026.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812160.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812227.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812276.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812590.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812630.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812647.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812653.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3812713.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813019.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813029.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813060.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813078.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813106.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813143.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813157.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813182.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813227.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813287.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813290.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813360.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813443.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813512.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813672.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813714.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813733.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813893.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813906.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3813988.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814051.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814071.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814184.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814290.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814347.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814374.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814790.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814813.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3814916.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC3815046.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3815057.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3815063.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3815200.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3815298.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3815305.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3815917.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3815938.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3816045.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3816585.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3816612.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3816657.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817108.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817132.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817171.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817242.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817243.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817314.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817361.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3817586.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817805.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817843.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3817922.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3818228.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3818285.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3818351.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3818420.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3818429.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3818573.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819283.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819290.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819318.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819356.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819370.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819509.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819662.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819663.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3819742.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820035.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820047.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820441.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820493.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820574.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820706.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820755.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820773.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3820775.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3821306.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3821323.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3821358.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3821611.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3821619.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3821634.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3821862.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3821926.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3822128.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823068.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823308.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823317.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823334.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823339.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823342.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823567.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823575.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823605.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823650.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823699.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823802.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823834.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823866.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823947.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823965.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3823976.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3824061.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3824108.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3824204.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3824206.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3824716.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3825057.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3825065.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3825066.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3825084.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3825228.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3825826.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3825931.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3825972.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3826137.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3826533.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827046.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827086.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827174.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827184.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827265.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827290.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827303.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827346.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827356.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827546.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3827551.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3827920.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3827939.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828156.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828160.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828188.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828316.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828327.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828371.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828415.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3828575.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828578.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828656.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828665.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828762.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3828926.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829385.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829564.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829576.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829657.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829697.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829703.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829706.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829848.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829854.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829880.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829881.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829906.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829965.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3829967.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830475.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830477.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830479.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830482.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830483.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830488.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830491.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3830513.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3831303.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3831592.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3831634.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3831826.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3831869.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC3832375.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3832379.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3832445.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3832657.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3832681.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3833013.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3833321.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3833793.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3833815.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3833927.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3833943.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3833947.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834038.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834285.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834330.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834477.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834488.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834489.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834508.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834885.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3834917.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835031.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835038.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835044.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835046.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835049.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835478.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835622.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835652.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835786.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835799.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835850.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835881.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3835893.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836416.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836420.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836452.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836458.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836758.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836760.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836786.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836849.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3836874.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3837170.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3837175.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3837179.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3837642.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3837657.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3837675.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3838393.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3838402.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3838624.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3839294.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3839998.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840007.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840019.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840256.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840497.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840565.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840582.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840595.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840615.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840621.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840698.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840735.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840736.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840856.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840857.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840865.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840869.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3840871.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3841069.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3841915.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842071.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842250.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842280.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842282.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842349.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842383.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842643.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3842825.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3842831.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843109.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843224.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843505.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843593.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843709.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843720.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843731.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3843740.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3844219.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3844357.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3844358.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3844463.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC3844514.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3844521.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3844859.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3845246.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3845510.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3845723.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846216.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846447.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846481.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846542.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846554.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846644.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC3846680.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846826.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3846939.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847120.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847160.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847174.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847450.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847483.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847494.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847548.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847620.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847666.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847679.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847682.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847719.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847748.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847752.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3847968.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848262.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848454.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848472.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848638.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848686.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848691.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848692.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848732.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848748.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3848945.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848980.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3848997.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849037.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849040.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849078.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849089.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849207.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849249.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849270.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849295.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849359.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849376.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849492.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849562.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849603.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849782.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849798.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849887.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849955.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3849958.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3850513.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3850529.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3850535.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3850545.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3850671.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3850689.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3850782.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3850935.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851006.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851161.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851208.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851253.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851271.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851275.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851432.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851437.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851531.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851691.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851823.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3851913.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852017.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852028.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852030.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852112.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852227.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852229.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852238.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852263.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC3852272.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC3852278.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852298.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852305.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852311.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852365.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852376.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852387.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852473.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852530.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852544.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852553.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852609.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852631.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852700.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852756.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852768.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852788.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC3852838.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3852862.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3852942.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853003.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853006.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853031.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853047.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853048.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853051.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853056.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853066.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853158.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3853194.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853248.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853322.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853343.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853546.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853562.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853564.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853733.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3853753.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3854066.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3854107.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3854569.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3854573.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3854695.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3854800.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3854848.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855290.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855332.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855578.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855640.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855750.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855777.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855978.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855982.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3855984.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3856029.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3856036.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3856046.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3856076.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3856455.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3856742.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3856759.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3856857.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857206.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857283.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857293.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857554.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857777.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857812.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857817.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857821.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3857842.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3858374.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3858592.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3858863.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3859262.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3859589.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3859606.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3859672.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3859729.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3860002.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3861047.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3861252.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3861355.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3861439.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3861472.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3861505.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3862066.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3862681.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3862797.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3862908.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3863402.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3863505.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3863851.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3863877.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3864904.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3864995.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3865094.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3865309.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3865944.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866139.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866269.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866401.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866476.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866497.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866513.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866546.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866709.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866723.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3866880.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867309.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867336.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867367.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867410.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867500.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867737.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867738.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC3867904.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3867911.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3868413.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3868553.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3868579.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3868660.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3868918.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869480.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC3869664.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869715.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869716.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869730.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869732.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869746.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869819.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3869907.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3870096.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3870866.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871081.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871107.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871126.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871132.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871163.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871535.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871610.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871650.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871659.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871663.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871718.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871764.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871807.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871814.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871822.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3871824.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3872016.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3872028.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3872047.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3872286.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3872737.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3872818.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873077.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873276.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873396.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873612.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873688.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873907.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873909.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873917.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873919.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3873955.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3874011.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3874107.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    },
+    {
+      "object_id": "PMC3874300.1.xml",
+      "reason": "license URI unknown or mixed article/data versions"
+    }
+  ],
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Narrative research text only; no tables/media, unsafe application advice or teacher/training grant",
+  "status": "partial_ready",
+  "supersedes": [
+    "global-pmc-broad-20261024-09-index"
+  ],
+  "terms_evidence_sha256": "a4a42a4f398377d7e77f342f2d165293c036fcb9ba20aeaddb0f7bf13c4b85eb",
+  "train": 0
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": "article-license-execution-evidence-v1",
+  "at": "2026-10-26T12:20:28.030177+00:00",
+  "starting_commit": "efb3aa5",
+  "processes": [
+    {
+      "reference": "data/interim/article-license-20261026-01/_process.json",
+      "pid": 6534,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/release_licensed_articles.py",
+        "--base-run",
+        "global-pmc-broad-20261024-09-normalized",
+        "--output-id",
+        "global-pmc-broad-20261024-09-licensed-v2-index",
+        "--plan",
+        "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-09/pmc-fulltext.json",
+        "--source-ledger",
+        "data/manifests/global-pmc-broad-20261024-09/sources.normalization.json",
+        "--supersedes",
+        "global-pmc-broad-20261024-09-index",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/pmc-wave09-licensed-v2.json"
+      ]
+    },
+    {
+      "reference": "data/interim/article-license-20261026-01/_process-v2b.json",
+      "pid": 10192,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/release_licensed_articles.py",
+        "--base-run",
+        "global-pmc-broad-20261024-09-normalized",
+        "--output-id",
+        "global-pmc-broad-20261024-09-licensed-v2b-index",
+        "--plan",
+        "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-09/pmc-fulltext.json",
+        "--source-ledger",
+        "data/manifests/global-pmc-broad-20261024-09/sources.normalization.json",
+        "--supersedes",
+        "global-pmc-broad-20261024-09-index",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/pmc-wave09-licensed-v2.json"
+      ]
+    },
+    {
+      "reference": "data/interim/article-license-20261026-01/_process-v2c.json",
+      "pid": 13048,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/release_licensed_articles.py",
+        "--base-run",
+        "global-pmc-broad-20261024-09-normalized",
+        "--output-id",
+        "global-pmc-broad-20261024-09-licensed-v2c-index",
+        "--plan",
+        "data/interim/global-pmc-broad-supervisor-20261024-01/_configs-wave-09/pmc-fulltext.json",
+        "--source-ledger",
+        "data/manifests/global-pmc-broad-20261024-09/sources.normalization.json",
+        "--supersedes",
+        "global-pmc-broad-20261024-09-licensed-v2b-index",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/pmc-wave09-licensed-v2.json"
+      ]
+    }
+  ],
+  "first_interruption": {
+    "pid": 6534,
+    "reason": "Strengthen normalized-source SHA agreement before final publication; preserve partial artifacts; no permission/quality threshold relaxation",
+    "module_sha256": "ff217fd7c4a0e815112189f775e3bf422c8c7d9bbbd0344b9a83ad6311383ed1"
+  },
+  "initial_v2b_result": {
+    "consumption": "data/manifests/global-pmc-broad-20261024-09-licensed-v2b-index/consumption.json",
+    "notice": "Completed immutable predecessor; XML adjacent-node URI false rejections diagnosed after this completion; superseded in a fresh run."
+  },
+  "validation": {
+    "targeted_license_tests": 8,
+    "targeted_dashboard_tests": 5,
+    "full_regression_tests": 508,
+    "full_regression_result": "passed",
+    "log": "data/interim/article-license-20261026-01/_tests-final.log"
+  },
+  "privacy": {
+    "remote": "git@github.com:12334rrr/RAED-AgriTrust-SLM.git",
+    "raw_and_index_artifacts": "local ignored only",
+    "teacher_calls": 0,
+    "paid_calls": 0,
+    "training_runs": 0
+  },
+  "tool_limitations": [
+    "gh executable unavailable; no repository visibility mutation attempted; pre-existing configured private SSH remote retained."
+  ],
+  "local_evidence": [
+    {
+      "path": "data/interim/article-license-20261026-01/_initial-release-module.py",
+      "sha256": "ff217fd7c4a0e815112189f775e3bf422c8c7d9bbbd0344b9a83ad6311383ed1",
+      "bytes": 18768
+    },
+    {
+      "path": "data/interim/article-license-20261026-01/_v2b-release-module.py",
+      "sha256": "45bd079d21341d74937dc0701c084cfd8e3ede1ba3a7f4b3e3f80dcd8627ab91",
+      "bytes": 19344
+    },
+    {
+      "path": "data/interim/article-license-20261026-01/_audit_licensed_release.py",
+      "sha256": "d060868edf4ad81ecb4cb74c1b06c0ecb5d65b676531c165b420abbaeb59c3cb",
+      "bytes": 4183
+    },
+    {
+      "path": "data/interim/article-license-20261026-01/_reconcile_active_corpora.py",
+      "sha256": "fb89f1d7a9be85eec9fdd2e89a558e2dad14ce5564822f9d063da3a5fa1e0ae0",
+      "bytes": 2213
+    },
+    {
+      "path": "data/interim/article-license-20261026-01/_tests-final.log",
+      "sha256": "8c9036f0a9a8d4655b07688611b15d6277f41ecf89f436be370791fe5aa06e15",
+      "bytes": 80360
+    },
+    {
+      "path": "data/interim/article-license-20261026-01/_basis-diagnostic.json",
+      "sha256": "ac955506244a239ea3aba00e05ab1b63cb91593dc6157ee3729af124326778e7",
+      "bytes": 735
+    },
+    {
+      "path": "data/interim/article-license-20261026-01/_initial-interruption.json",
+      "sha256": "08301483a21b1482400c255738afe6e7423f8cccb34b930139f9c418250e19a1",
+      "bytes": 259
+    }
+  ],
+  "dashboard": {
+    "endpoint": "http://127.0.0.1:8767/api/acquisition",
+    "replacement_count": 1,
+    "predecessors_inactive": 2,
+    "pid": 16753,
+    "verification_sha256": "9114f0dd4427679721792233a0824b9441530b192c7e994b22bb0f4762ba5a8c"
+  },
+  "final_output": "global-pmc-broad-20261024-09-licensed-v2c-index",
+  "final_report": "docs/research/article-license-20261026-01/reference-audit.json"
+}
