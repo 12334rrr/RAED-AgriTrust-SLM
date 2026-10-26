@@ -1,0 +1,252 @@
+{
+  "at": "2026-10-26T10:17:35.031983+00:00",
+  "base_commit": "7a4336c",
+  "prior_turn_classification": "progress",
+  "goal_status": "active",
+  "whole_982_package_run": {
+    "records": 3831509,
+    "candidate_chunks": 1045022,
+    "stage_markers": {
+      "normalize_done": "true",
+      "dedup_done": "true",
+      "split_done": "true",
+      "chunk_done": "true"
+    }
+  },
+  "whole_run_completed": false,
+  "pilot": {
+    "at": "2026-10-26T09:47:13+00:00",
+    "base_run": "global-agris-calibration-20261026-01",
+    "config_sha256": "d791a6926ffc2e36107791f154af0e6eaacb2ed56d398f62a997d47d966e9edd",
+    "corpus_sha256": "773b11c8086bdf3fcefe57bbb045a3c6c3daf9b8f8ee28e8b3d92f0601093df1",
+    "cross_snapshot_metrics": {
+      "baseline_snapshots": 4,
+      "exact_duplicate_records": 0,
+      "exact_passage_hashes": 0,
+      "matched_records": 0,
+      "near_duplicate_recall": "not_measured",
+      "translation_recall": "not_measured"
+    },
+    "distillation_generated": 0,
+    "expert_calibration": "not_measured",
+    "formal_R1": 0,
+    "formal_R3": 0,
+    "formal_R4": 0,
+    "index_eligible_chunks": 14,
+    "index_quarantined_chunks": 109,
+    "indexed_id_coverage": 1.0,
+    "input_database_sha256": "2c1203094675c6e34a2404e70b4a141ebe89add83a79fb81eb7e84e4ec16fc3a",
+    "input_packages": 1,
+    "loader_smoke_hits": [
+      {
+        "chunk_id": "b2d7a10eb5573f36e30389666240ebcb217903580d1c8666ce20d90def679bce",
+        "score": 2.3873833754643994
+      },
+      {
+        "chunk_id": "3851f79b2b15cc0fc9445e97e818145d736eefd7741bce2e948e4fea18ecc5c3",
+        "score": 1.4711869126145931
+      },
+      {
+        "chunk_id": "dc4bc072cdce679e2fb985ff0b0f503b23d351aaa75f7f7f9d6d60692b638253",
+        "score": 1.284557136782653
+      },
+      {
+        "chunk_id": "024d87ab2c0825e8c28d8c4ecada9e676046aea9889b01f90344967baafb0227",
+        "score": 1.1191315165687783
+      },
+      {
+        "chunk_id": "f2070df75bc654baef763c465563657fcd59141a9807ac1aa9e88f6d992bdfa3",
+        "score": 1.0357651884988417
+      }
+    ],
+    "near_duplicate_recall": "not_measured",
+    "output_id": "global-agris-calibration-20261026-index",
+    "quarantine_reason_counts": {
+      "pesticide_or_application_context_not_approved": 16,
+      "substantive_supported_abstract_not_demonstrated": 109
+    },
+    "record_states": {
+      "content_candidate": 50,
+      "metadata_only": 6,
+      "needs_review": 13,
+      "rejected_content": 120
+    },
+    "schema_version": "agris-metadata-index-release-v1",
+    "scope": "Versioned AGRIS descriptive metadata only; not publication full text or operational pesticide advice",
+    "status": "partial_ready",
+    "train": 0
+  },
+  "pilot_independent_audit": {
+    "status": "passed",
+    "raw_xml_chunks_checked": 14,
+    "raw_packages": 1,
+    "actual_sqlite_index_ids": 14,
+    "scope": "Every accepted pilot chunk re-sliced from raw XML title/description using separate ET traversal; no agricultural factual or expert calibration",
+    "formal_R1": 0
+  },
+  "index_maintenance": {
+    "at": "2026-10-26T09:37:07.557708+00:00",
+    "operation": "CREATE INDEX IF NOT EXISTS split_group_id ON split_groups(group_id)",
+    "seconds": 0.0005489579998538829,
+    "after_query_plan": [
+      [
+        5,
+        0,
+        54,
+        "SEARCH split_groups USING INDEX split_group_id (group_id=?)"
+      ]
+    ],
+    "unchanged_processing_binding_and_stage_markers": {
+      "binding": "\"f225b746e3794e772f7ff4cf98a68371bfeff09073bb05868bf37269f2650810\"",
+      "dedup_done": "true",
+      "normalize_done": "true"
+    },
+    "content_rows_changed": false,
+    "core_code_changed": false
+  },
+  "processes": [
+    {
+      "process_ref": "data/interim/agris-release-20261026-01/_process.json",
+      "pid": 47361,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/normalize_agris_snapshot.py",
+        "--plan",
+        "configs/acquisition/global-20261024/agris.json",
+        "--header-audit",
+        "data/interim/global-normalization-20261025-01/_agris-header-audit.json",
+        "--run-id",
+        "global-agris-normalized-20261025-01"
+      ],
+      "log": "data/interim/agris-release-20261026-01/_agris-normalize-resume.log",
+      "confirmed_live": true
+    },
+    {
+      "process_ref": "data/interim/agris-release-20261026-01/_full-release-process.json",
+      "pid": 64071,
+      "previous_pid": 53687,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/release_agris_metadata.py",
+        "--base-run",
+        "global-agris-normalized-20261025-01",
+        "--output-id",
+        "global-agris-full-metadata-20261026-index",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/agris-full-metadata-release-v2.json",
+        "--wait-hours",
+        "24"
+      ],
+      "confirmed_live": true
+    },
+    {
+      "process_ref": "data/interim/agris-release-20261026-01/_current-process.json",
+      "pid": 62849,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/agris-release-20261026-01/_prepare_current.py"
+      ],
+      "confirmed_live": true
+    },
+    {
+      "process_ref": "data/interim/agris-release-20261026-01/_transport-process.json",
+      "pid": 54725,
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/run_acquisition_waves.py",
+        "--plans",
+        "configs/acquisition/global-expansion-20261024/agris-transport-recovery-20261026.json",
+        "--run-id",
+        "global-agris-transport-recovery-20261026-01-supervisor",
+        "--max-hours",
+        "24"
+      ],
+      "confirmed_live": false
+    }
+  ],
+  "global-agris-transport-recovery-20261026-01": {
+    "object_states": {
+      "downloaded_verified": 25
+    },
+    "verified_bytes": 202764236,
+    "requests": 29
+  },
+  "global-agris-current-union-20261026-01": {
+    "object_states": {
+      "downloaded_verified": 172
+    },
+    "verified_bytes": 1130658056,
+    "requests": 0
+  },
+  "current_scope": {
+    "at": "2026-10-26T10:14:05+00:00",
+    "excluded_scope": [
+      "linked full publication text",
+      "media",
+      "third-party records with incompatible rights",
+      "unsupported languages or quality"
+    ],
+    "formal_R1": 0,
+    "formal_R3": 0,
+    "formal_R4": 0,
+    "header_audit_ref": "data/interim/agris-release-20261026-01/_current-header-audit.json",
+    "header_audit_sha256": "47b1c0e3bb119557dec54173eee673a4cca1242fdbfb1d212594cdd3e9ffe9fc",
+    "header_files": 172,
+    "index_release_created": false,
+    "matching_ccby4_headers": 172,
+    "note": "172 verified current provider versions, distinct from hash-mismatching migration versions; source-level metadata scope only, no record release yet.",
+    "record_level_checks_completed": 0,
+    "schema_version": "agris-metadata-scope-evidence-v1",
+    "scope": [
+      "XML dataset dc:title and dc:description metadata only"
+    ],
+    "status": "source_scope_evidence_collected_not_released"
+  },
+  "full_release_status": {
+    "at": "2026-10-26T10:17:13+00:00",
+    "base_run": "global-agris-normalized-20261025-01",
+    "status": "waiting_for_completed_normalization"
+  },
+  "current_normalization_status": {
+    "at": "2026-10-26T10:17:05+00:00",
+    "prior_run": "global-agris-normalized-20261025-01",
+    "status": "waiting_for_prior_frozen_snapshot"
+  },
+  "local_evidence": [
+    {
+      "path": "data/interim/agris-release-20261026-01/_prepare_current.py",
+      "sha256": "b46ffdfea78f2d7ddd8da025ecf828c15f2cd3d2e24583a0e6c2a83e5f831695"
+    },
+    {
+      "path": "data/interim/agris-release-20261026-01/_audit_pilot.py",
+      "sha256": "e2c9993761a417adf56bc2614b09bdbb42392e0b1ca341ddb0c906ee0a5f0689"
+    },
+    {
+      "path": "data/interim/agris-release-20261026-01/_pilot-module-v1.py",
+      "sha256": "3d566bcc1e2e038e9cce0599b2c3983b23e852d470bfbe09fa89049929b33b11"
+    },
+    {
+      "path": "data/interim/agris-release-20261026-01/_all-tests-final.log",
+      "sha256": "538d80984526da79944e033ededa3971b501ec7fd1648ae460aab618e98d02ba"
+    },
+    {
+      "path": "data/interim/agris-release-20261026-01/_target-tests-final.log",
+      "sha256": "9105adf5dd2ed893644119f4fabbefbf8167f2b34ffee47f2cf6824ebcb36699"
+    }
+  ],
+  "dashboard": {
+    "http": 200,
+    "registered_runs": 29
+  },
+  "unit_tests": {
+    "count": 494,
+    "passed": true
+  },
+  "teacher_calls": 0,
+  "paid_calls": 0,
+  "processing_core_changed": false
+}

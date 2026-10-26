@@ -1,0 +1,18 @@
+{
+  "schema_version": "agris-metadata-index-release-v1",
+  "scope_evidence": "data/manifests/global-agris-metadata-scope-20261025-01/evidence.json",
+  "source_ledger": "data/manifests/global-agris-normalized-20261025-01/sources.normalization.json",
+  "reviewed_at": "2026-10-26",
+  "valid_until": "2027-01-26",
+  "reserve_bytes": 107374182400,
+  "index_shards": 16,
+  "rules": {
+    "compatible_record_licenses": ["CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"],
+    "minimum_english_abstract_chars": 200,
+    "minimum_english_words": 30,
+    "minimum_english_function_words": 4,
+    "minimum_chinese_characters": 60,
+    "minimum_chunk_abstract_overlap_chars": 100,
+    "additional_high_risk_pattern": "\\b(?:pesticides?|herbicides?|insecticides?|fungicides?|acaricides?|nematicides?|imidacloprid|glyphosate|chlorpyrifos|abamectin|carbendazim|spraying|sprayed|LD50)\\b"
+  }
+}

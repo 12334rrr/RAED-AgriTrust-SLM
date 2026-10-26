@@ -97,6 +97,26 @@
     {
       "name": "AGRIS已验证982文件全量规范化 · 进行中",
       "status_ref": "data/interim/global-agris-normalized-20261025-01/_status.json"
+    },
+    {
+      "name": "AGRIS整包校准摘要 · 14自动索引片段 · 非正式R1",
+      "status_ref": "data/manifests/global-agris-calibration-20261026-index/consumption.json"
+    },
+    {
+      "name": "AGRIS982包摘要自动发布 · 完成规范化后消费",
+      "status_ref": "data/interim/global-agris-full-metadata-20261026-index/_status.json"
+    },
+    {
+      "name": "AGRIS当前版本25项传输失败恢复 · 旧失败保留",
+      "status_ref": "data/interim/global-agris-transport-recovery-20261026-01/_status.json"
+    },
+    {
+      "name": "AGRIS172份当前版本完整规范化 · 等待前序冻结",
+      "status_ref": "data/interim/global-agris-current-normalized-20261026-01/_status.json"
+    },
+    {
+      "name": "AGRIS当前版本摘要发布 · 逐记录规则",
+      "status_ref": "data/interim/global-agris-current-metadata-20261026-index/_status.json"
     }
   ]
 }

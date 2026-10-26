@@ -1,0 +1,927 @@
+{
+  "at": "2026-10-26T10:14:05+00:00",
+  "excluded_scope": [
+    "linked full publication text",
+    "media",
+    "third-party records with incompatible rights",
+    "unsupported languages or quality"
+  ],
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "header_audit_ref": "data/interim/agris-release-20261026-01/_current-header-audit.json",
+  "header_audit_sha256": "47b1c0e3bb119557dec54173eee673a4cca1242fdbfb1d212594cdd3e9ffe9fc",
+  "header_files": 172,
+  "index_release_created": false,
+  "matching_ccby4_headers": 172,
+  "note": "172 verified current provider versions, distinct from hash-mismatching migration versions; source-level metadata scope only, no record release yet.",
+  "record_level_checks_completed": 0,
+  "schema_version": "agris-metadata-scope-evidence-v1",
+  "scope": [
+    "XML dataset dc:title and dc:description metadata only"
+  ],
+  "source_bindings": [
+    {
+      "bytes": 915191,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.AL4.xml",
+      "sha256": "ab69ace5f4406a6e16de0b170281ba45c631ab1fdbf2b3094cbb813fa05d74e1"
+    },
+    {
+      "bytes": 174580,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.AL9.xml",
+      "sha256": "d9a17a2b99d880354dd2341c290314f0a12f8310e281e42be45184d44c2e1435"
+    },
+    {
+      "bytes": 4549,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.AO0.xml",
+      "sha256": "b6952f025a9ec79ee5ce50230e925af027f6cdf08f956cfc911ec6e5147706cd"
+    },
+    {
+      "bytes": 440869,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.AR1.xml",
+      "sha256": "a008424bba5a830ef244ba3b8e8136833fca1a88ad1af10b2eb09cb623e24347"
+    },
+    {
+      "bytes": 54497628,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.AR3.xml",
+      "sha256": "ee256cbeb02d4c84030e74761ca69349ed601e497e6da1eefde02e0a78157e59"
+    },
+    {
+      "bytes": 3536132,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ARE.xml",
+      "sha256": "2a32e4b50cf0ea320e0f250765cb0152e7d8b4764644e9f2d0d0b0e293f731dd"
+    },
+    {
+      "bytes": 3288681,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.AU7.xml",
+      "sha256": "b4d84f845e23cf6c0ee0be1f4f4d32cfa0d28859c6c5f85cb41cdbc0cc14a8e8"
+    },
+    {
+      "bytes": 1802557,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.AU8.xml",
+      "sha256": "7c51833462cdfa4b8ee1552d83e455adf1e6069059b2c861b87d111f70da6303"
+    },
+    {
+      "bytes": 61603901,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.B15.xml",
+      "sha256": "8d5e85e72b38d523afb3028895fafb82975ddd2fc9619d6d9cd5852a989034cf"
+    },
+    {
+      "bytes": 6401854,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.B18.xml",
+      "sha256": "8b7b9d658084b83e5a4f896b8a54a45ed03555094a6dc1e6cde8df68eb0f84b5"
+    },
+    {
+      "bytes": 6841743,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BD0.xml",
+      "sha256": "6a1c812e741730bdfc8a234fa6742076c73b5fe520c64dd43a12b907e89a9b7e"
+    },
+    {
+      "bytes": 1432868,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BDG.xml",
+      "sha256": "42596a92a5372c439fbc070e105a2156498230674e9c53396543aabf158716e8"
+    },
+    {
+      "bytes": 184880,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BDK.xml",
+      "sha256": "ec69e8b9a2a156aeba6e078ebca333f8d2ec16ab317056a4a8968cddb799062f"
+    },
+    {
+      "bytes": 13150131,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BDS.xml",
+      "sha256": "7a48d6c748eeca6c926494127936b2afbd2abaf54e208e253c88c71f24cf245c"
+    },
+    {
+      "bytes": 933115,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BG6.xml",
+      "sha256": "e525af2b1c6f6ba004d8109a76ce9d5ac489a46b7e2f911880610918973ce4fb"
+    },
+    {
+      "bytes": 472842,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BH0.xml",
+      "sha256": "d4695918f594e911c5a71b2d43b173f8e67431c1bcc1c066f317858135e20704"
+    },
+    {
+      "bytes": 518496,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BH1.xml",
+      "sha256": "b065f070a19d28467a5e6718202b3de332c048a169b1c2d8cf6a547d88e7faad"
+    },
+    {
+      "bytes": 23724182,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BL2.xml",
+      "sha256": "62c5b9c7d503a6df5e853b74ac65d86a93e05a0834d8c20154f688c4bf3fa15f"
+    },
+    {
+      "bytes": 3160100,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BRE.xml",
+      "sha256": "bdf74ced26766bfc86f790ebabf153fc4e44a207560320cfa3e6faf9ee36341f"
+    },
+    {
+      "bytes": 10014454,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BRY.xml",
+      "sha256": "b9a2e2ecdd6019ab342c05f07302ebb5fffe700340b25156dd7e06abad8c680e"
+    },
+    {
+      "bytes": 6756363,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BRZ.xml",
+      "sha256": "6bdfe2a5f268bc960d16829b8eb622567e20f39d881851d251c4517d35edd4cc"
+    },
+    {
+      "bytes": 1210470,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.BTM.xml",
+      "sha256": "1e85f165cfded86575a03d1f31d8764f31720566230c3e0ecc1ca730c8e67ac5"
+    },
+    {
+      "bytes": 248860,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.C30.xml",
+      "sha256": "9d06f8076a15a71b24a0012c0356a4e2cbf1bbf2ab5e869e24793ae63a85e8bf"
+    },
+    {
+      "bytes": 25258279,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CA9.xml",
+      "sha256": "70f93b1841fd923f0a4f05d59ce702a04c6b560ef58b1773b4245442816f5480"
+    },
+    {
+      "bytes": 2886860,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CAA.xml",
+      "sha256": "b4c349394ce4484b276842d663b11ee45711400574cf0b285862fe2a78222bc8"
+    },
+    {
+      "bytes": 3067894,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CAD.xml",
+      "sha256": "59e57a073c3c38fe1f9f24849a906953ac3a85be76af8fe66c597dfddfa3d9c1"
+    },
+    {
+      "bytes": 1226112,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CAE.xml",
+      "sha256": "7edd8ce05ded8e3af79d403f3702a703dcbc352a6d477d099a80e7e8752d21ad"
+    },
+    {
+      "bytes": 601802,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CLD.xml",
+      "sha256": "6de8890f064f1ffc71fced54e8d666e5ea3572a79c9ccf98a0fc8c09206fc650"
+    },
+    {
+      "bytes": 9097507,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CN1.xml",
+      "sha256": "ebed4b5e25f679d1f8e3443811858510ef47d0606a3fda57c9061f3f2a890e3e"
+    },
+    {
+      "bytes": 1838315,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.COB.xml",
+      "sha256": "db87790034a606565e581f9b52965ba251572c0b7794a74cb8bbe3354084f354"
+    },
+    {
+      "bytes": 759824,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.COD.xml",
+      "sha256": "4945e9577b31052d90fafdef08a63eecee692a5264f43534a7625ea1c36d504b"
+    },
+    {
+      "bytes": 4178473,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.COE.xml",
+      "sha256": "f61ddd138bf354590656693a9b462c2a46913980c99d8ff2ecddaad27b48505d"
+    },
+    {
+      "bytes": 7631885,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.COT.xml",
+      "sha256": "9e475fe1c2d5f6e56c46788cb089f03859433ab85b7566776d22ccedce2e7a62"
+    },
+    {
+      "bytes": 799837,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.COZ.xml",
+      "sha256": "f88fa5ff222409380fed3321288bd43d39481d4c3a79d34b7e07e32e78de6a8b"
+    },
+    {
+      "bytes": 13804137,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CR1.xml",
+      "sha256": "56dfd0b15e50378197342a8384aaeb2773ac8ddbf9242c010c85d1a07439665b"
+    },
+    {
+      "bytes": 4376938,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CUZ.xml",
+      "sha256": "1acb7c92f0f5afaff2e2e07141ecfa8b27266f77cfbb2f15d0cecf6396949bf8"
+    },
+    {
+      "bytes": 11330518,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CW1.xml",
+      "sha256": "0c6c16446ff036b1a713d0f483577264317ac91e67ecd1c53b370cbeb29c9423"
+    },
+    {
+      "bytes": 183273,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CW9.xml",
+      "sha256": "5c50c72d86f6558f4b3f3552d33c5156858e2cc9be276e729573f339a44fafaa"
+    },
+    {
+      "bytes": 88798,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CX5.xml",
+      "sha256": "7df36a4d3c845cfaef1a154136a458d257f333ab1b15e195e52f1903dc14aa24"
+    },
+    {
+      "bytes": 2086944,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.CZ3.xml",
+      "sha256": "ff0576fb4ac4970767f41c51da57ed1e01a2da7c0d91dcf5019d83cdaf7a86e8"
+    },
+    {
+      "bytes": 39481519,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.DE5.xml",
+      "sha256": "f2c6c1e126a9f0ea7f0136fa3e21fdf63550069fe600ff88bc56042bf23fbf27"
+    },
+    {
+      "bytes": 119625,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.DG9.xml",
+      "sha256": "d8fe2b4111ba01df0609de1d5c290e0809f2dc5b899d8c3ff1e681fc1312ef6c"
+    },
+    {
+      "bytes": 10445826,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.DGB.xml",
+      "sha256": "ec3ed6587b967919eef603e1d7f5893af67c6f3c6ab7b2523d150a89fdb93ae6"
+    },
+    {
+      "bytes": 116964536,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.DGD.xml",
+      "sha256": "8c5b8a0d901fab565ddc10210967e5975d77d829f16b1e0c834a104fceee3bec"
+    },
+    {
+      "bytes": 392751,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.DGS.xml",
+      "sha256": "e35e2d1e74c3595b7bcd91949a1892488364edc7c25e9b921a77646ef0d87a78"
+    },
+    {
+      "bytes": 25952801,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.DGZ.xml",
+      "sha256": "407f1eae0aad6e048c5400e2df586893acb6bfb847c7886012d089303ac82c81"
+    },
+    {
+      "bytes": 1113322,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.E40.xml",
+      "sha256": "b1822ad09493970b3bd17c59ab739beb8f192f6e91740613998c8a7e5beb393f"
+    },
+    {
+      "bytes": 1205030,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.E49.xml",
+      "sha256": "0c3c54964c35adaf1ddde0d378ce7f5709af974341ccf9790601150f487e0981"
+    },
+    {
+      "bytes": 36074140,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.E51.xml",
+      "sha256": "7ac6e89d63abb22b4ba6bee81ecedaafec25a7a14be1ad61e81fa8b14f631ee3"
+    },
+    {
+      "bytes": 3187801,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.E58.xml",
+      "sha256": "6523a210c47332939c0c4a0cd288712f11663388fb208ff338084942adb3c6f0"
+    },
+    {
+      "bytes": 6082478,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.E62.xml",
+      "sha256": "5d1fd0e1d3a60e08d264fc7f0d34f908dd75e7bd8f70ea9ece1bc090e2e25eba"
+    },
+    {
+      "bytes": 320825,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.E70.xml",
+      "sha256": "1c811f22cf77aeacc4b2752adde92c2eaff7b485d0d6d896dfedf7170d6d6ee7"
+    },
+    {
+      "bytes": 7188315,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ECB.xml",
+      "sha256": "79de044ff07fd4275523a134d21875fb73deb18b7b1a2f2314859546c7079358"
+    },
+    {
+      "bytes": 13111093,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ECC.xml",
+      "sha256": "6ea99f2a4bfa09f624f82f614ad151b1ee2f634804b8380ce347509b4a6f2b9d"
+    },
+    {
+      "bytes": 315429,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ECN.xml",
+      "sha256": "da8d0286688082afa1ec4b90a20b1f7bf650c58e0138568daf0e3a68344f9f92"
+    },
+    {
+      "bytes": 568249,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ECT.xml",
+      "sha256": "52b8d832b683d9d273345edd7982bfbc8290d66aa3bac7e09d965eeea3573430"
+    },
+    {
+      "bytes": 2158178,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ECY.xml",
+      "sha256": "7e7d6b3316dd255ae1d6abeeb21e34861bfbc6011c3b6bfa79e2bba176320153"
+    },
+    {
+      "bytes": 247682,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.EG2.xml",
+      "sha256": "fb61ee15187d130009f039042a401627af4b6eb3d094718d2b5d14a608c0d0c6"
+    },
+    {
+      "bytes": 277546,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ETG.xml",
+      "sha256": "a819b57c5d1ed28413e8a1961eb5f4a64c8fb5ebbba7435a7895fbf78bf569a1"
+    },
+    {
+      "bytes": 1417791,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.FI2.xml",
+      "sha256": "161e92bbb5891bab97f952b14d3d72fc79c259a2b1384fd4fb41a92aa9f97c41"
+    },
+    {
+      "bytes": 13734910,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.FI5.xml",
+      "sha256": "a181074491f3d29ccfc0f3a2d262300f6ebfe81957a1e4796b8ee286e84309db"
+    },
+    {
+      "bytes": 4740071,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.FI6.xml",
+      "sha256": "57556d7b18242f430a0ac1d8e2d86838e7b7859c25d4d88c58604228bd52ca4a"
+    },
+    {
+      "bytes": 12995004,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.FI8.xml",
+      "sha256": "c2b3fb2fa2708721dc8256ed268c21ca3c148e7913c85da37c1b43b66246c929"
+    },
+    {
+      "bytes": 407588,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.GBG.xml",
+      "sha256": "12ed959c4d376f2f9d4aca63a6948c313dde659bdb6f76c4ff1dd2a760192e85"
+    },
+    {
+      "bytes": 381884,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.GBM.xml",
+      "sha256": "adff58bbcde750896aa6f190e05f6aa406bc644299982299ecc9442a1fb9ed36"
+    },
+    {
+      "bytes": 138757,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.GBP.xml",
+      "sha256": "d1e98146e842747d81cc6a75dd80ce007595a88c4cc5bc9043ce7035016e9e9a"
+    },
+    {
+      "bytes": 111453,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.GEE.xml",
+      "sha256": "ce390f9325601e0ab583199c5dd451ea3a4f48d40c8e76d8dbc1d34f2fa20e6e"
+    },
+    {
+      "bytes": 53942,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.HN3.xml",
+      "sha256": "6dcca57031c8a36b340e1594406c68f167a22de562571cae0c127eb77345cbc4"
+    },
+    {
+      "bytes": 1011980,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.HU3.xml",
+      "sha256": "02bfae1616e740a79e0fb6b8a76d1fa1e393187ad4cf40aee2cc3ed4488fe19c"
+    },
+    {
+      "bytes": 46981,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IA5.xml",
+      "sha256": "6824d72743490c21753b192daaa17d2c712256d359fffa007fe004963921e7f0"
+    },
+    {
+      "bytes": 1198900,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ID4.xml",
+      "sha256": "2879fea6778add88d49e8d61ad34a911182f631032ed2c54199a400e34287711"
+    },
+    {
+      "bytes": 2781434,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IDA.xml",
+      "sha256": "239fbd4a1e3e0064d3006f83041350318230a2f8952bd1b7d67a9b30aa3f1986"
+    },
+    {
+      "bytes": 4587928,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IDE.xml",
+      "sha256": "f7cd3ad5bacf2dfeac3bc14d0c520329b888c05729ec29da77438da29d6ee960"
+    },
+    {
+      "bytes": 91104,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IDR.xml",
+      "sha256": "e24a3be8efe3c81fc17f0e2058841dda5642924b889997467499c223821bb190"
+    },
+    {
+      "bytes": 1167200,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IDW.xml",
+      "sha256": "e89380c25eb22fd441b711e0f781f47f4c79d5b57cc732d18656d8fc7434b435"
+    },
+    {
+      "bytes": 104905,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IFA.xml",
+      "sha256": "482c139aace9b83928134edfe8c5034c9b4df26338eece331c96d09b4c009dc7"
+    },
+    {
+      "bytes": 140149,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IFQ.xml",
+      "sha256": "46dd1b85331197fd8bc26dc53c45650b20b45f84aec7c4e95b1456b3eb817d7f"
+    },
+    {
+      "bytes": 54689,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IMP.xml",
+      "sha256": "e5c1ec10707494d0313d8ccd6bd0bea6ffd0811930b9ebfcdd3a00f4b52ad803"
+    },
+    {
+      "bytes": 870034,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IQ9.xml",
+      "sha256": "7e9b82e46690f821f077c271574b7a3db105ea3a622b5c2b1d95cb9216cc8752"
+    },
+    {
+      "bytes": 2112912,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IR2.xml",
+      "sha256": "8e8066dcb5f6295f09f56d0f7241ef7e5a3e58d8ce1939ea5d3a11ac6069c6fb"
+    },
+    {
+      "bytes": 566826,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IR5.xml",
+      "sha256": "3c8f09ef3eae3af12dce3e64c4d3c62704345b4bab423a2f57c2e4942d02760e"
+    },
+    {
+      "bytes": 5190816,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.IR7.xml",
+      "sha256": "dbf30170a7d92aa4aad9d2f9546f880b5d3f9f846d50887a76c10eb7f8301a35"
+    },
+    {
+      "bytes": 514082,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ISQ.xml",
+      "sha256": "a888ece95921b5b999e4439ad2922da040d55f598a53e78e24001fd5a825dd89"
+    },
+    {
+      "bytes": 996685,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.KEK.xml",
+      "sha256": "eb868d7476ded407e4a45edc6bf6444f290aacc210ba69a82375f853ab11ab0a"
+    },
+    {
+      "bytes": 254919,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.KH1.xml",
+      "sha256": "fe752dac4bfd376750c70b27ddf04e979f5cd905be55b0bbe323b55e06c59543"
+    },
+    {
+      "bytes": 147514,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.LT8.xml",
+      "sha256": "8b08a07841ae2d6e7cb5372329be2452be1623e1d31dbe40dd322504f6da0686"
+    },
+    {
+      "bytes": 1725222,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.MK1.xml",
+      "sha256": "0381c3f91bd750229181389539e18346e5df5f491ecc8695e2f6460ee04f04ec"
+    },
+    {
+      "bytes": 1153192,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.MN2.xml",
+      "sha256": "66028667599b7e5392c933ded6ed575d69963a20176734a8540817a6287c3e92"
+    },
+    {
+      "bytes": 11811,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.MW7.xml",
+      "sha256": "087458212184aa00e7844b721d55028dce36fafa644bc7b2ecd25e04a1cd3b66"
+    },
+    {
+      "bytes": 6853133,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.MWA.xml",
+      "sha256": "ca3e1cd5d9c58e2f04e0136b77323366717863206db6c6975c40a46387644f6e"
+    },
+    {
+      "bytes": 8022177,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.MWF.xml",
+      "sha256": "ca936ce67a6e6d8f90113d8be88e00e9283edbcb14ed734816e06949aef5ed97"
+    },
+    {
+      "bytes": 3163721,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.MXQ.xml",
+      "sha256": "372a11581fcc6d2fd152b9942229aad1e44139d4b8e51bba30e876b48168d406"
+    },
+    {
+      "bytes": 3183416,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.MXR.xml",
+      "sha256": "c30a5e7e9d8a5060d79da91dcb23fbe20036b9085b626791ac95acb529c64fdf"
+    },
+    {
+      "bytes": 4326564,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NGH.xml",
+      "sha256": "fce4c5bd038a0bbd7f0c06ce94e3f2a0671082689b61eaa72b35480df3c30e18"
+    },
+    {
+      "bytes": 823721,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NGS.xml",
+      "sha256": "3db8585173e23e54f70f755cf4fe21f5956061fdedc223965aabccaf4c6d4da9"
+    },
+    {
+      "bytes": 209256,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NGY.xml",
+      "sha256": "110029642383da52887758bcb396bca88889274d7ea369bfafbd4b0b262ddb94"
+    },
+    {
+      "bytes": 22918229,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NO3.xml",
+      "sha256": "3f264b3ff049ecbb6d2ec6210f707f51865811e5f068515d256772492f2a2031"
+    },
+    {
+      "bytes": 31292,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NO4.xml",
+      "sha256": "7fcc6161ea397de6ccaa84ac56447e93b7e2d44fd60935699140f2708d994a49"
+    },
+    {
+      "bytes": 2730078,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NO8.xml",
+      "sha256": "7a0ae9aef38be89a6faa93948ee5aeab951e979e5bedbba8b39fdf103e4de6b5"
+    },
+    {
+      "bytes": 17629922,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NOE.xml",
+      "sha256": "532e4f703a183bc377c2e626c1523d5f8654bd238c785ad011f576f245c661ea"
+    },
+    {
+      "bytes": 1898584,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NOK.xml",
+      "sha256": "b876c96543f8f1704c8a723aac3c79e03ae3be2ad521c75ce7763b470dec09c0"
+    },
+    {
+      "bytes": 4713169,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NON.xml",
+      "sha256": "630f97675fa13f5f39155ee5b5c4721d931e8ce0a21e450c25cf5f9b614723de"
+    },
+    {
+      "bytes": 2491508,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NOO.xml",
+      "sha256": "63d7689e1eaac0b72a62f5b7ad55d864971182988df5785f5707c9033a4c1915"
+    },
+    {
+      "bytes": 848800,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NP4.xml",
+      "sha256": "2d662a48ecae0e1704d28ad8563b9e70798fc4d5e87576cd5adcc7f252a704e1"
+    },
+    {
+      "bytes": 732809,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NP5.xml",
+      "sha256": "07e6ee7117e20c36e8ac26152124c07b027227891e3bb86a530d2701f4e11bd9"
+    },
+    {
+      "bytes": 18576,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NP7.xml",
+      "sha256": "e172ade39eea663034cbb7a2d06b1f485a370597104af61415f24e69a9b45fde"
+    },
+    {
+      "bytes": 76311,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NP9.xml",
+      "sha256": "a6eb21b6d582c19c8e5c6cddf596c3db1066b3f7c7e8c7882826c91fbcf4c714"
+    },
+    {
+      "bytes": 118874,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NPD.xml",
+      "sha256": "6151f25df8ed115c36a86fff55487c128fac6300bdb946b7d25e06b45019352c"
+    },
+    {
+      "bytes": 19001,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NPI.xml",
+      "sha256": "be00022fdde53b6e4d493e8af0c1d7ec2f84cc95d57ff6471a0e731c065ccf68"
+    },
+    {
+      "bytes": 167105,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NPM.xml",
+      "sha256": "2b160ac65a1aaf5b2dbe515a199eaf98934e13736d64c98d499163137942efda"
+    },
+    {
+      "bytes": 858453,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NZ6.xml",
+      "sha256": "8973d1bd68f61e200badd0dddbcfe230db136782e4cb86a4a4868e20d80c1b8f"
+    },
+    {
+      "bytes": 758540,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.NZ7.xml",
+      "sha256": "d02330188045c46f992f09b9710f47d91304685bf2098d44ba975e3082764e81"
+    },
+    {
+      "bytes": 3271522,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PAA.xml",
+      "sha256": "ace88974e3c09f587a467dc0bd46ba23e80367958bc29742c1909c0d67c518d8"
+    },
+    {
+      "bytes": 26086729,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PE0.xml",
+      "sha256": "7fdc81f690b433484517d72bb842f11dff58542a1d115a7eee7fcf30e154524b"
+    },
+    {
+      "bytes": 3857660,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PE4.xml",
+      "sha256": "af2acc7201ce705919290d3535a1a27ab023e12738a2ca1dc96effb528f63a7e"
+    },
+    {
+      "bytes": 17364,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PEM.xml",
+      "sha256": "dbdb460c1e4b0253416493559cb138ad2735d337a4741cb5000e49e183a92636"
+    },
+    {
+      "bytes": 36175,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PEO.xml",
+      "sha256": "6c9539e31ab0327f65dcde7cbc113af2300512e9c5d875b9f4e5d443e46572f5"
+    },
+    {
+      "bytes": 148097,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PEQ.xml",
+      "sha256": "8f36e0354a0c62e10a1781f1d0e646e0f6c5c90cb0db43bd6e38b6528ad922d7"
+    },
+    {
+      "bytes": 1150659,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PLD.xml",
+      "sha256": "248d605aaf1c6962808d6857604acfe56f543d2269bfec53809522d189ba7bbe"
+    },
+    {
+      "bytes": 2851751,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PLH.xml",
+      "sha256": "89233e07d9dc8669dbb2b2a0c060345ddda017b5a38dcc9529f18fe464abb7c1"
+    },
+    {
+      "bytes": 3780997,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PLT.xml",
+      "sha256": "5e2c5d91d3967e0dea23f8ca0f6b8c2c47503340ffc1009682bd093d8f216d09"
+    },
+    {
+      "bytes": 328291,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PT1.xml",
+      "sha256": "7070529e5503e830bf1505aaeae09acab330dfda1aa89d83becf4b89d95da606"
+    },
+    {
+      "bytes": 21139,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PT5.xml",
+      "sha256": "87dcd7b8bcdd7ecad2617df317e4d8b8cb7d02f58dad9420cb8f4fd4f3012067"
+    },
+    {
+      "bytes": 7425,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PTF.xml",
+      "sha256": "28d91e9923a8d74ed54b5784ce9b736a6b688c6c266ac0315ebbb6d1745734f5"
+    },
+    {
+      "bytes": 6226934,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PTG.xml",
+      "sha256": "78cb13846cc88b250ce66182f97d6554d738a9b262c8f36f036271a533ad688b"
+    },
+    {
+      "bytes": 7938843,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PTH.xml",
+      "sha256": "8b0de21eb4a57632bae4f65dd89442690dcd2852d84d82ab8ef214020961a827"
+    },
+    {
+      "bytes": 4081940,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PTK.xml",
+      "sha256": "09d82889283c9e1c10dc7d999926bd48915f4f0a63a34ee98f220088db9be945"
+    },
+    {
+      "bytes": 859845,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PW5.xml",
+      "sha256": "d5b93b0a85e5669523ae8d1e2e0010b187e59817fc566a625b3737c81f500e7d"
+    },
+    {
+      "bytes": 680010,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.PW9.xml",
+      "sha256": "078d73f3d61bfdef4766ccccba10b9718758c128be45fb52f9bcd634e9961e43"
+    },
+    {
+      "bytes": 13690887,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R17.xml",
+      "sha256": "08abf405d8e2a9b9edc83af5ee0b90c783acf60a2ab0903e2792a4a8d5cd2ae9"
+    },
+    {
+      "bytes": 10979315,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R23.xml",
+      "sha256": "603cf09af5cbcd6a359b2c37bf3d69fe79e9569a62dfe3519737b663bed1f1b3"
+    },
+    {
+      "bytes": 10121126,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R28.xml",
+      "sha256": "8339378a968d49595d7654659af1011aa36cf6d93d435d42fb96a66a2b781fab"
+    },
+    {
+      "bytes": 10890939,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R32.xml",
+      "sha256": "e3780ee0190d9ed36c810cc2cb74d2b7867291c8fdb0b944856f0f032d91bb72"
+    },
+    {
+      "bytes": 4112362,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R37.xml",
+      "sha256": "39e8b765b2d0990eb7788bc256164750bab948e18e44ded1fcb38ba4a96377ce"
+    },
+    {
+      "bytes": 6889750,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R55.xml",
+      "sha256": "60888292dba919dbed1e91cdecef29b68d0d78cedb97be7d9ffde557a83579c5"
+    },
+    {
+      "bytes": 153865,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R56.xml",
+      "sha256": "99c14dda8f6f62402085fdbdeff796e7a8855aa840882e6719a6a8115212213a"
+    },
+    {
+      "bytes": 6473326,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R57.xml",
+      "sha256": "b5bdff2f9a4ef13583ccc60d403d2d65a0d9d9d5c92cf0031909891f09c53a7a"
+    },
+    {
+      "bytes": 5923062,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R59.xml",
+      "sha256": "9ec25beac22276dc6290a918298364b8f8b11a9baaf2b350be0cafd0a33e2707"
+    },
+    {
+      "bytes": 3337764,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.R60.xml",
+      "sha256": "5d66eb13865cb72fdc806a79a279aa86edefb3a13ca72a64c157bab5a82f8f4c"
+    },
+    {
+      "bytes": 780846,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.RO2.xml",
+      "sha256": "c5e1a665ecfda3491535c2336e5496f0e72f30281625bd33f70938d06ed2eb44"
+    },
+    {
+      "bytes": 83986661,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.RS0.xml",
+      "sha256": "c8592a1d74f4c63a31641932a4173db608ea617c978fe0f834616ceff9f50287"
+    },
+    {
+      "bytes": 3206890,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.RU9.xml",
+      "sha256": "b8e5f4b28894bb4618c9e524d82a8aaa2bd8eab227b48f165342ac135d13c9f6"
+    },
+    {
+      "bytes": 2526047,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.RUX.xml",
+      "sha256": "b2fbcc0a5165c91fc533f86d3801cc8c578261b78671bf9177d1932271eab1fe"
+    },
+    {
+      "bytes": 3282084,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.RUY.xml",
+      "sha256": "bc8d8057ed3ce7d38e4e1e86bcc23bb0243330bb792023d4316770286d863bf4"
+    },
+    {
+      "bytes": 513372,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.RW1.xml",
+      "sha256": "47f5395c30ff63c5ed207efafe1566b10dc89476c17d730fd186b883496bf81f"
+    },
+    {
+      "bytes": 105507,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.SE5.xml",
+      "sha256": "3d96032b4edfeb48412975a13610695f462b6865b0d23a5b9b13f7a6f74f5a70"
+    },
+    {
+      "bytes": 2531726,
+      "path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.SEA.xml",
+      "sha256": "4b29bab26b7522835a8f0b4cc89cc9ea91de13fe366089755d8461b382d5f339"
+    },
+    {
+      "bytes": 1086474,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SEJ.xml",
+      "sha256": "b75e42f7d97d606ec665b24e4b03d321e9c57b695cc40b3144ca1c90af5264a5"
+    },
+    {
+      "bytes": 1953511,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SK2.xml",
+      "sha256": "afe3cac3a60d3c1a1f7a331c75e4f4c4945547bc9108c3dcc0b216309ab316ef"
+    },
+    {
+      "bytes": 4873,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SN3.xml",
+      "sha256": "ad917ef53b287d30a8ee61e6ab43573f52a01be4b64b5f69c96253bab8419169"
+    },
+    {
+      "bytes": 102106,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SV2.xml",
+      "sha256": "8b6376fc3edd926bfaef8fb668453497ae93630f52a8a67d3087a836e8e8a8e5"
+    },
+    {
+      "bytes": 400690,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TH4.xml",
+      "sha256": "daf4cddf2f371536ef82b9738d73f901c4c7b91b382c8fa0d20e83fbbbead564"
+    },
+    {
+      "bytes": 297112,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TH7.xml",
+      "sha256": "80e8d4ceb082224eefa9bcce643d9d5997f54e15ca61c8e87a54bf798cf8a8e0"
+    },
+    {
+      "bytes": 71969,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TN4.xml",
+      "sha256": "8500d32b8d6de58a45e9f4d5bbf717e45f081d8df72e5db700d62cadad769624"
+    },
+    {
+      "bytes": 926357,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TR2.xml",
+      "sha256": "e2a44f59fae7b2cb8a52bc84e4f90956ca251b043a07c05e295654929f6309db"
+    },
+    {
+      "bytes": 9543,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TR9.xml",
+      "sha256": "dfba0c37be658d048d46d5d72f3ba405219134fee2cad577d85fd7b3c671c9d9"
+    },
+    {
+      "bytes": 4287314,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TRQ.xml",
+      "sha256": "d7d1b0199c80d822d3159afb3497054b9ebb516984fb550897a1b3f99d14f77e"
+    },
+    {
+      "bytes": 296193,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TRV.xml",
+      "sha256": "b0c8c06ed600a0f0d9fa2ebf8a39740bb5d56e24861ff2b75a96bf62c0d32fdc"
+    },
+    {
+      "bytes": 3207627,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UB2.xml",
+      "sha256": "be53f1cab2c898da1e84e8d122cd73105e706b8c0fa93dfb4969c21398080957"
+    },
+    {
+      "bytes": 2393840,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UB5.xml",
+      "sha256": "a8b60d0b94c08f1891ed946709d7fc1063dd0cb31c1965a40863edb9f0a414b8"
+    },
+    {
+      "bytes": 8644313,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UG7.xml",
+      "sha256": "b012b694f4e653008ac2c087fac55ba5857a1d0e893ff64c78d9077dfd9a747e"
+    },
+    {
+      "bytes": 42280,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UG9.xml",
+      "sha256": "5e46c02c9607b1f2d0074b2d26f530be32c223e87d6689ca561da683e929c834"
+    },
+    {
+      "bytes": 622159,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UK2.xml",
+      "sha256": "61f04e002c5234079681fe1d8e02e52d44d76c4decb6b980030224e91cd3b981"
+    },
+    {
+      "bytes": 149482068,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.US4.xml",
+      "sha256": "5aecd99f25632b6c2da00ef6757906fb3db02d9cf9912e723d12df0838c4a951"
+    },
+    {
+      "bytes": 3186745,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.US7.xml",
+      "sha256": "3bfca0ff6eac2f41eadd9cfb6aa4dc76a74b13003d299c083c878dd0e7f33837"
+    },
+    {
+      "bytes": 15806634,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UY2.xml",
+      "sha256": "c60f4dcc7efc54506dc2fce85ebc332a6393395eafb953cd313a2596ce70f175"
+    },
+    {
+      "bytes": 108552,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.VE1.xml",
+      "sha256": "5903977311c5f37136816983c308098f2bb61e42356d7f3d452f71943d15566b"
+    },
+    {
+      "bytes": 4296517,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.VE5.xml",
+      "sha256": "dd37446091294753c31d3dc0a3c22795abefb9b4c89e5b975e09dcbb99629716"
+    },
+    {
+      "bytes": 867908,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZAD.xml",
+      "sha256": "769f114f5ca11132c7c267efd96c057fb5ef76b901cafb88328327c229dba5f6"
+    },
+    {
+      "bytes": 1369584,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZAK.xml",
+      "sha256": "58dab73b1214495cb5584a2d44c930226a391e24cdb4add0b9c292bb83edaf76"
+    },
+    {
+      "bytes": 1010346,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZAR.xml",
+      "sha256": "c3dda31d2a7bb06e2fc17b16c5d507065ab5aa95ed08a5991f5441e561512e84"
+    },
+    {
+      "bytes": 2289521,
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZM1.xml",
+      "sha256": "bfbafd1b504ea07bd66045e73ef159a5fa1465850cb2b67a2b5b5f16904b850c"
+    }
+  ],
+  "source_evidence": [
+    {
+      "bytes": 32863,
+      "final_url": "https://www.fao.org/agris/agris-ods",
+      "headers": {
+        "ETag": null,
+        "Last-Modified": null,
+        "Retry-After": null
+      },
+      "id": "agris_ods_page",
+      "sha256": "fd2998b66517f87ea1505f51d608c651ad6afa11499473cb2a8d339b86fd3c3a",
+      "status": 200,
+      "url": "https://www.fao.org/agris/agris-ods"
+    },
+    {
+      "bytes": 29820,
+      "final_url": "https://aims.fao.org/index.php/news/fao-releases-agris-open-data-set-enhance-global-access-agricultural-knowledge",
+      "headers": {
+        "ETag": null,
+        "Last-Modified": "Sat, 24 Oct 2026 16:43:32 GMT",
+        "Retry-After": null
+      },
+      "id": "agris_ccby4_announcement",
+      "sha256": "0574bdb4dbd02ddae78186001f7ab9ee0df1f78d7fcd623b7dd6066a34ed342c",
+      "status": 200,
+      "url": "https://aims.fao.org/index.php/news/fao-releases-agris-open-data-set-enhance-global-access-agricultural-knowledge"
+    },
+    {
+      "bytes": 2555593,
+      "final_url": "https://agris.fao.org/ods/AGRIS.ODS.xml",
+      "headers": {
+        "ETag": null,
+        "Last-Modified": null,
+        "Retry-After": null
+      },
+      "id": "agris_catalog",
+      "sha256": "58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "status": 200,
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.xml"
+    }
+  ],
+  "status": "source_scope_evidence_collected_not_released"
+}

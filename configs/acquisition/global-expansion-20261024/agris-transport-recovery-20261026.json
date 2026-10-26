@@ -1,0 +1,885 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "global-agris-transport-recovery-20261026-01",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "source_id": "fao-agris-current-ods",
+      "official_entry_url": "https://www.fao.org/agris/agris-ods",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "review_method": "official_source_checked",
+      "human_review_performed": false,
+      "scope": "172 current official provider distributions, separate from 172 failed old migration-hash objects. Current catalog declares CC BY4 metadata only, linked full text not included.",
+      "expected_objects": 25
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "AGRIS.ODS.SEJ.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.SEJ.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SEJ.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "d6e9b1f80c13e5abf4aa527ee9f309e835eb15927fdcd1ab571815cc8818cd80",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.SEJ.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.SK2.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.SK2.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SK2.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "844ff741d83f9a052251e17ed95730c25b56257e3c37e2d263a63edf78616109",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.SK2.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.SN3.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.SN3.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SN3.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "fd166d3bf2ed4cbe69c443dc5118c5b02ac9cac2ba04e830598451b355008ce6",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.SN3.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.SV2.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.SV2.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.SV2.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "2449abd5a80997515d78294fd826728e1b2765314b0a711dd1107ccc63065345",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.SV2.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.TH4.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.TH4.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TH4.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "5fa44711eaeb5bb8ac43be594451c2853d475c96f96ec03d4b1538686e1c32e6",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.TH4.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.TH7.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.TH7.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TH7.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "3fe8c460169d210662b0dfa210e6f9402b8d7d92e5a5bfc6dbca70e313fe6426",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.TH7.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.TN4.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.TN4.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TN4.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "da152c29ec238e388db929b8c101f297413ed6cd94817da9aaed2ecc7d83d753",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.TN4.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.TR2.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.TR2.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TR2.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "cc6dbee21f8664587f0772b8de78a5ba06b60c074a69c3cae70ea4f71d048902",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.TR2.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.TR9.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.TR9.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TR9.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "51af0d7ebff499cc3e3a1a2f0a8fe63c4fa327079e5d2f15b10bf4c21f3a23ea",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.TR9.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.TRQ.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.TRQ.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TRQ.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "f1b666be58c70df6ba85e142073ff3839ff0de832a86596d585b976c342c4717",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.TRQ.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.TRV.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.TRV.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TRV.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "a5b7ffa6b6bbd95734df2e84388bfe6bad2cbe56076358a6d4094fb3e98fb099",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.TRV.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.UB2.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.UB2.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UB2.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "0537880f75a6c315dddbbafef56ef66e8c2acc383eed78b70f8f358f209b2e63",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.UB2.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.UB5.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.UB5.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UB5.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "5732634ce07dba6aadd26addd11479d12664542c7332649940d5f37ce7f677df",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.UB5.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.UG7.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.UG7.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UG7.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 17288626,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "e848803723db0baf321f7f5238feb1381c29f576a688ca4fc1c646b785742c4b",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.UG7.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.UG9.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.UG9.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UG9.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "e270e73a7784e1f25686d06d85e874f95b21c479aaa0e829ba7c6638b6037c1c",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.UG9.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.UK2.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.UK2.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UK2.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "f47f89f78d43f037e4f5526e8a3bbc1d67c49df11ad11ef8f1892b286810a55c",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.UK2.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.US4.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.US4.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.US4.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 298964136,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "58b8c6831cf1ee6ffc9f5f3e463d1c34a1bb724eb81bfa728bcae12e7f24388d",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.US4.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.US7.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.US7.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.US7.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "3dd464f1761fbdc325beafd98acc6b6b737d76c55775bf959f7ee1fca9d5342c",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.US7.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.UY2.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.UY2.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.UY2.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 31708662,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "ee28f6528fc6314c33f8fd2d39c7a0b31bdc2a87725c0255cb8d131d49ccb475",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.UY2.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.VE1.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.VE1.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.VE1.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "812913a1bebf1805ab81d3555bb2f1d6654ed733fce13d6300c7ad86000f203e",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.VE1.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.VE5.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.VE5.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.VE5.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "42e48b1cb38e39102414ea334be5c83fcfa4bd4e338edf58392237dd135b6a95",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.VE5.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.ZAD.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.ZAD.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZAD.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "20c6973ded9c0ad0ae4080e3b0c4c45beb83ddfc47f76af8135a62128e6e6fcf",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ZAD.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.ZAK.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.ZAK.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZAK.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "970aabdd4c6ad298e8ebbab88c303cb96663289f4d4bb2ce4da0495fd66508f1",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ZAK.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.ZAR.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.ZAR.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZAR.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "36dd129725aad6ded0f558282041c5f997334e0281f1062bff885ec9e4877394",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ZAR.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    },
+    {
+      "object_id": "AGRIS.ODS.ZM1.xml",
+      "source_id": "fao-agris-current-ods",
+      "url": "https://agris.fao.org/ods/AGRIS.ODS.ZM1.xml",
+      "path": "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.ZM1.xml",
+      "format": "xml",
+      "dashboard_adapter": "agris",
+      "max_bytes": 16777216,
+      "expected_sha256": null,
+      "expected_bytes": null,
+      "dataset": "AGRIS当前元数据版本[隔离:旧迁移哈希不匹配;新快照]",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.catalog.xml",
+        "https://www.fao.org/agris/agris-ods"
+      ],
+      "original_migration_sha256": "1c5ec446709e1db93d8381457bc53b54a9cd991ab5e11441074e768caff198e2",
+      "hash_basis": "New official-catalog version; no upstream checksum advertised; observed response SHA will be frozen. Original migration hash is never relaxed or overwritten.",
+      "upstream_release": "catalog-sha256:58f8532ef23cfe2d40666c03a1e8352b702fccb7ad6171483ce0fa3e3fbc7c95",
+      "recovery_of": {
+        "run_id": "global-agris-refresh-20261025-01",
+        "original_path": "data/raw/external/agris_ods/versions/global-agris-refresh-20261025-01/AGRIS.ODS.ZM1.xml",
+        "previous_attempts": 3,
+        "previous_error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>",
+        "original_plan_sha256": "10e8e41acd79101f3cd301d1070a64f04d0ecb6ecd9f22589347085a49574e2c"
+      }
+    }
+  ],
+  "allowed_hosts": [
+    "agris.fao.org"
+  ],
+  "max_requests": 550,
+  "max_attempts": 3,
+  "max_transfer_bytes": 8589934592,
+  "expanded_max_bytes": 8589934592,
+  "reserve_bytes": 107374182400,
+  "timeout_seconds": 90,
+  "min_interval_seconds": 2
+}
