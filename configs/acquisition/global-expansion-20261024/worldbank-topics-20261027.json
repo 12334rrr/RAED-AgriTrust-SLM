@@ -1,0 +1,46 @@
+{
+  "allowed_hosts": [
+    "api.worldbank.org"
+  ],
+  "expanded_max_bytes": 1048576,
+  "max_attempts": 2,
+  "max_requests": 3,
+  "max_transfer_bytes": 1048576,
+  "min_interval_seconds": 1.1,
+  "objects": [
+    {
+      "dataset": "世界银行公开主题目录[元数据:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 1048576,
+      "object_id": "topics",
+      "path": "data/raw/external/worldbank/global-worldbank-topics-20261027-01/topics.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "worldbank-public-indicators-api",
+      "url": "https://api.worldbank.org/v2/topic?format=json&per_page=100"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-worldbank-topics-20261027-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://data.worldbank.org/summary-terms-of-use",
+      "review_method": "official_open_data_API_and_dataset_terms_checked",
+      "scope": "Public topics catalogue only. Dataset-specific exceptions, attribution and each downstream purpose remain separate; no microdata/account API.",
+      "source_id": "worldbank-public-indicators-api",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35
+}

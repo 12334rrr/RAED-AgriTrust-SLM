@@ -1,0 +1,102 @@
+{
+  "R2_independent_Hit5": "not_measured",
+  "active_index": {
+    "audit_path": "docs/research/global-source-consumption-20261027-02/south-union-audit.json",
+    "audit_sha256": "2d5c38a10614171316733e7a3473d9f60e8374492e6e593ae1dd9611d7cddde5",
+    "cohort_count": 18,
+    "conflict_quarantined_unique_texts": 104,
+    "consumption_sha256": "90139f12b06be2b4c6669f62b25c85e1cd35f508a1601e3fbc888ff309dfd090",
+    "engineering_chunks": 808265,
+    "exact_duplicate_rows": 498,
+    "input_rows": 808867,
+    "run_id": "global-consolidated-south-followup-20261027-01-index"
+  },
+  "at": "2026-10-27T02:10:06+00:00",
+  "engineering_net_increase_vs_777119": 31146,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "goal_status": "active",
+  "known_live_project_pid_observation": "  PID COMM              ELAPSED  %CPU\n17139 /opt/anaconda3/e    05:15   0.0\n34143 /opt/anaconda3/e 10:02:02   8.4\n40699 /opt/anaconda3/e 09:53:51 100.0\n71522 /opt/anaconda3/e 09:00:10   0.0\n86544 /opt/anaconda3/e    50:22   0.0\n89413 /opt/anaconda3/e    43:01   3.5\n",
+  "public_metadata_counts_observed": {
+    "initial_public_sets": 5700,
+    "usda_metadata_identifiers": 5910
+  },
+  "schema_version": "global-source-consumption-checkpoint-v1",
+  "scope": "Per-source checkpoint; ongoing catalogue/raw acquisition can advance after timestamp. Engineering narrative chunks, metadata identifiers, statistic rows/nulls/aggregate geography and files are different units; never sum as qualified knowledge.",
+  "workers": [
+    {
+      "at": "2026-10-27T01:27:05+00:00",
+      "live_lease": true,
+      "observed_status_sha256": "133dd1e6b4d3638189013d31cdf842b4def3cd32764a6c281a50591fa6e1738e",
+      "pid": 89413,
+      "remaining_ids": 167239,
+      "status": "running",
+      "status_path": "data/interim/global-pmc-continuation-supervisor-20261027-01/_status.json",
+      "wave": 5
+    },
+    {
+      "at": "2026-10-27T02:09:47+00:00",
+      "live_lease": true,
+      "next_wave": 5,
+      "observed_status_sha256": "00349508779521eae5acbfec725bc87f7d3a64571cc64c41c054750296629f4a",
+      "pid": 71522,
+      "run_id": "global-licensed-pmc-public-followup-20261027-01",
+      "status": "waiting_for_live_upstream_wave",
+      "status_path": "data/interim/global-licensed-pmc-public-followup-20261027-01/_status.json"
+    },
+    {
+      "active_queue": "global-usda-agdata-oai-records-20261027-02-page-0591",
+      "at": "2026-10-27T02:09:41+00:00",
+      "live_lease": true,
+      "observed_status_sha256": "5eac58c945648e3268df9843b008f3d6d986494cc635b536f5e97639b320ab40",
+      "pages_completed": 591,
+      "pid": 86544,
+      "run_id": "global-usda-agdata-oai-records-20261027-02",
+      "status": "retry_cooldown_same_page",
+      "status_path": "data/interim/global-usda-agdata-oai-records-20261027-02/_status.json"
+    },
+    {
+      "at": "2026-10-27T02:09:52+00:00",
+      "live_lease": true,
+      "metadata_items": 5910,
+      "observed_status_sha256": "53d88711d4a61f22eff4060da0f965b95c2482399addd12e5ea73f42cb0059ec",
+      "pid": 17139,
+      "run_id": "global-usda-agdata-visible-counts-20261027-01",
+      "status": "retry_cooldown_same_page",
+      "status_path": "data/interim/global-usda-agdata-visible-counts-20261027-01/_status.json"
+    },
+    {
+      "active_queue": "global-govuk-food-farming-20261027-01-content-060",
+      "at": "2026-10-27T02:02:34+00:00",
+      "live_lease": false,
+      "observed_status_sha256": "5a700ddb455caffd5c5edf4c7f85a4c523b5d0f5c7dff5c50d2f90e8340e4bd0",
+      "pid": 34143,
+      "run_id": "global-govuk-food-farming-20261027-01",
+      "status": "acquiring_partition",
+      "status_path": "data/interim/global-govuk-food-farming-20261027-01/_status.json",
+      "typed_projection_summary": {
+        "body_records": 5653,
+        "records": 5899
+      }
+    }
+  ],
+  "worldbank": {
+    "aggregate_observation_rows": 116424,
+    "cached_queue_count": 21,
+    "expected_datasets": 49,
+    "nonnull_observation_rows": 392299,
+    "normalized_datasets": 37,
+    "null_observation_rows": 242897,
+    "observation_rows": 635196,
+    "staged_partial_rows": 0
+  },
+  "worldbank_archive_versions": {
+    "count": 142,
+    "path": "data/raw/external/worldbank/global-worldbank-archive-versions-20261027-01/versions.json",
+    "scope": "Returned142 public version identifiers; IDs/labels are metadata, not142 independently counted statistical datasets or acquired bodies. Advanced Version-aware data scope still pending.",
+    "sha256": "712d0b245e95726758dbfb98a807f4217666b464a43f837ac10aa65985c5e09c",
+    "six_digit_id_max": "202607",
+    "six_digit_id_min": "198904"
+  }
+}

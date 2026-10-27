@@ -1,0 +1,12 @@
+{
+  "match_set_names": [
+    "Ag Data Commons",
+    "United States Department of Agriculture",
+    "USDA"
+  ],
+  "max_pages": 200,
+  "min_interval_seconds": 1.1,
+  "reserve_bytes": 107374182400,
+  "scope": "Public OAI set names only. Select institution by returned identity, never guessed numeric portal ID. No data files or private account endpoints. Native USDA portal HTML and native docs.figshare.com403 remain stopped; api.figshare.com public OAI successfully returned200 and has no access denial.",
+  "verb": "ListSets"
+}

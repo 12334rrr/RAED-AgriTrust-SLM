@@ -13,3 +13,5 @@
 本地数据看板包含未修改的 Apache ECharts 6.1.0 浏览器 bundle，上游提交 `c5a48f5f97d23e5379720870b8444cd05b50ffb4`。文件位于 `src/raed_agritrust/dashboard/static/vendor/`，随附上游 `LICENSE.echarts.txt`、`NOTICE.echarts.txt` 与嵌入 d3 代码所需的 `LICENSE.d3.txt`。精确下载地址、npm 包 SHA-512 完整性值与各文件 SHA-256 见该目录 `provenance.json`。仅使用本地静态资源，没有运行时 CDN 或外部数据发送。
 
 PDF原件定位解析可选调用本机已存在的pypdf 6.10.0（BSD-3-Clause）隔离进程；不复制库源码或二进制，不安装新依赖，不改变基础零依赖测试路径。解析器版本、包源码树哈希与运行时路径绑定到每批输入。若将来分发该运行时，须保留对应版本版权、许可和免责声明；具体文本位置、表格与OCR质量按实际测量报告。
+
+World Bank公开JSON来源可选调用既有`/usr/bin/curl` 8.7.1，逐计划固定二进制SHA和版本；不是新安装或随仓库分发的二进制。上游采用curl专用许可（受MIT/X启发但不等同MIT），准确版本、官方发布/许可来源见dependencies.csv。该传输保持HTTPS证书验证，禁用curlrc，不带身份认证、不跟随重定向，沿用本项目原有下载权利、拒绝访问、重试及原件登记门禁；不作为绕过401/403的后备通道。以后分发包含curl的运行时须另行随附适用版权及许可文本。

@@ -1,0 +1,23 @@
+{
+  "catalogue": {
+    "path": "data/raw/external/worldbank/global-worldbank-catalog-curl-20261027-01/agriculture-indicators.json",
+    "sha256": "4a652ce0e935ac2966ee97b593fe460a196e9bf297f863949f7f83adaf4b10d2"
+  },
+  "geography": {
+    "path": "data/raw/external/worldbank/global-worldbank-catalog-curl-20261027-01/geo-entities.json",
+    "sha256": "99c199efc2fc2880c169eb611f5a32ba69adc0e225b83f54fe384a5d66ba2448"
+  },
+  "max_hours": 6,
+  "max_pages_total": 1000,
+  "reserve_bytes": 107374182400,
+  "scope": "All49 frozen agriculture-topic catalogue entries, keyed by actual source+indicator, all public geo entities and returned periods. Whole per-series pagination and exact JSON-number/null projections. Current, archived and Africa source versions separate. No statistic row counts as knowledge; rights exceptions/units/aggregation and source errors remain explicit.",
+  "topic_id": "1",
+  "transport": {
+    "binary": "/usr/bin/curl",
+    "binary_sha256": "9b3d0c8eae03bd1be5e5c13c35a2464fc9a7ec719eff5deb94b2905dad25244e",
+    "module_sha256": "e172339005551f9362c26deda19fb9b9d3fc9a0bb43e4212e12b856dcf769b59",
+    "official_license": "https://curl.se/docs/copyright.html",
+    "official_release": "https://github.com/curl/curl/releases/tag/curl-8_7_1",
+    "version": "8.7.1"
+  }
+}

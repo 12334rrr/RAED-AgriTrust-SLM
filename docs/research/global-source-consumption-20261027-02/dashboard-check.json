@@ -1,0 +1,28 @@
+{
+  "actual_visible_runs": [
+    {
+      "index_eligible_chunks": 808265,
+      "metadata_items": null,
+      "name": "当前808265工程索引 · 18批次独立全量审核 · 非百万验收",
+      "observation_rows": null,
+      "status": "partial_ready"
+    },
+    {
+      "index_eligible_chunks": null,
+      "metadata_items": null,
+      "name": "世界银行农业37/49序列 · 635196统计行（不计知识）",
+      "observation_rows": 635196,
+      "status": "partial_statistical_partition"
+    },
+    {
+      "index_eligible_chunks": null,
+      "metadata_items": 6380,
+      "name": "Ag Data Commons公开目录标识[隔离:元数据/含删除标记/非数据附件]",
+      "observation_rows": null,
+      "status": "acquiring_public_metadata"
+    }
+  ],
+  "at": "2026-10-27T02:16:42+00:00",
+  "scope": "Actual read-only API source cards/counts, not a browser-layout or factual/R1 acceptance test.",
+  "status": "passed"
+}

@@ -1,0 +1,46 @@
+"""Independent reconstruction from raw JATS, not the production JATS parser."""
+from pathlib import Path
+import argparse,json,collections,xml.etree.ElementTree as ET
+from functools import lru_cache
+from raed_agritrust.data_pipeline.contract import normalize,file_hash,text_hash,digest
+from raed_agritrust.auto_release.index_v2 import ShardedBM25Index
+ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
+root=Path.cwd();base=root/'data/processed/acquisition-release'/args.run;manifest=root/'data/manifests'/args.run/'consumption.json';release=json.loads(manifest.read_text());corpus=base/'knowledge_corpus.jsonl';assert file_hash(corpus)==release['corpus_sha256']
+raw_hashes={};positions_checked=0
+@lru_cache(maxsize=64)
+def projection(rel,sha):
+    path=root/rel;assert path.resolve().is_relative_to(root);assert file_hash(path)==sha
+    raw_hashes[rel]=sha;doc=ET.parse(path).getroot();primary=doc.find('./front/article-meta');assert primary is not None
+    title=normalize(''.join(primary.find('./title-group/article-title').itertext()));pieces=[]
+    def add(s):
+        s=normalize(s)
+        if s:pieces.append(s)
+    def visit(n):
+        if n.tag in ('p','title'):add(''.join(n.itertext()));return
+        if n.tag=='table-wrap':
+            c=n.find('caption');caption=normalize(''.join(c.itertext())) if c is not None else ''
+            rows=[' | '.join(normalize(''.join(cell.itertext())) for cell in row if cell.tag in ('td','th')) for row in n.findall('.//tr')]
+            notes=[normalize(''.join(f.itertext())) for f in n.findall('.//table-wrap-foot')]
+            add('\n'.join([caption]+rows+notes));return
+        for child in n:visit(child)
+    add(title);abstract=primary.find('abstract')
+    if abstract is not None:visit(abstract)
+    body=doc.find('body');assert body is not None;visit(body)
+    return '\n\n'.join(pieces),title
+ids=set();texts=set();families={};licenses=collections.Counter()
+for line in corpus.open():
+    row=json.loads(line);rel=row['upstream_locator']['path'];text,title=projection(rel,row['source_hash']);start,end=row['char_start'],row['char_end']
+    assert 0<=start<end<=len(text) and text[start:end]==row['text'];assert text_hash(row['text'])==row['text_sha256']
+    assert digest([row['doc_id'],text_hash(text),row['chunker_version'],start,end,row['text_sha256']])==row['chunk_id']
+    assert row['source_attribution']['title']==title and row['human_review_performed'] is False
+    assert row['chunk_id'] not in ids;ids.add(row['chunk_id']);texts.add(digest(normalize(row['text'])));licenses[row['license']]+=1
+    families.setdefault(row['source_family'],set()).add(row['split']);positions_checked+=1
+assert all(len(v)==1 for v in families.values());assert len(ids)==release['index_eligible_chunks']
+index=ShardedBM25Index(base/'index')
+try:
+    actual={cid for conn in index._connections() for cid, in conn.execute('SELECT chunk_id FROM docs')};assert actual==ids
+    hits=[dict(chunk_id=h.chunk_id,score=h.score) for h in index.search('wheat irrigation soil yield',top_k=5)]
+finally:index.close()
+original=root/'data/processed/acquisition-release'/release['supersedes'][0]/'knowledge_corpus.jsonl';prior={json.loads(s)['chunk_id'] for s in original.open()}
+report=dict(schema_version='licensed-article-reference-audit-v1',run_id=args.run,corpus_sha256=file_hash(corpus),manifest_sha256=file_hash(manifest),all_chunk_spans_checked=positions_checked,accepted_raw_articles_checked=len(raw_hashes),raw_article_hashes_digest=digest(raw_hashes),actual_index_ids_equal_corpus=True,query_smoke_hits=hits,exact_normalized_unique_texts=len(texts),source_family_split_conflicts=0,by_license=dict(licenses),comparison_to_original_v1=dict(retained=len(ids&prior),newly_indexed=len(ids-prior),removed=len(prior-ids),net_change=len(ids)-len(prior)),formal_R1=0,formal_R3=0,formal_R4=0,independent_retrieval_quality='not_measured',semantic_duplicate_recall='not_measured')
+args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False))

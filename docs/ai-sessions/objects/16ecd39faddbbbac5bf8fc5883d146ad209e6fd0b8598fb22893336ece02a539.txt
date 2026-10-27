@@ -1,0 +1,45 @@
+"""Independent whole exported-observation/JSON-number/receipt reconstruction."""
+from pathlib import Path
+from functools import lru_cache
+from collections import Counter
+import argparse,json,sqlite3
+from raed_agritrust.data_pipeline.contract import file_hash,digest
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+class NumericToken(str):pass
+ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);ap.add_argument('--config',required=True,type=Path);ap.add_argument('--output',required=True,type=Path);a=ap.parse_args();root=Path.cwd();assert not a.output.exists()
+mp=root/'data/manifests'/a.run/'consumption.json';ms=file_hash(mp);m=json.loads(mp.read_text());assert m['schema_version']=='worldbank-agriculture-series-consumption-v2';cfg=json.loads(a.config.read_text());assert file_hash(a.config)==m['config_sha256'];raws={};receipts={}
+gp=root/cfg['geography']['path'];assert file_hash(gp)==cfg['geography']['sha256'];geos={r['id']:r for r in json.loads(gp.read_text())[1]};completed={r['series']:r['rows']for r in m['series']if r['status']=='complete'}
+for page in m['pages']:
+ plan=json.loads((root/page['plan_path']).read_text());assert file_hash(root/page['plan_path'])==page['plan_sha256'];qroot=root/'data/interim'/plan['run_id'];state=json.loads((qroot/'_status.json').read_text());assert state['plan_sha256']==digest(plan)
+ obj=next(o for o in state['objects']if o['spec']['path']==page['path']);assert obj['state']=='downloaded_verified'and obj['sha256']==page['sha256'];p=root/page['path'];assert p.stat().st_size==obj['bytes']and file_hash(p)==page['sha256'];raws[page['path']]=page['sha256']
+ with sqlite3.connect((qroot/'_queue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as db:
+  attempts=db.execute('SELECT started_at,finished_at,http,bytes,error FROM attempt WHERE object_id=? ORDER BY id',(obj['id'],)).fetchall()
+ success=[r for r in attempts if r[2]==200 and r[4]is None];assert success
+ receipts[page['path']]={'path':page['path'],'sha256':page['sha256'],'bytes':obj['bytes'],'queue_run':plan['run_id'],'public_url':obj['spec']['url'],'verified_success_started_at':success[-1][0],'verified_success_finished_at':success[-1][1],'prior_attempt_count':len(attempts)-1}
+@lru_cache(maxsize=4)
+def original(rel):
+ p=root/rel;assert file_hash(p)==raws[rel];data=json.loads(p.read_bytes(),parse_int=NumericToken,parse_float=NumericToken);assert isinstance(data,list)and len(data)==2
+ receipts[rel]['api_source_id']=str(data[0].get('sourceid'));receipts[rel]['api_lastupdated']=data[0].get('lastupdated');return data
+corpus=root/m['observations_path'];assert file_hash(corpus)==m['observations_sha256'];counts=Counter();by_series=Counter();geo_types=Counter();seen=set();missing_three=0
+for line in corpus.open():
+ row=json.loads(line);series=row['source_id']+':'+row['indicator_id'];assert series in completed;rel=row['source_path'];assert row['source_sha256']==raws[rel];meta,values=original(rel);idx=int(row['source_json_pointer'].removeprefix('/1/'));raw=values[idx]
+ assert row['indicator_id']==raw['indicator']['id']and row['source_id']==str(meta['sourceid']);assert row['period']==raw['date'];assert row['countryiso3code_original']==raw.get('countryiso3code')and row['country_id_original']==raw['country'].get('id');assert row['unit_original']==raw.get('unit')and row['obs_status_original']==raw.get('obs_status')
+ value=raw.get('value')
+ if value is None:assert row['value']=={'type':'null','lexeme':None};counts['null']+=1
+ else:assert isinstance(value,NumericToken)and row['value']=={'type':'json_number','lexeme':str(value)};counts['non_null']+=1
+ decimal=raw.get('decimal');want_decimal={'type':'json_number','lexeme':str(decimal)}if isinstance(decimal,NumericToken)else decimal;assert row['decimal_original']==want_decimal
+ code=raw.get('countryiso3code');country=raw['country'];key='countryiso3code:'+code if code else 'wb-country-id:'+country['id'];assert row['geo_entity_id']==key;missing_three+=not bool(code)
+ entity=geos.get(code)
+ if entity is None and not code:
+  candidates=[g for g in geos.values()if g.get('iso2Code')==country.get('id')]
+  if len(candidates)==1:entity=candidates[0]
+ kind=('aggregate'if entity.get('region',{}).get('value')=='Aggregates'else'country_or_economy')if entity else'unclassified';assert row['geo_entity_type']==kind;geo_types[kind]+=1
+ identity=(series,key,row['period']);assert identity not in seen;seen.add(identity);by_series[series]+=1;counts['all']+=1
+assert dict(by_series)==completed and counts['all']==m['observation_rows']and counts['null']==m['null_observation_rows']and counts['non_null']==m['nonnull_observation_rows']and geo_types['aggregate']==m['aggregate_observation_rows']
+assert file_hash(mp)==ms and file_hash(corpus)==m['observations_sha256']
+for rel,sha in raws.items():assert file_hash(root/rel)==sha
+rp=root/'data/quarantine/worldbank'/a.run/'acquisition_receipts.jsonl';assert not rp.exists()
+with rp.open('x')as writer:
+ for receipt in receipts.values():writer.write(json.dumps(receipt,ensure_ascii=False)+'\n')
+report={'schema_version':'worldbank-independent-observation-reference-audit-v1','at':now(),'run_id':a.run,'status':'passed','all_exported_rows_reconstructed':counts['all'],'completed_source_indicator_series':len(completed),'numeric_non_null_rows':counts['non_null'],'null_rows':counts['null'],'geo_entity_types':dict(geo_types),'rows_without_three_letter_code':missing_three,'raw_page_sha_and_bytes_checked':len(raws),'output_sha256':m['observations_sha256'],'consumption_sha256':ms,'acquisition_receipts_path':str(rp.relative_to(root)),'acquisition_receipts_sha256':file_hash(rp),'audit_script_sha256':file_hash(Path(__file__)),'formal_R1':0,'scope':'Every completed-export observation reconstructed from independent exact JSON numeric tokens and raw pointers; per-source series keys/counts, nulls, geo identity/aggregation, original units/status, raw hashes/bytes and successful download attempt times checked. Failed/deferred series and partial staging are not certified. Not a cross-source semantic-unique count, statistical truth proof, new rights grant or consultation prescription.'}
+atomic_json(a.output,report);print(json.dumps(report,indent=2))

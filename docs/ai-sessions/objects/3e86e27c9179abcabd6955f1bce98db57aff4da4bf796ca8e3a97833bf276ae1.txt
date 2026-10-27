@@ -1,0 +1,46 @@
+"""Observe the existing priority job; audit and publish a fresh frozen union."""
+from pathlib import Path
+import json,sys,os,subprocess,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();run='global-south-union-supervisor-20261027-01';work=root/'data/interim'/run;deadline=time.monotonic()+24*3600
+south='global-pmc-south-priority-20261027-02';leaf=south+'-licensed-v2-index';extra='global-pmc-continuation-20261027-04-licensed-v2-index';base_cfg=root/'configs/acquisition/global-expansion-20261024/consolidated-pmc-followup-20261027.json';base_sha=file_hash(base_cfg);report_dir=root/'docs/research/global-source-consumption-20261027-02';script_sha=file_hash(Path(__file__));protected={p:file_hash(root/p)for p in ('scripts/publish_canonical_index.py','src/raed_agritrust/auto_release/consolidated.py','src/raed_agritrust/auto_release/canonical_audit.py','src/raed_agritrust/auto_release/canonical_activation.py')}
+def status(state,**kw):atomic_json(work/'_status.json',dict(at=now(),pid=os.getpid(),run_id=run,status=state,script_sha256=script_sha,base_config_sha256=base_sha,formal_R1=0,cost=0,teacher_calls=0,**kw))
+def execute(label,command):
+ with(work/('_'+label+'.log')).open('x')as log:child=subprocess.Popen(command,cwd=root,env={**os.environ,'PYTHONPATH':str(root/'src')},stdout=log,stderr=subprocess.STDOUT)
+ while child.poll()is None:
+  status(label,child_pid=child.pid,command=command)
+  if time.monotonic()>=deadline:status('observation_deadline_child_may_continue',stage=label,child_pid=child.pid,command=command);return False
+  time.sleep(10)
+ if child.returncode:status('child_stage_failed',stage=label,child_pid=child.pid,exit_code=child.returncode);return False
+ return True
+def checked_reference(leaf,path):
+ m=json.loads((root/f'data/manifests/{leaf}/consumption.json').read_text());a=json.loads(path.read_text());assert a['run_id']==leaf and a['all_chunk_spans_checked']==m['index_eligible_chunks']and a['actual_index_ids_equal_corpus']is True and a['corpus_sha256']==m['corpus_sha256']and a['manifest_sha256']==file_hash(root/f'data/manifests/{leaf}/consumption.json');return m
+with lease(work/'_worker.lock'):
+ try:
+  target=root/f'data/manifests/{leaf}/consumption.json'
+  while not target.exists():
+   if live_lease(root/f'data/interim/{south}/_priority-controller.lock')is not True:
+    status('priority_controller_not_live_before_final_leaf',required=leaf);sys.exit(0)
+   status('waiting_for_live_priority_body_and_licensed_consumer',required=leaf)
+   if time.monotonic()>=deadline:status('observation_deadline_no_new_child');sys.exit(0)
+   time.sleep(20)
+  if file_hash(base_cfg)!=base_sha or file_hash(Path(__file__))!=script_sha or any(file_hash(root/p)!=sha for p,sha in protected.items()):raise ValueError('frozen publication supervisor implementation changed')
+  audit=report_dir/'south-priority-reference-audit.json'
+  if not audit.exists():
+   command=[sys.executable,'-u','data/interim/global-index-20261026-01/_audit_article_release.py','--run',leaf,'--output',str(audit.relative_to(root))]
+   if not execute('independent_priority_reference_audit',command):sys.exit(0)
+  checked_reference(leaf,audit);checked_reference(extra,report_dir/'pmc04-reference-audit.json')
+  config=json.loads(base_cfg.read_text());refs=[]
+  for name,ap in ((extra,report_dir/'pmc04-reference-audit.json'),(leaf,audit)):
+   m=checked_reference(name,ap);p=root/f'data/processed/acquisition-release/{name}/knowledge_corpus.jsonl';assert file_hash(p)==m['corpus_sha256']and m['indexed_id_coverage']==1.0
+   config['inputs'].append(dict(run_id=name,path=str(p.relative_to(root)),sha256=m['corpus_sha256'],consumption_path=f'data/manifests/{name}/consumption.json',consumption_sha256=file_hash(root/f'data/manifests/{name}/consumption.json')))
+   refs.append(dict(path=str(ap.relative_to(root)),sha256=file_hash(ap)))
+  config['additional_full_reference_audits']=refs;cp=root/'configs/acquisition/global-expansion-20261024/consolidated-south-followup-20261027.json';assert not cp.exists();atomic_json(cp,config)
+  command=[sys.executable,'-u','scripts/publish_canonical_index.py','--config',str(cp.relative_to(root)),'--run-id','global-consolidated-south-followup-20261027-01-index','--expected-active-run','global-consolidated-pmc-followup-20261027-01-index','--audit-output',str((report_dir/'south-union-audit.json').relative_to(root))]
+  if not execute('canonical_build_audit_and_conditional_activation',command):sys.exit(0)
+  pointer=json.loads((root/'data/manifests/active-consolidated-index.json').read_text());assert pointer['run_id']=='global-consolidated-south-followup-20261027-01-index'
+  status('new_independently_audited_union_activated',active_run=pointer['run_id'])
+ except Exception as exc:status('supervisor_failed',error=type(exc).__name__+': '+str(exc));raise

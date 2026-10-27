@@ -1,0 +1,78 @@
+{
+  "allowed_hosts": [
+    "api.worldbank.org"
+  ],
+  "expanded_max_bytes": 16777216,
+  "max_attempts": 2,
+  "max_requests": 4,
+  "max_transfer_bytes": 33554432,
+  "min_interval_seconds": 1.1,
+  "objects": [
+    {
+      "dataset": "世界银行农业指标/地理实体目录[元数据:下游用途待审]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 16777216,
+      "object_id": "agriculture-indicators",
+      "path": "data/raw/external/worldbank/global-worldbank-catalog-curl-20261027-01/agriculture-indicators.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "worldbank-public-indicators-api",
+      "url": "https://api.worldbank.org/v2/topic/1/indicator?format=json&per_page=1000&page=1"
+    },
+    {
+      "dataset": "世界银行农业指标/地理实体目录[元数据:下游用途待审]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 16777216,
+      "object_id": "geo-entities",
+      "path": "data/raw/external/worldbank/global-worldbank-catalog-curl-20261027-01/geo-entities.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "worldbank-public-indicators-api",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=1000&page=1"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-worldbank-catalog-curl-20261027-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://data.worldbank.org/summary-terms-of-use",
+      "review_method": "official_public_API_and_default_licence_exceptions_checked",
+      "source_id": "worldbank-public-indicators-api",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35,
+  "topic_selection_evidence": {
+    "path": "data/raw/external/worldbank/global-worldbank-transport-proof-20261027-01/topics.json",
+    "sha256": "36961da3723f29966118fbe685d067558baa75b006eb9c96cafb39d54d839026",
+    "topic_id": "1",
+    "topic_name": "Agriculture & Rural Development"
+  },
+  "transport": {
+    "binary": "/usr/bin/curl",
+    "binary_sha256": "9b3d0c8eae03bd1be5e5c13c35a2464fc9a7ec719eff5deb94b2905dad25244e",
+    "module_sha256": "e172339005551f9362c26deda19fb9b9d3fc9a0bb43e4212e12b856dcf769b59",
+    "official_license": "https://curl.se/docs/copyright.html",
+    "official_release": "https://github.com/curl/curl/releases/tag/curl-8_7_1",
+    "version": "8.7.1"
+  }
+}

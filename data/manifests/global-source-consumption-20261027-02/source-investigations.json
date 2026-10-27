@@ -1,0 +1,68 @@
+{
+  "at": "2026-10-27T02:20:01+00:00",
+  "formal_R1": 0,
+  "previous_catalog": "data/manifests/global-expansion-20261024-01/source-catalog.json",
+  "previous_catalog_sha256": "9675e2791cf449eb7c8aef6687bfed7cd9f411fa6c376c487c68a99c4975dcd2",
+  "schema_version": "global-source-investigations-delta-v1",
+  "scope": "Scoped source partitions supplement the previous catalog. Public API access, metadata, bodies, typed observations and each downstream purpose are separate; no worldwide exhaustion or new factual qualification.",
+  "sources": [
+    {
+      "native_http_status": 403,
+      "scope": "Official guide/policy saved; native portal denial retained without retry or alternative access identity. Independent documented public metadata API separately scoped.",
+      "source_family": "usda",
+      "source_id": "usda-agdata-portal",
+      "status": "portal_html_stopped",
+      "url": "https://agdatacommons.nal.usda.gov/"
+    },
+    {
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "scope": "Actual OAI set name Ag Data Commons; individual raw pages verified/registered. Metadata identifiers and deleted headers are not acquired data files or permission grants. Recovery replays verified pages and resumes the same queue after cooldown; no prior API access denial bypass.",
+      "selected_set": "portal_1059",
+      "selection_evidence": "data/raw/external/figshare/global-figshare-oai-sets-20261027-01/page-0009.xml",
+      "source_family": "usda",
+      "source_id": "figshare-public-oai-agdata",
+      "status": "public_metadata_harvest_in_progress",
+      "url": "https://api.figshare.com/v2/oai"
+    },
+    {
+      "consumption": "data/manifests/global-worldbank-agriculture-20261027-02/consumption.json",
+      "reference_audit": "docs/research/global-source-consumption-20261027-02/worldbank-reference-audit.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "scope": "635196 typed statistical observations including242897 nulls and116424 aggregate-geography rows. These overlapping units are not knowledge records or worldwide unique observations. Specific third-party reuse exceptions remain unresolved.",
+      "source_family": "worldbank",
+      "source_id": "worldbank-agriculture-statistics",
+      "status": "37_of_49_declared_series_complete",
+      "url": "https://api.worldbank.org/v2/topic/1/indicator?format=json&per_page=1000"
+    },
+    {
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "scope": "12 archived agriculture entries returned errors in standard indicator calls. Public source/concepts/Version discovery found142 unique IDs; source+version-aware complete data extraction remains pending, not permanent denial or completed historical coverage.",
+      "source_family": "worldbank",
+      "source_id": "worldbank-wdi-archive",
+      "status": "version_metadata_complete_statistics_pending",
+      "url": "https://api.worldbank.org/v2/sources/57/Version?format=json&per_page=1000",
+      "versions": 142
+    }
+  ]
+}

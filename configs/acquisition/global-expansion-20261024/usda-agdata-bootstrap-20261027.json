@@ -1,0 +1,125 @@
+{
+  "allowed_hosts": [
+    "www.nal.usda.gov",
+    "agdatacommons.nal.usda.gov",
+    "docs.figshare.com",
+    "api.figshare.com"
+  ],
+  "expanded_max_bytes": 8388608,
+  "max_attempts": 2,
+  "max_requests": 20,
+  "max_transfer_bytes": 41943040,
+  "min_interval_seconds": 1.1,
+  "objects": [
+    {
+      "dataset": "USDA Ag Data Commons官方政策/API与集合发现[元数据:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "html",
+      "max_bytes": 8388608,
+      "object_id": "usda-guide",
+      "path": "data/raw/external/usda-agdata/global-usda-agdata-bootstrap-20261027-01/usda-guide.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "usda-agdata-public-metadata",
+      "url": "https://www.nal.usda.gov/services/agdatacommons"
+    },
+    {
+      "dataset": "USDA Ag Data Commons官方政策/API与集合发现[元数据:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "html",
+      "max_bytes": 8388608,
+      "object_id": "usda-policy",
+      "path": "data/raw/external/usda-agdata/global-usda-agdata-bootstrap-20261027-01/usda-policy.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "usda-agdata-public-metadata",
+      "url": "https://www.nal.usda.gov/services/agdatacommons/policies"
+    },
+    {
+      "dataset": "USDA Ag Data Commons官方政策/API与集合发现[元数据:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "html",
+      "max_bytes": 8388608,
+      "object_id": "agdata-portal",
+      "path": "data/raw/external/usda-agdata/global-usda-agdata-bootstrap-20261027-01/agdata-portal.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "usda-agdata-public-metadata",
+      "url": "https://agdatacommons.nal.usda.gov/"
+    },
+    {
+      "dataset": "USDA Ag Data Commons官方政策/API与集合发现[元数据:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "xml",
+      "max_bytes": 8388608,
+      "object_id": "figshare-oai-sets",
+      "path": "data/raw/external/usda-agdata/global-usda-agdata-bootstrap-20261027-01/figshare-oai-sets.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "usda-agdata-public-metadata",
+      "url": "https://api.figshare.com/v2/oai?verb=ListSets"
+    },
+    {
+      "dataset": "USDA Ag Data Commons官方政策/API与集合发现[元数据:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "html",
+      "max_bytes": 8388608,
+      "object_id": "figshare-api-docs",
+      "path": "data/raw/external/usda-agdata/global-usda-agdata-bootstrap-20261027-01/figshare-api-docs.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "usda-agdata-public-metadata",
+      "url": "https://docs.figshare.com/v2/"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-usda-agdata-bootstrap-20261027-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.nal.usda.gov/services/agdatacommons",
+      "review_method": "official_public_metadata_API_documentation_checked",
+      "scope": "Public portal/policy/API and public OAI sets only. No private account endpoints, file permissions, knowledge/index/training grant.",
+      "source_id": "usda-agdata-public-metadata",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35
+}

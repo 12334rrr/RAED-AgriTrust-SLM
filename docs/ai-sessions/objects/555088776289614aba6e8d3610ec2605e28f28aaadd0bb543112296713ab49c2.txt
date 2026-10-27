@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-27T02:21:35+00:00",
+  "current_tested_files": {
+    "scripts/harvest_figshare_oai.py": "0c5576aff89903461238deb13fbbc7f4c59a9597dc1868362696e9f48968ddf0",
+    "scripts/harvest_worldbank_agriculture.py": "2127d0abf1ba84c789a201edb3a08d24ca89ed15096839d723e8d69dc951d8c0",
+    "src/raed_agritrust/figshare_oai.py": "ee30488ae03468db18ce280210301d9c1015367d8a004d721e87464dd42e1b2e",
+    "src/raed_agritrust/worldbank.py": "bd6ffbe1c34d2d1c17e0b4337b7bbe27ca94fb71280c591dd7b45a1e186364dc",
+    "src/raed_agritrust/worldbank_series.py": "106b23b4c4d8a9b49b78078e15c649ab1f934d480f63214ef7b74d97c062eed8",
+    "tests/test_figshare_oai.py": "873c764cbc9e5cdf7d80f8040c0f1ec0e52faea7bd5f94fbe4155db6a12a1cd0",
+    "tests/test_worldbank.py": "1c7c0efeba9c3bac0b8ee30c22b6791679ab911bc6f1e638c1f9b2bc5037ab9c",
+    "tests/test_worldbank_series.py": "89b8735bf336c41bb7927dd64798dffce4532aaf754d3d87d5a1c87d0dfcb18c"
+  },
+  "full_data_audits": [
+    "docs/research/global-source-consumption-20261027-02/worldbank-reference-audit.json",
+    "docs/research/global-source-consumption-20261027-02/pmc04-reference-audit.json",
+    "docs/research/global-source-consumption-20261027-02/south-priority-reference-audit.json",
+    "docs/research/global-source-consumption-20261027-02/south-union-audit.json"
+  ],
+  "scope": "Engineering tests, complete exported-observation reconstruction and selected narrative index audits. Not independent relevance/factual calibration, R1 acceptance, teacher grounding, formal R4 or model training.",
+  "unittest_count": 569,
+  "unittest_log_path": "data/interim/global-source-consumption-20261027-02/_tests-recovery.log",
+  "unittest_log_sha256": "7d8be8883cc3c16116e7d5ac407f20789b2f742a44edf3d67975b4379c4517fe",
+  "unittest_status": "passed"
+}

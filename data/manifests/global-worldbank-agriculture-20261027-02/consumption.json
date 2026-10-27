@@ -1,0 +1,1004 @@
+{
+  "aggregate_observation_rows": 116424,
+  "at": "2026-10-27T01:33:13+00:00",
+  "cached_queue_count": 21,
+  "config_sha256": "0f7d1bc0dc61cc89f9732cadd5a9e6600761e662846d78b05a79bcc6f090f06e",
+  "cost": 0,
+  "expected_datasets": 49,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "module_sha256": "106b23b4c4d8a9b49b78078e15c649ab1f934d480f63214ef7b74d97c062eed8",
+  "nonnull_observation_rows": 392299,
+  "normalized_datasets": 37,
+  "null_observation_rows": 242897,
+  "observation_rows": 635196,
+  "observations_path": "data/quarantine/worldbank/global-worldbank-agriculture-20261027-02/observations.jsonl",
+  "observations_sha256": "047e78631779a32ae15538fff2d961fcb9051d76a62d0d47cd89eb0e2bc85325",
+  "pages": [
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s001-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s001-p001.json",
+      "plan_sha256": "d387d1bfbae079d06dacbd0272466998f3ab498dc586486c85550d88b76edfdb",
+      "rows": 10000,
+      "series": "2:AG.CON.FERT.PT.ZS",
+      "sha256": "363870345813fb65604775b82a85becc0639ce697a5478784363ff0b8cb316fd"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s001-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s001-p002.json",
+      "plan_sha256": "f2a0043346e11c5381d9a865057a7fe0d2b44de442a45c6ce96e3d3c5bfa4cf7",
+      "rows": 7556,
+      "series": "2:AG.CON.FERT.PT.ZS",
+      "sha256": "d8532062c495c025692a36662405109a09d265db2d5f2bdc6a5ae173c0f40f9c"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s002-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s002-p001.json",
+      "plan_sha256": "4e5c55ba8bd7863ee2de5d038520134bce7aae13700b03e785d530bedef95fc8",
+      "rows": 10000,
+      "series": "2:AG.CON.FERT.ZS",
+      "sha256": "b43e31bfbffde0e06ac6075d970e9fe8b30ffa54d26ad9e6a65180bf94b05906"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s002-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s002-p002.json",
+      "plan_sha256": "2d261885d736a0378eeeb62635c1042b6c8c67e109ef0d3f26bb716de4579fa7",
+      "rows": 7556,
+      "series": "2:AG.CON.FERT.ZS",
+      "sha256": "8ba42dfa55d632c4344e3631a1b2fb2b96aac257935f4c94c781712aff9de91b"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s003-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s003-p001.json",
+      "plan_sha256": "6eacd382b1c28271df089810684095b7a22687b69075ddcea3103d7d37c8fc31",
+      "rows": 10000,
+      "series": "2:AG.LND.AGRI.K2",
+      "sha256": "28aa730403e47540060b825204f97492ce856cb983a0ef098aca829ac20f9c76"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s003-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s003-p002.json",
+      "plan_sha256": "24dbc93668a89e7d5f4ade1031f6b5394d85882d4096db018cd043d32b257737",
+      "rows": 7556,
+      "series": "2:AG.LND.AGRI.K2",
+      "sha256": "14978dd2618bcb48992cb3e7ea7d6c648339fdfeac8edabadc93bcca8c99dfb4"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s004-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s004-p001.json",
+      "plan_sha256": "b0911c361eefd61203e4a18b86eefc91d5d11e14cd452ea58141e12068673d05",
+      "rows": 10000,
+      "series": "2:AG.LND.AGRI.ZS",
+      "sha256": "7d3273b65f642169ff26fb1881456c9c7840a2fc963c008e7f46ff48f1e94f62"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s004-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s004-p002.json",
+      "plan_sha256": "108c6bd10fb02229cce6240f11131e59837f72d4b1466a403e5cd17ba397fbd0",
+      "rows": 7556,
+      "series": "2:AG.LND.AGRI.ZS",
+      "sha256": "ad5be002920bc4905c2d4c06229d27010e58e082ae49b5aaf8d3ce776abe8aa7"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s005-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s005-p001.json",
+      "plan_sha256": "6859f104683e9cd8b26515f4b39ec50d58b21400edb3388f98f3c6000fa52d39",
+      "rows": 10000,
+      "series": "2:AG.LND.ARBL.HA",
+      "sha256": "10dc98ec3fb5ff004558eb9cea7e07dfd9137441781d6f941715a41cda7feab8"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s005-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s005-p002.json",
+      "plan_sha256": "bcce6cae0411a4e51b88c0956b5679b063aff29a2fc9fa9b9cc436abb408d2ab",
+      "rows": 7556,
+      "series": "2:AG.LND.ARBL.HA",
+      "sha256": "e923c8787c8baed328a439b6c332852f787263eeb19f4cead8a63b38bee04163"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s006-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s006-p001.json",
+      "plan_sha256": "419e7646596b6b69792e5c42b20e0170db772fda33cacfd5eb4ddb59ca725d9a",
+      "rows": 10000,
+      "series": "2:AG.LND.ARBL.HA.PC",
+      "sha256": "18b2e6bc1e39978cec91f838ea6905bd17094c9837f6cbba99ad3de0e9530a4a"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s006-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s006-p002.json",
+      "plan_sha256": "78d3678fa5872f06f07f4659cce20e27869b556e2c3e96ae51bb9a3d0f4c85ef",
+      "rows": 7556,
+      "series": "2:AG.LND.ARBL.HA.PC",
+      "sha256": "ac32f17fee2a8b84813c3ec810a0ec6131c1bd8a376ffbb3130a804eb6736130"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s007-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s007-p001.json",
+      "plan_sha256": "6dded904bb933811803a8f8a42409cf738808363b0b31da9294fd07df99faddd",
+      "rows": 10000,
+      "series": "2:AG.LND.ARBL.ZS",
+      "sha256": "29961259e7f5920f51a1eb81a40d7b9090616109c3dda04bbbac48b187f01403"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s007-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s007-p002.json",
+      "plan_sha256": "ac568dbc0a8e8288acc38b1b20607b7105be49f237e84dd8235b350ca0af97fd",
+      "rows": 7556,
+      "series": "2:AG.LND.ARBL.ZS",
+      "sha256": "749e9f97148139ca54f23d1d04d786751f13989f4e7c7ffadd84782581516757"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s008-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s008-p001.json",
+      "plan_sha256": "bc651d11ba61bd36441a34123cfd2fa887229c4eae39b0bf72a9bdc6972858ea",
+      "rows": 10000,
+      "series": "2:AG.LND.CREL.HA",
+      "sha256": "24da4e1e026726f77f731319cab5c1f0518b80d7b50facae36633d2a0cf54df5"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s008-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s008-p002.json",
+      "plan_sha256": "197a844d9f518bd22f81edc5c46f9477fbf70addf2e5685a90d3c1123759de1d",
+      "rows": 7556,
+      "series": "2:AG.LND.CREL.HA",
+      "sha256": "415ecd359290444e8dedeb199ca37da97da3c8daa3b70df2179f8ceace91d4f0"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s009-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s009-p001.json",
+      "plan_sha256": "ddf69296181af3e953225fb44fded35765b1e10ade074dac348374cef1c83c91",
+      "rows": 10000,
+      "series": "2:AG.LND.CROP.ZS",
+      "sha256": "3d1c9dacafb9aea183149f759f6904dc6b6965d98429a0e5fd7060e282d9e666"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s009-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s009-p002.json",
+      "plan_sha256": "ac25a4f416d8e5d58ec339c970dd4eb6431bdcdcd3f979c002265ffe8aa165e5",
+      "rows": 7556,
+      "series": "2:AG.LND.CROP.ZS",
+      "sha256": "5f12915aca711058f9f123ccbf549136733f03b3d16545716f875001077455d6"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s010-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s010-p001.json",
+      "plan_sha256": "1bc7313f68a6a042901f2b43c3d04ea2fb5d18bf7a0d338204a44d1b78b2d0bd",
+      "rows": 10000,
+      "series": "2:AG.LND.EL5M.RU.K2",
+      "sha256": "4b08c62eb74d73704e3c678237cd6bcfd9a7f27cf04d3e58cc2aa2a48d7e3d52"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s010-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s010-p002.json",
+      "plan_sha256": "b95d65a2a1b9da57a2588212d670142128d5c34687e8744879afc4927c96ca4d",
+      "rows": 7556,
+      "series": "2:AG.LND.EL5M.RU.K2",
+      "sha256": "1945db565c39dc2fdc29227de941b2c8d9b50fec744537a6b93716c79cd37dce"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s011-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s011-p001.json",
+      "plan_sha256": "cc4499101a8153b4507d25407d68b6e0e0cca3c229e334469de6fcf8fd294561",
+      "rows": 10000,
+      "series": "2:AG.LND.EL5M.RU.ZS",
+      "sha256": "83c4b46a2c4ca3ffc9564dce1aa12aedd7a14b77ffdc93e0a2d04890763d0bf6"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s011-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s011-p002.json",
+      "plan_sha256": "17ae7291894c42d9db9d107bce623d51dc5c820d514b17879c060a238ab8470e",
+      "rows": 7556,
+      "series": "2:AG.LND.EL5M.RU.ZS",
+      "sha256": "a8d88fe5491ef8e933ab731acd73e3e8d42ce8e618063b3094aaa45e58805ed5"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s012-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s012-p001.json",
+      "plan_sha256": "ff1a65aa766e7cc58728c52374ca4e1bf6df6b8c489b377aab8c18b4b9348947",
+      "rows": 10000,
+      "series": "2:AG.LND.FRST.K2",
+      "sha256": "43123c699cd44252a5a7bc65aee21e8021eda84fe16fb5c37d3e2b6b7a61db5f"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s012-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s012-p002.json",
+      "plan_sha256": "2f05b1ef26f5b983d8c4098f76bc5ec06628447502bdbffc8ef004e196e7d433",
+      "rows": 7556,
+      "series": "2:AG.LND.FRST.K2",
+      "sha256": "f1a9b1748c35efbdcf185591ab8630bb09c61c86e1e369d6d136c82c37808263"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s013-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s013-p001.json",
+      "plan_sha256": "9d337d05e5bbf88f20d6af4ef5aebabab08ae80e807204530cfd3f112d4b293e",
+      "rows": 10000,
+      "series": "2:AG.LND.FRST.ZS",
+      "sha256": "2403f494bfd16f333da56a777b070f5bc79ec20ba0990447d40c77a9d23b9341"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s013-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s013-p002.json",
+      "plan_sha256": "ac13df53e2f71897bbe7912d446a56048304e99263b4264866d3dcf673977d3c",
+      "rows": 7556,
+      "series": "2:AG.LND.FRST.ZS",
+      "sha256": "8330037a99a79d9718e3459f3e502feed07a3cd3270499645eba90d142a8d92a"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s014-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s014-p001.json",
+      "plan_sha256": "3493ea2f35abba616d7b9128ab1c8325331f5cdd2a8e37a91ed0cdd3e3de1c06",
+      "rows": 10000,
+      "series": "2:AG.LND.IRIG.AG.ZS",
+      "sha256": "f20f08b2a0a2ebca69803aa1a51eb0a5decd4ef5565ca9ac5a6b640aae1d311f"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s014-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s014-p002.json",
+      "plan_sha256": "ac4bd94a2b709f6576e6a6201cbeaf9bd62a969d08867e2c713e3bf2bbe9bb28",
+      "rows": 7556,
+      "series": "2:AG.LND.IRIG.AG.ZS",
+      "sha256": "b9f360950ede1cc2fa867ec91c59eb4d88738c410dd1d8a97b7219fa3cc0ce88"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s015-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s015-p001.json",
+      "plan_sha256": "6c2e757acbdc7c943c7956396df843a5e7f3e4fa878b6a603514a0c72bdd7963",
+      "rows": 10000,
+      "series": "2:AG.LND.PRCP.MM",
+      "sha256": "73c4ad0bb7bb72f584459f28a01a4f40b211f59cb38e250b39a0ac287b146263"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s015-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s015-p002.json",
+      "plan_sha256": "8bf2cda40a472f2cc92756ebac1f224af02d8eb5c332b1bd9fa6701c6fb3ab5d",
+      "rows": 7556,
+      "series": "2:AG.LND.PRCP.MM",
+      "sha256": "d7984ee8f56ef7563fd8da2a7a068ed7e9e551b5ab2e491e3602794a4a5e1079"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s016-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s016-p001.json",
+      "plan_sha256": "037db44f12d333a1ffc1279350ce6fbe82bd3f05763a3053022d79b9a3893afd",
+      "rows": 10000,
+      "series": "2:AG.LND.TOTL.K2",
+      "sha256": "358313ad49a0e404a445ebe9add037b018236f4d8c4ddefc5949e686d510a65c"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s016-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s016-p002.json",
+      "plan_sha256": "7e3d7690644bebc0e7446a79e2480c9a2d53bf9bd29bc07e261e13535155e0fd",
+      "rows": 7556,
+      "series": "2:AG.LND.TOTL.K2",
+      "sha256": "8e668020788ecb4d25272e712622fc42a78ec14f85afe6ac524d987563d5233c"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s017-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s017-p001.json",
+      "plan_sha256": "128f4bc84df64a9a6b7dae9627ebbf058307e2f68d21fb577e87a041e94a1815",
+      "rows": 10000,
+      "series": "2:AG.LND.TOTL.RU.K2",
+      "sha256": "919f548c4f497989c073f2a20ee35452e1fc40a552f0fa5154752ddc4f6e98f5"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s017-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s017-p002.json",
+      "plan_sha256": "577fb85723b6120b21b61f59768be7e6c2c00f6c284c0fbbdf017ed8631fbceb",
+      "rows": 7556,
+      "series": "2:AG.LND.TOTL.RU.K2",
+      "sha256": "b519ab9628565da0c9648f88602b99587c085bfbaf1c1b23323ddbf51e5e8756"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s019-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s019-p001.json",
+      "plan_sha256": "5add201bf7c724a34d069f93b6355f0c43b6044b649134808abeee3a14242dbe",
+      "rows": 10000,
+      "series": "2:AG.PRD.CREL.MT",
+      "sha256": "f109711e78531d19f759e3c2e6be1f2d64d0b924708f994ddf09111830121320"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s019-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s019-p002.json",
+      "plan_sha256": "be5a4bf87701147bbae51e40ca6b1e8932e11fb7f38e8a7c111a52effec7e3a0",
+      "rows": 7556,
+      "series": "2:AG.PRD.CREL.MT",
+      "sha256": "33ca0b54a8e677a5906691a46e1312ab06eeede25b600abcda20f4898714ba74"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-01/s020-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-01/_s020-p001.json",
+      "plan_sha256": "2d7176985a6ec6f4b7f4668d060892928f56be16f1a21aa825e31e676555c6af",
+      "rows": 10000,
+      "series": "2:AG.PRD.CROP.XD",
+      "sha256": "a5fe82693f1176fdc1d4f175be969bf0e45c164b10c4d2d9006afbb9dbced394"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s020-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s020-p002.json",
+      "plan_sha256": "de205deb55511fde8397e5f529609cbc1a4bfd9d29bc978f24eb7eba494d9c99",
+      "rows": 7556,
+      "series": "2:AG.PRD.CROP.XD",
+      "sha256": "eb6cedf5bbfa11cac767118fe01e26e57d15d2fbbc864dd6a056abd8d4c42706"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s021-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s021-p001.json",
+      "plan_sha256": "eee9762ae6d3f74c500821ff6e498d4ef9e71aebc9748e91f8d568e05602dd39",
+      "rows": 10000,
+      "series": "2:AG.PRD.FOOD.XD",
+      "sha256": "1b03f55b1b73255bd2ebfa15e52f294db33da3ee5f664e160671631b76027138"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s021-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s021-p002.json",
+      "plan_sha256": "2e254f6ee84642e046d93304791a89740bb42b9f87c9b82dd6d194481578b0a6",
+      "rows": 7556,
+      "series": "2:AG.PRD.FOOD.XD",
+      "sha256": "f78af45415c770477d30cf62eab5c3c4fa45b1a8e8ccc4762fc0cc976d1c9190"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s022-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s022-p001.json",
+      "plan_sha256": "5090abc8ba04894aa410320be4a99d74c5b3a5ac08c25e7f3132227ddee1eac8",
+      "rows": 10000,
+      "series": "2:AG.PRD.LVSK.XD",
+      "sha256": "db840768829f81ef09825f7b36e00a66beffd3b1a001ab5bc15b5d7b522f35cf"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s022-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s022-p002.json",
+      "plan_sha256": "5772e890a8620cbe795e9b66994fab7ed374768a4e3cc45468d94ebed3176ce5",
+      "rows": 7556,
+      "series": "2:AG.PRD.LVSK.XD",
+      "sha256": "6b7a8f5b498e53c6438f05f8364b8f4d7de42894163c2585ff96692c81d4a70c"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s023-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s023-p001.json",
+      "plan_sha256": "d9837c025f24294f4abbdf665e29dbd4059d2c539b1bb89372a8f842b5097163",
+      "rows": 10000,
+      "series": "2:AG.SRF.TOTL.K2",
+      "sha256": "bb98c7281336cc5265c6cd921d0b308c9d641f9e4d58e96105ef7e55474300d2"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s023-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s023-p002.json",
+      "plan_sha256": "a7f6fbda48762daf38d11e0af95608c1d632e0788a1cfa43255a3d1394706336",
+      "rows": 7556,
+      "series": "2:AG.SRF.TOTL.K2",
+      "sha256": "e6bb8425b497cb2e9ab2c5ff1af940c5e417baace1b675c3a7e6a37ad3af2562"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s024-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s024-p001.json",
+      "plan_sha256": "e05422d0202c4e4789cfb502d4121183bcaf13a15a256d78dfef863af8300095",
+      "rows": 10000,
+      "series": "2:AG.YLD.CREL.KG",
+      "sha256": "babaeac5ef4c25dd7ebcb91cfff7f62ede301167f57f6c491e34392dbb7897cc"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s024-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s024-p002.json",
+      "plan_sha256": "b905e58e9ffce889754359a1e25b1af3d015a0f523b98bf53361a39d225434bd",
+      "rows": 7556,
+      "series": "2:AG.YLD.CREL.KG",
+      "sha256": "d3e9f54d1f228fe1ad7f832c1d5f5db12d06b6ef82839a7f1da7c3b516f157ce"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s026-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s026-p001.json",
+      "plan_sha256": "d96bc3282843ac093e9ede7477d2053cc877764cb2f39638677ca4ce92e9b90e",
+      "rows": 10000,
+      "series": "2:EG.ELC.ACCS.RU.ZS",
+      "sha256": "464c05ab82c3316f9f01534d63fae6b6b8dda66d86f700f439d76a2fd5aaa465"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s026-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s026-p002.json",
+      "plan_sha256": "0d5f6dec3b40453fe4f92f4384147c829937ce9de85fe80e38a02ec89c3949cc",
+      "rows": 7556,
+      "series": "2:EG.ELC.ACCS.RU.ZS",
+      "sha256": "d28193e28a8d614b5b03061c79a17293227e6393576a5d9d6616c06885db0cc2"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s028-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s028-p001.json",
+      "plan_sha256": "f2a7fdd97a80b3b2d03ddeee6622a21dec0de3160bf3f52fe88fd0838f96a789",
+      "rows": 3180,
+      "series": "11:EN.AGR.EMPL",
+      "sha256": "41500a74f016bc92c1f88b101b454c35372aa883f6056ea34dbcada32a631f92"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s033-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s033-p001.json",
+      "plan_sha256": "bc84226477929c9d20bf4739fe47802b7b336561ac2c25abda08413f2f48db52",
+      "rows": 10000,
+      "series": "2:EN.POP.EL5M.RU.ZS",
+      "sha256": "982ad6f361dc73be58d7110aa01217d5f22a3c3963165782d8b30a22ff9554be"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s033-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s033-p002.json",
+      "plan_sha256": "c34b7dbf17d01f54e89ea1497aae1bca7e1a63d12b4cac4f673436ddea7db61e",
+      "rows": 7556,
+      "series": "2:EN.POP.EL5M.RU.ZS",
+      "sha256": "d0ee51641b07d89dc93a1aac1436a3617be4dbaf2f765aab32e2ac0215cebc35"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s034-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s034-p001.json",
+      "plan_sha256": "0155dd5ff7db1cfa8d69a8565a82ece8646ae11b8261bd3d6ad68f71e79de1ff",
+      "rows": 10000,
+      "series": "2:ER.H2O.FWAG.ZS",
+      "sha256": "f5175880bdf1de694769f62f454fe2c55b19f6c3e5c41c71bb699e4304136170"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s034-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s034-p002.json",
+      "plan_sha256": "f6d3f05fb142b8db11933a6e2c36283fe9d9479ecbddfa4b139ee9191de45b35",
+      "rows": 7556,
+      "series": "2:ER.H2O.FWAG.ZS",
+      "sha256": "bd7de9f21dfc0a0ec5f05005f0083fcf42b836ea636f08d8c638b62ce6872658"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s035-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s035-p001.json",
+      "plan_sha256": "4ec91710ca6a4d6efb82c1a19fcdf5fb00f54994aa4c2f8ae7f993813d712a09",
+      "rows": 10000,
+      "series": "2:NV.AGR.TOTL.CD",
+      "sha256": "da17aee8e984191d2c44a341d93558e7b679b8f18f93bfab7603e1ee2f1daa74"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s035-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s035-p002.json",
+      "plan_sha256": "c6dfe406b51ec6d482c0a8c59f6c9b47903200f4c0c990179894811a6daa7660",
+      "rows": 7556,
+      "series": "2:NV.AGR.TOTL.CD",
+      "sha256": "c976744f4c7c23ae04bfaff4d0b33b0c8603e37089d828d543855fe8a35d7191"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s036-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s036-p001.json",
+      "plan_sha256": "834db77df5a0aaade7a18709b12f7f37772279fec16046462f5aa4e1fa1ae848",
+      "rows": 10000,
+      "series": "2:NV.AGR.TOTL.ZS",
+      "sha256": "3533eea67d2cd3d7c02d4abd222c31f5de3c54f49f2bcfa5111648be314fa5f9"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s036-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s036-p002.json",
+      "plan_sha256": "86283f30033da9a7bdc490f00b7af8175e5301f1937e74b95731b30fc6e0cbf4",
+      "rows": 7556,
+      "series": "2:NV.AGR.TOTL.ZS",
+      "sha256": "9ecb570acdd24a89d5552c21c382da2c24d5aa572f67244f907910c00256b2af"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s041-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s041-p001.json",
+      "plan_sha256": "046eb4dbd08b39aa8ac42ad5ca1062f1869feac986c17e478e07d3ece692dda9",
+      "rows": 10000,
+      "series": "2:SL.AGR.EMPL.FE.ZS",
+      "sha256": "a8b239d0ab09ffa98bd16e52702590cbd06f682c68cd8cc834f7a25a08403ade"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s041-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s041-p002.json",
+      "plan_sha256": "1267c2f206f6b3fb6c68ce2777b42abe334e0573a08f48c708581ceff0396240",
+      "rows": 7556,
+      "series": "2:SL.AGR.EMPL.FE.ZS",
+      "sha256": "76d83d1c4b41e1888e2d568d23d4fad2f71768b4dde801ee7b8b5bbed3621bc1"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s042-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s042-p001.json",
+      "plan_sha256": "f0c4ebe31f4828d97d4c8e59c5c8e03b3c5d14215462386b9b196073fa0e0ec3",
+      "rows": 10000,
+      "series": "2:SL.AGR.EMPL.MA.ZS",
+      "sha256": "7d746a7db156dada4fa3bb09bc803ab2bff3ae4993c80621a89add1708040998"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s042-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s042-p002.json",
+      "plan_sha256": "9306b0c995e9d7a79372253ec2bb40af15e7064130069c6c87d63406e7ec8abb",
+      "rows": 7556,
+      "series": "2:SL.AGR.EMPL.MA.ZS",
+      "sha256": "8a77bb0d03ca0d9ea1e3c52fc42a9ceb9306eaa8735a20f5abb5820c07d7b18d"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s043-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s043-p001.json",
+      "plan_sha256": "35ff7a81f619538db1e58782ab769f9e400a54fbd1f0dca84122539b9b6a386b",
+      "rows": 10000,
+      "series": "2:SL.AGR.EMPL.ZS",
+      "sha256": "bc0f9195a51110a26ef917341577e512acb3eea2e5065838a54e588483593782"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s043-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s043-p002.json",
+      "plan_sha256": "2e1119ae0c6611a487443494cc37ad7364137c10e04734d8538a35510fb7a68b",
+      "rows": 7556,
+      "series": "2:SL.AGR.EMPL.ZS",
+      "sha256": "a4d13de2a250faca4bfdcd7be59259bc7bc7538e82cff2d9fabf53267fbceac0"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s044-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s044-p001.json",
+      "plan_sha256": "183b8863ac753cc5bfda31a6e596baa90dda20681d24fed405c485c3ef7e84da",
+      "rows": 10000,
+      "series": "2:SP.RUR.TOTL",
+      "sha256": "c4e8aec6222f2ded30db235c029effc4fdb3c2653fde09574e969a1793def0f8"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s044-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s044-p002.json",
+      "plan_sha256": "dab70ce892f4219d3418e1b5f75696b7fe3272df2344b4a1dd7e23d79c290b2c",
+      "rows": 7556,
+      "series": "2:SP.RUR.TOTL",
+      "sha256": "fdffb031f06a97c36c1747448805da1eeb419f81fe67c5192d0e8a2fd7ffcb9c"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s045-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s045-p001.json",
+      "plan_sha256": "7c5d1f47c016ad3f1bc69433fc0beab7d207d764dd84a47a666da4cf37d22f88",
+      "rows": 10000,
+      "series": "2:SP.RUR.TOTL.ZG",
+      "sha256": "0dd651e9aab83d1bc5cacaee0922ffde266695e471099cb0529fa93a84ca5a77"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s045-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s045-p002.json",
+      "plan_sha256": "648a9a34025e2a19188f1a5248156ce7333cf9ef6bb2506e4725ab47025b6253",
+      "rows": 7556,
+      "series": "2:SP.RUR.TOTL.ZG",
+      "sha256": "049543837284e62719c156e1c77f58d27a8ca20d973872d04a89fbd909a421bc"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s046-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s046-p001.json",
+      "plan_sha256": "125b4d5d5d50aa752e92c77464f2cc4e2667ee58e54e28812a2e53d85c06eb0f",
+      "rows": 10000,
+      "series": "2:SP.RUR.TOTL.ZS",
+      "sha256": "2d835ea013f513323fc11c26620befd0c50931b8bfa301c1d4199c5e0e002fa0"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s046-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s046-p002.json",
+      "plan_sha256": "8d787052a5e83676a5a47996216819e3abe47d66e018222f00e9d43cf9cc5ced",
+      "rows": 7556,
+      "series": "2:SP.RUR.TOTL.ZS",
+      "sha256": "5fc4f3361f2fd751f6a596be054daa70d4b3a6cfb34cee1e95e4ed1b5944d5c5"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s047-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s047-p001.json",
+      "plan_sha256": "1967c7626876a8853da5a39504641a79786cf90c8a86a5f7a73ce5a71537f044",
+      "rows": 10000,
+      "series": "2:TM.VAL.AGRI.ZS.UN",
+      "sha256": "022642308ad78a34553ee92d62d4588ee08bb08582a78f8679f2fc9f65300335"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s047-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s047-p002.json",
+      "plan_sha256": "2db02a434584b4292ae5520c86fe07b51fe79f8e145e3825e0266685422f9623",
+      "rows": 7556,
+      "series": "2:TM.VAL.AGRI.ZS.UN",
+      "sha256": "337a770bb57cb843ace3f53bab3ffe567561a337842aa0c79fd73d8767352a25"
+    },
+    {
+      "page": 1,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s048-p001.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s048-p001.json",
+      "plan_sha256": "4caa6e73f6f2b673934414095a884c118a007eda11b974ff70e90834a0a94d94",
+      "rows": 10000,
+      "series": "2:TX.VAL.AGRI.ZS.UN",
+      "sha256": "dee81a8b48aa14431b81a064074fa448e03b72af989aeecae50acf88abf1bdcf"
+    },
+    {
+      "page": 2,
+      "path": "data/raw/external/worldbank/global-worldbank-agriculture-20261027-02/s048-p002.json",
+      "plan_path": "data/interim/global-worldbank-agriculture-20261027-02/_s048-p002.json",
+      "plan_sha256": "b26ae6223707495285006bc4262d6ad2bb3bc1b070d8b8ba7a5c59bd04373610",
+      "rows": 7556,
+      "series": "2:TX.VAL.AGRI.ZS.UN",
+      "sha256": "478afda029af8a8650f6d4669c2b13bd0d12d848170e0e97bee0732f28301193"
+    }
+  ],
+  "run_id": "global-worldbank-agriculture-20261027-02",
+  "schema_version": "worldbank-agriculture-series-consumption-v2",
+  "scope": "All pages/unique keys validated for each completed source+indicator series in the frozen agricultural catalogue. Archived/current sources, nulls and aggregate geography remain separate. Incomplete series retained outside the completed export. Statistics are typed observations, not knowledge fragments or downstream permission/consultation acceptance.",
+  "series": [
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:AG.AGR.TRAC.NO",
+      "status": "partial_or_failed"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.CON.FERT.PT.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.CON.FERT.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.AGRI.K2",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.AGRI.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.ARBL.HA",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.ARBL.HA.PC",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.ARBL.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.CREL.HA",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.CROP.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.EL5M.RU.K2",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.EL5M.RU.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.FRST.K2",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.FRST.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.IRIG.AG.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.PRCP.MM",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.TOTL.K2",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.LND.TOTL.RU.K2",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:AG.LND.TRAC.ZS",
+      "status": "partial_or_failed"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.PRD.CREL.MT",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.PRD.CROP.XD",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.PRD.FOOD.XD",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.PRD.LVSK.XD",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.SRF.TOTL.K2",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:AG.YLD.CREL.KG",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:EA.PRD.AGRI.KD",
+      "status": "partial_or_failed"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:EG.ELC.ACCS.RU.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:EG.NSF.ACCS.RU.ZS",
+      "status": "partial_or_failed"
+    },
+    {
+      "pages": 1,
+      "rows": 3180,
+      "series": "11:EN.AGR.EMPL",
+      "source_name": "Africa Development Indicators",
+      "status": "complete"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:EN.ATM.METH.AG.KT.CE",
+      "status": "partial_or_failed"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:EN.ATM.METH.AG.ZS",
+      "status": "partial_or_failed"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:EN.ATM.NOXE.AG.KT.CE",
+      "status": "partial_or_failed"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:EN.ATM.NOXE.AG.ZS",
+      "status": "partial_or_failed"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:EN.POP.EL5M.RU.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:ER.H2O.FWAG.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:NV.AGR.TOTL.CD",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:NV.AGR.TOTL.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:SH.H2O.SAFE.RU.ZS",
+      "status": "partial_or_failed"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:SH.STA.ACSN.RU",
+      "status": "partial_or_failed"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:SI.POV.RUGP",
+      "status": "partial_or_failed"
+    },
+    {
+      "reason": "ValueError: World Bank response is not a paginated data array",
+      "series": "57:SI.POV.RUHC",
+      "status": "partial_or_failed"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:SL.AGR.EMPL.FE.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:SL.AGR.EMPL.MA.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:SL.AGR.EMPL.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:SP.RUR.TOTL",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:SP.RUR.TOTL.ZG",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:SP.RUR.TOTL.ZS",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:TM.VAL.AGRI.ZS.UN",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    },
+    {
+      "pages": 2,
+      "rows": 17556,
+      "series": "2:TX.VAL.AGRI.ZS.UN",
+      "source_name": "World Development Indicators",
+      "status": "complete"
+    }
+  ],
+  "staged_partial_rows": 0,
+  "status": "partial_statistical_partition",
+  "teacher_calls": 0
+}

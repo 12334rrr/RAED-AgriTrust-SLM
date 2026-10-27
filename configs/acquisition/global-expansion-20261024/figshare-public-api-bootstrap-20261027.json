@@ -1,0 +1,66 @@
+{
+  "allowed_hosts": [
+    "api.figshare.com",
+    "docs.figshare.com"
+  ],
+  "expanded_max_bytes": 8388608,
+  "max_attempts": 2,
+  "max_requests": 20,
+  "max_transfer_bytes": 41943040,
+  "min_interval_seconds": 1.1,
+  "objects": [
+    {
+      "dataset": "Figshare官方公开OAI集合/API文档[题录发现:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "xml",
+      "max_bytes": 8388608,
+      "object_id": "figshare-oai-sets",
+      "path": "data/raw/external/figshare/global-figshare-public-api-bootstrap-20261027-01/figshare-oai-sets.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "figshare-public-api-metadata",
+      "url": "https://api.figshare.com/v2/oai?verb=ListSets"
+    },
+    {
+      "dataset": "Figshare官方公开OAI集合/API文档[题录发现:非知识正文]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "html",
+      "max_bytes": 8388608,
+      "object_id": "figshare-api-docs",
+      "path": "data/raw/external/figshare/global-figshare-public-api-bootstrap-20261027-01/figshare-api-docs.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "figshare-public-api-metadata",
+      "url": "https://docs.figshare.com/v2/"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-figshare-public-api-bootstrap-20261027-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://docs.figshare.com/v2/",
+      "review_method": "official_public_OAI_metadata_API_documentation_checked",
+      "scope": "Independent documented public OAI ListSets and API documentation. Native USDA portal HTML403 remains stopped and is not retried through this source. No account API or files.",
+      "source_id": "figshare-public-api-metadata",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35
+}

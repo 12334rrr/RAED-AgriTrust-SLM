@@ -1,0 +1,17 @@
+from pathlib import Path
+import json,sqlite3,time,os
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();source='global-usda-agdata-oai-records-20261027-02';run='global-usda-agdata-visible-counts-20261027-01';work=root/'data/interim'/run;deadline=time.monotonic()+24*3600
+with lease(work/'_worker.lock'):
+ while True:
+  live=live_lease(root/'data/interim'/source/'_worker.lock');state=json.loads((root/'data/interim'/source/'_status.json').read_text());dbpath=root/'data/interim'/source/'_records.sqlite';count=None
+  if dbpath.is_file():
+   with sqlite3.connect(dbpath.resolve().as_uri()+'?mode=ro',uri=True)as db:count=db.execute('SELECT COUNT(*) FROM records').fetchone()[0]
+  m=root/'data/manifests'/source/'consumption.json';terminal=json.loads(m.read_text())if m.exists()else None
+  result={'at':now(),'pid':os.getpid(),'run_id':run,'status':terminal['status']if terminal else state['status']if live is True else'source_stopped_partial','metadata_items':count,'source_run':source,'live_lease':live,'formal_R1':0,'cost':0,'teacher_calls':0,'scope':'Read-only directory identifier count for visibility, possibly including deleted records. Not datasets/files acquired, knowledge fragments, source-purpose approval or completed global coverage.'}
+  if time.monotonic()>=deadline:result['status']='observation_deadline_source_may_continue'
+  atomic_json(work/'_status.json',result)
+  if live is not True or time.monotonic()>=deadline:break
+  time.sleep(30)

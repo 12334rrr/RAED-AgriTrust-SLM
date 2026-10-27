@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-27T01:12:59+00:00",
+  "known_children_left_to_finish": [
+    83971
+  ],
+  "known_spawn_record": "data/interim/global-source-consumption-20261027-02/_worldbank-series-process.json",
+  "observed_process": "  PID COMM             ELAPSED  %CPU\n82041 /opt/anaconda3/e   05:59   0.0\n",
+  "pid": 82041,
+  "reason": "Verified deterministic implementation failure: final source rehash uses Path subscript instead of path join; 3 regression errors. Real missing countryiso3code also causes systematic projection failures. Stop this known-broken controller for correctness, not observation age. Healthy unrelated source workers unchanged.",
+  "scope": "Completed verified raw assets, queue attempt history and partial files retained. No raw/index/old report deleted or falsely relabelled. Child transfers not killed.",
+  "signal": "SIGTERM"
+}

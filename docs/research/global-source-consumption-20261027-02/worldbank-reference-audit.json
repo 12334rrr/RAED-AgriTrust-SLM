@@ -1,0 +1,24 @@
+{
+  "acquisition_receipts_path": "data/quarantine/worldbank/global-worldbank-agriculture-20261027-02/acquisition_receipts.jsonl",
+  "acquisition_receipts_sha256": "33f7bc86b6fa5e7d9fe2ce40168ab8545687cf38a641a9852567c0f353a34988",
+  "all_exported_rows_reconstructed": 635196,
+  "at": "2026-10-27T01:35:34+00:00",
+  "audit_script_sha256": "16ecd39faddbbbac5bf8fc5883d146ad209e6fd0b8598fb22893336ece02a539",
+  "completed_source_indicator_series": 37,
+  "consumption_sha256": "2252bc1873788ed6c7098ff455d4af1dad8297c8210833afc847cbd91575df17",
+  "formal_R1": 0,
+  "geo_entity_types": {
+    "aggregate": 116424,
+    "country_or_economy": 515592,
+    "unclassified": 3180
+  },
+  "null_rows": 242897,
+  "numeric_non_null_rows": 392299,
+  "output_sha256": "047e78631779a32ae15538fff2d961fcb9051d76a62d0d47cd89eb0e2bc85325",
+  "raw_page_sha_and_bytes_checked": 73,
+  "rows_without_three_letter_code": 15060,
+  "run_id": "global-worldbank-agriculture-20261027-02",
+  "schema_version": "worldbank-independent-observation-reference-audit-v1",
+  "scope": "Every completed-export observation reconstructed from independent exact JSON numeric tokens and raw pointers; per-source series keys/counts, nulls, geo identity/aggregation, original units/status, raw hashes/bytes and successful download attempt times checked. Failed/deferred series and partial staging are not certified. Not a cross-source semantic-unique count, statistical truth proof, new rights grant or consultation prescription.",
+  "status": "passed"
+}
