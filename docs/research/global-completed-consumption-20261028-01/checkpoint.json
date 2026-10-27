@@ -1,0 +1,78 @@
+{
+  "R2_independent_hit5": "not_measured",
+  "R3_genuine_accepted": 0,
+  "R4_formal_independent": "not_demonstrated",
+  "active_index": {
+    "audit_path": "docs/research/global-completed-consumption-20261028-01/pmc0610-union-audit.json",
+    "audit_sha256": "015f10645f248f569455fb0394d6d0e0f732846a1d06b23bc45693c94c23a5a8",
+    "consumption_path": "data/manifests/global-consolidated-pmc0610-followup-20261028-01-index/consumption.json",
+    "consumption_sha256": "2906d6c21128580b9901be55a223350b05bf99b8374fe84896b4ae81b7bbcf4b",
+    "run_id": "global-consolidated-pmc0610-followup-20261028-01-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "at": "2026-10-27T17:31:04+00:00",
+  "cohorts": 24,
+  "compressed_workdb_reclaimed_bytes": 68024310011,
+  "cost": 0,
+  "current_head_including_unrelated_preserved_document_commits": "2705c20ff0af443dcb2e1f2dc6d7234932112e36",
+  "data_baseline_commit": "9b95658",
+  "disk_free_bytes": 191301423104,
+  "engineering_index_chunks": 887714,
+  "english_wiki_candidate_chunks": 64159,
+  "english_wiki_new_index_chunks": 0,
+  "english_wiki_normalized_records": 6825,
+  "formal_R1_accepted_not_demonstrated": true,
+  "goal_status": "active",
+  "govuk_body_rows": 6936,
+  "govuk_export_rows": 7186,
+  "net_new_engineering_chunks": 64098,
+  "prior_engineering_index_chunks": 823616,
+  "teacher_calls": 0,
+  "workers": [
+    {
+      "actual_worker_lease": true,
+      "observed_partitions": null,
+      "pid": 72374,
+      "process_live": true,
+      "ps": "PID COMM              ELAPSED  %CPU\n72374 /opt/anaconda3/e 03:35:33   0.0",
+      "run_id": "global-pmc-continuation-supervisor-20261027-01",
+      "status": "running",
+      "verified_objects": null
+    },
+    {
+      "actual_worker_lease": true,
+      "observed_partitions": null,
+      "pid": 71522,
+      "process_live": true,
+      "ps": "PID COMM                 ELAPSED  %CPU\n71522 /opt/anaconda3/e 01-00:21:08   0.0",
+      "run_id": "global-licensed-pmc-public-followup-20261027-01",
+      "status": "waiting_for_live_upstream_wave",
+      "verified_objects": null
+    },
+    {
+      "actual_worker_lease": true,
+      "observed_partitions": null,
+      "pid": 65495,
+      "process_live": true,
+      "ps": "PID COMM             ELAPSED  %CPU\n65495 /opt/anaconda3/e   55:57   7.6",
+      "run_id": "global-uk-guidance-landing-evidence-20261028-01",
+      "status": "acquiring",
+      "verified_objects": 383
+    },
+    {
+      "actual_worker_lease": true,
+      "observed_partitions": 15,
+      "pid": 13116,
+      "process_live": true,
+      "ps": "PID COMM             ELAPSED  %CPU\n13116 /opt/anaconda3/e   09:27   0.1",
+      "run_id": "global-worldbank-wds-type-continuation-20261028-03",
+      "status": "consuming_observed_type_query",
+      "verified_objects": null
+    }
+  ],
+  "worldbank_archive_complete_partitions": 1697,
+  "worldbank_archive_export_rows": 33200108,
+  "worldbank_archive_failed_partitions": 7,
+  "worldbank_archive_nonnull_rows": 5106422,
+  "worldbank_archive_null_rows": 28093686
+}

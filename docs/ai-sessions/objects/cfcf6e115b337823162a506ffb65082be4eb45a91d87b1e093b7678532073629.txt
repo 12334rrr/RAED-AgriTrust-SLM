@@ -1,0 +1,47 @@
+"""Read-only observed licence/content signals; never grants a purpose."""
+from pathlib import Path
+from html.parser import HTMLParser
+from collections import Counter
+import json,re,unicodedata
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();run='global-uk-guidance-landing-evidence-20261028-01';pp=root/'configs/acquisition/global-expansion-20261024/uk-guidance-landing-evidence-20261028.json';plan=json.loads(pp.read_text());statep=root/'data/interim'/run/'_status.json';statebytes=statep.read_bytes();state=json.loads(statebytes);candidate=root/plan['candidate_manifest']['path'];assert file_hash(candidate)==plan['candidate_manifest']['sha256'];rows={r['landing_object']:r for r in map(json.loads,candidate.open())};counts=Counter();reasons=Counter();pointers=[]
+class Signals(HTMLParser):
+ def __init__(self):super().__init__(convert_charrefs=True);self.text=[];self.hidden=0;self.licences=set();self.canonical=set()
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs);rels=set(a.get('rel','').split())
+  if 'license'in rels:self.licences.add(a.get('href',''))
+  if tag=='link'and'canonical'in rels:self.canonical.add(a.get('href',''))
+  if tag in ('script','style','noscript'):self.hidden+=1
+  if not self.hidden and tag in ('p','div','li','tr','br','h1','h2','h3','h4','td','th'):self.text.append('\n')
+ def handle_endtag(self,tag):
+  if tag in ('script','style','noscript')and self.hidden:self.hidden-=1
+  if not self.hidden and tag in ('p','div','li','tr','h1','h2','h3','h4'):self.text.append('\n')
+ def handle_data(self,t):
+  if not self.hidden:self.text.append(t)
+def key(t):return re.sub(r'\s+',' ',unicodedata.normalize('NFC',t)).strip()
+for obj in state['objects']:
+ counts['objects_declared']+=1
+ if obj['state']!='downloaded_verified':counts['not_yet_verified']+=1;continue
+ rel=obj['spec']['path'];p=root/rel;assert file_hash(p)==obj['sha256']and p.stat().st_size==obj['bytes'];row=rows[obj['id']];raw=json.loads((root/row['source_path']).read_text());assert file_hash(root/row['source_path'])==row['source_sha256'];html=p.read_text();parser=Signals();parser.feed(html);parser.close();details=raw.get('details')or{};bodies=[]
+ if isinstance(details.get('body'),str):bodies.append(details['body'])
+ for part in details.get('parts')or[]:
+  if isinstance(part,dict)and isinstance(part.get('body'),str):bodies.append(part['body'])
+ blockers=[];counts['landing_verified']+=1
+ if row['canonical_url']not in parser.canonical:blockers.append('landing_canonical_not_same')
+ if 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'not in parser.licences:blockers.append('no_explicit_ogl_v3_rel_license')
+ bodytext=[]
+ for htmlbody in bodies:
+  b=Signals();b.feed(htmlbody);b.close();bodytext.append(key(''.join(b.text)))
+ if not all(t in key(''.join(parser.text))for t in bodytext if t):blockers.append('api_body_not_whitespace_exact_in_landing')
+ if re.search(r'copyright|third[- ]party|©|all rights reserved|licensed under|Getty|Shutterstock|photo credit|<blockquote|<figcaption|<figure|<img|<picture', '\n'.join(bodies),re.I):blockers.append('body_media_or_licence_exception_signal')
+ if re.search(r'\b(pesticides?|insecticides?|herbicides?|fungicides?|acaricides?|nematicides?|dosages?|LD50|glyphosate|chlorpyrifos|imidacloprid)\b','\n'.join(bodytext),re.I):blockers.append('pesticide_or_dose_scope_review')
+ for reason in blockers:reasons[reason]+=1
+ if blockers:counts['held_for_additional_review']+=1
+ else:counts['all_observed_signals_match_but_not_approved']+=1
+ pointers.append(dict(content_id=row['content_id'],source_path=row['source_path'],source_sha256=row['source_sha256'],landing_path=rel,landing_sha256=obj['sha256'],blockers=blockers,rights_status='unapproved_signals_only'))
+work=root/'data/quarantine/govuk'/run;out=work/'signals-prefix-01.jsonl';assert not out.exists()
+with out.open('x')as f:
+ for p in pointers:f.write(json.dumps(p,ensure_ascii=False)+'\n')
+report=dict(at=now(),run_id=run,counts=dict(counts),blocking_signals=dict(reasons),snapshot_state_sha256=__import__('hashlib').sha256(statebytes).hexdigest(),signals_path=str(out.relative_to(root)),signals_sha256=file_hash(out),purpose_grants_added=0,formal_R1=0,scope='One observed verified landing prefix; exact canonical URL, explicit rel=license OGL v3 and API-body whitespace equality checked, plus conservative media/exception/pesticide signals. No absent hidden-rights, personal-data, applicability, factual-current-law or safety guarantee; all index/train purposes remain unapproved pending the complete source/quality protocol.')
+atomic_json(root/'docs/research/global-completed-consumption-20261028-01/uk-guidance-signals-prefix.json',report);print(json.dumps(report,indent=2))

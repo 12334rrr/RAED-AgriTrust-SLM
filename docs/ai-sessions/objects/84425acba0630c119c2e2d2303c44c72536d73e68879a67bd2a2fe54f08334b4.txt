@@ -1,0 +1,14 @@
+from pathlib import Path
+import json,urllib.parse
+from raed_agritrust.worldbank_documents import WorldBankDocumentsCurlQueue
+from raed_agritrust.data_pipeline.inventory import atomic_json
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();prefix=root/'configs/acquisition/global-expansion-20261024';old=json.loads((prefix/'worldbank-agriculture-documents-page1000-20261027.json').read_text());run='global-worldbank-documents-sort-probe-20261028-01';u=urllib.parse.urlsplit(old['objects'][0]['url']);query=urllib.parse.parse_qs(u.query);query.update(srt=['id'],order=['asc']);objects=[]
+for offset in (0,1000):
+ args={**query,'os':[str(offset)]};objects.append({**old['objects'][0],'object_id':'sorted-offset-'+str(offset),'url':urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(args,doseq=True))),'path':f'data/raw/external/worldbank-documents/{run}/page-{offset:06d}.json'})
+plan={**old,'run_id':run,'objects':objects,'max_requests':4,'max_attempts':2,'max_transfer_bytes':32*2**20,'scope':'Bounded empirical check of an explicit sort query after prior default-ranking overlap. Passing counts does not prove that undocumented sort values were honored; observed global order/identity disjointness required before a new full query.'};p=prefix/'worldbank-documents-sort-probe-20261028.json';assert not p.exists();atomic_json(p,plan);s=WorldBankDocumentsCurlQueue(root,plan).run();print(json.dumps({k:s[k]for k in ('status','verified_objects','verified_bytes')}))
+if s['status']=='snapshot_complete':
+ ids=[];sizes=[]
+ for obj in objects:
+  d=json.loads((root/obj['path']).read_text());keys=[r['id']for k,r in d['documents'].items()if k!='facets'];ids.append(keys);sizes.append(d['total'])
+ flat=ids[0]+ids[1];r=dict(at=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),run_id=run,page_sizes=list(map(len,ids)),advertised_totals=sizes,overlap_ids=len(set(ids[0])&set(ids[1])),strict_numeric_increasing=all(int(a)<int(b)for a,b in zip(flat,flat[1:])),strict_lexical_increasing=all(a<b for a,b in zip(flat,flat[1:])),first_ids=ids[0][:3],second_first_ids=ids[1][:3],formal_R1=0,scope=plan['scope']);atomic_json(root/'docs/research/global-completed-consumption-20261028-01/wds-sort-probe.json',r);print(json.dumps(r,indent=2))

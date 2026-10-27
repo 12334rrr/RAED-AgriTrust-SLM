@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-27T17:29:52+00:00",
+  "audit_script_sha256": "9377b9c428525e2e494c94b1b508234f4dd6a0a4658e8edb7ed868c086e4757e",
+  "changed_payload_versions": 0,
+  "changed_variants_path": "data/quarantine/worldbank-documents/global-worldbank-wds-prefix-20261028-01/changed_variants.jsonl",
+  "changed_variants_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cost": 0,
+  "expected_query_pages": 204,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "metadata_items": 99017,
+  "metadata_path": "data/quarantine/worldbank-documents/global-worldbank-wds-prefix-20261028-01/metadata.jsonl",
+  "metadata_sha256": "e119cc26e5612771536084d2efecfbb9dd1963f55039e011cf03237f4d47d708",
+  "not_additive_with_type_partitions": true,
+  "occurrences_path": "data/quarantine/worldbank-documents/global-worldbank-wds-prefix-20261028-01/occurrences.jsonl",
+  "occurrences_sha256": "7c382535de7a0e54e733226e5345df8dde338b0d32018c719485dcb9a7d9a8bd",
+  "raw_pages_checked": 101,
+  "repeated_identity_occurrences": 1983,
+  "returned_occurrences": 101000,
+  "run_id": "global-worldbank-wds-prefix-20261028-01",
+  "schema_version": "worldbank-partial-discovery-prefix-reference-v1",
+  "scope": "All held committed first-observed metadata, changed versions and occurrences independently reconstructed against original public JSON and raw SHA/bytes. Export is a stopped partial prefix, not complete query/global coverage, relevant document bodies, acquired assets, usage approval or knowledge fragments; later typed queries overlap these IDs.",
+  "source_run": "global-worldbank-wds-discovery-20261028-01",
+  "status": "partial_discovery_prefix_reference_checked",
+  "teacher_calls": 0,
+  "uncompleted_queue_failures": [
+    {
+      "error": "HTTP 400",
+      "queue": "global-worldbank-wds-discovery-20261028-01-p0101",
+      "state": "failed"
+    }
+  ],
+  "unique_coverage_proved": false
+}

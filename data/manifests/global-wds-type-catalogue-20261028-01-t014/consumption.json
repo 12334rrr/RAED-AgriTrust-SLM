@@ -1,0 +1,80 @@
+{
+  "advertised_query_hits": 4382,
+  "at": "2026-10-27T17:30:42+00:00",
+  "changed_payload_versions": 0,
+  "changed_variants_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t014/changed_variants.jsonl",
+  "changed_variants_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "config_sha256": "211ecdcc2866ad0ff71ec657571fda292675bf5f6a920b10c47f6612a4b95298",
+  "cost": 0,
+  "expected_pages": 5,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "metadata_items": 4379,
+  "metadata_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t014/metadata.jsonl",
+  "metadata_sha256": "99d1cef47c8dabc8961b1a6a2f1dc50b1f7f8969a06cc8b46bea30af3878f82b",
+  "module_sha256": "00653661e64cb94d5c892f36ed4b291fcc3dc888833d88ac9f811b2a9fbeb135",
+  "normalized_pages": 5,
+  "observed_advertised_totals": [
+    4382
+  ],
+  "occurrences_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t014/occurrences.jsonl",
+  "occurrences_sha256": "e487efb620153e24c74e018e1e9e6fc5048e63eeeb509b5c8f95e6d7020984c4",
+  "pages": [
+    {
+      "advertised_total": 4382,
+      "offset": 0,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-seed-20261028-01-t014/page-000000.json",
+      "plan_path": "data/interim/global-worldbank-wds-type-continuation-20261028-03/_seed-plan-014.json",
+      "plan_sha256": "574e821198468039fa9fe7706ac4dcc6f3394916c63db7a9c35c7cdea9485823",
+      "rows": 1000,
+      "sha256": "e869646b8ac6ca670c7be3033498e6efe12dcb17d41e39f1a74007d5aa62b637"
+    },
+    {
+      "advertised_total": 4382,
+      "offset": 1000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t014/page-001000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t014/_plan-0001.json",
+      "plan_sha256": "3344b3560387c5bf72da9d1cb17e86d40ec16b682ecb7b5d4a65201aa17f94b4",
+      "rows": 1000,
+      "sha256": "6b86d0850f3aec0a8bcc1ad1d237c9dcb9834f0bb9fb0a6bc09c281da2f53f7b"
+    },
+    {
+      "advertised_total": 4382,
+      "offset": 2000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t014/page-002000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t014/_plan-0002.json",
+      "plan_sha256": "1beb3648e697153d61b9d93e5fde5bd715c288b19cde312f856f7db74799d695",
+      "rows": 1000,
+      "sha256": "5d4239bf6f229395713181415153eac2630355fcf2c3acf119b912e4281cd1cf"
+    },
+    {
+      "advertised_total": 4382,
+      "offset": 3000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t014/page-003000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t014/_plan-0003.json",
+      "plan_sha256": "59e93b88116326f1de429365c243f603b7706dd891d2c32057cfb11808a22f54",
+      "rows": 1000,
+      "sha256": "e8aa5e838680e69feceb4a92abb85f1d5c9c11f916c19f5c1670aa5a61a49024"
+    },
+    {
+      "advertised_total": 4382,
+      "offset": 4000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t014/page-004000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t014/_plan-0004.json",
+      "plan_sha256": "d3cb422513e99a45fc03dd74a05524875bda36e015d398334720fd3d1b4c91c2",
+      "rows": 382,
+      "sha256": "1553ef4664b88fb5c4c7dcc35eaddc7c0e194cfecfca5b0ce0ddce7af5eab40f"
+    }
+  ],
+  "query_url": "https://search.worldbank.org/api/v3/wds?format=json&qterm=agriculture&fl=docdt%2Ccount%2Cdocty%2Crepnb%2Cpdfurl%2Ctxturl%2Cdocna%2Cabstracts%2Clang%2Ctopic%2Csubtopic%2Cseccl&rows=1000&os=0&docty_exact=Pre-2003+Economic+or+Sector+Report",
+  "repeated_identity_occurrences": 3,
+  "returned_occurrences": 4382,
+  "run_id": "global-wds-type-catalogue-20261028-01-t014",
+  "schema_version": "worldbank-public-document-catalogue-v2",
+  "scope": "All offsets declared from the first response were consumed; first-observed unique records, all changed payload variants and every original occurrence retained separately. Duplicates/total drift prevent a unique-coverage claim. Mutable upstream is not a guaranteed historical snapshot. Discovery metadata is not agricultural relevance, acquired files, usage approval or knowledge fragments.",
+  "status": "declared_offsets_consumed_coverage_not_proved",
+  "teacher_calls": 0,
+  "transport_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385",
+  "unique_coverage_proved": false
+}

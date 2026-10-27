@@ -1,0 +1,22 @@
+from pathlib import Path
+import urllib.request,tarfile,hashlib,json
+from raed_agritrust.acquisition import UA
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();work=root/'data/interim/global-completed-consumption-20261028-01';url='https://poppler.freedesktop.org/poppler-26.05.0.tar.xz';out=work/'_poppler-26.05.0.tar.xz';request=urllib.request.Request(url,headers={'User-Agent':UA,'Accept-Encoding':'identity'})
+if not out.exists():
+ with urllib.request.urlopen(request,timeout=35)as response,out.open('xb')as writer:
+  assert response.status==200
+  size=0
+  while chunk:=response.read(1024*1024):
+   size+=len(chunk)
+   if size>8*2**20:raise ValueError('upstream source exceeds evidence budget')
+   writer.write(chunk)
+with tarfile.open(out,'r:xz')as archive:
+ members=archive.getmembers();assert sum(m.size for m in members if m.isfile())<128*2**20
+ sources={}
+ for name in ('COPYING','utils/pdftoppm.cc','CMakeLists.txt'):
+  member=archive.getmember('poppler-26.05.0/'+name);assert member.isfile()and member.size<2**20;content=archive.extractfile(member).read();sources[name]=content
+assert b'GNU GENERAL PUBLIC LICENSE'in sources['COPYING']and b'Version 2'in sources['COPYING'];header=sources['utils/pdftoppm.cc'][:8000].decode();assert 'under GPL version 2 or later'in ' '.join(header.replace('//','').split())
+record=dict(at=now(),component='Poppler standalone CLI',version='26.05.0',official_source_url=url,source_archive_sha256=file_hash(out),reviewed_source_files={k:hashlib.sha256(v).hexdigest()for k,v in sources.items()},licence='GPL-2.0-or-later (pdftoppm source header; standalone bundled command, no redistribution or linking)',installed_bundle='26.1025.11240',installed_package_spec='poppler=26.05.0=hd83632c_3',usage='Optional local read-only PDF page rendering; no dependency installed, source/binary redistributed or project material uploaded.')
+atomic_json(root/'docs/research/global-completed-consumption-20261028-01/poppler-source-review.json',record);print(json.dumps(record,indent=2))

@@ -1,0 +1,71 @@
+{
+  "advertised_query_hits": 3688,
+  "at": "2026-10-27T17:31:43+00:00",
+  "changed_payload_versions": 0,
+  "changed_variants_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t017/changed_variants.jsonl",
+  "changed_variants_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "config_sha256": "c585a781b77fe3f4c8e0e38231ac68784b44959175753fe75f51246509fb9066",
+  "cost": 0,
+  "expected_pages": 4,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "metadata_items": 3688,
+  "metadata_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t017/metadata.jsonl",
+  "metadata_sha256": "1ca01d15fafdc68c9288da857b542d9747cd2e80b473d585f4a33a43f585ed38",
+  "module_sha256": "00653661e64cb94d5c892f36ed4b291fcc3dc888833d88ac9f811b2a9fbeb135",
+  "normalized_pages": 4,
+  "observed_advertised_totals": [
+    3688
+  ],
+  "occurrences_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t017/occurrences.jsonl",
+  "occurrences_sha256": "c4f1340016be152528267bed7d2cfc3bfb5b92eaa56157dde6b138bf3f31fe3d",
+  "pages": [
+    {
+      "advertised_total": 3688,
+      "offset": 0,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-seed-20261028-01-t017/page-000000.json",
+      "plan_path": "data/interim/global-worldbank-wds-type-continuation-20261028-03/_seed-plan-017.json",
+      "plan_sha256": "0c9074c630b4c6cb3dad788e6770609162d82527b87f6903a3a621629d11047d",
+      "rows": 1000,
+      "sha256": "527491fb8ceb544840e7fd0641c48e3b488cacfa2c7e46b9fca1eceb1ad1c5f5"
+    },
+    {
+      "advertised_total": 3688,
+      "offset": 1000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t017/page-001000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t017/_plan-0001.json",
+      "plan_sha256": "7b7a8919e97a230109659a15dda90b45d0b390fe0f8285efc2132ac0402d8437",
+      "rows": 1000,
+      "sha256": "8511fae7cc1d8482f493bdfe30122d102d727ae9d47dfc78288e9f2a4f01a4b4"
+    },
+    {
+      "advertised_total": 3688,
+      "offset": 2000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t017/page-002000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t017/_plan-0002.json",
+      "plan_sha256": "852c66d8a7da5cf28b3c0d517bf597218b26a042c5969ef1eb56d4f0693c5ef7",
+      "rows": 1000,
+      "sha256": "ee02390ff694fe58e68edb8eb6300633963ffed26bac1a78167cf799e75c8446"
+    },
+    {
+      "advertised_total": 3688,
+      "offset": 3000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t017/page-003000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t017/_plan-0003.json",
+      "plan_sha256": "ca776e1a786be16f02bb56f527c0adcf24c05fee7c5cc10ae1ba6798c5dccd59",
+      "rows": 688,
+      "sha256": "6f7874fc36bce71595e8ca23e281ba0fe3e3db1a13383b8446a82867dcf8812a"
+    }
+  ],
+  "query_url": "https://search.worldbank.org/api/v3/wds?format=json&qterm=agriculture&fl=docdt%2Ccount%2Cdocty%2Crepnb%2Cpdfurl%2Ctxturl%2Cdocna%2Cabstracts%2Clang%2Ctopic%2Csubtopic%2Cseccl&rows=1000&os=0&docty_exact=Project+Paper",
+  "repeated_identity_occurrences": 0,
+  "returned_occurrences": 3688,
+  "run_id": "global-wds-type-catalogue-20261028-01-t017",
+  "schema_version": "worldbank-public-document-catalogue-v2",
+  "scope": "All offsets declared from the first response were consumed; first-observed unique records, all changed payload variants and every original occurrence retained separately. Duplicates/total drift prevent a unique-coverage claim. Mutable upstream is not a guaranteed historical snapshot. Discovery metadata is not agricultural relevance, acquired files, usage approval or knowledge fragments.",
+  "status": "declared_document_catalogue_complete",
+  "teacher_calls": 0,
+  "transport_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385",
+  "unique_coverage_proved": true
+}

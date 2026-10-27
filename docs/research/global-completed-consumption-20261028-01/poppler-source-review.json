@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-27T17:03:35+00:00",
+  "component": "Poppler standalone CLI",
+  "installed_bundle": "26.1025.11240",
+  "installed_package_spec": "poppler=26.05.0=hd83632c_3",
+  "licence": "GPL-2.0-or-later (pdftoppm source header; standalone bundled command, no redistribution or linking)",
+  "official_source_url": "https://poppler.freedesktop.org/poppler-26.05.0.tar.xz",
+  "reviewed_source_files": {
+    "CMakeLists.txt": "0d2cf97c8d59d8e72a930518dd39952ca90b09eea8e80b217cced10f002a14e8",
+    "COPYING": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+    "utils/pdftoppm.cc": "42f6020f7614fc387c671c75a3d87797c280244c1a7f48cd2336abc414e08ddc"
+  },
+  "source_archive_sha256": "6fef27ff04f37db43054c86bcdff6128c9fb1f6af4ef3c8b369a7e9abd68d0bb",
+  "usage": "Optional local read-only PDF page rendering; no dependency installed, source/binary redistributed or project material uploaded.",
+  "version": "26.05.0"
+}

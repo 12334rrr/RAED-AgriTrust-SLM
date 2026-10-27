@@ -1,0 +1,494 @@
+{
+  "advertised_query_hits": 50472,
+  "at": "2026-10-27T17:26:01+00:00",
+  "changed_payload_versions": 0,
+  "changed_variants_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/changed_variants.jsonl",
+  "changed_variants_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "config_sha256": "a216b4a34e9c12270357c81298fdb489b42ef42e1d666a8a3a407ab0aa728aeb",
+  "cost": 0,
+  "expected_pages": 51,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "metadata_items": 50114,
+  "metadata_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/metadata.jsonl",
+  "metadata_sha256": "945b426056fd6fb1d41b9282e1123908bb0354ed41d175766f7cc4c4bb994410",
+  "module_sha256": "00653661e64cb94d5c892f36ed4b291fcc3dc888833d88ac9f811b2a9fbeb135",
+  "normalized_pages": 51,
+  "observed_advertised_totals": [
+    50472
+  ],
+  "occurrences_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/occurrences.jsonl",
+  "occurrences_sha256": "7543a9b42926be2f39b0f5b4c75e60552ba188a8ef4c3c8d0377dd42e5af182c",
+  "pages": [
+    {
+      "advertised_total": 50472,
+      "offset": 0,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-seed-20261028-01-t006/page-000000.json",
+      "plan_path": "data/interim/global-worldbank-wds-type-continuation-20261028-03/_seed-plan-006.json",
+      "plan_sha256": "8870e2606bc412123e4009b2c152a853f98cbf5b61908a1b6f1e2f2c08b9b868",
+      "rows": 1000,
+      "sha256": "cc700e61a67a631470bc1d87c369ccf147f084c7f9323bde3cfa7316cc73a507"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 1000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-001000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0001.json",
+      "plan_sha256": "786da2986907dc3cffbd8fc1c1b07703b4520acce01bfa4df0e8c3dbb7db95ef",
+      "rows": 1000,
+      "sha256": "48cb8ba79ab5b037f3f512d53bdf5ef49c89591612fc02fe1ce5da3c4c87ac9b"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 2000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-002000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0002.json",
+      "plan_sha256": "9392fed34525955c76a7d3fa11e5d84cd0b3bfb861f901d3b8fb3b7195b8a0a9",
+      "rows": 1000,
+      "sha256": "d3b6ef4caca3f5694c404d56a9f1010de1df79ac3f9e97eddf38ae7f29bbd301"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 3000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-003000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0003.json",
+      "plan_sha256": "bd1f36172fdaf2af1b1361d2f52d94ee51479e94e0280187d4542df2b998bd97",
+      "rows": 1000,
+      "sha256": "119efba5041c06978fdcb8ffe83869a6fbdd2a30dcbe9482eeada7317392caf8"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 4000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-004000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0004.json",
+      "plan_sha256": "52bc2dd18287073808866e3906c741690cb9a1ba7ccdcdb3363148f82fe620e5",
+      "rows": 1000,
+      "sha256": "8dcee2fd2849b26b83499eb4d33e1d704c33975c1c6eace57c9176d71b04011c"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 5000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-005000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0005.json",
+      "plan_sha256": "d527a6851cec08547ccd98dd62e8ad77cd71254f2f6c230ae5c750ced3981ebc",
+      "rows": 1000,
+      "sha256": "07258cc3182ca0fdeccdd51e5120258c9454f8b52635784a17abe631665dd9d7"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 6000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-006000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0006.json",
+      "plan_sha256": "323ac32a63b68893d8c26e7deef5322dd42e34828224f75da6f625f56a53fc1d",
+      "rows": 1000,
+      "sha256": "3267d1e023a864e1b37f478fa7eb524de5ece5b3d5de0506a0f47a3e054592cd"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 7000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-007000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0007.json",
+      "plan_sha256": "28dbcbab1ea6cd39bc157b3a90169a6f362a8b01d5fb03fdcb0f5c03ee443948",
+      "rows": 1000,
+      "sha256": "4d572a9bf082751be502aeb1ae4fbf5c96af09ef95fd3abb87d07b3e86a678a3"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 8000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-008000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0008.json",
+      "plan_sha256": "ecf179e5709f89f4f234d7db5eaa5169eb33845d91fcd185f31fd9a54496e4a0",
+      "rows": 1000,
+      "sha256": "0148979909170269acf7efef4cb6001a4c7aafebb574c4e3e503a3163dd17de5"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 9000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-009000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0009.json",
+      "plan_sha256": "be85574d4f5837adc2c2b23801bd1a00844567290023b93f99b75651af77c674",
+      "rows": 1000,
+      "sha256": "f64ddd64433502cb555304133c95be908e5dc036c3cc340995b8c76a87a8c6c4"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 10000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-010000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0010.json",
+      "plan_sha256": "37ce31fd4b9b7ca02f97f097d6d3fef7cfb35afb06e5e55298fcf9baf656393a",
+      "rows": 1000,
+      "sha256": "93b2d9eab4785d2b9253797b9f7bf2d1e9d4e5e9adfb75acaa517034fead3d68"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 11000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-011000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0011.json",
+      "plan_sha256": "eee792cf342685de867611f62aa3095c236914108e8e5b76e9965211b9259947",
+      "rows": 1000,
+      "sha256": "8d9fac5abd223616c654024467498c0b058397080cb4693d246fbfdf8b07e31d"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 12000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-012000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0012.json",
+      "plan_sha256": "8a4309e8f27cea0992a3d9464d0b45034b77ae22f3099a7a33a7cb2c4283c67c",
+      "rows": 1000,
+      "sha256": "ee5d7af94936f35350e89998722f5b94ce7bbc85d5eeea9b0f000f382004ec63"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 13000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-013000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0013.json",
+      "plan_sha256": "ee202aaecf91afec8712e471168625b762a6de3f95358fafed3d38aec2d80ee1",
+      "rows": 1000,
+      "sha256": "4bd17a035c8184118af885c861dd7cae5a6f302bf557fa9a104f9d1815f661e7"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 14000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-014000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0014.json",
+      "plan_sha256": "16c7f6c6ed26c3c889258f97ffe97fb9e03be4e77b95fb957ca897d3194315d8",
+      "rows": 1000,
+      "sha256": "c137f1322888b7467d94d968ca4b57283ba0ba554cce3dc98067343fcd3dae6d"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 15000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-015000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0015.json",
+      "plan_sha256": "9f2b4677154937fb7059bc6af6e53fc956f4c77010f60f4f1f6f81bfb4723de5",
+      "rows": 1000,
+      "sha256": "ab27c2981d13403dcfe3b8fe9e79d6bfcbc8535166972b9de185eb4d89c7757c"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 16000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-016000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0016.json",
+      "plan_sha256": "54cd4440542f363e9b745a58f09cdc7179e9ad7ad1d2087b9ad5c3ee63c60e58",
+      "rows": 1000,
+      "sha256": "aa0e3c8fe49b131cf9c45fe939dfd97d5373587066a1b1c924d35f28bc7e908f"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 17000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-017000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0017.json",
+      "plan_sha256": "ac325bc2367be79c236ca8c7aded819e9e88727cedce7970f112cad839cb9b3f",
+      "rows": 1000,
+      "sha256": "df03c23dc8b9c3cb3d8ece7937920faf2abdad20326b6d4bc539327a150d85a2"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 18000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-018000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0018.json",
+      "plan_sha256": "2990b4d33684234cb920b69e95afcd63ae357b12e3a5645192b1252e714d7065",
+      "rows": 1000,
+      "sha256": "73b7d06a33ad48c2190c3feb93d0787ec5646d15efef379ddf928df3709fc316"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 19000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-019000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0019.json",
+      "plan_sha256": "277b0b29a04fb1670a9f8772ce93e4fb6cae80644659e877d25df0f77817d7f0",
+      "rows": 1000,
+      "sha256": "e3b0c3cc7ba15893db0b34be39e041e98a465e928fd1821b0e6403bca9ec1a44"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 20000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-020000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0020.json",
+      "plan_sha256": "0d7112d4b059c28e1bc7872114b73b9a0bdaba16589fe14d8404de1af5f7345a",
+      "rows": 1000,
+      "sha256": "bed5de916d56a3205cbcf109ef0a525c0f1cc60b126cf6b40636d3e8cc2bc190"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 21000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-021000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0021.json",
+      "plan_sha256": "3adcacb0b48a320b195b0927d41165b5166f12c3a2a38a3900d2caeef5cc78d3",
+      "rows": 1000,
+      "sha256": "3f77a8598dbe39795d0888cb3b9f94af819a8b8993f0585638ff5851c58e7620"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 22000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-022000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0022.json",
+      "plan_sha256": "34e1e27fb02c2b6d277d6e0e3af8e090a11db1e0112298a492d8d5ca11a9eb8c",
+      "rows": 1000,
+      "sha256": "97b6050a868dfb55629ac01eeabe89ad071282f9e4a4c3da346eff2d991f2710"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 23000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-023000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0023.json",
+      "plan_sha256": "a574e482d8a442818c18004f56aab9bbaf360b1fef170f8e06f8e5d778d5e564",
+      "rows": 1000,
+      "sha256": "c1ce312c67cf07427a0e9ce3e17d1cb7418242f3911f62ea329a87cacd27693c"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 24000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-024000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0024.json",
+      "plan_sha256": "8439c623c44b1a33486ba3638e3ebe6d80b594a443e309fe850e858048de065c",
+      "rows": 1000,
+      "sha256": "6c44850d86b314d41dd1ac042db8dca89dcc5dda3ebf42a5d46cee5912e4b915"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 25000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-025000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0025.json",
+      "plan_sha256": "cfe92c14c9829ea721d020a61e8562d30de4bd9ca27072d73623a99d6e6dcd1c",
+      "rows": 1000,
+      "sha256": "bee6d33cc1216392dfffb03e20018048a063fa8e8784eff72ebe1e8891e042d3"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 26000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-026000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0026.json",
+      "plan_sha256": "833c9a2e161417c5450c51b5117f2abb840712e380d73ee4c51907791c3b0f68",
+      "rows": 1000,
+      "sha256": "44aaa04dc83d472311dedc910d23470d70f4e1ce3f5fd82c6e390ff9fdf2f5be"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 27000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-027000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0027.json",
+      "plan_sha256": "d0176f5d1b4332b7ccf7025584e278364014386339e20fac148673e5f7145a48",
+      "rows": 1000,
+      "sha256": "ade8967912233b6380485bbdbeb8ccde8c5c0474a225fc005ed1495367657f9d"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 28000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-028000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0028.json",
+      "plan_sha256": "b9a576b90a66236af7f8e6d62e2551dbf19634081e445319042b93e8e77f408b",
+      "rows": 1000,
+      "sha256": "ccf5039eb8e162f0ba4011e94ec476ecf431ffc2347895767f554880ab8fbe92"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 29000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-029000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0029.json",
+      "plan_sha256": "d1664f2415395050ce98469d01e8cdb5ae051218557eef97156de9591eff9f0e",
+      "rows": 1000,
+      "sha256": "687aa0f07efd155055780820989860dc956acf2e34bbcabe16440d92e8c572d6"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 30000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-030000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0030.json",
+      "plan_sha256": "ad40088b8261306c3af8f3481ec88eede5dd0847ba55e1fed5958faf3e976b02",
+      "rows": 1000,
+      "sha256": "47d89890918b148bcf68ed4adc06d224128192cc9772bf4b4131d12bba48934e"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 31000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-031000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0031.json",
+      "plan_sha256": "df7917ec568da7dc90f35b7a174288c508e9357bca047802da135f3f93070d16",
+      "rows": 1000,
+      "sha256": "182ae6cd7a6f1614ec0259b56e8b0ef0c830bc23bd5fd4f9308fc471c16daab9"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 32000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-032000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0032.json",
+      "plan_sha256": "b7857cbc96999dcea0efa7d79c66838e70519e2947c8138b194257b5e4f1a83c",
+      "rows": 1000,
+      "sha256": "1f3ad70120796b636cc61897c3edf0ddcafdd2abc30f1730af977b783fcb08f5"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 33000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-033000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0033.json",
+      "plan_sha256": "a7edf934803db1eaafe889461066837ba21aee90c38360b4110f8b7e8a147436",
+      "rows": 1000,
+      "sha256": "3e3661a9ba3784d4c4f175a818ccc5d01bfa6346ec14e9d9d86246e9daa17733"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 34000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-034000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0034.json",
+      "plan_sha256": "80be4e05fc0a13af90a16b65e01d2aa3a6fa32cc461d3a846dd09f08c2dae13f",
+      "rows": 1000,
+      "sha256": "9f0ee087eaabeb54b5e4908757bf10aeaf731776bf51f02474d46207375f772b"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 35000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-035000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0035.json",
+      "plan_sha256": "3fd2597d366427c9b530e6679cb74c6461f6c1baf1f997a5a1ddd9788c288212",
+      "rows": 1000,
+      "sha256": "9c5cc11339a33d7b452ce38da67cf9f388cce5e21f360d74191d317fbb97a8a1"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 36000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-036000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0036.json",
+      "plan_sha256": "9ba02ac65c1b75f4de1301e8786b32bdf071b8a2898b8e995aaae0192034e3de",
+      "rows": 1000,
+      "sha256": "2ee30adfeba1e0f5425c2e227272b6501919567dc27a17eb65d2ebb2f61eb6a9"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 37000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-037000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0037.json",
+      "plan_sha256": "3a7fcfff2c72e9a42b56cafb8242f448211424c1b400d85db63521df9235b858",
+      "rows": 1000,
+      "sha256": "b7c719b0e0f923ef5ca4e04ae01a044a3463631e56ea95cd9a4e70c03c2afddb"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 38000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-038000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0038.json",
+      "plan_sha256": "ce246f97f6f143241071d914ae464f278c209fa1483c5a012d0f2a0a76433927",
+      "rows": 1000,
+      "sha256": "e17a5a2294d865c10b8444d4c138356e7830caaada18a1eb701fc7bdd293b0ca"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 39000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-039000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0039.json",
+      "plan_sha256": "a127a580045e30bfa57a2810300974492f45b30cebe2413db567130d6cdaad13",
+      "rows": 1000,
+      "sha256": "0e505ed5db5b2f96077c92e256b34cff9e825d9a819f851e803e6adb87c4fe52"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 40000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-040000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0040.json",
+      "plan_sha256": "6ce99c625dd008530d4bb3b65db83d9a190b86b7077ceb36686e0177e3bbf863",
+      "rows": 1000,
+      "sha256": "0ffac2488e426ca295df8572c15a774fccf6a7f1df51e7411aaf47becb97bdb3"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 41000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-041000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0041.json",
+      "plan_sha256": "f015714a492d6f5d6b4549f82c5a240504831c51076bb8894ab983eb03dc3654",
+      "rows": 1000,
+      "sha256": "53ffcf4f3ed07c30473b212c35b6d24188a8fa4d516d558b08ed1e70878ea1b9"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 42000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-042000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0042.json",
+      "plan_sha256": "15c4997ff9cc5e096c47bb0eb8dd9772143ffa4552ca810399de6666363bef93",
+      "rows": 1000,
+      "sha256": "1ea97bfd16967f7c24875f231f946de005031a8dd9f741871a371ced94747794"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 43000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-043000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0043.json",
+      "plan_sha256": "8fd1cd977006f2324c58dffcbac93b8f6aad1b67d56d7e8fc05247002d88b20a",
+      "rows": 1000,
+      "sha256": "af0c03c08a572a6d41a76d10c73d4a31c155779ec9e9d0ab447ac799a3b9e40f"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 44000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-044000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0044.json",
+      "plan_sha256": "2673a441b4d8c510b8ce73867e4fd10577ae313c0e0769adf847f4beeef662d9",
+      "rows": 1000,
+      "sha256": "adfd321cf4b951b0260bed5a8b2d326113f1f7ca73c620368cfc0f3d0ecad1f3"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 45000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-045000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0045.json",
+      "plan_sha256": "39e583698596776177327a422006acd63ef19b63ce4dacb4b8c2faf58e7d6720",
+      "rows": 1000,
+      "sha256": "3728ee2d9269f0218ca517f7e0662225eb04fed1456e485a3c59c215a0fe5983"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 46000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-046000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0046.json",
+      "plan_sha256": "0cf45cfcd5afbcc7a65c6b53ba367f59e203d25dcb5cbc21e00adc94c2a0f27b",
+      "rows": 1000,
+      "sha256": "317f8bffe9eb7f1320a4d676142eb04eec251f8716cce81aef61489b864a1fd0"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 47000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-047000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0047.json",
+      "plan_sha256": "5382ae9df78708521b039dbc4ee28b0d0d804f48a551d35e5335289f11178ac1",
+      "rows": 1000,
+      "sha256": "20e9edde54dab74ce786aceb16d2d13594a3a0cd8ba55f9eaaf0876245223365"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 48000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-048000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0048.json",
+      "plan_sha256": "51fd25154f18eca9d68549a444434a6dfcabc8c55560e73acd3b0114cf2126f7",
+      "rows": 1000,
+      "sha256": "e6c05672d1bd317d67d4460ab93697f7ce1f41da8a2bf17cd7082de56872a68d"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 49000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-049000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0049.json",
+      "plan_sha256": "f51031273fce8d140fdc304b49ac1eed1ee566fb93a614e91223307e90c9a453",
+      "rows": 1000,
+      "sha256": "0e9ffafc7e646bdacdbad010e3d6e8f2fb43b9a0633b384120432f54f402896b"
+    },
+    {
+      "advertised_total": 50472,
+      "offset": 50000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t006/page-050000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t006/_plan-0050.json",
+      "plan_sha256": "c7aede92e29936a49f2a68a660b31616c1c262f2e8100cd9430aac071f0a91ff",
+      "rows": 472,
+      "sha256": "6ae0be6f3b486c46e315b84b1049654d2483466362e678fa064fdb5b4bd4d4f7"
+    }
+  ],
+  "query_url": "https://search.worldbank.org/api/v3/wds?format=json&qterm=agriculture&fl=docdt%2Ccount%2Cdocty%2Crepnb%2Cpdfurl%2Ctxturl%2Cdocna%2Cabstracts%2Clang%2Ctopic%2Csubtopic%2Cseccl&rows=1000&os=0&docty_exact=Procurement+Plan",
+  "repeated_identity_occurrences": 358,
+  "returned_occurrences": 50472,
+  "run_id": "global-wds-type-catalogue-20261028-01-t006",
+  "schema_version": "worldbank-public-document-catalogue-v2",
+  "scope": "All offsets declared from the first response were consumed; first-observed unique records, all changed payload variants and every original occurrence retained separately. Duplicates/total drift prevent a unique-coverage claim. Mutable upstream is not a guaranteed historical snapshot. Discovery metadata is not agricultural relevance, acquired files, usage approval or knowledge fragments.",
+  "status": "declared_offsets_consumed_coverage_not_proved",
+  "teacher_calls": 0,
+  "transport_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385",
+  "unique_coverage_proved": false
+}

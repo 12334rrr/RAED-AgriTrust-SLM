@@ -1,0 +1,21 @@
+{
+  "archive_bytes": 4061640453,
+  "archive_path": "data/interim/global-worldbank-agriculture-archive-20261027-01/_observations.sqlite.gz",
+  "archive_sha256": "92d0c6cadcb1b181ac3a1e2a33a6ba34f016b82790489eca7844f76f3c80e13b",
+  "at": "2026-10-27T16:47:35+00:00",
+  "decompressed_bytes_verified": 72085950464,
+  "decompressed_sha256_verified": "df6ab5c996f1de566c8428e78cb0fe9e445ad9aca84ab8820c94492a93de4294",
+  "free_bytes_after": 194211483648,
+  "free_bytes_before": 126206967808,
+  "full_export_audit_sha256": "833e27364236437a4a4ecabbdac3f4d4032069a86788b4e164c5e24c2f6efad1",
+  "original_bytes": 72085950464,
+  "original_consumption_sha256": "590039b4b5cbe6a3fac7758d69e693ae55fd15e3f39c2075b16d4ffb092a9e73",
+  "original_path": "data/interim/global-worldbank-agriculture-archive-20261027-01/_observations.sqlite",
+  "original_raw_and_export_and_index_untouched": true,
+  "original_sha256": "df6ab5c996f1de566c8428e78cb0fe9e445ad9aca84ab8820c94492a93de4294",
+  "reclaimed_bytes": 68024310011,
+  "restore_method": "Python gzip.open(archive,rb) streamed to original_path created with xb; verify original_bytes and SHA256 before use. Refuse overwrite/live source run; preserve gzip archive.",
+  "schema_version": "lossless-terminal-workdb-storage-v1",
+  "source_run": "global-worldbank-agriculture-archive-20261027-01",
+  "status": "working_database_losslessly_archived"
+}

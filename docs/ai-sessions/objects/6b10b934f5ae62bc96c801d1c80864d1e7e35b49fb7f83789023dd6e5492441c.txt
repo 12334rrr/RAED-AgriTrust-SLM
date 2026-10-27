@@ -1,0 +1,27 @@
+"""Fetch observed official public redirect targets over HTTPS, no auto-follow."""
+from pathlib import Path
+from email.parser import BytesParser
+from urllib.parse import urlsplit,urlunsplit
+from urllib.robotparser import RobotFileParser
+import json
+from raed_agritrust.worldbank_documents import WorldBankDocumentsCurlQueue
+from raed_agritrust.acquisition import UA
+from raed_agritrust.data_pipeline.inventory import atomic_json
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();prefix=root/'configs/acquisition/global-expansion-20261024';prior=json.loads((prefix/'worldbank-agriculture-document-assets-probe-20261027.json').read_text());run='global-worldbank-documents1-robots-20261028-01';spec={**prior['objects'][0],'object_id':'documents1-robots','url':'https://documents1.worldbank.org/robots.txt','path':f'data/raw/external/worldbank-documents/{run}/robots.txt','format':'text','dataset':'世界银行正文主机robots证据[政策元数据:非农业正文]'};plan={**prior,'run_id':run,'objects':[spec],'allowed_hosts':['documents1.worldbank.org'],'max_requests':1,'max_attempts':1};cfg=prefix/'worldbank-documents1-robots-20261028.json';assert not cfg.exists();atomic_json(cfg,plan);state=WorldBankDocumentsCurlQueue(root,plan).run();obj=state['objects'][0]
+if obj['state']=='downloaded_verified':
+ body=(root/spec['path']).read_text();assert not body.lstrip().startswith('<'),'robots is HTML rather than an observed rule file';robot=RobotFileParser();robot.parse(body.splitlines())
+elif obj['error']=='HTTP 404':robot=None
+else:print(json.dumps(dict(status='robots_unresolved_or_access_denied',source_state=obj['state'])));raise SystemExit(0)
+objects=[];observed=[];oldwork=root/'data/interim'/prior['run_id']
+for old in prior['objects']:
+ matches=[]
+ for hp in oldwork.glob('*.headers'):
+  blocks=hp.read_bytes().split(b'\r\n\r\n');block=next((b for b in reversed(blocks)if b.startswith(b'HTTP/')),b'');headers=BytesParser().parsebytes(block.split(b'\r\n',1)[-1]);location=headers.get('Location')
+  if location and urlsplit(location).path==urlsplit(old['url']).path:matches.append((hp,location))
+ assert len(matches)==1;hp,location=matches[0];parsed=urlsplit(location);assert parsed.hostname=='documents1.worldbank.org'and parsed.scheme in ('http','https')and not parsed.query and not parsed.fragment and not parsed.username;target=urlunsplit(parsed._replace(scheme='https'))
+ if robot is not None and not robot.can_fetch(UA,target):continue
+ observed.append(dict(original_url=old['url'],provider_location=location,requested_https_url=target,headers_evidence_path=str(hp.relative_to(root)),headers_sha256=file_hash(hp),full_headers_not_archived_in_Git=True))
+ objects.append({**old,'url':target,'path':f'data/raw/external/worldbank-documents/global-worldbank-agriculture-public-text-20261028-01/{old["object_id"]}.{old["format"]}','dataset':'世界银行农业公开PDF/TEXT[隔离:逐篇许可/质量/适用性未审]'})
+if not objects:print('robots disallows both requested targets');raise SystemExit(0)
+run='global-worldbank-agriculture-public-text-20261028-01';plan={**prior,'run_id':run,'objects':objects,'allowed_hosts':['documents1.worldbank.org'],'max_requests':4,'max_attempts':2,'observed_official_redirects':observed,'robots_evidence_plan_sha256':file_hash(cfg),'scope':'Exact targets observed from official 302 Location, requested over verified HTTPS at same target path. No auto redirect, auth, cookies, alternate proxy or access-denial bypass. Public document bytes remain quarantined pending source-specific licence/quality review.'};p=prefix/'worldbank-agriculture-public-text-20261028.json';assert not p.exists();atomic_json(p,plan);s=WorldBankDocumentsCurlQueue(root,plan).run();print(json.dumps({k:s[k]for k in ('status','verified_objects','verified_bytes')}))

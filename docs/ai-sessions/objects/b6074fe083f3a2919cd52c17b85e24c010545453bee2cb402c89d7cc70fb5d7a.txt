@@ -1,0 +1,57 @@
+{
+  "allowed_hosts": [
+    "search.worldbank.org"
+  ],
+  "documentation_evidence": {
+    "path": "data/raw/external/worldbank-documents/global-worldbank-documents-curl-bootstrap-20261027-01/api-documentation.html",
+    "sha256": "5ed077a4fc64ba2f67e4fe92608674848535d9c7d53d267bf33afb6507d4ec25"
+  },
+  "expanded_max_bytes": 8388608,
+  "max_attempts": 2,
+  "max_requests": 2,
+  "max_transfer_bytes": 16777216,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "dataset": "世界银行农业文献发现[目录隔离:正文/用途未审]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 8388608,
+      "object_id": "agriculture-catalogue-first-page",
+      "path": "data/raw/external/worldbank-documents/global-worldbank-wds-discovery-seed-20261028-01/page-000000.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "worldbank-public-documents-discovery",
+      "url": "https://search.worldbank.org/api/v3/wds?format=json&qterm=agriculture&fl=docdt%2Ccount%2Cdocty%2Crepnb%2Cpdfurl%2Ctxturl%2Cdocna%2Cabstracts%2Clang%2Ctopic%2Csubtopic%2Cseccl&rows=1000&os=0"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-worldbank-wds-discovery-seed-20261028-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://documents.worldbank.org/en/publication/documents-reports/api",
+      "review_method": "official_public_API_documentation_discovery_no_document_licence_inference",
+      "source_id": "worldbank-public-documents-discovery",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35,
+  "transport": {
+    "binary": "/usr/bin/curl",
+    "binary_sha256": "9b3d0c8eae03bd1be5e5c13c35a2464fc9a7ec719eff5deb94b2905dad25244e",
+    "module_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385",
+    "official_license": "https://curl.se/docs/copyright.html",
+    "official_release": "https://github.com/curl/curl/releases/tag/curl-8_7_1",
+    "version": "8.7.1"
+  }
+}

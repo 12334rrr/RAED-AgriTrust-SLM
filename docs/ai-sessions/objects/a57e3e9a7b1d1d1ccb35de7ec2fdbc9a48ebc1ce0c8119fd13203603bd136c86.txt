@@ -1,0 +1,35 @@
+"""Freeze all selected official guidance landing evidence; no index grant."""
+from pathlib import Path
+import json,os,sys,subprocess,hashlib,re
+from collections import Counter
+from raed_agritrust.acquisition import SCHEMA
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();source='global-govuk-food-farming-20261027-01';mp=root/'data/manifests'/source/'consumption.json';m=json.loads(mp.read_text());audit=root/'docs/research/global-completed-consumption-20261028-01/govuk-reference-audit.json';a=json.loads(audit.read_text());assert a['status']=='passed'and a['consumption_sha256']==file_hash(mp)
+run='global-uk-guidance-landing-evidence-20261028-01';work=root/'data/interim/global-completed-consumption-20261028-01';dest=root/'data/quarantine/govuk'/run;dest.mkdir(parents=True,exist_ok=False);candidates=dest/'candidates.jsonl';objects=[];counts=Counter();types={'detailed_guide','guidance','guide','statutory_guidance'};rights={k:'yes'if k=='download'else'unknown'for k in ('download','index','train','distill','redistribute','external_teacher')}
+with candidates.open('x')as f:
+ for window in m['normalized_windows']:
+  p=root/window['path'];assert file_hash(p)==window['sha256']
+  for line in p.open():
+   row=json.loads(line);counts['all_exported_rows']+=1
+   if row['document_type']not in types:counts['other_document_type']+=1;continue
+   if row['withdrawn_notice']:counts['withdrawn']+=1;continue
+   if len(row['text'])<200:counts['empty_or_short_body']+=1;continue
+   rel=row['canonical_url'].removeprefix('https://www.gov.uk');assert row['canonical_url'].startswith('https://www.gov.uk/')and '..'not in Path(rel).parts
+   oid=hashlib.sha256(row['canonical_url'].encode()).hexdigest();objects.append(dict(object_id=oid,source_id='govuk-guidance-public-landing',url=row['canonical_url'],path=f'data/raw/external/govuk/{run}/{oid}.html',format='html',max_bytes=8*2**20,expected_bytes=None,expected_sha256=None,dataset='英国农业指导页面许可/地域证据[隔离:正文及用途仍待逐篇审]',rights=rights));f.write(json.dumps(dict(content_id=row['content_id'],canonical_url=row['canonical_url'],document_type=row['document_type'],source_path=row['source_path'],source_sha256=row['source_sha256'],projected_path=window['path'],projected_sha256=window['sha256'],landing_object=oid,scope='UK source context only, not current applicability/rights approval or agronomic prescription'),ensure_ascii=False)+'\n');counts['selected_guidance_pages']+=1
+cfg=root/'configs/acquisition/global-expansion-20261024/uk-guidance-landing-evidence-20261028.json';plan=dict(schema_version=SCHEMA,run_id=run,spend_cap=0,sources=[dict(source_id='govuk-guidance-public-landing',official_entry_url='https://www.gov.uk/help/reuse-govuk-content',status='eligible_for_download',review_method='public_official_API_links_and_robots_observed_no_purpose_grant',human_review_performed=False)],objects=objects,allowed_hosts=['www.gov.uk'],max_requests=2*len(objects),max_attempts=2,max_transfer_bytes=8*2**30,expanded_max_bytes=8*2**20,reserve_bytes=100*2**30,timeout_seconds=35,min_interval_seconds=2,parent_consumption_sha256=file_hash(mp),reference_audit_sha256=file_hash(audit),candidate_manifest=dict(path=str(candidates.relative_to(root)),sha256=file_hash(candidates)),robots_evidence=json.loads((root/m['config_path']).read_text())['robots_evidence']);assert not cfg.exists();atomic_json(cfg,plan)
+runner=work/'_consume_uk_guidance_queue.py';runner.write_text('''from pathlib import Path
+import json,time,sqlite3
+from raed_agritrust.acquisition import Queue
+from raed_agritrust.data_pipeline.inventory import atomic_json
+root=Path.cwd();p=root/'configs/acquisition/global-expansion-20261024/uk-guidance-landing-evidence-20261028.json';plan=json.loads(p.read_text());worker=Queue(root,plan);deadline=time.monotonic()+12*3600
+while True:
+ s=worker.run()
+ if s['status']=='snapshot_complete'or any(o['state']=='blocked_access'for o in s['objects']):break
+ with sqlite3.connect(worker.directory/'_queue.sqlite')as db:retry=db.execute("SELECT MIN(MAX(o.next_retry,s.next_retry)) FROM object o JOIN source s ON o.source_id=s.id WHERE o.state IN ('queued','retry_wait') AND o.attempts<2 AND s.blocked=0").fetchone()[0]
+ if retry is None or time.monotonic()+max(0,retry-time.time())>=deadline:break
+ while time.time()<retry:time.sleep(min(30,max(.1,retry-time.time())))
+''')
+cmd=[sys.executable,'-u',str(runner.relative_to(root))]
+with(work/'_uk-guidance-landing.log').open('xb')as f:child=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'PYTHONPATH':'src'})
+atomic_json(work/'_uk-guidance-process.json',dict(at=now(),pid=child.pid,command=cmd,counts=dict(counts)));atomic_json(root/'docs/research/global-completed-consumption-20261028-01/uk-guidance-evidence-scope.json',dict(at=now(),run_id=run,counts=dict(counts),candidate_manifest_sha256=file_hash(candidates),config_sha256=file_hash(cfg),usage='All selected type/body candidates retained; landing evidence acquisition only. No licence, current-rule, regional applicability or indexing acceptance inferred.',formal_R1=0));print(json.dumps(dict(pid=child.pid,counts=dict(counts))))

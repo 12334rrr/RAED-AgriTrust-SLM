@@ -1,0 +1,70 @@
+"""Retain uncertain facet semantics as metadata signals, continue other queries."""
+from pathlib import Path
+import json,os,time,sqlite3,urllib.parse
+from collections import Counter
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.worldbank_documents import WorldBankDocumentsCurlQueue
+from raed_agritrust.worldbank_document_catalog import harvest,parse_page
+from raed_agritrust.data_pipeline.contract import file_hash,digest
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();parent='global-worldbank-wds-type-continuation-20261028-03';work=root/'data/interim'/parent;prefix=root/'configs/acquisition/global-expansion-20261024';priorcfg=prefix/'worldbank-wds-types-20261028.json';prior=json.loads(priorcfg.read_text());jobs=prior['jobs'];base=json.loads((prefix/'worldbank-agriculture-documents-page1000-20261027.json').read_text());states=[];deadline=time.monotonic()+24*3600;protected={p:file_hash(root/p)for p in prior['protected_modules']};assert protected==prior['protected_modules']
+for previous in ('global-worldbank-wds-type-continuation-20261028-01','global-worldbank-wds-type-continuation-20261028-02'):assert live_lease(root/'data/interim'/previous/'_worker.lock')is False
+config=prefix/'worldbank-wds-types-continuation-v3-20261028.json';assert not config.exists();atomic_json(config,dict(run_id=parent,prior_config_path=str(priorcfg.relative_to(root)),prior_config_sha256=file_hash(priorcfg),jobs=jobs,protected_modules=protected,max_hours=24,reuse_existing_verified_seed_and_completed_child=True,filter_semantics='Compare returned primary docty and report mismatch as unapproved scope; it may reflect multi-valued/legacy search index semantics. It is not a source access denial and does not justify discarding public observations or stopping unrelated type queries.',scope='All 100 observed documented type-facet queries remain declared; original facet tail completeness unproved. Metadata only, no relevance/rights/knowledge acceptance.'))
+configsha=file_hash(config)
+def status(state,**kw):atomic_json(work/'_status.json',dict(at=now(),pid=os.getpid(),run_id=parent,status=state,expected_partitions=len(jobs),observed_partitions=len(states),completed_partitions=sum(s.get('query_status')=='declared_document_catalogue_complete'and s.get('full_filter_rows_verified')for s in states),partitions=states,config_sha256=configsha,formal_R1=0,cost=0,teacher_calls=0,**kw))
+def inspect_result(job,result,retained=False):
+ mismatches=Counter()
+ for field in ('metadata_path','changed_variants_path'):
+  path=root/result[field];assert file_hash(path)==result[field.replace('_path','_sha256')]
+  for line in path.open():
+   doc=json.loads(line)['provider_record']
+   if doc.get('docty')!=job['name']:mismatches[str(doc.get('docty'))]+=1
+ return dict(type=job['name'],run_id=result['run_id'],status='type_scope_unproved_quarantined'if mismatches else result['status'],query_status=result['status'],unique_ids=result['metadata_items'],returned_occurrences=result['returned_occurrences'],changed_versions=result['changed_payload_versions'],full_filter_rows_verified=not bool(mismatches),different_primary_types=dict(mismatches),retained_existing_completed_child=retained)
+def queue_result(plan):
+ qp=root/'data/interim'/plan['run_id'];sp=qp/'_status.json'
+ if sp.exists():
+  state=json.loads(sp.read_text());assert state['plan_sha256']==digest(plan)
+  if any(o['state']=='blocked_access'for o in state['objects']):return state,True
+  if state['status']=='snapshot_complete':
+   for obj in state['objects']:
+    path=root/obj['spec']['path'];assert obj['state']=='downloaded_verified'and file_hash(path)==obj['sha256']and path.stat().st_size==obj['bytes']
+   return state,False
+ worker=WorldBankDocumentsCurlQueue(root,plan)
+ while True:
+  result=worker.run()
+  if result['status']=='snapshot_complete':return result,False
+  if any(o['state']=='blocked_access'for o in result['objects']):return result,True
+  with sqlite3.connect((qp/'_queue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as db:
+   retry=db.execute("SELECT MIN(MAX(o.next_retry,s.next_retry)) FROM object o JOIN source s ON o.source_id=s.id WHERE o.state IN ('queued','retry_wait') AND o.attempts<2 AND s.blocked=0").fetchone()[0];cooldown=db.execute('SELECT MAX(next_retry) FROM source').fetchone()[0]or 0
+  if retry is None:return result,cooldown>time.time()
+  if time.monotonic()+max(0,retry-time.time())>=deadline:return result,True
+  while time.time()<retry:time.sleep(min(30,max(.1,retry-time.time())))
+with lease(work/'_worker.lock'):
+ try:
+  for ordinal,job in enumerate(jobs):
+   if time.monotonic()>=deadline:status('observation_deadline_remaining_partitions_retained',remaining=len(jobs)-ordinal);break
+   assert file_hash(config)==configsha and all(file_hash(root/p)==sha for p,sha in protected.items());run=f'global-wds-type-catalogue-20261028-01-t{ordinal:03d}';mp=root/'data/manifests'/run/'consumption.json'
+   if mp.exists():
+    result=json.loads(mp.read_text());states.append(inspect_result(job,result,True));status('retained_and_checked_completed_type_child');continue
+   childwork=root/'data/interim'/run
+   if(childwork/'_catalogue.sqlite').exists():states.append(dict(type=job['name'],run_id=run,status='existing_partial_not_restarted_requires_explicit_recovery'));status('existing_partial_preserved');continue
+   seed=f'global-wds-type-seed-20261028-01-t{ordinal:03d}';u=urllib.parse.urlsplit(base['objects'][0]['url']);args=urllib.parse.parse_qs(u.query);args['docty_exact']=[job['name']];url=urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(args,doseq=True)));spec={**base['objects'][0],'url':url,'path':f'data/raw/external/worldbank-documents/{seed}/page-000000.json','dataset':f'世界银行农业文献类型 {job["name"]}[目录隔离:非知识/用途未审]'};plan={**base,'run_id':seed,'objects':[spec]};pp=work/f'_seed-plan-{ordinal:03d}.json';atomic_json(pp,plan);status('acquiring_or_reusing_document_type_seed',active_type=job['name'],active_queue=seed)
+   outcome,hoststop=queue_result(plan)
+   if hoststop:states.append(dict(type=job['name'],status='host_access_or_cooldown_stopped'));status('remaining_host_requests_stopped');break
+   if outcome['status']!='snapshot_complete':states.append(dict(type=job['name'],status='seed_failed_partial'));continue
+   advertised,records=parse_page((root/spec['path']).read_bytes(),0,1000)
+   if not records:states.append(dict(type=job['name'],status='observed_empty_type_partition',observed_total=advertised));continue
+   if advertised>100000:states.append(dict(type=job['name'],status='needs_further_documented_subpartition',observed_total=advertised));continue
+   sp=root/'data/interim'/seed/'_status.json';cp=work/f'_catalogue-config-{ordinal:03d}.json';atomic_json(cp,dict(seed_plan=str(pp.relative_to(root)),seed_plan_sha256=file_hash(pp),seed_status=str(sp.relative_to(root)),seed_status_sha256=file_hash(sp),transport_sha256=protected['src/raed_agritrust/worldbank_documents.py'],max_pages=100,max_hours=min(12,max(.01,(deadline-time.monotonic())/3600)),retain_incomplete_discovery=True,requested_document_type=job['name'],filter_semantics_unapproved_until_full_row_check=True));status('consuming_observed_type_query',active_type=job['name'],child_run=run);result=harvest(root,cp,run)
+   if result is None:
+    state=json.loads((childwork/'_status.json').read_text());states.append(dict(type=job['name'],run_id=run,status=state['status']))
+    if state['status']=='public_document_API_access_denied':status('remaining_host_requests_stopped');break
+    active=state.get('active_queue')
+    if active:
+     with sqlite3.connect((root/'data/interim'/active/'_queue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as db:blocked,cooldown=db.execute('SELECT MAX(blocked),MAX(next_retry) FROM source').fetchone()
+     if blocked or(cooldown or 0)>time.time():status('remaining_host_requests_stopped');break
+    continue
+   states.append(inspect_result(job,result));status('document_type_query_observed_no_purpose_grant')
+  else:status('all_observed_type_queries_attempted_not_global_exhaustion')
+ except Exception as exc:status('type_continuation_failed_partial',error=type(exc).__name__+': '+str(exc));raise

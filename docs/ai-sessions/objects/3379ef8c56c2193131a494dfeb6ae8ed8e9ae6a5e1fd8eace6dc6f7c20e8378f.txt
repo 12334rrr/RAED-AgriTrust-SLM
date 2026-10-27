@@ -1,0 +1,53 @@
+{
+  "advertised_query_hits": 1142,
+  "at": "2026-10-27T17:34:44+00:00",
+  "changed_payload_versions": 0,
+  "changed_variants_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t034/changed_variants.jsonl",
+  "changed_variants_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "config_sha256": "c722e24c026aac0bda641bf2d32829f56ba82f3270587da101265e43edfff5b2",
+  "cost": 0,
+  "expected_pages": 2,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "metadata_items": 1142,
+  "metadata_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t034/metadata.jsonl",
+  "metadata_sha256": "32446af9646782988cf13ad5d001d1d1b7a6589c311d2da1e69cc5e5659e9517",
+  "module_sha256": "00653661e64cb94d5c892f36ed4b291fcc3dc888833d88ac9f811b2a9fbeb135",
+  "normalized_pages": 2,
+  "observed_advertised_totals": [
+    1142
+  ],
+  "occurrences_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t034/occurrences.jsonl",
+  "occurrences_sha256": "e9dc14f439d9af4697def9b8be79f8d9d0b6535e8959ae21c7f87cfe30312024",
+  "pages": [
+    {
+      "advertised_total": 1142,
+      "offset": 0,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-seed-20261028-01-t034/page-000000.json",
+      "plan_path": "data/interim/global-worldbank-wds-type-continuation-20261028-03/_seed-plan-034.json",
+      "plan_sha256": "bf7c83d516e72c148cfc39c06137696014f477bb972b20cec9dc1751154b56a1",
+      "rows": 1000,
+      "sha256": "26b9e53e20b587d2fb4cef5da24bf6d026bcae6ab7e43392c52fd8355b1e846b"
+    },
+    {
+      "advertised_total": 1142,
+      "offset": 1000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t034/page-001000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t034/_plan-0001.json",
+      "plan_sha256": "0d300224618084826b181ee209daf1ee58842c8497f72901fc71b6872f1ec026",
+      "rows": 142,
+      "sha256": "d66fedc07eba7c0eea2b381ef61cab2c912aea1156b62cadf29babf45afebee5"
+    }
+  ],
+  "query_url": "https://search.worldbank.org/api/v3/wds?format=json&qterm=agriculture&fl=docdt%2Ccount%2Cdocty%2Crepnb%2Cpdfurl%2Ctxturl%2Cdocna%2Cabstracts%2Clang%2Ctopic%2Csubtopic%2Cseccl&rows=1000&os=0&docty_exact=Stakeholder+Engagement+Plan",
+  "repeated_identity_occurrences": 0,
+  "returned_occurrences": 1142,
+  "run_id": "global-wds-type-catalogue-20261028-01-t034",
+  "schema_version": "worldbank-public-document-catalogue-v2",
+  "scope": "All offsets declared from the first response were consumed; first-observed unique records, all changed payload variants and every original occurrence retained separately. Duplicates/total drift prevent a unique-coverage claim. Mutable upstream is not a guaranteed historical snapshot. Discovery metadata is not agricultural relevance, acquired files, usage approval or knowledge fragments.",
+  "status": "declared_document_catalogue_complete",
+  "teacher_calls": 0,
+  "transport_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385",
+  "unique_coverage_proved": true
+}

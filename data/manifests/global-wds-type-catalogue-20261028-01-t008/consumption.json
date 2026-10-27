@@ -1,0 +1,125 @@
+{
+  "advertised_query_hits": 9281,
+  "at": "2026-10-27T17:28:03+00:00",
+  "changed_payload_versions": 0,
+  "changed_variants_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/changed_variants.jsonl",
+  "changed_variants_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "config_sha256": "20c80b1d8c9ea527069583fb1c58c26c0a6d145b6341e65eac41bda550be9843",
+  "cost": 0,
+  "expected_pages": 10,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "metadata_items": 9275,
+  "metadata_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/metadata.jsonl",
+  "metadata_sha256": "a8812d6a933e0ed7daa2b0be4fd8bd80bac498da9dec61d95f0d1b22023c2e8e",
+  "module_sha256": "00653661e64cb94d5c892f36ed4b291fcc3dc888833d88ac9f811b2a9fbeb135",
+  "normalized_pages": 10,
+  "observed_advertised_totals": [
+    9281
+  ],
+  "occurrences_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/occurrences.jsonl",
+  "occurrences_sha256": "c25e414f053ae99c20a8bf495d3178cf8bd6eaedf566ce5122284c7404db7296",
+  "pages": [
+    {
+      "advertised_total": 9281,
+      "offset": 0,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-seed-20261028-01-t008/page-000000.json",
+      "plan_path": "data/interim/global-worldbank-wds-type-continuation-20261028-03/_seed-plan-008.json",
+      "plan_sha256": "c8ab1c0242ad31b3107137f43c40b3d98b5a9ba492a449f7e7cdef71261d1335",
+      "rows": 1000,
+      "sha256": "b793f0c41ba8cd425c3eb2e6a8b19ba401f7b410ddd28e90981aa22adced508e"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 1000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-001000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0001.json",
+      "plan_sha256": "a8870ea3411d1669ef13902da9a187635f278ddf9e3dc5514bfa6685d6ae50e2",
+      "rows": 1000,
+      "sha256": "d642dbb13f4ddaa965be2f9e2c0bf0f3cc27e60cf54e77cc4775f7760e1e340c"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 2000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-002000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0002.json",
+      "plan_sha256": "83d19f81f904ad4be0b1a703329565c713e60d9377e65a7f4670fad3ca2124de",
+      "rows": 1000,
+      "sha256": "d592912eee9e6334468926271d8f6bf0f93a4c0162a469a21b35c7587f5fbe86"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 3000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-003000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0003.json",
+      "plan_sha256": "2b48ff4798da7664149c2ffecafdd9225301231f1c7b33a803bc4c3b52841a27",
+      "rows": 1000,
+      "sha256": "f9f22b55a36608cd2e91da38611a16e277bf6a245c9d7a28fdaa79f20c34943e"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 4000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-004000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0004.json",
+      "plan_sha256": "fafd6251526dacbd08735805a005baaa7b38b5f9f6291d6af44dccd48b67c46d",
+      "rows": 1000,
+      "sha256": "ffe1e894f970fd9e0d336de52da9a289573c5f2f4e685e454f938ec419ea1880"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 5000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-005000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0005.json",
+      "plan_sha256": "a783cfc0972c6825a275d46d444ed4c56b96426b2e30af525ce70c9605bd2a13",
+      "rows": 1000,
+      "sha256": "95b3a961c4bd6320255ba4cc4c2a6155c8abeceb85d72172c0f4010e870e3019"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 6000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-006000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0006.json",
+      "plan_sha256": "2b7000c1413c383f30ab338691875cadc6302bf527451aa0f37dad4f8bdac7f4",
+      "rows": 1000,
+      "sha256": "21a44879a8dc9873f3f33387210097bc88fee9a737bea9af0ede6bc6a9a8979d"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 7000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-007000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0007.json",
+      "plan_sha256": "0bf7f4946fd70ae7336f2eca34e510d952e944a345ce29b44c82085eb66ae496",
+      "rows": 1000,
+      "sha256": "4828272656cdf8591871ced18710ca67ce8351efabf8f21229d9bb56768317ac"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 8000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-008000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0008.json",
+      "plan_sha256": "db6d4ced1c700eb689e19e82fa82fc47b56dd13708b433a82d97522494f094cc",
+      "rows": 1000,
+      "sha256": "34d6776cae190cb979b882deb967f44a4e6d00fd662fa4ccbdcc9bc869e4b170"
+    },
+    {
+      "advertised_total": 9281,
+      "offset": 9000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t008/page-009000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t008/_plan-0009.json",
+      "plan_sha256": "c22c5bba6b14c6bc3241efbf2492dfb13d812456ef105811bc8bdaf9991c81fe",
+      "rows": 281,
+      "sha256": "63c365e8faaf7a44545a3a258aa0f7eea32c03582708f4faf447ff4e6d20b0bd"
+    }
+  ],
+  "query_url": "https://search.worldbank.org/api/v3/wds?format=json&qterm=agriculture&fl=docdt%2Ccount%2Cdocty%2Crepnb%2Cpdfurl%2Ctxturl%2Cdocna%2Cabstracts%2Clang%2Ctopic%2Csubtopic%2Cseccl&rows=1000&os=0&docty_exact=Environmental+Assessment",
+  "repeated_identity_occurrences": 6,
+  "returned_occurrences": 9281,
+  "run_id": "global-wds-type-catalogue-20261028-01-t008",
+  "schema_version": "worldbank-public-document-catalogue-v2",
+  "scope": "All offsets declared from the first response were consumed; first-observed unique records, all changed payload variants and every original occurrence retained separately. Duplicates/total drift prevent a unique-coverage claim. Mutable upstream is not a guaranteed historical snapshot. Discovery metadata is not agricultural relevance, acquired files, usage approval or knowledge fragments.",
+  "status": "declared_offsets_consumed_coverage_not_proved",
+  "teacher_calls": 0,
+  "transport_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385",
+  "unique_coverage_proved": false
+}

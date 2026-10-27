@@ -1,0 +1,11 @@
+{
+  "max_hours": 12,
+  "max_pages": 500,
+  "retain_incomplete_discovery": true,
+  "scope": "Consume every offset declared by the first public qterm=agriculture response, retain all occurrences and changed payload versions, and report overlap/total drift as unproved unique coverage. No sorting-honored, file-acquired, downstream permission, relevance or R1 claim.",
+  "seed_plan": "configs/acquisition/global-expansion-20261024/worldbank-wds-discovery-seed-20261028.json",
+  "seed_plan_sha256": "b6074fe083f3a2919cd52c17b85e24c010545453bee2cb402c89d7cc70fb5d7a",
+  "seed_status": "data/interim/global-worldbank-wds-discovery-seed-20261028-01/_status.json",
+  "seed_status_sha256": "16709cefe1598bdf600c0834b48e62db2cbbc6126baa66455d8f6de1af59ea5c",
+  "transport_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385"
+}

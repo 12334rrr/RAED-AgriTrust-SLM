@@ -1,0 +1,71 @@
+{
+  "advertised_query_hits": 3263,
+  "at": "2026-10-27T17:32:19+00:00",
+  "changed_payload_versions": 0,
+  "changed_variants_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t019/changed_variants.jsonl",
+  "changed_variants_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "config_sha256": "64d79a9e098d50f3df2a4e32238fe72b7cb587f51951b4ee3f62a91ba3357891",
+  "cost": 0,
+  "expected_pages": 4,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "metadata_items": 3263,
+  "metadata_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t019/metadata.jsonl",
+  "metadata_sha256": "2145e1966900b364797c291e692d839f8d9c026292b4cf0ec7cb10d25f64a119",
+  "module_sha256": "00653661e64cb94d5c892f36ed4b291fcc3dc888833d88ac9f811b2a9fbeb135",
+  "normalized_pages": 4,
+  "observed_advertised_totals": [
+    3263
+  ],
+  "occurrences_path": "data/quarantine/worldbank-documents/global-wds-type-catalogue-20261028-01-t019/occurrences.jsonl",
+  "occurrences_sha256": "0ca968533f8ee8997eec29d5c420e3b1850bcb5b5e5df8a24ed7a6d9f4d84364",
+  "pages": [
+    {
+      "advertised_total": 3263,
+      "offset": 0,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-seed-20261028-01-t019/page-000000.json",
+      "plan_path": "data/interim/global-worldbank-wds-type-continuation-20261028-03/_seed-plan-019.json",
+      "plan_sha256": "8e6c3730fbc07f3d4106c1efec25956bb6310d5de2a74c65ecdbbab2427037c0",
+      "rows": 1000,
+      "sha256": "cd97504f2799d779ad6ee2000c26cd9233be3c4655c77d5105bd7f42f8fa25d4"
+    },
+    {
+      "advertised_total": 3263,
+      "offset": 1000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t019/page-001000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t019/_plan-0001.json",
+      "plan_sha256": "61905e662dec86522c0f0954702d483d75f2852ee1c0e8869cc45927c731679f",
+      "rows": 1000,
+      "sha256": "60824e01cd529b120f92cbb4a5463a423044d31fe518380e0302efb889d09dee"
+    },
+    {
+      "advertised_total": 3263,
+      "offset": 2000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t019/page-002000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t019/_plan-0002.json",
+      "plan_sha256": "4ccb17d6ff46287dbb41e195e45261124b380fc8d67b52e4673dfeaf50d3fbd8",
+      "rows": 1000,
+      "sha256": "87708393ac3379b2e3b3bcd5d73c34d4aed525d9fe984b2d50ac5b89a399d617"
+    },
+    {
+      "advertised_total": 3263,
+      "offset": 3000,
+      "path": "data/raw/external/worldbank-documents/global-wds-type-catalogue-20261028-01-t019/page-003000.json",
+      "plan_path": "data/interim/global-wds-type-catalogue-20261028-01-t019/_plan-0003.json",
+      "plan_sha256": "4b31011cf1a8c7e7b129cfedf3d33ec13edc4e8c40244593dddbd119fbb71923",
+      "rows": 263,
+      "sha256": "a9abebcf39c4a7d0cc01d32b8f8461a0440c28ee191ba58dcafb6a27db3c52cc"
+    }
+  ],
+  "query_url": "https://search.worldbank.org/api/v3/wds?format=json&qterm=agriculture&fl=docdt%2Ccount%2Cdocty%2Crepnb%2Cpdfurl%2Ctxturl%2Cdocna%2Cabstracts%2Clang%2Ctopic%2Csubtopic%2Cseccl&rows=1000&os=0&docty_exact=Implementation+Completion+and+Results+Report",
+  "repeated_identity_occurrences": 0,
+  "returned_occurrences": 3263,
+  "run_id": "global-wds-type-catalogue-20261028-01-t019",
+  "schema_version": "worldbank-public-document-catalogue-v2",
+  "scope": "All offsets declared from the first response were consumed; first-observed unique records, all changed payload variants and every original occurrence retained separately. Duplicates/total drift prevent a unique-coverage claim. Mutable upstream is not a guaranteed historical snapshot. Discovery metadata is not agricultural relevance, acquired files, usage approval or knowledge fragments.",
+  "status": "declared_document_catalogue_complete",
+  "teacher_calls": 0,
+  "transport_sha256": "63068033f1cac61817b1cf03582d0927f9c7ee751b3f48027140c7889fea5385",
+  "unique_coverage_proved": true
+}

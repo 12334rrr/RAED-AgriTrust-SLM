@@ -1,0 +1,45 @@
+{
+  "allowed_hosts": [
+    "www.nationalarchives.gov.uk"
+  ],
+  "expanded_max_bytes": 2097152,
+  "max_attempts": 2,
+  "max_requests": 2,
+  "max_transfer_bytes": 4194304,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "dataset": "英国OGL v3许可证据[政策元数据:不计农业知识]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "html",
+      "max_bytes": 2097152,
+      "object_id": "ogl-v3",
+      "path": "data/raw/external/govuk/global-uk-ogl-v3-evidence-20261028-01/ogl-v3.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-ogl-official-policy",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-uk-ogl-v3-evidence-20261028-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "review_method": "observed_GOVUK_footer_licence_link",
+      "source_id": "uk-ogl-official-policy",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35
+}

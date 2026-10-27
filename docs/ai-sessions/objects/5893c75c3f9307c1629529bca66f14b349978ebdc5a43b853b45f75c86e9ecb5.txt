@@ -1,0 +1,5 @@
+from pathlib import Path
+import json
+from raed_agritrust.pdf_assets import extract
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();p=root/'data/raw/external/worldbank-documents/global-worldbank-agriculture-public-text-20261028-01/700918-pdf.pdf';out=root/'data/quarantine/worldbank-documents/global-worldbank-agriculture-public-text-20261028-01/pdf-700918';result=extract(p,out,expected_sha256=file_hash(p),max_pages=200,total_text_max=16*2**20);print(json.dumps({k:result[k]for k in ('status','pages','characters','fragments','exact_fragment_mapping_pages','empty_or_scan_candidate_pages','nul_characters')},indent=2))

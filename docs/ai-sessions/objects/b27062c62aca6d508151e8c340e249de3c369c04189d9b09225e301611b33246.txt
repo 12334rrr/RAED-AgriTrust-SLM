@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,time,sqlite3
+from raed_agritrust.acquisition import Queue
+from raed_agritrust.data_pipeline.inventory import atomic_json
+root=Path.cwd();p=root/'configs/acquisition/global-expansion-20261024/uk-guidance-landing-evidence-20261028.json';plan=json.loads(p.read_text());worker=Queue(root,plan);deadline=time.monotonic()+12*3600
+while True:
+ s=worker.run()
+ if s['status']=='snapshot_complete'or any(o['state']=='blocked_access'for o in s['objects']):break
+ with sqlite3.connect(worker.directory/'_queue.sqlite')as db:retry=db.execute("SELECT MIN(MAX(o.next_retry,s.next_retry)) FROM object o JOIN source s ON o.source_id=s.id WHERE o.state IN ('queued','retry_wait') AND o.attempts<2 AND s.blocked=0").fetchone()[0]
+ if retry is None or time.monotonic()+max(0,retry-time.time())>=deadline:break
+ while time.time()<retry:time.sleep(min(30,max(.1,retry-time.time())))

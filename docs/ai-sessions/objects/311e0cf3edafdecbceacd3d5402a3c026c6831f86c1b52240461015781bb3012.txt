@@ -1,0 +1,40 @@
+"""Independent original JSON/HTML reconstruction of every completed UK window."""
+from pathlib import Path
+from collections import Counter
+from html.parser import HTMLParser
+import json,sqlite3
+from raed_agritrust.data_pipeline.contract import file_hash,digest,text_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();run='global-govuk-food-farming-20261027-01';mp=root/'data/manifests'/run/'consumption.json';msha=file_hash(mp);m=json.loads(mp.read_text());work=root/'data/interim/global-completed-consumption-20261028-01';report=root/'docs/research/global-completed-consumption-20261028-01';specs={};receipts={};counts=Counter();types=Counter();ids=set();paths=set();failures=[]
+for q in m['completed_queues']:
+ pp=root/q['plan'];assert file_hash(pp)==q['plan_sha256'];plan=json.loads(pp.read_text());state=json.loads((root/'data/interim'/q['run_id']/'_status.json').read_text());assert state['plan_sha256']==digest(plan)
+ for obj in state['objects']:
+  spec=obj['spec']
+  if obj['state']!='downloaded_verified':failures.append(dict(queue=q['run_id'],id=obj['id'],state=obj['state']));continue
+  p=root/spec['path'];assert p.stat().st_size==obj['bytes']and file_hash(p)==obj['sha256'];specs[spec['path']]=(spec,obj)
+class IndependentText(HTMLParser):
+ def __init__(self):super().__init__(convert_charrefs=True);self.out=[];self.hidden=0
+ def handle_starttag(self,tag,attrs):
+  if tag in {'script','style','noscript'}:self.hidden+=1
+  if self.hidden==0 and tag in {'p','div','li','tr','br','h1','h2','h3','h4','td','th'}:self.out.append('\n')
+ def handle_endtag(self,tag):
+  if tag in {'script','style','noscript'}and self.hidden:self.hidden-=1
+  if self.hidden==0 and tag in {'p','div','li','tr','h1','h2','h3','h4'}:self.out.append('\n')
+ def handle_data(self,text):
+  if self.hidden==0:self.out.append(text)
+def clean(html):
+ p=IndependentText();p.feed(html);p.close();return '\n'.join(' '.join(line.split())for line in ''.join(p.out).splitlines()if line.strip())
+for window in m['normalized_windows']:
+ out=root/window['path'];assert file_hash(out)==window['sha256'];wc=Counter()
+ for line in out.open():
+  row=json.loads(line);rel=row['source_path'];spec,obj=specs[rel];raw=json.loads((root/rel).read_text());assert row['source_sha256']==obj['sha256']and row['content_id']==raw['content_id']and row['canonical_url']=='https://www.gov.uk'+raw['base_path']and raw['locale']=='en';assert row['title']==raw.get('title')and row['document_type']==raw.get('document_type');assert row['public_updated_at']==raw.get('public_updated_at')and row['first_published_at']==raw.get('first_published_at')and row['withdrawn_notice']==raw.get('withdrawn_notice');assert row['source_family']=='govuk:'+raw['content_id'];assert row['content_id']not in ids;ids.add(row['content_id']);assert raw['base_path']not in paths;paths.add(raw['base_path'])
+  details=raw.get('details')or{};fields=[]
+  if isinstance(details.get('body'),str):fields.append(('/details/body',details['body']))
+  for i,part in enumerate(details.get('parts')or[]):
+   if isinstance(part,dict)and isinstance(part.get('body'),str):fields.append((f'/details/parts/{i}/body',part['body']))
+  want=[dict(json_pointer=pointer,html_sha256=text_hash(html),text=clean(html))for pointer,html in fields];want=[v for v in want if v['text']];assert row['body_fields']==want;text='\n\n'.join(v['text']for v in want);assert row['text']==text and row['text_sha256']==text_hash(text);assert row['national_applicability']==details.get('national_applicability');assert row['attachments_discovered']==len(details.get('attachments')or[])and row['attachments_downloaded']==0;assert row['rights']=={k:'yes'if k=='download'else'unknown'for k in ('download','index','train','distill','redistribute','external_teacher')};assert row['formal_R1']==0
+  counts['rows']+=1;wc['rows']+=1;counts['body_rows']+=bool(text);wc['body_rows']+=bool(text);counts['characters']+=len(text);wc['characters']+=len(text);counts['withdrawn_rows']+=bool(row['withdrawn_notice']);counts['attachments_discovered']+=row['attachments_discovered'];types[row['document_type']]+=1
+ assert wc['rows']==window['records']and wc['body_rows']==window['body_records']and wc['characters']==window['characters']
+assert counts['rows']==m['records']and counts['body_rows']==m['body_records']and file_hash(mp)==msha
+result=dict(schema_version='govuk-independent-whole-projection-audit-v1',at=now(),run_id=run,status='passed',counts=dict(counts),document_types=dict(types),raw_verified_objects_checked=len(specs),actual_queue_failures=failures,all_windows_checked=len(m['normalized_windows']),all_raw_hashes_bytes_and_output_pointers_checked=True,consumption_sha256=msha,audit_source_sha256=file_hash(Path(__file__)),formal_R1=0,formal_R3=0,formal_R4=0,scope='All exported public API rows/HTML fields and frozen raw SHA/bytes independently reconstructed, including original metadata/withdrawal/nation scope and empty bodies. Not a new OGL permission grant, expert/factual/current-law validation, universal agronomic applicability or indexing acceptance. Third-party exceptions, named-person news and linked assets still require purpose/quality review.')
+p=report/'govuk-reference-audit.json';assert not p.exists();atomic_json(p,result);print(json.dumps(result,indent=2))

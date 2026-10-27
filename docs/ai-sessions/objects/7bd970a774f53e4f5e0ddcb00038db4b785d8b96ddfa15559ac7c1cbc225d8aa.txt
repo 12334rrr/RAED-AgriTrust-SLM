@@ -1,0 +1,45 @@
+"""Stream the entire terminal versioned-statistics export against raw JSON.
+
+Strict exported key order verifies uniqueness without an unbounded key set.
+"""
+from pathlib import Path
+from functools import lru_cache
+from collections import Counter
+import json,sqlite3,os
+from raed_agritrust.data_pipeline.contract import file_hash,digest
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+class NumericToken(str):pass
+root=Path.cwd();source='global-worldbank-agriculture-archive-20261027-01';run='global-worldbank-archive-reference-audit-20261028-01';work=root/'data/interim'/run;outdir=root/'docs/research/global-completed-consumption-20261028-01';mp=root/'data/manifests'/source/'consumption.json';msha=file_hash(mp);m=json.loads(mp.read_text());cfgp=root/'configs/acquisition/global-expansion-20261024/worldbank-agriculture-archive-20261027.json';cfg=json.loads(cfgp.read_text());assert file_hash(cfgp)==m['config_sha256'];assert live_lease(root/'data/interim'/source/'_worker.lock') is False
+geop=root/cfg['geography']['path'];assert file_hash(geop)==cfg['geography']['sha256'];geo={r['id']:r for r in json.loads(geop.read_text())[1]};cp=root/cfg['catalogue']['path'];vp=root/cfg['versions']['path'];assert file_hash(cp)==cfg['catalogue']['sha256']and file_hash(vp)==cfg['versions']['sha256'];catalog=json.loads(cp.read_text())[1];versions=json.loads(vp.read_text())['source'][0]['concept'][0]['variable'];completed={s['series']:s['rows']for s in m['series']if s['status']=='complete'};raws={};receipts={};counts=Counter();kinds=Counter();by_series=Counter()
+def status(state,**kw):atomic_json(work/'_status.json',dict(at=now(),pid=os.getpid(),run_id=run,status=state,rows_checked=counts['all'],expected_exported_rows=m['observation_rows'],source_run=source,formal_R1=0,cost=0,teacher_calls=0,**kw))
+@lru_cache(maxsize=4)
+def original(rel):
+ data=json.loads((root/rel).read_bytes(),parse_int=NumericToken,parse_float=NumericToken);assert isinstance(data,dict)and data['source']['id']=='57';return data
+with lease(work/'_worker.lock'):
+ try:
+  status('checking_frozen_raw_pages')
+  for p in m['pages']:
+   pp=root/p['plan_path'];assert file_hash(pp)==p['plan_sha256'];plan=json.loads(pp.read_text());qroot=root/'data/interim'/plan['run_id'];state=json.loads((qroot/'_status.json').read_text());assert state['plan_sha256']==digest(plan);obj=state['objects'][0];spec=plan['objects'][0];raw=root/p['path'];assert obj['state']=='downloaded_verified'and obj['spec']==spec and obj['sha256']==p['sha256']==file_hash(raw)and obj['bytes']==raw.stat().st_size;assert p['path']not in raws;raws[p['path']]=p['sha256']
+   with sqlite3.connect((qroot/'_queue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as db:attempts=db.execute('SELECT started_at,finished_at,http,bytes,error FROM attempt ORDER BY id').fetchall()
+   success=[a for a in attempts if a[2]==200 and a[4]is None];assert success;data=original(p['path']);assert len(data['source']['data'])==p['rows'];receipts[p['path']]=dict(path=p['path'],sha256=p['sha256'],bytes=obj['bytes'],url=spec['url'],queue_run=plan['run_id'],started_at=success[-1][0],finished_at=success[-1][1],api_lastupdated=data['lastupdated'],series=p['series'],page=int(data['page']),pages=int(data['pages']),total=int(data['total']),rows=p['rows'])
+  corpus=root/m['observations_path'];assert file_hash(corpus)==m['observations_sha256'];previous=None;status('streaming_all_exported_rows')
+  for line in corpus.open():
+   row=json.loads(line);series=row['source_id']+':'+row['indicator_id']+':'+row['version_id'];assert series in completed;rel=row['source_path'];assert row['source_sha256']==raws[rel];data=original(rel);pointer=row['source_json_pointer'];assert pointer.startswith('/source/data/');raw=data['source']['data'][int(pointer.rsplit('/',1)[1])];v={x['concept']:x for x in raw['variable']};assert len(v)==4==len(raw['variable'])and set(v)=={'Country','Version','Series','Time'}and row['variables_original']==raw['variable'];assert row['source_id']=='57'and row['indicator_id']==v['Series']['id']and row['version_id']==v['Version']['id']and row['period']==v['Time']['id'];assert row['time_label_original']==v['Time']['value']and row['version_label_original']==v['Version']['value'];assert row['country_id_original']==v['Country']['id']and row['geo_entity_name']==v['Country']['value']and row['geo_entity_id']=='wb-archive-country:'+v['Country']['id']and row['unit_original']is None
+   key=(series,row['geo_entity_id'],row['period']);assert previous is None or previous<key;previous=key
+   value=raw['value']
+   if value is None:assert row['value']==dict(type='null',lexeme=None);counts['null']+=1
+   else:assert isinstance(value,NumericToken)and row['value']==dict(type='json_number',lexeme=str(value));counts['non_null']+=1
+   entity=geo.get(v['Country']['id']);kind=('aggregate'if entity.get('region',{}).get('value')=='Aggregates'else'country_or_economy')if entity else'unclassified';assert row['geo_entity_type']==kind;kinds[kind]+=1
+   ci=int(row['indicator_metadata_json_pointer'].rsplit('/',1)[1]);vi=int(row['version_metadata_json_pointer'].rsplit('/',1)[1]);assert catalog[ci]['id']==row['indicator_id']and catalog[ci]['source']['id']=='57'and versions[vi]['id']==row['version_id'];assert row['indicator_metadata_sha256']==cfg['catalogue']['sha256']and row['version_metadata_sha256']==cfg['versions']['sha256']and row['unit_metadata_original']==catalog[ci].get('unit');counts['all']+=1;by_series[series]+=1
+   if counts['all']%100000==0:status('streaming_all_exported_rows')
+  assert dict(by_series)==completed and counts['all']==m['observation_rows']and counts['null']==m['null_observation_rows']and counts['non_null']==m['nonnull_observation_rows']and kinds['aggregate']==m['aggregate_observation_rows']
+  for series,count in by_series.items():
+   pages=[r for r in receipts.values()if r['series']==series];totals={r['total']for r in pages};pagecounts={r['pages']for r in pages};assert len(totals)==len(pagecounts)==1 and count==next(iter(totals))and {r['page']for r in pages}==set(range(1,next(iter(pagecounts))+1))and sum(r['rows']for r in pages)==count
+  assert file_hash(mp)==msha and file_hash(corpus)==m['observations_sha256'];rp=root/'data/quarantine/worldbank'/source/'full_reference_receipts-20261028.jsonl';assert not rp.exists()
+  with rp.open('x')as w:
+   for r in receipts.values():w.write(json.dumps(r,ensure_ascii=False)+'\n')
+  result=dict(schema_version='worldbank-independent-full-version-audit-v1',at=now(),run_id=run,source_run=source,status='passed',all_exported_rows_checked=counts['all'],nonnull_rows=counts['non_null'],null_rows=counts['null'],geo_entity_types=dict(kinds),completed_partitions_checked=len(completed),raw_pages_checked=len(raws),strict_full_export_key_order_unique=True,manifest_sha256=msha,observations_sha256=m['observations_sha256'],receipts_path=str(rp.relative_to(root)),receipts_sha256=file_hash(rp),audit_script_sha256=file_hash(Path(__file__)),failed_partitions_not_certified=[s['series']for s in m['series']if s['status']!='complete'],staged_partial_rows_not_certified=m['staged_partial_rows'],formal_R1=0,formal_R3=0,formal_R4=0,scope='Every completed-export row independently reconstructed from exact JSON tokens/dimensions/version keys and original source pointers; all raw SHA/bytes and successful acquisition attempt times checked. Strict key order proves exported uniqueness without a large key set. Failed/staged partitions not certified. Includes earlier 202607 prefix snapshot: never sum parent and prefix. Not cross-version semantic uniqueness, statistical truth, a rights grant or agronomic consultation evidence.')
+  p=outdir/'worldbank-full-reference-audit.json';assert not p.exists();atomic_json(p,result);status('full_export_reference_audit_passed',result_path=str(p.relative_to(root)))
+ except Exception as exc:status('reference_audit_failed',error=type(exc).__name__+': '+str(exc));raise

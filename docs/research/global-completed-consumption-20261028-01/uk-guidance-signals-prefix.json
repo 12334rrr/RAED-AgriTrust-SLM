@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-27T16:39:08+00:00",
+  "blocking_signals": {
+    "api_body_not_whitespace_exact_in_landing": 4
+  },
+  "counts": {
+    "all_observed_signals_match_but_not_approved": 18,
+    "held_for_additional_review": 4,
+    "landing_verified": 22,
+    "not_yet_verified": 1274,
+    "objects_declared": 1296
+  },
+  "formal_R1": 0,
+  "purpose_grants_added": 0,
+  "run_id": "global-uk-guidance-landing-evidence-20261028-01",
+  "scope": "One observed verified landing prefix; exact canonical URL, explicit rel=license OGL v3 and API-body whitespace equality checked, plus conservative media/exception/pesticide signals. No absent hidden-rights, personal-data, applicability, factual-current-law or safety guarantee; all index/train purposes remain unapproved pending the complete source/quality protocol.",
+  "signals_path": "data/quarantine/govuk/global-uk-guidance-landing-evidence-20261028-01/signals-prefix-01.jsonl",
+  "signals_sha256": "b750dee1e83181e0f2198b05584942c0198bec850d15b9965501ebd4de458a6b",
+  "snapshot_state_sha256": "9db3f8511878d91548bf7dd2db6a04c6da63b885d38ccdef023f80297db86fe4"
+}

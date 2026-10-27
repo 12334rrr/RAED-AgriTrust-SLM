@@ -1,0 +1,30 @@
+"""Reconstruct all held discovery occurrences from a stopped partial queue."""
+from pathlib import Path
+from functools import lru_cache
+import json,sqlite3,os
+from raed_agritrust.data_pipeline.contract import file_hash,digest
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.dashboard.acquisition import live_lease
+root=Path.cwd();source='global-worldbank-wds-discovery-20261028-01';run='global-worldbank-wds-prefix-20261028-01';previous=root/'data/interim'/source;assert live_lease(previous/'_worker.lock')is False
+status=json.loads((previous/'_status.json').read_text());assert status['status']=='page_failed_retry_budget_exhausted';cfg=json.loads((root/'configs/acquisition/global-expansion-20261024/worldbank-wds-discovery-v2-20261028.json').read_text());plans=[root/cfg['seed_plan']]+sorted(previous.glob('_plan-*.json'));raws={};failed=[]
+for pp in plans:
+ plan=json.loads(pp.read_text());s=json.loads((root/'data/interim'/plan['run_id']/'_status.json').read_text());assert s['plan_sha256']==digest(plan)
+ for obj in s['objects']:
+  if obj['state']!='downloaded_verified':failed.append(dict(queue=plan['run_id'],state=obj['state'],error=obj['error']));continue
+  spec=obj['spec'];p=root/spec['path'];assert p.stat().st_size==obj['bytes']and file_hash(p)==obj['sha256'];assert spec['rights']['download']=='yes';raws[spec['path']]=obj['sha256']
+@lru_cache(maxsize=4)
+def original(rel):return json.loads((root/rel).read_bytes())
+def checked(payload):
+ row=json.loads(payload);assert row['source_sha256']==raws[row['source_path']];key=row['record_key'];assert row['source_json_pointer']=='/documents/'+key;assert original(row['source_path'])['documents'][key]==row['provider_record'];assert row['formal_R1']==0;return row
+outdir=root/'data/quarantine/worldbank-documents'/run;outdir.mkdir(parents=True,exist_ok=False);metadata=outdir/'metadata.jsonl';variants=outdir/'changed_variants.jsonl';occurrences=outdir/'occurrences.jsonl';count=changed=observed=0;prev=None
+with sqlite3.connect((previous/'_catalogue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as db:
+ with metadata.open('x')as f:
+  for key,payload in db.execute('SELECT id,payload FROM records ORDER BY id'):
+   row=checked(payload);assert key==row['record_key']and(prev is None or prev<key);prev=key;count+=1;f.write(payload+'\n')
+ with variants.open('x')as f:
+  for payload, in db.execute('SELECT variants.payload FROM variants JOIN records USING(id) WHERE variants.sha!=records.sha ORDER BY id,variants.sha'):checked(payload);changed+=1;f.write(payload+'\n')
+ with occurrences.open('x')as f:
+  for ordinal,key,sha,rel,rawsha,pointer in db.execute('SELECT * FROM occurrences ORDER BY ordinal'):
+   observed+=1;assert ordinal==observed and rawsha==raws[rel]and pointer=='/documents/'+key;assert digest(original(rel)['documents'][key])==sha;f.write(json.dumps(dict(ordinal=ordinal,record_key=key,provider_payload_sha256=sha,source_path=rel,source_sha256=rawsha,source_json_pointer=pointer))+'\n')
+assert count==status['metadata_items'];report=dict(schema_version='worldbank-partial-discovery-prefix-reference-v1',at=now(),run_id=run,source_run=source,status='partial_discovery_prefix_reference_checked',metadata_items=count,changed_payload_versions=changed,returned_occurrences=observed,repeated_identity_occurrences=observed-count,raw_pages_checked=len(raws),expected_query_pages=status['expected_pages'],unique_coverage_proved=False,uncompleted_queue_failures=failed,metadata_path=str(metadata.relative_to(root)),metadata_sha256=file_hash(metadata),changed_variants_path=str(variants.relative_to(root)),changed_variants_sha256=file_hash(variants),occurrences_path=str(occurrences.relative_to(root)),occurrences_sha256=file_hash(occurrences),audit_script_sha256=file_hash(Path(__file__)),not_additive_with_type_partitions=True,formal_R1=0,formal_R3=0,formal_R4=0,cost=0,teacher_calls=0,scope='All held committed first-observed metadata, changed versions and occurrences independently reconstructed against original public JSON and raw SHA/bytes. Export is a stopped partial prefix, not complete query/global coverage, relevant document bodies, acquired assets, usage approval or knowledge fragments; later typed queries overlap these IDs.')
+p=root/'docs/research/global-completed-consumption-20261028-01/wds-prefix-reference-audit.json';assert not p.exists();atomic_json(p,report);atomic_json(root/'data/manifests'/run/'consumption.json',report);print(json.dumps({k:report[k]for k in ('status','metadata_items','changed_payload_versions','returned_occurrences','raw_pages_checked')},indent=2))

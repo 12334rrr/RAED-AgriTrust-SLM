@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-27T16:35:07+00:00",
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "data/interim/global-completed-consumption-20261028-01/_consume_uk_guidance_queue.py"
+  ],
+  "counts": {
+    "all_exported_rows": 7186,
+    "empty_or_short_body": 787,
+    "other_document_type": 5103,
+    "selected_guidance_pages": 1296
+  },
+  "pid": 65495
+}

@@ -38,3 +38,18 @@ class DocumentCatalogTests(unittest.TestCase):
     self.assertFalse((root/'data/manifests/fixture-document-bad/consumption.json').exists())
  def test_unrecognized_document_shape_is_not_silently_discarded(self):
   with self.assertRaises(ValueError):parse_page(json.dumps(dict(rows=1,os=0,total=1,documents={'unknown':{'id':'1'}})),0,1)
+
+ def test_discovery_mode_keeps_changed_versions_and_never_claims_full_coverage(self):
+  with tempfile.TemporaryDirectory()as d:
+   root=Path(d);cfg=self.prepare(root);config=json.loads(cfg.read_text());config['retain_incomplete_discovery']=True;cfg.write_text(json.dumps(config));calls=[]
+   body=json.dumps(dict(rows=1,os=1,total=3,documents={'D1':{'id':'1','display_title':'Changed source title'}}))
+   with patch('raed_agritrust.worldbank_document_catalog.WorldBankDocumentsCurlQueue',self.worker(root,body,calls)):result=harvest(root,cfg,'fixture-drift-discovery')
+   self.assertEqual(result['status'],'declared_offsets_consumed_coverage_not_proved');self.assertFalse(result['unique_coverage_proved']);self.assertEqual(result['metadata_items'],1);self.assertEqual(result['returned_occurrences'],2);self.assertEqual(result['changed_payload_versions'],1)
+   self.assertEqual(result['observed_advertised_totals'],[2,3]);original=json.loads((root/result['metadata_path']).read_text());variant=json.loads((root/result['changed_variants_path']).read_text());self.assertEqual(original['provider_record']['display_title'],'Synthetic catalogue entry');self.assertEqual(variant['provider_record']['display_title'],'Changed source title');self.assertEqual(len((root/result['occurrences_path']).read_text().splitlines()),2)
+
+ def test_identical_discovery_overlap_is_not_an_extra_record_or_changed_version(self):
+  with tempfile.TemporaryDirectory()as d:
+   root=Path(d);cfg=self.prepare(root);config=json.loads(cfg.read_text());config['retain_incomplete_discovery']=True;cfg.write_text(json.dumps(config));calls=[]
+   body=json.dumps(dict(rows=1,os=1,total=2,documents={'D1':{'id':'1','display_title':'Synthetic catalogue entry'}}))
+   with patch('raed_agritrust.worldbank_document_catalog.WorldBankDocumentsCurlQueue',self.worker(root,body,calls)):result=harvest(root,cfg,'fixture-repeated-discovery')
+   self.assertEqual(result['metadata_items'],1);self.assertEqual(result['repeated_identity_occurrences'],1);self.assertEqual(result['changed_payload_versions'],0);self.assertEqual((root/result['changed_variants_path']).read_text(),'');self.assertFalse(result['unique_coverage_proved'])

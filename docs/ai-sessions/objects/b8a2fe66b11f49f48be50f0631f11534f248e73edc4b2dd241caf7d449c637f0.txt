@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,urllib.parse
+from raed_agritrust.worldbank_documents import WorldBankDocumentsCurlQueue
+from raed_agritrust.data_pipeline.inventory import atomic_json
+root=Path.cwd();prefix=root/'configs/acquisition/global-expansion-20261024';old=json.loads((prefix/'worldbank-agriculture-documents-page1000-20261027.json').read_text());run='global-worldbank-wds-type-facets-20261028-01';url='https://search.worldbank.org/api/v3/wds?'+urllib.parse.urlencode(dict(format='json',qterm='agriculture',fct='docty_exact',rows=0,os=0));spec={**old['objects'][0],'object_id':'agriculture-document-type-facets','url':url,'path':f'data/raw/external/worldbank-documents/{run}/facets.json'};plan={**old,'run_id':run,'objects':[spec],'scope':'Officially documented fct discovery of document-type partitions after a deep-offset request returned HTTP400. Not a retry of that offset or an access-denial bypass.'};p=prefix/'worldbank-wds-type-facets-20261028.json';assert not p.exists();atomic_json(p,plan);s=WorldBankDocumentsCurlQueue(root,plan).run();print(json.dumps({k:s[k]for k in ('status','verified_objects','verified_bytes')}))
+if s['status']=='snapshot_complete':
+ d=json.loads((root/spec['path']).read_text());print(json.dumps(d,ensure_ascii=False)[:3500])

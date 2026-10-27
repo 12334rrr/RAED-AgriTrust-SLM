@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-27T17:17:29+00:00",
+  "completed_partitions": 1,
+  "config_sha256": "7aa2e938e7f582e03ecd254b31bc2bea94ab470f7a2ae7fe33db89ed6608f0ff",
+  "cost": 0,
+  "error": "AssertionError: provider type filter drifted",
+  "expected_partitions": 100,
+  "formal_R1": 0,
+  "observed_partitions": 4,
+  "partitions": [
+    {
+      "changed_versions": 0,
+      "full_filter_rows_verified": true,
+      "returned_occurrences": 8433,
+      "run_id": "global-wds-type-catalogue-20261028-01-t000",
+      "status": "declared_offsets_consumed_coverage_not_proved",
+      "type": "Working Paper",
+      "unique_ids": 8425
+    },
+    {
+      "changed_versions": 0,
+      "full_filter_rows_verified": true,
+      "returned_occurrences": 3228,
+      "run_id": "global-wds-type-catalogue-20261028-01-t001",
+      "status": "declared_offsets_consumed_coverage_not_proved",
+      "type": "Policy Research Working Paper",
+      "unique_ids": 3218
+    },
+    {
+      "status": "document_type_filter_not_observed",
+      "type": "Publication"
+    },
+    {
+      "changed_versions": 0,
+      "full_filter_rows_verified": true,
+      "returned_occurrences": 2158,
+      "run_id": "global-wds-type-catalogue-20261028-01-t003",
+      "status": "declared_document_catalogue_complete",
+      "type": "Working Paper (Numbered Series)",
+      "unique_ids": 2158
+    }
+  ],
+  "pid": 8084,
+  "run_id": "global-worldbank-wds-type-continuation-20261028-02",
+  "status": "type_continuation_failed_partial",
+  "teacher_calls": 0
+}

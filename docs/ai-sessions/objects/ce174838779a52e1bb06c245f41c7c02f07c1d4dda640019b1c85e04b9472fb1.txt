@@ -1,0 +1,34 @@
+"""Reversibly compress one closed terminal working DB after full byte verification."""
+from pathlib import Path
+import json,os,gzip,hashlib,shutil,subprocess
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();source_run='global-worldbank-agriculture-archive-20261027-01';source=root/'data/interim'/source_run/'_observations.sqlite';run='global-worldbank-workdb-storage-20261028-01';work=root/'data/interim'/run;archive=source.with_suffix('.sqlite.gz');partial=source.with_suffix('.sqlite.gz.partial');minimum=100*2**30;maximum_archive=16*2**30;consumption=root/'data/manifests'/source_run/'consumption.json';audit=root/'docs/research/global-completed-consumption-20261028-01/worldbank-full-reference-audit.json';m=json.loads(consumption.read_text());a=json.loads(audit.read_text());assert a['status']=='passed'and a['manifest_sha256']==file_hash(consumption)and a['all_exported_rows_checked']==m['observation_rows'];assert live_lease(source.parent/'_worker.lock') is False and not list(source.parent.glob(source.name+'-*'));assert source.is_file()and not source.is_symlink()and not archive.exists()and not partial.exists();assert not subprocess.run(['lsof','-t','--',str(source)],capture_output=True,text=True).stdout.strip()
+start=source.stat();sha=hashlib.sha256();source_bytes=0;before_free=shutil.disk_usage(root).free
+
+def status(state,**kw):atomic_json(work/'_status.json',dict(at=now(),pid=os.getpid(),run_id=run,status=state,source_run=source_run,source_bytes_processed=source_bytes,source_size=start.st_size,formal_R1=0,cost=0,teacher_calls=0,**kw))
+with lease(work/'_worker.lock'):
+ try:
+  status('compressing_closed_terminal_working_database')
+  with source.open('rb')as reader,partial.open('xb')as writer:
+   with gzip.GzipFile(filename='',mode='wb',compresslevel=1,fileobj=writer,mtime=0)as zipped:
+    while block:=reader.read(8*2**20):
+     sha.update(block);zipped.write(block);source_bytes+=len(block)
+     if source_bytes%(256*2**20)==0:
+      if writer.tell()>maximum_archive or shutil.disk_usage(root).free<minimum:raise OSError('archive space budget reached; original remains intact')
+      status('compressing_closed_terminal_working_database',archive_partial_bytes=writer.tell())
+   writer.flush();os.fsync(writer.fileno())
+  assert source_bytes==start.st_size and(source.stat().st_size,source.stat().st_mtime_ns)==(start.st_size,start.st_mtime_ns);original_sha=sha.hexdigest();decoded=hashlib.sha256();decoded_bytes=0;status('verifying_full_decompressed_bytes',original_sha256=original_sha)
+  with gzip.open(partial,'rb')as reader:
+   while block:=reader.read(8*2**20):
+    decoded.update(block);decoded_bytes+=len(block)
+    if decoded_bytes>start.st_size:raise ValueError('archive expands beyond original declared size')
+  assert decoded_bytes==start.st_size and decoded.hexdigest()==original_sha;assert file_hash(source)==original_sha and live_lease(source.parent/'_worker.lock') is False and not subprocess.run(['lsof','-t','--',str(source)],capture_output=True,text=True).stdout.strip();archive_sha=file_hash(partial);os.replace(partial,archive)
+  # Durable verified archive is in the same directory before original removal.
+  fd=os.open(source.parent,os.O_RDONLY);os.fsync(fd);os.close(fd)
+  receipt=dict(schema_version='lossless-terminal-workdb-storage-v1',at=now(),source_run=source_run,original_path=str(source.relative_to(root)),original_sha256=original_sha,original_bytes=start.st_size,archive_path=str(archive.relative_to(root)),archive_sha256=archive_sha,archive_bytes=archive.stat().st_size,decompressed_bytes_verified=decoded_bytes,decompressed_sha256_verified=decoded.hexdigest(),original_consumption_sha256=file_hash(consumption),full_export_audit_sha256=file_hash(audit),original_raw_and_export_and_index_untouched=True,restore_method='Python gzip.open(archive,rb) streamed to original_path created with xb; verify original_bytes and SHA256 before use. Refuse overwrite/live source run; preserve gzip archive.',status='verified_archive_ready_original_still_present')
+  rp=root/'data/manifests/global-worldbank-workdb-storage-20261028-01/storage.json';assert not rp.exists();atomic_json(rp,receipt)
+  source.unlink();receipt['status']='working_database_losslessly_archived';receipt['reclaimed_bytes']=start.st_size-archive.stat().st_size;receipt['free_bytes_before']=before_free;receipt['free_bytes_after']=shutil.disk_usage(root).free;atomic_json(rp,receipt);atomic_json(root/'docs/research/global-completed-consumption-20261028-01/storage-archive.json',receipt);status('working_database_losslessly_archived',receipt=str(rp.relative_to(root)),reclaimed_bytes=receipt['reclaimed_bytes'])
+ except Exception as exc:status('storage_archive_failed_original_preserved_unless_receipt_proves_complete',error=type(exc).__name__+': '+str(exc));raise

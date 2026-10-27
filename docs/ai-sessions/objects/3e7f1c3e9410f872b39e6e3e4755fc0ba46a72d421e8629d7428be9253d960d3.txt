@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,subprocess,os,sys
+from raed_agritrust.worldbank_documents import WorldBankDocumentsCurlQueue
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json
+root=Path.cwd();prefix=root/'configs/acquisition/global-expansion-20261024';base=json.loads((prefix/'worldbank-agriculture-documents-page1000-20261027.json').read_text());seed='global-worldbank-wds-discovery-seed-20261028-01';spec={**base['objects'][0],'path':f'data/raw/external/worldbank-documents/{seed}/page-000000.json'};plan={**base,'run_id':seed,'objects':[spec]};pp=prefix/'worldbank-wds-discovery-seed-20261028.json';assert not pp.exists();atomic_json(pp,plan);state=WorldBankDocumentsCurlQueue(root,plan).run()
+if state['status']!='snapshot_complete':print(json.dumps(dict(seed_status=state['status'],worker_started=False)));sys.exit(0)
+sp=root/'data/interim'/seed/'_status.json';cfg=dict(seed_plan=str(pp.relative_to(root)),seed_plan_sha256=file_hash(pp),seed_status=str(sp.relative_to(root)),seed_status_sha256=file_hash(sp),transport_sha256=file_hash(root/'src/raed_agritrust/worldbank_documents.py'),max_pages=500,max_hours=12,retain_incomplete_discovery=True,scope='Consume every offset declared by the first public qterm=agriculture response, retain all occurrences and changed payload versions, and report overlap/total drift as unproved unique coverage. No sorting-honored, file-acquired, downstream permission, relevance or R1 claim.')
+p=prefix/'worldbank-wds-discovery-v2-20261028.json';assert not p.exists();atomic_json(p,cfg);run='global-worldbank-wds-discovery-20261028-01';cmd=[sys.executable,'-u','scripts/harvest_worldbank_document_catalog.py','--config',str(p.relative_to(root)),'--run-id',run];work=root/'data/interim/global-completed-consumption-20261028-01'
+with(work/'_wds-discovery-v2.log').open('xb')as f:child=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'PYTHONPATH':'src'})
+atomic_json(work/'_wds-discovery-process.json',dict(pid=child.pid,command=cmd));print(json.dumps(dict(pid=child.pid,seed_status=state['status'])))

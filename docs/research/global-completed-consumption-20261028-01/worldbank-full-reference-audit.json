@@ -1,0 +1,37 @@
+{
+  "all_exported_rows_checked": 33200108,
+  "at": "2026-10-27T16:38:45+00:00",
+  "audit_script_sha256": "7bd970a774f53e4f5e0ddcb00038db4b785d8b96ddfa15559ac7c1cbc225d8aa",
+  "completed_partitions_checked": 1697,
+  "failed_partitions_not_certified": [
+    "57:EA.PRD.AGRI.KD:201708",
+    "57:EN.ATM.METH.AG.ZS:201708",
+    "57:EN.ATM.NOXE.AG.KT.CE:201708",
+    "57:EN.ATM.NOXE.AG.ZS:201708",
+    "57:SH.H2O.SAFE.RU.ZS:201708",
+    "57:SH.STA.ACSN.RU:201708",
+    "57:AG.AGR.TRAC.NO:201707"
+  ],
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "geo_entity_types": {
+    "aggregate": 5343853,
+    "country_or_economy": 24672683,
+    "unclassified": 3183572
+  },
+  "manifest_sha256": "590039b4b5cbe6a3fac7758d69e693ae55fd15e3f39c2075b16d4ffb092a9e73",
+  "nonnull_rows": 5106422,
+  "null_rows": 28093686,
+  "observations_sha256": "cabb6211edc77b6b9715eef91863088306170811a11c3718d30bfae03e224bd9",
+  "raw_pages_checked": 3396,
+  "receipts_path": "data/quarantine/worldbank/global-worldbank-agriculture-archive-20261027-01/full_reference_receipts-20261028.jsonl",
+  "receipts_sha256": "c01848a64b5d2cb7f6cae2f8db78027d65bebed8e84b8d1ff12143584e29089d",
+  "run_id": "global-worldbank-archive-reference-audit-20261028-01",
+  "schema_version": "worldbank-independent-full-version-audit-v1",
+  "scope": "Every completed-export row independently reconstructed from exact JSON tokens/dimensions/version keys and original source pointers; all raw SHA/bytes and successful acquisition attempt times checked. Strict key order proves exported uniqueness without a large key set. Failed/staged partitions not certified. Includes earlier 202607 prefix snapshot: never sum parent and prefix. Not cross-version semantic uniqueness, statistical truth, a rights grant or agronomic consultation evidence.",
+  "source_run": "global-worldbank-agriculture-archive-20261027-01",
+  "staged_partial_rows_not_certified": 20000,
+  "status": "passed",
+  "strict_full_export_key_order_unique": true
+}
