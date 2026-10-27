@@ -1,0 +1,239 @@
+{
+  "schema_version": "application-review-delivery-v2",
+  "run_id": "application-review-20261027-03",
+  "at": "2026-10-27T15:56:31.166335+08:00",
+  "status": "complete_original_images_restored_budget_blank_supplements_redrawn_pending_applicant_facts",
+  "previous_delivery": "outputs/application-review/application-review-20261027-02",
+  "backup_manifest": "outputs/application-review/application-review-20261027-03/backups/backup-manifest.json",
+  "backup_manifest_sha256": "a92aa3300df532df51557823954c52039f57319feb9940585035af09a008d75b",
+  "backup_files": 19,
+  "validation": {
+    "original_images_restored": 9,
+    "old_replacement_images_in_package": 0,
+    "new_style_supplements": 7,
+    "total_drawings": 16,
+    "budget_amount_and_note_cells_blank": 26,
+    "rendered_pages": 36,
+    "checked_text_paragraphs": 263,
+    "missing_text_paragraphs": 0,
+    "characters_outside_page": 0,
+    "caption_image_same_page": true,
+    "visual_review": "passed"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/application-review/application-review-20261027-03/deliverables/申请书_优化润色稿_保留原图版.docx",
+      "bytes": 12827274,
+      "sha256": "1625bc7ceb16e5aa02ac6170806356f0a1b7af423d9f40fe953b397518b4896d"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-03/deliverables/申请书_优化润色稿_保留原图版.pdf",
+      "bytes": 4972872,
+      "sha256": "bc7cc257a2c7cda8bff2a0ec1cf966420b7fc54b4be283d13d3b03bb3214c670"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-03/deliverables/申请书_审查与修改说明.md",
+      "bytes": 5689,
+      "sha256": "4b81fd47a3d28376d214261a73ec77eeb74fc7c03e504a943aaa2343f9a29eae"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-03/deliverables/申请书_待确认事项.md",
+      "bytes": 2429,
+      "sha256": "3fbad995543d6f7b76ed9273554f3bf4e391d028a6c8639455174b5f612be0fc"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-03/deliverables/申请书_核验记录.md",
+      "bytes": 6101,
+      "sha256": "ca1ec47e57e6bfb5f57e2269ea38b1226d731004f08bc9d1d3b8baddd23abb09"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-03/deliverables/申请书_逐段修改对照.md",
+      "bytes": 8067,
+      "sha256": "ee770399a9f8c31c7227c7bbb1e2e5a04645744d6b27ddfc37f6ed46335ceb8a"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-03/deliverables/补充图_原图风格重绘_PNG与SVG.zip",
+      "bytes": 1573523,
+      "sha256": "5dbe8d1c493c145bd1c4408fd9c5c9fe14bfd59fb567367930ae6958a5aac250"
+    }
+  ],
+  "local_reproduction_files": [
+    {
+      "path": "data/interim/application-review-20261027-03/_revise.py",
+      "sha256": "1ceccd5593ceb69fe98204dac3e2ed00be03b7b1ab372197de32bc6f2c83ecda"
+    },
+    {
+      "path": "data/interim/application-review-20261027-03/_draw_supplement.cjs",
+      "sha256": "4a76cb8f64eb096a24b1469a146b422583cabb5c80ae5529c96d31a8e242ffd3"
+    },
+    {
+      "path": "data/interim/application-review-20261027-03/_validate.py",
+      "sha256": "81273b9f03c97f30058a75a90ef75a98761dc69a493220c0ec592dd0849baf50"
+    },
+    {
+      "path": "data/interim/application-review-20261027-03/_deliver.py",
+      "sha256": "56c265fa68fad6d67cd2e4de603bd731bb2858b85af52ebb83a6d8c1529784bf"
+    },
+    {
+      "path": "data/interim/application-review-20261027-03/_validation.json",
+      "sha256": "5fcdfbc9ea9cf6057de1268b9f55811ee57a1b7ea9917a4d6a7c7349a6785180"
+    }
+  ],
+  "supplement_assets": [
+    {
+      "figure": "A1",
+      "corresponding_original": 1,
+      "format": "png",
+      "sha256": "5da130e543b83d86a28d94d9f33c1634a3767dd9e0854ef60f03528686761102",
+      "bytes": 163397
+    },
+    {
+      "figure": "A1",
+      "corresponding_original": 1,
+      "format": "svg",
+      "sha256": "18cf3584f2702212c8b1c69bd23233a8232f7a75c23b0dea99e5e0301d071b62",
+      "bytes": 6549
+    },
+    {
+      "figure": "A2",
+      "corresponding_original": 3,
+      "format": "png",
+      "sha256": "fd9622480016576df3d1b53bff18640fb0ab304cf9cee42793f8225729f7b6bf",
+      "bytes": 410437
+    },
+    {
+      "figure": "A2",
+      "corresponding_original": 3,
+      "format": "svg",
+      "sha256": "31980f44e4ab0efb6224023a44e8ed0944eb3aaf6979499144fd3c69c8906502",
+      "bytes": 16182
+    },
+    {
+      "figure": "A3",
+      "corresponding_original": 4,
+      "format": "png",
+      "sha256": "d3af5b66f5b88c6fc222b9d9a80559150e7a61a3ed9e55e798ae6820b11f9bb2",
+      "bytes": 249878
+    },
+    {
+      "figure": "A3",
+      "corresponding_original": 4,
+      "format": "svg",
+      "sha256": "f8763d4ceb64fbb5740b445e7f1d127de5999b6193a35aea56b254d7a0929746",
+      "bytes": 9804
+    },
+    {
+      "figure": "A4",
+      "corresponding_original": 5,
+      "format": "png",
+      "sha256": "837fc6add8815a29b4ae9776f43aa8d2995c21aaa8aa0fe7816e9a746cd22fd0",
+      "bytes": 265638
+    },
+    {
+      "figure": "A4",
+      "corresponding_original": 5,
+      "format": "svg",
+      "sha256": "931729d06211b8cc1ecf0a9a26c6837faa2cd78de713e4b5f8615444d84f35f0",
+      "bytes": 12596
+    },
+    {
+      "figure": "A5",
+      "corresponding_original": 6,
+      "format": "png",
+      "sha256": "6a4063c5f7e0f2d5cd3f7c37b1c28f224417fea5dd539373766fde25afc7abcb",
+      "bytes": 280474
+    },
+    {
+      "figure": "A5",
+      "corresponding_original": 6,
+      "format": "svg",
+      "sha256": "628438c98cda5b61e4e139b04ab79ab5e576f45b29e3a14cc039eb5ff33f4e45",
+      "bytes": 12143
+    },
+    {
+      "figure": "A6",
+      "corresponding_original": 7,
+      "format": "png",
+      "sha256": "ec4045c25baf9a1d8fb7dcfd9a0c302ebb66932e79d475fd4a0e6ed4a9e5c351",
+      "bytes": 143528
+    },
+    {
+      "figure": "A6",
+      "corresponding_original": 7,
+      "format": "svg",
+      "sha256": "037b657d211aadd226b1a07625c5d8d8e93905bf4864de36feed969c7285c2fc",
+      "bytes": 9231
+    },
+    {
+      "figure": "A7",
+      "corresponding_original": 9,
+      "format": "png",
+      "sha256": "df585de2b545732eeed6609188b792964c4e77d29c4ee4458381fc8b0fe81745",
+      "bytes": 151141
+    },
+    {
+      "figure": "A7",
+      "corresponding_original": 9,
+      "format": "svg",
+      "sha256": "dcbaf2e87a72509e3606cc09c87d8676698e19f39d66109acc6aad50906342ab",
+      "bytes": 9029
+    }
+  ],
+  "original_image_hashes": [
+    {
+      "part": "word/media/image1.png",
+      "sha256": "d6cf61795e4d2d218e95475642ae25458a077ed52f142379d4db7ace5bf61175",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image3.png",
+      "sha256": "c0ac4014aaf577b2ecae9880ad870815b6f2fd54f4ec8c56bbcb6c641953dc3b",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image4.png",
+      "sha256": "97b8a6a18fefdf8b5245f5a1fae91a859c568b3f9b0c519e67d677fd7674646e",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image5.png",
+      "sha256": "c206d21166368461dc70a190ba4683fc9c76b3171cf688945f6af754accf3017",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image6.png",
+      "sha256": "385a986ed0b69817427c7ba0370d6b6dd77926dfa346673f2162343e2063bf8b",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image2.png",
+      "sha256": "cdd0f2eaa204737ed19e549601eed05ea8d696766481bcbf77699d9bf972bbb1",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image7.png",
+      "sha256": "254eec27671ebd7a162e833caae04788105560620c26ae84734ca225d25e98f1",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image9.png",
+      "sha256": "80e82de03db9ba7b0df6f077ef65016b669edf2fefcc10abe3c414211aa2b026",
+      "restored_verbatim": true,
+      "referenced_once": true
+    },
+    {
+      "part": "word/media/image8.png",
+      "sha256": "3e995814533cc7f2cdcc91d97c961689e21447dccc3c1d4dd4c1eaee9f8b5857",
+      "restored_verbatim": true,
+      "referenced_once": true
+    }
+  ],
+  "privacy": "Only reviewed conclusions, local paths and hashes archived. Original applications, complete documents, reports, backups and graphics remain local."
+}
