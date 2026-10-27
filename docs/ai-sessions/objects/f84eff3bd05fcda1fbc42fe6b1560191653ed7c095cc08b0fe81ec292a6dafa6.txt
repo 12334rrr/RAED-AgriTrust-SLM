@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "scripts/harvest_worldbank_document_catalog.py",
+    "--config",
+    "configs/acquisition/global-expansion-20261024/worldbank-agriculture-document-catalogue-20261027.json",
+    "--run-id",
+    "global-worldbank-agriculture-document-catalogue-20261027-01"
+  ],
+  "pid": 6852
+}

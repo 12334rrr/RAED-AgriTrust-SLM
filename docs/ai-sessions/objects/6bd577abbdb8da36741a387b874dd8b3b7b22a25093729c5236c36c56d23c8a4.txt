@@ -1,0 +1,12 @@
+from pathlib import Path
+import json,time,sqlite3
+from raed_agritrust.worldbank_documents import WorldBankDocumentsCurlQueue
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_pipeline.inventory import atomic_json
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();prefix=root/'configs/acquisition/global-expansion-20261024';pp=prefix/'worldbank-documents-bootstrap-20261027.json';old=json.loads(pp.read_text());prior=root/'data/interim'/old['run_id'];assert live_lease(prior/'_worker.lock') is False;state=json.loads((prior/'_status.json').read_text());assert not any(o['state']=='blocked_access'for o in state['objects'])
+with sqlite3.connect((prior/'_queue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as db:
+ rows=db.execute('SELECT attempts,next_retry FROM object').fetchall();assert all(r[0]==1 for r in rows);wait=max(r[1]for r in rows)-time.time()
+assert wait<=0,'original transient retry cooldown still active'
+run='global-worldbank-documents-curl-bootstrap-20261027-01';transport=json.loads((prefix/'worldbank-archive-versions-20261027.json').read_text())['transport'];transport['module_sha256']=file_hash(root/'src/raed_agritrust/worldbank_documents.py')
+plan={**old,'run_id':run,'transport':transport,'max_requests':3,'max_attempts':1,'objects':[{**o,'path':o['path'].replace(old['run_id'],run)}for o in old['objects']],'prior_transport_failure':dict(plan_path=str(pp.relative_to(root)),plan_sha256=file_hash(pp),status_path=str((prior/'_status.json').relative_to(root)),status_sha256=file_hash(prior/'_status.json'),reason='Native Python TLS unexpected EOF, no HTTP access denial; original remaining attempt budget and cooldown respected.')};p=prefix/'worldbank-documents-curl-bootstrap-20261027.json';assert not p.exists();atomic_json(p,plan);s=WorldBankDocumentsCurlQueue(root,plan).run();print(json.dumps({k:s[k]for k in ('status','verified_objects','verified_bytes')}))

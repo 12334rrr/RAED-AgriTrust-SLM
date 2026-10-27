@@ -1,0 +1,69 @@
+{
+  "active_index": {
+    "audit_path": "docs/research/global-document-extension-20261027-01/pmc05-union-audit.json",
+    "audit_sha256": "f26fad7f9a81816aead0d954dfa9adbccfb8976b7460700c0003fbef61b743b6",
+    "consumption_path": "data/manifests/global-consolidated-pmc05-followup-20261027-01-index/consumption.json",
+    "consumption_sha256": "e5b2ccf3576ac20e7f2fa89e9aaaaa1c4e38ec4b0f56eb740f2c650a9db6b3df",
+    "run_id": "global-consolidated-pmc05-followup-20261027-01-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "at": "2026-10-27T05:20:38+00:00",
+  "base_registry_prefix_preserved": true,
+  "baseline_git": "98b256e",
+  "cost": 0,
+  "engineering_index_chunks": 823616,
+  "formal_R1_accepted": false,
+  "goal_status": "active",
+  "net_new_engineering_chunks": 15351,
+  "prior_engineering_index_chunks": 808265,
+  "raw_page_api_http": 200,
+  "raw_registry_files_checked": 44764,
+  "raw_size_mtime_issues": [],
+  "teacher_calls": 0,
+  "workers": [
+    {
+      "completed_partitions": 799,
+      "error": null,
+      "metadata_items": null,
+      "pid": 44731,
+      "process_observed_live": true,
+      "ps": "PID COMM              ELAPSED  %CPU\n44731 /opt/anaconda3/e 02:19:40   0.0",
+      "run_id": "global-worldbank-agriculture-archive-20261027-01",
+      "status": "retry_cooldown_same_page",
+      "wave": null
+    },
+    {
+      "completed_partitions": null,
+      "error": null,
+      "metadata_items": null,
+      "pid": 55881,
+      "process_observed_live": true,
+      "ps": "PID COMM              ELAPSED  %CPU\n55881 /opt/anaconda3/e 01:53:12   5.1",
+      "run_id": "global-pmc-continuation-supervisor-20261027-01",
+      "status": "running",
+      "wave": 6
+    },
+    {
+      "completed_partitions": null,
+      "error": null,
+      "metadata_items": null,
+      "pid": 71522,
+      "process_observed_live": true,
+      "ps": "PID COMM              ELAPSED  %CPU\n71522 /opt/anaconda3/e 12:10:31   0.0",
+      "run_id": "global-licensed-pmc-public-followup-20261027-01",
+      "status": "waiting_for_live_upstream_wave",
+      "wave": null
+    },
+    {
+      "completed_partitions": null,
+      "error": "ValueError: document identity repeated across pages; stable coverage not proved",
+      "metadata_items": 1000,
+      "pid": 6852,
+      "process_observed_live": false,
+      "ps": "PID COMM ELAPSED  %CPU",
+      "run_id": "global-worldbank-agriculture-document-catalogue-20261027-01",
+      "status": "catalogue_failed_partial",
+      "wave": null
+    }
+  ]
+}

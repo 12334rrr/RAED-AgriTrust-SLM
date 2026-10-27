@@ -1,0 +1,35 @@
+"""Observe live licensed wave five, independently audit, then publish frozen union."""
+from pathlib import Path
+import json,os,sys,subprocess,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();run='global-pmc05-union-supervisor-20261027-01';work=root/'data/interim'/run;report=root/'docs/research/global-document-extension-20261027-01';leaf='global-pmc-continuation-20261027-05-licensed-v2-index';base='global-consolidated-south-followup-20261027-01-index';target='global-consolidated-pmc05-followup-20261027-01-index';basecfg=root/'configs/acquisition/global-expansion-20261024/consolidated-south-followup-20261027.json';base_sha=file_hash(basecfg);own_sha=file_hash(Path(__file__));deadline=time.monotonic()+24*3600;protected={p:file_hash(root/p)for p in ('scripts/publish_canonical_index.py','src/raed_agritrust/auto_release/consolidated.py','src/raed_agritrust/auto_release/canonical_audit.py','src/raed_agritrust/auto_release/canonical_activation.py')}
+def status(state,**kw):atomic_json(work/'_status.json',dict(at=now(),pid=os.getpid(),run_id=run,status=state,script_sha256=own_sha,base_config_sha256=base_sha,formal_R1=0,cost=0,teacher_calls=0,**kw))
+def execute(label,command):
+ with(work/('_'+label+'.log')).open('x')as log:child=subprocess.Popen(command,cwd=root,env={**os.environ,'PYTHONPATH':str(root/'src')},stdout=log,stderr=subprocess.STDOUT)
+ while child.poll()is None:
+  status(label,child_pid=child.pid,command=command)
+  if time.monotonic()>=deadline:status('observation_deadline_child_may_continue',stage=label,child_pid=child.pid);return False
+  time.sleep(10)
+ if child.returncode:status('child_stage_failed',stage=label,child_pid=child.pid,exit_code=child.returncode);return False
+ return True
+with lease(work/'_worker.lock'):
+ try:
+  mp=root/f'data/manifests/{leaf}/consumption.json'
+  while not mp.exists():
+   if live_lease(root/'data/interim/global-licensed-pmc-public-followup-20261027-01/_worker.lock')is not True:
+    status('licensed_consumer_not_live_before_final_leaf',required=leaf);sys.exit(0)
+   status('waiting_for_live_licensed_wave_five',required=leaf)
+   if time.monotonic()>=deadline:status('observation_deadline_no_new_child');sys.exit(0)
+   time.sleep(20)
+  if file_hash(basecfg)!=base_sha or file_hash(Path(__file__))!=own_sha or any(file_hash(root/p)!=sha for p,sha in protected.items()):raise ValueError('frozen publication implementation changed')
+  audit=report/'pmc05-reference-audit.json'
+  if not execute('independent_jats_reference_audit',[sys.executable,'-u','data/interim/global-index-20261026-01/_audit_article_release.py','--run',leaf,'--output',str(audit.relative_to(root))]):sys.exit(0)
+  m=json.loads(mp.read_text());a=json.loads(audit.read_text());assert a['run_id']==leaf and a['all_chunk_spans_checked']==m['index_eligible_chunks']and a['actual_index_ids_equal_corpus']is True and a['corpus_sha256']==m['corpus_sha256']and a['manifest_sha256']==file_hash(mp)
+  corpus=root/f'data/processed/acquisition-release/{leaf}/knowledge_corpus.jsonl';assert file_hash(corpus)==m['corpus_sha256']and m['indexed_id_coverage']==1.0
+  config=json.loads(basecfg.read_text());assert leaf not in {r['run_id']for r in config['inputs']};config['inputs'].append(dict(run_id=leaf,path=str(corpus.relative_to(root)),sha256=m['corpus_sha256'],consumption_path=str(mp.relative_to(root)),consumption_sha256=file_hash(mp)));config['additional_full_reference_audits'].append(dict(path=str(audit.relative_to(root)),sha256=file_hash(audit)));cp=root/'configs/acquisition/global-expansion-20261024/consolidated-pmc05-followup-20261027.json';assert not cp.exists();atomic_json(cp,config)
+  if not execute('canonical_build_audit_conditional_activation',[sys.executable,'-u','scripts/publish_canonical_index.py','--config',str(cp.relative_to(root)),'--run-id',target,'--expected-active-run',base,'--audit-output',str((report/'pmc05-union-audit.json').relative_to(root))]):sys.exit(0)
+  pointer=json.loads((root/'data/manifests/active-consolidated-index.json').read_text());assert pointer['run_id']==target;status('independently_audited_union_activated',active_run=target)
+ except Exception as exc:status('supervisor_failed',error=type(exc).__name__+': '+str(exc));raise

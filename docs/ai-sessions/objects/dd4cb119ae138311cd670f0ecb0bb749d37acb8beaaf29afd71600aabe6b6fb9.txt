@@ -1,0 +1,1394 @@
+{
+  "advertised_totals": [
+    7187,
+    7187,
+    7187,
+    7187,
+    7187,
+    7187,
+    7187,
+    7187
+  ],
+  "all_discovered_unique_paths": 7187,
+  "at": "2026-10-27T03:46:57+00:00",
+  "body_records": 6936,
+  "completed_queues": [
+    {
+      "objects": 3,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-bootstrap.json",
+      "plan_sha256": "afdb2982c5e4362dd1e48560e712c6e74938e75cb260b2c3fed66d59566d7d88",
+      "run_id": "global-govuk-food-farming-20261027-01-bootstrap",
+      "status": "snapshot_complete",
+      "verified": 3
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-000.json",
+      "plan_sha256": "77fb73afdee593dfcae6513a1da2dbcd67eb34d1cff351e6689c05fa3c9700f3",
+      "run_id": "global-govuk-food-farming-20261027-01-search-000",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-001.json",
+      "plan_sha256": "e50a932a6b1d300118e5a7f1d146f15e4b1bbed66177ade28e177c6f5dc4f8ff",
+      "run_id": "global-govuk-food-farming-20261027-01-search-001",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-002.json",
+      "plan_sha256": "83158c290747f7d88a10bf5747a21609156555e2d28d9e683e1db74571013b24",
+      "run_id": "global-govuk-food-farming-20261027-01-search-002",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-003.json",
+      "plan_sha256": "d1e54f688f33c5769aeddff710eea736cee3bc28173b7104769e1ad6218f3bb5",
+      "run_id": "global-govuk-food-farming-20261027-01-search-003",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-004.json",
+      "plan_sha256": "b2c318656fe2e23bf15fe44beece9b8c801b6251611c0caac41d0b05e253cbd2",
+      "run_id": "global-govuk-food-farming-20261027-01-search-004",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-005.json",
+      "plan_sha256": "97a5d5eaf7233acf76ba552f34d55ce6ee800d74c2868eed3ee56c12fce3eff7",
+      "run_id": "global-govuk-food-farming-20261027-01-search-005",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-006.json",
+      "plan_sha256": "a8bec1149a16092ef9189fcd7e623e1cf2ccb6c937fcc05ff7f31ba0fcc9916d",
+      "run_id": "global-govuk-food-farming-20261027-01-search-006",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 1,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-search-007.json",
+      "plan_sha256": "9a22719758cf483569f69b63cac050de029abbf3a0f2b1364b8f021bfc4ba2c6",
+      "run_id": "global-govuk-food-farming-20261027-01-search-007",
+      "status": "snapshot_complete",
+      "verified": 1
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-001.json",
+      "plan_sha256": "c0749d2b259bd752456d04ad20b8d078d25806194033e7e99041e1e95ab6da17",
+      "run_id": "global-govuk-food-farming-20261027-01-content-001",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-002.json",
+      "plan_sha256": "95375f71e7c5fb422b26e7824ad2307d87ebe3d8d9e3928d84671283691159af",
+      "run_id": "global-govuk-food-farming-20261027-01-content-002",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-003.json",
+      "plan_sha256": "0f7a4e05bbeb2ff80ec966494e7ddbc31fc61bfb1f2d796d8146f85007a4d3ff",
+      "run_id": "global-govuk-food-farming-20261027-01-content-003",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-004.json",
+      "plan_sha256": "5f6e204e075f83d3b897aa7f00b184a2f27f1bc189d02b71f05ceca5b477213d",
+      "run_id": "global-govuk-food-farming-20261027-01-content-004",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-005.json",
+      "plan_sha256": "ef5515a4d22bf8ebc58799f59b12a21dcb42a6b866090001e35ef1212225f266",
+      "run_id": "global-govuk-food-farming-20261027-01-content-005",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-006.json",
+      "plan_sha256": "65341e6bc50943e8caa5dae88fb2e4b344fa642137c885a05e8c2fb605689bab",
+      "run_id": "global-govuk-food-farming-20261027-01-content-006",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-007.json",
+      "plan_sha256": "fb74b03cddc0c48858250258a835301a3405ef709fdee23c44da244483aedf8c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-007",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-008.json",
+      "plan_sha256": "9d2f55cf312e2e055eacbfc41a2ed956da8cd04c418e6776bebeaf7ee24cd5b4",
+      "run_id": "global-govuk-food-farming-20261027-01-content-008",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-009.json",
+      "plan_sha256": "452884ed1926ee706c7068e95a05becec950b21403b4ed19bed555e88caf8b6f",
+      "run_id": "global-govuk-food-farming-20261027-01-content-009",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-010.json",
+      "plan_sha256": "e32da1b224c962949af1fb260a2a64217f743164b7201baea47397f1836171a8",
+      "run_id": "global-govuk-food-farming-20261027-01-content-010",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-011.json",
+      "plan_sha256": "52a14739fb32fe64ee5bdb7e510a054fb915eeaaa7be7d3bccd80065043983ee",
+      "run_id": "global-govuk-food-farming-20261027-01-content-011",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-012.json",
+      "plan_sha256": "4584aeb3250562c19f19dfd943bb365aa18a2e0ebe885ff00f408ce5b9754152",
+      "run_id": "global-govuk-food-farming-20261027-01-content-012",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-013.json",
+      "plan_sha256": "ce99c7b69cab3016ee1135c9034326a68e916f0732e3b5821a25f538f046a8cc",
+      "run_id": "global-govuk-food-farming-20261027-01-content-013",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-014.json",
+      "plan_sha256": "dfaa65facb61e61f2a10fe06742bec11d9029dcd185baf8dcac24d0457a0a8e1",
+      "run_id": "global-govuk-food-farming-20261027-01-content-014",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-015.json",
+      "plan_sha256": "6f08ddb9116b0e28b623a5cfe3f138efaa4f978b71e0a666f0a21dc436a2b354",
+      "run_id": "global-govuk-food-farming-20261027-01-content-015",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-016.json",
+      "plan_sha256": "deef50dbc67acb2f3f0016f5ee8a3e08cacb42b7cc30e9d559cb9d0d7b4d77f3",
+      "run_id": "global-govuk-food-farming-20261027-01-content-016",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-017.json",
+      "plan_sha256": "7f129c0c73f0ff3b00f81f02e0116dc118313a52047e15049c4376949a8991ae",
+      "run_id": "global-govuk-food-farming-20261027-01-content-017",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-018.json",
+      "plan_sha256": "ea622fd56e2f35a71d619bb83aa7b4605d35a9c465f1f6400480aaaa8f1ef263",
+      "run_id": "global-govuk-food-farming-20261027-01-content-018",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-019.json",
+      "plan_sha256": "6efdb360eb2d5c13115e51ef5bf187ffdc9a6fd4f79e605940a53babfaf2ab07",
+      "run_id": "global-govuk-food-farming-20261027-01-content-019",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-020.json",
+      "plan_sha256": "180398e120d4d53f29f4571f8c7bbd1be95732f6dbe8378690f35179a623cd74",
+      "run_id": "global-govuk-food-farming-20261027-01-content-020",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-021.json",
+      "plan_sha256": "85fd74883e1dd1f762de39aeaaf0d9977be2e77b9e7955663c3b8a16000def93",
+      "run_id": "global-govuk-food-farming-20261027-01-content-021",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-022.json",
+      "plan_sha256": "42f84cdf10d785b847f93a4f797bc7f9d533db559d389e68db0ed819c75731f5",
+      "run_id": "global-govuk-food-farming-20261027-01-content-022",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-023.json",
+      "plan_sha256": "e5c93e218ba68e90d00162c6166f23b3f4c965dcccf465ca3c6df097d6bd3b6e",
+      "run_id": "global-govuk-food-farming-20261027-01-content-023",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-024.json",
+      "plan_sha256": "20fd0e9c2d76efb708fd481dc3b2f38c39ea26e592ef370a49343121d22f8427",
+      "run_id": "global-govuk-food-farming-20261027-01-content-024",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-025.json",
+      "plan_sha256": "d13972fde87dc3ba6644d1f58ee9cd2fb20492cfed47160bd79ee323de61bb41",
+      "run_id": "global-govuk-food-farming-20261027-01-content-025",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-026.json",
+      "plan_sha256": "a459f0678cb487deaaf921fc97b9d00c98ef794568f6b2bbb003d005bbaf6fb9",
+      "run_id": "global-govuk-food-farming-20261027-01-content-026",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-027.json",
+      "plan_sha256": "f584def695866573b1ce8af48b7f264e71ffcd4177e56f7b712eaf601ba28689",
+      "run_id": "global-govuk-food-farming-20261027-01-content-027",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-028.json",
+      "plan_sha256": "30d293dec921acbd4a92bb6751058f999c93f3fe85ae96a9277ed0e99efd7afa",
+      "run_id": "global-govuk-food-farming-20261027-01-content-028",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-029.json",
+      "plan_sha256": "9fab5a81d9fa8f9599726557e05299f866e0bd7d39906813f40d533381993515",
+      "run_id": "global-govuk-food-farming-20261027-01-content-029",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-030.json",
+      "plan_sha256": "d2b2291d6a76d5ee1f758caf2302ccc9d79feee02bdaffe268aed792f4ba3090",
+      "run_id": "global-govuk-food-farming-20261027-01-content-030",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-031.json",
+      "plan_sha256": "81c9bc3580af1b16aebee1113ed6809babc5f43c2f274e5390f945c5933e01ea",
+      "run_id": "global-govuk-food-farming-20261027-01-content-031",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-032.json",
+      "plan_sha256": "e1a9802867e95e63f904bf0c4aa815cd96603aed16c03c1a741444cbe1c1ad5c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-032",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-033.json",
+      "plan_sha256": "3fe2d2b6ea0c65d9756ac112f726f78182cdab135c4ff550d785b91bcce2726c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-033",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-034.json",
+      "plan_sha256": "e14fdc9c0106009bb727c8e2d94cf5cf14d35c1dca8d4c9ef12ff05bb7effcd4",
+      "run_id": "global-govuk-food-farming-20261027-01-content-034",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-035.json",
+      "plan_sha256": "15174804805c3a8be132af4baaf3728a98d5ad5c0bd2f252632b75268ce66c7e",
+      "run_id": "global-govuk-food-farming-20261027-01-content-035",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-036.json",
+      "plan_sha256": "aff532c4c9e9ada3e7424bd0093a73339bc0851b6b2c14a9dfe4f6138a35dd62",
+      "run_id": "global-govuk-food-farming-20261027-01-content-036",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-037.json",
+      "plan_sha256": "c7c5db26b9ff3223f34247271fe7e97a39e741baf5c9afb5014474de940bec5f",
+      "run_id": "global-govuk-food-farming-20261027-01-content-037",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-038.json",
+      "plan_sha256": "84e08b996c8fa9fa85104efceac2bfae28b7a8528fb988d29fc7290ab45aeb54",
+      "run_id": "global-govuk-food-farming-20261027-01-content-038",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-039.json",
+      "plan_sha256": "98ce2dd9cb1c22be64c1ed58d6e62e58923827ead30fd02051e44437e02c03f0",
+      "run_id": "global-govuk-food-farming-20261027-01-content-039",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-040.json",
+      "plan_sha256": "71aacc245e584e1ff35b21dcff0f483f168b9fe549bed991f5c4676020449304",
+      "run_id": "global-govuk-food-farming-20261027-01-content-040",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-041.json",
+      "plan_sha256": "9aafa2a6c1641ae2be6cb2ea9f87176808b6c35146a9cf70701ad3191f1f211e",
+      "run_id": "global-govuk-food-farming-20261027-01-content-041",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-042.json",
+      "plan_sha256": "34c3f306cc9f9db49c42880d1d9b3f62bbf13ddefc83156fd1a40027de5b9a53",
+      "run_id": "global-govuk-food-farming-20261027-01-content-042",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-043.json",
+      "plan_sha256": "6322cb80d201987184fd4f0b3444322135e4843004ba40bc9ba83bb3f175a804",
+      "run_id": "global-govuk-food-farming-20261027-01-content-043",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-044.json",
+      "plan_sha256": "5b0b7cc89563bc3bf69cba8122517f0e64394745d398ebf8e254b80d9b608f42",
+      "run_id": "global-govuk-food-farming-20261027-01-content-044",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-045.json",
+      "plan_sha256": "ccd4eaaa25617ab2abcb045d56777aad42b3fda099e3d220905f4952e9f5440c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-045",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-046.json",
+      "plan_sha256": "d9cd5bb005224258a256cc2c32411a0568e52180cae26e88559358be4cabc647",
+      "run_id": "global-govuk-food-farming-20261027-01-content-046",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-047.json",
+      "plan_sha256": "cf630974e0c3bb37f40889983ac66fff2acf39699b4ab8f933c063848b4c2174",
+      "run_id": "global-govuk-food-farming-20261027-01-content-047",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-048.json",
+      "plan_sha256": "20e39a0bcea3f5c14953e075edb9360d920eaeacc6e239aa0d591e2caef8ce4c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-048",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-049.json",
+      "plan_sha256": "0175f292475d529e451664821dcd3667cf662980cb82cb8a59dc338d79d25aaf",
+      "run_id": "global-govuk-food-farming-20261027-01-content-049",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-050.json",
+      "plan_sha256": "729e3f0880b11c61417ff677b50c63b9e7e3af3198ef3b3e2900e2d888519c2e",
+      "run_id": "global-govuk-food-farming-20261027-01-content-050",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-051.json",
+      "plan_sha256": "450254985511c0f1cef217ed7aa1a82fb94fb6050f8e8b3d95a69982045d6052",
+      "run_id": "global-govuk-food-farming-20261027-01-content-051",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-052.json",
+      "plan_sha256": "cd40b9a6652a344776846ce421960e1701958555c183c659a00431aa5eaf789c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-052",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-053.json",
+      "plan_sha256": "ab5326855c0595a4827b1c63fe397236a5aa21d4b90444c8180a1cfce2c9f40d",
+      "run_id": "global-govuk-food-farming-20261027-01-content-053",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-054.json",
+      "plan_sha256": "ba303f83e22600036454380b04452ed9b01fd7c10803f9b197b0b7a73e288d91",
+      "run_id": "global-govuk-food-farming-20261027-01-content-054",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-055.json",
+      "plan_sha256": "5ae5d42420d6ee6494562b609a32ce2e47494c949ed08235f9e79ca6ccc0348c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-055",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-056.json",
+      "plan_sha256": "16529db6eb15836e5612faa4c0e6b3e485011e7b0f24ba13ae145b73105a3531",
+      "run_id": "global-govuk-food-farming-20261027-01-content-056",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-057.json",
+      "plan_sha256": "cc44e7043dbd0604d1c9798709684c4d375327883bc7c7f7e86ceb30e7e745be",
+      "run_id": "global-govuk-food-farming-20261027-01-content-057",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-058.json",
+      "plan_sha256": "8ba9739063e5429062a8311d344bee4ae3a52e49be7edc10b908d1f80f111854",
+      "run_id": "global-govuk-food-farming-20261027-01-content-058",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-059.json",
+      "plan_sha256": "765a9f3d95c7e507f9f27883abc75a47a53dfc397ea89772933f0b0251948d46",
+      "run_id": "global-govuk-food-farming-20261027-01-content-059",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-060.json",
+      "plan_sha256": "028f43ee4501eb9e7864c707d0fe31d6ef84a049c03aad590a978f0aa87872e7",
+      "run_id": "global-govuk-food-farming-20261027-01-content-060",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-061.json",
+      "plan_sha256": "d898723abaed3bf6088ebca952f2f1c383becc454a48a95cf006923687961563",
+      "run_id": "global-govuk-food-farming-20261027-01-content-061",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-062.json",
+      "plan_sha256": "42b6b4cff95776427ddca470d7a0fded3ad4ff3d9bd4cba5d9b3f450e4f80994",
+      "run_id": "global-govuk-food-farming-20261027-01-content-062",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-063.json",
+      "plan_sha256": "e9388254f87d8f971670e06be7bc602653d484cea6d863893d7510dc2e635a48",
+      "run_id": "global-govuk-food-farming-20261027-01-content-063",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-064.json",
+      "plan_sha256": "397a343244605f17676e71107a45042967c2e716da2af38cd261fa3863926193",
+      "run_id": "global-govuk-food-farming-20261027-01-content-064",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-065.json",
+      "plan_sha256": "9eea68f37b7554a476847def579fdf395d98d3e8ae0524f2a86049765ed3af81",
+      "run_id": "global-govuk-food-farming-20261027-01-content-065",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-066.json",
+      "plan_sha256": "f94d7254895ffc94fbdd86081873d2ce7010e6370c86d0dcc8401f9f7bfbb9a5",
+      "run_id": "global-govuk-food-farming-20261027-01-content-066",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-067.json",
+      "plan_sha256": "8ace95b1efc551b86fbcbb7783d905abbb59458eb516906d7c4fcc0b7c89d807",
+      "run_id": "global-govuk-food-farming-20261027-01-content-067",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-068.json",
+      "plan_sha256": "c2e0dd38b219a767f21d430c9f28bcf8d7f5125439c98077e0b1d68f70995ca3",
+      "run_id": "global-govuk-food-farming-20261027-01-content-068",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-069.json",
+      "plan_sha256": "4b7447ee061ecbbf78d375bef7b1eb5ca525c16ab415ab6bf69031ff49795f99",
+      "run_id": "global-govuk-food-farming-20261027-01-content-069",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-070.json",
+      "plan_sha256": "313b421f72519232c749564676c080f836c759fc4158c742344ebbd52c0f77bf",
+      "run_id": "global-govuk-food-farming-20261027-01-content-070",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 100,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-071.json",
+      "plan_sha256": "85861027bc98ee2a1d4697e89219e8e5f2e26b20103c3d6090692bc011dc6f0c",
+      "run_id": "global-govuk-food-farming-20261027-01-content-071",
+      "status": "snapshot_complete",
+      "verified": 100
+    },
+    {
+      "objects": 87,
+      "plan": "data/interim/global-govuk-food-farming-20261027-01/_plan-content-072.json",
+      "plan_sha256": "1896f12d67479002518d587e1d9345fe4f6e30805c325a4174c4f8908d663828",
+      "run_id": "global-govuk-food-farming-20261027-01-content-072",
+      "status": "snapshot_complete",
+      "verified": 87
+    }
+  ],
+  "config_path": "configs/acquisition/global-expansion-20261024/govuk-food-farming-20261027.json",
+  "config_sha256": "2817448886a915a39ad0a8650c5a0115dea4194f523673c78cd5d2e045a2e8f0",
+  "cost": 0,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "normalized_windows": [
+    {
+      "body_records": 90,
+      "characters": 139585,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-001.jsonl",
+      "records": 100,
+      "sha256": "5ff21ca7e2470413c76e14981a516f047a5c49b0c364bdab0079e0c79eeffa15",
+      "window": 1
+    },
+    {
+      "body_records": 91,
+      "characters": 63000,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-002.jsonl",
+      "records": 100,
+      "sha256": "d5644c6115108b2f1cc47ec763f15646a5e6478ddd4015ef1314a4384078c137",
+      "window": 2
+    },
+    {
+      "body_records": 100,
+      "characters": 127720,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-003.jsonl",
+      "records": 100,
+      "sha256": "885127ea84175114ac3236b61140960aacbee7b112b796c9662f7e1d10fa5fd9",
+      "window": 3
+    },
+    {
+      "body_records": 99,
+      "characters": 228353,
+      "errors": [
+        {
+          "path": "/government/consultations/summary-of-stakeholder-responses-consultation-on-proposals-for-a-new-framework-in-england-for-the-regulation-of-precision-bred-organisms-used-for-food",
+          "reason": "ValueError: missing identity or unsupported language"
+        }
+      ],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-004.jsonl",
+      "records": 99,
+      "sha256": "cbb24d118df007589a6b7b955b2d9d621d4afb3c393592422d6018a73584ed88",
+      "window": 4
+    },
+    {
+      "body_records": 100,
+      "characters": 308781,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-005.jsonl",
+      "records": 100,
+      "sha256": "eb1a0031db9b208a1f96f74989230cd17e34a4abb2b2aa6538389f119bca6076",
+      "window": 5
+    },
+    {
+      "body_records": 100,
+      "characters": 275985,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-006.jsonl",
+      "records": 100,
+      "sha256": "9b1d05f2d5a3031e255fd0c30b69cdf67bd5cc21e0f0eadeeec52b1a02579773",
+      "window": 6
+    },
+    {
+      "body_records": 100,
+      "characters": 316975,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-007.jsonl",
+      "records": 100,
+      "sha256": "92707c0ae000decf6a0951bd93b308b60f80dd253f1bd0eefaef10b2994a1117",
+      "window": 7
+    },
+    {
+      "body_records": 100,
+      "characters": 323398,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-008.jsonl",
+      "records": 100,
+      "sha256": "8e6b0fdb2af47dfc3223ff2b29b01e31358617766beb72ce7b84e15d94e4208f",
+      "window": 8
+    },
+    {
+      "body_records": 100,
+      "characters": 301144,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-009.jsonl",
+      "records": 100,
+      "sha256": "dc350079f56a66221970f3a264aa46e9d43eed0c4bb41b7f64df39e60dc8b8cd",
+      "window": 9
+    },
+    {
+      "body_records": 100,
+      "characters": 309353,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-010.jsonl",
+      "records": 100,
+      "sha256": "d2c8137dde630bf49af985264bb50951f8393337c035a982f19a9e23ca615db9",
+      "window": 10
+    },
+    {
+      "body_records": 100,
+      "characters": 340343,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-011.jsonl",
+      "records": 100,
+      "sha256": "e7b0f471e92b0e5ad94b42d5a648a874c2b869c38b0433b267f963e65633fa6e",
+      "window": 11
+    },
+    {
+      "body_records": 100,
+      "characters": 317406,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-012.jsonl",
+      "records": 100,
+      "sha256": "8be72edb71df552c693156e63646876a098771532845cbda8eb976572fe460c8",
+      "window": 12
+    },
+    {
+      "body_records": 100,
+      "characters": 274885,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-013.jsonl",
+      "records": 100,
+      "sha256": "8b5c25f688fa93bc98f216bb581df863ab3e8be037453549a3c5e062a3140621",
+      "window": 13
+    },
+    {
+      "body_records": 100,
+      "characters": 358909,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-014.jsonl",
+      "records": 100,
+      "sha256": "dae96043292db667c8a0d6fc651cbbdcebae9eb44258ba315bdd404c109267f1",
+      "window": 14
+    },
+    {
+      "body_records": 100,
+      "characters": 316561,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-015.jsonl",
+      "records": 100,
+      "sha256": "28b795d10908193ee69f28528df9a6745fa7b002be93b091418879741614d402",
+      "window": 15
+    },
+    {
+      "body_records": 100,
+      "characters": 263476,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-016.jsonl",
+      "records": 100,
+      "sha256": "306becaec3e58852b4cf59475973a40a79b63f88a01b89978724d6f2f82d2ec7",
+      "window": 16
+    },
+    {
+      "body_records": 100,
+      "characters": 315218,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-017.jsonl",
+      "records": 100,
+      "sha256": "e1ef9c88a4d0a6b2b264ebde6b89dd42e36c8934b67cbeea865e1641a474f62c",
+      "window": 17
+    },
+    {
+      "body_records": 100,
+      "characters": 284043,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-018.jsonl",
+      "records": 100,
+      "sha256": "456fca0c6323668acfc7eb030bd81e12fb454766ef5b4b48c0aee6a56b3f8180",
+      "window": 18
+    },
+    {
+      "body_records": 98,
+      "characters": 208298,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-019.jsonl",
+      "records": 100,
+      "sha256": "92f2993a2d5bbf9d4d5b8f2835a9f56db9c03bac8943c323b46d1c5307d46bcb",
+      "window": 19
+    },
+    {
+      "body_records": 100,
+      "characters": 40927,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-020.jsonl",
+      "records": 100,
+      "sha256": "116572c72da5a5e05cb2a75a67fed5e899dfd1bdb2c1369732418927164dcbc1",
+      "window": 20
+    },
+    {
+      "body_records": 100,
+      "characters": 58192,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-021.jsonl",
+      "records": 100,
+      "sha256": "6c78afab1004fb802da13108414a8ef5b9baf5b5dea756f864621c94d290f1d8",
+      "window": 21
+    },
+    {
+      "body_records": 100,
+      "characters": 49682,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-022.jsonl",
+      "records": 100,
+      "sha256": "bfb4b1ca31ab05de6e76fce9d34d5545214d50973806e0c7fe7ef78831167dea",
+      "window": 22
+    },
+    {
+      "body_records": 100,
+      "characters": 89830,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-023.jsonl",
+      "records": 100,
+      "sha256": "a8ad2d61414ed25c504bdfc57c02409041fd769243a816a3e50ec09804ae8c3f",
+      "window": 23
+    },
+    {
+      "body_records": 100,
+      "characters": 58079,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-024.jsonl",
+      "records": 100,
+      "sha256": "a35ae88a79456f5e8694a5c8d981de625fd51094249b21ca5f72c6299811feb4",
+      "window": 24
+    },
+    {
+      "body_records": 100,
+      "characters": 89577,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-025.jsonl",
+      "records": 100,
+      "sha256": "85144e486b845e09107d88fe2e9bf3b0882381b0ec7c4f6d4e339f10ccef7915",
+      "window": 25
+    },
+    {
+      "body_records": 100,
+      "characters": 55113,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-026.jsonl",
+      "records": 100,
+      "sha256": "18aabbe94bd8a1e973dd81177cf2e00fb66a3dd8a382dcc075f5aa10988107cb",
+      "window": 26
+    },
+    {
+      "body_records": 100,
+      "characters": 76784,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-027.jsonl",
+      "records": 100,
+      "sha256": "4bad9809e5ae6aca1c163737cb2f02a2fe48ad0b3b60934e7c94a292ed4a6c03",
+      "window": 27
+    },
+    {
+      "body_records": 100,
+      "characters": 58724,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-028.jsonl",
+      "records": 100,
+      "sha256": "5a4e6fafce09cef95d3b092e423b95ca515865c944e02da8ca4567e8b1ddb2b8",
+      "window": 28
+    },
+    {
+      "body_records": 100,
+      "characters": 94186,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-029.jsonl",
+      "records": 100,
+      "sha256": "5e4d312c1a78a26205650b2a4e07841387c4552b2f8b6dd221b055613fa89fc7",
+      "window": 29
+    },
+    {
+      "body_records": 100,
+      "characters": 57834,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-030.jsonl",
+      "records": 100,
+      "sha256": "38a4624dcc58ba90a717b359dab5fb68c32accb4c07c544ef685d2a8a9047ee7",
+      "window": 30
+    },
+    {
+      "body_records": 100,
+      "characters": 32196,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-031.jsonl",
+      "records": 100,
+      "sha256": "7f94549ef307548aaa0c4b1a7db879a0c3af39d34cd7a99d3cb1986d4c1ec941",
+      "window": 31
+    },
+    {
+      "body_records": 100,
+      "characters": 47861,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-032.jsonl",
+      "records": 100,
+      "sha256": "61a47a133ecdef40e5644f6b6a2c2cf0e8db37dff528f2f7b02966e9e54f09fb",
+      "window": 32
+    },
+    {
+      "body_records": 100,
+      "characters": 90447,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-033.jsonl",
+      "records": 100,
+      "sha256": "f6db0064adae4820c63dc22e59f19842f9b27eb1c338ce6e1529cc891a403d37",
+      "window": 33
+    },
+    {
+      "body_records": 100,
+      "characters": 78304,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-034.jsonl",
+      "records": 100,
+      "sha256": "9494bf6ca9cdf050885305bd3ec2355bed598e017bce3fd0fa014299e605e55c",
+      "window": 34
+    },
+    {
+      "body_records": 100,
+      "characters": 71547,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-035.jsonl",
+      "records": 100,
+      "sha256": "b569c17a77769632006d712e26d93d0340f1aa155a2c3e09e6df703fbdc27105",
+      "window": 35
+    },
+    {
+      "body_records": 100,
+      "characters": 87535,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-036.jsonl",
+      "records": 100,
+      "sha256": "fbd8ececab120953185abb6c241626091e8731611de0e14b6f33e2fbce4d4c81",
+      "window": 36
+    },
+    {
+      "body_records": 100,
+      "characters": 46187,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-037.jsonl",
+      "records": 100,
+      "sha256": "447c0a9860fc2a671bd4b493bf7e1fb0ef06ee2a884d9ae43bb2226863739d35",
+      "window": 37
+    },
+    {
+      "body_records": 100,
+      "characters": 22362,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-038.jsonl",
+      "records": 100,
+      "sha256": "0b6db3e7527c51c377db7c78a027c662a1b91f2c519d70fc380d8f139caf693a",
+      "window": 38
+    },
+    {
+      "body_records": 100,
+      "characters": 13572,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-039.jsonl",
+      "records": 100,
+      "sha256": "8ad4f2045ca0f4163ba01b69b9597a1056c5dae88ebea531176c24d759f2d811",
+      "window": 39
+    },
+    {
+      "body_records": 100,
+      "characters": 13492,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-040.jsonl",
+      "records": 100,
+      "sha256": "38db4241dbc89f48c541dc5665d73358546f9a30f973c1753b103e47ef8a8796",
+      "window": 40
+    },
+    {
+      "body_records": 100,
+      "characters": 15137,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-041.jsonl",
+      "records": 100,
+      "sha256": "850bfc4dea110cf540c7b111afeb3fb69ec03114336861bac5a259966f38c6f6",
+      "window": 41
+    },
+    {
+      "body_records": 100,
+      "characters": 11496,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-042.jsonl",
+      "records": 100,
+      "sha256": "07ce9837ddc017cdd54451399f729161b966dfa6127fa56f12b4a5ac65fa1a94",
+      "window": 42
+    },
+    {
+      "body_records": 100,
+      "characters": 12310,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-043.jsonl",
+      "records": 100,
+      "sha256": "2d7a28cf12b335ef1bb29f5a302598c32de2d275454ecd4ea15658b807d00627",
+      "window": 43
+    },
+    {
+      "body_records": 100,
+      "characters": 22459,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-044.jsonl",
+      "records": 100,
+      "sha256": "26ce0a991bba8f90d48b83acfbc6082e7d4d59f6518fbba4f35bf7a6c174831b",
+      "window": 44
+    },
+    {
+      "body_records": 100,
+      "characters": 62014,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-045.jsonl",
+      "records": 100,
+      "sha256": "1649c7bccf2adc8adacfc540ec9b17ed9443aab06f949335b6750c5322edb019",
+      "window": 45
+    },
+    {
+      "body_records": 100,
+      "characters": 48336,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-046.jsonl",
+      "records": 100,
+      "sha256": "7cff7c2cc841ee0c06b9c45a5edb85c1a155b9643b72098aa3cd851903453b66",
+      "window": 46
+    },
+    {
+      "body_records": 100,
+      "characters": 73564,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-047.jsonl",
+      "records": 100,
+      "sha256": "5d78a6ca7d7bf63c01be708b2509004b47cd0432239c9f7410780701bbd4e9f8",
+      "window": 47
+    },
+    {
+      "body_records": 100,
+      "characters": 54062,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-048.jsonl",
+      "records": 100,
+      "sha256": "92a4f019cb8a0875d85d13f92d35c5d13b001e60c0e4e766fc670ad81fa0916f",
+      "window": 48
+    },
+    {
+      "body_records": 100,
+      "characters": 60395,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-049.jsonl",
+      "records": 100,
+      "sha256": "c3f2605abe10f2d139e057fc49bbee41e58d21a0031067b130901c00a7de91a7",
+      "window": 49
+    },
+    {
+      "body_records": 100,
+      "characters": 77550,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-050.jsonl",
+      "records": 100,
+      "sha256": "f42b80edd907e86c98b43921d46f996aa56aecb625b8f586c8297d4a5f3af751",
+      "window": 50
+    },
+    {
+      "body_records": 100,
+      "characters": 47676,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-051.jsonl",
+      "records": 100,
+      "sha256": "9792665bb2da3df609c12d74d00c29fd4eb6a6f2febafbffeddb2ef0fd342c23",
+      "window": 51
+    },
+    {
+      "body_records": 100,
+      "characters": 707134,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-052.jsonl",
+      "records": 100,
+      "sha256": "d0f622b0dcef3e671cee908d587c870ec938a086a78ce36ec77cf2053b0c5377",
+      "window": 52
+    },
+    {
+      "body_records": 100,
+      "characters": 792054,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-053.jsonl",
+      "records": 100,
+      "sha256": "108073c2ce9a4f4bff010dca5004f9040db7264510ff6b9c14ac70f0ccc1591d",
+      "window": 53
+    },
+    {
+      "body_records": 96,
+      "characters": 143634,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-054.jsonl",
+      "records": 100,
+      "sha256": "4b623794a510a9c725a5d006aa00e340c7a3fa509f0cb6cd7e56ae02ae3a9c1a",
+      "window": 54
+    },
+    {
+      "body_records": 0,
+      "characters": 0,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-055.jsonl",
+      "records": 100,
+      "sha256": "649b8b59c2fc6e479af2219f4be8fd626a765e64c8975701da96f6720c9524c7",
+      "window": 55
+    },
+    {
+      "body_records": 0,
+      "characters": 0,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-056.jsonl",
+      "records": 100,
+      "sha256": "2ee518eae6a7b2f0f6fccbe8d577c4129e8794db8c5afb46fb8936fb358a674a",
+      "window": 56
+    },
+    {
+      "body_records": 79,
+      "characters": 42985,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-057.jsonl",
+      "records": 100,
+      "sha256": "f782c2357c48a0b1dbf382c239a490a3342c6e2b756d6110b1c7ddadbe1b8b42",
+      "window": 57
+    },
+    {
+      "body_records": 100,
+      "characters": 67319,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-058.jsonl",
+      "records": 100,
+      "sha256": "4d04163ee06c3523220f1c1c0279db1db8d40820ae2c870a58af43fb3ae97f56",
+      "window": 58
+    },
+    {
+      "body_records": 100,
+      "characters": 42587,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-059.jsonl",
+      "records": 100,
+      "sha256": "d92b4c1e9b01c2957c607fd6517d0c56a0c1423e5d3b9208c860f4f70a086f7b",
+      "window": 59
+    },
+    {
+      "body_records": 100,
+      "characters": 59907,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-060.jsonl",
+      "records": 100,
+      "sha256": "81c081be0f6b19fc9a9a95fb78ece931c41649e55f5e3ac8924df736d8a5b81b",
+      "window": 60
+    },
+    {
+      "body_records": 100,
+      "characters": 70801,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-061.jsonl",
+      "records": 100,
+      "sha256": "49460e188c9c67def4d77dfd858013c46def421ef3f8bc4a5554ef61c774ff11",
+      "window": 61
+    },
+    {
+      "body_records": 100,
+      "characters": 34398,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-062.jsonl",
+      "records": 100,
+      "sha256": "caa961c6637d2bf5f508b975539531b1d2bf812fc313501e090e5230591bb626",
+      "window": 62
+    },
+    {
+      "body_records": 100,
+      "characters": 17130,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-063.jsonl",
+      "records": 100,
+      "sha256": "820076eb71df9ea46d9aef8cbced6b11742a0ea8828baae4a15fe309aec8b4a9",
+      "window": 63
+    },
+    {
+      "body_records": 100,
+      "characters": 16812,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-064.jsonl",
+      "records": 100,
+      "sha256": "b49c72608a6c92d5285ae4b8df10a385773954bf5e6b1735f616d64b2d7801df",
+      "window": 64
+    },
+    {
+      "body_records": 100,
+      "characters": 33290,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-065.jsonl",
+      "records": 100,
+      "sha256": "b814da068e980e112f0805e32b11c6134b061e73cad0044d22610bb4f00b8594",
+      "window": 65
+    },
+    {
+      "body_records": 100,
+      "characters": 42904,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-066.jsonl",
+      "records": 100,
+      "sha256": "8fc711d81f08aa8b8c781d1c51f539ddb00f68b8b86b5b88863e93400720eba0",
+      "window": 66
+    },
+    {
+      "body_records": 100,
+      "characters": 409525,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-067.jsonl",
+      "records": 100,
+      "sha256": "56c7e5ae450b67f34190aba9d6d00eaec4b14ec0537cbdc01dc97bb67d4a6162",
+      "window": 67
+    },
+    {
+      "body_records": 100,
+      "characters": 678060,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-068.jsonl",
+      "records": 100,
+      "sha256": "1d4000460543bdb0567c10cf83ae777c21dffd2a80abeab79e295117b1a8bed2",
+      "window": 68
+    },
+    {
+      "body_records": 100,
+      "characters": 820173,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-069.jsonl",
+      "records": 100,
+      "sha256": "289c6c8c123022099536112488c274fc949169547b86589ecc9cbde6df008b59",
+      "window": 69
+    },
+    {
+      "body_records": 100,
+      "characters": 796495,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-070.jsonl",
+      "records": 100,
+      "sha256": "c690d6b334cbe3744817a9308b3c7b7393d29be7948584db61c2f312d47838e0",
+      "window": 70
+    },
+    {
+      "body_records": 100,
+      "characters": 763973,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-071.jsonl",
+      "records": 100,
+      "sha256": "6e3ff1b29854d608c570d9e89484fb91086901599079081a3afe80159feb649f",
+      "window": 71
+    },
+    {
+      "body_records": 83,
+      "characters": 718394,
+      "errors": [],
+      "path": "data/quarantine/govuk/global-govuk-food-farming-20261027-01/window-072.jsonl",
+      "records": 87,
+      "sha256": "a48be48b0f7c0e118667bd0c51d7a9db9c120abc72c48c1d819bffb3f30f42a0",
+      "window": 72
+    }
+  ],
+  "parser_sha256": "e906db4a4da7267216cd1bb55b2912c4108f45ae2b21b7b10880aac921515847",
+  "records": 7186,
+  "run_id": "global-govuk-food-farming-20261027-01",
+  "schema_version": "govuk-topic-consumption-v1",
+  "scope": "One live taxonomy partition, pagination may shift; attachments/external sites excluded. All downstream purposes, third-party scope, safety, global near duplicates and quality unapproved.",
+  "search_pages": [
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-000000.json",
+      "results": 1000,
+      "sha256": "c551d009153a872266e780148f225a0bb1a73ffb146bc2c881d9291551e0784c",
+      "start": 0
+    },
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-001000.json",
+      "results": 1000,
+      "sha256": "19ec55492770d59e76df2db38047c5a733fe82e3cd26b48f2c0fbfa32a551cb5",
+      "start": 1000
+    },
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-002000.json",
+      "results": 1000,
+      "sha256": "05014ac76a1ffeb9df3915aaf1712365ef5adae0cdf6e5373913c546ecbd21c6",
+      "start": 2000
+    },
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-003000.json",
+      "results": 1000,
+      "sha256": "46c9999a1e3b5596c14abc34104a3fb413a427f17611a90fff15eab578419c0c",
+      "start": 3000
+    },
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-004000.json",
+      "results": 1000,
+      "sha256": "af0c13e92d84c3f5fd0fb158308d59682df1c27e8b3f5ade19544ccf8b0921af",
+      "start": 4000
+    },
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-005000.json",
+      "results": 1000,
+      "sha256": "82dd06ea578bb4fc471a6dd95f8acf206964fe6fc7c4e24b237937f2c2177384",
+      "start": 5000
+    },
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-006000.json",
+      "results": 1000,
+      "sha256": "9ed30ec6388ac622f2b0e5e347680e045c7b655202cbc417b4b55ff9eea6d74b",
+      "start": 6000
+    },
+    {
+      "advertised_total": 7187,
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/search-007000.json",
+      "results": 187,
+      "sha256": "892fd5426d447a8cfcc58f17d1df4836330ef977e87c9f520165b44f913382eb",
+      "start": 7000
+    }
+  ],
+  "selected_paths": 7187,
+  "status": "declared_partition_processed_quarantined",
+  "taxonomy_id": "52ff5c99-a17b-42c4-a9d7-2cc92cccca39",
+  "teacher_calls": 0,
+  "topic_path": "/environment/food-and-farming"
+}

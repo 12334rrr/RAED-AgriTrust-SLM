@@ -1,0 +1,8 @@
+from pathlib import Path
+import json
+from raed_agritrust.acquisition import Queue,SCHEMA
+from raed_agritrust.data_pipeline.inventory import atomic_json
+root=Path.cwd();run='global-worldbank-documents-bootstrap-20261027-01';rights={p:('yes'if p=='download'else'unknown')for p in ('download','index','train','distill','redistribute','external_teacher')}
+entries=[('api-documentation','https://documents.worldbank.org/en/publication/documents-reports/api','html'),('search-robots','https://search.worldbank.org/robots.txt','txt'),('documents-robots','https://documents.worldbank.org/robots.txt','txt')]
+plan=dict(schema_version=SCHEMA,run_id=run,spend_cap=0,sources=[dict(source_id='worldbank-public-documents-discovery',official_entry_url=entries[0][1],status='eligible_for_download',review_method='official_public_API_documentation_discovery_no_document_licence_inference',human_review_performed=False)],objects=[dict(object_id=name,source_id='worldbank-public-documents-discovery',url=url,path=f'data/raw/external/worldbank-documents/{run}/{name}.{fmt}',format='html'if fmt=='html'else'text',max_bytes=8*2**20,expected_bytes=None,expected_sha256=None,dataset='世界银行公开文献API政策发现[元数据隔离:非农业正文]',rights=rights)for name,url,fmt in entries],allowed_hosts=['documents.worldbank.org','search.worldbank.org'],max_requests=6,max_attempts=2,max_transfer_bytes=24*2**20,expanded_max_bytes=8*2**20,reserve_bytes=100*2**30,timeout_seconds=35,min_interval_seconds=2)
+p=root/'configs/acquisition/global-expansion-20261024/worldbank-documents-bootstrap-20261027.json';assert not p.exists();atomic_json(p,plan);s=Queue(root,plan).run();print(json.dumps({k:s[k]for k in ('status','verified_objects','verified_bytes')}))

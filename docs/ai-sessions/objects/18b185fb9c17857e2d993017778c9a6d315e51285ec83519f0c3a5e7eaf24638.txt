@@ -1,0 +1,25 @@
+from pathlib import Path
+import json,urllib.request,urllib.parse,xml.etree.ElementTree as ET
+from raed_agritrust.data_pipeline.contract import file_hash,normalize,text_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();leaf='global-pmc-south-priority-20261027-02-licensed-v2-index';target='b9017d42f5e13eeeaf60b06fae253e3dfcb59410f0f080f3b6c68b9e52715bdf';base=root/'data/processed/acquisition-release'/leaf
+row=next(json.loads(s)for s in(base/'knowledge_corpus.jsonl').open()if json.loads(s)['chunk_id']==target);purpose=next(json.loads(s)for s in(base/'purpose_decisions.jsonl').open()if json.loads(s)['chunk_id']==target);assert purpose['purposes']['index']['eligible'] is True and purpose['purposes']['train']['eligible'] is False
+raw=root/row['upstream_locator']['path'];assert file_hash(raw)==row['source_hash'];doc=ET.parse(raw).getroot();meta=doc.find('./front/article-meta');pieces=[]
+def add(text):
+ text=normalize(text)
+ if text:pieces.append(text)
+def visit(n):
+ if n.tag in ('p','title'):add(''.join(n.itertext()));return
+ if n.tag=='table-wrap':
+  caption=n.find('caption');label=normalize(''.join(caption.itertext()))if caption is not None else'';rows=[' | '.join(normalize(''.join(c.itertext()))for c in tr if c.tag in ('td','th'))for tr in n.findall('.//tr')];notes=[normalize(''.join(f.itertext()))for f in n.findall('.//table-wrap-foot')];add('\n'.join([label]+rows+notes));return
+ for child in n:visit(child)
+add(''.join(meta.find('./title-group/article-title').itertext()));abstract=meta.find('abstract')
+if abstract is not None:visit(abstract)
+visit(doc.find('body'));text='\n\n'.join(pieces);assert text[row['char_start']:row['char_end']]==row['text']and text_hash(row['text'])==row['text_sha256']
+lic=meta.find('./permissions/license');assert lic is not None and 'creativecommons.org/licenses/by/4.0/'in ET.tostring(lic,encoding='unicode');assert row['split']=='dev'
+q=row['source_attribution']['title']
+with urllib.request.urlopen('http://127.0.0.1:8767/api/global-index?'+urllib.parse.urlencode({'q':q}),timeout=60)as response:d=json.load(response)
+assert d['status']=='ready'and d['chunks']==823616 and d['results'][0]['chunk_id']==target
+out=root/'outputs/data-use-examples/20261027-01/retrieval-example.json';assert not out.exists();atomic_json(out,dict(usage='Research retrieval evidence with source attribution and preserved experiment conditions. Frozen dev split, not training data, accepted distillation or general field prescription.',chunk=row,purpose_decision=purpose,verified_at=now()))
+report=dict(at=now(),chunk_id=target,title=row['source_attribution']['title'],source_url=row['source_attribution']['source_url'],licence=row['license'],source_sha256=row['source_hash'],raw_text_span_verified=True,current_index_contains_exact_chunk=True,query_top1_same_chunk=True,index_eligible=True,train_eligible=False,distill_eligible=False,frozen_split='dev',current_engineering_index_chunks=d['chunks'],current_index_run=d['run_id'],local_example_path=str(out.relative_to(root)),local_example_sha256=file_hash(out),formal_R1_acceptance=False,scope='One actual research retrieval record verified against local raw JATS and actual current API; no claim all engineering rows are qualified, general field applicability or approved training/distillation.')
+atomic_json(root/'docs/research/global-document-extension-20261027-01/usable-record-check.json',report);print(json.dumps(report,ensure_ascii=False,indent=2))

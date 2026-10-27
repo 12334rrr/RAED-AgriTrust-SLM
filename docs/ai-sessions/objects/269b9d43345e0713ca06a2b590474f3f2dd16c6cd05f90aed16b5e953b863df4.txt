@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,subprocess,sys,os
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json
+root=Path.cwd();prefix=root/'configs/acquisition/global-expansion-20261024';pp=prefix/'worldbank-agriculture-documents-page1000-20261027.json';sp=root/'data/interim/global-worldbank-agriculture-documents-page1000-20261027-01/_status.json';assert json.loads(sp.read_text())['status']=='snapshot_complete';cfg=dict(seed_plan=str(pp.relative_to(root)),seed_plan_sha256=file_hash(pp),seed_status=str(sp.relative_to(root)),seed_status_sha256=file_hash(sp),transport_sha256=file_hash(root/'src/raed_agritrust/worldbank_documents.py'),max_pages=500,max_hours=12,scope='All offsets of frozen public WDS qterm=agriculture query. Discovery matches only; no body acquisition, relevance/rights or R1 count inferred.')
+p=prefix/'worldbank-agriculture-document-catalogue-20261027.json';assert not p.exists();atomic_json(p,cfg);run='global-worldbank-agriculture-document-catalogue-20261027-01';work=root/'data/interim/global-document-extension-20261027-01';cmd=[sys.executable,'-u','scripts/harvest_worldbank_document_catalog.py','--config',str(p.relative_to(root)),'--run-id',run]
+with(work/'_catalogue.log').open('xb')as f:child=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'PYTHONPATH':'src'})
+atomic_json(work/'_catalogue-process.json',dict(pid=child.pid,command=cmd));print(child.pid)
