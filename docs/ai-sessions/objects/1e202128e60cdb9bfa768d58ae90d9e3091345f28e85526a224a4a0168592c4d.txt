@@ -1,0 +1,64 @@
+{
+  "schema_version": "application-review-delivery-v3",
+  "run_id": "application-review-20261027-04",
+  "at": "2026-10-27T18:45:34.576377+08:00",
+  "status": "completed_local_revision_pending_applicant_facts",
+  "backup_manifest": "outputs/application-review/application-review-20261027-04/backups/backup-manifest.json",
+  "backup_manifest_sha256": "d2158f596d5e08c8abad5dc2143a41494b2fe6d6163cd4af7943f5e4e790e51d",
+  "backup_files": 12,
+  "template_sha256": "f5429fb9efe773e2f44d49895ef43d15acaa2fecdcfbc8997ba1cd550f1f205f",
+  "validation": {
+    "pages": 30,
+    "sections": 4,
+    "tables": 6,
+    "figures": 16,
+    "integrated_figures": 7,
+    "budget_blank_cells": 26,
+    "budget_xml_equal": true,
+    "bibliography_entries": 12,
+    "checked_text_paragraphs": 250,
+    "missing_text_paragraphs": [],
+    "characters_outside_page": [],
+    "caption_image_same_page": true,
+    "visual_review": "passed",
+    "fidelity_render_matches": true
+  },
+  "superscript_citation_count": 13,
+  "artifacts": [
+    {
+      "path": "outputs/application-review/application-review-20261027-04/deliverables/正文融合图_可编辑SVG与PNG.zip",
+      "bytes": 1552963,
+      "sha256": "497b37d619f9d44aa08f4742546fafd2e3e61913a7f08c8f9e40ec14ad4f6e60"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-04/deliverables/申请书_优化润色稿_标准模板正文融合版.docx",
+      "bytes": 12802798,
+      "sha256": "33b03cd4b904eedcbd7e59c364c60ef678813ca4f81a514ee54d544ba27f8ddc"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-04/deliverables/申请书_优化润色稿_标准模板正文融合版.pdf",
+      "bytes": 4621340,
+      "sha256": "df752e7a54122120677996be4c955a4cfd338b3e9af2fb3e97c4b8d94054c8bb"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-04/deliverables/申请书_审查与修改说明.md",
+      "bytes": 6005,
+      "sha256": "307ec38a5d6899abfef4b9312828452d77740d591a10533ed758b4d634a8b183"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-04/deliverables/申请书_待确认事项.md",
+      "bytes": 2368,
+      "sha256": "184fc3c2b613ff5ab450985401437b584b0838f360cb29f0601dd527401d28a8"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-04/deliverables/申请书_核验记录.md",
+      "bytes": 6486,
+      "sha256": "f920581705b0bc47a79b15a2ccd86cccd58174b39886a973941ebf78d00d9e8a"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-04/deliverables/申请书_逐段修改对照.md",
+      "bytes": 10748,
+      "sha256": "ba0478af2e4a93b51920b02b93080c90e3aa883bcf557aeeb3b27aaec3718312"
+    }
+  ]
+}
