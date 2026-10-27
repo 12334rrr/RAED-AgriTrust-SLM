@@ -1,0 +1,79 @@
+{
+  "schema_version": "application-review-delivery-v4",
+  "run_id": "application-review-20261027-05",
+  "at": "2026-10-27T19:46:37.256295+08:00",
+  "status": "completed_local_revision_pending_applicant_facts",
+  "source_sha256": "2df3d9c52ef2e10fe56910f77fe6d3e52badf64763539f71697a3f12fb43c6ee",
+  "backup_manifest": "outputs/application-review/application-review-20261027-05/backups/backup-manifest.json",
+  "backup_manifest_sha256": "5032773ada69a24247d2927a81750de69b75d85647d7b1dddbb90e8979530f09",
+  "backup_files": 24,
+  "validation": {
+    "pages": 30,
+    "paragraphs": 460,
+    "nonempty_paragraphs": 307,
+    "readback_paragraphs": 250,
+    "original_images_preserved": 9,
+    "color_only_figures": 7,
+    "drawings_preserved": 16,
+    "budget_blank_cells": 26,
+    "sections_preserved": 4,
+    "tables_preserved": 6,
+    "bibliography_entries": 12,
+    "first_citation_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "missing_text": [],
+    "chars_outside_page": []
+  },
+  "superscript_citation_count": 13,
+  "changed_text_paragraphs": 66,
+  "visual_review": "30 pages passed; 27 pixel-identical to reviewed v2; 3 rechecked in v3",
+  "artifacts": [
+    {
+      "path": "outputs/application-review/application-review-20261027-05/deliverables/新增图_浅色配色_可编辑SVG与PNG.zip",
+      "bytes": 1664531,
+      "sha256": "3bd9a407e950e43418983a398006deea470cf3a680926d37adf3fe670912c504"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-05/deliverables/申请书_优化润色稿_浅色图文献规范版.docx",
+      "bytes": 12931782,
+      "sha256": "764bb7d290ad21370a9b9e8acba11d0ee0446fb6e3b15912fc972ca82353a14f"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-05/deliverables/申请书_优化润色稿_浅色图文献规范版.pdf",
+      "bytes": 4644942,
+      "sha256": "dd16210b4ff996a2fe7e9dab0bacc8f1b27dd815ca61a9b3535d8034137d32c4"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-05/deliverables/申请书_审查与修改说明.md",
+      "bytes": 6973,
+      "sha256": "23e2b8bd145756abaed846ea0eaf425606370d15ad6a78fa5bd85470bbd14737"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-05/deliverables/申请书_待确认事项.md",
+      "bytes": 2482,
+      "sha256": "2f58592f675b9265717773ff3e9f0b0d606945005ab92bd192a81e6c0f5a7801"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-05/deliverables/申请书_核验记录.md",
+      "bytes": 38936,
+      "sha256": "b28187b40bc28ed4b276f4e59796ec719951b2a857561086a022d92d6380232e"
+    },
+    {
+      "path": "outputs/application-review/application-review-20261027-05/deliverables/申请书_逐段修改对照.md",
+      "bytes": 53164,
+      "sha256": "89ba2235aa24f0db631beddbf640fdfb7f17be67060eb9df7549dc060084d305"
+    }
+  ]
+}
