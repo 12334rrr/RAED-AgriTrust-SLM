@@ -1,0 +1,110 @@
+{
+  "R2_independent_Hit5": "not_measured",
+  "active_index": {
+    "cohort_count": 16,
+    "consumption_sha256": "c33eb78fc6b754b50489e12f207df700ef7dc8021df2042a315bb76315268cad",
+    "corpus_sha256": "7676d5c47864771ac4fbe7668aac4e4e589720104aab385603370449dc01cb55",
+    "formal_R1": 0,
+    "index_eligible_chunks": 777119,
+    "input_rows": 777721,
+    "run_id": "global-consolidated-pmc-followup-20261027-01-index"
+  },
+  "at": "2026-10-27T00:30:22+00:00",
+  "engineering_count_gap_to_1m_not_qualified_gap": 222881,
+  "engineering_net_increase_vs_previous_716408": 60711,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "goal_status": "active",
+  "known_project_pid_observation": "  PID COMM              ELAPSED  %CPU\n 4571 /opt/anaconda3/e    50:30   8.7\n34143 /opt/anaconda3/e 08:22:18   2.4\n40699 /opt/anaconda3/e 08:14:07 100.0\n44369 /opt/anaconda3/e    13:39   0.0\n44370 /opt/anaconda3/e    13:39   7.0\n44869 /opt/anaconda3/e 11:19:23   0.0\n71521 /opt/anaconda3/e 07:20:26   0.0\n71522 /opt/anaconda3/e 07:20:26   0.0\n",
+  "schema_version": "global-consumption-checkpoint-v1",
+  "scope": "Frozen per-worker observations; child queues can progress after timestamp. Existing live leases/PIDs are not restarted. Engineering counts and raw inputs are not formal accepted knowledge/teacher samples/evaluation records.",
+  "teacher_calls": 0,
+  "worker_snapshots": [
+    {
+      "at": "2026-10-26T23:39:52+00:00",
+      "path": "data/interim/global-pmc-continuation-supervisor-20261027-01/_status.json",
+      "pid": 4571,
+      "remaining_ids": 168239,
+      "snapshot_sha256": "92077ed2b30fb9bb967050fc1f8c82aee48a42184ad902cf7075d4ab7097db1b",
+      "status": "running",
+      "wave": 4
+    },
+    {
+      "at": "2026-10-27T00:30:14+00:00",
+      "completed_outputs": [
+        {
+          "corpus_sha256": "004a43b8db4cef2ae01a4f1c543838fa1ec4126fc38416df27ccc7faeac72878",
+          "index_eligible_chunks": 13235,
+          "output_id": "global-pmc-continuation-20261027-02-licensed-v2-index",
+          "prior_corpus_sha256": "e2f7e4336a0a69efbfe854050159970188eccd67f1585e3c2a7200de542aab03",
+          "wave": 2
+        },
+        {
+          "corpus_sha256": "5b3415934e79d29ed65a0649c1a5aaa05d3ae55e95d74c21150c7c83145d720f",
+          "index_eligible_chunks": 14162,
+          "output_id": "global-pmc-continuation-20261027-03-licensed-v2-index",
+          "prior_corpus_sha256": "a40b42a3dc846acb0d2868c6b1c275b70de8f6095adb98399c2c53f020ac32c6",
+          "wave": 3
+        }
+      ],
+      "next_wave": 4,
+      "path": "data/interim/global-licensed-pmc-public-followup-20261027-01/_status.json",
+      "pid": 71522,
+      "run_id": "global-licensed-pmc-public-followup-20261027-01",
+      "snapshot_sha256": "5608530c61b5ec4e0610ee5fc9d204647b025f868911f03dd0e55e04270676c8",
+      "status": "waiting_for_live_upstream_wave"
+    },
+    {
+      "at": "2026-10-27T00:30:14+00:00",
+      "child_pid": 44370,
+      "path": "data/interim/global-pmc-south-priority-20261027-02/_workflow-status.json",
+      "pid": 44369,
+      "run_id": "global-pmc-south-priority-20261027-02",
+      "snapshot_sha256": "c1354297be2c7eb1d2af67a1002054b8e9cc83d99c0fb3396a437372906200f1",
+      "status": "running"
+    },
+    {
+      "at": "2026-10-27T00:30:22+00:00",
+      "object_states": {
+        "downloaded_verified": 302,
+        "queued": 523
+      },
+      "path": "data/interim/global-pmc-south-priority-20261027-02-metadata/_status.json",
+      "pid": 44370,
+      "run_id": "global-pmc-south-priority-20261027-02-metadata",
+      "snapshot_sha256": "0ecb034019cf905dd85f54a788b95f10523dc58aa6ee5494547fe5b3d25753a4",
+      "status": "acquiring",
+      "verified_bytes": 499384,
+      "verified_objects": 302
+    },
+    {
+      "active_queue": "global-govuk-food-farming-20261027-01-content-047",
+      "at": "2026-10-27T00:30:15+00:00",
+      "completed_queues": 55,
+      "normalized_window_summary": {
+        "body_records": 4578,
+        "errors": 1,
+        "records": 4599,
+        "windows": 46
+      },
+      "path": "data/interim/global-govuk-food-farming-20261027-01/_status.json",
+      "pid": 34143,
+      "run_id": "global-govuk-food-farming-20261027-01",
+      "snapshot_sha256": "2b35b415544e7cbf3577999185785b30478597a0b2cb90be85edf69a1ea35c00",
+      "status": "acquiring_partition"
+    },
+    {
+      "at": "2026-10-26T16:16:15+00:00",
+      "path": "data/interim/global-wiki-recovery-supervisor-20261027-01/_status.json",
+      "snapshot_sha256": "72d7a628ad21a096e3243b1a6d8f90220cf846849da104fc79bce49d6f2ec29d",
+      "status": "normalizing"
+    },
+    {
+      "at": "2026-10-26T19:49:02+00:00",
+      "path": "data/interim/global-cgspace-document-supervisor-20261026-01/_status.json",
+      "snapshot_sha256": "8ae192cfba5c0118adfabc2f1c7f018c0e69da7862435850657871c39d5e8554",
+      "status": "host_access_blocked"
+    }
+  ]
+}

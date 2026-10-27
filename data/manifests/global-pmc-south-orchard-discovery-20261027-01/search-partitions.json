@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-27T00:13:14+00:00",
+  "config_sha256": "2cbeab72d78f52535ca65983a77fb22aaf8e57105da4907879882b649eab1a48",
+  "ids_path": "data/interim/global-pmc-south-orchard-discovery-20261027-01/_search-all-selected.json",
+  "network_requests_total": 1,
+  "partitions": [
+    {
+      "count": 402,
+      "end": "2026-10-27",
+      "response": "_search-c96153ca371b5935e38198233650ee51f2854a23f73311f06869e4e9e1bb5e00.json",
+      "response_sha256": "a1bcf1af6b7ad3f893ea8b3ae104d333a15eabfe64d46198d973a1eeeea142f6",
+      "start": "0001-01-01",
+      "status": "complete"
+    }
+  ],
+  "query": "(\"southern Xinjiang\" OR \"south Xinjiang\") AND ((orchard OR jujube OR walnut OR grape OR pomegranate)) AND open access[filter]",
+  "schema_version": "pmc-broad-discovery-v1",
+  "scope": "Literal South Xinjiang and orchard query, full declared publication-date leaf. Search relevance/mentions do not prove applicability, crop/region assignment or permission. Undated/future omitted.",
+  "selected_unique_ids": 402,
+  "status": "selected_partitions_complete"
+}

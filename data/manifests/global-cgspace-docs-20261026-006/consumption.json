@@ -1,0 +1,101 @@
+{
+  "acquisition_failures": [],
+  "at": "2026-10-26T18:41:01+00:00",
+  "characters": 3492989,
+  "exclusions": [
+    {
+      "bitstream": "44617c64-6f92-46be-a570-749cb55baf64",
+      "item": "64383b77-070d-484d-9696-c244bfe25ec9",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "27c36780-230a-4845-bdcd-5dbdd6229aa4",
+      "item": "65224605-7ec1-4286-acc0-d94f3323af95",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "b1844b8b-2b6d-48bd-83e0-7accd8d720ea",
+      "item": "65224605-7ec1-4286-acc0-d94f3323af95",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "8eacfa4a-af38-46fe-9b9d-0dcf7ad85002",
+      "item": "6d7f03dc-a870-4a08-b563-b14429214c97",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "8fb70c60-cb66-4802-a26f-cb9fa041ab42",
+      "item": "7389957a-194f-4370-90d0-62958631e10f",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "4d04e99f-2e99-4f88-b97b-01289b2719c3",
+      "item": "7d177f91-0fa8-4e19-b48c-c2cc6e53fd34",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "18400da8-0713-400a-bc49-4ff653b71179",
+      "item": "91047b8c-cc9b-48a6-8f2d-c4e675dcaf52",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "db838296-faf4-4d8b-b1af-a2c920276a3c",
+      "item": "91047b8c-cc9b-48a6-8f2d-c4e675dcaf52",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "88095903-7816-497e-be9c-4434fe80d720",
+      "item": "91047b8c-cc9b-48a6-8f2d-c4e675dcaf52",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "2cd173c8-a0b3-464c-9eba-3d95cd572344",
+      "item": "91047b8c-cc9b-48a6-8f2d-c4e675dcaf52",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "c5ebfec0-e40f-470a-a25f-8fb1b0169a65",
+      "item": "91047b8c-cc9b-48a6-8f2d-c4e675dcaf52",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "92213c4f-ff55-44d2-af72-6d616d7fa65b",
+      "item": "af45f301-f743-4090-b278-e802a3b0269d",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "23c53b05-ee34-412f-9dfe-ea4670a2fd67",
+      "item": "c0246d56-ce34-48c5-a599-e89686cda578",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "4d3d78ca-eb7c-4fb6-99cb-c1993f5df048",
+      "item": "c46d32ec-f168-409f-b6c2-8ea73ce0b281",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "8ee05c5c-87b1-425b-915e-865e925230d2",
+      "item": "cc024f88-de71-4074-983b-5122816042c2",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    },
+    {
+      "bitstream": "0629c5b4-206c-4222-bd79-83c633fb0278",
+      "item": "ce28f6a1-9509-4670-aab3-f520b6a8c63c",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    }
+  ],
+  "expected_assets": 231,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "fulltext_path": "data/quarantine/cgspace/global-cgspace-docs-20261026-006/fulltext.jsonl",
+  "fulltext_records": 123,
+  "fulltext_sha256": "40391757e19e6493950295ccca5b51182f573adee3ee367fb8cf718373c143bc",
+  "run_id": "global-cgspace-docs-20261026-006",
+  "schema_version": "cgspace-fulltext-consumption-v1",
+  "scope": "Declared input page only; PDF/TEXT alignment, third-party exceptions and global dedup not yet measured",
+  "search_snapshot_sha256": "27b02e0e98acadfd4a7550000c6b92be80fad963638fd0c830610479d35ebe80",
+  "selected_items": 100,
+  "status": "partial_normalized_quarantined",
+  "verified_assets": 231
+}

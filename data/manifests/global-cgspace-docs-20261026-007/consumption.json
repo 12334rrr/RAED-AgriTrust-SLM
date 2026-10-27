@@ -1,0 +1,26 @@
+{
+  "acquisition_failures": [],
+  "at": "2026-10-26T19:22:18+00:00",
+  "characters": 7401965,
+  "exclusions": [
+    {
+      "bitstream": "195f2c13-3876-4468-8986-5b0ab3b65d65",
+      "item": "fcb64934-5550-45de-af45-fcee41c19bd8",
+      "reason": "format_or_checksum_not_in_declared_partition"
+    }
+  ],
+  "expected_assets": 240,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "fulltext_path": "data/quarantine/cgspace/global-cgspace-docs-20261026-007/fulltext.jsonl",
+  "fulltext_records": 122,
+  "fulltext_sha256": "1a67d668489fda23072d3999e9b8ab4916620118b2236c0ec70d3c14b148f2c2",
+  "run_id": "global-cgspace-docs-20261026-007",
+  "schema_version": "cgspace-fulltext-consumption-v1",
+  "scope": "Declared input page only; PDF/TEXT alignment, third-party exceptions and global dedup not yet measured",
+  "search_snapshot_sha256": "f4dacb3eae02bbecddac0d30642c04def7f5693c48f3cdd428852cf502fb65e3",
+  "selected_items": 100,
+  "status": "partial_normalized_quarantined",
+  "verified_assets": 240
+}

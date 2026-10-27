@@ -1,0 +1,25 @@
+from pathlib import Path
+import os,sys,json,subprocess,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();w=root/'data/interim/global-consumption-20261027-01';workflow=w/'_priority-workflow.json';cfg=json.loads(workflow.read_text());workflow_sha=file_hash(workflow);script_sha=file_hash(Path(__file__));run=cfg['run_id'];stage=root/'data/interim'/run;deadline=time.monotonic()+24*3600;finished=[]
+def report(status,**kw):
+ atomic_json(stage/'_workflow-status.json',dict(at=now(),pid=os.getpid(),run_id=run,status=status,workflow_path=str(workflow.relative_to(root)),workflow_sha256=workflow_sha,runner_sha256=script_sha,completed_stages=finished,formal_R1=0,formal_R3=0,formal_R4=0,teacher_calls=0,cost=0,**kw))
+with lease(stage/'_priority-controller.lock'):
+ try:
+  for step,args in enumerate(cfg['commands']):
+   if file_hash(root/args[0])!=cfg['script_sha256'][args[0]] or file_hash(root/cfg['config_path'])!=cfg['config_sha256'] or file_hash(workflow)!=workflow_sha:raise ValueError('frozen workflow source/config changed')
+   if step==0 and (stage/'_configs').exists():raise FileExistsError('priority acquisition already issued; inspect state instead of restarting')
+   if step==1 and not(root/'data/manifests'/(run+'-index')/'consumption.json').exists():report('upstream_has_no_completed_index');sys.exit(0)
+   log=stage/f'_workflow-stage-{step}.log';command=[sys.executable,'-u',*args]
+   with log.open('x')as handle:child=subprocess.Popen(command,cwd=root,env={**os.environ,'PYTHONPATH':str(root/'src')},stdout=handle,stderr=subprocess.STDOUT)
+   while child.poll()is None:
+    report('running',stage=step,child_pid=child.pid,command=command,log=str(log.relative_to(root)))
+    if time.monotonic()>deadline:report('observation_deadline_child_may_continue',stage=step,child_pid=child.pid);sys.exit(0)
+    time.sleep(10)
+   if child.returncode:report('stage_failed',stage=step,child_pid=child.pid,exit_code=child.returncode,log=str(log.relative_to(root)));sys.exit(child.returncode)
+   finished.append(step)
+  report('priority_acquisition_and_licensed_index_completed')
+ except Exception as exc:
+  report('workflow_failed',error=type(exc).__name__+': '+str(exc));raise

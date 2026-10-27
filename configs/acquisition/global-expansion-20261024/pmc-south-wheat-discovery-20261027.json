@@ -1,0 +1,16 @@
+{
+  "query": "(\"southern Xinjiang\" OR \"south Xinjiang\") AND (wheat) AND open access[filter]",
+  "date_partitions": [
+    [
+      "0001-01-01",
+      "2026-10-27"
+    ]
+  ],
+  "max_requests_per_run": 12,
+  "scope": "Literal South Xinjiang and wheat query, full declared publication-date leaf. Search relevance/mentions do not prove applicability, crop/region assignment or permission. Undated/future omitted.",
+  "official_sources": [
+    "https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/",
+    "https://pmc.ncbi.nlm.nih.gov/about/new-in-pmc/"
+  ],
+  "spend_cap": 0
+}

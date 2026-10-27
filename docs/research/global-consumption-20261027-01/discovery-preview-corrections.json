@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-27T00:23:40+00:00",
+  "files": [
+    {
+      "correct_original_asset_path": "data/raw/external/pmc-discovery/global-pmc-south-xinjiang-discovery-20261027-01/original-esearch-response.json",
+      "original_registered_path": "data/raw/external/pmc-discovery/global-pmc-south-xinjiang-discovery-20261027-01/search-973d3af679ab7636696b8d050d63297d43fab966bd15312eda17673c94382235.json",
+      "reason": "Original response is an object containing nested esearchresult/idlist; previous json_array preview registration was incorrect. Original frozen registration is preserved; these two byte-identical paths are one discovery response, not two acquisitions or knowledge records.",
+      "sha256": "7f24168c954442fe18247b8a1726e517dd261009974cf9ad0426202150354298"
+    },
+    {
+      "correct_original_asset_path": "data/raw/external/pmc-discovery/global-pmc-south-cotton-discovery-20261027-01/original-esearch-response.json",
+      "original_registered_path": "data/raw/external/pmc-discovery/global-pmc-south-cotton-discovery-20261027-01/search-3dbf5077c4d1e7e5e3aa4d43424ab75da2a9f90cbca94d6f23d392748e5657d4.json",
+      "reason": "Original response is an object containing nested esearchresult/idlist; previous json_array preview registration was incorrect. Original frozen registration is preserved; these two byte-identical paths are one discovery response, not two acquisitions or knowledge records.",
+      "sha256": "f6c83bc10efb29de5960e3afd449e25ec0a64da8fc50f01bdd57ecf02a5259a3"
+    },
+    {
+      "correct_original_asset_path": "data/raw/external/pmc-discovery/global-pmc-south-wheat-discovery-20261027-01/original-esearch-response.json",
+      "original_registered_path": "data/raw/external/pmc-discovery/global-pmc-south-wheat-discovery-20261027-01/search-1c17e00168545a2ca17e0adfc5850541e287d56bfb4f20f4bf9ae6db5cd2dff5.json",
+      "reason": "Original response is an object containing nested esearchresult/idlist; previous json_array preview registration was incorrect. Original frozen registration is preserved; these two byte-identical paths are one discovery response, not two acquisitions or knowledge records.",
+      "sha256": "cba319908ed40b2e9c8d604a34ea25d03f63c789bcdb82c0f96a02f13a69ebfc"
+    },
+    {
+      "correct_original_asset_path": "data/raw/external/pmc-discovery/global-pmc-south-orchard-discovery-20261027-01/original-esearch-response.json",
+      "original_registered_path": "data/raw/external/pmc-discovery/global-pmc-south-orchard-discovery-20261027-01/search-c96153ca371b5935e38198233650ee51f2854a23f73311f06869e4e9e1bb5e00.json",
+      "reason": "Original response is an object containing nested esearchresult/idlist; previous json_array preview registration was incorrect. Original frozen registration is preserved; these two byte-identical paths are one discovery response, not two acquisitions or knowledge records.",
+      "sha256": "a1bcf1af6b7ad3f893ea8b3ae104d333a15eabfe64d46198d973a1eeeea142f6"
+    },
+    {
+      "correct_original_asset_path": "data/raw/external/pmc-discovery/global-pmc-south-protected-vegetable-discovery-20261027-01/original-esearch-response.json",
+      "original_registered_path": "data/raw/external/pmc-discovery/global-pmc-south-protected-vegetable-discovery-20261027-01/search-af35bd29038cb533007545d079460c9f41f618a35f11d027ea11c86d205482dd.json",
+      "reason": "Original response is an object containing nested esearchresult/idlist; previous json_array preview registration was incorrect. Original frozen registration is preserved; these two byte-identical paths are one discovery response, not two acquisitions or knowledge records.",
+      "sha256": "197ac07853fe843fbe8cf0732be681fc42bacf2a5b286f93c2709ebdd64338bc"
+    }
+  ],
+  "schema_version": "raw-preview-registration-correction-v1",
+  "scope": "Append-only corrected file_asset references. Prior five json_array previews remain historical errors; no raw bytes or frozen registrations modified, and no new network transfer or R1 records."
+}

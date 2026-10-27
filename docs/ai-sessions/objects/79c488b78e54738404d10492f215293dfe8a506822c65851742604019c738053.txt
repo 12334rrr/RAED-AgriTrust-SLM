@@ -1,0 +1,33 @@
+from pathlib import Path
+import json,re,collections
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();run='global-cgspace-front-grants-20261027-02';dest=root/'data/quarantine/cgspace'/run;assert not dest.exists();dest.mkdir(parents=True);rows={};bindings={};duplicates=0;legacy_skipped=0
+for p in sorted((root/'data/manifests').glob('global-cgspace*/consumption.json')):
+ m=json.loads(p.read_text());rel=m.get('fulltext_path')
+ if m.get('schema_version')!='cgspace-fulltext-consumption-v1' or not rel:continue
+ corpus=root/rel;assert file_hash(corpus)==m['fulltext_sha256'];bindings[str(p.relative_to(root))]=file_hash(p)
+ for line in corpus.open():
+  row=json.loads(line);key=row.get('text_asset_uuid')
+  if not key:legacy_skipped+=1;continue
+  if key in rows:
+   assert rows[key]['text_file_sha256']==row['text_file_sha256'];duplicates+=1
+  else:rows[key]=row
+counts=collections.Counter();items=set();per_type=collections.Counter();output=dest/'front-grant-observations.jsonl'
+# Narrow literal declarations; no grant is inferred from the occurrence of a licence URI alone.
+patterns={'english_publication_declaration':r'(?:this\s+publication|this\s+work|this\s+report)\b[\s\S]{0,300}?\b(?:is\s+licensed|licensed\s+for\s+use|is\s+distributed\s+under)[\s\S]{0,160}?Creative\s+Commons\s+Attribution\s+4\.0','french_publication_declaration':r'Cette\s+publication\b[\s\S]{0,400}?licence\s+Creative\s+Commons\s+Attribution\s+4\.0'}
+with output.open('x')as writer:
+ for key,row in rows.items():
+  raw=root/row['text_path'];sha=file_hash(raw);assert sha==row['text_file_sha256'];text=raw.read_text(encoding='utf-8-sig');assert text==row['text'];meta=root/row['source_metadata_ref'];assert file_hash(meta)==row['source_metadata_sha256'];item=json.loads(meta.read_text());assert item['uuid']==row['item_uuid'];items.add(row['item_uuid'])
+  front=text[:12000];hits=[]
+  for name,pattern in patterns.items():
+   for m in re.finditer(pattern,front,re.I):hits.append({'type':name,'start':m.start(),'end':m.end()})
+  uri=list(re.finditer(r'https?://creativecommons\.org/licenses/by/4\.0/?',front,re.I));restrictive=bool(re.search(r'creativecommons\.org/licenses/(?:by-nc|by-nd|by-sa)|all\s+rights\s+reserved|non[- ]commercial',front,re.I));metadata_license=[v['value']for v in item['metadata'].get('dcterms.license',[])]
+  counts['unique_verified_text_assets']+=1;counts['front_cc_by_4_uri']+=bool(uri);counts['front_explicit_declaration']+=bool(hits);counts['front_restrictive_marker']+=restrictive
+  candidate=bool(hits)and bool(uri)and metadata_license==['CC-BY-4.0']and not restrictive
+  counts['front_declaration_candidate_pending_review']+=candidate
+  for name in {h['type']for h in hits}:per_type[name]+=1
+  writer.write(json.dumps({'item_uuid':row['item_uuid'],'text_asset_uuid':key,'text_path':row['text_path'],'text_file_sha256':sha,'metadata_path':row['source_metadata_ref'],'metadata_sha256':row['source_metadata_sha256'],'metadata_license':metadata_license,'positions_system':'raw_utf8_bom_removed_unicode_codepoints','inspected_prefix_characters':len(front),'declaration_spans':hits,'cc_by_4_uri_spans':[{'start':m.start(),'end':m.end()}for m in uri],'restrictive_marker_in_prefix':restrictive,'front_declaration_candidate_pending_review':candidate,'status':'quarantined_not_a_permission_verdict'},ensure_ascii=False)+'\n')
+for ref,sha in bindings.items():assert file_hash(root/ref)==sha
+report={'schema_version':'cgspace-front-grant-observation-v1','at':now(),'run_id':run,'status':'observations_complete_quarantined','counts':dict(counts),'distinct_items':len(items),'duplicate_derivative_rows_not_recounted':duplicates,'skipped_legacy_schema_records':legacy_skipped,'declaration_types':dict(per_type),'bindings':bindings,'observations_path':str(output.relative_to(root)),'observations_sha256':file_hash(output),'script_path':'data/interim/global-consumption-20261027-01/_cgspace_front_grants.py','script_sha256':file_hash(Path(__file__)),'formal_R1':0,'purpose_grants':0,'scope':'All recognized v1 recovery TEXT records across completed manifests at this frozen checkpoint; legacy records without explicit derivative UUID/raw-file SHA/metadata-SHA bindings are counted separately and excluded from this observation audit. Unique derivative UUIDs only. Raw text and metadata hashes rechecked; fixed first 12000 codepoints, literal English/French declarations only. Licence URI alone never suffices. False positives/negatives, title identity, whole-publication scope, third-party exceptions, actual PDF page/section attribution, numerical/table fidelity, rights and safe consultation quality still require review; no index/train/distill grant.'}
+atomic_json(root/'data/manifests'/run/'consumption.json',report);print(json.dumps({k:v for k,v in report.items()if k!='bindings'},indent=2))

@@ -1,0 +1,41 @@
+{
+  "commands": [
+    [
+      "scripts/acquire_pmc.py",
+      "--root",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+      "--search",
+      "data/interim/global-consumption-20261027-01/_south-priority-full-remaining.json",
+      "--run-id",
+      "global-pmc-south-priority-20261027-02",
+      "--config-dir",
+      "data/interim/global-pmc-south-priority-20261027-02/_configs",
+      "--versions",
+      "data/interim/global-pmc-south-inventory-selection-20261027-01/_selected-versions.json"
+    ],
+    [
+      "scripts/release_licensed_articles.py",
+      "--base-run",
+      "global-pmc-south-priority-20261027-02-normalized",
+      "--output-id",
+      "global-pmc-south-priority-20261027-02-licensed-v2-index",
+      "--supersedes",
+      "global-pmc-south-priority-20261027-02-index",
+      "--plan",
+      "data/interim/global-pmc-south-priority-20261027-02/_configs/pmc-fulltext.json",
+      "--source-ledger",
+      "data/manifests/global-pmc-south-priority-20261027-02/sources.normalization.json",
+      "--config",
+      "configs/acquisition/global-expansion-20261024/pmc-south-priority-licensed-20261027.json"
+    ]
+  ],
+  "config_path": "configs/acquisition/global-expansion-20261024/pmc-south-priority-licensed-20261027.json",
+  "config_sha256": "8a1ae5313a2df624f95f851fdeb46744f221a4bcb0a99a5521be89f00f3de6dd",
+  "run_id": "global-pmc-south-priority-20261027-02",
+  "scope_path": "data/manifests/global-pmc-south-priority-20261027-02/scope.json",
+  "scope_sha256": "e291bcc8bd0d2a604fac8f24ecdac1df82249214007623ceaa192815fb18cce6",
+  "script_sha256": {
+    "scripts/acquire_pmc.py": "bce7290b1fea0080f2e06e3716c15d4319e55c53c9e5e70db0e7ef55cd1e0a11",
+    "scripts/release_licensed_articles.py": "06744cca45ff8b4945119ab517f13e78a3881d1b0a85f4bf9e006b88c47dda72"
+  }
+}

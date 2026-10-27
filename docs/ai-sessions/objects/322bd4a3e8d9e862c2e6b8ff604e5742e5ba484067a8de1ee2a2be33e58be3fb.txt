@@ -1,0 +1,125 @@
+{
+  "at": "2026-10-27T00:26:21+00:00",
+  "formal_R1": 0,
+  "schema_version": "cgspace-held-subset-audit-v1",
+  "scope": "All downloaded_verified source bytes/SHA rechecked in the five frozen queues. Window008 is 224 declared objects: only 61 verified, 1 access denied and 162 not attempted due source block. A derived 61-asset helper view does not mean completion of 224. PDF/TEXT formats and page projections of one item are not independent knowledge. No denied URL retried or new downstream permission.",
+  "windows": [
+    {
+      "declared_assets": 214,
+      "denied_assets": [],
+      "failed_pdfs": 2,
+      "object_states": {
+        "downloaded_verified": 214
+      },
+      "pages": 4038,
+      "parsed_pdfs": 101,
+      "pdf_consumption_path": "data/manifests/global-cgspace-docs-20261026-004-pdf-pages-v1/consumption.json",
+      "plan_path": "data/interim/global-cgspace-docs-20261026-004/_configs/assets.json",
+      "plan_sha256": "0cbaf02bff75a6b931b72b1c7424c913364050ca729ac220e0df6960b67c65a3",
+      "queue_path": "data/interim/global-cgspace-docs-20261026-004-assets/_status.json",
+      "queue_sha256": "860ddf6633e26c4caa5dc89f7aba9cbf152ef76471be783e8ad6e97f042e23d6",
+      "queue_status": "snapshot_complete",
+      "source_run": "global-cgspace-docs-20261026-004",
+      "verified_bytes": 675639426,
+      "verified_formats": {
+        "pdf": 103,
+        "utf8-text": 111
+      }
+    },
+    {
+      "declared_assets": 233,
+      "denied_assets": [],
+      "failed_pdfs": 0,
+      "object_states": {
+        "downloaded_verified": 233
+      },
+      "pages": 2326,
+      "parsed_pdfs": 113,
+      "pdf_consumption_path": "data/manifests/global-cgspace-docs-20261026-005-pdf-pages-v1/consumption.json",
+      "plan_path": "data/interim/global-cgspace-docs-20261026-005/_configs/assets.json",
+      "plan_sha256": "cc68b405650b20840b3ae50cc4a08d38923b6ceefd8167bd3714aba4d30905f8",
+      "queue_path": "data/interim/global-cgspace-docs-20261026-005-assets/_status.json",
+      "queue_sha256": "4943606b75908a1d30466fb8c52b103e95a62b7425259d6a1de1985bf7b6958f",
+      "queue_status": "snapshot_complete",
+      "source_run": "global-cgspace-docs-20261026-005",
+      "verified_bytes": 417435908,
+      "verified_formats": {
+        "pdf": 113,
+        "utf8-text": 120
+      }
+    },
+    {
+      "declared_assets": 231,
+      "denied_assets": [],
+      "failed_pdfs": 0,
+      "object_states": {
+        "downloaded_verified": 231
+      },
+      "pages": 2597,
+      "parsed_pdfs": 108,
+      "pdf_consumption_path": "data/manifests/global-cgspace-docs-20261026-006-pdf-pages-v1/consumption.json",
+      "plan_path": "data/interim/global-cgspace-docs-20261026-006/_configs/assets.json",
+      "plan_sha256": "f036984b3d8b7ca056bb42540cf94a4a036c88c6c44cdd0ebc8f9e20f1840766",
+      "queue_path": "data/interim/global-cgspace-docs-20261026-006-assets/_status.json",
+      "queue_sha256": "195698fa079c47c2ca0e0d8f27c5a63b066c0a43f8a399f9075caa8e993a710a",
+      "queue_status": "snapshot_complete",
+      "source_run": "global-cgspace-docs-20261026-006",
+      "verified_bytes": 423353331,
+      "verified_formats": {
+        "pdf": 108,
+        "utf8-text": 123
+      }
+    },
+    {
+      "declared_assets": 240,
+      "denied_assets": [],
+      "failed_pdfs": 1,
+      "object_states": {
+        "downloaded_verified": 240
+      },
+      "pages": 5634,
+      "parsed_pdfs": 117,
+      "pdf_consumption_path": "data/manifests/global-cgspace-docs-20261026-007-pdf-pages-v1/consumption.json",
+      "plan_path": "data/interim/global-cgspace-docs-20261026-007/_configs/assets.json",
+      "plan_sha256": "2513764f072bffa8826a3e08a7520250694c0a53f7d4186111ceb0a350171271",
+      "queue_path": "data/interim/global-cgspace-docs-20261026-007-assets/_status.json",
+      "queue_sha256": "7f9f92bc9fde5ef7bf019e7df5f438788c061387d9f9bd3b44a6d0e133877c79",
+      "queue_status": "snapshot_complete",
+      "source_run": "global-cgspace-docs-20261026-007",
+      "verified_bytes": 582964780,
+      "verified_formats": {
+        "pdf": 118,
+        "utf8-text": 122
+      }
+    },
+    {
+      "declared_assets": 224,
+      "denied_assets": [
+        {
+          "error": "HTTP 401",
+          "id": "4c8c4242-448f-4a35-b921-656d025c71da"
+        }
+      ],
+      "failed_pdfs": 0,
+      "object_states": {
+        "blocked_access": 1,
+        "downloaded_verified": 61,
+        "queued": 162
+      },
+      "pages": 1854,
+      "parsed_pdfs": 29,
+      "pdf_consumption_path": "data/manifests/global-cgspace-008-partial-pdf-20261027-01/consumption.json",
+      "plan_path": "data/interim/global-cgspace-docs-20261026-008/_configs/assets.json",
+      "plan_sha256": "4dc96f6ce886de2283d13772b34e9e65dd07fafec795dab900eb375dcc34f884",
+      "queue_path": "data/interim/global-cgspace-docs-20261026-008-assets/_status.json",
+      "queue_sha256": "58a73e454f2b1489545ac5adbfb4726f96ff1d2a05f5727f6e304dd81f1356ae",
+      "queue_status": "partial_ready",
+      "source_run": "global-cgspace-docs-20261026-008",
+      "verified_bytes": 171704159,
+      "verified_formats": {
+        "pdf": 29,
+        "utf8-text": 32
+      }
+    }
+  ]
+}

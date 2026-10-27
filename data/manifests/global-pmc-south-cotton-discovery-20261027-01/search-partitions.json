@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-27T00:13:09+00:00",
+  "config_sha256": "c703ba341672d9b89f6513d67735a46e0d2e56d52fcac8a478709341b442fb00",
+  "ids_path": "data/interim/global-pmc-south-cotton-discovery-20261027-01/_search-all-selected.json",
+  "network_requests_total": 1,
+  "partitions": [
+    {
+      "count": 480,
+      "end": "2026-10-27",
+      "response": "_search-3dbf5077c4d1e7e5e3aa4d43424ab75da2a9f90cbca94d6f23d392748e5657d4.json",
+      "response_sha256": "f6c83bc10efb29de5960e3afd449e25ec0a64da8fc50f01bdd57ecf02a5259a3",
+      "start": "0001-01-01",
+      "status": "complete"
+    }
+  ],
+  "query": "(\"southern Xinjiang\" OR \"south Xinjiang\") AND (cotton) AND open access[filter]",
+  "schema_version": "pmc-broad-discovery-v1",
+  "scope": "Literal South Xinjiang and cotton query, full declared publication-date leaf. Search relevance/mentions do not prove applicability, crop/region assignment or permission. Undated/future omitted.",
+  "selected_unique_ids": 480,
+  "status": "selected_partitions_complete"
+}

@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-27T00:37:19+00:00",
+  "excluded_generated_reproduction_templates": [
+    "docs/research/full-unification/global-pmc-continuation-20261027-02-normalized/reproduction.md",
+    "docs/research/full-unification/global-pmc-continuation-20261027-03-normalized/reproduction.md"
+  ],
+  "reason": "Generated legacy Windows generic template is not this run actual execution; keep local immutable originals, use frozen argv/config in session and source manifests.",
+  "reviewed_staging_before_generated_template_exclusion": {
+    "at": "2026-10-27T00:36:07+00:00",
+    "forbidden_paths": [],
+    "json_files_parsed": 75,
+    "reviewed_staged_files": 131,
+    "root_whitelist_passed": true,
+    "schema_version": "reviewed-staging-check-v1",
+    "scope": "Limited credential-pattern scan plus manual source/path review, not a guarantee of absence of all sensitive material. User application files, raw/training material, active partials and transient locks excluded. Main session snapshot may be appended after this check; same checks repeated then.",
+    "secret_pattern_hits": [],
+    "staged_bytes": 28815981,
+    "staged_diff_check": "passed"
+  },
+  "scope": "This closing note is frozen separately after the main session; final CLI verification/staging checks and normal SSH commit/push follow, no inferred success.",
+  "session_verification_before_final_note": {
+    "archived_artifact_count": 520,
+    "manifest_count": 67,
+    "status": "passed"
+  }
+}

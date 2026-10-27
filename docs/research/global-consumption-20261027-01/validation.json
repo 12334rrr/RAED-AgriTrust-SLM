@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-27T00:34:39+00:00",
+  "canonical_v4_report": "docs/research/global-consumption-20261027-01/pmc-union-v4-audit.json",
+  "current_tested_code_sha256": {
+    "scripts/audit_consolidated_index.py": "0eabdd0cde4f59dcd364d4d4dccfcd4448b1002c67bcffaf3ee7eaf0697928ba",
+    "scripts/audit_core_coverage.py": "85abfe68353d21d707d58c07adad2339dee9fb12f3ca36d98b39fbd05cf6fccf",
+    "scripts/publish_canonical_index.py": "5552b21fdb4edca64e490fd20265b8c14a2df47d79acba88180df007bc044f01",
+    "src/raed_agritrust/auto_release/canonical_activation.py": "eacbefe43eb8621eacb3d64935f460b724b6a439bee2746d6964310c41e87b5d",
+    "src/raed_agritrust/auto_release/canonical_audit.py": "917b78604d68709f74e6425d8e601c521a13bd37ae36ddafa84db74a97381569",
+    "src/raed_agritrust/coverage_audit.py": "4f7162e877946a473061638e298fb2f855423b22a2e2cf139b05f95a8302bb93"
+  },
+  "scope": "Engineering tests and full local audit; no official project acceptance, expert accuracy or independent Hit@5 result.",
+  "unittest_count": 553,
+  "unittest_log": "data/interim/global-consumption-20261027-01/_tests-v4.log",
+  "unittest_log_sha256": "1be83086b5a1228d4ee9f1b2f1d1d9bbc9b6ea9595ec8497761f07b39676dfde",
+  "unittest_status": "passed"
+}

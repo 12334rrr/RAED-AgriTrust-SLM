@@ -1,0 +1,65 @@
+{
+  "at": "2026-10-27T00:15:26+00:00",
+  "inventory_inputs": [
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/35b1b1fe-fa86-4d35-910a-00ce933eea2e.csv.gz",
+      "sha256": "b7b89bcbb005c720c6e7a49ad1dca3fc638cd719e21df95b55ad823ac6fb1418"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/76dada1d-0555-469c-92b7-a399bf01204e.csv.gz",
+      "sha256": "dca66cdca0f3124e52e4357e99bda4c840517f2accd9e9daa70041d7b282c738"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/ecbe2251-9a25-46b5-978b-45cebd6603bf.csv.gz",
+      "sha256": "90bcb27da82733ef051483211b350b20bb54a101420f03b26df0d78ae3e65969"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/0917be60-1634-40e7-a30a-a5b912f0c51d.csv.gz",
+      "sha256": "04e6ae2e7b26e8a9f3f6dc68c31aa7ba2e4cc12b95c95114e983e9411f96bea6"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/7804585f-7d91-4734-aaca-3e2895b7cf37.csv.gz",
+      "sha256": "58434baabde075b0420840249923191b7f244946f8deec8f4a9f2215932d953e"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/f1517b09-68df-41f2-88f3-ebce1cbc2179.csv.gz",
+      "sha256": "125769ecd1d3f210296eac5d9d73ee942361ec6f5c4aa970e8cc56e64dd39379"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/5a46ff9f-53ee-46f1-8b83-e65cf7439234.csv.gz",
+      "sha256": "997cf8f474ea61551f2c3a37e6c7c6da0e139f44f4d7b16ec246daa0fcbbda7a"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/8b2a6a98-c124-4a82-9e6f-133f935c6580.csv.gz",
+      "sha256": "5509559652ee92d3ada89f7ee0a60bdd6e2c52a576da470fe1ee6b3a50e985f4"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/c12ba152-04e1-4d02-a63f-472655945266.csv.gz",
+      "sha256": "deab99b2697d4eb4a74bc62661eed2dbceee4b603e8ccb5296eec4e21cd003dd"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/06e2d8dc-f9f2-4f0f-b87b-9747f2c73e43.csv.gz",
+      "sha256": "4c45302fbfa897e4bfe2e773c627f837ff03f5808e6e21cd80fb3d5ced98fd3c"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/dfe79b50-1967-465b-aabc-7728d5e6efa1.csv.gz",
+      "sha256": "95af39bfc70a3cf9258a366e26b493c5600459039ed7e25a8fc96f108002a4b9"
+    },
+    {
+      "path": "data/raw/external/pmc/global-pmc-inventory-20261023-01/3272fbac-2536-4689-8315-0ae55a6d78d3.csv.gz",
+      "sha256": "0f74489baa23bd54777e5efdd772c555917c2eccaed658132d2cb92c6f4c2fb6"
+    }
+  ],
+  "inventory_plan": "configs/acquisition/global-expansion-20261024/pmc-inventory.json",
+  "inventory_rows": 9439817,
+  "matched_ids": 825,
+  "missing_ids": 0,
+  "multiple_version_latest_selected": 3,
+  "schema_version": "pmc-inventory-selection-v1",
+  "scope": "Highest numerical version present in frozen 2026-10-23 inventory; later additions/changes require fresh evidence; title/license/retraction still checked per version",
+  "search_sha256": "90b3ba1bb8c87fbeed743f061f598638e227a9de7e4d3316d96f2f3137937a3b",
+  "selection_path": "data/interim/global-pmc-south-inventory-selection-20261027-01/_selected-versions.json",
+  "selection_sha256": "fab6142de023af8a1115421c5a320c71db7bdf80b88f3c66655720bb077ea466",
+  "status": "selected_inventory_complete",
+  "topic_ids": 825
+}

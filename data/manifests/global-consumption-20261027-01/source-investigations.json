@@ -1,0 +1,89 @@
+{
+  "at": "2026-10-27T00:28:04+00:00",
+  "formal_R1": 0,
+  "previous_catalog": "data/manifests/global-expansion-20261024-01/source-catalog.json",
+  "previous_catalog_sha256": "9675e2791cf449eb7c8aef6687bfed7cd9f411fa6c376c487c68a99c4975dcd2",
+  "schema_version": "global-source-investigations-delta-v1",
+  "scope": "Scoped observations supplement the previous29-family catalog. An entry/search hit/accessibility, ID discovery, data receipt, purpose approval and qualified knowledge are separate. No worldwide exhaustion or universal rights verdict.",
+  "sources": [
+    {
+      "entry_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/",
+      "evidence_ref": "data/manifests/global-pmc-south-priority-20261027-02/scope.json",
+      "note": "Five complete literal queries; four crop-query union847, excluded22 already held/issued, full12-shard frozen inventory825/825 resolved. Metadata and eligible per-article CC BY/CC0 body queue running. No automatic factual/R1 qualification.",
+      "source_id": "pmc-south-priority",
+      "status": "declared_queries_complete_priority_acquiring"
+    },
+    {
+      "entry_url": "https://cgspace.cgiar.org/",
+      "evidence_ref": "docs/research/global-consumption-20261027-01/cgspace-held-audit.json",
+      "http_status": 401,
+      "note": "Window008 single denied asset blocked source; 61 verified/224 declared. No denied-object retry, proxy or authentication. Already held body assets consumed locally only; no new downstream grant.",
+      "source_id": "cgspace-window008",
+      "status": "blocked_by_access_held_subset_consumed"
+    },
+    {
+      "entry_url": "https://nynct.xinjiang.gov.cn/xjnynct/c113576/202604/f129720fbc6b44f3bef98378d1efa87c.shtml",
+      "evidence_scope": "Official page read through web tool; not a locally frozen raw/licence snapshot. Technical-topic discovery only.",
+      "note": "Specific current technical lead for local crops; public readability and government hosting do not by themselves grant corpus/index/train purposes. No bulk ingestion.",
+      "observed_publication_date": "2026-04-02",
+      "observed_title": "2026年春季主要农作物提单产科学施肥指导建议",
+      "rights": {
+        "distill": "unknown",
+        "download": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "xinjiang-nynct-technical",
+      "status": "official_page_read_reuse_rights_unresolved"
+    },
+    {
+      "entry_url": "https://www.agri.cn/dbxx/202311/t20231108_8053691.htm",
+      "http_status": 400,
+      "note": "Official search excerpt indicates permission restrictions; direct web open failed/timeout400. No local full policy snapshot verified, no blanket corpus grant inferred. Do not treat all Chinese agricultural sources as universally blocked.",
+      "rights": {
+        "distill": "unknown",
+        "download": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "agri-cn-copyright",
+      "status": "official_search_excerpt_direct_open_failed"
+    },
+    {
+      "entry_url": "https://europepmc.org/RestfulWebService",
+      "http_status": 403,
+      "note": "Observed documentation URL403; no proxy/alternate-host bypass. This does not prove every EuropePMC API is denied or licensed. Independent documented NCBI public discovery used for this wave.",
+      "rights": {
+        "distill": "unknown",
+        "download": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "europepmc-documentation",
+      "status": "documentation_access_failed"
+    },
+    {
+      "entry_url": "https://www.nal.usda.gov/services/agdatacommons",
+      "evidence_scope": "Official search results describe public viewing/downloading without an account and machine-readable collection policies; institution identity/pagination, per-record licensing and exact files not frozen yet.",
+      "note": "Candidate next structured-data family. No file transfer, parsed dataset or qualified knowledge increment claimed.",
+      "official_api_documentation": "https://docs.figshare.com/v2/",
+      "official_policy_url": "https://www.nal.usda.gov/services/agdatacommons/policies",
+      "rights": {
+        "distill": "unknown",
+        "download": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "usda-ag-data-commons",
+      "status": "official_metadata_and_collection_policy_investigation"
+    }
+  ]
+}

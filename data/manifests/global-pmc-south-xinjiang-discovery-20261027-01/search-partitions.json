@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-27T00:12:35+00:00",
+  "config_sha256": "b8eb0556ce50f906e6223de392c1296ada12c0ee0bb4e13ab9e6381c2f178844",
+  "ids_path": "data/interim/global-pmc-south-xinjiang-discovery-20261027-01/_search-all-selected.json",
+  "network_requests_total": 1,
+  "partitions": [
+    {
+      "count": 1927,
+      "end": "2026-10-27",
+      "response": "_search-973d3af679ab7636696b8d050d63297d43fab966bd15312eda17673c94382235.json",
+      "response_sha256": "7f24168c954442fe18247b8a1726e517dd261009974cf9ad0426202150354298",
+      "start": "0001-01-01",
+      "status": "complete"
+    }
+  ],
+  "query": "(\"southern Xinjiang\" OR \"south Xinjiang\") AND open access[filter]",
+  "schema_version": "pmc-broad-discovery-v1",
+  "scope": "All returned IDs for literal southern/south Xinjiang open-access PMC query within declared publication dates; not all South Xinjiang literature or factual applicability. Undated/future publications not covered. Metadata discovery only.",
+  "selected_unique_ids": 1927,
+  "status": "selected_partitions_complete"
+}

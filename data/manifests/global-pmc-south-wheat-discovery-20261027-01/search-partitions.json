@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-27T00:13:11+00:00",
+  "config_sha256": "8cc4885dcbc2b6e6c17d1bb475525c483e0abc83b8581fe27f5495e36443ea63",
+  "ids_path": "data/interim/global-pmc-south-wheat-discovery-20261027-01/_search-all-selected.json",
+  "network_requests_total": 1,
+  "partitions": [
+    {
+      "count": 514,
+      "end": "2026-10-27",
+      "response": "_search-1c17e00168545a2ca17e0adfc5850541e287d56bfb4f20f4bf9ae6db5cd2dff5.json",
+      "response_sha256": "cba319908ed40b2e9c8d604a34ea25d03f63c789bcdb82c0f96a02f13a69ebfc",
+      "start": "0001-01-01",
+      "status": "complete"
+    }
+  ],
+  "query": "(\"southern Xinjiang\" OR \"south Xinjiang\") AND (wheat) AND open access[filter]",
+  "schema_version": "pmc-broad-discovery-v1",
+  "scope": "Literal South Xinjiang and wheat query, full declared publication-date leaf. Search relevance/mentions do not prove applicability, crop/region assignment or permission. Undated/future omitted.",
+  "selected_unique_ids": 514,
+  "status": "selected_partitions_complete"
+}
