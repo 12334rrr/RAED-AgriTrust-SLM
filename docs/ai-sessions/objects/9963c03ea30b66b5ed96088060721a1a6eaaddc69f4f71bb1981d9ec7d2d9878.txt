@@ -1,0 +1,37 @@
+from pathlib import Path
+import json,subprocess,sqlite3,urllib.request
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.dashboard.acquisition import live_lease
+root=Path.cwd();report=root/'docs/research/global-archive-assets-20261027-01';report.mkdir(parents=True,exist_ok=True)
+reg=root/'data/manifests/acquisition-runs.json';d=json.loads(reg.read_text());new=[dict(name='USDA目录续页v3 · 标识数非附件数/非知识',status_ref='data/interim/global-usda-agdata-visible-counts-20261027-02/_status.json'),dict(name='世界银行农业历史库 · 142版本×12指标分区[统计隔离]',status_ref='data/interim/global-worldbank-agriculture-archive-20261027-01/_status.json'),dict(name='世界银行202607完成快照 · 12指标/234768空值[非知识]',status_ref='data/manifests/global-worldbank-archive-202607-snapshot-20261027-01/consumption.json')]
+for x in new:
+ if x['status_ref']not in {r['status_ref']for r in d['runs']}:d['runs'].append(x)
+atomic_json(reg,d)
+refs=['global-usda-agdata-oai-records-20261027-03','global-usda-agdata-visible-counts-20261027-02','global-worldbank-agriculture-archive-20261027-01','global-pmc-continuation-supervisor-20261027-01','global-licensed-pmc-public-followup-20261027-01','global-govuk-food-farming-20261027-01','global-wiki-recovery-supervisor-20261027-01']
+workers=[]
+for run in refs:
+ p=root/'data/interim'/run/'_status.json';s=json.loads(p.read_text());pid=s.get('pid');child=p.parent/'_child.json'
+ if pid is None and child.exists():pid=json.loads(child.read_text()).get('pid')
+ ps=subprocess.run(['ps','-p',str(pid),'-o','pid,comm,etime,pcpu'],capture_output=True,text=True)
+ w=dict(run_id=run,status=s.get('status'),status_at=s.get('at'),pid=pid,ps=ps.stdout.strip(),ps_exit=ps.returncode,status_sha256=file_hash(p))
+ if run.startswith(('global-usda','global-worldbank')):w['actual_worker_lease']=live_lease(p.parent/'_worker.lock')
+ if run=='global-govuk-food-farming-20261027-01':w.update(completed_body_windows=len(s.get('projected',s.get('normalized_windows',s.get('projections',[])))),active_queue=s.get('active_queue'))
+ if run=='global-worldbank-agriculture-archive-20261027-01':w.update(completed_partitions=s['completed_partitions'],expected_partitions=s['expected_partitions'],pages_completed=s['pages_completed'])
+ if run=='global-usda-agdata-visible-counts-20261027-02':w['metadata_identifiers']=s['metadata_items']
+ workers.append(w)
+active=root/'data/manifests/active-consolidated-index.json';idx=json.loads(active.read_text());audit=json.loads((report/'archive-reference-audit.json').read_text())
+checks={}
+for endpoint in ('api/acquisition','api/raw-files'):
+ with urllib.request.urlopen('http://127.0.0.1:8767/'+endpoint,timeout=30)as response:payload=json.loads(response.read());checks[endpoint]=dict(status=response.status)
+ if endpoint=='api/acquisition':
+  found=[r for r in payload['runs']if r['name']in {x['name']for x in new}];assert len(found)==3;checks[endpoint]['new_cards']=found
+rawreg=root/'data/manifests/dashboard-raw-extensions.json';bytes_=rawreg.read_bytes();cur=json.loads(bytes_);old=json.loads(subprocess.run(['git','show','HEAD:data/manifests/dashboard-raw-extensions.json'],capture_output=True,text=True,check=True).stdout);assert cur['files'][:len(old['files'])]==old['files'];issues=[]
+for f in cur['files']:
+ p=root/f['path'];st=p.stat()
+ if (st.st_size,st.st_mtime_ns)!=(f['bytes'],f['mtime_ns']):issues.append(f['path'])
+assert not issues
+atomic_json(report/'raw-registration-audit.json',dict(schema_version='raw-registration-freeze-audit-v1',at=now(),base_git_registered_entries=len(old['files']),observed_registered_entries=len(cur['files']),base_entries_unchanged_as_prefix=True,all_registered_frozen_size_mtime_match=True,observed_registry_sha256=__import__('hashlib').sha256(bytes_).hexdigest(),issues=issues,scope='One atomic registry snapshot; all size/mtime checked, not full raw SHA rehash or data qualification. Live workers may append later.'))
+atomic_json(report/'dashboard-check.json',checks)
+atomic_json(report/'checkpoint.json',dict(at=now(),baseline_git='f848b29',active_index_pointer=idx,active_index_pointer_sha256=file_hash(active),engineering_index_chunks=808265,formal_R1_accepted_not_demonstrated=True,goal_status='active',worldbank_current_statistics_completed_rows=635196,worldbank_current_statistics_nonnull_rows=392299,archive_snapshot_rows=audit['observation_rows'],archive_snapshot_nonnull_rows=audit['numeric_non_null_rows'],archive_snapshot_null_rows=audit['null_rows'],archive_snapshot_not_additive_with_live_parent=True,workers=workers,teacher_calls=0,cost=0,limitations=['Engineering chunks are not formally accepted R1 records.','Directory identifiers are not data files.','Historical latest-version rows audited here are all null; no new non-null values in this snapshot.','Archive worker is processing 1704 frozen version+series partitions; full parent not complete.','R2/R3/R4 formal acceptance and trained student/48GB results remain unproved.']))
+print(json.dumps({'at':now(),'cards':len(new),'registry_entries_checked':len(cur['files']),'workers':[{'run_id':w['run_id'],'status':w['status'],'live':w['ps_exit']==0}for w in workers]},indent=2))

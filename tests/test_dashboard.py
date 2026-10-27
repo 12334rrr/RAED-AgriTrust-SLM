@@ -9,17 +9,33 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import zlib
 
-from raed_agritrust.dashboard.data import DashboardError, Snapshot, unpack
+from raed_agritrust.dashboard.data import DashboardError, Snapshot, unpack, load_json, MAX_JSON_BYTES
 from raed_agritrust.dashboard.qualification import QualificationView
 from raed_agritrust.dashboard.raw import RawReader, json_array
 from raed_agritrust.dashboard.server import handler_for
 
 
 class DashboardTests(unittest.TestCase):
+    def test_large_raw_registry_has_separate_bound_and_keeps_file_freeze(self):
+        registry=self.root/'data/manifests/dashboard-raw-extensions.json'
+        registry.parent.mkdir(parents=True)
+        registry.write_text(json.dumps({'schema_version':'dashboard-raw-extensions-v1','files':[self.primary],
+                                        'synthetic_padding':'x'*(MAX_JSON_BYTES+1)}))
+        with self.assertRaises(DashboardError):load_json(registry)
+        self.snapshot.refresh_raw_extensions()
+        self.assertEqual(len(self.snapshot.raw_extensions['accepted']),1)
+        self.raw_file.write_text('[]')
+        self.snapshot.refresh_raw_extensions()
+        self.assertEqual(self.snapshot.raw_extensions['accepted'],[])
+        self.assertEqual(self.snapshot.raw_extensions['skipped'][0]['reason'],'frozen_check_failed')
+        with patch('raed_agritrust.dashboard.data.MAX_RAW_REGISTRY_BYTES',1024),self.assertRaises(DashboardError):
+            self.snapshot.refresh_raw_extensions()
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="dashboard-fixture-")
         self.addCleanup(self.directory.cleanup)

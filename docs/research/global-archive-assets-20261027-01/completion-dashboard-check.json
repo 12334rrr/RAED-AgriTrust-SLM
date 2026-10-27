@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-27T03:22:37+00:00",
+  "cards": [
+    {
+      "at": "2026-10-27T03:18:07+00:00",
+      "cost": 0,
+      "expected_objects": null,
+      "failures": [],
+      "formal_R1": 0,
+      "live_lease": false,
+      "metadata_items": 12156,
+      "name": "USDA目录续页v3 · 标识数非附件数/非知识",
+      "object_states": {},
+      "run_id": "global-usda-agdata-visible-counts-20261027-02",
+      "scope": "Read-only directory identifier count for visibility, possibly including deleted records. Not datasets/files acquired, knowledge fragments, source-purpose approval or completed global coverage.",
+      "status": "declared_metadata_harvest_complete",
+      "teacher_calls": 0
+    },
+    {
+      "at": "2026-10-27T03:21:13+00:00",
+      "cost": 0,
+      "expected_objects": 3,
+      "failures": [
+        {
+          "id": "article-24659127",
+          "next_retry_at": 0.0,
+          "reason": "HTTP 403",
+          "state": "blocked_access"
+        }
+      ],
+      "name": "USDA公开条目详情试取 · 首条403/其余未试/无附件",
+      "object_states": {
+        "blocked_access": 1,
+        "queued": 2
+      },
+      "requests": 1,
+      "run_id": "global-usda-agdata-details-probe-20261027-01",
+      "status": "partial_ready",
+      "teacher_calls": 0,
+      "transferred_bytes": 0,
+      "verified_bytes": 0,
+      "verified_objects": 0
+    }
+  ],
+  "http": 200
+}

@@ -18,7 +18,7 @@ from .data_pipeline.contract import digest, file_hash
 from .data_pipeline.inventory import atomic_json, now
 from .dashboard.acquisition import live_lease
 
-VERSION = 'figshare-public-oai-quarantine-v2'
+VERSION = 'figshare-public-oai-quarantine-v3'
 BASE = 'https://api.figshare.com/v2/oai'
 NS = {'o': 'http://www.openarchives.org/OAI/2.0/',
       'dc': 'http://purl.org/dc/elements/1.1/'}
@@ -100,6 +100,9 @@ def harvest(root, config_path, run_id):
         raise ValueError('invalid local config or run ID')
     cfg = json.loads(config_path.read_text()); verb = cfg['verb']
     if not 1 <= cfg['max_pages'] <= 1000: raise ValueError('invalid page budget')
+    new_budget = cfg.get('max_new_pages')
+    if new_budget is not None and (type(new_budget) is not int or not 1 <= new_budget <= 1000):
+        raise ValueError('invalid new-page budget')
     # Each sequential page is spaced independently of Queue's per-queue host state.
     if cfg.get('min_interval_seconds', 0) < 1.1: raise ValueError('public API spacing must exceed one second')
     request_url(verb, selected_set=cfg.get('selected_set'), until=cfg.get('until'))
@@ -127,6 +130,10 @@ def harvest(root, config_path, run_id):
             if any(o['state']=='blocked_access'for o in state['objects']):raise ValueError('prior public API access denial cannot be bypassed')
             recovered[number]=(plan,pp,state_path,state_path.read_bytes())
         if set(recovered)!=set(range(len(recovered))):raise ValueError('prior OAI page sequence has gaps')
+        if len(recovered)>100000:raise ValueError('recovery exceeds local replay budget')
+    # Legacy configs retain their old total-page limit. Explicit v3 configs
+    # budget new pages separately, so a fully consumed old budget can advance.
+    total_budget = len(recovered)+new_budget if new_budget is not None else cfg['max_pages']
 
     def status(state, **extra):
         atomic_json(work/'_status.json', dict(at=now(), run_id=run_id, pid=os.getpid(),
@@ -139,7 +146,9 @@ def harvest(root, config_path, run_id):
         database = sqlite3.connect(work/'_records.sqlite')
         database.execute('CREATE TABLE records(id TEXT PRIMARY KEY,sha TEXT,payload TEXT)')
         try:
-            for page in range(cfg['max_pages']):
+            for page in range(total_budget):
+                if time.monotonic()>=deadline:
+                    status('observation_deadline_partial_not_complete');return
                 url = request_url(verb, token=token, selected_set=cfg.get('selected_set'), until=cfg.get('until'))
                 source_id = 'figshare-public-oai-api'
                 subrun = f'{run_id}-page-{page:04d}'
@@ -204,7 +213,11 @@ def harvest(root, config_path, run_id):
                 if not next_token: break
                 if next_token in seen_tokens: raise ValueError('OAI pagination token cycle')
                 seen_tokens.add(next_token);token=next_token
-                time.sleep(cfg['min_interval_seconds'])
+                # Verified replay makes no HTTP request; throttling it would
+                # waste the provider's expiring cursor lifetime. Actual queue
+                # requests still obey their own interval/cooldown gates.
+                if page not in recovered or queue['status']!='snapshot_complete':
+                    time.sleep(cfg['min_interval_seconds'])
             else:
                 status('page_budget_partial_not_complete');return
             if file_hash(config_path)!=config_sha or file_hash(Path(__file__))!=module_sha:
@@ -228,6 +241,7 @@ def harvest(root, config_path, run_id):
                         counts=dict(counts),repeated_identical_rows=repeated,matched_sets=matches,
                         advertised_complete_sizes=sorted(reported_sizes),
                         recovery_from=cfg.get('recovery'),
+                        replayed_pages=len(recovered),max_new_pages=new_budget,
                         metadata_path=str(output.relative_to(root)),metadata_sha256=file_hash(output),
                         config_sha256=config_sha,module_sha256=module_sha,formal_R1=0,formal_R3=0,formal_R4=0,
                         scope='All returned pages through terminal resumption token in this declared public metadata partition. '

@@ -1,0 +1,105 @@
+{
+  "active_index_pointer": {
+    "audit_path": "docs/research/global-source-consumption-20261027-02/south-union-audit.json",
+    "audit_sha256": "2d5c38a10614171316733e7a3473d9f60e8374492e6e593ae1dd9611d7cddde5",
+    "consumption_path": "data/manifests/global-consolidated-south-followup-20261027-01-index/consumption.json",
+    "consumption_sha256": "90139f12b06be2b4c6669f62b25c85e1cd35f508a1601e3fbc888ff309dfd090",
+    "run_id": "global-consolidated-south-followup-20261027-01-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "active_index_pointer_sha256": "1a63c5e0a7934147cf6d8c6c242da65113b6791de15d9f319c437c62bd9bc74e",
+  "archive_snapshot_nonnull_rows": 0,
+  "archive_snapshot_not_additive_with_live_parent": true,
+  "archive_snapshot_null_rows": 234768,
+  "archive_snapshot_rows": 234768,
+  "at": "2026-10-27T03:13:47+00:00",
+  "baseline_git": "f848b29",
+  "cost": 0,
+  "engineering_index_chunks": 808265,
+  "formal_R1_accepted_not_demonstrated": true,
+  "goal_status": "active",
+  "limitations": [
+    "Engineering chunks are not formally accepted R1 records.",
+    "Directory identifiers are not data files.",
+    "Historical latest-version rows audited here are all null; no new non-null values in this snapshot.",
+    "Archive worker is processing 1704 frozen version+series partitions; full parent not complete.",
+    "R2/R3/R4 formal acceptance and trained student/48GB results remain unproved."
+  ],
+  "teacher_calls": 0,
+  "workers": [
+    {
+      "actual_worker_lease": true,
+      "pid": 43437,
+      "ps": "PID COMM             ELAPSED  %CPU\n43437 /opt/anaconda3/e   17:03   0.0",
+      "ps_exit": 0,
+      "run_id": "global-usda-agdata-oai-records-20261027-03",
+      "status": "acquiring_public_metadata",
+      "status_at": "2026-10-27T03:13:41+00:00",
+      "status_sha256": "ba2909da7d226011d3001bb642b9b3f531576ece527c34985876679f80102da1"
+    },
+    {
+      "actual_worker_lease": true,
+      "metadata_identifiers": 11680,
+      "pid": 43582,
+      "ps": "PID COMM             ELAPSED  %CPU\n43582 /opt/anaconda3/e   16:37   0.0",
+      "ps_exit": 0,
+      "run_id": "global-usda-agdata-visible-counts-20261027-02",
+      "status": "acquiring_public_metadata",
+      "status_at": "2026-10-27T03:13:37+00:00",
+      "status_sha256": "d089549ba592bbe0cd5205c230e017e8ea7364f52b1b7f796155ea7fb178c425"
+    },
+    {
+      "actual_worker_lease": true,
+      "completed_partitions": 100,
+      "expected_partitions": 1704,
+      "pages_completed": 200,
+      "pid": 44731,
+      "ps": "PID COMM             ELAPSED  %CPU\n44731 /opt/anaconda3/e   12:56  36.7",
+      "ps_exit": 0,
+      "run_id": "global-worldbank-agriculture-archive-20261027-01",
+      "status": "acquiring_statistical_series",
+      "status_at": "2026-10-27T03:13:40+00:00",
+      "status_sha256": "0612ebc97763ffe2103bf6e99bb307e65465e9b75aa96aefce425dd74e9aeedf"
+    },
+    {
+      "pid": 89413,
+      "ps": "PID COMM              ELAPSED  %CPU\n89413 /opt/anaconda3/e 01:46:38  52.4",
+      "ps_exit": 0,
+      "run_id": "global-pmc-continuation-supervisor-20261027-01",
+      "status": "running",
+      "status_at": "2026-10-27T01:27:05+00:00",
+      "status_sha256": "133dd1e6b4d3638189013d31cdf842b4def3cd32764a6c281a50591fa6e1738e"
+    },
+    {
+      "pid": 71522,
+      "ps": "PID COMM              ELAPSED  %CPU\n71522 /opt/anaconda3/e 10:03:47   0.0",
+      "ps_exit": 0,
+      "run_id": "global-licensed-pmc-public-followup-20261027-01",
+      "status": "waiting_for_live_upstream_wave",
+      "status_at": "2026-10-27T03:13:29+00:00",
+      "status_sha256": "8a3f87c2db7a5a897b7f8447c893186ec27f7382de2a6b6ffb6f0f204673829c"
+    },
+    {
+      "active_queue": "global-govuk-food-farming-20261027-01-content-068",
+      "completed_body_windows": 67,
+      "pid": 34143,
+      "ps": "PID COMM              ELAPSED  %CPU\n34143 /opt/anaconda3/e 11:05:39   0.1",
+      "ps_exit": 0,
+      "run_id": "global-govuk-food-farming-20261027-01",
+      "status": "acquiring_partition",
+      "status_at": "2026-10-27T03:07:57+00:00",
+      "status_sha256": "efd4a92b50d2cae99445f29b3c0afdcc620dd116c6a425c162047fabeecd2407"
+    },
+    {
+      "pid": 40699,
+      "ps": "PID COMM              ELAPSED  %CPU\n40699 /opt/anaconda3/e 10:57:28  99.2",
+      "ps_exit": 0,
+      "run_id": "global-wiki-recovery-supervisor-20261027-01",
+      "status": "normalizing",
+      "status_at": "2026-10-26T16:16:15+00:00",
+      "status_sha256": "72d7a628ad21a096e3243b1a6d8f90220cf846849da104fc79bce49d6f2ec29d"
+    }
+  ],
+  "worldbank_current_statistics_completed_rows": 635196,
+  "worldbank_current_statistics_nonnull_rows": 392299
+}

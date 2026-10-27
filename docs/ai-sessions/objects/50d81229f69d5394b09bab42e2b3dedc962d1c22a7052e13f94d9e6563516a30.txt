@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "scripts/harvest_figshare_oai.py",
+    "--config",
+    "configs/acquisition/global-expansion-20261024/usda-agdata-oai-continuation-v3-20261027.json",
+    "--run-id",
+    "global-usda-agdata-oai-records-20261027-03"
+  ],
+  "log": "data/interim/global-archive-assets-20261027-01/_oai-v3.log",
+  "pid": 43437
+}

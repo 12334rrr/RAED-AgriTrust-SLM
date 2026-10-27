@@ -1,0 +1,103 @@
+{
+  "at": "2026-10-27T03:21:13+00:00",
+  "cost": 0,
+  "objects": [
+    {
+      "attempts": 1,
+      "bytes": null,
+      "error": "HTTP 403",
+      "id": "article-24659127",
+      "next_retry": 0.0,
+      "sha256": null,
+      "source_id": "figshare-public-article-api",
+      "spec": {
+        "dataset": "USDA公开条目文件/许可发现[目录隔离:附件尚未获取/用途未审]",
+        "expected_bytes": null,
+        "expected_sha256": null,
+        "format": "json",
+        "max_bytes": 16777216,
+        "object_id": "article-24659127",
+        "path": "data/raw/external/figshare/global-usda-agdata-details-probe-20261027-01/24659127.json",
+        "rights": {
+          "distill": "unknown",
+          "download": "yes",
+          "external_teacher": "unknown",
+          "index": "unknown",
+          "redistribute": "unknown",
+          "train": "unknown"
+        },
+        "source_id": "figshare-public-article-api",
+        "url": "https://api.figshare.com/v2/articles/24659127"
+      },
+      "state": "blocked_access"
+    },
+    {
+      "attempts": 0,
+      "bytes": null,
+      "error": null,
+      "id": "article-24659802",
+      "next_retry": 0.0,
+      "sha256": null,
+      "source_id": "figshare-public-article-api",
+      "spec": {
+        "dataset": "USDA公开条目文件/许可发现[目录隔离:附件尚未获取/用途未审]",
+        "expected_bytes": null,
+        "expected_sha256": null,
+        "format": "json",
+        "max_bytes": 16777216,
+        "object_id": "article-24659802",
+        "path": "data/raw/external/figshare/global-usda-agdata-details-probe-20261027-01/24659802.json",
+        "rights": {
+          "distill": "unknown",
+          "download": "yes",
+          "external_teacher": "unknown",
+          "index": "unknown",
+          "redistribute": "unknown",
+          "train": "unknown"
+        },
+        "source_id": "figshare-public-article-api",
+        "url": "https://api.figshare.com/v2/articles/24659802"
+      },
+      "state": "queued"
+    },
+    {
+      "attempts": 0,
+      "bytes": null,
+      "error": null,
+      "id": "article-24659808",
+      "next_retry": 0.0,
+      "sha256": null,
+      "source_id": "figshare-public-article-api",
+      "spec": {
+        "dataset": "USDA公开条目文件/许可发现[目录隔离:附件尚未获取/用途未审]",
+        "expected_bytes": null,
+        "expected_sha256": null,
+        "format": "json",
+        "max_bytes": 16777216,
+        "object_id": "article-24659808",
+        "path": "data/raw/external/figshare/global-usda-agdata-details-probe-20261027-01/24659808.json",
+        "rights": {
+          "distill": "unknown",
+          "download": "yes",
+          "external_teacher": "unknown",
+          "index": "unknown",
+          "redistribute": "unknown",
+          "train": "unknown"
+        },
+        "source_id": "figshare-public-article-api",
+        "url": "https://api.figshare.com/v2/articles/24659808"
+      },
+      "state": "queued"
+    }
+  ],
+  "pid": 53369,
+  "plan_sha256": "df4f13b57aedb52e37ccb5c4a27121cac9f68c8bcaa406c2ad94c542169faaa3",
+  "requests": 1,
+  "run_id": "global-usda-agdata-details-probe-20261027-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "status": "partial_ready",
+  "teacher_calls": 0,
+  "transferred_bytes": 0,
+  "verified_bytes": 0,
+  "verified_objects": 0
+}

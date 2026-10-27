@@ -21,6 +21,7 @@ import zlib
 RUN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}\Z")
 HEX_RE = re.compile(r"[0-9a-f]{4,64}\Z")
 MAX_JSON_BYTES = 16 * 1024 * 1024
+MAX_RAW_REGISTRY_BYTES = 128 * 1024 * 1024
 MAX_RECORD_BYTES = 2 * 1024 * 1024
 
 
@@ -28,10 +29,14 @@ class DashboardError(ValueError):
     """An explanation safe to show in the local browser."""
 
 
-def load_json(path: Path) -> dict:
-    if path.stat().st_size > MAX_JSON_BYTES:
+def load_json(path: Path, *, max_bytes: int = MAX_JSON_BYTES) -> dict:
+    if path.stat().st_size > max_bytes:
         raise DashboardError("汇总文件超过允许大小，请检查运行清单。")
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    with path.open('rb') as handle:
+        body = handle.read(max_bytes + 1)
+    if len(body) > max_bytes:
+        raise DashboardError("汇总文件超过允许大小，请检查运行清单。")
+    return json.loads(body.decode('utf-8-sig'))
 
 
 def readonly(path: Path) -> sqlite3.Connection:
@@ -80,7 +85,9 @@ class Snapshot:
         accepted, skipped = [], []
         if not ext_path.is_file():
             return {"accepted": accepted, "skipped": skipped, "path": None}
-        data = load_json(ext_path)
+        # The append-only registry covers every raw acquisition, unlike a
+        # single run's summary. Keep its separate bounded read budget.
+        data = load_json(ext_path, max_bytes=MAX_RAW_REGISTRY_BYTES)
         allowed_adapters = {"json_array", "jsonl", "mxode", "agris", "html", "file_asset"}
         raw_root = (self.root / "data/raw").resolve()
         for entry in data.get("files", []):

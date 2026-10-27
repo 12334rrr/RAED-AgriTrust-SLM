@@ -1,0 +1,53 @@
+{
+  "allowed_hosts": [
+    "api.worldbank.org"
+  ],
+  "expanded_max_bytes": 16777216,
+  "max_attempts": 2,
+  "max_requests": 4,
+  "max_transfer_bytes": 33554432,
+  "min_interval_seconds": 1.1,
+  "objects": [
+    {
+      "dataset": "世界银行农业历史统计协议试取[隔离:未审用途/不计知识]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 1048576,
+      "object_id": "source-57-version-schema",
+      "path": "data/raw/external/worldbank/global-worldbank-archive-schema-20261027-01/page-0001.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "worldbank-public-indicators-api",
+      "url": "https://api.worldbank.org/v2/sources/57/Country/all/Series/AG.AGR.TRAC.NO/Time/all/Version/202607/data?format=json&per_page=100&page=1"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-worldbank-archive-schema-20261027-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://data.worldbank.org/summary-terms-of-use",
+      "review_method": "official_public_API_and_default_licence_exceptions_checked",
+      "source_id": "worldbank-public-indicators-api",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35,
+  "transport": {
+    "binary": "/usr/bin/curl",
+    "binary_sha256": "9b3d0c8eae03bd1be5e5c13c35a2464fc9a7ec719eff5deb94b2905dad25244e",
+    "module_sha256": "bd6ffbe1c34d2d1c17e0b4337b7bbe27ca94fb71280c591dd7b45a1e186364dc",
+    "official_license": "https://curl.se/docs/copyright.html",
+    "official_release": "https://github.com/curl/curl/releases/tag/curl-8_7_1",
+    "version": "8.7.1"
+  }
+}

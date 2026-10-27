@@ -1,0 +1,14 @@
+from pathlib import Path
+import json,os,subprocess,sys
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json
+from raed_agritrust.dashboard.acquisition import live_lease
+root=Path.cwd();work=root/'data/interim/global-archive-assets-20261027-01';prefix=root/'configs/acquisition/global-expansion-20261024';oldpath=prefix/'usda-agdata-oai-recovery-20261027.json';old=json.loads(oldpath.read_text());prior='global-usda-agdata-oai-records-20261027-02';assert live_lease(root/'data/interim'/prior/'_worker.lock') is False
+cfg={**old,'max_new_pages':1000,'recovery':{'run_id':prior,'config_path':str(oldpath.relative_to(root)),'config_sha256':file_hash(oldpath)}};path=prefix/'usda-agdata-oai-continuation-v3-20261027.json';assert not path.exists();atomic_json(path,cfg)
+run='global-usda-agdata-oai-records-20261027-03';cmd=[sys.executable,'-u','scripts/harvest_figshare_oai.py','--config',str(path.relative_to(root)),'--run-id',run];log=work/'_oai-v3.log'
+with log.open('xb') as f:p=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'PYTHONPATH':'src'})
+atomic_json(work/'_oai-v3-process.json',dict(pid=p.pid,command=cmd,log=str(log.relative_to(root))))
+observer=(root/'data/interim/global-source-consumption-20261027-02/_observe_agdata.py').read_text().replace("source='global-usda-agdata-oai-records-20261027-02';run='global-usda-agdata-visible-counts-20261027-01'","source='global-usda-agdata-oai-records-20261027-03';run='global-usda-agdata-visible-counts-20261027-02'")
+op=work/'_observe_agdata_v3.py';op.write_text(observer)
+# Observer starts after the parent's lock/status exists, without declaring success.
+print(json.dumps(dict(pid=p.pid,observer_script=str(op.relative_to(root)))))

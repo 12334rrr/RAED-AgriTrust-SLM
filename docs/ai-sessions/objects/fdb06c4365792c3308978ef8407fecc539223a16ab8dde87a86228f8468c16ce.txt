@@ -1,0 +1,83 @@
+{
+  "allowed_hosts": [
+    "api.figshare.com"
+  ],
+  "expanded_max_bytes": 16777216,
+  "max_attempts": 2,
+  "max_requests": 6,
+  "max_transfer_bytes": 50331648,
+  "min_interval_seconds": 1.1,
+  "objects": [
+    {
+      "dataset": "USDA公开条目文件/许可发现[目录隔离:附件尚未获取/用途未审]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 16777216,
+      "object_id": "article-24659127",
+      "path": "data/raw/external/figshare/global-usda-agdata-details-probe-20261027-01/24659127.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "figshare-public-article-api",
+      "url": "https://api.figshare.com/v2/articles/24659127"
+    },
+    {
+      "dataset": "USDA公开条目文件/许可发现[目录隔离:附件尚未获取/用途未审]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 16777216,
+      "object_id": "article-24659802",
+      "path": "data/raw/external/figshare/global-usda-agdata-details-probe-20261027-01/24659802.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "figshare-public-article-api",
+      "url": "https://api.figshare.com/v2/articles/24659802"
+    },
+    {
+      "dataset": "USDA公开条目文件/许可发现[目录隔离:附件尚未获取/用途未审]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "json",
+      "max_bytes": 16777216,
+      "object_id": "article-24659808",
+      "path": "data/raw/external/figshare/global-usda-agdata-details-probe-20261027-01/24659808.json",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "figshare-public-article-api",
+      "url": "https://api.figshare.com/v2/articles/24659808"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-usda-agdata-details-probe-20261027-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://docs.figshare.com/v2/",
+      "review_method": "documented_public_article_endpoint_and_frozen_OAI_membership",
+      "source_id": "figshare-public-article-api",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35
+}

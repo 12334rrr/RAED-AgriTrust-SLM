@@ -1,0 +1,19 @@
+from pathlib import Path
+import os,sys,subprocess,signal,time,json,urllib.request
+from raed_agritrust.dashboard.data import Snapshot
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();work=root/'data/interim/global-archive-assets-20261027-01';port=8767;oldpid=77395
+with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/info')as response:before=json.load(response)
+assert before['root']==str(root)and before['run_id']=='global-wave01-20261024-02-full'
+listener=subprocess.run(['lsof','-tiTCP:8767','-sTCP:LISTEN'],capture_output=True,text=True,check=True);assert listener.stdout.strip()==str(oldpid)
+# Validate construction before replacing only the broken raw-view service.
+preview=Snapshot(root,before['run_id']);accepted=len(preview.raw_extensions['accepted']);assert accepted>39000
+os.kill(oldpid,signal.SIGTERM)
+for _ in range(100):
+    check=subprocess.run(['lsof','-tiTCP:8767','-sTCP:LISTEN'],capture_output=True,text=True)
+    if not check.stdout.strip():break
+    time.sleep(.1)
+else:raise RuntimeError('prior dashboard did not release its listener')
+cmd=[sys.executable,'-u','-m','raed_agritrust.dashboard','--root',str(root),'--run-id',before['run_id'],'--port',str(port)]
+with(work/'_dashboard.log').open('xb')as f:p=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,env={**os.environ,'PYTHONPATH':'src'})
+atomic_json(work/'_dashboard-process.json',dict(at=now(),prior_pid=oldpid,pid=p.pid,command=cmd,reason='Raw registry grew past 16MiB summary bound; separately bounded 128MiB registry reader validated before restart.',prevalidated_accepted_raw_files=accepted,other_ports_untouched=True));print(p.pid)

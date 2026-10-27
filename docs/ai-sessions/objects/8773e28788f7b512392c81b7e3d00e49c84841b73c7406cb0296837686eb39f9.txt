@@ -1,0 +1,14 @@
+from pathlib import Path
+import json
+from raed_agritrust.worldbank import WorldBankCurlQueue
+from raed_agritrust.data_pipeline.inventory import atomic_json
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();prefix=root/'configs/acquisition/global-expansion-20261024'
+old=json.loads((prefix/'worldbank-archive-versions-20261027.json').read_text())
+p=root/'data/raw/external/worldbank/global-worldbank-archive-versions-20261027-01/versions.json'
+d=json.loads(p.read_text());versions=d['source'][0]['concept'][0]['variable'];assert len(versions)==int(d['total'])==142
+version=next(v['id'] for v in versions if v['id']=='202607')
+run='global-worldbank-archive-schema-20261027-01'
+spec={**old['objects'][0],'object_id':'source-57-version-schema','url':f'https://api.worldbank.org/v2/sources/57/Country/all/Series/AG.AGR.TRAC.NO/Time/all/Version/{version}/data?format=json&per_page=100&page=1','path':f'data/raw/external/worldbank/{run}/page-0001.json','dataset':'世界银行农业历史统计协议试取[隔离:未审用途/不计知识]'}
+plan={**old,'run_id':run,'objects':[spec]};cfg=prefix/'worldbank-archive-schema-20261027.json';assert not cfg.exists();atomic_json(cfg,plan)
+s=WorldBankCurlQueue(root,plan).run();print(json.dumps({k:s[k]for k in ('status','verified_objects','verified_bytes')}))

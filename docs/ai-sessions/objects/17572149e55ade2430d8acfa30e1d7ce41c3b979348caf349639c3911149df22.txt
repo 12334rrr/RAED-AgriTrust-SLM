@@ -1,0 +1,29 @@
+from pathlib import Path
+import json,xml.etree.ElementTree as ET
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.data_pipeline.contract import file_hash,digest
+root=Path.cwd();run='global-usda-agdata-oai-records-20261027-03';mp=root/'data/manifests'/run/'consumption.json';msha=file_hash(mp);m=json.loads(mp.read_text());ns={'o':'http://www.openarchives.org/OAI/2.0/'};seen={};previous_token=None;tokens=set();pages=0
+for number,p in enumerate(m['pages']):
+ raw=root/p['path'];assert file_hash(raw)==p['sha256'];planp=root/p['plan_path'];assert file_hash(planp)==p['plan_sha256'];plan=json.loads(planp.read_text());spec=plan['objects'][0];assert spec['path']==p['path']and spec['url']==p['request_url'];state=json.loads((root/'data/interim'/plan['run_id']/'_status.json').read_text());assert state['plan_sha256']==digest(plan);obj=state['objects'][0];assert obj['state']=='downloaded_verified'and obj['bytes']==raw.stat().st_size and obj['sha256']==p['sha256']
+ node=ET.fromstring(raw.read_bytes());request=node.find('o:request',ns);assert request.text=='https://api.figshare.com/v2/oai'and request.attrib['verb']=='ListRecords';assert not node.findall('o:error',ns)
+ from urllib.parse import parse_qs,urlsplit
+ query=parse_qs(urlsplit(p['request_url']).query)
+ if number:assert query=={'verb':['ListRecords'],'resumptionToken':[previous_token]}
+ else:assert query['set']==['portal_1059']and query['until']==[m['until']]
+ collection=node.find('o:ListRecords',ns);records=collection.findall('o:record',ns);assert len(records)==p['rows']
+ for record in records:
+  h=record.find('o:header',ns);identifier=h.findtext('o:identifier',namespaces=ns);sets=[x.text for x in h.findall('o:setSpec',ns)];assert 'portal_1059'in sets and identifier not in seen;fields={}
+  for field in record.findall('o:metadata/*/*',ns):
+   assert field.tag.startswith('{http://purl.org/dc/elements/1.1/}');fields.setdefault(field.tag.rsplit('}',1)[1],[]).append(''.join(field.itertext()))
+  seen[identifier]=dict(identifier=identifier,datestamp=h.findtext('o:datestamp',namespaces=ns),sets=sets,deleted=h.get('status')=='deleted',fields=fields,source_path=p['path'],source_sha256=p['sha256'])
+ rt=collection.find('o:resumptionToken',ns);token=(rt.text or '').strip()if rt is not None else None
+ if token:assert token not in tokens;tokens.add(token)
+ if number<len(m['pages'])-1:assert token
+ else:assert not token
+ previous_token=token;pages+=1
+p=root/m['metadata_path'];assert file_hash(p)==m['metadata_sha256'];count=0;deleted=0
+for line in p.open():
+ row=json.loads(line);expected=seen.pop(row['identifier']);assert {k:row[k]for k in expected}==expected;assert row['formal_R1']==0 and all(v==('yes'if k=='download'else'unknown')for k,v in row['rights'].items());count+=1;deleted+=row['deleted']
+assert not seen and count==m['counts']['distinct_identifiers']==12156 and deleted==m['counts']['deleted_records']==0 and file_hash(mp)==msha
+result=dict(schema_version='oai-independent-complete-reference-audit-v1',at=now(),run_id=run,status='passed',pages_reconstructed=pages,all_unique_identifiers_reconstructed=count,active_records=count-deleted,deleted_records=deleted,terminal_token_observed=True,advertised_total_provided=False,metadata_sha256=m['metadata_sha256'],consumption_sha256=msha,auditor_sha256=file_hash(Path(__file__)),formal_R1=0,scope='All selected-set OAI pages/opaque cursor chain, raw hashes/queue bytes and all exported DC fields reconstructed independently. Provider gave no completeListSize; completion means terminal token for this frozen set/until, not all global agriculture, historical changes or attachments acquired.')
+atomic_json(root/'docs/research/global-archive-assets-20261027-01/oai-complete-reference-audit.json',result);print(json.dumps(result,indent=2))

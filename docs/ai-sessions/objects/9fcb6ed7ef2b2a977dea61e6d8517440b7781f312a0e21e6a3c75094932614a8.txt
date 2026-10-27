@@ -1,0 +1,13 @@
+from pathlib import Path
+import json
+from raed_agritrust.acquisition import Queue,SCHEMA
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json
+root=Path.cwd();run='global-usda-agdata-details-probe-20261027-01';source='global-usda-agdata-oai-records-20261027-03';m=json.loads((root/'data/manifests'/source/'consumption.json').read_text());assert live_lease(root/'data/interim'/source/'_worker.lock') is False;assert m['status']=='declared_metadata_harvest_complete';p=root/m['metadata_path'];assert file_hash(p)==m['metadata_sha256']
+with p.open()as f:rows=[json.loads(next(f))for _ in range(3)]
+rights={p:('yes'if p=='download'else'unknown')for p in ('download','index','train','distill','redistribute','external_teacher')};objects=[]
+for row in rows:
+ ident=row['identifier'].rsplit('/',1)[1];assert ident.isdigit();objects.append(dict(object_id='article-'+ident,source_id='figshare-public-article-api',url='https://api.figshare.com/v2/articles/'+ident,path=f'data/raw/external/figshare/{run}/{ident}.json',format='json',max_bytes=16*2**20,expected_bytes=None,expected_sha256=None,dataset='USDA公开条目文件/许可发现[目录隔离:附件尚未获取/用途未审]',rights=rights))
+plan=dict(schema_version=SCHEMA,run_id=run,spend_cap=0,sources=[dict(source_id='figshare-public-article-api',official_entry_url='https://docs.figshare.com/v2/',status='eligible_for_download',review_method='documented_public_article_endpoint_and_frozen_OAI_membership',human_review_performed=False)],objects=objects,allowed_hosts=['api.figshare.com'],max_requests=6,max_attempts=2,max_transfer_bytes=48*2**20,expanded_max_bytes=16*2**20,reserve_bytes=100*2**30,timeout_seconds=35,min_interval_seconds=1.1)
+cfg=root/'configs/acquisition/global-expansion-20261024/usda-agdata-details-probe-20261027.json';assert not cfg.exists();atomic_json(cfg,plan);s=Queue(root,plan).run();print(json.dumps({k:s[k]for k in ('status','verified_objects','verified_bytes')}))

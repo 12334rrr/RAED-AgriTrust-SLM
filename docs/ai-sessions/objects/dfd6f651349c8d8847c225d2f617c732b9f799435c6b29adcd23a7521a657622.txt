@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-27T03:11:47+00:00",
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "-m",
+    "raed_agritrust.dashboard",
+    "--root",
+    "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+    "--run-id",
+    "global-wave01-20261024-02-full",
+    "--port",
+    "8767"
+  ],
+  "other_ports_untouched": true,
+  "pid": 49295,
+  "prevalidated_accepted_raw_files": 41153,
+  "prior_pid": 77395,
+  "reason": "Raw registry grew past 16MiB summary bound; separately bounded 128MiB registry reader validated before restart."
+}

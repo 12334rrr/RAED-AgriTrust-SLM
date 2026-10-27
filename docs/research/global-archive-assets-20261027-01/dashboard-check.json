@@ -1,0 +1,55 @@
+{
+  "api/acquisition": {
+    "new_cards": [
+      {
+        "at": "2026-10-27T03:13:37+00:00",
+        "cost": 0,
+        "expected_objects": null,
+        "failures": [],
+        "formal_R1": 0,
+        "live_lease": true,
+        "metadata_items": 11680,
+        "name": "USDA目录续页v3 · 标识数非附件数/非知识",
+        "object_states": {},
+        "run_id": "global-usda-agdata-visible-counts-20261027-02",
+        "scope": "Read-only directory identifier count for visibility, possibly including deleted records. Not datasets/files acquired, knowledge fragments, source-purpose approval or completed global coverage.",
+        "status": "acquiring_public_metadata",
+        "teacher_calls": 0
+      },
+      {
+        "at": "2026-10-27T03:13:43+00:00",
+        "cost": 0,
+        "expected_objects": null,
+        "failures": [],
+        "formal_R1": 0,
+        "formal_R3": 0,
+        "formal_R4": 0,
+        "name": "世界银行农业历史库 · 142版本×12指标分区[统计隔离]",
+        "object_states": {},
+        "run_id": "global-worldbank-agriculture-archive-20261027-01",
+        "status": "acquiring_statistical_series",
+        "teacher_calls": 0
+      },
+      {
+        "at": "2026-10-27T03:04:55+00:00",
+        "cost": 0,
+        "expected_objects": null,
+        "failures": [],
+        "formal_R1": 0,
+        "formal_R3": 0,
+        "formal_R4": 0,
+        "name": "世界银行202607完成快照 · 12指标/234768空值[非知识]",
+        "object_states": {},
+        "observation_rows": 234768,
+        "run_id": "global-worldbank-archive-202607-snapshot-20261027-01",
+        "scope": "All twelve completed 202607 archive series independently reconstructed against raw exact JSON tokens, four dimensions, version keys, nulls, geography metadata, raw SHA/bytes, pointers and successful HTTP receipt times. Immutable prefix snapshot of a still-running 142-version partition, not completion of that partition, semantic uniqueness, statistical truth, consultation qualification or downstream permission. These rows will also be in the parent export if it completes; never sum snapshot and parent.",
+        "status": "passed_completed_version_snapshot",
+        "teacher_calls": 0
+      }
+    ],
+    "status": 200
+  },
+  "api/raw-files": {
+    "status": 200
+  }
+}

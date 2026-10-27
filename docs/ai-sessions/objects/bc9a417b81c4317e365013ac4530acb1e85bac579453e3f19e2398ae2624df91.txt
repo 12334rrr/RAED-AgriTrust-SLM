@@ -1,0 +1,22 @@
+{
+  "max_hours": 6,
+  "max_new_pages": 1000,
+  "max_pages": 1000,
+  "min_interval_seconds": 1.1,
+  "recovery": {
+    "config_path": "configs/acquisition/global-expansion-20261024/usda-agdata-oai-recovery-20261027.json",
+    "config_sha256": "fb1e19a1b200c8693777ca1b2823ecb44c20b99dcced5fa0a31275ef84468ffd",
+    "run_id": "global-usda-agdata-oai-records-20261027-02"
+  },
+  "reserve_bytes": 107374182400,
+  "scope": "All terminal-token pages of public Ag Data Commons OAI Dublin Core records through declared until timestamp. Discovery/catalog only; no attachments fetched or corpus/index/train permission inferred.",
+  "selected_set": "portal_1059",
+  "selection_evidence": {
+    "expected_name": "Ag Data Commons",
+    "path": "data/raw/external/figshare/global-figshare-oai-sets-20261027-01/page-0009.xml",
+    "selected_set": "portal_1059",
+    "sha256": "964dc6b1f47b3d9e3341a55af1876eb5c52b01bfd933c5d0bf5d7dd15443a85d"
+  },
+  "until": "2026-10-27T00:50:14Z",
+  "verb": "ListRecords"
+}
