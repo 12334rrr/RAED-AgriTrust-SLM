@@ -18,7 +18,6 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
           "/qualification": ("qualification.html", "text/html; charset=utf-8"),
-          "/acquisition": ("acquisition.html", "text/html; charset=utf-8"),
           "/acquisition.js": ("acquisition.js", "text/javascript; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
 
@@ -56,6 +55,13 @@ def handler_for(snapshot: Snapshot):
                 self.send_json({"error": "不接受其他站点读取本地数据。"}, 403)
                 return
             parsed = urlsplit(self.path)
+            if parsed.path == '/acquisition':
+                self.send_response(302)
+                self.send_header('Location', '/#acquisition')
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
             if parsed.path in ASSETS:
                 filename, content_type = ASSETS[parsed.path]
                 self.send_bytes((STATIC / filename).read_bytes(), content_type)
@@ -81,6 +87,10 @@ def handler_for(snapshot: Snapshot):
                     from .global_index import current
                     try:result=current(snapshot.root,arg('q'))
                     except (ValueError,OSError,KeyError):raise DashboardError('统一索引尚不可用或版本校验未通过。')
+                elif parsed.path == '/api/global-records':
+                    from .global_index import records_page
+                    try:result=records_page(snapshot.root,int(arg('after','0')),int(arg('limit','10')),arg('run'))
+                    except (ValueError,OSError,KeyError):raise DashboardError('统一语料不可读取或版本校验未通过。')
                 elif parsed.path == "/api/summary":
                     result = snapshot.overview()
                 elif parsed.path == "/api/status":

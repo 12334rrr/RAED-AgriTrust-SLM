@@ -15,6 +15,8 @@ conda activate raed-agritrust-migration
 bash scripts/start_data_dashboard.sh
 ```
 
+主界面已整合当前统一语料、正文检索/JSON详情及获取进度。本机现有服务可直接进入[统一数据观测台](http://127.0.0.1:8767/)，旧获取页会转入同一界面。
+
 打开 [本地看板](http://127.0.0.1:8765)。启动脚本默认读取 `rebuild-20261020-01-full`；可用 `--run-id RUN_ID --port 8766` 切换。Windows 启动方式见[看板指南](docs/data/dashboard.zh-CN.md)。
 
 ```bash

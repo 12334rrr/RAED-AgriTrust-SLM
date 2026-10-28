@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-28T00:47:37+00:00",
+  "checks": [
+    {
+      "http": 200,
+      "path": "/api/global-index",
+      "seconds": 0.007
+    },
+    {
+      "http": 200,
+      "path": "/api/global-records?limit=3&run=global-consolidated-pmc11-followup-20261028-01-index",
+      "seconds": 0.897
+    },
+    {
+      "http": 200,
+      "path": "/api/global-records?limit=3&after=3&run=global-consolidated-pmc11-followup-20261028-01-index",
+      "seconds": 0.894
+    },
+    {
+      "http": 400,
+      "path": "/api/global-records?after=-1"
+    },
+    {
+      "http": 400,
+      "path": "/api/global-records?limit=21"
+    },
+    {
+      "http": 400,
+      "path": "/api/global-records?run=old-version"
+    }
+  ],
+  "cohorts": 25,
+  "disjoint_keyset_pages": true,
+  "engineering_chunks": 903206,
+  "raw_fields_retained": true,
+  "run_id": "global-consolidated-pmc11-followup-20261028-01-index",
+  "scope": "Actual local HTTP API checks against the activated corpus; not factual/independent retrieval evaluation."
+}

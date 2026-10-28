@@ -1,0 +1,137 @@
+{
+  "active_cohorts": 25,
+  "active_engineering_chunks": 903206,
+  "actual_http_checks": {
+    "at": "2026-10-28T00:47:37+00:00",
+    "checks": [
+      {
+        "http": 200,
+        "path": "/api/global-index",
+        "seconds": 0.007
+      },
+      {
+        "http": 200,
+        "path": "/api/global-records?limit=3&run=global-consolidated-pmc11-followup-20261028-01-index",
+        "seconds": 0.897
+      },
+      {
+        "http": 200,
+        "path": "/api/global-records?limit=3&after=3&run=global-consolidated-pmc11-followup-20261028-01-index",
+        "seconds": 0.894
+      },
+      {
+        "http": 400,
+        "path": "/api/global-records?after=-1"
+      },
+      {
+        "http": 400,
+        "path": "/api/global-records?limit=21"
+      },
+      {
+        "http": 400,
+        "path": "/api/global-records?run=old-version"
+      }
+    ],
+    "cohorts": 25,
+    "disjoint_keyset_pages": true,
+    "engineering_chunks": 903206,
+    "raw_fields_retained": true,
+    "run_id": "global-consolidated-pmc11-followup-20261028-01-index",
+    "scope": "Actual local HTTP API checks against the activated corpus; not factual/independent retrieval evaluation."
+  },
+  "at": "2026-10-28T01:00:24+00:00",
+  "baseline_commit": "223fbf5ef99b51d43079f95e801d60c24b7dee56",
+  "browser_checks": [
+    "root current corpus count,25 cohorts and real preview visible",
+    "unified corpus page1 and page2 visibly loaded",
+    "keyword search returned5 real results including PMC12549285",
+    "detail displayed original text,license,source SHA,char range32026..33391,full JSON",
+    "narrow-window sidebar opened and acquisition link navigated within main workspace",
+    "acquisition table includes task dates,failures,historical/superseded counts",
+    "legacy /acquisition redirected to /#acquisition in actual browser",
+    "separate hidden temporary tab captured the final desktop home with main navigation,903206/25 stats and real rows; temporary tab then closed without changing the existing detail view"
+  ],
+  "entry_url": "http://127.0.0.1:8767/",
+  "final_consumer_checks": {
+    "at": "2026-10-28T00:58:25+00:00",
+    "checks": [
+      {
+        "http": 200,
+        "path": "/api/global-index",
+        "seconds": 0.008
+      },
+      {
+        "http": 200,
+        "path": "/api/global-records?after=10&limit=10",
+        "rows": 10,
+        "run_id": "global-consolidated-pmc11-followup-20261028-01-index",
+        "seconds": 0.887
+      },
+      {
+        "http": 200,
+        "path": "/api/acquisition",
+        "seconds": 0.089
+      },
+      {
+        "http": 200,
+        "path": "/api/raw-files",
+        "seconds": 3.695
+      }
+    ]
+  },
+  "full_unittest_status": "passed",
+  "full_unittest_tests": 593,
+  "javascript_syntax": "passed_with_existing_bundled_Node",
+  "legacy_entry_redirect": "http://127.0.0.1:8767/#acquisition",
+  "local_screenshots": [
+    {
+      "bytes": 45945,
+      "path": "data/interim/dashboard-integration-20261028-01/_acquisition.png",
+      "sha256": "885dc92dfaac49891ec4576a078d4e86fca556066c7ede6b0ba68c1dcc5714c0"
+    },
+    {
+      "bytes": 71328,
+      "path": "data/interim/dashboard-integration-20261028-01/_details.png",
+      "sha256": "b5e0650d43d022a910067c318284676501f5e385ba9180b2f6aa0d88ba673b92"
+    },
+    {
+      "bytes": 70880,
+      "path": "data/interim/dashboard-integration-20261028-01/_integrated-home.png",
+      "sha256": "a8107ed5aa18d26832414164469cf3b0123d4e782082e6b45402065c4fff00ad"
+    },
+    {
+      "bytes": 23365,
+      "path": "data/interim/dashboard-integration-20261028-01/_root-details.png",
+      "sha256": "3d875390381c50494c37a454a06fbc4ce2fa9bed911e979d8cb05e9d44075771"
+    }
+  ],
+  "local_service": {
+    "at": "2026-10-28T00:55:16+00:00",
+    "command": [
+      "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+      "-u",
+      "-m",
+      "raed_agritrust.dashboard",
+      "--root",
+      "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+      "--run-id",
+      "global-wave01-20261024-02-full",
+      "--port",
+      "8767"
+    ],
+    "pid": 72808,
+    "reason": "Final handler includes backward-compatible redirect and bounded keyset cursor."
+  },
+  "new_backend_guards": [
+    "keyset rowid with1..20 row bound",
+    "negative/overflow/bool cursor rejected",
+    "expected active version bound",
+    "manifest and lookup SHA checks retained",
+    "read-only SQLite and original row identity/provenance preserved"
+  ],
+  "new_runtime_dependencies": 0,
+  "scope": "Actual UI/API and synthetic regression evidence for local dashboard integration. Engineering data count is not formal R1, factual accuracy or independent Hit@5 acceptance. Screenshots contain local corpus text and remain outside Git. No external links/copy/download buttons clicked during checks.",
+  "source_workers_modified": false,
+  "status": "integrated_and_locally_verified",
+  "unittest_log_sha256": "5078aca59cfb38cb08d0469c94a046782a04d0a33896d68375f9adfafaf21e21"
+}

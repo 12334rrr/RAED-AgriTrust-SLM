@@ -158,6 +158,9 @@ class DashboardTests(unittest.TestCase):
             with urlopen(base + "/api/info") as response:
                 self.assertEqual(json.load(response)["app"], "raed-data-dashboard")
                 self.assertIn("frame-ancestors 'none'", response.headers["Content-Security-Policy"])
+            with urlopen(base + '/acquisition') as response:
+                self.assertTrue(response.geturl().endswith('/#acquisition'))
+                self.assertIn('id="knowledgeHome"',response.read().decode())
             for path, headers, expected in (("/api/summary", {"Origin": "https://untrusted.example"}, 403), ("/api/summary", {"Host": "evil.example"}, 403), ("/../../CLAUDE.md", {}, 404)):
                 with self.assertRaises(HTTPError) as raised:
                     urlopen(Request(base + path, headers=headers))

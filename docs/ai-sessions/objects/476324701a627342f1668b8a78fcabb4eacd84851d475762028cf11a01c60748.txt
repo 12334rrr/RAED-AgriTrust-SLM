@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-28T00:58:25+00:00",
+  "checks": [
+    {
+      "http": 200,
+      "path": "/api/global-index",
+      "seconds": 0.008
+    },
+    {
+      "http": 200,
+      "path": "/api/global-records?after=10&limit=10",
+      "rows": 10,
+      "run_id": "global-consolidated-pmc11-followup-20261028-01-index",
+      "seconds": 0.887
+    },
+    {
+      "http": 200,
+      "path": "/api/acquisition",
+      "seconds": 0.089
+    },
+    {
+      "http": 200,
+      "path": "/api/raw-files",
+      "seconds": 3.695
+    }
+  ]
+}
