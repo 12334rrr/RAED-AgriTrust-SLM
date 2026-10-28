@@ -1,0 +1,125 @@
+{
+  "all_text_hashes_and_span_lengths_checked": true,
+  "at": "2026-10-28T04:40:43+00:00",
+  "chunk_context_field_absent_or_empty": {
+    "applicable_conditions": 801220,
+    "crop": 801220,
+    "growth_stage": 801220,
+    "language": 801220,
+    "region": 801220,
+    "validity": 801220
+  },
+  "consumption_sha256": "78408c00322a0816b26119868b1d4375672ff84756ede713976c06cc7506d89c",
+  "corpus_sha256": "8e3a2c1095936ec98f2cb4162f4dd46823abe232fc055e2e5498ccf44994e533",
+  "distributions": {
+    "chunker_version": {
+      "agris-abstract-sentence-boundaries-v1": 10,
+      "agris-approved-sentence-boundaries-v2": 349936,
+      "sentence-character-v2:0e44d0c6997b35460eac5c2adaf2e2574799bdd26002d0d420fe3915947dfeaf": 451274
+    },
+    "consolidation_source_run": {
+      "global-agris-access-boundary-20261028-index": 13199,
+      "global-agris-calibration-boundary-20261028-index": 10,
+      "global-agris-current-boundary-20261028-index": 39358,
+      "global-agris-full-boundary-20261028-index": 278660,
+      "global-legacy-boundary-20261028-index": 225951,
+      "global-pmc-20261024-01-licensed-v2-index": 17556,
+      "global-pmc-20261024-02-licensed-v2-index": 10598,
+      "global-pmc-20261024-03-licensed-v2-index": 357,
+      "global-pmc-broad-20261024-02-licensed-v2-index": 1836,
+      "global-pmc-broad-20261024-09-licensed-v2c-index": 15046,
+      "global-pmc-broad-20261024-10-licensed-v2-index": 16052,
+      "global-pmc-broad-20261024-11-licensed-v2-index": 14045,
+      "global-pmc-broad-20261024-12-body-v2-licensed-v2-index": 14928,
+      "global-pmc-continuation-20261027-02-licensed-v2-index": 13234,
+      "global-pmc-continuation-20261027-03-licensed-v2-index": 14161,
+      "global-pmc-continuation-20261027-04-licensed-v2-index": 15026,
+      "global-pmc-continuation-20261027-05-licensed-v2-index": 15352,
+      "global-pmc-continuation-20261027-06-licensed-v2-index": 15592,
+      "global-pmc-continuation-20261027-07-licensed-v2-index": 15851,
+      "global-pmc-continuation-20261027-08-licensed-v2-index": 3647,
+      "global-pmc-continuation-20261027-09-licensed-v2-index": 17812,
+      "global-pmc-continuation-20261027-10-licensed-v2-index": 11198,
+      "global-pmc-continuation-20261027-11-licensed-v2-index": 15520,
+      "global-pmc-south-priority-20261027-02-licensed-v2-index": 16120,
+      "global-wave01-20261024-index": 111
+    },
+    "content_completeness": {
+      "[absent]": 451274,
+      "approved_parent_fragment": 163643,
+      "complete_title_and_abstract": 186294,
+      "parent_fragment": 9
+    },
+    "evidence_level": {
+      "legacy_qa_or_document_uncalibrated": 225951,
+      "research_abstract_uncalibrated": 331227,
+      "research_fulltext_uncalibrated": 244042
+    },
+    "license": {
+      "CC-BY-2.0": 19678,
+      "CC-BY-2.5": 1733,
+      "CC-BY-3.0": 35057,
+      "CC-BY-4.0": 513679,
+      "CC0-1.0": 5122,
+      "[absent]": 225951
+    },
+    "split": {
+      "dev": 39703,
+      "test": 39869,
+      "train": 721648
+    }
+  },
+  "evidence_layers": {
+    "legacy_qa_or_document_uncalibrated": {
+      "chars": 41067840,
+      "chunks": 225951,
+      "human_review_true": 0
+    },
+    "research_abstract_uncalibrated": {
+      "chars": 397180006,
+      "chunks": 331227,
+      "human_review_true": 0
+    },
+    "research_fulltext_uncalibrated": {
+      "chars": 316433652,
+      "chunks": 244042,
+      "human_review_true": 0
+    }
+  },
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "independent_relevance_and_factual_quality": "not_measured",
+  "indexable_topic_qualified_count": "not_demonstrated",
+  "physical_engineering_chunks": 801220,
+  "record_version_source_hash_combinations": 494893,
+  "required_field_missing": {
+    "chunk_id": 0,
+    "doc_id": 0,
+    "doc_version": 0,
+    "quality_decision_ref": 0,
+    "record_id": 0,
+    "rights_decision_ref": 0,
+    "snapshot_id": 0,
+    "source_family": 0,
+    "source_hash": 0,
+    "source_id": 0,
+    "split": 0,
+    "split_group_id": 0,
+    "text_sha256": 0,
+    "upstream_locator": 0
+  },
+  "run_id": "global-consolidated-full-boundary-20261028-01-index",
+  "schema_version": "active-corpus-field-inventory-v1",
+  "scope": "All actual active corpus rows inventoried. Missing contextual fields are physical chunk-level omissions; parent sources may contain metadata but no field is inferred here. Characters include overlap and are not unique knowledge. Mechanical provenance/rights references and human_review flags do not certify their substance or formal acceptance.",
+  "script_sha256": "797bd3ca95b39ad24472e3aaadabd757612c30718d8b3685c39e266f370c90a8",
+  "semantic_duplicate_recall": "not_measured",
+  "source_characters_with_overlap": 754681498,
+  "unicode_character_length_histogram": {
+    "100_to_499": 77970,
+    "2000_or_more": 216,
+    "500_to_1999": 577946,
+    "under_100": 145088
+  },
+  "unique_chunk_ids_checked": true
+}

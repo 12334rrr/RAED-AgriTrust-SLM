@@ -79,6 +79,8 @@ def status(root: Path):
              'fulltext_records','characters','verified_assets','expected_assets','observed_status',
              'normalization_completed','normalized_records','candidate_unique_chunks','live_lease','staged_corpus_bytes',
              'parsed_records','parsed_characters','parse_failed','parent_contexts','context_chunks',
+             'expected_unique_urls','unacquired_urls','parsed_abstract_records','parse_review_records','parse_failures',
+             'completed_batches','audit_records','lexical_relations','potential_cross_split_components','potential_cross_split_records',
              'output_id','supersedes','retained_vs_prior','newly_indexed_vs_prior','removed_vs_prior','by_license',
              'index_role','cohort_count','input_cohorts','exact_duplicate_rows','index_quarantined_unique_texts')},
              'name':spec['name'],'expected_objects':len(objects) if objects else None,

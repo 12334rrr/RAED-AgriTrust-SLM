@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-28T04:49:35+00:00",
+  "new_rows": [
+    {
+      "at": "2026-10-28T04:42:53+00:00",
+      "audit_records": 801220,
+      "expected_objects": null,
+      "failures": [],
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0,
+      "lexical_relations": 5096,
+      "name": "801220当前片段词面审计 · 潜在跨拆分关系未完成整改",
+      "object_states": {},
+      "potential_cross_split_components": 161,
+      "potential_cross_split_records": 748,
+      "scope": "Lexical relation audit only. Short records are counted separately; translation/semantic equivalence and factual correctness are unmeasured. Existing indices, source rights and frozen splits are unchanged. Number/condition differences are not treated as equal facts. Cluster sidecar proposes conservative cross-split review/remediation; it grants no purpose.",
+      "status": "lexical_audit_complete"
+    },
+    {
+      "at": "2026-10-28T04:47:50+00:00",
+      "completed_batches": 1,
+      "cost": 0,
+      "expected_objects": null,
+      "expected_unique_urls": 14192,
+      "failures": [],
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0,
+      "name": "ILRI全部14192已观察出版物详情 · 获取并解析[许可/质量隔离]",
+      "object_states": {},
+      "parse_failures": 0,
+      "parse_review_records": 12,
+      "parsed_abstract_records": 13,
+      "parsed_records": 25,
+      "requests": 24,
+      "run_id": "global-ilri-publication-details-20261028-01",
+      "status": "acquiring_and_parsing_publication_details",
+      "teacher_calls": 0,
+      "transferred_bytes": 2484481,
+      "unacquired_urls": 14167,
+      "verified_bytes": 2589866,
+      "verified_objects": 25
+    }
+  ],
+  "scope": "Actual localhost acquisition response; source data remains candidate/isolated, audit is not formal qualification.",
+  "status": "passed"
+}

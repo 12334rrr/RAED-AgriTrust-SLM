@@ -1,0 +1,88 @@
+{
+  "active_engineering_chunks": 801220,
+  "active_pointer": {
+    "audit_path": "docs/research/corpus-wiki-remediation-20261028-01/full-boundary-union-audit.json",
+    "audit_sha256": "777f5fa8693e24db173b097890472a269a6f4c74f1cba95dc7ea0a0f1e9fd343",
+    "consumption_path": "data/manifests/global-consolidated-full-boundary-20261028-01-index/consumption.json",
+    "consumption_sha256": "78408c00322a0816b26119868b1d4375672ff84756ede713976c06cc7506d89c",
+    "run_id": "global-consolidated-full-boundary-20261028-01-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "at": "2026-10-28T04:36:18+00:00",
+  "formal_R1": 0,
+  "processes": [
+    {
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "scripts/audit_global_near_duplicates.py",
+        "--config",
+        "configs/acquisition/global-expansion-20261024/global-lexical-full-boundary-20261028.json",
+        "--run-id",
+        "global-lexical-full-boundary-20261028-01",
+        "--max-hours",
+        "6"
+      ],
+      "log": "data/interim/global-quality-followup-20261028-01/_lexical.log",
+      "name": "lexical",
+      "pid": 17861
+    },
+    {
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "data/interim/global-index-20261026-01/_audit_article_release.py",
+        "--run",
+        "global-pmc-continuation-20261027-12-licensed-v2-index",
+        "--output",
+        "docs/research/global-quality-followup-20261028-01/pmc12-reference-audit.json"
+      ],
+      "log": "data/interim/global-quality-followup-20261028-01/_pmc12.log",
+      "name": "pmc12",
+      "pid": 17862
+    },
+    {
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "data/interim/global-index-20261026-01/_audit_article_release.py",
+        "--run",
+        "global-pmc-continuation-20261027-13-licensed-v2-index",
+        "--output",
+        "docs/research/global-quality-followup-20261028-01/pmc13-reference-audit.json"
+      ],
+      "log": "data/interim/global-quality-followup-20261028-01/_pmc13.log",
+      "name": "pmc13",
+      "pid": 17863
+    },
+    {
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "data/interim/global-index-20261026-01/_audit_article_release.py",
+        "--run",
+        "global-pmc-continuation-20261027-14-licensed-v2-index",
+        "--output",
+        "docs/research/global-quality-followup-20261028-01/pmc14-reference-audit.json"
+      ],
+      "log": "data/interim/global-quality-followup-20261028-01/_pmc14.log",
+      "name": "pmc14",
+      "pid": 17864
+    },
+    {
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "data/interim/global-index-20261026-01/_audit_article_release.py",
+        "--run",
+        "global-pmc-continuation-20261027-15-licensed-v2-index",
+        "--output",
+        "docs/research/global-quality-followup-20261028-01/pmc15-reference-audit.json"
+      ],
+      "log": "data/interim/global-quality-followup-20261028-01/_pmc15.log",
+      "name": "pmc15",
+      "pid": 17865
+    }
+  ],
+  "source_audit_script_sha256": "b427e7e1db5b14391e61c18e3dad2d123bd13e147e5f209e093e6e9188d9621f"
+}

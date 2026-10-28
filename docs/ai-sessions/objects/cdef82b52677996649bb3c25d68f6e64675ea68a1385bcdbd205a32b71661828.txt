@@ -1,0 +1,75 @@
+"""Independently reconstruct observed ILRI publication links from archived HTML."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, parse_qs
+import json, sqlite3
+from raed_agritrust.data_pipeline.contract import file_hash, digest
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+
+root=Path.cwd();work=root/'data/interim/global-quality-followup-20261028-01'
+mp=root/'data/manifests/global-ilri-publications-archive-20261028-01/consumption.json'
+msha=file_hash(mp);m=json.loads(mp.read_text());metadata=root/m['metadata_path']
+assert file_hash(metadata)==m['metadata_sha256'] and m['next_page_url'] is None
+assert m['status']=='declared_archive_next_link_walk_complete'
+
+class Anchors(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.items=[];self.current=None;self.hidden=0
+    def handle_starttag(self,tag,attrs):
+        if tag in {'script','style','noscript'}:self.hidden+=1
+        if tag=='a':
+            self.current={'attrs':dict(attrs),'text':[]};self.items.append(self.current)
+    def handle_endtag(self,tag):
+        if tag=='a':self.current=None
+        if tag in {'script','style','noscript'} and self.hidden:self.hidden-=1
+    def handle_data(self,value):
+        if self.current is not None and not self.hidden:self.current['text'].append(value)
+
+db=sqlite3.connect(work/'_ilri-reference.sqlite')
+db.executescript('CREATE TABLE first(url TEXT PRIMARY KEY,title TEXT,path TEXT,sha TEXT,anchor INTEGER); CREATE TABLE occurrences(url TEXT,path TEXT,sha TEXT,anchor INTEGER);')
+bindings=[];expected='https://www.ilri.org/knowledge/publications/archive';total_anchors=0
+for ordinal,ref in enumerate(m['pages']):
+    assert ref['url']==expected
+    raw=root/ref['path'];plan=root/ref['plan_path']
+    assert file_hash(raw)==ref['sha256'] and file_hash(plan)==ref['plan_sha256']
+    p=json.loads(plan.read_text());spec,=p['objects']
+    assert spec['url']==ref['url'] and spec['path']==ref['path']
+    state=json.loads((root/'data/interim'/p['run_id']/'_status.json').read_text())
+    obj,=state['objects']
+    assert state['plan_sha256']==digest(p) and state['status']=='snapshot_complete'
+    assert obj['state']=='downloaded_verified' and obj['sha256']==ref['sha256'] and obj['bytes']==raw.stat().st_size
+    parser=Anchors();parser.feed(raw.read_text());parser.close();next_urls=set()
+    total_anchors+=len(parser.items)
+    for index,anchor in enumerate(parser.items):
+        attrs=anchor['attrs'];url=urljoin(ref['url'],attrs.get('href',''));u=urlsplit(url)
+        if u.scheme!='https' or u.netloc!='www.ilri.org' or u.fragment or u.username or u.password:continue
+        if 'next' in attrs.get('rel','').split():
+            assert u.path=='/knowledge/publications/archive' and parse_qs(u.query)=={'page':[str(ordinal+1)]}
+            next_urls.add(url)
+        if u.path.startswith('/knowledge/publications/') and not u.path.startswith('/knowledge/publications/archive') and not u.query:
+            title=' '.join(''.join(anchor['text']).split())
+            db.execute('INSERT OR IGNORE INTO first VALUES(?,?,?,?,?)',(url,title,ref['path'],ref['sha256'],index))
+            db.execute('INSERT INTO occurrences VALUES(?,?,?,?)',(url,ref['path'],ref['sha256'],index))
+    assert len(next_urls)<=1
+    expected=next(iter(next_urls),None)
+    if ordinal<len(m['pages'])-1:assert expected is not None
+    bindings.append((raw,ref['sha256']));bindings.append((plan,ref['plan_sha256']))
+    if ordinal%250==0:db.commit();print('ILRI raw pages checked',ordinal+1,flush=True)
+assert expected is None
+db.commit();seen=set()
+for row in map(json.loads,metadata.open()):
+    url=row['canonical_url'];assert url not in seen;seen.add(url)
+    original=db.execute('SELECT title,path,sha,anchor FROM first WHERE url=?',(url,)).fetchone()
+    assert original==(row['title'],row['source_path'],row['source_sha256'],row['html_anchor_index_zero_based'])
+    assert row['role']=='publication_discovery_link_only'
+    assert row['rights']=={p:'yes' if p=='download' else 'unknown' for p in ('download','index','train','distill','redistribute','external_teacher')}
+unique=db.execute('SELECT COUNT(*)FROM first').fetchone()[0];occurrences=db.execute('SELECT COUNT(*)FROM occurrences').fetchone()[0]
+assert len(seen)==unique==m['unique_publication_urls'] and occurrences==m['publication_link_occurrences'] and len(m['pages'])==m['completed_pages']
+for path,sha in bindings+[(mp,msha),(metadata,m['metadata_sha256'])]:assert file_hash(path)==sha
+result=dict(schema_version='ilri-archive-independent-reference-audit-v1',at=now(),status='passed',
+    manifest_path=str(mp.relative_to(root)),manifest_sha256=msha,metadata_path=m['metadata_path'],metadata_sha256=m['metadata_sha256'],
+    raw_pages_checked=len(m['pages']),unique_publication_urls=unique,publication_link_occurrences=occurrences,
+    all_html_anchors_observed=total_anchors,all_metadata_fields_compared=True,exact_next_chain_checked=True,
+    raw_and_plan_hashes_checked=len(bindings),script_sha256=file_hash(Path(__file__)),formal_R1=0,
+    scope='Independent reconstruction of observed archive links and exact chain only. Total anchors include navigation; only publication-path matches count as publication occurrences. No publication bodies, per-document rights, global coverage, factual acceptance or new index/training permission proved.')
+out=root/'docs/research/global-quality-followup-20261028-01/ilri-archive-reference-audit.json';assert not out.exists();atomic_json(out,result);db.close();print(json.dumps(result,indent=2))

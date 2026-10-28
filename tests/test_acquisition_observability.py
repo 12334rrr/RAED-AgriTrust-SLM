@@ -9,6 +9,29 @@ from raed_agritrust.data_pipeline.contract import file_hash
 
 
 class AcquisitionObservabilityTests(unittest.TestCase):
+    def test_candidate_detail_counts_do_not_become_knowledge_counts(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp).resolve();write=self.setup_run(root,'acquiring_and_parsing_publication_details')
+            write('data/interim/fixture-run/_status.json',dict(status='acquiring_and_parsing_publication_details',
+                expected_unique_urls=14192,verified_objects=25,parsed_records=25,parsed_abstract_records=22,
+                unacquired_urls=14167,parse_review_records=3,parse_failures=0,formal_R1=0))
+            row=status(root)['runs'][0]
+            self.assertEqual(row['parsed_abstract_records'],22)
+            self.assertEqual(row['expected_unique_urls'],14192)
+            self.assertEqual(row['formal_R1'],0)
+            self.assertNotIn('index_eligible_chunks',row)
+
+    def test_audit_relations_are_not_treated_as_deleted_or_qualified_rows(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp).resolve();write=self.setup_run(root,'lexical_audit_complete')
+            write('data/interim/fixture-run/_status.json',dict(status='lexical_audit_complete',
+                audit_records=801220,lexical_relations=5096,potential_cross_split_components=161,
+                potential_cross_split_records=748,formal_R1=0))
+            row=status(root)['runs'][0]
+            self.assertEqual(row['potential_cross_split_records'],748)
+            self.assertEqual(row['audit_records'],801220)
+            self.assertNotIn('index_eligible_chunks',row)
+
     def setup_run(self,root,phase):
         def write(path,data):
             p=root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(data))

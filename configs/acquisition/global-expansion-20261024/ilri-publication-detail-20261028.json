@@ -1,0 +1,54 @@
+{
+  "allowed_hosts": [
+    "www.ilri.org"
+  ],
+  "discovery_metadata": {
+    "path": "data/quarantine/ilri/global-ilri-publications-archive-20261028-01/publication_links.jsonl",
+    "row_sha256": "3766daadda9e30307d2ce5127acf4c902ff55ce44e69914615c146de2a4753d6",
+    "sha256": "525778b791f5c07e5e5abef427951e456ff6b91fbe5e6c4197f048e719616d63"
+  },
+  "expanded_max_bytes": 2097152,
+  "max_attempts": 2,
+  "max_requests": 2,
+  "max_transfer_bytes": 8388608,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "dataset": "ILRI出版物详情[隔离:逐篇许可与正文待审]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "html",
+      "max_bytes": 2097152,
+      "object_id": "publication-detail",
+      "path": "data/raw/external/ilri/global-ilri-publication-detail-20261028-01/detail.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "ilri-public-entry",
+      "url": "https://www.ilri.org/knowledge/publications/1-10-100-unifying-goals-mobilize-global-action-antimicrobial-resistance"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "robots_evidence": {
+    "path": "data/raw/external/ilri/global-ilri-entry-evidence-20261028-01/robots.text",
+    "sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d"
+  },
+  "run_id": "global-ilri-publication-detail-20261028-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.ilri.org/rights-and-permissions",
+      "review_method": "official_public_licence_page_observed_no_body_grant",
+      "source_id": "ilri-public-entry",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35
+}

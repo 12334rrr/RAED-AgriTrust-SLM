@@ -1,0 +1,86 @@
+"""Freeze current terminal evidence and live-process observations for handoff."""
+from pathlib import Path
+from collections import Counter
+from html.parser import HTMLParser
+import json, subprocess, shutil, hashlib
+from raed_agritrust.data_pipeline.contract import file_hash,digest,text_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+
+root=Path.cwd();work=root/'data/interim/global-quality-followup-20261028-01';report=root/'docs/research/global-quality-followup-20261028-01'
+registry=root/'data/manifests/dashboard-raw-extensions.json';raw=registry.read_bytes();data=json.loads(raw)
+old=json.loads(subprocess.run(['git','show','HEAD:data/manifests/dashboard-raw-extensions.json'],check=True,capture_output=True).stdout)
+assert data['files'][:len(old['files'])]==old['files']
+missing=[];drift=[]
+for item in data['files']:
+    p=root/item['path']
+    if not p.is_file():missing.append(item['path']);continue
+    st=p.stat()
+    if (st.st_size,st.st_mtime_ns)!=(item['bytes'],item['mtime_ns']):drift.append(item['path'])
+assert not missing and not drift
+raw_report=dict(at=now(),schema_version='raw-registration-stat-audit-v1',snapshot_sha256=hashlib.sha256(raw).hexdigest(),
+    registered_files=len(data['files']),head_prefix_files=len(old['files']),head_prefix_preserved=True,
+    all_registered_file_bytes_and_mtime_checked=True,missing_paths=missing,drift_paths=drift,
+    scope='One atomically read registry snapshot; all sizes/mtime checked. This does not rehash every raw asset or certify parsing/rights. Background queues may append later.')
+atomic_json(report/'raw-registration-audit.json',raw_report)
+
+class Plain(HTMLParser):
+    def __init__(self):super().__init__(convert_charrefs=True);self.values=[];self.hidden=0
+    def handle_starttag(self,t,a):
+        if t in ('script','style','noscript'):self.hidden+=1
+        if not self.hidden and t in ('p','div','li','tr','br','h1','h2','h3','h4','td','th'):self.values.append('\n')
+    def handle_endtag(self,t):
+        if t in ('script','style','noscript')and self.hidden:self.hidden-=1
+        if not self.hidden and t in ('p','div','li','tr','h1','h2','h3','h4','td','th'):self.values.append('\n')
+    def handle_data(self,t):
+        if not self.hidden:self.values.append(t)
+
+ilri_run='global-ilri-publication-details-20261028-01'
+completed=sorted((root/'data/manifests').glob(ilri_run+'-b*/consumption.json'))
+records=fields=abstracts=review=failed=0;batches=[]
+for mp in completed:
+    m=json.loads(mp.read_text());p=root/m['records_path'];assert file_hash(p)==m['records_sha256'];count=0
+    for row in map(json.loads,p.open()):
+        original=root/row['source_path'];assert file_hash(original)==row['source_sha256']
+        assert row['rights']=={p:'yes'if p=='download'else'unknown'for p in ('download','index','train','distill','redistribute','external_teacher')}
+        assert row['formal_R1']==0
+        source=original.read_bytes().decode('utf-8');count+=1;records+=1
+        if row['parse_status']=='parse_failed':failed+=1;continue
+        assert row['record_id']==digest(['ilri-publication-fields-v1',row['canonical_url'],row['source_sha256']])
+        abstracts+=int(bool(row['abstract']));review+=int(row['parse_status']=='fields_need_review')
+        for f in row['fields']:
+            span=f['source_span'];assert 0<=span['start']<span['end']<=len(source)
+            assert source[span['start']:span['end']]==f['html'] and text_hash(f['html'])==span['sha256']
+            parser=Plain();parser.feed(f['html']);parser.close();text='\n'.join(' '.join(line.split())for line in ''.join(parser.values).splitlines()if line.strip())
+            assert text==f['text'];fields+=1
+    assert count==m['verified_objects'];batches.append(dict(path=str(mp.relative_to(root)),sha256=file_hash(mp),records=count))
+assert completed
+ilri_report=dict(at=now(),schema_version='ilri-detail-fields-reference-audit-v1',status='passed',batches=batches,
+    verified_source_records=records,all_field_spans_hashes_and_texts_checked=fields,records_with_abstract=abstracts,
+    fields_need_review_records=review,parse_failed_records=failed,formal_R1=0,
+    scope='Every record in these completed immutable batches only; ongoing later batches are excluded. Exact UTF-8 raw source, selected field ranges, projected text, stable IDs and unknown purposes checked. No linked publication full text or factual/per-publication rights acceptance.')
+atomic_json(report/'ilri-detail-prefix-reference-audit.json',ilri_report)
+leaves=[]
+for wave in range(12,16):
+    p=report/f'pmc{wave:02d}-reference-audit.json';a=json.loads(p.read_text());mp=root/'data/manifests'/a['run_id']/'consumption.json';m=json.loads(mp.read_text())
+    assert a['manifest_sha256']==file_hash(mp) and a['all_chunk_spans_checked']==m['index_eligible_chunks'] and a['actual_index_ids_equal_corpus']
+    leaves.append(dict(run_id=a['run_id'],chunks=a['all_chunk_spans_checked'],raw_articles=a['accepted_raw_articles_checked'],reference_audit_sha256=file_hash(p),consumption_sha256=file_hash(mp)))
+observed=[]
+for pid in (96193,96194,31848,39929):
+    proc=subprocess.run(['ps','-p',str(pid),'-o','pid=,ppid=,etime=,command='],capture_output=True,text=True)
+    observed.append(dict(pid=pid,observed_live=proc.returncode==0,ps=proc.stdout.strip()))
+assert all(p['observed_live']for p in observed)
+states={name:json.loads((root/'data/interim'/name/'_status.json').read_text())for name in ('global-pmc-continuation-supervisor-20261028-01','global-licensed-pmc-public-followup-20261028-01',ilri_run)}
+# Source states contain no copied raw article content; retain bounded aggregate observations.
+states={name:{k:v for k,v in state.items()if k not in ('objects','completed','command')}for name,state in states.items()}
+active=json.loads((root/'data/manifests/active-consolidated-index.json').read_text());m=json.loads((root/active['consumption_path']).read_text())
+snapshot=dict(schema_version='global-quality-followup-checkpoint-v1',at=now(),baseline_head=subprocess.run(['git','rev-parse','HEAD'],check=True,capture_output=True,text=True).stdout.strip(),
+    previous_goal_turn_classification='progress',goal_status='active',active_pointer=active,active_engineering_chunks=m['index_eligible_chunks'],
+    independent_new_leaf_audits=leaves,new_leaf_chunk_sum_not_global_unique=sum(x['chunks']for x in leaves),
+    new_leaf_raw_article_sum=sum(x['raw_articles']for x in leaves),live_processes=observed,observed_aggregate_states=states,
+    disk_free_bytes=shutil.disk_usage(root).free,reserve_bytes=100*1024**3,formal_R1=0,formal_R3=0,formal_R4=0,
+    source_jobs_not_restarted=True,teacher_calls=0,new_dependencies=0,
+    screenshot=dict(path=str((work/'_acquisition-quality.png').relative_to(root)),sha256=file_hash(work/'_acquisition-quality.png')),
+    tests=dict(total=634,passed=True,log_path=str((work/'_tests-final.log').relative_to(root)),sha256=file_hash(work/'_tests-final.log')),
+    scope='Audits and new bounded acquisition are progress, not million-qualified or whole-project completion. 748 near-related cross-split members are pending; new leaves are not summed into the active corpus. No new permissions, paid API, teacher, GPU or public upload.')
+atomic_json(report/'checkpoint.json',snapshot)
+print(json.dumps({'active_engineering_chunks':m['index_eligible_chunks'],'new_leaf_chunks_not_global_unique':snapshot['new_leaf_chunk_sum_not_global_unique'],'new_leaf_raw_articles':snapshot['new_leaf_raw_article_sum'],'ilri_prefix':{k:ilri_report[k]for k in ('verified_source_records','records_with_abstract','fields_need_review_records','all_field_spans_hashes_and_texts_checked')},'raw_registry_files':raw_report['registered_files'],'disk_free_bytes':snapshot['disk_free_bytes']},indent=2))

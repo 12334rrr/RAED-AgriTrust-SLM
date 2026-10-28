@@ -977,7 +977,9 @@ async function renderAcquisition() {
     const runs = [...data.runs].sort((a, b) => Number(active(b)) - Number(active(a)) || String(b.at || '').localeCompare(String(a.at || '')));
     box.append(table(['任务 / 来源', '记录状态', '实际数量与范围', '更新时间（北京时间）', '失败说明'], runs, (tr, run) => {
       let amount = run.index_eligible_chunks != null ? `${num(run.index_eligible_chunks)} 工程片段` : run.verified_objects != null ? `${num(run.verified_objects)} 校验原件` : run.metadata_items != null ? `${num(run.metadata_items)} 元数据项` : '见任务记录';
-      if (run.parsed_records != null) amount = `${num(run.parsed_records)} 篇已解析候选 · ${num(run.parsed_characters)} 正文字符 · 不计合格知识`;
+      if (run.parsed_records != null) amount = `${num(run.parsed_records)} 篇已解析候选${run.parsed_characters != null ? ` · ${num(run.parsed_characters)} 正文字符` : ''} · 不计合格知识`;
+      if (run.expected_unique_urls != null) amount = `${num(run.verified_objects)} / ${num(run.expected_unique_urls)} 个详情原件 · ${num(run.parsed_records)} 已解析 · ${num(run.parsed_abstract_records)} 有摘要 · 候选隔离`;
+      if (run.audit_records != null) amount = `${num(run.audit_records)} 已审计工程片段 · ${num(run.lexical_relations)} 词面关系 · ${num(run.potential_cross_split_components)} 个潜在跨拆分簇 / ${num(run.potential_cross_split_records)} 条待处理`;
       if (run.parent_contexts != null) amount = `${num(run.parent_contexts)} 份上下文，关联 ${num(run.context_chunks)} 个实际片段 · 不重复计数`;
       if (run.active_release === false) amount += ' · 已被替换的历史发布';
       if (run.index_role === 'consolidated_view') amount += ' · 统一视图，不累加';

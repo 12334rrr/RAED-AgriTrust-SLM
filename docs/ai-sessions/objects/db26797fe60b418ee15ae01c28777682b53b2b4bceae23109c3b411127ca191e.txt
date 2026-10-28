@@ -1,0 +1,45 @@
+"""Start new frozen audits without changing live source jobs or active indices."""
+from pathlib import Path
+import json, os, subprocess, sys
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+
+root = Path.cwd()
+work = root/'data/interim/global-quality-followup-20261028-01'
+report = root/'docs/research/global-quality-followup-20261028-01'
+pointer = json.loads((root/'data/manifests/active-consolidated-index.json').read_text())
+manifest = root/pointer['consumption_path']
+assert file_hash(manifest) == pointer['consumption_sha256']
+consumption = json.loads(manifest.read_text())
+cfg = json.loads((root/'configs/acquisition/global-expansion-20261024/global-lexical-near-20261028.json').read_text())
+cfg.update(consumption_path=pointer['consumption_path'], consumption_sha256=file_hash(manifest),
+           corpus_path='data/processed/acquisition-release/'+pointer['run_id']+'/knowledge_corpus.jsonl',
+           corpus_sha256=consumption['corpus_sha256'])
+config = root/'configs/acquisition/global-expansion-20261024/global-lexical-full-boundary-20261028.json'
+assert not config.exists()
+atomic_json(config, cfg)
+commands = [('lexical', [sys.executable, '-u', 'scripts/audit_global_near_duplicates.py',
+             '--config', str(config.relative_to(root)), '--run-id',
+             'global-lexical-full-boundary-20261028-01', '--max-hours', '6'])]
+for wave in range(12, 16):
+    run = f'global-pmc-continuation-20261027-{wave:02d}-licensed-v2-index'
+    mp = root/'data/manifests'/run/'consumption.json'
+    m = json.loads(mp.read_text())
+    assert m['indexed_id_coverage'] == 1.0 and m['output_id'] == run
+    out = report/f'pmc{wave:02d}-reference-audit.json'
+    assert not out.exists()
+    commands.append((f'pmc{wave:02d}', [sys.executable, '-u',
+        'data/interim/global-index-20261026-01/_audit_article_release.py',
+        '--run', run, '--output', str(out.relative_to(root))]))
+receipts = []
+for name, command in commands:
+    log = work/('_'+name+'.log')
+    with log.open('xb') as handle:
+        child = subprocess.Popen(command, cwd=root, env={**os.environ, 'PYTHONPATH':'src'},
+                                 stdout=handle, stderr=subprocess.STDOUT, start_new_session=True)
+    receipts.append(dict(name=name, pid=child.pid, command=command, log=str(log.relative_to(root))))
+atomic_json(work/'_launches.json', dict(at=now(), active_pointer=pointer,
+            active_engineering_chunks=consumption['index_eligible_chunks'],
+            source_audit_script_sha256=file_hash(root/'data/interim/global-index-20261026-01/_audit_article_release.py'),
+            processes=receipts, formal_R1=0))
+print(json.dumps(receipts, indent=2))

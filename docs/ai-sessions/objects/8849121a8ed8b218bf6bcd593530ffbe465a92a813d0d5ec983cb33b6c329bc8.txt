@@ -1,0 +1,29 @@
+{
+  "all_field_spans_hashes_and_texts_checked": 492,
+  "at": "2026-10-28T04:52:16+00:00",
+  "batches": [
+    {
+      "path": "data/manifests/global-ilri-publication-details-20261028-01-b0000/consumption.json",
+      "records": 25,
+      "sha256": "66138f6500477d8d21d84783947e3dd96d93de0b1ad3f151ed5e02826a0b8441"
+    },
+    {
+      "path": "data/manifests/global-ilri-publication-details-20261028-01-b0001/consumption.json",
+      "records": 25,
+      "sha256": "93425bed9aa0af802d97f87552ae13d64b46b0d0feb22851bab6c87476ed80c2"
+    },
+    {
+      "path": "data/manifests/global-ilri-publication-details-20261028-01-b0002/consumption.json",
+      "records": 25,
+      "sha256": "0a44801355c8354407105f127b43a6ff10351ebb2b98d6e68510f1421121ad61"
+    }
+  ],
+  "fields_need_review_records": 31,
+  "formal_R1": 0,
+  "parse_failed_records": 0,
+  "records_with_abstract": 44,
+  "schema_version": "ilri-detail-fields-reference-audit-v1",
+  "scope": "Every record in these completed immutable batches only; ongoing later batches are excluded. Exact UTF-8 raw source, selected field ranges, projected text, stable IDs and unknown purposes checked. No linked publication full text or factual/per-publication rights acceptance.",
+  "status": "passed",
+  "verified_source_records": 75
+}

@@ -1,0 +1,46 @@
+"""Full active-corpus field and evidence-layer inventory, without qualification."""
+from pathlib import Path
+from collections import Counter, defaultdict
+import json, sqlite3
+from raed_agritrust.data_pipeline.contract import file_hash, text_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+
+root=Path.cwd();work=root/'data/interim/global-quality-followup-20261028-01'
+pointer_path=root/'data/manifests/active-consolidated-index.json';pointer=json.loads(pointer_path.read_text())
+mp=root/pointer['consumption_path'];assert file_hash(mp)==pointer['consumption_sha256']
+m=json.loads(mp.read_text());cp=root/'data/processed/acquisition-release'/pointer['run_id']/'knowledge_corpus.jsonl'
+assert file_hash(cp)==m['corpus_sha256']
+required=('chunk_id','doc_id','record_id','source_id','source_family','source_hash','doc_version','snapshot_id',
+          'text_sha256','rights_decision_ref','quality_decision_ref','split','split_group_id','upstream_locator')
+contextual=('language','crop','region','growth_stage','validity','applicable_conditions')
+missing=Counter();distribution=defaultdict(Counter);layers=defaultdict(Counter);hist=Counter();rows=0;chars=0
+db=sqlite3.connect(work/'_corpus-fields.sqlite')
+db.executescript('CREATE TABLE ids(cid TEXT PRIMARY KEY); CREATE TABLE parents(k TEXT PRIMARY KEY);')
+for row in map(json.loads,cp.open()):
+    assert row['text_sha256']==text_hash(row['text']) and len(row['text'])==row['char_end']-row['char_start']
+    db.execute('INSERT INTO ids VALUES(?)',(row['chunk_id'],))
+    db.execute('INSERT OR IGNORE INTO parents VALUES(?)',(json.dumps([row.get(k)for k in ('record_id','doc_version','source_hash')]),))
+    rows+=1;chars+=len(row['text']);n=len(row['text'])
+    hist['under_100' if n<100 else '100_to_499' if n<500 else '500_to_1999' if n<2000 else '2000_or_more']+=1
+    for field in required+contextual:
+        if row.get(field) in (None,'',[],{}):missing[field]+=1
+    for field in ('consolidation_source_run','evidence_level','license','chunker_version','split','content_completeness'):
+        value=row.get(field);distribution[field][str(value)if value is not None else '[absent]']+=1
+    layer=row.get('evidence_level','[absent]');layers[layer]['chunks']+=1;layers[layer]['chars']+=n
+    layers[layer]['human_review_true']+=int(row.get('human_review_performed')is True)
+    if rows%100000==0:db.commit();print('corpus fields checked',rows,flush=True)
+assert rows==m['index_eligible_chunks'] and file_hash(cp)==m['corpus_sha256'] and file_hash(mp)==pointer['consumption_sha256']
+assert json.loads(pointer_path.read_text())==pointer
+parents=db.execute('SELECT count(*)FROM parents').fetchone()[0];db.commit();db.close()
+result=dict(schema_version='active-corpus-field-inventory-v1',at=now(),run_id=pointer['run_id'],
+    consumption_sha256=pointer['consumption_sha256'],corpus_sha256=m['corpus_sha256'],
+    physical_engineering_chunks=rows,record_version_source_hash_combinations=parents,source_characters_with_overlap=chars,
+    required_field_missing={f:missing[f]for f in required},chunk_context_field_absent_or_empty={f:missing[f]for f in contextual},
+    distributions={f:dict(c)for f,c in distribution.items()},evidence_layers={f:dict(c)for f,c in layers.items()},
+    unicode_character_length_histogram=dict(hist),all_text_hashes_and_span_lengths_checked=True,unique_chunk_ids_checked=True,
+    indexable_topic_qualified_count='not_demonstrated',formal_R1=0,formal_R3=0,formal_R4=0,
+    independent_relevance_and_factual_quality='not_measured',semantic_duplicate_recall='not_measured',
+    script_sha256=file_hash(Path(__file__)),
+    scope='All actual active corpus rows inventoried. Missing contextual fields are physical chunk-level omissions; parent sources may contain metadata but no field is inferred here. Characters include overlap and are not unique knowledge. Mechanical provenance/rights references and human_review flags do not certify their substance or formal acceptance.')
+out=root/'docs/research/global-quality-followup-20261028-01/active-corpus-inventory.json';assert not out.exists();atomic_json(out,result)
+print(json.dumps({k:result[k]for k in ('physical_engineering_chunks','record_version_source_hash_combinations','required_field_missing','chunk_context_field_absent_or_empty','evidence_layers')},indent=2))

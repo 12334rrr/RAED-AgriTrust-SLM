@@ -1,0 +1,366 @@
+{
+  "runs": [
+    {
+      "name": "中英文维基 current 2026-10-01 · 22分片",
+      "status_ref": "data/interim/global-wikimedia-20261024-01/_status.json"
+    },
+    {
+      "name": "AGRIS 缺失原件恢复 · 1154对象",
+      "status_ref": "data/interim/global-agris-20261024-01/_status.json"
+    },
+    {
+      "name": "PMC 首窗逐篇元数据 · 非全文",
+      "status_ref": "data/interim/global-pmc-20261024-01-metadata/_status.json"
+    },
+    {
+      "name": "PMC 首窗研究全文",
+      "status_ref": "data/interim/global-pmc-20261024-01-fulltext/_status.json"
+    },
+    {
+      "name": "PMC 真实格式校准全文 · 6篇",
+      "status_ref": "data/interim/global-pmc-calibration-20261024-01/_status.json"
+    },
+    {
+      "name": "首波逐篇许可索引 · v2自动审核",
+      "status_ref": "data/manifests/global-wave01-20261024-index/consumption.json"
+    },
+    {
+      "name": "PMC 第2窗研究全文",
+      "status_ref": "data/interim/global-pmc-20261024-02-fulltext/_status.json"
+    },
+    {
+      "name": "PMC 631篇逐篇许可索引 · v2自动审核",
+      "status_ref": "data/manifests/global-pmc-20261024-01-index/consumption.json"
+    },
+    {
+      "name": "FAOSTAT 全部69数据集批量下载",
+      "status_ref": "data/interim/global-faostat-20261024-01/_status.json"
+    },
+    {
+      "name": "FAOSTAT 统计表消费 · 不计R1",
+      "status_ref": "data/manifests/global-faostat-normalized-20261024-01/consumption.json"
+    },
+    {
+      "name": "AGROVOC 完整CORE原件",
+      "status_ref": "data/interim/global-agrovoc-20261024-01/_status.json"
+    },
+    {
+      "name": "AGROVOC 词表查询 · 不计R1",
+      "status_ref": "data/manifests/global-agrovoc-normalized-20261024-01/consumption.json"
+    },
+    {
+      "name": "CGSpace 公开全目录 · 初始160775项",
+      "status_ref": "data/interim/global-cgspace-catalog-20261024-01/_status.json"
+    },
+    {
+      "name": "CGSpace 小麦CC BY 4.0全文窗口",
+      "status_ref": "data/interim/global-cgspace-wheat-20261024-01/_status.json"
+    },
+    {
+      "name": "PMC完整每日版本清单 · 非全文",
+      "status_ref": "data/interim/global-pmc-inventory-20261023-01/_status.json"
+    },
+    {
+      "name": "PMC扩展第一窗 · 库存最高版本元数据",
+      "status_ref": "data/interim/global-pmc-broad-20261024-02-metadata/_status.json"
+    },
+    {
+      "name": "CGSpace小麦全文消费 · 下游用途待审",
+      "status_ref": "data/manifests/global-cgspace-wheat-20261024-01/consumption.json"
+    },
+    {
+      "name": "CGSpace目录消费 · 元数据不计R1",
+      "status_ref": "data/manifests/global-cgspace-normalized-20261025-01/consumption.json"
+    },
+    {
+      "name": "CGSpace原始PDF页/片段定位 · 未放行咨询",
+      "status_ref": "data/manifests/global-cgspace-pdf-pages-20261025-02/consumption.json"
+    },
+    {
+      "name": "CGSpace推广/手册第一窗 · 100项元数据",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-001-items/_status.json"
+    },
+    {
+      "name": "CGSpace推广/手册第一窗 · 附件获取",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-001-assets/_status.json"
+    },
+    {
+      "name": "PMC第二波研究全文索引 · 自动审核",
+      "status_ref": "data/manifests/global-pmc-20261024-02-index/consumption.json"
+    },
+    {
+      "name": "AGRIS当前目录新版本 · 172分发+1目录",
+      "status_ref": "data/interim/global-agris-refresh-20261025-01/_status.json"
+    },
+    {
+      "name": "AGRIS已验证982文件全量规范化 · 候选资格分列",
+      "status_ref": "data/interim/global-agris-normalized-20261025-01/_status.json"
+    },
+    {
+      "name": "AGRIS整包校准摘要 · 14自动索引片段 · 非正式R1",
+      "status_ref": "data/manifests/global-agris-calibration-20261026-index/consumption.json"
+    },
+    {
+      "name": "AGRIS982包摘要自动发布 · 完成规范化后消费",
+      "status_ref": "data/interim/global-agris-full-metadata-20261026-index/_status.json"
+    },
+    {
+      "name": "AGRIS当前版本25项传输失败恢复 · 旧失败保留",
+      "status_ref": "data/interim/global-agris-transport-recovery-20261026-01/_status.json"
+    },
+    {
+      "name": "AGRIS172份当前版本完整规范化 · 等待前序冻结",
+      "status_ref": "data/interim/global-agris-current-normalized-20261026-01/_status.json"
+    },
+    {
+      "name": "AGRIS当前版本摘要发布 · 逐记录规则",
+      "status_ref": "data/interim/global-agris-current-metadata-20261026-index/_status.json"
+    },
+    {
+      "name": "CGSpace1036缺失分页传输恢复 · 原失败保留",
+      "status_ref": "data/interim/global-cgspace-catalog-recovery-20261026-01/_status.json"
+    },
+    {
+      "name": "维基继承13份原验证 · 恢复9份失败 · 非知识准入",
+      "status_ref": "data/interim/global-wikimedia-recovery-20261026-01/_status.json"
+    },
+    {
+      "name": "PMC逐许可版本串行发布 · 等待来源族恢复后执行",
+      "status_ref": "data/interim/global-pmc-license-series-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace第41窗 · 未请求附件恢复（排除401对象）",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-041-untried-recovery/_status.json"
+    },
+    {
+      "name": "CGSpace第41窗 · 中断前已验证PDF的部分批次解析（隔离）",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-041-partial-pdf-pages-v1/_status.json"
+    },
+    {
+      "name": "CGSpace第41窗 · 排除含受限附件作品后其余94个未请求附件",
+      "status_ref": "data/interim/global-cgspace-docs-20261025-041-public-remainder/_status.json"
+    },
+    {
+      "name": "CGSpace恢复附件PDF解析 · global-cgspace-041-recovery5-pdf-20261026-01（隔离）",
+      "status_ref": "data/interim/global-cgspace-041-recovery5-pdf-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace恢复附件PDF解析 · global-cgspace-041-remainder-pdf-20261026-01（隔离）",
+      "status_ref": "data/interim/global-cgspace-041-remainder-pdf-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace未分配作品接续 · documents",
+      "status_ref": "data/interim/global-cgspace-document-supervisor-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace未分配作品接续 · pdfs",
+      "status_ref": "data/interim/global-pdf-wave-supervisor-20261026-01/_status.json"
+    },
+    {
+      "name": "PMC新增第10波 · 使用最新全量AGRIS及旧库修正版重新审核",
+      "status_ref": "data/interim/global-pmc-license-series-wave10-20261026-01/_status.json"
+    },
+    {
+      "name": "CGSpace恢复附件TEXT/PDF统一隔离视图（新版）",
+      "status_ref": "data/manifests/global-cgspace-041-text-pdf-v2-20261026-01/consumption.json"
+    },
+    {
+      "name": "AGRIS元数据访问状态与许可分离 · 补充准入处理中",
+      "status_ref": "data/interim/global-agris-access-aware-20261026-index/_status.json"
+    },
+    {
+      "name": "CGSpace空白页解析修复 · 1份原PDF的新版本（隔离）",
+      "status_ref": "data/manifests/global-cgspace-041-pdf-blankpage-v2/consumption.json"
+    },
+    {
+      "name": "GOV.UK英国农业主题7,187项目 · 正文获取/隔离规范化",
+      "status_ref": "data/interim/global-govuk-food-farming-20261027-01/_status.json"
+    },
+    {
+      "name": "GOV.UK正文第1窗100页 · 原件用途待审",
+      "status_ref": "data/interim/global-govuk-food-farming-20261027-01-content-001/_status.json"
+    },
+    {
+      "name": "维基第2次恢复 · 21分片核验复用/最后1分片DNS恢复",
+      "status_ref": "data/interim/global-wikimedia-recovery-20261027-01/_status.json"
+    },
+    {
+      "name": "维基第2次恢复消费 · 全语种分片完成后规范化",
+      "status_ref": "data/interim/global-wiki-recovery-supervisor-20261027-01/_status.json"
+    },
+    {
+      "name": "CGSpace新增第1窗PDF · 95成功/1解析超时隔离",
+      "status_ref": "data/manifests/global-cgspace-docs-20261026-001-pdf-pages-v1/consumption.json"
+    },
+    {
+      "name": "CGSpace新增第2窗PDF · 98成功/0失败隔离",
+      "status_ref": "data/manifests/global-cgspace-docs-20261026-002-pdf-pages-v1/consumption.json"
+    },
+    {
+      "name": "CGSpace新增2窗TEXT/PDF关联 · 重复格式不算独立知识",
+      "status_ref": "data/manifests/global-cgspace-continuation-text-pdf-20261027-01/consumption.json"
+    },
+    {
+      "name": "716,940片段 · 全库词面近重复/冻结拆分关系审计",
+      "status_ref": "data/interim/global-lexical-near-20261027-01/_status.json"
+    },
+    {
+      "name": "PMC后续完成波次 · 逐篇许可消费",
+      "status_ref": "data/interim/global-licensed-pmc-followup-20261027-01/_status.json"
+    },
+    {
+      "name": "CGSpace第3窗PDF · 106解析成功/4失败隔离",
+      "status_ref": "data/manifests/global-cgspace-docs-20261026-003-pdf-pages-v1/consumption.json"
+    },
+    {
+      "name": "PMC第12波正文预检恢复 · 原失败保留",
+      "status_ref": "data/interim/global-near-duplicate-20261027-01/_pmc12-recovery-status.json"
+    },
+    {
+      "name": "PMC新公开分区获取 · 已请求ID排除",
+      "status_ref": "data/interim/global-pmc-continuation-supervisor-20261027-01/_status.json"
+    },
+    {
+      "name": "PMC新公开分区逐篇许可消费",
+      "status_ref": "data/interim/global-licensed-pmc-public-followup-20261027-01/_status.json"
+    },
+    {
+      "name": "当前777119工程索引 · 完整字段/来源族审计通过 · 非百万验收",
+      "status_ref": "data/manifests/global-consolidated-pmc-followup-20261027-01-index/consumption.json"
+    },
+    {
+      "name": "南疆四作物词面覆盖盘点 · 非适用性验收",
+      "status_ref": "data/manifests/global-core-coverage-20261027-04/consumption.json"
+    },
+    {
+      "name": "南疆定向825个新ID · 实际获取/规范化/逐篇许可续跑",
+      "status_ref": "data/interim/global-pmc-south-priority-20261027-02/_workflow-status.json"
+    },
+    {
+      "name": "南疆定向最高版本元数据 · 非知识正文",
+      "status_ref": "data/interim/global-pmc-south-priority-20261027-02-metadata/_status.json"
+    },
+    {
+      "name": "CGSpace第8窗已取得29PDF的1854页[隔离:下游许可未审]",
+      "status_ref": "data/manifests/global-cgspace-008-partial-pdf-20261027-01/consumption.json"
+    },
+    {
+      "name": "CGSpace第8窗32TEXT与29PDF关联[隔离:下游许可未审]",
+      "status_ref": "data/manifests/global-cgspace-008-partial-text-20261027-01/consumption.json"
+    },
+    {
+      "name": "CGSpace既有004—007窗476TEXT与PDF关联[隔离:下游许可未审]",
+      "status_ref": "data/manifests/global-cgspace-held-004-007-text-20261027-01/consumption.json"
+    },
+    {
+      "name": "CGSpace806份TEXT许可声明观察 · 不授予用途",
+      "status_ref": "data/manifests/global-cgspace-front-grants-20261027-02/consumption.json"
+    },
+    {
+      "name": "当前808265工程索引 · 18批次独立全量审核 · 非百万验收",
+      "status_ref": "data/manifests/global-consolidated-south-followup-20261027-01-index/consumption.json"
+    },
+    {
+      "name": "世界银行农业37/49序列 · 635196统计行（不计知识）",
+      "status_ref": "data/manifests/global-worldbank-agriculture-20261027-02/consumption.json"
+    },
+    {
+      "name": "Ag Data Commons公开目录标识[隔离:元数据/含删除标记/非数据附件]",
+      "status_ref": "data/interim/global-usda-agdata-visible-counts-20261027-01/_status.json"
+    },
+    {
+      "name": "Ag Data Commons公开OAI实际分页/退避状态",
+      "status_ref": "data/interim/global-usda-agdata-oai-records-20261027-02/_status.json"
+    },
+    {
+      "name": "南疆四作物词面盘点 · 18批次冻结索引 · 非适用性验证",
+      "status_ref": "data/manifests/global-core-coverage-20261027-05/consumption.json"
+    },
+    {
+      "name": "USDA目录续页v3 · 标识数非附件数/非知识",
+      "status_ref": "data/interim/global-usda-agdata-visible-counts-20261027-02/_status.json"
+    },
+    {
+      "name": "世界银行农业历史库 · 142版本×12指标分区[统计隔离]",
+      "status_ref": "data/interim/global-worldbank-agriculture-archive-20261027-01/_status.json"
+    },
+    {
+      "name": "世界银行202607完成快照 · 12指标/234768空值[非知识]",
+      "status_ref": "data/manifests/global-worldbank-archive-202607-snapshot-20261027-01/consumption.json"
+    },
+    {
+      "name": "USDA公开条目详情试取 · 首条403/其余未试/无附件",
+      "status_ref": "data/interim/global-usda-agdata-details-probe-20261027-01/_status.json"
+    },
+    {
+      "name": "世界银行农业文献目录[隔离:分页重复/完整覆盖未证]",
+      "status_ref": "data/interim/global-worldbank-agriculture-document-catalogue-20261027-01/_status.json"
+    },
+    {
+      "name": "英国农业全部导出原文核对 · 6936正文仍隔离",
+      "status_ref": "data/manifests/global-govuk-reference-audit-20261028-01/consumption.json"
+    },
+    {
+      "name": "世界银行33200108统计观测全量原文核对[非知识]",
+      "status_ref": "data/manifests/global-worldbank-full-reference-audit-20261028-01/consumption.json"
+    },
+    {
+      "name": "英国1296指导页许可及版次证据[候选隔离]",
+      "status_ref": "data/interim/global-uk-guidance-landing-evidence-20261028-01/_status.json"
+    },
+    {
+      "name": "世界银行100观察类型分区续取[类别语义未等同主类型/非知识]",
+      "status_ref": "data/interim/global-worldbank-wds-type-continuation-20261028-03/_status.json"
+    },
+    {
+      "name": "世界银行文献目录99k部分前缀[未证明完整覆盖]",
+      "status_ref": "data/manifests/global-worldbank-wds-prefix-20261028-01/consumption.json"
+    },
+    {
+      "name": "PMC剩余160239 ID续取[未完成/非合格计数]",
+      "status_ref": "data/interim/global-pmc-continuation-supervisor-20261028-01/_status.json"
+    },
+    {
+      "name": "PMC续波逐篇许可消费[等待真实完成波次]",
+      "status_ref": "data/interim/global-licensed-pmc-public-followup-20261028-01/_status.json"
+    },
+    {
+      "name": "世界银行201298唯一文献ID原文审核[目录隔离:非知识]",
+      "status_ref": "data/manifests/global-worldbank-wds-union-reference-20261028-01/consumption.json"
+    },
+    {
+      "name": "英国指导正文具体版次用途审核v2[阶段审核:尚未索引]",
+      "status_ref": "data/manifests/global-uk-guidance-purpose-review-20261028-02/consumption.json"
+    },
+    {
+      "name": "英国1662指导附件原件获取[隔离:逐文件许可/正文待审]",
+      "status_ref": "data/interim/global-uk-guidance-assets-20261028-01/_status.json"
+    },
+    {
+      "name": "ILRI官方畜牧出版物目录[发现隔离:非知识]",
+      "status_ref": "data/interim/global-ilri-publications-archive-20261028-01/_status.json"
+    },
+    {
+      "name": "903206片段全库词面近重复审核[语义召回未测]",
+      "status_ref": "data/interim/global-lexical-near-20261028-01/_status.json"
+    },
+    {
+      "name": "维基正文结构化解析 · 8403候选 / 0解析失败（非知识验收）",
+      "status_ref": "data/manifests/global-corpus-wiki-dashboard-20261028-01/wiki.json"
+    },
+    {
+      "name": "当前片段的完整入库上下文 · 派生视图（不新增知识）",
+      "status_ref": "data/manifests/global-corpus-wiki-dashboard-20261028-01/contexts.json"
+    },
+    {
+      "name": "801220当前片段词面审计 · 潜在跨拆分关系未完成整改",
+      "status_ref": "data/manifests/global-quality-followup-20261028-01/lexical-dashboard.json"
+    },
+    {
+      "name": "ILRI全部14192已观察出版物详情 · 获取并解析[许可/质量隔离]",
+      "status_ref": "data/interim/global-ilri-publication-details-20261028-01/_status.json"
+    }
+  ],
+  "schema_version": "acquisition-dashboard-registry-v1",
+  "source_catalog": "data/manifests/global-expansion-20261024-01/source-catalog.json"
+}

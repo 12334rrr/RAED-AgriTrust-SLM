@@ -1,0 +1,138 @@
+{
+  "active_engineering_chunks": 801220,
+  "active_pointer": {
+    "audit_path": "docs/research/corpus-wiki-remediation-20261028-01/full-boundary-union-audit.json",
+    "audit_sha256": "777f5fa8693e24db173b097890472a269a6f4c74f1cba95dc7ea0a0f1e9fd343",
+    "consumption_path": "data/manifests/global-consolidated-full-boundary-20261028-01-index/consumption.json",
+    "consumption_sha256": "78408c00322a0816b26119868b1d4375672ff84756ede713976c06cc7506d89c",
+    "run_id": "global-consolidated-full-boundary-20261028-01-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "at": "2026-10-28T04:52:16+00:00",
+  "baseline_head": "bf2235aca3eda89a0291d37d0348150a74ba484d",
+  "disk_free_bytes": 113866248192,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "goal_status": "active",
+  "independent_new_leaf_audits": [
+    {
+      "chunks": 16673,
+      "consumption_sha256": "c4c4f6b8159d162515338e645ed190425d1f3091a8ec370c893adc6cdfe07500",
+      "raw_articles": 581,
+      "reference_audit_sha256": "02c29f325d892f5decab4fc78b18678f607b2ba88df51bc21d32478fa75f782e",
+      "run_id": "global-pmc-continuation-20261027-12-licensed-v2-index"
+    },
+    {
+      "chunks": 16556,
+      "consumption_sha256": "e31044cced7c0cb44b4bb0d0bbb79ad46d20019a3f739dd89afb80d32d76f60c",
+      "raw_articles": 602,
+      "reference_audit_sha256": "634d812dbcf19f8bcfa3839eed8a456d744ac01120f34e94914d946017699879",
+      "run_id": "global-pmc-continuation-20261027-13-licensed-v2-index"
+    },
+    {
+      "chunks": 9259,
+      "consumption_sha256": "129d8d63dca46f892a684d0db02942d6f24f2d056c58e88b9f91e4a2984c0b5c",
+      "raw_articles": 327,
+      "reference_audit_sha256": "19da846235a1f4f67942f09084e1ce3f9d464421c3dcf669e6eb5aec5c4ab7ac",
+      "run_id": "global-pmc-continuation-20261027-14-licensed-v2-index"
+    },
+    {
+      "chunks": 18408,
+      "consumption_sha256": "542ce35bf54d11a26136bd7d2480753501ea61c414c234ee79a7adb80ee971e7",
+      "raw_articles": 631,
+      "reference_audit_sha256": "dfefe12d0210544c0e94d609287f5959c0cdb2e18466e5ff051f728083ed2893",
+      "run_id": "global-pmc-continuation-20261027-15-licensed-v2-index"
+    }
+  ],
+  "live_processes": [
+    {
+      "observed_live": true,
+      "pid": 96193,
+      "ps": "96193     1 10:55:17 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_pmc_waves.py --discovery /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json --first-search /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json --prior-run global-pmc-broad-20261024-11 --run-id global-pmc-continuation-supervisor-20261028-01 --max-hours 24 --wave-prefix global-pmc-continuation-20261027 --versions /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+    },
+    {
+      "observed_live": true,
+      "pid": 96194,
+      "ps": "96194     1 10:55:17 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_licensed_pmc_waves.py --config configs/acquisition/global-expansion-20261024/licensed-pmc-public-continuation-20261028.json --run-id global-licensed-pmc-public-followup-20261028-01 --max-hours 24"
+    },
+    {
+      "observed_live": true,
+      "pid": 31848,
+      "ps": "31848     1 06:18 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/global-quality-followup-20261028-01/_consume_ilri_details.py"
+    },
+    {
+      "observed_live": true,
+      "pid": 39929,
+      "ps": "39929     1 02:46 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u -m raed_agritrust.dashboard --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --run-id global-wave01-20261024-02-full --port 8767"
+    }
+  ],
+  "new_dependencies": 0,
+  "new_leaf_chunk_sum_not_global_unique": 60896,
+  "new_leaf_raw_article_sum": 2141,
+  "observed_aggregate_states": {
+    "global-ilri-publication-details-20261028-01": {
+      "active_batch": "global-ilri-publication-details-20261028-01-b0003",
+      "at": "2026-10-28T04:51:39+00:00",
+      "completed_batches": 3,
+      "config_sha256": "3e7dff81c8fbf6a10e041b235a9339021a5f5c21c2bb117f6b71e6a9064b2fe4",
+      "cost": 0,
+      "expected_unique_urls": 14192,
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0,
+      "parse_failures": 0,
+      "parse_review_records": 31,
+      "parsed_abstract_records": 44,
+      "parsed_records": 75,
+      "pid": 31848,
+      "requests": 74,
+      "run_id": "global-ilri-publication-details-20261028-01",
+      "schema_version": "ilri-publication-details-controller-v1",
+      "status": "acquiring_and_parsing_publication_details",
+      "teacher_calls": 0,
+      "transferred_bytes": 7646980,
+      "unacquired_urls": 14117,
+      "verified_bytes": 7752365,
+      "verified_objects": 75
+    },
+    "global-licensed-pmc-public-followup-20261028-01": {
+      "at": "2026-10-28T04:52:15+00:00",
+      "config_sha256": "587cdfaaa8871de93814f0d793ead87fa129ef1a58ba39f5941ae79d2fd428a1",
+      "cost": 0,
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0,
+      "next_wave": 16,
+      "pid": 96194,
+      "run_id": "global-licensed-pmc-public-followup-20261028-01",
+      "status": "waiting_for_live_upstream_wave",
+      "teacher_calls": 0
+    },
+    "global-pmc-continuation-supervisor-20261028-01": {
+      "at": "2026-10-28T04:30:47+00:00",
+      "deadline": 1793210219.073152,
+      "log": "data/interim/global-pmc-continuation-supervisor-20261028-01/_wave-16.log",
+      "pid": 11064,
+      "remaining_ids": 156239,
+      "status": "running",
+      "wave": 16
+    }
+  },
+  "previous_goal_turn_classification": "progress",
+  "reserve_bytes": 107374182400,
+  "schema_version": "global-quality-followup-checkpoint-v1",
+  "scope": "Audits and new bounded acquisition are progress, not million-qualified or whole-project completion. 748 near-related cross-split members are pending; new leaves are not summed into the active corpus. No new permissions, paid API, teacher, GPU or public upload.",
+  "screenshot": {
+    "path": "data/interim/global-quality-followup-20261028-01/_acquisition-quality.png",
+    "sha256": "f1ef6e35309b85c211ed54377b335adb4321e7885aae9915cc5bf905dca9c320"
+  },
+  "source_jobs_not_restarted": true,
+  "teacher_calls": 0,
+  "tests": {
+    "log_path": "data/interim/global-quality-followup-20261028-01/_tests-final.log",
+    "passed": true,
+    "sha256": "2052b66a05573c8a8ff0d56900460b3bc4c88d98e05bbf59d4ed80210f06ab64",
+    "total": 634
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "path": "data/quarantine/near-duplicates/global-lexical-full-boundary-20261028-01/relations.jsonl",
+      "sha256": "21fa17677910089f52ef5c11451e721826f495cea99267a3da56c01d26a97a1c"
+    },
+    {
+      "path": "data/quarantine/near-duplicates/global-lexical-full-boundary-20261028-01/cluster-members.jsonl",
+      "sha256": "5c05fb7cea6f3e6f51898d42a6f3e46b929a3827cb8571583e01bca768ad63c6"
+    }
+  ],
+  "at": "2026-10-28T04:42:53+00:00",
+  "config_sha256": "72285768c7d218711e0555879ee9968525d660173993459611a0c81b7453ea5f",
+  "consumption_sha256": "78408c00322a0816b26119868b1d4375672ff84756ede713976c06cc7506d89c",
+  "corpus_path": "data/processed/acquisition-release/global-consolidated-full-boundary-20261028-01-index/knowledge_corpus.jsonl",
+  "corpus_sha256": "8e3a2c1095936ec98f2cb4162f4dd46823abe232fc055e2e5498ccf44994e533",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "jaccard_threshold": 0.9,
+  "metrics": {
+    "buckets_observed": 262140,
+    "components": 473041,
+    "fingerprinted_records": 799643,
+    "lexical_near_relations": 5096,
+    "max_bucket_records": 78,
+    "observed_records": 801220,
+    "potential_cross_split_components": 161,
+    "records_in_potential_cross_split_components": 748,
+    "relations_with_number_or_condition_difference": 1000,
+    "short_records_not_in_near_search": 1577,
+    "unique_radius_candidates": 5810
+  },
+  "module_sha256": "813564d46e3c8035bac6f7db6b1290dea7430d5cabc6cccf0687ae2c27c15f83",
+  "radius_candidate_enumeration": "all eligible records, all four bands, no candidate or recent-row cap",
+  "run_id": "global-lexical-full-boundary-20261028-01",
+  "schema_version": "global-lexical-near-audit-v1",
+  "scope": "Lexical relation audit only. Short records are counted separately; translation/semantic equivalence and factual correctness are unmeasured. Existing indices, source rights and frozen splits are unchanged. Number/condition differences are not treated as equal facts. Cluster sidecar proposes conservative cross-split review/remediation; it grants no purpose.",
+  "semantic_recall": "not_measured",
+  "status": "lexical_audit_complete"
+}
