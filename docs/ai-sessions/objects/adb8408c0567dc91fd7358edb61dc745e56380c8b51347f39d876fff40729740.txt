@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-27T17:56:59+00:00",
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "scripts/run_pmc_waves.py",
+    "--discovery",
+    "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json",
+    "--first-search",
+    "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json",
+    "--prior-run",
+    "global-pmc-broad-20261024-11",
+    "--run-id",
+    "global-pmc-continuation-supervisor-20261028-01",
+    "--max-hours",
+    "24",
+    "--wave-prefix",
+    "global-pmc-continuation-20261027",
+    "--versions",
+    "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+  ],
+  "declared_next_wave": 12,
+  "pid": 96193,
+  "prior_completed_wave": 11,
+  "remaining_original_ids": 160239,
+  "script_sha256": "57f3a642e27b50f9fb9ef417759b06027255c4fa4d518ce3caefd440264e2890"
+}

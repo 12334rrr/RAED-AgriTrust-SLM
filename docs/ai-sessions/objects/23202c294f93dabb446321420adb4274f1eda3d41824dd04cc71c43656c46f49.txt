@@ -1,0 +1,155 @@
+"""Follow only observed next links in the public ILRI publication archive.
+
+No JS/API credentials, search endpoint, attachment fetch or licence inference.
+Every successful raw page goes through the existing registered asset queue.
+"""
+from pathlib import Path
+from html.parser import HTMLParser
+from collections import Counter
+import json, os, sqlite3, time, urllib.parse, urllib.robotparser
+from raed_agritrust.acquisition import Queue, lease, UA
+from raed_agritrust.data_pipeline.contract import file_hash, digest
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+
+r = Path.cwd()
+run = 'global-ilri-publications-archive-20261028-01'
+w = r / 'data/interim' / run
+cfgp = r / 'configs/acquisition/global-expansion-20261024/ilri-archive-walk-20261028.json'
+cfgsha = file_hash(cfgp)
+cfg = json.loads(cfgp.read_text())
+seedp = r / cfg['seed_plan']['path']
+assert file_hash(seedp) == cfg['seed_plan']['sha256']
+seed = json.loads(seedp.read_text())
+rob = r / cfg['robots']['path']
+assert file_hash(rob) == cfg['robots']['sha256']
+robots = urllib.robotparser.RobotFileParser()
+robots.parse(rob.read_text().splitlines())
+deadline = time.monotonic() + cfg['max_hours'] * 3600
+pages = []
+states = Counter()
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.anchors = []
+        self.active = None
+        self.hidden = 0
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script','style','noscript'):
+            self.hidden += 1
+        if tag == 'a':
+            self.active = dict(attributes=dict(attrs), text=[], ordinal=len(self.anchors))
+            self.anchors.append(self.active)
+    def handle_endtag(self, tag):
+        if tag == 'a':
+            self.active = None
+        if tag in ('script','style','noscript') and self.hidden:
+            self.hidden -= 1
+    def handle_data(self, value):
+        if self.active is not None and not self.hidden:
+            self.active['text'].append(value)
+
+def status(state, **extra):
+    atomic_json(w / '_status.json', dict(at=now(), pid=os.getpid(), run_id=run, status=state,
+                completed_pages=len(pages), discovered_publication_urls=db.execute('SELECT COUNT(*) FROM records').fetchone()[0],
+                config_sha256=cfgsha, formal_R1=0, cost=0, teacher_calls=0, **extra))
+
+with lease(w / '_worker.lock'):
+    path = w / '_directory.sqlite'
+    assert not path.exists()
+    db = sqlite3.connect(path)
+    db.executescript('CREATE TABLE records(url TEXT PRIMARY KEY,title TEXT,path TEXT,sha TEXT,anchor INTEGER); CREATE TABLE occurrences(url TEXT,path TEXT,sha TEXT,anchor INTEGER);')
+    current = seed['objects'][0]['url']
+    visited = set()
+    terminal = 'declared_archive_next_link_walk_complete'
+    for number in range(cfg['max_pages']):
+        if time.monotonic() >= deadline:
+            terminal = 'time_budget_partial_next_link_retained'
+            break
+        assert file_hash(cfgp) == cfgsha and robots.can_fetch(UA, current)
+        assert current not in visited
+        visited.add(current)
+        if number == 0:
+            plan = seed
+            state = json.loads((r / 'data/interim' / seed['run_id'] / '_status.json').read_text())
+            pp = seedp
+        else:
+            child = run + f'-p{number:04d}'
+            spec = {**seed['objects'][0], 'url': current, 'object_id': 'archive-page',
+                    'path': f'data/raw/external/ilri/{run}/page-{number:05d}.html'}
+            plan = {**seed, 'run_id': child, 'objects': [spec]}
+            pp = w / f'_plan-{number:05d}.json'
+            assert not pp.exists()
+            atomic_json(pp, plan)
+            worker = Queue(r, plan)
+            while True:
+                status('acquiring_declared_archive_page', active_queue=child, active_page_url=current)
+                state = worker.run()
+                if state['status'] == 'snapshot_complete':
+                    break
+                if any(o['state'] == 'blocked_access' for o in state['objects']):
+                    terminal = 'host_access_denied_remaining_walk_stopped'
+                    break
+                with sqlite3.connect((worker.directory / '_queue.sqlite').resolve().as_uri()+'?mode=ro', uri=True) as queue:
+                    retry = queue.execute("SELECT MIN(MAX(o.next_retry,s.next_retry)) FROM object o JOIN source s ON o.source_id=s.id WHERE o.state IN ('queued','retry_wait') AND o.attempts<2 AND s.blocked=0").fetchone()[0]
+                if retry is None:
+                    terminal = 'page_failed_walk_partial'
+                    break
+                if time.monotonic() + max(0,retry-time.time()) >= deadline:
+                    terminal = 'source_cooldown_exceeds_observation_budget'
+                    break
+                while time.time() < retry:
+                    time.sleep(min(30,max(.1,retry-time.time())))
+            if state['status'] != 'snapshot_complete':
+                break
+        assert state['plan_sha256'] == digest(plan) and state['status'] == 'snapshot_complete'
+        obj, = state['objects']
+        spec = obj['spec']
+        raw = r / spec['path']
+        assert obj['state'] == 'downloaded_verified' and raw.stat().st_size == obj['bytes'] and file_hash(raw) == obj['sha256']
+        parser = Links()
+        parser.feed(raw.read_text())
+        parser.close()
+        next_urls = set()
+        for anchor in parser.anchors:
+            attrs = anchor['attributes']
+            url = urllib.parse.urljoin(current, attrs.get('href',''))
+            u = urllib.parse.urlsplit(url)
+            if u.scheme != 'https' or u.netloc != 'www.ilri.org' or u.fragment or u.username or u.password:
+                continue
+            if 'next' in attrs.get('rel','').split():
+                args = urllib.parse.parse_qs(u.query)
+                if u.path != '/knowledge/publications/archive' or args != {'page':[str(number+1)]}:
+                    raise ValueError('observed next-link semantics changed')
+                next_urls.add(url)
+            if u.path.startswith('/knowledge/publications/') and not u.path.startswith('/knowledge/publications/archive') and not u.query:
+                assert robots.can_fetch(UA, url)
+                title = ' '.join(''.join(anchor['text']).split())
+                db.execute('INSERT OR IGNORE INTO records VALUES(?,?,?,?,?)', (url,title,spec['path'],obj['sha256'],anchor['ordinal']))
+                db.execute('INSERT INTO occurrences VALUES(?,?,?,?)', (url,spec['path'],obj['sha256'],anchor['ordinal']))
+        assert len(next_urls) <= 1
+        pages.append(dict(url=current,path=spec['path'],sha256=obj['sha256'],plan_path=str(pp.relative_to(r)),plan_sha256=file_hash(pp),publication_anchor_occurrences=len(parser.anchors)))
+        db.commit()
+        if not next_urls:
+            current = None
+            break
+        current, = next_urls
+        status('observed_archive_next_link', next_page_url=current)
+    else:
+        terminal = 'page_budget_partial_next_link_retained'
+    dest = r / 'data/quarantine/ilri' / run
+    dest.mkdir(parents=True, exist_ok=False)
+    out = dest / 'publication_links.jsonl'
+    with out.open('x') as f:
+        for url,title,rel,sha,anchor in db.execute('SELECT * FROM records ORDER BY url'):
+            f.write(json.dumps(dict(canonical_url=url,title=title,source_path=rel,source_sha256=sha,html_anchor_index_zero_based=anchor,
+                                   role='publication_discovery_link_only',rights={p:'yes'if p=='download'else'unknown'for p in ('download','index','train','distill','redistribute','external_teacher')}),ensure_ascii=False)+'\n')
+    result = dict(schema_version='ilri-public-archive-observed-links-v1',run_id=run,at=now(),status=terminal,completed_pages=len(pages),pages=pages,
+                  unique_publication_urls=db.execute('SELECT COUNT(*) FROM records').fetchone()[0],
+                  publication_link_occurrences=db.execute('SELECT COUNT(*) FROM occurrences').fetchone()[0],
+                  metadata_path=str(out.relative_to(r)),metadata_sha256=file_hash(out),next_page_url=current,
+                  config_sha256=cfgsha,script_sha256=file_hash(Path(__file__)),formal_R1=0,formal_R3=0,formal_R4=0,
+                  scope='Observed next-link walk of one official public archive, not complete ILRI/global inventory, downloaded publication bodies or per-document licence/quality acceptance. All links remain discovery metadata; named authors and third-party material are not blindly approved under the site licence.')
+    atomic_json(r/'data/manifests'/run/'consumption.json',result)
+    status(terminal,next_page_url=current)
+    db.close()

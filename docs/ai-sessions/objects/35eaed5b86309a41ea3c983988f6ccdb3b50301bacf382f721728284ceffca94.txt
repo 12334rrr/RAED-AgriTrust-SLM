@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-27T17:56:59+00:00",
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "scripts/run_licensed_pmc_waves.py",
+    "--config",
+    "configs/acquisition/global-expansion-20261024/licensed-pmc-public-continuation-20261028.json",
+    "--run-id",
+    "global-licensed-pmc-public-followup-20261028-01",
+    "--max-hours",
+    "24"
+  ],
+  "config_sha256": "587cdfaaa8871de93814f0d793ead87fa129ef1a58ba39f5941ae79d2fd428a1",
+  "pid": 96194,
+  "scope": "Reuses completed 2..11 leaves as frozen dedup baseline; next unpublished wave12. Does not activate global union."
+}

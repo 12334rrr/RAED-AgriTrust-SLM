@@ -1,0 +1,71 @@
+{
+  "maximum_archive_bytes_each": 8589934592,
+  "reserve_bytes": 107374182400,
+  "schema_version": "closed-selection-workdb-cold-storage-v1",
+  "scope": "Only closed disposable selection work databases. Raw inputs, published corpora, live near audit, all physical indexes and lookup databases are excluded. Each original is removed only after full decompressed size/SHA verification and durable same-directory archive publication.",
+  "sources": [
+    {
+      "bytes": 2689990656,
+      "consumption_path": "data/manifests/global-consolidated-20261026-01-index/consumption.json",
+      "consumption_sha256": "95461f2664b06ade5ecbfcb8c5aa98a4aa818a2f9d5685b69cb1dfa9ce3fe430",
+      "path": "data/interim/global-consolidated-20261026-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-20261026-01-index"
+    },
+    {
+      "bytes": 2758127616,
+      "consumption_path": "data/manifests/global-consolidated-20261027-01-index/consumption.json",
+      "consumption_sha256": "322d050ab7cfecc4681fa56ffa439e5a0d63193e0b7fa03b6358392b7cff244c",
+      "path": "data/interim/global-consolidated-20261027-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-20261027-01-index"
+    },
+    {
+      "bytes": 2916909056,
+      "consumption_path": "data/manifests/global-consolidated-canonical-20261027-01-index/consumption.json",
+      "consumption_sha256": "6474d4b61214b0155271f41c14a64c2535cf1eba4352fcfa207e7990fde05846",
+      "path": "data/interim/global-consolidated-canonical-20261027-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-canonical-20261027-01-index"
+    },
+    {
+      "bytes": 3215282176,
+      "consumption_path": "data/manifests/global-consolidated-pmc-followup-20261027-01-index/consumption.json",
+      "consumption_sha256": "c33eb78fc6b754b50489e12f207df700ef7dc8021df2042a315bb76315268cad",
+      "path": "data/interim/global-consolidated-pmc-followup-20261027-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-pmc-followup-20261027-01-index"
+    },
+    {
+      "bytes": 3451310080,
+      "consumption_path": "data/manifests/global-consolidated-pmc05-followup-20261027-01-index/consumption.json",
+      "consumption_sha256": "e5b2ccf3576ac20e7f2fa89e9aaaaa1c4e38ec4b0f56eb740f2c650a9db6b3df",
+      "path": "data/interim/global-consolidated-pmc05-followup-20261027-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-pmc05-followup-20261027-01-index"
+    },
+    {
+      "bytes": 3776962560,
+      "consumption_path": "data/manifests/global-consolidated-pmc0610-followup-20261028-01-index/consumption.json",
+      "consumption_sha256": "2906d6c21128580b9901be55a223350b05bf99b8374fe84896b4ae81b7bbcf4b",
+      "path": "data/interim/global-consolidated-pmc0610-followup-20261028-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-pmc0610-followup-20261028-01-index"
+    },
+    {
+      "bytes": 3855736832,
+      "consumption_path": "data/manifests/global-consolidated-pmc11-followup-20261028-01-index/consumption.json",
+      "consumption_sha256": "50a0e3bc52cda5cb6585918739bedd3ac9080fb317296a6924cb973d3593eb09",
+      "path": "data/interim/global-consolidated-pmc11-followup-20261028-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-pmc11-followup-20261028-01-index"
+    },
+    {
+      "bytes": 3373142016,
+      "consumption_path": "data/manifests/global-consolidated-south-followup-20261027-01-index/consumption.json",
+      "consumption_sha256": "90139f12b06be2b4c6669f62b25c85e1cd35f508a1601e3fbc888ff309dfd090",
+      "path": "data/interim/global-consolidated-south-followup-20261027-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-south-followup-20261027-01-index"
+    },
+    {
+      "bytes": 3000520704,
+      "consumption_path": "data/manifests/global-consolidated-supplement-20261027-01-index/consumption.json",
+      "consumption_sha256": "6b9c8a8816a9d0c752ac2e17a4e712b4601144d68c279dd4420eda2e17029db8",
+      "path": "data/interim/global-consolidated-supplement-20261027-01-index/_selection.sqlite",
+      "source_run": "global-consolidated-supplement-20261027-01-index"
+    }
+  ]
+}

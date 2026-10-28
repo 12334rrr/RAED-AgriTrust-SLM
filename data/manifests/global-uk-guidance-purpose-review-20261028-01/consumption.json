@@ -1,0 +1,66 @@
+{
+  "at": "2026-10-27T18:08:12+00:00",
+  "bindings": [
+    {
+      "path": "configs/acquisition/global-expansion-20261024/uk-guidance-purpose-review-20261028.json",
+      "sha256": "e334a582ec6f545397f1a8628ba06920e4e96620a1792164d6429e08369ed6f0"
+    },
+    {
+      "path": "scripts/review_govuk_guidance.py",
+      "sha256": "b47eb3b739f53a83dc9a1dfde95913dc4a72d795359c7a410d3f003995041e7a"
+    },
+    {
+      "path": "src/raed_agritrust/govuk_guidance_review.py",
+      "sha256": "cc16e00fcce7cbf739ec633f04ec8a60e0274adf16980dc92700a12fb9cfed14"
+    },
+    {
+      "path": "configs/acquisition/global-expansion-20261024/uk-guidance-landing-evidence-20261028.json",
+      "sha256": "a4165c98f057f1e2c0327b10f7d8f88f1b099237fade0426db5500d17019fc20"
+    },
+    {
+      "path": "configs/acquisition/global-expansion-20261024/uk-ogl-v3-evidence-20261028.json",
+      "sha256": "422065e2043a4e92b93c60c0b69ab2578b40ac044246db2145217eaf79d4f3d9"
+    },
+    {
+      "path": "data/raw/external/govuk/global-uk-ogl-v3-evidence-20261028-01/ogl-v3.html",
+      "sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5"
+    },
+    {
+      "path": "data/quarantine/govuk/global-uk-guidance-landing-evidence-20261028-01/candidates.jsonl",
+      "sha256": "7636975ca6e42236e22336e87a994ead1dee89187b32973372e257325d1417dc"
+    }
+  ],
+  "counts": {
+    "accepted_auto_for_scoped_index": 325,
+    "all_candidates": 1296,
+    "landing_not_verified": 548,
+    "quarantine": 971,
+    "scoped_index_eligible_documents": 325,
+    "verified_landing_reviews": 748
+  },
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "indexed_chunks": 0,
+  "input_landing_queue": "global-uk-guidance-landing-evidence-20261028-01",
+  "input_plan_sha256": "126ff88cac0d83ccb66127fe2f0a0649594a6c9fa432d1863226840796121140",
+  "input_queue_snapshot_sha256": "4e747549c213ee39d02e3a2cfe78f9dc20ba5ab5774228db1b999f83c3c64e13",
+  "quarantine_reasons": {
+    "api_narrative_not_exact_in_landing": 4,
+    "body_rights_exception_signal": 2,
+    "high_risk_application_scope_unresolved": 43,
+    "insufficient_agricultural_narrative": 298,
+    "live_official_publisher_not_bound": 23,
+    "media_table_or_quotation_scope_unresolved": 8,
+    "personal_or_contact_scope_unresolved": 122
+  },
+  "review_path": "data/quarantine/govuk/global-uk-guidance-purpose-review-20261028-01/purpose_reviews.jsonl",
+  "review_sha256": "20d329b29d8b550f961d3213e71677f4fb7f0f5a743b31b70f8e8ec508d50b1e",
+  "run_id": "global-uk-guidance-purpose-review-20261028-01",
+  "schema_version": "govuk-guidance-purpose-review-v1",
+  "scope": "Every declared candidate accounted for against one queue snapshot. Verified candidates screened for exact narrative/landing/license/publisher and conservative exceptions/quality; missing evidence remains quarantine. Scoped purpose-review decisions only: no actual index consumption, no training/teacher grant and no independent factual acceptance from this exporter.",
+  "source_hashes_digest": "bdb3621029d142b2e239f6d32141d3b94137273ab0921da4bc4fda4ad3e4a53d",
+  "status": "all_candidates_accounted_partial_landing_snapshot",
+  "terms_sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5",
+  "train": 0
+}

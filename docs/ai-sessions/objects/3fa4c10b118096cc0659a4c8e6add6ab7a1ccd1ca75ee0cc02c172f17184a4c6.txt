@@ -1,0 +1,4 @@
+from pathlib import Path
+import json
+from raed_agritrust.acquisition import Queue
+r=Path.cwd();p=json.loads((r/'configs/acquisition/global-expansion-20261024/ilri-entry-evidence-20261028.json').read_text());Queue(r,p).run()

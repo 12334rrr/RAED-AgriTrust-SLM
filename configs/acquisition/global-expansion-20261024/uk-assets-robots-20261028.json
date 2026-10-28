@@ -1,0 +1,45 @@
+{
+  "allowed_hosts": [
+    "assets.publishing.service.gov.uk"
+  ],
+  "expanded_max_bytes": 2097152,
+  "max_attempts": 2,
+  "max_requests": 2,
+  "max_transfer_bytes": 4194304,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "dataset": "英国指导附件访问规则[政策元数据:非知识]",
+      "expected_bytes": null,
+      "expected_sha256": null,
+      "format": "text",
+      "max_bytes": 2097152,
+      "object_id": "robots",
+      "path": "data/raw/external/govuk/global-uk-assets-robots-20261028-01/robots.txt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-public-assets",
+      "url": "https://assets.publishing.service.gov.uk/robots.txt"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "run_id": "global-uk-assets-robots-20261028-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.gov.uk/",
+      "review_method": "observed_official_Content_API_attachment_links_no_purpose_grant",
+      "source_id": "uk-public-assets",
+      "status": "eligible_for_download"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 35
+}

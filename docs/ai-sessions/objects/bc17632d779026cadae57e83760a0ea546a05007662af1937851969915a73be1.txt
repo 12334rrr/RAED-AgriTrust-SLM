@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-28T00:26:32+00:00",
+  "first_chunk_id": "5e47c52dfdd08c72a81aeac45d9aa1150aae2da276037699b3fcc909308ac06d",
+  "first_evidence_level": "research_fulltext_uncalibrated",
+  "first_license": "CC-BY-4.0",
+  "first_source_id": "pmc-pmc12549285",
+  "http_status": 200,
+  "indexed_engineering_chunks": 903206,
+  "local_artifacts": [
+    {
+      "bytes": 23770,
+      "path": "data/interim/data-preview-20261028-01/_sample_records.json",
+      "sha256": "00b76f48c86824b9423cec0c4b6b2830911b38152793ea4aa387bdcdfe16bf5d"
+    },
+    {
+      "bytes": 54375,
+      "path": "data/interim/data-preview-20261028-01/_retrieval-preview.png",
+      "sha256": "a61269ebb39ce3ac20966c5165241d9bdc12c57e23caecfed178371d9597dc74"
+    },
+    {
+      "bytes": 63273,
+      "path": "data/interim/data-preview-20261028-01/_retrieval-overview.png",
+      "sha256": "d8fc65fb7dd7c98833a888b053cd828ee81d75e29732d1d09eccfb126e467420"
+    }
+  ],
+  "local_url": "http://127.0.0.1:8767/acquisition",
+  "query": "wheat irrigation soil yield",
+  "returned_records": 5,
+  "run_id": "global-consolidated-pmc11-followup-20261028-01-index",
+  "scope": "Browser UI and API both show real indexed records; local-only preview originals and screenshots stay outside Git. Retrieval engineering use, not formal knowledge acceptance, independent relevance or a training grant.",
+  "source_and_license_disclosure_visibly_expanded": true,
+  "status": "real_records_visibly_displayed"
+}

@@ -1,0 +1,15 @@
+from pathlib import Path
+import json,sys,os,subprocess
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/global-continuation-review-20261028-01';report=r/'docs/research/global-continuation-review-20261028-01';leaf='global-pmc-continuation-20261027-11-licensed-v2-index';out=report/'pmc11-reference-audit.json'
+with lease(w/'_pmc-publication.lock'):
+ assert not out.exists()
+ with(w/'_pmc11-reference.log').open('x')as f:subprocess.run([sys.executable,'-u','data/interim/global-index-20261026-01/_audit_article_release.py','--run',leaf,'--output',str(out.relative_to(r))],check=True,stdout=f,stderr=subprocess.STDOUT)
+ mp=r/'data/manifests'/leaf/'consumption.json';m=json.loads(mp.read_text());a=json.loads(out.read_text());assert a['manifest_sha256']==file_hash(mp)and a['all_chunk_spans_checked']==m['index_eligible_chunks']and a['actual_index_ids_equal_corpus'];corpus=r/'data/processed/acquisition-release'/leaf/'knowledge_corpus.jsonl';assert file_hash(corpus)==m['corpus_sha256']
+ cfg=json.loads((r/'configs/acquisition/global-expansion-20261024/consolidated-pmc0610-followup-20261028.json').read_text());cfg['inputs'].append(dict(run_id=leaf,path=str(corpus.relative_to(r)),sha256=m['corpus_sha256'],consumption_path=str(mp.relative_to(r)),consumption_sha256=file_hash(mp)));cfg['additional_full_reference_audits'].append(dict(path=str(out.relative_to(r)),sha256=file_hash(out)));cp=r/'configs/acquisition/global-expansion-20261024/consolidated-pmc11-followup-20261028.json';assert not cp.exists();atomic_json(cp,cfg)
+ cmd=[sys.executable,'-u','scripts/publish_canonical_index.py','--config',str(cp.relative_to(r)),'--run-id','global-consolidated-pmc11-followup-20261028-01-index','--expected-active-run','global-consolidated-pmc0610-followup-20261028-01-index','--audit-output',str((report/'pmc11-union-audit.json').relative_to(r))]
+ with(w/'_pmc11-publish.log').open('x')as f:
+  child=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT);atomic_json(w/'_pmc-publication-status.json',dict(at=now(),pid=os.getpid(),child_pid=child.pid,status='reference_passed_building_audited_union',command=cmd));assert child.wait()==0
+ pointer=json.loads((r/'data/manifests/active-consolidated-index.json').read_text());assert pointer['run_id']=='global-consolidated-pmc11-followup-20261028-01-index';atomic_json(w/'_pmc-publication-status.json',dict(at=now(),pid=os.getpid(),status='activated_independently_audited_union',pointer=pointer))

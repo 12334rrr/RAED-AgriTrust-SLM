@@ -1,0 +1,13 @@
+{
+  "max_hours": 24,
+  "max_pages": 5000,
+  "robots": {
+    "path": "data/raw/external/ilri/global-ilri-entry-evidence-20261028-01/robots.text",
+    "sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d"
+  },
+  "scope": "Follow all observed rel=next links until terminal/bounded checkpoint; explicit unresolved remainder preserved, no search/API credential or body-rights inference.",
+  "seed_plan": {
+    "path": "configs/acquisition/global-expansion-20261024/ilri-publications-entry-20261028.json",
+    "sha256": "a797c29f9262d0928dbf32d7f4532d5517843dc23151758c0b3abf18bdc6d65b"
+  }
+}

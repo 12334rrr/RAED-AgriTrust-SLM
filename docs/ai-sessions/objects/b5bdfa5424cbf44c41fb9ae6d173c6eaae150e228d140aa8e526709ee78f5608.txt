@@ -1,0 +1,200 @@
+"""Independently reconstruct every terminal typed query and global discovery union.
+
+No production catalogue projector or its work database is trusted as reference.
+Original public pages, complete first-seen/variant/occurrence exports and queue
+receipts are compared; the union remains quarantined discovery metadata.
+"""
+from pathlib import Path
+from collections import Counter
+import json, sqlite3, os, re, urllib.parse, itertools
+from raed_agritrust.data_pipeline.contract import file_hash, digest
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+from raed_agritrust.dashboard.acquisition import live_lease
+
+r = Path.cwd()
+w = r / 'data/interim/global-continuation-review-20261028-01'
+parent = r / 'data/interim/global-worldbank-wds-type-continuation-20261028-03'
+run = 'global-worldbank-wds-union-reference-20261028-01'
+assert live_lease(parent / '_worker.lock') is False
+parent_bytes = (parent / '_status.json').read_bytes()
+status = json.loads(parent_bytes)
+assert status['status'] == 'all_observed_type_queries_attempted_not_global_exhaustion'
+cfgpath = r / 'configs/acquisition/global-expansion-20261024/worldbank-wds-types-continuation-v3-20261028.json'
+cfg = json.loads(cfgpath.read_text())
+assert file_hash(cfgpath) == status['config_sha256'] and len(cfg['jobs']) == 100
+dest = r / 'data/quarantine/worldbank-documents' / run
+dest.mkdir(parents=True, exist_ok=False)
+dbpath = w / '_wds-union.sqlite'
+assert not dbpath.exists()
+db = sqlite3.connect(dbpath)
+db.executescript('''
+CREATE TABLE unified(id TEXT,sha TEXT,payload TEXT,PRIMARY KEY(id,sha));
+CREATE TABLE member(query TEXT,id TEXT,sha TEXT,PRIMARY KEY(query,id,sha));
+CREATE TABLE reference(id TEXT PRIMARY KEY,sha TEXT,payload TEXT);
+CREATE TABLE variant(id TEXT,sha TEXT,payload TEXT,PRIMARY KEY(id,sha));
+CREATE TABLE occurrence(ordinal INTEGER PRIMARY KEY,payload TEXT);
+''')
+counts = Counter()
+queries = []
+raws = {}
+manifests = []
+
+def add_union(query, row):
+    key = row['record_key']
+    sha = digest(row['provider_record'])
+    db.execute('INSERT OR IGNORE INTO unified VALUES(?,?,?)', (key, sha, json.dumps(row, ensure_ascii=False)))
+    db.execute('INSERT OR IGNORE INTO member VALUES(?,?,?)', (query, key, sha))
+
+def compare_file(m, field, sql):
+    p = r / m[field]
+    assert file_hash(p) == m[field.replace('_path', '_sha256')]
+    count = 0
+    with p.open() as f:
+        for line, expected in itertools.zip_longest(f, db.execute(sql)):
+            assert line is not None and expected is not None, (m['run_id'], field, count)
+            assert json.loads(line) == json.loads(expected[0]), (m['run_id'], field, count)
+            count += 1
+    return count
+
+for ordinal, job in enumerate(cfg['jobs']):
+    part = status['partitions'][ordinal]
+    assert part['type'] == job['name']
+    query = f'global-wds-type-catalogue-20261028-01-t{ordinal:03d}'
+    mp = r / 'data/manifests' / query / 'consumption.json'
+    if not mp.exists():
+        assert part['status'] == 'seed_failed_partial'
+        seed = f'global-wds-type-seed-20261028-01-t{ordinal:03d}'
+        state = json.loads((r / 'data/interim' / seed / '_status.json').read_text())
+        assert live_lease(r / 'data/interim' / seed / '_worker.lock') is False
+        with sqlite3.connect((r / 'data/interim' / seed / '_queue.sqlite').resolve().as_uri() + '?mode=ro', uri=True) as qdb:
+            attempts = [dict(zip(('started_at', 'finished_at', 'http', 'bytes', 'error'), row)) for row in qdb.execute('SELECT started_at,finished_at,http,bytes,error FROM attempt ORDER BY id')]
+        queries.append(dict(type=job['name'], run_id=seed, status=part['status'], verified_objects=state['verified_objects'], attempts=attempts))
+        continue
+    msha = file_hash(mp)
+    m = json.loads(mp.read_text())
+    manifests.append(dict(path=str(mp.relative_to(r)), sha256=msha))
+    assert m['schema_version'] == 'worldbank-public-document-catalogue-v2'
+    assert live_lease(r / 'data/interim' / query / '_worker.lock') is False
+    db.executescript('DELETE FROM reference; DELETE FROM variant; DELETE FROM occurrence;')
+    observed = repeats = changed = 0
+    totals = set()
+    mismatches = Counter()
+    for page_no, page in enumerate(m['pages']):
+        pp = r / page['plan_path']
+        assert file_hash(pp) == page['plan_sha256']
+        plan = json.loads(pp.read_text())
+        assert len(plan['objects']) == 1
+        spec = plan['objects'][0]
+        u = urllib.parse.urlsplit(spec['url'])
+        args = urllib.parse.parse_qs(u.query)
+        assert u.scheme == 'https' and u.netloc == 'search.worldbank.org' and u.path == '/api/v3/wds'
+        assert args['qterm'] == ['agriculture'] and args['docty_exact'] == [job['name']]
+        assert args['os'] == [str(page_no * 1000)] and args['rows'] == ['1000']
+        state = json.loads((r / 'data/interim' / plan['run_id'] / '_status.json').read_text())
+        assert state['plan_sha256'] == digest(plan) and state['status'] == 'snapshot_complete'
+        obj, = state['objects']
+        raw = r / spec['path']
+        assert obj['spec'] == spec and obj['state'] == 'downloaded_verified'
+        assert raw.stat().st_size == obj['bytes'] and file_hash(raw) == obj['sha256'] == page['sha256']
+        assert spec['path'] == page['path'] and spec['rights']['download'] == 'yes'
+        with sqlite3.connect((r / 'data/interim' / plan['run_id'] / '_queue.sqlite').resolve().as_uri() + '?mode=ro', uri=True) as qdb:
+            receipts = qdb.execute('SELECT finished_at,http,bytes,error FROM attempt WHERE object_id=? ORDER BY id', (obj['id'],)).fetchall()
+        assert any(t and http == 200 and size == obj['bytes'] and error is None for t, http, size, error in receipts)
+        original = json.loads(raw.read_bytes())
+        assert original['os'] == page['offset'] == page_no * 1000 and original['rows'] == 1000
+        assert type(original['total']) is int and original['total'] >= 0
+        totals.add(original['total'])
+        raw_docs = original['documents']
+        assert isinstance(raw_docs, dict)
+        returned = 0
+        for key, provider in raw_docs.items():
+            if key == 'facets':
+                continue
+            assert re.fullmatch(r'D\d+', key) and isinstance(provider, dict) and provider['id'] == key[1:]
+            sha = digest(provider)
+            payload = dict(schema_version='worldbank-public-document-catalogue-v2', record_key=key,
+                           provider_record=provider, source_path=spec['path'], source_sha256=page['sha256'],
+                           source_json_pointer='/documents/' + key, rights=spec['rights'],
+                           role='catalogue_metadata_quarantined_not_knowledge', formal_R1=0)
+            prior = db.execute('SELECT 1 FROM reference WHERE id=?', (key,)).fetchone()
+            known = db.execute('SELECT 1 FROM variant WHERE id=? AND sha=?', (key, sha)).fetchone()
+            if prior:
+                repeats += 1
+                changed += not bool(known)
+            encoded = json.dumps(payload, ensure_ascii=False)
+            db.execute('INSERT OR IGNORE INTO reference VALUES(?,?,?)', (key, sha, encoded))
+            db.execute('INSERT OR IGNORE INTO variant VALUES(?,?,?)', (key, sha, encoded))
+            observed += 1
+            returned += 1
+            occurrence = dict(ordinal=observed, record_key=key, provider_payload_sha256=sha,
+                              source_path=spec['path'], source_sha256=page['sha256'], source_json_pointer='/documents/' + key)
+            db.execute('INSERT INTO occurrence VALUES(?,?)', (observed, json.dumps(occurrence)))
+        assert returned == page['rows'] == min(1000, max(0, original['total'] - page['offset']))
+        raws[spec['path']] = obj['sha256']
+        db.commit()
+    unique, = db.execute('SELECT COUNT(*) FROM reference').fetchone()
+    assert unique == m['metadata_items'] and observed == m['returned_occurrences']
+    assert repeats == m['repeated_identity_occurrences'] and changed == m['changed_payload_versions']
+    assert sorted(totals) == m['observed_advertised_totals'] and len(m['pages']) == m['expected_pages']
+    assert compare_file(m, 'metadata_path', 'SELECT payload FROM reference ORDER BY id') == unique
+    assert compare_file(m, 'changed_variants_path', 'SELECT variant.payload FROM variant JOIN reference USING(id) WHERE variant.sha!=reference.sha ORDER BY id,variant.sha') == changed
+    assert compare_file(m, 'occurrences_path', 'SELECT payload FROM occurrence ORDER BY ordinal') == observed
+    for payload, in db.execute('SELECT payload FROM variant'):
+        row = json.loads(payload)
+        provider = row['provider_record']
+        if provider.get('docty') != job['name']:
+            mismatches[str(provider.get('docty'))] += 1
+        add_union(query, row)
+    assert dict(mismatches) == part['different_primary_types']
+    complete = totals == {m['advertised_query_hits']} and unique == m['advertised_query_hits'] and repeats == changed == 0
+    assert complete == m['unique_coverage_proved'] and file_hash(mp) == msha
+    counts['typed_queries_checked'] += 1
+    counts['typed_occurrences_checked'] += observed
+    counts['typed_first_records_checked'] += unique
+    counts['typed_changed_variants_checked'] += changed
+    queries.append(dict(type=job['name'], run_id=query, status=part['status'], metadata_items=unique,
+                        returned_occurrences=observed, changed_versions=changed,
+                        different_primary_types=dict(mismatches), unique_coverage_proved=complete))
+    db.commit()
+    atomic_json(w / '_wds-audit-status.json', dict(at=now(), pid=os.getpid(), queries_checked=len(queries), status='independent_reconstruction_running', counts=dict(counts)))
+
+# Previous untyped prefix was already audited; re-check every exported row directly
+# against its raw pointer before adding it. It is never added numerically to typed IDs.
+prefix = r / 'data/manifests/global-worldbank-wds-prefix-20261028-01/consumption.json'
+pm = json.loads(prefix.read_text())
+manifests.append(dict(path=str(prefix.relative_to(r)), sha256=file_hash(prefix)))
+from functools import lru_cache
+@lru_cache(maxsize=4)
+def page_cache(rel, sha):
+    p = r / rel
+    assert file_hash(p) == sha
+    raws[rel] = sha
+    return json.loads(p.read_bytes())
+for field in ('metadata_path', 'changed_variants_path'):
+    assert file_hash(r / pm[field]) == pm[field.replace('_path', '_sha256')]
+    for line in (r / pm[field]).open():
+        row = json.loads(line)
+        assert row['source_json_pointer'] == '/documents/' + row['record_key']
+        assert page_cache(row['source_path'], row['source_sha256'])['documents'][row['record_key']] == row['provider_record']
+        add_union(pm['run_id'], row)
+        counts['untyped_prefix_records_checked'] += 1
+db.commit()
+unique_ids, = db.execute('SELECT COUNT(DISTINCT id) FROM unified').fetchone()
+versions, = db.execute('SELECT COUNT(*) FROM unified').fetchone()
+cross_query_repeated_ids, = db.execute('SELECT COUNT(*) FROM (SELECT id FROM member GROUP BY id HAVING COUNT(DISTINCT query)>1)').fetchone()
+cross_query_changed_ids, = db.execute('SELECT COUNT(*) FROM (SELECT id FROM unified GROUP BY id HAVING COUNT(*)>1)').fetchone()
+metadata = dest / 'metadata_versions.jsonl'
+membership = dest / 'query_membership.jsonl'
+with metadata.open('x') as f:
+    for key, sha, payload in db.execute('SELECT id,sha,payload FROM unified ORDER BY id,sha'):
+        f.write(json.dumps(dict(record_key=key, provider_payload_sha256=sha, first_observation=json.loads(payload), role='discovery_metadata_only', rights={k: 'yes' if k == 'download' else 'unknown' for k in ('download','index','train','distill','redistribute','external_teacher')}), ensure_ascii=False) + '\n')
+with membership.open('x') as f:
+    for query, key, sha in db.execute('SELECT query,id,sha FROM member ORDER BY id,sha,query'):
+        f.write(json.dumps(dict(query_run=query, record_key=key, provider_payload_sha256=sha)) + '\n')
+db.close()
+assert (parent / '_status.json').read_bytes() == parent_bytes
+result = dict(schema_version='wds-independent-query-union-audit-v1', at=now(), run_id=run, status='all_terminal_query_exports_reference_checked', counts=dict(counts), observed_types=100, query_status_counts=dict(Counter(q['status'] for q in queries)), queries=queries, raw_pages_checked=len(raws), raw_hashes_digest=digest(raws), input_manifests=manifests, unique_document_ids=unique_ids, distinct_provider_versions=versions, cross_query_repeated_ids=cross_query_repeated_ids, cross_query_changed_ids=cross_query_changed_ids, metadata_path=str(metadata.relative_to(r)), metadata_sha256=file_hash(metadata), membership_path=str(membership.relative_to(r)), membership_sha256=file_hash(membership), audit_script_sha256=file_hash(Path(__file__)), formal_R1=0, formal_R3=0, formal_R4=0, scope='Every terminal typed-query export independently rebuilt from raw JSON and successful queue receipts; every untyped prefix record rechecked against its original pointer. Global IDs/changed versions deduplicated across queries, with membership retained. 100 observed facets are not proven exhaustive; duplicate pagination/total drift, failed seed and type semantic mismatches remain explicit. No relevant-body acquisition, current-law/factual validation, index/train permission or knowledge acceptance.')
+atomic_json(r / 'data/manifests' / run / 'consumption.json', result)
+atomic_json(r / 'docs/research/global-continuation-review-20261028-01/wds-union-reference-audit.json', result)
+atomic_json(w / '_wds-audit-status.json', dict(at=now(), pid=os.getpid(), status='passed', unique_document_ids=unique_ids, distinct_provider_versions=versions))
+print(json.dumps({k: result[k] for k in ('status','counts','unique_document_ids','distinct_provider_versions','cross_query_repeated_ids','cross_query_changed_ids')}, indent=2))

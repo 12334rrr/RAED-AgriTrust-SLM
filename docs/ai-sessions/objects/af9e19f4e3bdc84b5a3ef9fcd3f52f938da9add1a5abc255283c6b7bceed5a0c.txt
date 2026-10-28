@@ -1,0 +1,12 @@
+from pathlib import Path
+import json,time,sqlite3
+from raed_agritrust.acquisition import Queue
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();p=r/'configs/acquisition/global-expansion-20261024/uk-guidance-assets-20261028.json';plan=json.loads(p.read_text());worker=Queue(r,plan);deadline=time.monotonic()+24*3600
+while True:
+ state=worker.run()
+ if state['status']=='snapshot_complete'or any(o['state']=='blocked_access'for o in state['objects']):break
+ with sqlite3.connect(worker.directory/'_queue.sqlite')as db:retry=db.execute("SELECT MIN(MAX(o.next_retry,s.next_retry)) FROM object o JOIN source s ON o.source_id=s.id WHERE o.state IN ('queued','retry_wait') AND o.attempts<2 AND s.blocked=0").fetchone()[0]
+ if retry is None or time.monotonic()+max(0,retry-time.time())>=deadline:break
+ while time.time()<retry:time.sleep(min(30,max(.1,retry-time.time())))
+atomic_json(worker.directory/'_consumer-exit.json',dict(at=now(),status=state['status'],verified_objects=state['verified_objects'],verified_bytes=state['verified_bytes'],scope='Transport-verified original assets only; no parsing/index/rights/quality qualification from download.'))

@@ -1,0 +1,96 @@
+{
+  "at": "2026-10-27T18:24:40+00:00",
+  "scope": "Actual process observations and OS leases at this instant; source counts can advance later. Missing lock timestamp alone is not process liveness.",
+  "workers": [
+    {
+      "actual_lease": true,
+      "actual_process": "PID ELAPSED STAT  %CPU COMMAND\n96195   27:40 S      0.0 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u /Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_pmc.py --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --search /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261028-01/_search-wave-12.json --run-id global-pmc-continuation-20261027-12 --config-dir /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261028-01/_configs-wave-12 --versions /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+      "actual_process_live": true,
+      "completed_pages": null,
+      "discovery_urls": null,
+      "metrics": null,
+      "pid": 96195,
+      "run_id": "global-pmc-continuation-supervisor-20261028-01",
+      "status": "running",
+      "verified_bytes": null,
+      "verified_objects": null
+    },
+    {
+      "actual_lease": true,
+      "actual_process": "PID ELAPSED STAT  %CPU COMMAND\n96194   27:41 Ss     0.0 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_licensed_pmc_waves.py --config configs/acquisition/global-expansion-20261024/licensed-pmc-public-continuation-20261028.json --run-id global-licensed-pmc-public-followup-20261028-01 --max-hours 24",
+      "actual_process_live": true,
+      "completed_pages": null,
+      "discovery_urls": null,
+      "metrics": null,
+      "pid": 96194,
+      "run_id": "global-licensed-pmc-public-followup-20261028-01",
+      "status": "waiting_for_live_upstream_wave",
+      "verified_bytes": null,
+      "verified_objects": null
+    },
+    {
+      "actual_lease": true,
+      "actual_process": "PID  ELAPSED STAT  %CPU COMMAND\n65495 01:49:33 Ss     0.0 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/global-completed-consumption-20261028-01/_consume_uk_guidance_queue.py",
+      "actual_process_live": true,
+      "completed_pages": null,
+      "discovery_urls": null,
+      "metrics": null,
+      "pid": 65495,
+      "run_id": "global-uk-guidance-landing-evidence-20261028-01",
+      "status": "acquiring",
+      "verified_bytes": 68148351,
+      "verified_objects": 854
+    },
+    {
+      "actual_lease": true,
+      "actual_process": "PID ELAPSED STAT  %CPU COMMAND\n18822   05:22 Ss     0.1 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/global-continuation-review-20261028-01/_consume_uk_guidance_assets.py",
+      "actual_process_live": true,
+      "completed_pages": null,
+      "discovery_urls": null,
+      "metrics": null,
+      "pid": 18822,
+      "run_id": "global-uk-guidance-assets-20261028-01",
+      "status": "acquiring",
+      "verified_bytes": 415580018,
+      "verified_objects": 25
+    },
+    {
+      "actual_lease": true,
+      "actual_process": "PID ELAPSED STAT  %CPU COMMAND\n 7776   14:48 Ss     5.2 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/global-continuation-review-20261028-01/_walk_ilri_archive.py",
+      "actual_process_live": true,
+      "completed_pages": 93,
+      "discovery_urls": 726,
+      "metrics": null,
+      "pid": 7776,
+      "run_id": "global-ilri-publications-archive-20261028-01",
+      "status": "acquiring_declared_archive_page",
+      "verified_bytes": null,
+      "verified_objects": null
+    },
+    {
+      "actual_lease": false,
+      "actual_process": "PID ELAPSED STAT  %CPU COMMAND",
+      "actual_process_live": false,
+      "completed_pages": null,
+      "discovery_urls": null,
+      "metrics": {
+        "buckets_observed": 262141,
+        "components": 472999,
+        "fingerprinted_records": 901051,
+        "lexical_near_relations": 7073,
+        "max_bucket_records": 66,
+        "observed_records": 903206,
+        "potential_cross_split_components": 194,
+        "records_in_potential_cross_split_components": 1073,
+        "relations_with_number_or_condition_difference": 1162,
+        "short_records_not_in_near_search": 2155,
+        "unique_radius_candidates": 7613
+      },
+      "pid": 12038,
+      "run_id": "global-lexical-near-20261028-01",
+      "status": "lexical_audit_complete",
+      "verified_bytes": null,
+      "verified_objects": null
+    }
+  ]
+}

@@ -315,6 +315,34 @@
     {
       "name": "世界银行文献目录99k部分前缀[未证明完整覆盖]",
       "status_ref": "data/manifests/global-worldbank-wds-prefix-20261028-01/consumption.json"
+    },
+    {
+      "name": "PMC剩余160239 ID续取[未完成/非合格计数]",
+      "status_ref": "data/interim/global-pmc-continuation-supervisor-20261028-01/_status.json"
+    },
+    {
+      "name": "PMC续波逐篇许可消费[等待真实完成波次]",
+      "status_ref": "data/interim/global-licensed-pmc-public-followup-20261028-01/_status.json"
+    },
+    {
+      "name": "世界银行201298唯一文献ID原文审核[目录隔离:非知识]",
+      "status_ref": "data/manifests/global-worldbank-wds-union-reference-20261028-01/consumption.json"
+    },
+    {
+      "name": "英国指导正文具体版次用途审核v2[阶段审核:尚未索引]",
+      "status_ref": "data/manifests/global-uk-guidance-purpose-review-20261028-02/consumption.json"
+    },
+    {
+      "name": "英国1662指导附件原件获取[隔离:逐文件许可/正文待审]",
+      "status_ref": "data/interim/global-uk-guidance-assets-20261028-01/_status.json"
+    },
+    {
+      "name": "ILRI官方畜牧出版物目录[发现隔离:非知识]",
+      "status_ref": "data/interim/global-ilri-publications-archive-20261028-01/_status.json"
+    },
+    {
+      "name": "903206片段全库词面近重复审核[语义召回未测]",
+      "status_ref": "data/interim/global-lexical-near-20261028-01/_status.json"
     }
   ],
   "schema_version": "acquisition-dashboard-registry-v1",
