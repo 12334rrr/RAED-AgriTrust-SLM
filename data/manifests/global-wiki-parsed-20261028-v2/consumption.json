@@ -1,0 +1,83 @@
+{
+  "at": "2026-10-28T03:00:46+00:00",
+  "config_sha256": "f387fd42325fbed960cea534c0624b2607fdc169544ab4971f38ac92edbea911",
+  "counts": {
+    "en_parsed": 6825,
+    "parsed_chars": 45080136,
+    "parsed_records": 8403,
+    "references": 166907,
+    "source_chars": 100003232,
+    "tables": 2094,
+    "templates": 109383,
+    "zh_parsed": 1578
+  },
+  "database_path": "data/quarantine/wiki-parsed/global-wiki-parsed-20261028-v2/records.sqlite",
+  "database_sha256": "ccc2460a8b3d8168fbf7196ab0558166b4850923eaee1c63f8f180e71cc56455",
+  "distillation_generated": 0,
+  "failures_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "formal_R1": 0,
+  "implementation_sha256": {
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/__init__.py": "62fdc858502bc9f70a0b4b8adb3506b16b87bb090f52a1fb5dbfc222bbba5779",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/definitions.py": "4fbbf0bec876ab72e5aecb67d1686f7cf09f349864804369b11b50397170c50b",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/__init__.py": "71cdb285040f2e46f397c0b50eed3e92dfe0eac4269127df12a352fc25f98d71",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/_base.py": "17a497d09427c2863093b96cf033490976b1db99d8b4e750e3297c9a5f899ff3",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/argument.py": "03277da83c15bdb9ae92eb9e8a77489727f23206bd284edd857c2351bf849aa7",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/comment.py": "453b4ea56c1517c3f16f9001255403f19bea8b6cedefe18d1bf72d4523576ae8",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/external_link.py": "82ae7dd47b8e41a2ef588986d71e4624143168971d9547a8c5b199f993e1644e",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/extras/__init__.py": "c0ce188d21f5a56b3d352948a3c70289547feddd143ffc0fd7aa7ef069588d4a",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/extras/attribute.py": "32da950382ce1bf12db23f85e5e3c93078e7a726f8dca8f1fa39331054133db3",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/extras/parameter.py": "1575bfd4f74cebb9a72220b4908b689a99831dbd164cd5c28311a846c13b6bc8",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/heading.py": "5e3d677e47f3c6dea331da1dd55b2ec2b94eb6d54184fe31d27914155d8710a7",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/html_entity.py": "78b9d55e60a24448bb07c4b8ede44f1809027ab5fa26fd0c391bfe574c3c021d",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/tag.py": "adca407e613db103265a27deed152dc837bb2522f8a223e83020da7cb5e4cb80",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/template.py": "bd96eb2f08beaed8c85b8902ccef3b0516dfd8a1ec816deb18349f1ead99e392",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/text.py": "c339d743c0f8737f49b61ebad7476e969fa902c9ca1e8a207262d9418084a555",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/wikilink.py": "e2420e4e86536b21b259e106ac73537400d2f0f3b9e851e1c1bb93e0ade23dea",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/__init__.py": "6ec712c3b6aedb82e75630e8ef52dc49fd4def639317fe173ce28b10aa282f43",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/builder.py": "8be91e53fbc82cddb3cf0b0af9d99728b8fe94eadcc98b460fb33083b01e608d",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/contexts.py": "cf101b751f0fa6d9e757baf5d0c9bed559a4705fe1fb311ec756f1c345e2e7e1",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/errors.py": "ddbce0188812a5d738449c3f26e20298734cf066b4da7cea4d0b316b1edf7c58",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/tokenizer.py": "ae803daf50c380a1173b192a162cd8cb4da429c68b109743d3122530d6ce6b3f",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/tokens.py": "087fe51e2d5dd5cdce666ce50b9b8e82449144a12cd0555b4b010438f461bab3",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/__init__.py": "223642aaa346fe41c0a432e87b29b17674bf9ad8f7a3efaf28b1fbf3f1d30f9f",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/list_proxy.py": "fcaadc1b0fb04fbecd5254e18fd720cacae80e675f589ca8335e77aff383053d",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/smart_list.py": "1d53a493a33b9e5a270336b6f5a000eeef125cab24e64915cf7f266a9fca55a0",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/utils.py": "1495fe5abd8d8a6aed3613a3068c01576f06d4625fd44e3d97ff78209b16d6b7",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/string_mixin.py": "676e356f920e24ca464248556269732b0e8ae7075223884fcd4997ef2139b85a",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/utils.py": "ccca4d9b78eaa1b719ac6992d3c95dc42a1bcc56b7f169ee5fc6cf1a7e75ceaf",
+    "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/wikicode.py": "eaa9888389c7044eaef67ac3e18caa0c67f0fccb63facd256c4c937fd90138f5",
+    "src/raed_agritrust/data_pipeline/wiki_plaintext.py": "8059e7b9229087157cb29a6ec24a7aaef76c8828a9106be66b1dedded3a0511d",
+    "src/raed_agritrust/data_pipeline/wiki_reparse.py": "f89acd0530efc7cd32fd8aedbf31fabe959eefdd6ab6b96775c620038789d9aa"
+  },
+  "index_eligible_chunks": 0,
+  "inputs": [
+    {
+      "language": "zh",
+      "path": "data/quarantine/full-unification/global-wiki-zh-20261024-v2-full/state.sqlite",
+      "records": 1578,
+      "sha256": "7c12c661dcd5957177dd4beabf0bf8ff6a60843eea2b1f8c042366c962c340e0"
+    },
+    {
+      "language": "en",
+      "path": "data/quarantine/full-unification/global-wiki-en-20261024-v2-full/state.sqlite",
+      "records": 6825,
+      "sha256": "3e4c4400b50aa8b26cfe3b72628d9bb6d846b7b646679663c3932fa82c146ae0"
+    }
+  ],
+  "issue_record_counts": {
+    "explicit_superscript_or_subscript": 617,
+    "media_or_category_omitted": 8327,
+    "table_requires_structural_review": 1066,
+    "third_party_quotation": 138,
+    "unexpanded_template": 8372,
+    "unrecognized_html_tag": 983,
+    "unrendered_structure": 74
+  },
+  "parser_version": "wiki-structured-plaintext-v2",
+  "run_id": "global-wiki-parsed-20261028-v2",
+  "schema_version": "wiki-structured-parse-release-v1",
+  "scope": "Every frozen selected parent attempted; explicit unsupported structures and failures retained. Local candidate inspection, not permission expansion or a claim of complete MediaWiki rendering.",
+  "source_node_coverage": 1.0,
+  "status": "parsed_quarantined",
+  "train": 0
+}

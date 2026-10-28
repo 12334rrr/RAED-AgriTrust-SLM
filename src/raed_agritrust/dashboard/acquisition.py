@@ -3,6 +3,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+from ..data_pipeline.contract import file_hash
 
 RELEASE_SCHEMAS = ('acquisition-index-release-v1', 'acquisition-index-release-v2',
                    'agris-metadata-index-release-v1','consolidated-index-release-v1')
@@ -77,6 +78,7 @@ def status(root: Path):
              'parsed_pdfs','expected_verified_pdfs','failed_pdfs','pages','exact_fragment_mapping_pages',
              'fulltext_records','characters','verified_assets','expected_assets','observed_status',
              'normalization_completed','normalized_records','candidate_unique_chunks','live_lease','staged_corpus_bytes',
+             'parsed_records','parsed_characters','parse_failed','parent_contexts','context_chunks',
              'output_id','supersedes','retained_vs_prior','newly_indexed_vs_prior','removed_vs_prior','by_license',
              'index_role','cohort_count','input_cohorts','exact_duplicate_rows','index_quarantined_unique_texts')},
              'name':spec['name'],'expected_objects':len(objects) if objects else None,
@@ -90,12 +92,26 @@ def status(root: Path):
     for release_id,(payload,index) in releases.items():
         for prior_id in payload.get('supersedes',[]):
             prior=releases.get(prior_id)
-            if (prior and prior_id!=release_id and payload.get('base_run')
+            legacy_binding=(prior and prior_id!=release_id and payload.get('base_run')
                     and payload['base_run']==prior[0].get('base_run')
                     and payload.get('prior_corpus_sha256')
-                    and payload['prior_corpus_sha256']==prior[0].get('corpus_sha256')):
+                    and payload['prior_corpus_sha256']==prior[0].get('corpus_sha256'))
+            frozen_input=payload.get('input',{})
+            replacement_binding=False
+            if prior and prior_id!=release_id and isinstance(frozen_input,dict)and frozen_input.get('run_id')==prior_id and frozen_input.get('sha256')==prior[0].get('corpus_sha256'):
+                relative=frozen_input.get('consumption_path','')
+                if relative==f'data/manifests/{prior_id}/consumption.json'and read(relative)==prior[0]:
+                    replacement_binding=file_hash(root/relative)==frozen_input.get('consumption_sha256')
+            if legacy_binding or replacement_binding:
                 runs[prior[1]]['active_release']=False
                 runs[prior[1]].setdefault('superseded_by',[]).append(release_id)
+    active=read('data/manifests/active-consolidated-index.json')
+    if active:
+        active_manifest=read(active.get('consumption_path',''))
+        if active_manifest and file_hash(root/active['consumption_path'])==active.get('consumption_sha256')and active_manifest.get('output_id')==active.get('run_id'):
+            for release_id,(payload,index)in releases.items():
+                if payload.get('index_role')=='consolidated_view':
+                    runs[index]['active_release']=release_id==active['run_id']
     catalog=read(config['source_catalog'])
     return {'schema_version':'acquisition-dashboard-v1','runs':runs,
             'sources':[{k:s.get(k) for k in ('source_family_name','status','http_status','blocker','next_action')}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-10-28-corpus-wiki-remediation-01",
+  "created_at_utc": "2026-10-28T04:08:42.956589+00:00",
+  "git_head_before_archive": "903b595aa6465858764ef7d0028ec7933d01e922",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "docs/ai-sessions/2026-10-28-corpus-wiki-remediation-01.md",
+      "archive_path": "docs/ai-sessions/objects/8884b4bb3f85db2fb6d2340c89986452e966fbf65a1e8e575de43e78a79f5674.txt",
+      "sha256": "8884b4bb3f85db2fb6d2340c89986452e966fbf65a1e8e575de43e78a79f5674",
+      "bytes": 7746
+    },
+    {
+      "original_path": "docs/research/corpus-wiki-remediation-20261028-01/progress.md",
+      "archive_path": "docs/ai-sessions/objects/fbcb2c9ccaaa9c5ec50e84a8516aaf69f10b1c438f14d5334ea3fa7de432181e.txt",
+      "sha256": "fbcb2c9ccaaa9c5ec50e84a8516aaf69f10b1c438f14d5334ea3fa7de432181e",
+      "bytes": 8749
+    },
+    {
+      "original_path": "docs/research/corpus-wiki-remediation-20261028-01/checkpoint.json",
+      "archive_path": "docs/ai-sessions/objects/c0cfa05f61cc696880a78c12346eb159eaf1d2ed3b1d9b905a307581f41a20b0.txt",
+      "sha256": "c0cfa05f61cc696880a78c12346eb159eaf1d2ed3b1d9b905a307581f41a20b0",
+      "bytes": 9831
+    },
+    {
+      "original_path": "docs/research/corpus-wiki-remediation-20261028-01/full-boundary-union-audit.json",
+      "archive_path": "docs/ai-sessions/objects/777f5fa8693e24db173b097890472a269a6f4c74f1cba95dc7ea0a0f1e9fd343.txt",
+      "sha256": "777f5fa8693e24db173b097890472a269a6f4c74f1cba95dc7ea0a0f1e9fd343",
+      "bytes": 3135
+    },
+    {
+      "original_path": "docs/research/corpus-wiki-remediation-20261028-01/wiki-source-integrity-audit.json",
+      "archive_path": "docs/ai-sessions/objects/c1b72d9b93007cd0b3547cfc17eb92b64ab42ea885d7dddbf4dc5360bf4baaf7.txt",
+      "sha256": "c1b72d9b93007cd0b3547cfc17eb92b64ab42ea885d7dddbf4dc5360bf4baaf7",
+      "bytes": 912
+    },
+    {
+      "original_path": "src/raed_agritrust/auto_release/approved_boundaries.py",
+      "archive_path": "docs/ai-sessions/objects/515c21846b95ee273171b3423c4933f469d892d1d82ff60b5e6c058b300a148f.txt",
+      "sha256": "515c21846b95ee273171b3423c4933f469d892d1d82ff60b5e6c058b300a148f",
+      "bytes": 8281
+    },
+    {
+      "original_path": "src/raed_agritrust/auto_release/boundary_batch.py",
+      "archive_path": "docs/ai-sessions/objects/8666064ad5453ec7767ee899a0c1d45951f0eb9cfee5c4889704e4672e9c6b0d.txt",
+      "sha256": "8666064ad5453ec7767ee899a0c1d45951f0eb9cfee5c4889704e4672e9c6b0d",
+      "bytes": 9912
+    },
+    {
+      "original_path": "src/raed_agritrust/auto_release/corpus_context.py",
+      "archive_path": "docs/ai-sessions/objects/d57b8aa1d5e64526e066c856616005d1fc470ba592de56c2ce2bdf83f2f142ad.txt",
+      "sha256": "d57b8aa1d5e64526e066c856616005d1fc470ba592de56c2ce2bdf83f2f142ad",
+      "bytes": 8281
+    },
+    {
+      "original_path": "src/raed_agritrust/data_pipeline/wiki_plaintext.py",
+      "archive_path": "docs/ai-sessions/objects/8059e7b9229087157cb29a6ec24a7aaef76c8828a9106be66b1dedded3a0511d.txt",
+      "sha256": "8059e7b9229087157cb29a6ec24a7aaef76c8828a9106be66b1dedded3a0511d",
+      "bytes": 6615
+    },
+    {
+      "original_path": "src/raed_agritrust/data_pipeline/wiki_reparse.py",
+      "archive_path": "docs/ai-sessions/objects/f89acd0530efc7cd32fd8aedbf31fabe959eefdd6ab6b96775c620038789d9aa.txt",
+      "sha256": "f89acd0530efc7cd32fd8aedbf31fabe959eefdd6ab6b96775c620038789d9aa",
+      "bytes": 7938
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/context.py",
+      "archive_path": "docs/ai-sessions/objects/ce29c3f53ef35860eef47747f0290c1850fb68f3ec86f7f4a17a21cf67f3add3.txt",
+      "sha256": "ce29c3f53ef35860eef47747f0290c1850fb68f3ec86f7f4a17a21cf67f3add3",
+      "bytes": 8338
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/wiki.py",
+      "archive_path": "docs/ai-sessions/objects/091b31ef7a9b16751d06fb7a5a67eb81dc5fd4e816a9a2ef14a959d77c3f840e.txt",
+      "sha256": "091b31ef7a9b16751d06fb7a5a67eb81dc5fd4e816a9a2ef14a959d77c3f840e",
+      "bytes": 5463
+    },
+    {
+      "original_path": "data/interim/corpus-wiki-remediation-20261028-01/_bulk_publish.py",
+      "archive_path": "docs/ai-sessions/objects/2e1ab0e4a26701baec95b2fb4ceff0132e4d7c8b53fac4de4e76aa5148912f52.txt",
+      "sha256": "2e1ab0e4a26701baec95b2fb4ceff0132e4d7c8b53fac4de4e76aa5148912f52",
+      "bytes": 3083
+    },
+    {
+      "original_path": "data/interim/corpus-wiki-remediation-20261028-01/_context_observer.py",
+      "archive_path": "docs/ai-sessions/objects/2e8add36b4ae5e5fbed313bc64e616fed0b118dcf1e7222058c371dbda630d93.txt",
+      "sha256": "2e8add36b4ae5e5fbed313bc64e616fed0b118dcf1e7222058c371dbda630d93",
+      "bytes": 1364
+    },
+    {
+      "original_path": "data/interim/corpus-wiki-remediation-20261028-01/_audit_wiki.py",
+      "archive_path": "docs/ai-sessions/objects/2aa6e2cb5c3cc33bcd71adc6e4e65d20a7fc57d0f5725c1f8a55bbe2ee659984.txt",
+      "sha256": "2aa6e2cb5c3cc33bcd71adc6e4e65d20a7fc57d0f5725c1f8a55bbe2ee659984",
+      "bytes": 3983
+    },
+    {
+      "original_path": "data/interim/corpus-wiki-remediation-20261028-01/_inventory_boundaries.py",
+      "archive_path": "docs/ai-sessions/objects/3769b4ef0093c22b2dd7366940d9a42deb826b1ab37ae086b1e85df03e90867f.txt",
+      "sha256": "3769b4ef0093c22b2dd7366940d9a42deb826b1ab37ae086b1e85df03e90867f",
+      "bytes": 3064
+    },
+    {
+      "original_path": "data/interim/corpus-wiki-remediation-20261028-01/_archive_closed_selection.py",
+      "archive_path": "docs/ai-sessions/objects/58a2a92d655f751e178b798ff231d8b33d404e0703053ad0cd88a704a0b0117a.txt",
+      "sha256": "58a2a92d655f751e178b798ff231d8b33d404e0703053ad0cd88a704a0b0117a",
+      "bytes": 6055
+    },
+    {
+      "original_path": "data/interim/corpus-wiki-remediation-20261028-01/_archive_closed_selection_v2.py",
+      "archive_path": "docs/ai-sessions/objects/b2e9906230525474f503a4361b7a5c49414420fd3cb4ec6bef48658b469ebcb9.txt",
+      "sha256": "b2e9906230525474f503a4361b7a5c49414420fd3cb4ec6bef48658b469ebcb9",
+      "bytes": 6061
+    },
+    {
+      "original_path": "data/interim/corpus-wiki-remediation-20261028-01/_wiki_plaintext_v1.py",
+      "archive_path": "docs/ai-sessions/objects/a2f9be6c38fa76b0fdd09445c639a0624e00429948488f6dd60b5ca849f101d7.txt",
+      "sha256": "a2f9be6c38fa76b0fdd09445c639a0624e00429948488f6dd60b5ca849f101d7",
+      "bytes": 6441
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+import json,time
+from pathlib import Path
+from raed_agritrust.acquisition import lease
+from raed_agritrust.auto_release.corpus_context import build
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();work=root/'data/interim/corpus-wiki-remediation-20261028-01';status=work/'_context-status.json'
+with lease(work/'_context-observer.lock'):
+ try:
+  deadline=time.monotonic()+3*3600
+  while time.monotonic()<deadline:
+   p=work/'_bulk-status.json';up=json.loads(p.read_text())if p.exists()else{}
+   if up.get('status')=='failed':raise RuntimeError('upstream boundary repair failed; no context activation')
+   if up.get('status')=='activated':
+    atomic_json(status,dict(at=now(),status='building',run_id=up['run_id']));result=build(root,up['run_id'])
+    atomic_json(root/'docs/research/corpus-wiki-remediation-20261028-01/full-context-integrity.json',result)
+    atomic_json(status,dict(at=now(),status='activated',run_id=up['run_id'],chunks=result['chunks'],parents=result['parent_contexts']));break
+   atomic_json(status,dict(at=now(),status='waiting_for_frozen_boundary_union'));time.sleep(20)
+  else:raise TimeoutError('upstream boundary union still unfinished after context observer time cap')
+ except BaseException as exc:
+  atomic_json(status,dict(at=now(),status='failed',error_type=type(exc).__name__,reason=str(exc)));raise

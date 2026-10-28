@@ -1,0 +1,50 @@
+{
+  "at": "2026-10-28T03:03:53+00:00",
+  "base_run": "rebuild-20261020-01-provenance-v4-index",
+  "boundary_reference_audit_path": "docs/research/corpus-wiki-remediation-20261028-01/global-legacy-boundary-20261028-index-audit.json",
+  "boundary_reference_audit_sha256": "660a3140c9ca4fa9ceb72119f9518f9752c11393ab449420c4428e497d68680f",
+  "boundary_version": "agris-approved-sentence-boundaries-v2",
+  "config_sha256": "17acd75d8514e76b8910aaa28e6bcfb3fd625cceee0dfaafca1255107e0ece28",
+  "corpus_sha256": "1b8fe48913636b36356db11fe4add2515eda670c472ba4c484929f908e2c4801",
+  "counts": {
+    "agris_parents_checked": 13789,
+    "complete_approved_parents": 13619,
+    "fully_quarantined_parents": 1,
+    "input_chunks": 231718,
+    "partially_approved_parents": 170,
+    "revised_agris_chunks": 18780,
+    "unchanged_non_agris_chunks": 207232
+  },
+  "distillation_generated": 0,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 226012,
+  "indexed_id_coverage": 1.0,
+  "input": {
+    "consumption_path": "data/manifests/rebuild-20261020-01-provenance-v4-index/consumption.json",
+    "consumption_sha256": "62d3d442f3e9067a2f25f8fde2ae07354cbfdb5474d9e4d9af9099392ec5309f",
+    "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v4-index/knowledge_corpus.jsonl",
+    "run_id": "rebuild-20261020-01-provenance-v4-index",
+    "sha256": "3b3e0d2f0a42fb507b9a94103e68a73684194cff3a83e9cf91d1c26ba37ba074"
+  },
+  "lookup_sha256": "3e35d8d15b8a8978a4320b5d032f87ded533728d2c36d411c6e0e4580af2ec41",
+  "output_id": "global-legacy-boundary-20261028-index",
+  "removed_character_reasons": {
+    "insufficient_coherent_content": 156,
+    "leading_incomplete_sentence": 1114,
+    "oversize_indivisible_sentence": 7333,
+    "trailing_incomplete_sentence": 25567
+  },
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Approved source sentence boundary repair; unsupported edges/oversize material remain in recorded quarantine, original snapshots retained. No new rights or formal knowledge acceptance.",
+  "source_parent_database": {
+    "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+    "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+  },
+  "status": "partial_ready",
+  "supersedes": [
+    "rebuild-20261020-01-provenance-v4-index"
+  ],
+  "train": 0
+}

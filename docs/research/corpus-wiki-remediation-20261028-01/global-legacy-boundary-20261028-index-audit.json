@@ -1,0 +1,32 @@
+{
+  "actual_index_lookup_and_corpus_payloads_reconciled": true,
+  "all_approved_characters_accounted_for": true,
+  "at": "2026-10-28T03:03:50+00:00",
+  "corpus_sha256": "1b8fe48913636b36356db11fe4add2515eda670c472ba4c484929f908e2c4801",
+  "counts": {
+    "agris_parents_checked": 13789,
+    "complete_approved_parents": 13619,
+    "fully_quarantined_parents": 1,
+    "input_chunks": 231718,
+    "partially_approved_parents": 170,
+    "revised_agris_chunks": 18780,
+    "unchanged_non_agris_chunks": 207232
+  },
+  "formal_R1": 0,
+  "full_original_agris_input_coverage": true,
+  "inherited_rights_source_and_frozen_splits_preserved": true,
+  "input_corpus_sha256": "3b3e0d2f0a42fb507b9a94103e68a73684194cff3a83e9cf91d1c26ba37ba074",
+  "no_new_source_characters": true,
+  "removed_character_reasons": {
+    "insufficient_coherent_content": 156,
+    "leading_incomplete_sentence": 1114,
+    "oversize_indivisible_sentence": 7333,
+    "trailing_incomplete_sentence": 25567
+  },
+  "run_id": "global-legacy-boundary-20261028-index",
+  "schema_version": "approved-boundary-conservation-audit-v1",
+  "scope": "Full frozen-parent/approved-character conservation; prior source-reference audits remain applicable. No new source purpose, factual or semantic acceptance.",
+  "source_parent_database_sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11",
+  "status": "passed",
+  "unchanged_other_source_rows_compared": true
+}

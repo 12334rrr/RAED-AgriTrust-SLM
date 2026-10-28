@@ -1,0 +1,52 @@
+from collections import Counter
+import json,sqlite3
+from pathlib import Path
+from raed_agritrust.data_pipeline.contract import file_hash,text_hash,digest
+from raed_agritrust.data_pipeline.store import Store
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+
+root=Path.cwd();run='global-wiki-parsed-20261028-v2';mp=root/'data/manifests'/run/'consumption.json'
+m=json.loads(mp.read_text());path=root/m['database_path'];before=file_hash(path)
+assert before==m['database_sha256']
+sources={};expected=0
+for ref in m['inputs']:
+ p=root/ref['path'];assert file_hash(p)==ref['sha256']
+ sources[ref['language']]=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True);expected+=ref['records']
+counts=Counter();seen=set()
+with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)as db:
+ for cid,lang,payload in db.execute('SELECT id,language,payload FROM records'):
+  row=Store.unpack(payload);raw=row['source_text'];parsed=row['parsed'];old=sources[lang].execute('SELECT payload FROM records WHERE rid=?',(row['parent_record_id'],)).fetchone()
+  assert old is not None;parent=Store.unpack(old[0]);meta=parent['metadata']
+  assert raw==parent['content']['text'] and text_hash(raw)==row['parent_doc_version']==parsed['source_text_sha256']
+  assert row['source_hash']==parent['source_hash'] and row['upstream_locator']==parent['upstream_locator']
+  assert row['rights']==parent['rights'] and row['source_family']==parent['source_family']
+  group,split=sources[lang].execute('SELECT group_id,split FROM split_groups WHERE family=?',(parent['source_family'],)).fetchone()
+  assert (row['split_group_id'],row['split'])==(group,split)
+  assert row['source_attribution']=={k:meta.get(k)for k in ['canonical_url','revision_url','revision_id','revision_timestamp','page_id','license_declarations','obligations']}
+  assert cid==row['record_id']==digest([row['parent_record_id'],parsed['parser_version'],parsed['text_sha256']])
+  cursor=0;parts=[];anchors=set()
+  for s in parsed['segments']:
+   a,b=s['source_start'],s['source_end'];assert a==cursor and a<=b<=len(raw)
+   assert text_hash(raw[a:b])==s['source_sha256']
+   if s['node_kind']=='Text':assert s['text']==raw[a:b]
+   parts.append(s['text']);cursor=b;anchors.add((a,b));counts['verified_source_nodes']+=1
+  assert cursor==len(raw) and ''.join(parts)==parsed['text'] and text_hash(parsed['text'])==parsed['text_sha256']
+  assert parsed['structured_span_scope'].startswith('enclosing_top_level_syntax_node')
+  for kind in ('references','templates','tables','media'):
+   for obj in parsed[kind]:assert tuple(obj['enclosing_source_span'])in anchors
+  assert row['parent_record_id']not in seen;seen.add(row['parent_record_id']);counts[lang+'_records']+=1
+  counts['records']+=1
+assert counts['records']==expected==m['counts']['parsed_records']==8403
+assert not m['counts'].get('parse_failed')
+for ref in m['inputs']:
+ sources[ref['language']].close();assert file_hash(root/ref['path'])==ref['sha256']
+assert file_hash(path)==before
+report=root/'docs/research/corpus-wiki-remediation-20261028-01/wiki-source-integrity-audit.json'
+audit=dict(schema_version='wiki-structured-source-integrity-audit-v1',at=now(),status='passed',run_id=run,
+           counts=dict(counts),all_selected_source_parents_verified=True,all_source_node_spans_verified=True,
+           parsed_text_reconstructed_from_segments=True,rights_attribution_and_frozen_splits_unchanged=True,
+           database_sha256=before,consumption_sha256=file_hash(mp),formal_R1=0,
+           scope='Full source/AST span and output reconstruction audit; nested structure anchors are enclosing nodes, not falsely precise item offsets. Does not prove MediaWiki template rendering or factual correctness.')
+atomic_json(report,audit)
+atomic_json(root/'data/manifests/active-wiki-parsed.json',dict(run_id=run,consumption_path=str(mp.relative_to(root)),consumption_sha256=file_hash(mp),audit_path=str(report.relative_to(root)),audit_sha256=file_hash(report)))
+print(json.dumps(audit,indent=2))

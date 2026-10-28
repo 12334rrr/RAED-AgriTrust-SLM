@@ -20,3 +20,5 @@ World Bank公开JSON来源可选调用既有`/usr/bin/curl` 8.7.1，逐计划固
 ## Poppler 26.05.0（可选本地只读渲染工具）
 
 本轮使用Codex既有bundle26.1025.11240中的独立pdfinfo/pdftoppm命令；官方26.05.0源码归档、COPYING及pdftoppm头部声明已核验为GPL v2或以后版本。源码、二进制未纳入本仓库分发；使用位置为本地PDF页面检查，非项目Python链接组件。来源：https://poppler.freedesktop.org/poppler-26.05.0.tar.xz；源码/文件hash及运行包版本见本轮poppler-source-review.json。PDF内容自己的许可与工具许可分别管理。
+
+维基语法解析可选使用 mwparserfromhell 0.7.2（MIT），2026-10-28从官方PyPI获取与当前cp313/macOS arm64兼容的wheel，逐包核对PyPI SHA及包内LICENSE后仅安装到被忽略的data/interim隔离运行时。未复制上游实现或将软件源码/二进制纳入Git；新写适配器调用其公开AST API，不执行模板、Lua或外链。运行时与各代码文件哈希已固定；若以后分发该运行时，必须保留其版权、许可及免责声明。解析器许可不替代Wikipedia文本的CC BY-SA、署名、例外及用途审核。版本和官方来源见dependencies.csv及parser-provenance.json。

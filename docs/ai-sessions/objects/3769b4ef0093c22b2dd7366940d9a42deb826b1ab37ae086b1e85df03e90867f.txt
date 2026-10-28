@@ -1,0 +1,43 @@
+import json,sqlite3
+from collections import Counter
+from pathlib import Path
+from raed_agritrust.auto_release.abstract_boundaries import complete_parent
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+from raed_agritrust.data_pipeline.contract import file_hash
+root=Path.cwd();work=root/'data/interim/corpus-wiki-remediation-20261028-01'
+cfg=json.loads((root/'configs/acquisition/global-expansion-20261024/consolidated-abstract-boundary-20261028.json').read_text())
+path=work/'_approved-spans.sqlite'
+if path.exists():raise FileExistsError('immutable grouping inventory already exists')
+db=sqlite3.connect(path);db.execute('PRAGMA journal_mode=OFF');db.execute('CREATE TABLE spans(cohort TEXT,rid TEXT,version TEXT,sha TEXT,start INTEGER,offset INTEGER,bytes INTEGER,cid TEXT)')
+refs={r['run_id']:r for r in cfg['inputs']};counts=Counter();reasons=Counter();cohorts=Counter();samples=[]
+for ref in cfg['inputs']:
+ p=root/ref['path'];assert file_hash(p)==ref['sha256']
+ with p.open('rb')as handle:
+  while True:
+   off=handle.tell();line=handle.readline()
+   if not line:break
+   r=json.loads(line);counts['all_input_chunks']+=1
+   if r.get('upstream_locator',{}).get('type')!='agris':continue
+   counts['agris_chunks']+=1;cohorts[ref['run_id']]+=1
+   db.execute('INSERT INTO spans VALUES(?,?,?,?,?,?,?,?)',(ref['run_id'],r['record_id'],r['doc_version'],r['source_hash'],r['char_start'],off,len(line),r['chunk_id']))
+ db.commit();print('registered',ref['run_id'],flush=True)
+db.execute('CREATE INDEX parent_order ON spans(cohort,rid,version,sha,start)');db.commit()
+for cohort in cohorts:
+ ref=refs[cohort];p=root/ref['path'];assert file_hash(p)==ref['sha256']
+ with p.open('rb')as handle:
+  for rid,ver,sha in db.execute('SELECT DISTINCT rid,version,sha FROM spans WHERE cohort=?',(cohort,)):
+   group=[]
+   for off,size in db.execute('SELECT offset,bytes FROM spans WHERE cohort=? AND rid=? AND version=? AND sha=? ORDER BY start',(cohort,rid,ver,sha)):
+    handle.seek(off);group.append(json.loads(handle.read(size)))
+   counts['agris_parents']+=1
+   try:
+    text=complete_parent(group);counts['complete_approved_parents']+=1;counts['complete_approved_chars']+=len(text)
+   except ValueError as exc:
+    reasons[str(exc)]+=1
+    if len(samples)<20:samples.append(dict(record_id=rid,cohort=cohort,reason=str(exc)))
+   for row in group:
+    if row['text'].rstrip() and row['text'].rstrip()[-1]not in '.!?。！？”’"\'':counts['nonterminal_chunk_end_candidates']+=1
+ assert file_hash(p)==ref['sha256']
+db.close()
+report=dict(at=now(),schema_version='approved-abstract-boundary-inventory-v1',input_config='configs/acquisition/global-expansion-20261024/consolidated-abstract-boundary-20261028.json',counts=dict(counts),failure_reasons=dict(reasons),cohorts=dict(cohorts),failure_examples=samples,scope='Every approved input AGRIS row scanned using disk grouping; nonterminal endings are diagnostic candidates, not proven source truncations.')
+atomic_json(work/'_boundary-inventory.json',report);print(json.dumps(report,indent=2),flush=True)

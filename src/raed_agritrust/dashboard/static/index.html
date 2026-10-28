@@ -25,7 +25,9 @@
       <section class="page-heading"><div><div class="eyebrow">AGRICULTURAL DATA OBSERVATORY</div><h1 id="pageTitle">农业数据，全景可见。</h1><p id="pageDescription">查看当前统一语料与数据处理进度。</p></div><div class="snapshot-pill"><span class="live-dot"></span><span id="snapshotName">正在读取快照…</span></div></section>
       <div id="notice" class="notice" role="status">正在加载已完成的数据快照…</div>
       <section id="knowledgeHome" hidden aria-label="当前统一语料"></section>
+      <section id="wikiHome" hidden aria-label="维基百科解析概览"></section>
       <section id="knowledgeData" hidden aria-label="统一语料浏览"></section>
+      <section id="wikiData" hidden aria-label="维基百科正文解析"></section>
       <section id="acquisitionData" hidden aria-label="获取进度"></section>
       <div id="snapshotContext" class="section-intro"><h2>规范化快照统计</h2><p>以下为所选处理快照，与当前统一语料分别计数。</p></div>
       <section id="metrics" class="metrics" aria-label="规范化快照指标"></section>
@@ -45,6 +47,7 @@
   <dialog id="chartDialog" class="chart-dialog"><div class="dialog-heading"><div><span class="eyebrow" id="dialogKind"></span><h2 id="dialogTitle"></h2></div><button class="icon-button" id="closeChart" aria-label="关闭图表">×</button></div><div id="dialogChart" class="dialog-chart"></div><p id="dialogNote" class="chart-note"></p><div class="dialog-tools"><button id="downloadChart" class="button">下载 PNG</button><button id="downloadCsv" class="button subtle">下载数据 CSV</button><button id="showChartData" class="button subtle">图 / 表切换</button></div><div id="dialogData" class="table-wrap" hidden></div></dialog>
   <dialog id="recordDialog" class="record-dialog"><div class="dialog-heading"><div><span class="eyebrow">RECORD DETAIL</span><h2>规范记录详情</h2></div><button class="icon-button" id="closeRecord" aria-label="关闭详情">×</button></div><div id="recordBody"></div></dialog>
   <dialog id="knowledgeDialog" class="record-dialog"><div class="dialog-heading"><div><span class="eyebrow">CURRENT CORPUS</span><h2 id="knowledgeTitle">统一语料片段</h2></div><button class="icon-button" id="closeKnowledge" aria-label="关闭片段详情">×</button></div><div id="knowledgeBody"></div></dialog>
+  <dialog id="wikiDialog" class="record-dialog"><div class="dialog-heading"><div><span class="eyebrow">WIKIPEDIA · PARSED CANDIDATE</span><h2 id="wikiTitle">维基条目</h2></div><button class="icon-button" id="closeWiki" aria-label="关闭维基详情">×</button></div><div id="wikiBody"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   <noscript>请启用 JavaScript 查看本机数据图表。</noscript>
   <script src="/vendor/echarts.min.js"></script>

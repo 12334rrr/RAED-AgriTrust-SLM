@@ -49,10 +49,10 @@ def readonly(path: Path) -> sqlite3.Connection:
     return connection
 
 
-def unpack(payload: bytes) -> dict:
+def unpack(payload: bytes, maximum: int = MAX_RECORD_BYTES) -> dict:
     inflater = zlib.decompressobj()
-    value = inflater.decompress(payload, MAX_RECORD_BYTES + 1)
-    if len(value) > MAX_RECORD_BYTES or not inflater.eof:
+    value = inflater.decompress(payload, maximum + 1)
+    if len(value) > maximum or not inflater.eof:
         raise DashboardError("该记录超过详情大小上限，请使用原始数据审核工具查看。")
     return json.loads(value)
 
@@ -381,15 +381,15 @@ class Snapshot:
         return {"ready": True, "items": items, "total": total,
                 "next_cursor": rows[limit - 1][0] if len(rows) > limit else None, "index": self.index_status()}
 
-    def record_detail(self, rid: str):
+    def record_detail(self, rid: str, full: bool = False):
         if not re.fullmatch(r"[0-9a-f]{64}", rid):
             raise DashboardError("记录 ID 不合法。")
         with closing(readonly(self.database)) as origin:
             row = origin.execute("SELECT payload FROM records WHERE rid=?", (rid,)).fetchone()
         if row is None:
             raise DashboardError("没有找到该记录。")
-        record = unpack(row[0])
-        return {"record": clip_tree(record), "origin": self.raw.origin(record.get("upstream_locator", {})), "field_character_limit": 20000,
+        record = unpack(row[0], 64*1024*1024 if full else MAX_RECORD_BYTES)
+        return {"record": record if full else clip_tree(record), "origin": self.raw.origin(record.get("upstream_locator", {})), "field_character_limit": None if full else 20000,"full_record":full,
                 "notice": "原始内容只作为待审核材料展示；网页或 HTML 字符串不会执行。"}
 
     def samples(self, source=""):

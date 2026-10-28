@@ -1,0 +1,21 @@
+{
+  "audit_path": "docs/research/corpus-wiki-remediation-20261028-01/global-agris-current-boundary-20261028-index-audit.json",
+  "grouping": {
+    "path": "data/interim/corpus-wiki-remediation-20261028-01/_approved-spans.sqlite",
+    "sha256": "005643369ad1d6ee7fa7016c9560e4b70fb997192a451b34217b87e20b349d9a"
+  },
+  "index_shards": 16,
+  "input": {
+    "consumption_path": "data/manifests/global-agris-current-metadata-20261026-index/consumption.json",
+    "consumption_sha256": "bfaca98d74afd6f6313dc42f5aeacc4cdc2912ea1f3f8c0b090c340f97a0c4fd",
+    "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+    "run_id": "global-agris-current-metadata-20261026-index",
+    "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+  },
+  "parents": {
+    "path": "data/quarantine/full-unification/global-agris-current-normalized-20261026-01/state.sqlite",
+    "sha256": "739a702e4a07bd691c9b4429f3cfc8c589caaccb0a14d8afe46922366857f400"
+  },
+  "reserve_bytes": 107374182400,
+  "schema_version": "approved-boundary-batch-config-v1"
+}

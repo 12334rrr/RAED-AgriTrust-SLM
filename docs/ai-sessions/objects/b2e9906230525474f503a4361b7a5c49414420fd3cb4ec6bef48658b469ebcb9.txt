@@ -1,0 +1,94 @@
+"""Byte-preserving cold storage of terminal canonical selection work DBs."""
+from pathlib import Path
+import os, json, gzip, hashlib, shutil, subprocess
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+r = Path.cwd()
+run = 'global-boundary-storage-20261028-02'
+w = r / 'data/interim' / run
+cp = r / 'configs/acquisition/global-expansion-20261024/boundary-storage-20261028-v2.json'
+cfgsha = file_hash(cp)
+cfg = json.loads(cp.read_text())
+completed = []
+free_before = shutil.disk_usage(r).free
+
+def report(state, **extra):
+    atomic_json(w / '_status.json', dict(at=now(),pid=os.getpid(),run_id=run,status=state,
+                completed_databases=len(completed),expected_databases=len(cfg['sources']),
+                config_sha256=cfgsha,reclaimed_bytes=sum(x['reclaimed_bytes']for x in completed),**extra))
+
+with lease(w / '_worker.lock'):
+    try:
+        for ref in cfg['sources']:
+            p = r / ref['path']
+            mp = r / ref['consumption_path']
+            assert file_hash(cp) == cfgsha and file_hash(mp) == ref['consumption_sha256']
+            assert json.loads(mp.read_text())['indexed_id_coverage'] == 1.0
+            def closed():
+                assert live_lease(p.parent / '_worker.lock') is False
+                assert not list(p.parent.glob(p.name + '-*'))
+                result = subprocess.run(['lsof','-t','--',str(p)],capture_output=True,text=True)
+                assert result.returncode in (0,1) and not result.stdout.strip()
+            closed()
+            assert p.is_file() and not p.is_symlink() and p.stat().st_size == ref['bytes']
+            archive = p.with_suffix('.sqlite.gz')
+            partial = p.with_suffix('.sqlite.gz.partial')
+            assert not archive.exists() and not partial.exists()
+            start = p.stat()
+            h = hashlib.sha256()
+            size = 0
+            report('compressing_closed_work_database',source_run=ref['source_run'])
+            with p.open('rb') as reader, partial.open('xb') as writer:
+                with gzip.GzipFile(filename='',mode='wb',fileobj=writer,compresslevel=1,mtime=0) as zipped:
+                    while block := reader.read(8*2**20):
+                        h.update(block)
+                        zipped.write(block)
+                        size += len(block)
+                        if size % (256*2**20) == 0:
+                            assert shutil.disk_usage(r).free >= cfg['reserve_bytes']
+                            assert writer.tell() <= cfg['maximum_archive_bytes_each']
+                            report('compressing_closed_work_database',source_run=ref['source_run'],source_bytes_processed=size)
+                writer.flush()
+                os.fsync(writer.fileno())
+            assert size == start.st_size and (p.stat().st_size,p.stat().st_mtime_ns) == (start.st_size,start.st_mtime_ns)
+            decoded = hashlib.sha256()
+            expanded = 0
+            report('checking_all_decompressed_bytes',source_run=ref['source_run'])
+            with gzip.open(partial,'rb') as reader:
+                while block := reader.read(8*2**20):
+                    decoded.update(block)
+                    expanded += len(block)
+                    assert expanded <= start.st_size
+            assert expanded == size and decoded.hexdigest() == h.hexdigest() == file_hash(p)
+            closed()
+            archive_sha = file_hash(partial)
+            os.replace(partial,archive)
+            fd = os.open(p.parent,os.O_RDONLY)
+            os.fsync(fd)
+            os.close(fd)
+            receipt = dict(source_run=ref['source_run'],original_path=ref['path'],original_bytes=size,
+                           original_sha256=h.hexdigest(),archive_path=str(archive.relative_to(r)),
+                           archive_bytes=archive.stat().st_size,archive_sha256=archive_sha,
+                           decompressed_bytes_verified=expanded,decompressed_sha256_verified=decoded.hexdigest(),
+                           consumption_sha256=ref['consumption_sha256'],reclaimed_bytes=size-archive.stat().st_size,
+                           restore_method='Stream gzip.open(archive,rb) to original_path created with xb; verify original_bytes/SHA256 before SQLite use. Refuse overwrite/live run. Keep archive.',
+                           status='verified_archive_durable_original_present')
+            atomic_json(w / ('_receipt-'+ref['source_run']+'.json'),receipt)
+            p.unlink()
+            receipt['status'] = 'closed_work_database_losslessly_archived'
+            completed.append(receipt)
+            atomic_json(w / ('_receipt-'+ref['source_run']+'.json'),receipt)
+        result = dict(schema_version='closed-selection-workdb-cold-storage-v1',at=now(),run_id=run,
+                      status='all_declared_closed_selection_databases_losslessly_archived',databases=completed,
+                      reclaimed_bytes=sum(x['reclaimed_bytes']for x in completed),free_bytes_before=free_before,
+                      free_bytes_after=shutil.disk_usage(r).free,config_sha256=cfgsha,
+                      raw_published_corpora_and_all_indexes_untouched=True,
+                      scope='Only terminal interim selection work DBs compressed; every archive fully decompressed and SHA/size matched, with original rehash and no-live-handle check before removal. Restore ordinary SQLite path before any SQL work-database inspection; canonical independent audit and current retrieval use preserved corpus/index/lookup outputs.')
+        atomic_json(r/'data/manifests'/run/'storage.json',result)
+        atomic_json(r/'docs/research/corpus-wiki-remediation-20261028-01/selection-storage-v2.json',result)
+        report('all_declared_closed_selection_databases_losslessly_archived')
+    except Exception as exc:
+        report('archive_incomplete_check_individual_receipts_before_restore_or_resume',error=type(exc).__name__+': '+str(exc))
+        raise

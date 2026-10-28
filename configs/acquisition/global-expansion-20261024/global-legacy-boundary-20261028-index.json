@@ -1,0 +1,21 @@
+{
+  "audit_path": "docs/research/corpus-wiki-remediation-20261028-01/global-legacy-boundary-20261028-index-audit.json",
+  "grouping": {
+    "path": "data/interim/corpus-wiki-remediation-20261028-01/_approved-spans.sqlite",
+    "sha256": "005643369ad1d6ee7fa7016c9560e4b70fb997192a451b34217b87e20b349d9a"
+  },
+  "index_shards": 16,
+  "input": {
+    "consumption_path": "data/manifests/rebuild-20261020-01-provenance-v4-index/consumption.json",
+    "consumption_sha256": "62d3d442f3e9067a2f25f8fde2ae07354cbfdb5474d9e4d9af9099392ec5309f",
+    "path": "data/processed/acquisition-release/rebuild-20261020-01-provenance-v4-index/knowledge_corpus.jsonl",
+    "run_id": "rebuild-20261020-01-provenance-v4-index",
+    "sha256": "3b3e0d2f0a42fb507b9a94103e68a73684194cff3a83e9cf91d1c26ba37ba074"
+  },
+  "parents": {
+    "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+    "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+  },
+  "reserve_bytes": 107374182400,
+  "schema_version": "approved-boundary-batch-config-v1"
+}

@@ -1,0 +1,32 @@
+{
+  "actual_index_lookup_and_corpus_payloads_reconciled": true,
+  "all_approved_characters_accounted_for": true,
+  "at": "2026-10-28T03:01:59+00:00",
+  "corpus_sha256": "bc2e5d7e4caf09d213adeac712b5bf9d7184f1ae699143e227c467ab36515b5f",
+  "counts": {
+    "agris_parents_checked": 223014,
+    "complete_approved_parents": 177334,
+    "fully_quarantined_parents": 103,
+    "input_chunks": 357543,
+    "partially_approved_parents": 45680,
+    "revised_agris_chunks": 279025
+  },
+  "formal_R1": 0,
+  "full_original_agris_input_coverage": true,
+  "inherited_rights_source_and_frozen_splits_preserved": true,
+  "input_corpus_sha256": "74df3b6ae8eebedbb8c76dc674ad74392dd8835bdb19c7a10ee66783decad1ed",
+  "no_new_source_characters": true,
+  "removed_character_reasons": {
+    "insufficient_coherent_content": 1987,
+    "leading_incomplete_sentence": 239399,
+    "no_complete_sentence_within_approved_coverage": 16871,
+    "oversize_indivisible_sentence": 247457,
+    "trailing_incomplete_sentence": 4650845
+  },
+  "run_id": "global-agris-full-boundary-20261028-index",
+  "schema_version": "approved-boundary-conservation-audit-v1",
+  "scope": "Full frozen-parent/approved-character conservation; prior source-reference audits remain applicable. No new source purpose, factual or semantic acceptance.",
+  "source_parent_database_sha256": "eee89bab2463807fb72a0fe417ce01ab860e4423d079543a0deeb032ff594e16",
+  "status": "passed",
+  "unchanged_other_source_rows_compared": true
+}

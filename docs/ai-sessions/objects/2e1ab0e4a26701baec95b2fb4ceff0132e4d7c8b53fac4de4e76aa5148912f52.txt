@@ -1,0 +1,39 @@
+import json
+from pathlib import Path
+from raed_agritrust.acquisition import lease
+from raed_agritrust.auto_release.boundary_batch import release
+from raed_agritrust.auto_release.consolidated import release as consolidate
+from raed_agritrust.auto_release.canonical_audit import audit
+from raed_agritrust.auto_release.canonical_activation import activate
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+
+root=Path.cwd();work=root/'data/interim/corpus-wiki-remediation-20261028-01'
+plans=json.loads((work/'_boundary-plans.json').read_text());status=work/'_bulk-status.json'
+with lease(work/'_bulk-worker.lock'):
+    try:
+        for plan in plans:
+            mp=root/'data/manifests'/plan['run_id']/'consumption.json'
+            atomic_json(status,dict(at=now(),status='repairing_leaf',run_id=plan['run_id']))
+            if not mp.exists():release(root,root/plan['config'],plan['run_id'])
+        cfg=json.loads((root/'configs/acquisition/global-expansion-20261024/consolidated-abstract-boundary-20261028.json').read_text())
+        replacement={p['old_run']:p for p in plans}
+        for i,ref in enumerate(cfg['inputs']):
+            if ref['run_id']not in replacement:continue
+            plan=replacement[ref['run_id']];name=plan['run_id'];mp=root/'data/manifests'/name/'consumption.json';m=json.loads(mp.read_text());cp=root/'data/processed/acquisition-release'/name/'knowledge_corpus.jsonl'
+            if file_hash(cp)!=m['corpus_sha256']or m['indexed_id_coverage']!=1.0:raise ValueError('repaired leaf changed')
+            cfg['inputs'][i]=dict(run_id=name,consumption_path=str(mp.relative_to(root)),consumption_sha256=file_hash(mp),path=str(cp.relative_to(root)),sha256=m['corpus_sha256'])
+            ar=root/m['boundary_reference_audit_path']
+            if file_hash(ar)!=m['boundary_reference_audit_sha256']:raise ValueError('leaf boundary audit changed')
+            cfg['additional_full_reference_audits'].append(dict(path=str(ar.relative_to(root)),sha256=file_hash(ar)))
+        config=root/'configs/acquisition/global-expansion-20261024/consolidated-full-boundary-20261028.json'
+        if config.exists():raise FileExistsError('immutable full boundary union config already exists')
+        atomic_json(config,cfg);name='global-consolidated-full-boundary-20261028-01-index'
+        atomic_json(status,dict(at=now(),status='building_full_union',run_id=name));consolidate(root,config,name)
+        atomic_json(status,dict(at=now(),status='independent_union_audit',run_id=name));result=audit(root,config,name)
+        report=root/'docs/research/corpus-wiki-remediation-20261028-01/full-boundary-union-audit.json';atomic_json(report,result)
+        activate(root,name,report,'global-consolidated-boundary-20261028-01-index')
+        atomic_json(status,dict(at=now(),status='activated',run_id=name,chunks=result['index_eligible_chunks']))
+    except BaseException as exc:
+        atomic_json(status,dict(at=now(),status='failed',error_type=type(exc).__name__,reason=str(exc)))
+        raise

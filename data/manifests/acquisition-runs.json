@@ -343,6 +343,14 @@
     {
       "name": "903206片段全库词面近重复审核[语义召回未测]",
       "status_ref": "data/interim/global-lexical-near-20261028-01/_status.json"
+    },
+    {
+      "name": "维基正文结构化解析 · 8403候选 / 0解析失败（非知识验收）",
+      "status_ref": "data/manifests/global-corpus-wiki-dashboard-20261028-01/wiki.json"
+    },
+    {
+      "name": "当前片段的完整入库上下文 · 派生视图（不新增知识）",
+      "status_ref": "data/manifests/global-corpus-wiki-dashboard-20261028-01/contexts.json"
     }
   ],
   "schema_version": "acquisition-dashboard-registry-v1",

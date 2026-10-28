@@ -1,0 +1,203 @@
+{
+  "active_index": {
+    "audit_path": "docs/research/corpus-wiki-remediation-20261028-01/full-boundary-union-audit.json",
+    "audit_sha256": "777f5fa8693e24db173b097890472a269a6f4c74f1cba95dc7ea0a0f1e9fd343",
+    "consumption_path": "data/manifests/global-consolidated-full-boundary-20261028-01-index/consumption.json",
+    "consumption_sha256": "78408c00322a0816b26119868b1d4375672ff84756ede713976c06cc7506d89c",
+    "run_id": "global-consolidated-full-boundary-20261028-01-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "artifacts": [
+    {
+      "bytes": 111735,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_all-tests-final.log",
+      "sha256": "980936176f341b7e1ec21c16225cc0caf8572e43f4e52e9e399f83e2076473a5"
+    },
+    {
+      "bytes": 86014,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_wiki-plaintext.png",
+      "sha256": "5464bc68adcccc1552caed8baac9bca34c6e190a7eb7fd9bbb5a06b1b7d4c9a2"
+    },
+    {
+      "bytes": 15759,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_bulk-publish.log",
+      "sha256": "9bddd92fe944f1d7210bca327efc421379b8b106fe52bde782696564fd0b77e0"
+    },
+    {
+      "bytes": 912,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_wiki-audit.log",
+      "sha256": "e144d6e909aa3d8d30ea327004ea1bf992377a684053fc7fc079ac64f71d7290"
+    },
+    {
+      "bytes": 317,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_server-delivery-process.json",
+      "sha256": "f14e1877bfabaebf65f3eb787ee41ec199b2b2cfce824f87bf7073202357a8ad"
+    },
+    {
+      "bytes": 3064,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_inventory_boundaries.py",
+      "sha256": "3769b4ef0093c22b2dd7366940d9a42deb826b1ab37ae086b1e85df03e90867f"
+    },
+    {
+      "bytes": 3083,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_bulk_publish.py",
+      "sha256": "2e1ab0e4a26701baec95b2fb4ceff0132e4d7c8b53fac4de4e76aa5148912f52"
+    },
+    {
+      "bytes": 1364,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_context_observer.py",
+      "sha256": "2e8add36b4ae5e5fbed313bc64e616fed0b118dcf1e7222058c371dbda630d93"
+    },
+    {
+      "bytes": 3983,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_audit_wiki.py",
+      "sha256": "2aa6e2cb5c3cc33bcd71adc6e4e65d20a7fc57d0f5725c1f8a55bbe2ee659984"
+    },
+    {
+      "bytes": 6055,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_archive_closed_selection.py",
+      "sha256": "58a2a92d655f751e178b798ff231d8b33d404e0703053ad0cd88a704a0b0117a"
+    },
+    {
+      "bytes": 6061,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_archive_closed_selection_v2.py",
+      "sha256": "b2e9906230525474f503a4361b7a5c49414420fd3cb4ec6bef48658b469ebcb9"
+    },
+    {
+      "bytes": 60516,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_wiki-overview-final.png",
+      "sha256": "5bbb81e4729d233f7cf8b930cc5b76fa0af27a00e9ca622f8dc0292708fb13cd"
+    },
+    {
+      "bytes": 83637,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_complete-parent-final.png",
+      "sha256": "667e21eb6d113c119e584e59be62e2e0acfbf67ae90246acf41e178da8a9983d"
+    },
+    {
+      "bytes": 6441,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_wiki_plaintext_v1.py",
+      "sha256": "a2f9be6c38fa76b0fdd09445c639a0624e00429948488f6dd60b5ca849f101d7"
+    }
+  ],
+  "at": "2026-10-28T03:58:21+00:00",
+  "baseline_commit": "903b595",
+  "boundary_and_context_publication_module_sha256": {
+    "src/raed_agritrust/auto_release/abstract_boundaries.py": "8410b7d5811fbe2905b7593f4b25700f52bf1a5e6bb2ca2a3006e82994b412a6",
+    "src/raed_agritrust/auto_release/approved_boundaries.py": "515c21846b95ee273171b3423c4933f469d892d1d82ff60b5e6c058b300a148f",
+    "src/raed_agritrust/auto_release/boundary_batch.py": "8666064ad5453ec7767ee899a0c1d45951f0eb9cfee5c4889704e4672e9c6b0d",
+    "src/raed_agritrust/auto_release/corpus_context.py": "d57b8aa1d5e64526e066c856616005d1fc470ba592de56c2ce2bdf83f2f142ad"
+  },
+  "boundary_leaf_counts": {
+    "agris_parents_checked": 279073,
+    "complete_approved_parents": 227935,
+    "fully_quarantined_parents": 147,
+    "input_chunks": 659780,
+    "partially_approved_parents": 51138,
+    "revised_agris_chunks": 350462,
+    "unchanged_non_agris_chunks": 207232
+  },
+  "boundary_leaves": [
+    {
+      "chunks": 39403,
+      "manifest": "data/manifests/global-agris-current-boundary-20261028-index/consumption.json",
+      "run_id": "global-agris-current-boundary-20261028-index",
+      "sha256": "960ccf99b3d65bfd5d4af40bcc8069b016ab1f1089e3d79741c3df016f8fe1d6"
+    },
+    {
+      "chunks": 279025,
+      "manifest": "data/manifests/global-agris-full-boundary-20261028-index/consumption.json",
+      "run_id": "global-agris-full-boundary-20261028-index",
+      "sha256": "60b4e67b142e081969bbc5c145bc6a2da9a43ad920cbf8db9f32e104376b9751"
+    },
+    {
+      "chunks": 226012,
+      "manifest": "data/manifests/global-legacy-boundary-20261028-index/consumption.json",
+      "run_id": "global-legacy-boundary-20261028-index",
+      "sha256": "36c71671da71bc6e1fdf32b503ec45234ba0f0c726e8c2a477a0e5097e3262d0"
+    },
+    {
+      "chunks": 13254,
+      "manifest": "data/manifests/global-agris-access-boundary-20261028-index/consumption.json",
+      "run_id": "global-agris-access-boundary-20261028-index",
+      "sha256": "cba7ac276dce479fcf21ac130cbe71c33555a1baa8c2ba847997c7f6bfc94cbd"
+    }
+  ],
+  "chunks": 801220,
+  "complete_contexts": 436899,
+  "context_pointer": {
+    "consumption_path": "data/manifests/global-consolidated-full-boundary-20261028-01-index-contexts/consumption.json",
+    "consumption_sha256": "c6b0d31fc2fef6df904395c344649f499240a52f8b2809ee6c4cb4a3502b25b6",
+    "run_id": "global-consolidated-full-boundary-20261028-01-index"
+  },
+  "corpus_sha256": "8e3a2c1095936ec98f2cb4162f4dd46823abe232fc055e2e5498ccf44994e533",
+  "exact_duplicate_rows": 475,
+  "final_reader_module_sha256": {
+    "src/raed_agritrust/dashboard/acquisition.py": "61fbaa0d27eb050d55dcd92af974e9af979ad8b08244f90bbd0aa553a2917885",
+    "src/raed_agritrust/dashboard/context.py": "ce29c3f53ef35860eef47747f0290c1850fb68f3ec86f7f4a17a21cf67f3add3",
+    "src/raed_agritrust/dashboard/data.py": "6a16bc84c09f2c2b5d8f25bc45faab5a1e91badbe8139df0f937a7f6e7429f43",
+    "src/raed_agritrust/dashboard/server.py": "1f00d196eb8e0c264186117567f1bc16b2978315560ef9e397a5e0a6066bea25",
+    "src/raed_agritrust/dashboard/static/app.js": "06989aa48fc28b61067b7712693077e4b8cef92e75055383cdcbce914664670f",
+    "src/raed_agritrust/dashboard/static/index.html": "e1bccdb84cf2ebf82fbe0220064ef242aea6985b6a9a9fcdb877556fe563aacd",
+    "src/raed_agritrust/dashboard/static/style.css": "b88247563aa1d249cee2dcfcb914ffead95e53ea11da27da1e0ec131d2533bb2",
+    "src/raed_agritrust/dashboard/wiki.py": "091b31ef7a9b16751d06fb7a5a67eb81dc5fd4e816a9a2ef14a959d77c3f840e"
+  },
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "free_bytes": 115639193600,
+  "input_cohorts": 25,
+  "input_rows": 801751,
+  "parent_contexts": 494894,
+  "partial_contexts": 57995,
+  "quarantined_exact_family_texts": 56,
+  "removed_character_reasons": {
+    "insufficient_coherent_content": 2995,
+    "leading_incomplete_sentence": 307924,
+    "no_complete_sentence_within_approved_coverage": 41785,
+    "oversize_indivisible_sentence": 261711,
+    "trailing_incomplete_sentence": 5328917
+  },
+  "reserve_bytes": 107374182400,
+  "schema_version": "corpus-wiki-remediation-checkpoint-v1",
+  "scope": "Finite boundary/full-reader/Wikipedia parsing remediation. Source/data quality and overall research acceptance remain incomplete.",
+  "source_supervisors": [
+    {
+      "alive": true,
+      "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_pmc_waves.py --discovery /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json --first-search /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json --prior-run global-pmc-broad-20261024-11 --run-id global-pmc-continuation-supervisor-20261028-01 --max-hours 24 --wave-prefix global-pmc-continuation-20261027 --versions /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+      "pid": 96193
+    },
+    {
+      "alive": true,
+      "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_licensed_pmc_waves.py --config configs/acquisition/global-expansion-20261024/licensed-pmc-public-continuation-20261028.json --run-id global-licensed-pmc-public-followup-20261028-01 --max-hours 24",
+      "pid": 96194
+    }
+  ],
+  "tests": {
+    "node_syntax": "passed",
+    "optional_parser_runtime_enabled": true,
+    "passed": 625,
+    "skipped": 0
+  },
+  "ui_checks": [
+    "Wiki full list/body/last page/tables",
+    "All indexed context and archived parent controls loaded actual 1830-character source",
+    "Snapshot full-record mode HTTP verified, default body renderer enabled"
+  ],
+  "wiki_counts": {
+    "en_parsed": 6825,
+    "parsed_chars": 45080136,
+    "parsed_records": 8403,
+    "references": 166907,
+    "source_chars": 100003232,
+    "tables": 2094,
+    "templates": 109383,
+    "zh_parsed": 1578
+  },
+  "wiki_pointer": {
+    "audit_path": "docs/research/corpus-wiki-remediation-20261028-01/wiki-source-integrity-audit.json",
+    "audit_sha256": "c1b72d9b93007cd0b3547cfc17eb92b64ab42ea885d7dddbf4dc5360bf4baaf7",
+    "consumption_path": "data/manifests/global-wiki-parsed-20261028-v2/consumption.json",
+    "consumption_sha256": "626f233f4bcfa60453d83e597f376d6dd8633cc1e7e02c6e8e2068adac0e3666",
+    "run_id": "global-wiki-parsed-20261028-v2"
+  }
+}

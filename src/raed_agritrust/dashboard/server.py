@@ -91,6 +91,21 @@ def handler_for(snapshot: Snapshot):
                     from .global_index import records_page
                     try:result=records_page(snapshot.root,int(arg('after','0')),int(arg('limit','10')),arg('run'))
                     except (ValueError,OSError,KeyError):raise DashboardError('统一语料不可读取或版本校验未通过。')
+                elif parsed.path == '/api/wiki':
+                    from .wiki import overview
+                    result=overview(snapshot.root)
+                elif parsed.path == '/api/global-context':
+                    from .context import page
+                    result=page(snapshot.root,arg('id'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'),arg('json','0')=='1')
+                elif parsed.path == '/api/global-parent':
+                    from .context import archived_parent
+                    result=archived_parent(snapshot.root,arg('id'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'))
+                elif parsed.path == '/api/wiki-records':
+                    from .wiki import page
+                    result=page(snapshot.root,int(arg('after','0')),int(arg('limit','10')),arg('language'),arg('q'),arg('run'))
+                elif parsed.path == '/api/wiki-record':
+                    from .wiki import detail
+                    result=detail(snapshot.root,arg('id'),arg('view','parsed'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'))
                 elif parsed.path == "/api/summary":
                     result = snapshot.overview()
                 elif parsed.path == "/api/status":
@@ -110,7 +125,7 @@ def handler_for(snapshot: Snapshot):
                                                int(arg("limit", "5")),
                                                q=arg("q", ""), skip=int(arg("skip", "0")))
                 elif parsed.path == "/api/record":
-                    result = snapshot.record_detail(arg("id"))
+                    result = snapshot.record_detail(arg("id"),arg('full','0')=='1')
                 elif parsed.path == "/api/preview":
                     result = snapshot.output_preview(arg("file"), int(arg("cursor", "0")), int(arg("limit", "5")))
                 elif parsed.path == "/api/qual-runs":

@@ -1,0 +1,50 @@
+{
+  "at": "2026-10-28T02:57:24+00:00",
+  "base_run": "global-agris-current-metadata-20261026-index",
+  "boundary_reference_audit_path": "docs/research/corpus-wiki-remediation-20261028-01/global-agris-current-boundary-20261028-index-audit.json",
+  "boundary_reference_audit_sha256": "10af872d20ee45045f2b172f55a6bc829a159257e43f38de138ab0c9339e5baa",
+  "boundary_version": "agris-approved-sentence-boundaries-v2",
+  "config_sha256": "5f19d86b5363d9341430982d969851f6100c6091af47290508636f67f9065738",
+  "corpus_sha256": "2afaacaff303f9ab49ee6d754b1dab95c7c950cbff6c3f045e79eabca8dcae39",
+  "counts": {
+    "agris_parents_checked": 31807,
+    "complete_approved_parents": 28351,
+    "fully_quarantined_parents": 31,
+    "input_chunks": 52072,
+    "partially_approved_parents": 3456,
+    "revised_agris_chunks": 39403
+  },
+  "distillation_generated": 0,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 39403,
+  "indexed_id_coverage": 1.0,
+  "input": {
+    "consumption_path": "data/manifests/global-agris-current-metadata-20261026-index/consumption.json",
+    "consumption_sha256": "bfaca98d74afd6f6313dc42f5aeacc4cdc2912ea1f3f8c0b090c340f97a0c4fd",
+    "path": "data/processed/acquisition-release/global-agris-current-metadata-20261026-index/knowledge_corpus.jsonl",
+    "run_id": "global-agris-current-metadata-20261026-index",
+    "sha256": "76fd82292b444649808ba02a3922e0647d4dc519bacea3e452954f1c7b130249"
+  },
+  "lookup_sha256": "933e0d25358ec4f733a729a50c4ff5b6ce85876cef889a592c26f68ecb867cc7",
+  "output_id": "global-agris-current-boundary-20261028-index",
+  "removed_character_reasons": {
+    "insufficient_coherent_content": 472,
+    "leading_incomplete_sentence": 47166,
+    "no_complete_sentence_within_approved_coverage": 22810,
+    "oversize_indivisible_sentence": 6921,
+    "trailing_incomplete_sentence": 428172
+  },
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Approved source sentence boundary repair; unsupported edges/oversize material remain in recorded quarantine, original snapshots retained. No new rights or formal knowledge acceptance.",
+  "source_parent_database": {
+    "path": "data/quarantine/full-unification/global-agris-current-normalized-20261026-01/state.sqlite",
+    "sha256": "739a702e4a07bd691c9b4429f3cfc8c589caaccb0a14d8afe46922366857f400"
+  },
+  "status": "partial_ready",
+  "supersedes": [
+    "global-agris-current-metadata-20261026-index"
+  ],
+  "train": 0
+}

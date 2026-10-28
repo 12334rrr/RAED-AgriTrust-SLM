@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from raed_agritrust.acquisition import lease
 from raed_agritrust.dashboard.acquisition import status,live_lease
+from raed_agritrust.data_pipeline.contract import file_hash
 
 
 class AcquisitionObservabilityTests(unittest.TestCase):
@@ -78,3 +79,25 @@ class AcquisitionObservabilityTests(unittest.TestCase):
                 bad={**new,key:value};write('data/manifests/new-index/consumption.json',bad)
                 old=next(r for r in status(root)['runs'] if r['name'].startswith('old-index'))
                 self.assertTrue(old['active_release']);self.assertNotIn('superseded_by',old)
+
+    def test_boundary_replacement_requires_exact_frozen_prior_manifest(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp).resolve();write=self.setup_run(root,'normalizing')
+            write('data/manifests/old-index/consumption.json',dict(schema_version='acquisition-index-release-v2',corpus_sha256='old-body',index_eligible_chunks=12))
+            ref=dict(run_id='old-index',sha256='old-body',consumption_path='data/manifests/old-index/consumption.json',consumption_sha256=file_hash(root/'data/manifests/old-index/consumption.json'))
+            new=dict(schema_version='acquisition-index-release-v2',base_run='old-index',supersedes=['old-index'],input=ref,index_eligible_chunks=10)
+            write('data/manifests/new-index/consumption.json',new)
+            self.assertFalse(next(r for r in status(root)['runs']if r['name'].startswith('old-index'))['active_release'])
+            new['input']={**ref,'consumption_sha256':'wrong'};write('data/manifests/new-index/consumption.json',new)
+            self.assertTrue(next(r for r in status(root)['runs']if r['name'].startswith('old-index'))['active_release'])
+
+    def test_old_unified_views_are_historical_when_active_pointer_is_bound(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp).resolve();write=self.setup_run(root,'normalizing')
+            for name in ('old-index','new-index'):
+                write(f'data/manifests/{name}/consumption.json',dict(schema_version='consolidated-index-release-v1',index_role='consolidated_view',output_id=name,index_eligible_chunks=10))
+            mp=root/'data/manifests/new-index/consumption.json'
+            write('data/manifests/active-consolidated-index.json',dict(run_id='new-index',consumption_path=str(mp.relative_to(root)),consumption_sha256=file_hash(mp)))
+            rows=status(root)['runs']
+            self.assertFalse(next(r for r in rows if r['name'].startswith('old-index'))['active_release'])
+            self.assertTrue(next(r for r in rows if r['name'].startswith('new-index'))['active_release'])

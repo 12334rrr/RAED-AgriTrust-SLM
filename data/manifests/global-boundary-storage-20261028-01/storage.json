@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-28T03:18:04+00:00",
+  "config_sha256": "1db83849a9361bc85993204d6a1eb4ddc9a1f13493810e71dc9241209f19c2cc",
+  "databases": [
+    {
+      "archive_bytes": 2360948316,
+      "archive_path": "data/interim/global-consolidated-boundary-20261028-01-index/_selection.sqlite.gz",
+      "archive_sha256": "2074a37fd3d73e5756ae34278988babd9552af734c98042a5ae64a6b46d9340c",
+      "consumption_sha256": "f77714651294822b79280682957acc8dc5dcb9e9839d6f51975eb6b0907a9b1a",
+      "decompressed_bytes_verified": 3855704064,
+      "decompressed_sha256_verified": "1d684c3fe5199db2c933ef4933893fd71b039e2bde2b7cfdc62137d1d9a00443",
+      "original_bytes": 3855704064,
+      "original_path": "data/interim/global-consolidated-boundary-20261028-01-index/_selection.sqlite",
+      "original_sha256": "1d684c3fe5199db2c933ef4933893fd71b039e2bde2b7cfdc62137d1d9a00443",
+      "reclaimed_bytes": 1494755748,
+      "restore_method": "Stream gzip.open(archive,rb) to original_path created with xb; verify original_bytes/SHA256 before SQLite use. Refuse overwrite/live run. Keep archive.",
+      "source_run": "global-consolidated-boundary-20261028-01-index",
+      "status": "closed_work_database_losslessly_archived"
+    }
+  ],
+  "free_bytes_after": 115718586368,
+  "free_bytes_before": 114227765248,
+  "raw_published_corpora_and_all_indexes_untouched": true,
+  "reclaimed_bytes": 1494755748,
+  "run_id": "global-boundary-storage-20261028-01",
+  "schema_version": "closed-selection-workdb-cold-storage-v1",
+  "scope": "Only terminal interim selection work DBs compressed; every archive fully decompressed and SHA/size matched, with original rehash and no-live-handle check before removal. Restore ordinary SQLite path before any SQL work-database inspection; canonical independent audit and current retrieval use preserved corpus/index/lookup outputs.",
+  "status": "all_declared_closed_selection_databases_losslessly_archived"
+}

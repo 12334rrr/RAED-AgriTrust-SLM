@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-28T03:04:36+00:00",
+  "base_run": "global-agris-access-aware-20261026-index",
+  "boundary_reference_audit_path": "docs/research/corpus-wiki-remediation-20261028-01/global-agris-access-boundary-20261028-index-audit.json",
+  "boundary_reference_audit_sha256": "437b24481ab7e223aa350d3cc259111e92ea57b6dea141d30c3e6abf79ca313f",
+  "boundary_version": "agris-approved-sentence-boundaries-v2",
+  "config_sha256": "1abe0385e86dc0a74bf5b6c7d8fae5ae6f1c17cbc54d732d80cae927cd199bf6",
+  "corpus_sha256": "f3119aa943079f3089a3e533315b08f4499accd8035f01b8a779c5d939884a42",
+  "counts": {
+    "agris_parents_checked": 10463,
+    "complete_approved_parents": 8631,
+    "fully_quarantined_parents": 12,
+    "input_chunks": 18447,
+    "partially_approved_parents": 1832,
+    "revised_agris_chunks": 13254
+  },
+  "distillation_generated": 0,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 13254,
+  "indexed_id_coverage": 1.0,
+  "input": {
+    "consumption_path": "data/manifests/global-agris-access-aware-20261026-index/consumption.json",
+    "consumption_sha256": "58706eed860188456f03bc6311dd75685bffee8ddd673678e4349416757b68be",
+    "path": "data/processed/acquisition-release/global-agris-access-aware-20261026-index/knowledge_corpus.jsonl",
+    "run_id": "global-agris-access-aware-20261026-index",
+    "sha256": "1a8ffe9757ca8a2608ae322ad8649c9520f07dd08cae40caefa12ae53b90b2b0"
+  },
+  "lookup_sha256": "6ef21063b71b03d4e559bb4650f99742d0ba50767131b8c60bc98312b3ccb77b",
+  "output_id": "global-agris-access-boundary-20261028-index",
+  "removed_character_reasons": {
+    "insufficient_coherent_content": 380,
+    "leading_incomplete_sentence": 20245,
+    "no_complete_sentence_within_approved_coverage": 2104,
+    "trailing_incomplete_sentence": 224333
+  },
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Approved source sentence boundary repair; unsupported edges/oversize material remain in recorded quarantine, original snapshots retained. No new rights or formal knowledge acceptance.",
+  "source_parent_database": {
+    "path": "data/quarantine/full-unification/global-agris-normalized-20261025-01/state.sqlite",
+    "sha256": "eee89bab2463807fb72a0fe417ce01ab860e4423d079543a0deeb032ff594e16"
+  },
+  "status": "partial_ready",
+  "supersedes": [
+    "global-agris-access-aware-20261026-index"
+  ],
+  "train": 0
+}

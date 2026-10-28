@@ -20,10 +20,12 @@ const paths = {overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x
   acceptance: '<path d="M5 3h14v18H5zM8 7l1 1 2-2m2 1h3M8 12h3m2 0h3M8 17h3m2 0h3"/>',
   readiness: '<path d="M5 3h14v18H5zM8 7l1 1 2-2m2 1h3M8 12h3m2 0h3M8 17h3m2 0h3"/>'};
 paths.knowledge = paths.explorer;
+paths.wiki = paths.content;
 paths.acquisition = paths.storage;
 const sections = {
   overview: ['数据总览', '农业数据，全景可见。', '先查当前可检索的真实数据，再看各阶段处理规模与验收进度。', '规范化快照图表'],
   knowledge: ['当前统一语料', '已整理的数据，直接查看。', '浏览当前已建索引的真实片段，检索正文并核对来源、许可和原文位置。', '当前语料 · 只读浏览'],
+  wiki: ['维基百科正文', '从源码，读到正文。', '浏览中英文农业候选的完整解析正文、原文、表格、模板与引用；候选解析量与已获准知识分别计数。', '维基解析 · 全部候选'],
   acquisition: ['获取进度', '从获取到整理，进度可追踪。', '查看各来源的获取、处理与隔离记录；下载和候选数量不计作合格知识。', '获取与处理队列'],
   sources: ['来源与画像', '从来源，理解数据差异。', '比较规模、产率、质量构成和风险信号；语言、年份、领域词与字段完整性，保留原始分布与未知项。', '九类来源 · 内容画像'],
   quality: ['质量与用途', '候选与合格，分别看清。', '理解去重、审核缺口与用途阻断，追踪正式合格数量。', '质量、授权与验收缺口'],
@@ -38,6 +40,7 @@ const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: 
   recordsMode: 'json', pageSize: 10, rawFile: null, rawOffset: 0, rawLimit: 5, rawFilesPage: 1, rawQuery: '', rawContentQuery: '', rawRequest: 0, sampleRequest: 0,
   releaseRun: '', releaseFile: '', releaseCursor: 0, releaseF1: '', releaseF2: '', releaseQ: '', releaseToken: 0, releaseTilesDone: false};
 Object.assign(state, {knowledgeQuery: '', knowledgeCursors: [0], knowledgePage: 0, knowledgeToken: 0, acquisitionToken: 0, knowledgeRun: ''});
+Object.assign(state, {wikiQuery: '', wikiLanguage: '', wikiCursors: [0], wikiPage: 0, wikiToken: 0, wikiDetailToken: 0});
 let observer, dialogInstance, toastTimer;
 const instances = new Map();
 
@@ -381,14 +384,15 @@ async function openRecord(rid) {
   const token = ++state.recordToken;
   $('recordBody').replaceChildren(make('p', '', '正在读取记录详情…')); $('recordDialog').showModal();
   try {
-    const data = await api('/api/record', {id: rid});
+    const data = await api('/api/record', {id: rid, full: 1});
     if (token !== state.recordToken || !$('recordDialog').open) return;
     const record = data.record;
     $('recordBody').replaceChildren();
     const header = make('div', 'record-section'), metadata = record.metadata || {};
     header.append(badge(metadata.dataset || '—'), document.createTextNode(' '), badge(stateNames[record.quality?.status] || record.quality?.status || '未审核', 'warning'), make('p', 'mono', rid));
-    header.append(make('p', 'chart-note', `待审核材料，仅作内部数据浏览。字段最多展示 ${num(data.field_character_limit)} 字符；导出内容也是此处的受限预览。`));
-    const controls = make('div', 'dialog-tools'); controls.append(button('导出当前记录预览', () => saveFile(JSON.stringify(data, null, 2), `record-preview-${rid.slice(0, 12)}.json`, 'application/json')));
+    header.append(make('p', 'chart-note', data.full_record ? '完整规范记录，仅作内部审查；正文与数组字段保留全部内容，HTML和其他来源指令不会执行。' : `待审核材料，仅作内部数据浏览。字段最多展示 ${num(data.field_character_limit)} 字符；导出内容也是此处的受限预览。`));
+    const controls = make('div', 'dialog-tools'); controls.append(button(data.full_record ? '保存完整记录 JSON' : '导出当前记录预览', () => saveFile(JSON.stringify(data, null, 2), `record-${rid.slice(0, 12)}.json`, 'application/json')));
+    if (metadata.content_format === 'wikitext_lossless') controls.append(button('在维基解析视图中查找 →', () => {state.wikiQuery = [...(record.content?.title || '')].slice(0,100).join(''); state.wikiLanguage = ['zh','en'].includes(metadata.language) ? metadata.language : ''; state.wikiCursors = [0]; state.wikiPage = 0; $('recordDialog').close(); location.hash = 'wiki';}));
     if (data.origin) controls.append(button('查看对应原始记录 →', () => showOrigin(data.origin)));
     header.append(controls); $('recordBody').append(header);
     const tabs = make('div', 'tabs detail-tabs'), container = make('div');
@@ -412,7 +416,7 @@ async function openRecord(rid) {
       for (const node of tabs.children) node.classList.toggle('active', node.dataset.key === key);
     }
     for (const [key, [title]] of Object.entries(views)) {const tab = button(title, () => activate(key), 'tab-button'); tab.dataset.key = key; tabs.append(tab);}
-    $('recordBody').append(tabs, container); activate('json');
+    $('recordBody').append(tabs, container); activate('content');
   } catch (error) {if (token === state.recordToken) $('recordBody').replaceChildren(make('div', 'page-error', error.message));}
 }
 
@@ -765,6 +769,80 @@ async function renderReleaseData() {
   buttons.append(prev, next); pagination.append(info, buttons); list.append(pagination);
 }
 
+async function openWikiRecord(id, run) {
+  const dialog = $('wikiDialog'), body = $('wikiBody');
+  $('wikiTitle').textContent = '正在读取维基条目…'; body.replaceChildren(); dialog.showModal();
+  const tabs = make('div', 'dialog-tools'), info = make('div'), view = make('section'), pager = make('div', 'pagination');
+  body.append(tabs, info, view, pager);
+  let currentView = 'parsed';
+  async function load(mode, offset = 0) {
+    const token = ++state.wikiDetailToken; currentView = mode; view.textContent = '正在读取全部内容中的这一页…';
+    try {
+      const data = await api('/api/wiki-record', {id, run, view: mode, offset, limit: 12000});
+      if (token !== state.wikiDetailToken || !dialog.open) return;
+      $('wikiTitle').textContent = data.title;
+      info.replaceChildren(make('p', 'chart-note', `${data.scope} · ${num(data.templates)} 个未展开模板 · ${num(data.tables)} 张表格 · ${num(data.references)} 条引用。`));
+      info.append(make('p', 'chart-note', `Wikimedia 条目贡献者 · ${(data.attribution.license_declarations || []).join('；')} · 本地改动：提取正文与结构，保留未决标记。`));
+      try {
+        const url = new URL(data.attribution.revision_url);
+        if (url.protocol === 'https:' && url.hostname.endsWith('.wikipedia.org') && !url.username && !url.password) {
+          const link = make('a', 'button subtle', '原条目固定版本与署名 ↗'); link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; info.append(link);
+        }
+      } catch {/* 出处无效时仅保留数据，不执行或修补来源URL。 */}
+      const unit = data.coordinate_system === 'unicode_characters' ? '字符' : '项';
+      const range = data.total ? `${num(offset + 1)}–${num(offset + (typeof data.content === 'string' ? [...data.content].length : data.content.length))}` : '0';
+      info.append(make('p', 'mono', `本页 ${range} / 全部 ${num(data.total)} ${unit} · ${data.language} · ${run}`));
+      if (mode === 'parsed') info.append(make('p', 'chart-note', '这是从源码提取的正文；未展开模板和公式使用明确标记，表格另有结构化字段。可切换源码对照，分页覆盖全部字符。'));
+      const pre = make('pre', 'wiki-fulltext', typeof data.content === 'string' ? data.content : JSON.stringify(data.content, null, 2));
+      view.replaceChildren(pre); pager.replaceChildren();
+      const step = data.coordinate_system === 'unicode_characters' ? 12000 : 10;
+      const previous = button('← 上一页内容', () => load(mode, Math.max(0, offset - step)));
+      const next = button('下一页内容 →', () => load(mode, data.next_offset));
+      previous.disabled = offset === 0; next.disabled = data.next_offset == null;
+      pager.append(previous, next);
+    } catch (error) {if (token === state.wikiDetailToken) view.replaceChildren(make('p', 'page-error', error.message));}
+  }
+  for (const [mode, label] of [['parsed', '解析正文'], ['source', '源码对照'], ['tables', '结构化表格'], ['templates', '模板参数'], ['references', '引用']]) tabs.append(button(label, () => load(mode)));
+  tabs.append(button('保存本篇完整 JSON', async () => {
+    try {const data = await api('/api/wiki-record', {id, run, view: 'json'}); saveFile(JSON.stringify(data.record, null, 2), id + '.json', 'application/json');}
+    catch (error) {toast(error.message);}
+  }));
+  await load(currentView);
+}
+
+async function renderWiki(host, preview = false) {
+  const token = ++state.wikiToken;
+  const {box} = panel('维基百科 · 正文解析', '全量已选择的中英文农业候选；源码、解析结果与未决结构同时留存。');
+  box.classList.add('corpus-panel'); host.replaceChildren(box);
+  try {
+    const meta = await api('/api/wiki'); if (token !== state.wikiToken) return;
+    if (meta.status !== 'ready') {box.append(make('p', 'chart-note', meta.message)); return;}
+    const stats = make('div', 'corpus-stats');
+    for (const [label, value] of [['已解析条目', meta.counts.parsed_records], ['中文', meta.counts.zh_parsed], ['英文', meta.counts.en_parsed]]) {
+      const item = make('div', 'corpus-stat'); item.append(make('span', '', label), make('strong', '', num(value))); stats.append(item);
+    }
+    box.append(stats, make('p', 'chart-note', '旧快照中的6篇 / 47候选片段只属于早期试点。此处展示现有完整中英文候选集；筛选覆盖仍需扩查，解析完成不等于用途或事实验收。'));
+    if (preview) {box.append(button('查看全部维基正文 →', () => {location.hash = 'wiki';})); return;}
+    const form = make('form', 'corpus-search'), query = make('input'), language = make('select');
+    query.type = 'search'; query.value = state.wikiQuery; query.placeholder = '按条目标题筛选，如 农业、soil'; query.setAttribute('aria-label', '筛选维基条目标题');
+    for (const [value, label] of [['', '中英文全部'], ['zh', '中文'], ['en', '英文']]) {const option = make('option', '', label); option.value = value; language.append(option);}
+    language.value = state.wikiLanguage; language.setAttribute('aria-label', '维基语言');
+    const submit = button('筛选条目', () => {}); submit.type = 'submit';
+    form.append(query, language, submit); form.addEventListener('submit', event => {event.preventDefault(); state.wikiQuery = query.value.trim(); state.wikiLanguage = language.value; state.wikiPage = 0; state.wikiCursors = [0]; renderWiki(host);}); box.append(form);
+    const data = await api('/api/wiki-records', {after: state.wikiCursors[state.wikiPage], limit: 10, language: state.wikiLanguage, q: state.wikiQuery, run: meta.run_id});
+    if (token !== state.wikiToken) return;
+    box.append(make('p', 'chart-note', `当前筛选共 ${num(data.total)} 篇；每页10篇。未展开模板、表格及其他结构均有明细，不会按无模板文本冒充完整渲染。`));
+    const list = make('div', 'corpus-list');
+    for (const row of data.items) {
+      const card = make('article', 'corpus-card'); card.append(badge(row.language === 'zh' ? '中文 · 解析候选' : '英文 · 解析候选', 'warning'), make('h3', '', row.title), make('p', 'chart-note', `源码 ${num(row.source_chars)} 字符 → 解析正文 ${num(row.parsed_chars)} 字符 · ${num(row.tables)} 张表格 · ${num(row.templates)} 个未展开模板`), button('全文、源码与结构字段', () => openWikiRecord(row.record_id, data.run_id))); list.append(card);
+    }
+    if (!data.items.length) list.append(make('p', 'empty', '当前标题筛选没有匹配条目。'));
+    box.append(list);
+    const pager = make('div', 'pagination'), previous = button('← 上一页条目', () => {state.wikiPage--; renderWiki(host);}), next = button('下一页条目 →', () => {state.wikiCursors[state.wikiPage + 1] = data.next_cursor; state.wikiPage++; renderWiki(host);});
+    previous.disabled = state.wikiPage === 0; next.disabled = data.next_cursor == null; pager.append(previous, make('span', 'chart-note', `第 ${state.wikiPage + 1} 页`), next); box.append(pager);
+  } catch (error) {if (token === state.wikiToken) box.append(make('p', 'page-error', error.message));}
+}
+
 function corpusLabel(row) {
   if (row.origin_record_type === 'qa') return '问答片段 · 事实质量未校准';
   return row.evidence_level === 'research_fulltext_uncalibrated' ? '研究全文 · 事实质量未校准' : '研究摘要 / 来源片段 · 事实质量未校准';
@@ -779,6 +857,35 @@ function openCorpusRecord(row) {
   content.append(make('h3', '', complete ? '标题与完整摘要' : '检索片段正文'));
   content.append(make('p', 'chart-note', complete ? `已核对原始 XML 和原有获准字符覆盖，共 ${num(row.char_end)} 个字符。摘要完整不代表论文全文或事实质量已验收。` : `本条是原文 ${row.char_start}–${row.char_end} 字符的检索片段，可能仅包含摘要的一部分；片段末尾不代表原文结束。`));
   content.append(make('pre', '', row.text)); body.append(content);
+  const context = make('section', 'record-section');
+  const contextBody = make('div');
+  const contextRun = state.knowledgeRun;
+  let contextToken = 0;
+  async function readContext(offset = 0) {
+    const token = ++contextToken; contextBody.textContent = '正在读取本篇已入库的全部上下文…';
+    try {
+      const data = await api('/api/global-context', {id: row.chunk_id, run: contextRun, offset, limit: 12000});
+      if (token !== contextToken || !$('knowledgeDialog').open) return;
+      if (data.status !== 'ready') {contextBody.replaceChildren(make('p', 'chart-note', data.message)); return;}
+      contextBody.replaceChildren(make('h3', '', data.source_complete ? '已入库的完整来源文本' : '本篇已入库上下文 · 缺口显式保留'));
+      contextBody.append(make('p', 'chart-note', `${num(data.contributing_chunks)} 个实际索引片段合并去除重叠，保留 ${num(data.covered_chars)} 个源字符。本页 ${num(offset + 1)}–${num(offset + [...data.text].length)} / ${num(data.total)} 展示字符。完整性针对来源元数据或文章文本，内容类型与用途仍依许可范围。`), make('pre', 'wiki-fulltext', data.text));
+      const controls = make('div', 'pagination'), previous = button('← 上一页上下文', () => readContext(Math.max(0, offset - 12000))), next = button('下一页上下文 →', () => readContext(data.next_offset));
+      previous.disabled = offset === 0; next.disabled = data.next_offset == null; controls.append(previous, next); contextBody.append(controls);
+    } catch (error) {if (token === contextToken) contextBody.replaceChildren(make('p', 'page-error', error.message));}
+  }
+  async function readParent(offset = 0) {
+    const token = ++contextToken; contextBody.textContent = '正在核对冻结父记录与原文哈希…';
+    try {
+      const data = await api('/api/global-parent', {id: row.chunk_id, run: contextRun, offset, limit: 12000});
+      if (token !== contextToken || !$('knowledgeDialog').open) return;
+      if (data.status !== 'ready') {contextBody.replaceChildren(make('p', 'chart-note', data.message)); return;}
+      contextBody.replaceChildren(make('h3', '', '完整归档父记录 · 来源审查用'), make('p', 'chart-note', data.scope));
+      contextBody.append(make('p', 'mono', `本页 ${num(offset + 1)}–${num(offset + [...data.text].length)} / 全部 ${num(data.total)} 源字符 · 原质量状态 ${stateNames[data.parent_quality_state] || data.parent_quality_state}`), make('pre', 'wiki-fulltext', data.text));
+      const controls = make('div', 'pagination'), previous = button('← 上一页归档', () => readParent(Math.max(0, offset - 12000))), next = button('下一页归档 →', () => readParent(data.next_offset));
+      previous.disabled = offset === 0; next.disabled = data.next_offset == null; controls.append(previous, next); contextBody.append(controls);
+    } catch (error) {if (token === contextToken) contextBody.replaceChildren(make('p', 'page-error', error.message));}
+  }
+  context.append(button('查看本篇已入库上下文', () => readContext()), button('查看完整归档父记录（审查用）', () => readParent()), contextBody); body.append(context);
   const source = make('section', 'record-section'); source.append(make('h3', '', '来源、许可与原文位置'));
   source.append(simpleTable([
     {字段: '来源', 值: row.source_id}, {字段: '许可', 值: row.license || row.license_family || '见用途台账'},
@@ -870,6 +977,8 @@ async function renderAcquisition() {
     const runs = [...data.runs].sort((a, b) => Number(active(b)) - Number(active(a)) || String(b.at || '').localeCompare(String(a.at || '')));
     box.append(table(['任务 / 来源', '记录状态', '实际数量与范围', '更新时间（北京时间）', '失败说明'], runs, (tr, run) => {
       let amount = run.index_eligible_chunks != null ? `${num(run.index_eligible_chunks)} 工程片段` : run.verified_objects != null ? `${num(run.verified_objects)} 校验原件` : run.metadata_items != null ? `${num(run.metadata_items)} 元数据项` : '见任务记录';
+      if (run.parsed_records != null) amount = `${num(run.parsed_records)} 篇已解析候选 · ${num(run.parsed_characters)} 正文字符 · 不计合格知识`;
+      if (run.parent_contexts != null) amount = `${num(run.parent_contexts)} 份上下文，关联 ${num(run.context_chunks)} 个实际片段 · 不重复计数`;
       if (run.active_release === false) amount += ' · 已被替换的历史发布';
       if (run.index_role === 'consolidated_view') amount += ' · 统一视图，不累加';
       const details = make('td');
@@ -956,17 +1065,20 @@ function render() {
   $('sectionIntro').replaceChildren(make('h2', '', current[3]), make('p', '', '标记“全量快照”的图不随来源筛选；未知值与未实测项目保留。'));
   state.charts = buildCharts(state.snapshot, state.source);
   updateNavigation(); updateMetrics();
-  const currentData = ['knowledge', 'acquisition'].includes(state.view);
+  const currentData = ['knowledge', 'acquisition', 'wiki'].includes(state.view);
   $('metrics').hidden = currentData; $('snapshotContext').hidden = currentData;
   document.querySelector('.filterbar').hidden = currentData;
   document.querySelector('.snapshot-pill').hidden = currentData;
   $('chartGrid').hidden = currentData; $('sectionIntro').hidden = currentData;
   if (!currentData) drawCharts();
   $('knowledgeHome').hidden = state.view !== 'overview';
+  $('wikiHome').hidden = state.view !== 'overview';
   $('knowledgeData').hidden = state.view !== 'knowledge';
+  $('wikiData').hidden = state.view !== 'wiki';
   $('acquisitionData').hidden = state.view !== 'acquisition';
-  if (state.view === 'overview') renderCorpus($('knowledgeHome'), true);
+  if (state.view === 'overview') {renderCorpus($('knowledgeHome'), true); renderWiki($('wikiHome'), true);}
   if (state.view === 'knowledge') renderCorpus($('knowledgeData'));
+  if (state.view === 'wiki') renderWiki($('wikiData'));
   if (state.view === 'acquisition') renderAcquisition();
   const browseOn = state.view === 'browse', acceptOn = state.view === 'acceptance';
   $('explorer').hidden = !browseOn || state.browseTab !== 'records';
@@ -1013,6 +1125,7 @@ function bindEvents() {
   $('chartDialog').addEventListener('close', () => {dialogInstance?.dispose(); dialogInstance = null;});
   $('closeRecord').addEventListener('click', () => $('recordDialog').close());
   $('closeKnowledge').addEventListener('click', () => $('knowledgeDialog').close());
+  $('closeWiki').addEventListener('click', () => {state.wikiDetailToken++; $('wikiDialog').close();});
   $('recordDialog').addEventListener('close', () => {state.recordToken++;});
   $('downloadCsv').addEventListener('click', () => {if (state.chartDialog) saveFile(csv(state.chartDialog.rows), `${state.snapshot.run_id}-${state.chartDialog.id}.csv`, 'text/csv;charset=utf-8');});
   $('downloadChart').addEventListener('click', () => {
