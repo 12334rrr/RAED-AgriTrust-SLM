@@ -774,7 +774,11 @@ function openCorpusRecord(row) {
   $('knowledgeTitle').textContent = row.source_attribution?.title || row.title_path?.join(' / ') || '统一语料片段';
   const body = $('knowledgeBody'); body.replaceChildren();
   body.append(badge(corpusLabel(row), 'warning'));
-  const content = make('section', 'record-section'); content.append(make('h3', '', '片段正文'), make('pre', '', row.text)); body.append(content);
+  const complete = row.content_completeness === 'complete_title_and_abstract' && row.boundary_repair?.approved_parent_sha256 === row.doc_version && row.char_start === 0 && row.char_end === row.boundary_repair?.approved_parent_chars;
+  const content = make('section', 'record-section');
+  content.append(make('h3', '', complete ? '标题与完整摘要' : '检索片段正文'));
+  content.append(make('p', 'chart-note', complete ? `已核对原始 XML 和原有获准字符覆盖，共 ${num(row.char_end)} 个字符。摘要完整不代表论文全文或事实质量已验收。` : `本条是原文 ${row.char_start}–${row.char_end} 字符的检索片段，可能仅包含摘要的一部分；片段末尾不代表原文结束。`));
+  content.append(make('pre', '', row.text)); body.append(content);
   const source = make('section', 'record-section'); source.append(make('h3', '', '来源、许可与原文位置'));
   source.append(simpleTable([
     {字段: '来源', 值: row.source_id}, {字段: '许可', 值: row.license || row.license_family || '见用途台账'},
@@ -790,7 +794,10 @@ function openCorpusRecord(row) {
     }} catch {/* 无效出处作为JSON字段保留，不生成可执行链接。 */}
   }
   const attribution = make('details', 'corpus-attribution'); attribution.append(make('summary', '', '署名与完整来源字段'), make('pre', '', JSON.stringify(row.source_attribution || {}, null, 2))); source.append(attribution); body.append(source);
-  const json = make('section', 'record-section'); json.append(make('h3', '', '整理后的完整 JSON'), make('pre', '', JSON.stringify(row, null, 2)));
+  if (row.boundary_repair) {
+    const repair = make('details', 'corpus-attribution'); repair.append(make('summary', '', '切块修订与旧版本追溯'), make('pre', '', JSON.stringify(row.boundary_repair, null, 2))); body.append(repair);
+  }
+  const json = make('section', 'record-section'); json.append(make('h3', '', '本条检索记录 JSON'), make('pre', '', JSON.stringify(row, null, 2)));
   const tools = make('div', 'dialog-tools'); tools.append(button('复制 JSON', () => copy(JSON.stringify(row, null, 2))), button('保存本条 JSON', () => saveFile(JSON.stringify(row, null, 2), row.chunk_id + '.json', 'application/json'))); json.append(tools); body.append(json);
   $('knowledgeDialog').showModal();
 }

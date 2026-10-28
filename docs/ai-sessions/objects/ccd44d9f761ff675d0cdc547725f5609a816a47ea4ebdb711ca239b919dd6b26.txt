@@ -1,0 +1,22 @@
+from pathlib import Path
+from raed_agritrust.auto_release.consolidated import release
+from raed_agritrust.auto_release.canonical_audit import audit
+from raed_agritrust.auto_release.canonical_activation import activate
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+
+root=Path.cwd()
+run='global-consolidated-boundary-20261028-01-index'
+cfg=root/'configs/acquisition/global-expansion-20261024/consolidated-abstract-boundary-20261028.json'
+status=root/'data/interim/abstract-boundary-20261028-01/_publish-status.json'
+report=root/'docs/research/abstract-boundary-20261028-01/union-audit.json'
+try:
+    atomic_json(status,dict(at=now(),status='building',run_id=run))
+    release(root,cfg,run)
+    atomic_json(status,dict(at=now(),status='independent_full_audit',run_id=run))
+    result=audit(root,cfg,run)
+    atomic_json(report,result)
+    activate(root,run,report,'global-consolidated-pmc11-followup-20261028-01-index')
+    atomic_json(status,dict(at=now(),status='activated',run_id=run,chunks=result['index_eligible_chunks']))
+except BaseException as exc:
+    atomic_json(status,dict(at=now(),status='failed',run_id=run,error_type=type(exc).__name__,error=str(exc)))
+    raise

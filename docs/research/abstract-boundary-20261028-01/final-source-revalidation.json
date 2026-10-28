@@ -1,0 +1,23 @@
+{
+  "approved_coverage_only": true,
+  "at": "2026-10-28T01:26:45+00:00",
+  "complete_parents": 5,
+  "formal_R1": 0,
+  "module_sha256": {
+    "src/raed_agritrust/auto_release/abstract_boundaries.py": "8410b7d5811fbe2905b7593f4b25700f52bf1a5e6bb2ca2a3006e82994b412a6",
+    "src/raed_agritrust/auto_release/abstract_release.py": "b721869fcc75bbcf04bce066b31be1b1e3fdab4ad5aba39a264edba668549abb"
+  },
+  "nonoverlapping_full_parent_coverage": true,
+  "original_chunks": 14,
+  "original_source_characters_unchanged": true,
+  "revised_chunks": 10,
+  "schema_version": "agris-boundary-source-reference-audit-v1",
+  "scope": "Boundary/source integrity only; not semantic or factual acceptance.",
+  "source_files_checked": 1,
+  "source_hashes": {
+    "data/raw/external/agris_ods/AGRIS.ODS.AL2.xml": "39d7c10258048b7c8cd19bd6a32e45fb7dce804cef9775c417792b0ba9557960"
+  },
+  "source_rights_and_frozen_metadata_preserved": true,
+  "status": "passed",
+  "validation": "Revalidated using final stricter checker after initial immutable release; initial artifact and report retained."
+}
