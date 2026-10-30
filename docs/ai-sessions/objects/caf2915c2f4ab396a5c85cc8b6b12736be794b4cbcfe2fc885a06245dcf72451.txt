@@ -1,0 +1,10 @@
+from pathlib import Path
+from raed_agritrust.selection_view import build
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/"data/interim/global-selection-view-20261028-01"
+try:
+ m=build(r,r/"configs/acquisition/global-expansion-20261024/frozen-selection-union-20261028.json","global-selected-union-20261028-01-index")
+ atomic_json(w/"_build-status.json",dict(at=now(),status="published_not_activated",chunks=m["index_eligible_chunks"]))
+except BaseException as e:
+ atomic_json(w/"_build-status.json",dict(at=now(),status="failed",error_type=type(e).__name__,error=str(e)))
+ raise

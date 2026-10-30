@@ -1,0 +1,55 @@
+{
+  "active_pointer": {
+    "audit_path": "docs/research/corpus-wiki-remediation-20261028-01/full-boundary-union-audit.json",
+    "audit_sha256": "777f5fa8693e24db173b097890472a269a6f4c74f1cba95dc7ea0a0f1e9fd343",
+    "consumption_path": "data/manifests/global-consolidated-full-boundary-20261028-01-index/consumption.json",
+    "consumption_sha256": "78408c00322a0816b26119868b1d4375672ff84756ede713976c06cc7506d89c",
+    "run_id": "global-consolidated-full-boundary-20261028-01-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "at": "2026-10-30T06:32:21+00:00",
+  "baseline_head": "7bcc0bf82c1deb96f140159963ad2a0770abf40d",
+  "build_state": {
+    "at": "2026-10-30T06:30:36+00:00",
+    "pid": 68004,
+    "script": "_build_view_v3.py",
+    "status": "running_build_or_audit"
+  },
+  "disk_free_bytes": 110742454272,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "live_process_ps": "  PID ELAPSED COMMAND\n68004   01:45 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/global-selection-view-20261028-01/_build_view_v3.py\n",
+  "scope": "Source/metadata/code and verified space recovery progress. Current view still801220; fresh full build/audit running, no new activation or project acceptance.",
+  "storage_reports": [
+    {
+      "files": 930,
+      "path": "docs/research/storage-recovery-20261030-01/storage.json",
+      "reclaimed_bytes": 9579073579,
+      "sha256": "9d4c691685a89e1875750a9af828639eddd658209b32f60a41d94624f7900f88",
+      "status": "complete"
+    },
+    {
+      "files": 14,
+      "path": "docs/research/storage-recovery-20261030-02/storage.json",
+      "reclaimed_bytes": 4579240319,
+      "sha256": "7ae4b653bcd011b4c786754cd3eb8c14674bc593d538d5afee3f79b43fce616c",
+      "status": "complete"
+    },
+    {
+      "files": 3,
+      "path": "docs/research/storage-recovery-20261030-03/partial-storage.json",
+      "reclaimed_bytes": 1257695561,
+      "sha256": "c2ec04d7cfb8e6a2cd311cf969c282187cf72cf2f0c8db24f5971cf5c8a3ece5",
+      "status": "stopped_on_live_handle_precondition"
+    },
+    {
+      "files": 16,
+      "path": "docs/research/storage-recovery-20261030-02/index-sharing.json",
+      "reclaimed_bytes": null,
+      "sha256": "89fd19b4db36d69434c83ee5226df98ca31f00d87ad8575ede47ab5d3134f7df",
+      "status": "complete"
+    }
+  ],
+  "tests": 640
+}

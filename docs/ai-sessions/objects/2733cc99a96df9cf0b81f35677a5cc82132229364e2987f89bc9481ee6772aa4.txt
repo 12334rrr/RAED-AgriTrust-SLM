@@ -1,0 +1,22 @@
+"""Share only byte-identical immutable historical index shards via hard links."""
+from pathlib import Path
+import os,subprocess,shutil
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();base=r/'data/processed/acquisition-release';a=base/'global-consolidated-pmc11-followup-20261028-01-index/index';b=base/'global-consolidated-boundary-20261028-01-index/index';before=shutil.disk_usage(r).free;done=[]
+for source in sorted(a.glob('shard-*.sqlite')):
+ target=b/source.name
+ if not target.exists()or source.stat().st_size!=target.stat().st_size:continue
+ if source.stat().st_ino==target.stat().st_ino:continue
+ sha=file_hash(source)
+ if file_hash(target)!=sha:continue
+ for p in (source,target):
+  handles=subprocess.run(['lsof','-t','--',str(p)],capture_output=True,text=True);assert handles.returncode in (0,1)and not handles.stdout.strip()
+ old=target.stat();temp=target.with_name(target.name+'.verified-link');assert not temp.exists();os.link(source,temp)
+ assert file_hash(temp)==sha and file_hash(target)==sha
+ os.replace(temp,target);fd=os.open(target.parent,os.O_RDONLY);os.fsync(fd);os.close(fd)
+ assert source.stat().st_ino==target.stat().st_ino and file_hash(target)==sha
+ done.append(dict(source=str(source.relative_to(r)),target=str(target.relative_to(r)),sha256=sha,bytes=old.st_size,previous_target_mtime_ns=old.st_mtime_ns))
+ atomic_json(r/'data/interim/storage-recovery-20261030-02/_dedup-status.json',dict(at=now(),pid=os.getpid(),shared_shards=len(done),disk_free=shutil.disk_usage(r).free))
+atomic_json(r/'docs/research/storage-recovery-20261030-02/index-sharing.json',dict(at=now(),status='complete',shards=done,disk_free_before=before,disk_free_after=shutil.disk_usage(r).free,
+ scope='Only byte-identical, closed historical SQLite shards now share inodes. Paths, logical bytes and SHA remain identical; mtimes may inherit the source inode. No source raw, corpus, parent, current index or semantic membership changed. All readers use readonly SQLite; future modifications must create fresh files, never write a shared historical inode. Restore independent storage with a non-cloning copy to a fresh path and verify SHA before replacement.'))

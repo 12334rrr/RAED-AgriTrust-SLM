@@ -1,0 +1,12 @@
+from pathlib import Path
+import subprocess,sys
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+w=Path("data/interim/global-selection-view-20261028-01")
+for name in ("_build_view_v3.py","_audit_view.py"):
+ with(w/(name+".actual.log")).open("x")as out:
+  child=subprocess.Popen([sys.executable,"-u",str(w/name)],stdout=out,stderr=subprocess.STDOUT)
+  atomic_json(w/"_actual-v3-status.json",dict(at=now(),status="running_build_or_audit",script=name,pid=child.pid))
+  code=child.wait()
+ if code:
+  atomic_json(w/"_actual-v3-status.json",dict(at=now(),status="failed_no_activation",script=name,exit_code=code));break
+else:atomic_json(w/"_actual-v3-status.json",dict(at=now(),status="independently_audited_not_activated"))

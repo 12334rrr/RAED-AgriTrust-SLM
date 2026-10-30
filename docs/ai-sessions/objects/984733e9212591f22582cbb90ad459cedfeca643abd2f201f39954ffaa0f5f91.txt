@@ -1,0 +1,43 @@
+"""Recover space from completed interim traces, preserving every original byte."""
+from pathlib import Path
+import gzip,hashlib,json,os,subprocess,shutil
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.acquisition import lease
+from raed_agritrust.dashboard.acquisition import live_lease
+r=Path.cwd();w=r/'data/interim/storage-recovery-20261030-01';done=[];before=shutil.disk_usage(r).free
+roots=[r/'data/interim/full-unification'/name for name in ('global-agris-normalized-20261025-01','rebuild-20261020-01-full','global-agris-current-normalized-20261026-01','global-wave01-20261024-02-full')]
+with lease(w/'_worker.lock'):
+ for directory in roots:
+  assert (r/'data/processed/full-unification'/directory.name/'COMPLETED').exists()
+  assert live_lease(directory/'_worker.lock') is False
+  probe=subprocess.run(['lsof','-t','+D',str(directory)],capture_output=True,text=True)
+  assert probe.returncode in (0,1)and not probe.stdout.strip(),'interim directory has live readers/writers'
+  files=[p for p in directory.rglob('*')if p.is_file()and not p.is_symlink()and not p.name.endswith(('.lock','.gz','.partial'))]
+  for p in files:
+   # This recovery operation keeps an 80GiB temporary scratch floor. The
+   # acquisition/build reserve stays at 100GiB; neither task is started here.
+   assert shutil.disk_usage(r).free>80*1024**3
+   st=p.stat();target=p.with_name(p.name+'.recovery.gz');partial=target.with_name(target.name+'.partial')
+   assert not target.exists()and not partial.exists()
+   sha=hashlib.sha256();size=0
+   with p.open('rb')as source,partial.open('xb')as sink:
+    with gzip.GzipFile(filename='',mode='wb',fileobj=sink,compresslevel=1,mtime=0)as out:
+     while block:=source.read(8*1024**2):sha.update(block);size+=len(block);out.write(block)
+    sink.flush();os.fsync(sink.fileno())
+   check=hashlib.sha256();expanded=0
+   with gzip.open(partial,'rb')as source:
+    while block:=source.read(8*1024**2):check.update(block);expanded+=len(block)
+   assert size==expanded==st.st_size and sha.hexdigest()==check.hexdigest()==file_hash(p)
+   assert (p.stat().st_size,p.stat().st_mtime_ns)==(st.st_size,st.st_mtime_ns)
+   assert live_lease(directory/'_worker.lock')is False
+   probe=subprocess.run(['lsof','-t','--',str(p)],capture_output=True,text=True);assert probe.returncode in (0,1)and not probe.stdout.strip()
+   os.replace(partial,target);fd=os.open(p.parent,os.O_RDONLY);os.fsync(fd);os.close(fd)
+   receipt=dict(path=str(p.relative_to(r)),bytes=size,sha256=sha.hexdigest(),archive_path=str(target.relative_to(r)),archive_bytes=target.stat().st_size,archive_sha256=file_hash(target),original_mtime_ns=st.st_mtime_ns,
+    restore='Stream gzip to original path with xb; verify bytes/SHA and restore mtime before using historical trace tools. Refuse overwrite or live producers. Retain archive.')
+   atomic_json(w/('_receipt-'+hashlib.sha256(str(p).encode()).hexdigest()+'.json'),receipt)
+   p.unlink();done.append(receipt)
+   atomic_json(w/'_status.json',dict(at=now(),pid=os.getpid(),status='archiving_terminal_interim_traces',files=len(done),reclaimed_bytes=sum(x['bytes']-x['archive_bytes']for x in done),disk_free_bytes=shutil.disk_usage(r).free))
+ result=dict(schema_version='closed-interim-trace-recovery-v1',at=now(),status='complete',files=done,reclaimed_bytes=sum(x['bytes']-x['archive_bytes']for x in done),disk_free_before=before,disk_free_after=shutil.disk_usage(r).free,
+  source_raw_normalized_parent_databases_published_corpora_and_indexes_untouched=True,scope='Only ended interim trace files compressed, fully decompressed and original-rehashed before ordinary-path removal. No published evidence or source deleted; historical interim tools must restore exact paths first. Acquisition/build reserve unchanged at100GiB; recovery temporary scratch floor80GiB.')
+ atomic_json(r/'docs/research/storage-recovery-20261030-01/storage.json',result);atomic_json(w/'_status.json',{k:v for k,v in result.items()if k!='files'}|{'archived_files':len(done)})

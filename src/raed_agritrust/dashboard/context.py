@@ -10,6 +10,7 @@ from .global_index import _active as active_global
 from ..auto_release.agris_metadata import local
 from ..data_pipeline.contract import file_hash
 from ..data_pipeline.contract import text_hash
+from ..selection_view import VERSION as VIEW_VERSION,View
 
 
 @lru_cache(maxsize=8)
@@ -24,6 +25,11 @@ def page(root,cid,offset=0,limit=12000,expected_run='',full=False):
     if active is None:return dict(status='not_ready',message='统一语料尚未就绪。')
     ref,m,base=active
     if expected_run and expected_run!=ref['run_id']:raise DashboardError('统一语料已更新，请刷新后查看上下文。')
+    if m.get('schema_version')==VIEW_VERSION:
+        view=View(root,m,base)
+        try:row=view.context(cid)
+        finally:view.close()
+        return display(row,ref['run_id'],cid,offset,limit,full)
     pointer=root/'data/manifests/active-corpus-context.json'
     if not pointer.exists():return dict(status='not_ready',message='本版全库上下文正在生成，当前片段正文仍可查看。')
     link=json.loads(pointer.read_text())
@@ -46,7 +52,11 @@ def page(root,cid,offset=0,limit=12000,expected_run='',full=False):
     if len(raw)>64*1024*1024 or not inflater.eof:raise DashboardError('上下文超过冻结大小上限。')
     row=json.loads(raw)
     if cid not in row['chunk_ids']:raise DashboardError('上下文与片段ID不符。')
-    if full:return dict(status='ready',run_id=ref['run_id'],context=row)
+    return display(row,ref['run_id'],cid,offset,limit,full)
+
+
+def display(row,run_id,cid,offset,limit,full=False):
+    if full:return dict(status='ready',run_id=run_id,context=row)
     display=[];cursor=0
     for s in row['segments']:
         if s['start']>cursor:display.append(f"\n\n[未入库原文区间 {cursor}–{s['start']}，此处保留缺口]\n\n")
@@ -55,7 +65,7 @@ def page(root,cid,offset=0,limit=12000,expected_run='',full=False):
     elif not row['source_complete']and row['parent_chars']is None:display.append('\n\n[本页仅含已入库区间，源文尾部完整性尚未证明]\n')
     text=''.join(display)
     if offset>len(text):raise DashboardError('上下文游标超出范围。')
-    return dict(status='ready',run_id=ref['run_id'],chunk_id=cid,source_complete=row['source_complete'],
+    return dict(status='ready',run_id=run_id,chunk_id=cid,source_complete=row['source_complete'],
                 source_id=row['source_id'],source_hash=row['source_hash'],source_attribution=row['source_attribution'],
                 license=row['license'],license_scope=row['license_scope'],covered_chars=row['covered_chars'],
                 source_spans=[[s['start'],s['end']]for s in row['segments']],contributing_chunks=len(row['chunk_ids']),
@@ -70,15 +80,20 @@ def archived_parent(root,cid,offset=0,limit=12000,expected_run=''):
     if active is None:raise DashboardError('当前语料暂不可用。')
     ref,m,base=active
     if expected_run and expected_run!=ref['run_id']:raise DashboardError('语料版本已更新，请刷新。')
-    lookup=base/'lookup.sqlite';s=lookup.stat();checked(lookup,s.st_size,s.st_mtime_ns,m['lookup_sha256'])
-    with sqlite3.connect(lookup.as_uri()+'?mode=ro',uri=True)as db:
-        found=db.execute('SELECT payload FROM chunks WHERE id=?',(cid,)).fetchone()
-    if found is None:raise DashboardError('当前索引不存在该片段。')
     def unpack(blob):
         inflater=zlib.decompressobj();raw=inflater.decompress(blob,64*1024*1024+1)
         if len(raw)>64*1024*1024 or not inflater.eof:raise DashboardError('归档记录超过大小上限。')
         return json.loads(raw)
-    chunk=unpack(found[0])
+    if m.get('schema_version')==VIEW_VERSION:
+        view=View(root,m,base)
+        try:chunk=view.get(cid)
+        finally:view.close()
+    else:
+        lookup=base/'lookup.sqlite';s=lookup.stat();checked(lookup,s.st_size,s.st_mtime_ns,m['lookup_sha256'])
+        with sqlite3.connect(lookup.as_uri()+'?mode=ro',uri=True)as db:
+            found=db.execute('SELECT payload FROM chunks WHERE id=?',(cid,)).fetchone()
+        if found is None:raise DashboardError('当前索引不存在该片段。')
+        chunk=unpack(found[0])
     cohort=next((item for item in m['inputs']if item['run_id']==chunk['consolidation_source_run']),None)
     if cohort is None:raise DashboardError('归档来源批次不符。')
     parent_ref=None

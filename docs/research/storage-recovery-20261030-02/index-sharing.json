@@ -1,0 +1,121 @@
+{
+  "at": "2026-10-30T06:28:57+00:00",
+  "disk_free_after": 110841737216,
+  "disk_free_before": 106277294080,
+  "scope": "Only byte-identical, closed historical SQLite shards now share inodes. Paths, logical bytes and SHA remain identical; mtimes may inherit the source inode. No source raw, corpus, parent, current index or semantic membership changed. All readers use readonly SQLite; future modifications must create fresh files, never write a shared historical inode. Restore independent storage with a non-cloning copy to a fresh path and verify SHA before replacement.",
+  "shards": [
+    {
+      "bytes": 280731648,
+      "previous_target_mtime_ns": 1793150638383298454,
+      "sha256": "3046103fad669606d269e170c1fa0fbfae22c21bf6660c4c7c23c304acaef354",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-002.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-002.sqlite"
+    },
+    {
+      "bytes": 281714688,
+      "previous_target_mtime_ns": 1793150647227656411,
+      "sha256": "c75db8b71c6073d0600dae435ab536a369bcac3c88484519c6d6e6073f279125",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-003.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-003.sqlite"
+    },
+    {
+      "bytes": 282832896,
+      "previous_target_mtime_ns": 1793150665281904794,
+      "sha256": "dd90ef292f91f035193b48d5be2f2f2712277d4066320b50acefcf2f25a92350",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-005.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-005.sqlite"
+    },
+    {
+      "bytes": 281354240,
+      "previous_target_mtime_ns": 1793150682772122868,
+      "sha256": "45a9c73feac6796259825311e06ebe7be48dc1776badd064b03931a66112c59e",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-007.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-007.sqlite"
+    },
+    {
+      "bytes": 281735168,
+      "previous_target_mtime_ns": 1793150691406066655,
+      "sha256": "ff3090319f897289def4498283cbd24b164372e456e3cc372bd90327b4525c8a",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-008.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-008.sqlite"
+    },
+    {
+      "bytes": 284876800,
+      "previous_target_mtime_ns": 1793150708822589797,
+      "sha256": "6735980c91e2c0adc6190130f8f5de297b36cb4ba61d26d848a55c9b59a07fce",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-010.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-010.sqlite"
+    },
+    {
+      "bytes": 283725824,
+      "previous_target_mtime_ns": 1793150735476622677,
+      "sha256": "5aece5b501282da110f13537afba883c899f1ca3d5712132d3ccae402152c74b",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-013.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-013.sqlite"
+    },
+    {
+      "bytes": 284426240,
+      "previous_target_mtime_ns": 1793150744385768851,
+      "sha256": "e4e5f5631a53110eb37894fb77a90e92f3193f905827d7b8108504ed7126e0fe",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-014.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-014.sqlite"
+    },
+    {
+      "bytes": 284672000,
+      "previous_target_mtime_ns": 1793150770930568888,
+      "sha256": "0347f9bd8b1ba16fc21e57fc7717a01e9420ba0a5ac59a3ddd88918eb3d4952d",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-017.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-017.sqlite"
+    },
+    {
+      "bytes": 283066368,
+      "previous_target_mtime_ns": 1793150788648618694,
+      "sha256": "21927d1f3cc5c72913b10a0a14644c5b71e3e95261512843c68b9d31f8427e40",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-019.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-019.sqlite"
+    },
+    {
+      "bytes": 282402816,
+      "previous_target_mtime_ns": 1793150807054823801,
+      "sha256": "1e90b166a511dc092d6455bd9ad411994e8ef45b5b562ed2933d62475133b497",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-021.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-021.sqlite"
+    },
+    {
+      "bytes": 283828224,
+      "previous_target_mtime_ns": 1793150817964578825,
+      "sha256": "4c0efc1e239a3b9af305a943e21aca71455d90aabfa45cb01ba9df813d92782a",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-022.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-022.sqlite"
+    },
+    {
+      "bytes": 281686016,
+      "previous_target_mtime_ns": 1793150836278515069,
+      "sha256": "cb4c12f8a9c3a934d6da0ac2686a575cf00e649b3d4b945bb9d13576da6f2c6d",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-024.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-024.sqlite"
+    },
+    {
+      "bytes": 282021888,
+      "previous_target_mtime_ns": 1793150854852000966,
+      "sha256": "90fc7a4b36840e52dfe49e94ca2910caa65ceaa16b3b5b1801c51f2012dc4315",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-026.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-026.sqlite"
+    },
+    {
+      "bytes": 281907200,
+      "previous_target_mtime_ns": 1793150863798103877,
+      "sha256": "7777c333d97df79517d67f9f9173632885e4b5da5be3099fe1632a7e2c439051",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-027.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-027.sqlite"
+    },
+    {
+      "bytes": 284573696,
+      "previous_target_mtime_ns": 1793150898715332555,
+      "sha256": "de55293a0ac41295694c75d7a811ab5dc0342e259903d19ad1bd3481c85ed699",
+      "source": "data/processed/acquisition-release/global-consolidated-pmc11-followup-20261028-01-index/index/shard-031.sqlite",
+      "target": "data/processed/acquisition-release/global-consolidated-boundary-20261028-01-index/index/shard-031.sqlite"
+    }
+  ],
+  "status": "complete"
+}

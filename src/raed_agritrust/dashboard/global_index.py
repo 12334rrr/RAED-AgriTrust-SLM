@@ -5,6 +5,7 @@ from .data import DashboardError, unpack
 from ..data_pipeline.contract import file_hash
 from ..auto_release.agris_metadata import local
 from ..auto_release.consolidated import query
+from ..selection_view import VERSION as VIEW_VERSION,View
 
 
 def _active(root):
@@ -13,7 +14,7 @@ def _active(root):
     ref=json.loads(pointer.read_text());manifest=local(root,ref['consumption_path'])
     if file_hash(manifest)!=ref['consumption_sha256']:raise ValueError('active consolidated manifest changed')
     data=json.loads(manifest.read_text())
-    if data['schema_version']!='consolidated-index-release-v1' or data['output_id']!=ref['run_id']:raise ValueError('invalid current index selection')
+    if data['schema_version']not in ('consolidated-index-release-v1',VIEW_VERSION) or data['output_id']!=ref['run_id']:raise ValueError('invalid current index selection')
     directory=root/'data/processed/acquisition-release'/ref['run_id']
     if file_hash(directory/'consumption.json')!=ref['consumption_sha256']:raise ValueError('published consolidated manifest changed')
     if data.get('indexed_id_coverage')!=1.0:raise ValueError('active corpus is not completely indexed')
@@ -31,7 +32,12 @@ def current(root,text=''):
     active=_active(root)
     if active is None:return {'status':'not_ready','message':'统一索引正在构建和核验。'}
     result=_summary(active);ref,_,_=active
-    if text:result.update(query(root,ref['run_id'],text,5))
+    if active[1]['schema_version']==VIEW_VERSION:
+        view=View(root,active[1],active[2])
+        try:
+            if text:result.update(query=text,results=view.search(text,5),independent_retrieval_quality='not_measured')
+        finally:view.close()
+    elif text:result.update(query(root,ref['run_id'],text,5))
     return result
 
 
@@ -42,7 +48,14 @@ def records_page(root,after=0,limit=10,expected_run=''):
     active=_active(root)
     if active is None:return dict(status='not_ready',items=[],next_cursor=None,message='统一索引正在构建和核验。')
     if expected_run and expected_run!=active[0]['run_id']:raise DashboardError('统一语料版本已更新，请刷新后重新浏览。')
-    _,manifest,directory=active;path=directory/'lookup.sqlite'
+    _,manifest,directory=active
+    if manifest['schema_version']==VIEW_VERSION:
+        view=View(root,manifest,directory)
+        try:items,next_cursor=view.page(after,limit)
+        finally:view.close()
+        return dict(**_summary(active),items=items,cursor=after,next_cursor=next_cursor,
+            scope='Frozen selected index membership, backed by actual physical BM25 documents and byte-addressed source corpus rows. Contextual values inherit unvalidated parent metadata; null has an explicit reason. Not formal qualification.')
+    path=directory/'lookup.sqlite'
     if file_hash(path)!=manifest['lookup_sha256']:raise ValueError('active lookup changed')
     before=path.stat()
     with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)as db:

@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-30T06:30:36+00:00",
+  "files": [
+    {
+      "archive_bytes": 147144601,
+      "archive_path": "data/interim/global-continuation-review-20261028-01/_wds-union.sqlite.recovery.gz",
+      "archive_sha256": "bffec21dc10680185237b638ffde24b6a666721f2b5578400c7b690823c5ab19",
+      "bytes": 671604736,
+      "original_mtime_ns": 1793124370462930312,
+      "path": "data/interim/global-continuation-review-20261028-01/_wds-union.sqlite",
+      "restore": "Stream gzip to original path with xb; verify bytes/SHA and restore mtime before using historical trace tools. Refuse overwrite or live producers. Retain archive.",
+      "sha256": "eaf016d6f44ca39914d002d520157456ea03f95ee77158504a4406dcc006a8e7"
+    },
+    {
+      "archive_bytes": 529703330,
+      "archive_path": "data/interim/global-lexical-near-20261027-01/_features.sqlite.recovery.gz",
+      "archive_sha256": "62ed1d3b2e9eed894a62c685b21445f54e365b4f82d9cecd859bff6ee1f3acc3",
+      "bytes": 739725312,
+      "original_mtime_ns": 1793033132695848133,
+      "path": "data/interim/global-lexical-near-20261027-01/_features.sqlite",
+      "restore": "Stream gzip to original path with xb; verify bytes/SHA and restore mtime before using historical trace tools. Refuse overwrite or live producers. Retain archive.",
+      "sha256": "ee1f21f4ce7d2e87ef994697087f7d8317da57ad2d2534f0ffaa4fbfb9aa4c65"
+    },
+    {
+      "archive_bytes": 74622332,
+      "archive_path": "data/interim/global-worldbank-wds-discovery-20261028-01/_catalogue.sqlite.recovery.gz",
+      "archive_sha256": "5472120cfd98e1c7deb95a389f595d8613b1d1145b1d45c2f3d975f4311d4f7f",
+      "bytes": 597835776,
+      "original_mtime_ns": 1793120419148087151,
+      "path": "data/interim/global-worldbank-wds-discovery-20261028-01/_catalogue.sqlite",
+      "restore": "Stream gzip to original path with xb; verify bytes/SHA and restore mtime before using historical trace tools. Refuse overwrite or live producers. Retain archive.",
+      "sha256": "a8120d93c887978071d1d05aad5267eace5ff1ad6ad6175aec99708c77e356b1"
+    }
+  ],
+  "reclaimed_bytes": 1257695561,
+  "scope": "Only these completed per-file archives replaced ordinary closed work paths. Later directory lsof guard failed; no subsequent directory archived and no process terminated. Original bytes survive verified gzip archives; restore with recorded size/SHA/mtime.",
+  "status": "stopped_on_live_handle_precondition"
+}

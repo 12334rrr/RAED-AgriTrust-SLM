@@ -6,7 +6,7 @@ import re
 from ..data_pipeline.contract import file_hash
 
 RELEASE_SCHEMAS = ('acquisition-index-release-v1', 'acquisition-index-release-v2',
-                   'agris-metadata-index-release-v1','consolidated-index-release-v1')
+                   'agris-metadata-index-release-v1','consolidated-index-release-v1','frozen-selection-index-view-v1')
 
 def live_lease(path):
     """Observe an actual exclusive OS lease, never a historical PID/lock file."""

@@ -1,0 +1,19 @@
+"""Native APFS compression; all logical bytes, paths and mtime stay identical."""
+from pathlib import Path
+import os,subprocess,shutil,json
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/storage-recovery-20261030-02';done=[]
+for name in ('global-consolidated-full-boundary-20261028-01-index','global-consolidated-pmc11-followup-20261028-01-index'):
+ p=r/'data/processed/acquisition-release'/name/'knowledge_corpus.jsonl';m=json.loads((p.parent/'consumption.json').read_text());before=p.stat();sha=file_hash(p);assert sha==m['corpus_sha256']
+ probe=subprocess.run(['lsof','-t','--',str(p)],capture_output=True,text=True);assert probe.returncode in (0,1)and not probe.stdout.strip()
+ tmp=w/('_native-'+name+'.jsonl');assert not tmp.exists();subprocess.run(['ditto','--hfsCompression','--noclone',str(p),str(tmp)],check=True)
+ assert file_hash(tmp)==sha and tmp.stat().st_size==before.st_size and tmp.stat().st_blocks<before.st_blocks
+ assert file_hash(p)==sha and (p.stat().st_size,p.stat().st_mtime_ns)==(before.st_size,before.st_mtime_ns)
+ probe=subprocess.run(['lsof','-t','--',str(p)],capture_output=True,text=True);assert probe.returncode in (0,1)and not probe.stdout.strip()
+ os.utime(tmp,ns=(before.st_atime_ns,before.st_mtime_ns));os.chmod(tmp,before.st_mode&0o777)
+ os.replace(tmp,p);fd=os.open(p.parent,os.O_RDONLY);os.fsync(fd);os.close(fd)
+ after=p.stat();assert file_hash(p)==sha and (after.st_size,after.st_mtime_ns)==(before.st_size,before.st_mtime_ns)
+ done.append(dict(path=str(p.relative_to(r)),sha256=sha,logical_bytes=after.st_size,mtime_ns=after.st_mtime_ns,physical_bytes_before=before.st_blocks*512,physical_bytes_after=after.st_blocks*512,reclaimed_physical_bytes=(before.st_blocks-after.st_blocks)*512))
+ atomic_json(w/'_native-status.json',dict(at=now(),pid=os.getpid(),status='compressing',files=len(done),disk_free=shutil.disk_usage(r).free))
+atomic_json(r/'docs/research/storage-recovery-20261030-02/native-compression.json',dict(at=now(),status='complete',files=done,logical_contents_paths_hashes_and_mtime_preserved=True,disk_free=shutil.disk_usage(r).free,scope='Apple ditto --hfsCompression --noclone verified by a local capability probe, complete source/copy SHA before atomic replacement and final SHA. Native transparent filesystem compression only; normal corpus readers and old immutable hashes remain valid. No index, source or permission changes.'))
