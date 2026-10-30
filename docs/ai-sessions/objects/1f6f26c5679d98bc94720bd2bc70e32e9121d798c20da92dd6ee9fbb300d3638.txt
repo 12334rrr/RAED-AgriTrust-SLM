@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-30T06:42:11+00:00",
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "scripts/run_licensed_article_series.py",
+    "--config",
+    "configs/acquisition/global-expansion-20261024/pmc20-21-licensed-recovery-20261030.json",
+    "--run-id",
+    "global-pmc20-21-licensed-recovery-20261030-01",
+    "--max-hours",
+    "4"
+  ],
+  "pid": 71195,
+  "scope": "New output IDs for completed normalized waves20/21; original20 disk-reserve failure retained. No download retries or rights expansion."
+}

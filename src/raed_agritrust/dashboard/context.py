@@ -26,9 +26,11 @@ def page(root,cid,offset=0,limit=12000,expected_run='',full=False):
     ref,m,base=active
     if expected_run and expected_run!=ref['run_id']:raise DashboardError('统一语料已更新，请刷新后查看上下文。')
     if m.get('schema_version')==VIEW_VERSION:
-        view=View(root,m,base)
-        try:row=view.context(cid)
-        finally:view.close()
+        try:
+            view=View(root,m,base)
+            try:row=view.context(cid)
+            finally:view.close()
+        except ValueError as error:raise DashboardError('当前选择视图无法读取该片段；它可能已隔离、不存在或版本校验失败。')from error
         return display(row,ref['run_id'],cid,offset,limit,full)
     pointer=root/'data/manifests/active-corpus-context.json'
     if not pointer.exists():return dict(status='not_ready',message='本版全库上下文正在生成，当前片段正文仍可查看。')
@@ -85,9 +87,11 @@ def archived_parent(root,cid,offset=0,limit=12000,expected_run=''):
         if len(raw)>64*1024*1024 or not inflater.eof:raise DashboardError('归档记录超过大小上限。')
         return json.loads(raw)
     if m.get('schema_version')==VIEW_VERSION:
-        view=View(root,m,base)
-        try:chunk=view.get(cid)
-        finally:view.close()
+        try:
+            view=View(root,m,base)
+            try:chunk=view.get(cid)
+            finally:view.close()
+        except ValueError as error:raise DashboardError('当前选择视图无法读取该片段；它可能已隔离、不存在或版本校验失败。')from error
     else:
         lookup=base/'lookup.sqlite';s=lookup.stat();checked(lookup,s.st_size,s.st_mtime_ns,m['lookup_sha256'])
         with sqlite3.connect(lookup.as_uri()+'?mode=ro',uri=True)as db:

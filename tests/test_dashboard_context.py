@@ -12,6 +12,13 @@ from raed_agritrust.data_pipeline.store import Store
 
 
 class ContextDashboardTests(unittest.TestCase):
+    def test_selected_view_denial_is_not_reported_as_integer_error(self):
+        from raed_agritrust.selection_view import VERSION
+        self.manifest['schema_version']=VERSION
+        with patch('raed_agritrust.dashboard.context.View',side_effect=ValueError('excluded or changed')):
+            with self.assertRaisesRegex(DashboardError,'选择视图'):page(self.root,'a'*64)
+            with self.assertRaisesRegex(DashboardError,'选择视图'):archived_parent(self.root,'a'*64)
+
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
         self.base=self.root/'data/processed/acquisition-release/fixture';self.base.mkdir(parents=True)

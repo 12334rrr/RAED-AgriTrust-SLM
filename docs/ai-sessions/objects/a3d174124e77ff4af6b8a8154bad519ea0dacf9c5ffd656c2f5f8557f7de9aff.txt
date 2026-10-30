@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-30T06:50:13+00:00",
+  "command": [
+    "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "-u",
+    "-m",
+    "raed_agritrust.dashboard",
+    "--root",
+    "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+    "--run-id",
+    "global-wave01-20261024-02-full",
+    "--port",
+    "8767"
+  ],
+  "pid": 74842,
+  "previous_pid": 72955
+}

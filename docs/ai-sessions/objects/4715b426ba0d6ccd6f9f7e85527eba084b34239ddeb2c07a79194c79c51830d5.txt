@@ -1,0 +1,20 @@
+from pathlib import Path
+import json,sys,os,subprocess
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/selection-activation-20261030-01';cfg=json.loads((r/'configs/acquisition/global-expansion-20261024/ilri-publication-details-20261028.json').read_text());source=r/cfg['metadata']['path'];assert file_hash(source)==cfg['metadata']['sha256'];declared={};frozen=[]
+for p in sorted((r/'data/interim').glob('global-ilri-publication-details-20261028-01-b*/_status.json')):
+ m=json.loads(p.read_text());frozen.append({'path':str(p.relative_to(r)),'sha256':file_hash(p)})
+ for obj in m['objects']:
+  assert obj['state']!='blocked_access';declared[obj['spec']['url']]=obj['state']
+rows=list(map(json.loads,source.open()));remaining=[x for x in rows if x['canonical_url']not in declared];assert len(remaining)==9867
+out=r/'data/quarantine/ilri/global-ilri-detail-continuation-20261030-01/unattempted_links.jsonl';out.parent.mkdir(parents=True,exist_ok=False)
+with out.open('x')as f:
+ for row in remaining:f.write(json.dumps(row,ensure_ascii=False)+'\n')
+report=dict(at=now(),status='frozen_unattempted_selection',original_urls=len(rows),old_declared=len(declared),old_verified=4211,old_failed_not_retried=114,never_attempted_remaining=len(remaining),metadata_path=str(out.relative_to(r)),metadata_sha256=file_hash(out),original_metadata_sha256=file_hash(source),old_queue_snapshots=frozen,formal_R1=0,scope='Only previously unattempted observed URLs continued. All114 prior failures preserved and excluded, no access-denial retry, no new permission. Source links are not new knowledge.')
+atomic_json(r/'docs/research/selection-activation-20261030-01/ilri-continuation-selection.json',report)
+script=w/'_consume_ilri_continuation.py';text=(r/'data/interim/global-quality-followup-20261028-01/_consume_ilri_details.py').read_text().replace("run='global-ilri-publication-details-20261028-01'","run='global-ilri-detail-continuation-20261030-01'").replace('ilri-publication-details-20261028.json','ilri-detail-continuation-20261030.json');script.write_text(text)
+cfg['metadata']={'path':str(out.relative_to(r)),'sha256':file_hash(out)};cfg['expected_unique_urls']=len(remaining);cfg['max_transfer_bytes']=1024**3;cfg['max_requests']=2*len(remaining);cfg['max_hours']=8;cfg['script']={'path':str(script.relative_to(r)),'sha256':file_hash(script)};cfg['scope']=report['scope'];p=r/'configs/acquisition/global-expansion-20261024/ilri-detail-continuation-20261030.json';assert not p.exists();atomic_json(p,cfg)
+with(w/'_ilri-continuation.log').open('xb')as f:child=subprocess.Popen([sys.executable,'-u',str(script.relative_to(r))],stdout=f,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONPATH':'src'},start_new_session=True)
+atomic_json(w/'_ilri-launch.json',dict(at=now(),pid=child.pid,config_sha256=file_hash(p)));print('New ILRI continuation PID',child.pid)
+p=r/'data/manifests/acquisition-runs.json';registry=json.loads(p.read_text());registry['runs'].append(dict(name='ILRI剩余9867未尝试详情 · 旧114失败保留[候选隔离]',status_ref='data/interim/global-ilri-detail-continuation-20261030-01/_status.json'));atomic_json(p,registry)

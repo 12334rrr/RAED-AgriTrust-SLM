@@ -111,6 +111,10 @@ def status(root: Path):
     if active:
         active_manifest=read(active.get('consumption_path',''))
         if active_manifest and file_hash(root/active['consumption_path'])==active.get('consumption_sha256')and active_manifest.get('output_id')==active.get('run_id'):
+            for row in runs:
+                context_run=row.get('run_id')or row.get('output_id')
+                if row.get('parent_contexts')is not None and context_run and context_run!=active['run_id']:
+                    row['active_release']=False
             for release_id,(payload,index)in releases.items():
                 if payload.get('index_role')=='consolidated_view':
                     runs[index]['active_release']=release_id==active['run_id']

@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-30T06:43:41+00:00",
+  "command": [
+    "scripts/run_pmc_waves.py",
+    "--discovery",
+    "data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json",
+    "--first-search",
+    "data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json",
+    "--prior-run",
+    "global-pmc-broad-20261024-11",
+    "--run-id",
+    "global-pmc-continuation-supervisor-20261030-01",
+    "--max-hours",
+    "4",
+    "--wave-prefix",
+    "global-pmc-continuation-20261027",
+    "--versions",
+    "data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+  ],
+  "pid": 72342,
+  "prior_terminal_sha256": "fba8181041b2339fcce3399ddc36689a1be43d89dcf931604a3275aab3a37e5f",
+  "scope": "Resume frozen discovery enumeration after completed waves2..21. New supervisor ID; resource/access controls unchanged; excludes prior assigned IDs and preserves terminal outcomes."
+}

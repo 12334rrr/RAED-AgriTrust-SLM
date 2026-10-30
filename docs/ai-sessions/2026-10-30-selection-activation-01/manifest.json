@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-10-30-selection-activation-01",
+  "created_at_utc": "2026-10-30T06:59:40.080627+00:00",
+  "git_head_before_archive": "b9ee578c0a1c14c347b53d5370917c048a0155c5",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "README.md",
+      "archive_path": "docs/ai-sessions/objects/55bca2bfcf2c4e99ddcf9ca90a687337aa2c97a8087cea7d42d9e16fccf3a351.txt",
+      "sha256": "55bca2bfcf2c4e99ddcf9ca90a687337aa2c97a8087cea7d42d9e16fccf3a351",
+      "bytes": 15083
+    },
+    {
+      "original_path": "data/manifests/acquisition-runs.json",
+      "archive_path": "docs/ai-sessions/objects/812893391dbb9b862b95854b75726d461a51b871f118fd334db492b484ea3f20.txt",
+      "sha256": "812893391dbb9b862b95854b75726d461a51b871f118fd334db492b484ea3f20",
+      "bytes": 17010
+    },
+    {
+      "original_path": "data/manifests/active-consolidated-index.json",
+      "archive_path": "docs/ai-sessions/objects/eb5b640f8c987a9a72554cd24553622d88881cb447dca980f555f999d838e645.txt",
+      "sha256": "eb5b640f8c987a9a72554cd24553622d88881cb447dca980f555f999d838e645",
+      "bytes": 480
+    },
+    {
+      "original_path": "data/manifests/active-corpus-context.json",
+      "archive_path": "docs/ai-sessions/objects/c71a4fbdac4c9f5c64c140adb818b98bca3f6ee47295bba622c5b8b8efe0eb22.txt",
+      "sha256": "c71a4fbdac4c9f5c64c140adb818b98bca3f6ee47295bba622c5b8b8efe0eb22",
+      "bytes": 344
+    },
+    {
+      "original_path": "data/manifests/global-selected-union-20261028-03-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/ea8cfe1a8708592e7dd586acdbd1f49834222d1ad077e965c78d0933a64f7b15.txt",
+      "sha256": "ea8cfe1a8708592e7dd586acdbd1f49834222d1ad077e965c78d0933a64f7b15",
+      "bytes": 102830
+    },
+    {
+      "original_path": "data/manifests/selection-view-dashboard-20261030-01/contexts.json",
+      "archive_path": "docs/ai-sessions/objects/99de5b3f08810e0c74ec6e3ec23a68b21726de81113220e1541843e77489ef15.txt",
+      "sha256": "99de5b3f08810e0c74ec6e3ec23a68b21726de81113220e1541843e77489ef15",
+      "bytes": 693
+    },
+    {
+      "original_path": "docs/adr/0014-frozen-selected-index-view.md",
+      "archive_path": "docs/ai-sessions/objects/ebe37120d7d0386c0ed8128f28fe1ba36b6bb3e555f2f26409024a0c39bb6c57.txt",
+      "sha256": "ebe37120d7d0386c0ed8128f28fe1ba36b6bb3e555f2f26409024a0c39bb6c57",
+      "bytes": 1971
+    },
+    {
+      "original_path": "docs/data/selected-index-view.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/79b9d14865f967124ff839395fbdc2d6fa0620ab4d85e311ab71b30a62449903.txt",
+      "sha256": "79b9d14865f967124ff839395fbdc2d6fa0620ab4d85e311ab71b30a62449903",
+      "bytes": 2485
+    },
+    {
+      "original_path": "scripts/query_selected_index.py",
+      "archive_path": "docs/ai-sessions/objects/c6a34cd713f6e49b5cde59e90fa7946caf82f48fcf01588173cca0be5276fe03.txt",
+      "sha256": "c6a34cd713f6e49b5cde59e90fa7946caf82f48fcf01588173cca0be5276fe03",
+      "bytes": 1458
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/acquisition.py",
+      "archive_path": "docs/ai-sessions/objects/2f48ac8243b88f540a3d83f7d1a401816965986947c06d78b37232182e542976.txt",
+      "sha256": "2f48ac8243b88f540a3d83f7d1a401816965986947c06d78b37232182e542976",
+      "bytes": 8799
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/context.py",
+      "archive_path": "docs/ai-sessions/objects/7aa0643be2e20b31ddb3b3133cae52931264cabc0126830a97bcba12f8f47c7c.txt",
+      "sha256": "7aa0643be2e20b31ddb3b3133cae52931264cabc0126830a97bcba12f8f47c7c",
+      "bytes": 9251
+    },
+    {
+      "original_path": "tests/test_acquisition_observability.py",
+      "archive_path": "docs/ai-sessions/objects/29062aca4663a8b363bbe317e4821c654d510c2f6bc0a52773befc7e155bf642.txt",
+      "sha256": "29062aca4663a8b363bbe317e4821c654d510c2f6bc0a52773befc7e155bf642",
+      "bytes": 10557
+    },
+    {
+      "original_path": "tests/test_dashboard_context.py",
+      "archive_path": "docs/ai-sessions/objects/dac6b2c0b66edb3bb31d08c7e631b192b265ba7604fa6298fd611715764e5a33.txt",
+      "sha256": "dac6b2c0b66edb3bb31d08c7e631b192b265ba7604fa6298fd611715764e5a33",
+      "bytes": 6383
+    },
+    {
+      "original_path": "docs/ai-sessions/2026-10-30-selection-activation-01.md",
+      "archive_path": "docs/ai-sessions/objects/5c3ebce60ea6b65f3e3efc9be9fa35a8d941605bb0a40ed59d8e38d65a3c1d07.txt",
+      "sha256": "5c3ebce60ea6b65f3e3efc9be9fa35a8d941605bb0a40ed59d8e38d65a3c1d07",
+      "bytes": 2879
+    },
+    {
+      "original_path": "docs/research/global-selection-view-20261028-01/view-independent-audit.json",
+      "archive_path": "docs/ai-sessions/objects/96bcb31e7ecb7b9cc1cc908d157e5586dfb695c7e548a524933abe974e7e9d08.txt",
+      "sha256": "96bcb31e7ecb7b9cc1cc908d157e5586dfb695c7e548a524933abe974e7e9d08",
+      "bytes": 4680
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/ilri-detail-continuation-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/1452217774c2ca7ffac69639f3831280aba57fb916a505b0112aeeff3faf435b.txt",
+      "sha256": "1452217774c2ca7ffac69639f3831280aba57fb916a505b0112aeeff3faf435b",
+      "bytes": 2091
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/pmc20-21-licensed-recovery-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/442a37998b24bef0b357690b72b4710b9ce35aabdd92266256218b896b71b1d2.txt",
+      "sha256": "442a37998b24bef0b357690b72b4710b9ce35aabdd92266256218b896b71b1d2",
+      "bytes": 8133
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/checkpoint.json",
+      "archive_path": "docs/ai-sessions/objects/3200efd706adc7c912600d9b5f3ce4506e64aa504c7a6328ec3a31038de65215.txt",
+      "sha256": "3200efd706adc7c912600d9b5f3ce4506e64aa504c7a6328ec3a31038de65215",
+      "bytes": 4738
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/cli-proof.json",
+      "archive_path": "docs/ai-sessions/objects/21d501f5f78e9958461752c8b37ce358ab24999958ff9a2a9de49b6efcddc706.txt",
+      "sha256": "21d501f5f78e9958461752c8b37ce358ab24999958ff9a2a9de49b6efcddc706",
+      "bytes": 416
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/http-proof.json",
+      "archive_path": "docs/ai-sessions/objects/cf691644570778a94063ba40c06d73c51bb7cc0274b911f1386165c3d9b85a8c.txt",
+      "sha256": "cf691644570778a94063ba40c06d73c51bb7cc0274b911f1386165c3d9b85a8c",
+      "bytes": 1520
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/ilri-continuation-selection.json",
+      "archive_path": "docs/ai-sessions/objects/33132bef7bb25088c86cdbce646e9aa6e1233a2488b88560e5622968e1439956.txt",
+      "sha256": "33132bef7bb25088c86cdbce646e9aa6e1233a2488b88560e5622968e1439956",
+      "bytes": 33464
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/pmc16-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/0c53a7369347dcb56330d67810c310a973c4b3f1a8dc73ea2b0344f0ce139055.txt",
+      "sha256": "0c53a7369347dcb56330d67810c310a973c4b3f1a8dc73ea2b0344f0ce139055",
+      "bytes": 1684
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/pmc17-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/3ae8b6e13a04fec23096eb3db74f3658f59567beccc315b2ba45474a52017586.txt",
+      "sha256": "3ae8b6e13a04fec23096eb3db74f3658f59567beccc315b2ba45474a52017586",
+      "bytes": 1691
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/pmc18-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/40a1318ece367a0d305d06888f2044547ff26d191ecbb528df31e35919cb8a5f.txt",
+      "sha256": "40a1318ece367a0d305d06888f2044547ff26d191ecbb528df31e35919cb8a5f",
+      "bytes": 1711
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/pmc19-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/d181afefdedf68e64f01c1f67b68960aeb633c7faae37d7e3357efcd3f0bd963.txt",
+      "sha256": "d181afefdedf68e64f01c1f67b68960aeb633c7faae37d7e3357efcd3f0bd963",
+      "bytes": 1690
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/pmc20-recovery-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/b42c46eb1925635854b574717c186824af73cab931b3e199d845edc8c05c56c3.txt",
+      "sha256": "b42c46eb1925635854b574717c186824af73cab931b3e199d845edc8c05c56c3",
+      "bytes": 1687
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/pmc21-recovery-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/49d86350f15f73608bdd8373a6a6047b446eed435c5a036ade1d56c19b364be7.txt",
+      "sha256": "49d86350f15f73608bdd8373a6a6047b446eed435c5a036ade1d56c19b364be7",
+      "bytes": 1704
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/raw-registration-proof.json",
+      "archive_path": "docs/ai-sessions/objects/8e71331ddd026c5ca023da4a5c2fa0e87fd89a8292c73a4a21e6a5423df187d7.txt",
+      "sha256": "8e71331ddd026c5ca023da4a5c2fa0e87fd89a8292c73a4a21e6a5423df187d7",
+      "bytes": 398
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/restored-dashboard-manifests.json",
+      "archive_path": "docs/ai-sessions/objects/8b6a0f1e80ae5beb856a2de73e22395e8ec791005541c5fef2d595a505ee2b12.txt",
+      "sha256": "8b6a0f1e80ae5beb856a2de73e22395e8ec791005541c5fef2d595a505ee2b12",
+      "bytes": 1199
+    },
+    {
+      "original_path": "docs/research/selection-activation-20261030-01/progress.md",
+      "archive_path": "docs/ai-sessions/objects/1b77be72e6ce5d9919389c077ac3efde575eac582ad3d9b006b1b8faed1fa031.txt",
+      "sha256": "1b77be72e6ce5d9919389c077ac3efde575eac582ad3d9b006b1b8faed1fa031",
+      "bytes": 4846
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation-20261027-16-licensed-v2-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/7b10cc32056b3ea700d71255c0ffb8217eccb578b277e397c51eefa67efc71e3.txt",
+      "sha256": "7b10cc32056b3ea700d71255c0ffb8217eccb578b277e397c51eefa67efc71e3",
+      "bytes": 33743
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation-20261027-17-licensed-v2-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/cd73f7ed214c46447031c481de5741d17db4cc53a81aab4f761f43523d760a83.txt",
+      "sha256": "cd73f7ed214c46447031c481de5741d17db4cc53a81aab4f761f43523d760a83",
+      "bytes": 40790
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation-20261027-18-licensed-v2-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/2ba64c7fe639cc90114959aab8ff0010da421b7b6db5dfc5aefa202b551f1b1e.txt",
+      "sha256": "2ba64c7fe639cc90114959aab8ff0010da421b7b6db5dfc5aefa202b551f1b1e",
+      "bytes": 47538
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation-20261027-19-licensed-v2-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/6a731082778f39bbfceb253dc510c7ff1a805f1d62a51d46e892bef5a9d9ef88.txt",
+      "sha256": "6a731082778f39bbfceb253dc510c7ff1a805f1d62a51d46e892bef5a9d9ef88",
+      "bytes": 44917
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation20-licensed-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/57e3815d3cff6198380b303f2486fad9254b9fbc3917c3e29821b31f46f8c0b2.txt",
+      "sha256": "57e3815d3cff6198380b303f2486fad9254b9fbc3917c3e29821b31f46f8c0b2",
+      "bytes": 34899
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation21-licensed-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/e189f96c7f5e0fd28620a8190aa6622c7cc595552d703f16fef8305520e8aa25.txt",
+      "sha256": "e189f96c7f5e0fd28620a8190aa6622c7cc595552d703f16fef8305520e8aa25",
+      "bytes": 39984
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_consume_ilri_continuation.py",
+      "archive_path": "docs/ai-sessions/objects/42c6620409645bc5356626cd9fc77462960a34a05cd71e429cd9e26bf89d6732.txt",
+      "sha256": "42c6620409645bc5356626cd9fc77462960a34a05cd71e429cd9e26bf89d6732",
+      "bytes": 9924
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_precommit_checks.py",
+      "archive_path": "docs/ai-sessions/objects/54486d2f63f3c39bf65f8a676e6a7c0d1b2cb24ecd5f7792eea999ecfd3ed277.txt",
+      "sha256": "54486d2f63f3c39bf65f8a676e6a7c0d1b2cb24ecd5f7792eea999ecfd3ed277",
+      "bytes": 2452
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_start_ilri.py",
+      "archive_path": "docs/ai-sessions/objects/4715b426ba0d6ccd6f9f7e85527eba084b34239ddeb2c07a79194c79c51830d5.txt",
+      "sha256": "4715b426ba0d6ccd6f9f7e85527eba084b34239ddeb2c07a79194c79c51830d5",
+      "bytes": 3244
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_verify_http.py",
+      "archive_path": "docs/ai-sessions/objects/6330cad03ccc4ae43c6a8a493844a90f3ad79ee0b19f103cd20102289d4888dd.txt",
+      "sha256": "6330cad03ccc4ae43c6a8a493844a90f3ad79ee0b19f103cd20102289d4888dd",
+      "bytes": 2584
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_ilri-launch.json",
+      "archive_path": "docs/ai-sessions/objects/ea81a41a84fba42d8bd6c6c81472e7973dad636331b8abf98ac2263d4f427e1b.txt",
+      "sha256": "ea81a41a84fba42d8bd6c6c81472e7973dad636331b8abf98ac2263d4f427e1b",
+      "bytes": 143
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_pmc-recovery-launch.json",
+      "archive_path": "docs/ai-sessions/objects/1f6f26c5679d98bc94720bd2bc70e32e9121d798c20da92dd6ee9fbb300d3638.txt",
+      "sha256": "1f6f26c5679d98bc94720bd2bc70e32e9121d798c20da92dd6ee9fbb300d3638",
+      "bytes": 550
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_pmc-acquisition-launch.json",
+      "archive_path": "docs/ai-sessions/objects/2fd9efcee204d1eab1a88c348fc07fe3d82cceae298fdad64857dfbf50b4fcb3.txt",
+      "sha256": "2fd9efcee204d1eab1a88c348fc07fe3d82cceae298fdad64857dfbf50b4fcb3",
+      "bytes": 928
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_dashboard-final-launch.json",
+      "archive_path": "docs/ai-sessions/objects/a3d174124e77ff4af6b8a8154bad519ea0dacf9c5ffd656c2f5f8557f7de9aff.txt",
+      "sha256": "a3d174124e77ff4af6b8a8154bad519ea0dacf9c5ffd656c2f5f8557f7de9aff",
+      "bytes": 358
+    },
+    {
+      "original_path": "data/interim/selection-activation-20261030-01/_precommit-final-check.json",
+      "archive_path": "docs/ai-sessions/objects/e986ceb3042e65172243dc966626b89776aa735129839e1ac6c106033ffd55dc.txt",
+      "sha256": "e986ceb3042e65172243dc966626b89776aa735129839e1ac6c106033ffd55dc",
+      "bytes": 601
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-30T06:51:18+00:00",
+  "blocked_old_cross_split_context_refused": true,
+  "cohorts": 29,
+  "disjoint_actual_pages": true,
+  "first_archived_parent_chars": 1830,
+  "first_source_context_chars": 1830,
+  "formal_R1": 0,
+  "index_eligible_chunks": 861347,
+  "old_context_view_marked_historical": true,
+  "queries": [
+    {
+      "ids": [
+        "5e47c52dfdd08c72a81aeac45d9aa1150aae2da276037699b3fcc909308ac06d",
+        "63013cd85bb6cac2920567c2972fd8f4e7c8129b0d0f99cc76117973d4041d6a",
+        "dc9e4d6a00dc62cfb88c78a4cba94e1ecbcdcebc34ed3e3318563d5d1117b124",
+        "fd0b86622a169e3670146ffc94c7f8610498f1f19dcd9ed9512645fd8519c315",
+        "52d2f1c4fc0ea76d35bde8d2c36220d20c4e5dd6904e447535da2cfa45445e70"
+      ],
+      "query": "wheat irrigation soil yield"
+    },
+    {
+      "ids": [
+        "fba50535f4b342b60c7b3210ea2c40e8b1e1e95d6f1f52635480e0f9115d7e09",
+        "afa54d7fc90d65ef21c0e53d2ab107a8e660da7ee894e678728aa6a137dc8735",
+        "59001665e52d0199f5d5e1a28f4959e334627b29dbebe3a194807208e558b34e",
+        "239feac709241a4c330426f64823ec2fc8f373b60dd8cba4c9aaf81fdd189961",
+        "ac1c6aa61097e8ceff6155d91b27d63c18b1989e7531f32103fde5eee3533cbd"
+      ],
+      "query": "水稻 灌溉 土壤"
+    }
+  ],
+  "run_id": "global-selected-union-20261028-03-index",
+  "scope": "Actual localhost API, current selection, pagination, nullable metadata, full indexed/archived source and blocked-context check. Query success is not independent agronomic Hit@5.",
+  "status": "passed"
+}

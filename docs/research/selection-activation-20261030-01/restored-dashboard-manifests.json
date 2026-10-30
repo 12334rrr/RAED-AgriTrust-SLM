@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-30T06:45:17+00:00",
+  "files": [
+    {
+      "bytes": 202159,
+      "path": "data/interim/full-unification/global-wave01-20261024-02-full/input_manifest.json",
+      "sha256": "aa56a10b0e0685dd9897c30fe7d8e79ddd288588e24ee49443dbda6a7583572f"
+    },
+    {
+      "bytes": 90826,
+      "path": "data/interim/full-unification/global-agris-current-normalized-20261026-01/input_manifest.json",
+      "sha256": "63963aae53f8f77b91e4de023ce6c104adc1770165220c2ca08fe5b275cd97db"
+    },
+    {
+      "bytes": 4915121,
+      "path": "data/interim/full-unification/rebuild-20261020-01-full/input_manifest.json",
+      "sha256": "5f4edabb4600333da4e94a9c18d64bf63b75ee4fbdd885c32e930bb3a3a5a23b"
+    },
+    {
+      "bytes": 457363,
+      "path": "data/interim/full-unification/global-agris-normalized-20261025-01/input_manifest.json",
+      "sha256": "27960c6071b1a23d8461b72f90962a7987d6a772a49c2ff188837c21672464c1"
+    }
+  ],
+  "scope": "Exact byte/SHA/mtime restoration from verified recovery archives for dashboard initialization and raw-registry refresh. Archives retained; prior cold-storage ledger remains history, these paths are now ordinary files again.",
+  "status": "restored"
+}

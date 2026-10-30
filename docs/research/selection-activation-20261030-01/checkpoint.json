@@ -1,0 +1,92 @@
+{
+  "active_pointer": {
+    "audit_path": "docs/research/global-selection-view-20261028-01/view-independent-audit.json",
+    "audit_sha256": "96bcb31e7ecb7b9cc1cc908d157e5586dfb695c7e548a524933abe974e7e9d08",
+    "consumption_path": "data/manifests/global-selected-union-20261028-03-index/consumption.json",
+    "consumption_sha256": "ea8cfe1a8708592e7dd586acdbd1f49834222d1ad077e965c78d0933a64f7b15",
+    "run_id": "global-selected-union-20261028-03-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "actual_processes": [
+    {
+      "live": true,
+      "pid": 68943,
+      "ps": "  PID  PPID ELAPSED COMMAND\n68943     1   17:57 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/selection-activation-20261030-01/_consume_ilri_continuation.py\n"
+    },
+    {
+      "live": true,
+      "pid": 72342,
+      "ps": "  PID  PPID ELAPSED COMMAND\n72342     1   11:41 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_pmc_waves.py --discovery data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json --first-search data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json --prior-run global-pmc-broad-20261024-11 --run-id global-pmc-continuation-supervisor-20261030-01 --max-hours 4 --wave-prefix global-pmc-continuation-20261027 --versions data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json\n"
+    },
+    {
+      "live": true,
+      "pid": 74842,
+      "ps": "  PID  PPID ELAPSED COMMAND\n74842     1   05:09 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u -m raed_agritrust.dashboard --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --run-id global-wave01-20261024-02-full --port 8767\n"
+    }
+  ],
+  "at": "2026-10-30T06:55:22+00:00",
+  "baseline_head": "b9ee578c0a1c14c347b53d5370917c048a0155c5",
+  "cohorts": 29,
+  "corpus_sha256": "5984fc99be2c879cdbe0a178aef19677538d12c4ef03b7a74651308a43ed4611",
+  "disk_free_bytes": 114105151488,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 861347,
+  "metadata_counts": {
+    "applicable_conditions_null": 861347,
+    "crop_null": 861347,
+    "growth_stage_null": 861347,
+    "language_known": 861347,
+    "region_null": 861347,
+    "validity_null": 861347
+  },
+  "parent_contexts": 496606,
+  "scope": "861347 selected engineering records active after full independent audit and real HTTP checks. Six later completed leaves remain separate, not added to current count. Source workers live at this checkpoint; no million-qualified or topic acceptance claim.",
+  "six_leaf_sum_not_global_unique": 100753,
+  "six_new_leaf_audits": [
+    {
+      "all_chunk_spans_checked": 14360,
+      "raw_articles": 486,
+      "reference_audit_path": "docs/research/selection-activation-20261030-01/pmc16-reference-audit.json",
+      "run_id": "global-pmc-continuation-20261027-16-licensed-v2-index",
+      "sha256": "0c53a7369347dcb56330d67810c310a973c4b3f1a8dc73ea2b0344f0ce139055"
+    },
+    {
+      "all_chunk_spans_checked": 16718,
+      "raw_articles": 599,
+      "reference_audit_path": "docs/research/selection-activation-20261030-01/pmc17-reference-audit.json",
+      "run_id": "global-pmc-continuation-20261027-17-licensed-v2-index",
+      "sha256": "3ae8b6e13a04fec23096eb3db74f3658f59567beccc315b2ba45474a52017586"
+    },
+    {
+      "all_chunk_spans_checked": 16574,
+      "raw_articles": 583,
+      "reference_audit_path": "docs/research/selection-activation-20261030-01/pmc18-reference-audit.json",
+      "run_id": "global-pmc-continuation-20261027-18-licensed-v2-index",
+      "sha256": "40a1318ece367a0d305d06888f2044547ff26d191ecbb528df31e35919cb8a5f"
+    },
+    {
+      "all_chunk_spans_checked": 16840,
+      "raw_articles": 577,
+      "reference_audit_path": "docs/research/selection-activation-20261030-01/pmc19-reference-audit.json",
+      "run_id": "global-pmc-continuation-20261027-19-licensed-v2-index",
+      "sha256": "d181afefdedf68e64f01c1f67b68960aeb633c7faae37d7e3357efcd3f0bd963"
+    },
+    {
+      "all_chunk_spans_checked": 18525,
+      "raw_articles": 628,
+      "reference_audit_path": "docs/research/selection-activation-20261030-01/pmc20-recovery-reference-audit.json",
+      "run_id": "global-pmc-continuation20-licensed-20261030-index",
+      "sha256": "b42c46eb1925635854b574717c186824af73cab931b3e199d845edc8c05c56c3"
+    },
+    {
+      "all_chunk_spans_checked": 17736,
+      "raw_articles": 611,
+      "reference_audit_path": "docs/research/selection-activation-20261030-01/pmc21-recovery-reference-audit.json",
+      "run_id": "global-pmc-continuation21-licensed-20261030-index",
+      "sha256": "49d86350f15f73608bdd8373a6a6047b446eed435c5a036ade1d56c19b364be7"
+    }
+  ],
+  "tests": 642
+}

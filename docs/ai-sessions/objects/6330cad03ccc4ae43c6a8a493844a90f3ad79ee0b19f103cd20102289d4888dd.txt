@@ -1,0 +1,26 @@
+from pathlib import Path
+import json,urllib.request,urllib.parse,urllib.error,time
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.data_pipeline.contract import file_hash
+r=Path.cwd();report=r/'docs/research/selection-activation-20261030-01';run='global-selected-union-20261028-03-index'
+def get(path,**params):
+ url='http://127.0.0.1:8767'+path+('?' +urllib.parse.urlencode(params)if params else '')
+ with urllib.request.urlopen(url,timeout=180)as f:return json.load(f)
+meta=get('/api/global-index');assert meta['run_id']==run and meta['chunks']==861347
+first=get('/api/global-records',run=run,limit=10);second=get('/api/global-records',run=run,limit=10,after=first['next_cursor'])
+assert not {x['chunk_id']for x in first['items']}&{x['chunk_id']for x in second['items']}
+cid=first['items'][0]['chunk_id'];context=get('/api/global-context',id=cid,run=run,json=1)['context'];parent=get('/api/global-parent',id=cid,run=run)
+assert cid in context['chunk_ids'] and context['source_complete']and parent['total']==1830
+assert first['items'][0]['record']['language']and first['items'][0]['record']['crop']is None
+queries=[]
+for q in ('wheat irrigation soil yield','水稻 灌溉 土壤'):
+ data=get('/api/global-index',q=q);assert len(data['results'])==5 and all(x['record']['chunk_id']==x['chunk_id']for x in data['results'])
+ queries.append(dict(query=q,ids=[x['chunk_id']for x in data['results']]))
+blocked=json.loads(next((r/'data/quarantine/near-duplicates/global-lexical-full-boundary-20261028-01/review-pending-members.jsonl').open()))['chunk_id']
+try:get('/api/global-context',id=blocked,run=run)
+except urllib.error.HTTPError as e:
+ assert e.code==400;failure=json.load(e);assert '选择视图'in failure['error']
+else:raise AssertionError('previously conflicted context still exposed')
+acq=get('/api/acquisition');old=[x for x in acq['runs']if x.get('context_chunks')==801220];assert old and all(x.get('active_release')is False for x in old)
+atomic_json(report/'http-proof.json',dict(at=now(),status='passed',run_id=run,index_eligible_chunks=meta['chunks'],cohorts=meta['cohort_count'],disjoint_actual_pages=True,first_source_context_chars=context['covered_chars'],first_archived_parent_chars=parent['total'],blocked_old_cross_split_context_refused=True,old_context_view_marked_historical=True,queries=queries,formal_R1=0,scope='Actual localhost API, current selection, pagination, nullable metadata, full indexed/archived source and blocked-context check. Query success is not independent agronomic Hit@5.'))
+print('HTTP proof passed',run)

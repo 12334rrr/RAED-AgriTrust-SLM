@@ -9,6 +9,16 @@ from raed_agritrust.data_pipeline.contract import file_hash
 
 
 class AcquisitionObservabilityTests(unittest.TestCase):
+    def test_old_context_snapshot_is_historical_after_index_advances(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp).resolve();write=self.setup_run(root,'context_ready')
+            write('data/interim/fixture-run/_status.json',dict(status='context_ready',run_id='old-index',parent_contexts=12,context_chunks=15,formal_R1=0))
+            write('data/manifests/new-index/consumption.json',dict(schema_version='frozen-selection-index-view-v1',index_role='consolidated_view',output_id='new-index',index_eligible_chunks=20))
+            mp=root/'data/manifests/new-index/consumption.json'
+            write('data/manifests/active-consolidated-index.json',dict(run_id='new-index',consumption_path=str(mp.relative_to(root)),consumption_sha256=file_hash(mp)))
+            row=status(root)['runs'][0]
+            self.assertFalse(row['active_release']);self.assertEqual(row['context_chunks'],15);self.assertEqual(row['formal_R1'],0)
+
     def test_candidate_detail_counts_do_not_become_knowledge_counts(self):
         with tempfile.TemporaryDirectory()as tmp:
             root=Path(tmp).resolve();write=self.setup_run(root,'acquiring_and_parsing_publication_details')
