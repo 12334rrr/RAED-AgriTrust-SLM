@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,os,signal,subprocess,sys,time
+from raed_agritrust.data_pipeline.inventory import now
+root=Path.cwd();work=root/'data/interim/wiki-reading-20261030-01'
+pid=82676
+expected='/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u -m raed_agritrust.dashboard --root '+str(root)+' --run-id global-wave01-20261024-02-full --port 8767'
+actual=subprocess.run(['ps','-p',str(pid),'-o','command='],check=True,capture_output=True,text=True).stdout.strip()
+assert actual==expected,(pid,actual)
+os.kill(pid,signal.SIGTERM)
+for _ in range(100):
+    result=subprocess.run(['ps','-p',str(pid),'-o','stat='],capture_output=True,text=True)
+    if result.returncode or result.stdout.strip().startswith('Z'):break
+    time.sleep(.1)
+else:raise RuntimeError('old dashboard did not terminate')
+with(work/'_dashboard-final.log').open('xb')as log:
+    child=subprocess.Popen([sys.executable,'-u','-m','raed_agritrust.dashboard','--root',str(root),'--run-id','global-wave01-20261024-02-full','--port','8767'],cwd=root,env={**os.environ,'PYTHONPATH':'src'},stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+with(work/'_dashboard-reload-final.json').open('x')as f:json.dump(dict(at=now(),old_pid=pid,new_pid=child.pid,command=expected,source_jobs_untouched=True),f,indent=2)
+print(child.pid)

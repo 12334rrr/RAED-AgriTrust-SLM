@@ -1,0 +1,24 @@
+from pathlib import Path
+import json,subprocess
+from raed_agritrust.data_pipeline.inventory import now
+from raed_agritrust.data_pipeline.contract import file_hash
+r=Path.cwd();w=r/'data/interim/wiki-reading-20261030-01';d=r/'docs/research/wiki-reading-20261030-01'
+files=['_tests.log','_tests-final.log','_audit.log','_audit-v2.log','_http.log','_http-final.log','_http-final-retry.log','_http-final-v2.log','_sentences.jpg','_raw-wiki-link.jpg','_dashboard-reload.json','_dashboard-reload-final.json']
+proof=json.loads((d/'http-proof-final.json').read_text());audit=json.loads((d/'all-reading-audit-v2.json').read_text())
+assert proof['status']==audit['status']=='passed'
+log=(w/'_tests-final.log').read_text();assert 'Ran 647 tests' in log and log.rstrip().endswith('OK')and 'skipped='not in log
+commands={}
+for pid in [68943,72342,72347,83394]:
+    p=subprocess.run(['ps','-p',str(pid),'-o','command='],capture_output=True,text=True,check=True);commands[str(pid)]=p.stdout.strip()
+source_status=r/'data/interim/global-ilri-detail-continuation-20261030-01/_status.json'
+result=dict(schema_version='wiki-reading-checkpoint-v1',at=now(),baseline_commit='50ed918',status='reading_changes_verified',
+    reading_audit={'path':str((d/'all-reading-audit-v2.json').relative_to(r)),'sha256':file_hash(d/'all-reading-audit-v2.json')},
+    http_proof={'path':str((d/'http-proof-final.json').relative_to(r)),'sha256':file_hash(d/'http-proof-final.json')},
+    tests_passed=647,tests_skipped=0,node_syntax='passed',goal_remains_active=True,formal_R1_added=0,
+    sample_identity=dict(record_id='85750f5654c555cfd977f43a7d81db8dab1060e5a7bf3d5b3891e3f3c1ca0826',doc_id='d063456133f2a8ff6d32459231650ecfeb0bd5ff18dc643812e78a7f8c12a8cb',current_chunk_id=proof['sample_chunk_id'],old_pasted_chars=1254,current_archive_chars=1830,upstream_completeness='not_verified'),
+    local_evidence=[dict(path=str((w/name).relative_to(r)),sha256=file_hash(w/name),bytes=(w/name).stat().st_size)for name in files],
+    live_processes=commands,ilri_observed_status=json.loads(source_status.read_text()),
+    wiki_ui_verified=dict(parsed_default=True,reading_units_visible=True,trailing_reference_with_preceding_sentence=True,raw_file_filter='wiki',raw_to_parsed_button_clicked=True),
+    limitations=['Punctuation/paragraph reading, not semantic qualification','Unsupported templates/Lua/formulae remain unresolved','Archive byte completeness does not establish upstream completeness','Candidate purposes and all research acceptance gates unchanged'])
+with(d/'checkpoint.json').open('x')as f:json.dump(result,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+print('checkpoint written')

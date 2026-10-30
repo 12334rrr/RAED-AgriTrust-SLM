@@ -45,6 +45,23 @@ class WikiDashboardTests(unittest.TestCase):
         with self.assertRaises(DashboardError):page(self.root,expected_run='changed')
         with self.assertRaises(DashboardError):detail(self.root,'a'*64,expected_run='changed')
 
+    def test_sentence_pages_reconstruct_every_parsed_character_and_do_not_grant_permission(self):
+        pieces=[];offset=0;cursor=0;pages=0
+        while True:
+            result=detail(self.root,'a'*64,'sentences',offset,20000,self.run)
+            self.assertLessEqual(len(result['content']),10)
+            self.assertEqual(result['span_coordinate_system'],'frozen_parsed_text_unicode_characters')
+            for unit in result['content']:
+                self.assertEqual(unit['start'],cursor)
+                cursor=unit['end'];pieces.append(unit['text'])
+            pages+=1
+            if result['next_offset']is None:break
+            offset=result['next_offset']
+        self.assertGreater(pages,100)
+        self.assertEqual(''.join(pieces),self.text)
+        self.assertIn('数量不计知识片段',result['reading_scope'])
+        self.assertEqual(detail(self.root,'a'*64,'json')['record'],self.row)
+
     def test_unapproved_pointer_or_modified_database_fails_closed(self):
         with self.db.open('ab')as handle:handle.write(b'tamper')
         with self.assertRaises(DashboardError):page(self.root)

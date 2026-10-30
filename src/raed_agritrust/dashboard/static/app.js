@@ -400,7 +400,7 @@ async function openRecord(rid) {
       for (const [key, label] of [['title', '标题'], ['question', '问题'], ['answer', '原始答案 / 上游标签'], ['options', '选项'], ['text', '清洗正文']]) {
         const value = record.content?.[key];
         if (value == null || value === '' || (typeof value === 'object' && !Object.keys(value).length)) continue;
-        const section = make('section', 'record-section'); section.append(make('h3', '', label), make('pre', '', typeof value === 'string' ? value : JSON.stringify(value, null, 2))); container.append(section);
+        const section = make('section', 'record-section'); section.append(make('h3', '', key === 'text' && metadata.content_format === 'wikitext_lossless' ? '规范化源码（正文解析请用上方入口）' : label), make('pre', '', typeof value === 'string' ? value : JSON.stringify(value, null, 2))); container.append(section);
       }
     }], review: ['审核与用途', () => {
       for (const [label, value] of [['质量与规则信号', record.quality], ['六项用途授权', record.rights], ['元数据', record.metadata]]) {
@@ -565,7 +565,9 @@ async function renderRaw() {
       const name = make('td'); name.append(make('strong', 'file-name', item.name), make('small', 'file-path mono', item.path)); tr.append(name);
       const type = make('td'); type.append(make('div', '', item.registration_dataset || item.dataset), badge(item.format)); tr.append(type);
       tr.append(make('td', 'numeric', item.adapter === 'html' ? '1' : item.parsed_records == null ? '未知' : num(item.parsed_records)), make('td', 'numeric', bytes(item.bytes)));
-      const action = make('td'); action.append(button(state.rawFile?.key === item.key ? '正在查看' : '查看 JSON', () => {state.rawFile = item; state.rawOffset = 0; renderRaw();})); tr.append(action);
+      const action = make('td'); action.append(button(state.rawFile?.key === item.key ? '正在查看' : '查看 JSON', () => {state.rawFile = item; state.rawOffset = 0; renderRaw();}));
+      if (/wiki/i.test(`${item.dataset} ${item.path}`)) action.append(button('维基解析正文 →', () => {location.hash = 'wiki';}));
+      tr.append(action);
     }));
     filePage.textContent = `原始文件共 ${num(data.total)} 份 · 文件列表第 ${data.page} 页`;
     prev.disabled = data.page === 1; next.disabled = data.next_page == null;
@@ -582,6 +584,7 @@ async function loadRawPage(request) {
     if (request !== state.rawRequest || state.view !== 'browse' || state.browseTab !== 'raw') return;
     target.replaceChildren();
     const header = make('div', 'raw-file-header'); header.append(make('h3', '', data.file.name), badge(data.file.format), make('p', 'mono', data.file.path), make('p', 'chart-note', `${data.notice} 每个字段最多显示 ${num(data.field_character_limit)} 字符；此处导出只包含当前预览页。`)); target.append(header);
+    if (/wiki/i.test(`${data.file.dataset} ${data.file.path}`)) header.append(make('p', 'chart-note', '这里保留原始文件预览；已选择条目的全文与分析结果可在维基正文页查看。'), button('查看维基解析正文 →', () => {location.hash = 'wiki';}));
     if (state.rawContentQuery) {const filterNote = make('p', 'chart-note', `内容筛选：包含「${state.rawContentQuery}」的记录（流式扫描中，下一页接续当前进度）。`); target.append(filterNote);}
     const controls = make('div', 'explorer-controls');
     controls.append(selectField('每页原始记录', 'rawPageSize', [5, 10, 20].map(n => [String(n), String(n)]), String(state.rawLimit)));
@@ -793,8 +796,17 @@ async function openWikiRecord(id, run) {
       const range = data.total ? `${num(offset + 1)}–${num(offset + (typeof data.content === 'string' ? [...data.content].length : data.content.length))}` : '0';
       info.append(make('p', 'mono', `本页 ${range} / 全部 ${num(data.total)} ${unit} · ${data.language} · ${run}`));
       if (mode === 'parsed') info.append(make('p', 'chart-note', '这是从源码提取的正文；未展开模板和公式使用明确标记，表格另有结构化字段。可切换源码对照，分页覆盖全部字符。'));
-      const pre = make('pre', 'wiki-fulltext', typeof data.content === 'string' ? data.content : JSON.stringify(data.content, null, 2));
-      view.replaceChildren(pre); pager.replaceChildren();
+      view.replaceChildren();
+      if (mode === 'sentences') {
+        info.append(make('p', 'chart-note', data.reading_scope));
+        for (const [index, item] of data.content.entries()) {
+          const section = make('section', 'record-section');
+          section.append(make('h3', '', `阅读单元 ${num(offset + index + 1)} · 正文字符 ${num(item.start)}–${num(item.end)}`), make('pre', 'wiki-fulltext', item.text));
+          if (item.boundary === 'end_of_available_text') section.append(make('p', 'chart-note', '已到可用正文末尾；此边界不证明原句完整。'));
+          view.append(section);
+        }
+      } else view.append(make('pre', 'wiki-fulltext', typeof data.content === 'string' ? data.content : JSON.stringify(data.content, null, 2)));
+      pager.replaceChildren();
       const step = data.coordinate_system === 'unicode_characters' ? 12000 : 10;
       const previous = button('← 上一页内容', () => load(mode, Math.max(0, offset - step)));
       const next = button('下一页内容 →', () => load(mode, data.next_offset));
@@ -802,7 +814,7 @@ async function openWikiRecord(id, run) {
       pager.append(previous, next);
     } catch (error) {if (token === state.wikiDetailToken) view.replaceChildren(make('p', 'page-error', error.message));}
   }
-  for (const [mode, label] of [['parsed', '解析正文'], ['source', '源码对照'], ['tables', '结构化表格'], ['templates', '模板参数'], ['references', '引用']]) tabs.append(button(label, () => load(mode)));
+  for (const [mode, label] of [['parsed', '解析正文'], ['sentences', '逐句 / 段核对'], ['source', '源码对照'], ['tables', '结构化表格'], ['templates', '模板参数'], ['references', '引用']]) tabs.append(button(label, () => load(mode)));
   tabs.append(button('保存本篇完整 JSON', async () => {
     try {const data = await api('/api/wiki-record', {id, run, view: 'json'}); saveFile(JSON.stringify(data.record, null, 2), id + '.json', 'application/json');}
     catch (error) {toast(error.message);}
@@ -818,7 +830,7 @@ async function renderWiki(host, preview = false) {
     const meta = await api('/api/wiki'); if (token !== state.wikiToken) return;
     if (meta.status !== 'ready') {box.append(make('p', 'chart-note', meta.message)); return;}
     const stats = make('div', 'corpus-stats');
-    for (const [label, value] of [['已解析条目', meta.counts.parsed_records], ['中文', meta.counts.zh_parsed], ['英文', meta.counts.en_parsed]]) {
+    for (const [label, value] of [['已解析条目', meta.counts.parsed_records], ['中文', meta.counts.zh_parsed], ['英文', meta.counts.en_parsed], ['解析正文字符', meta.counts.parsed_chars]]) {
       const item = make('div', 'corpus-stat'); item.append(make('span', '', label), make('strong', '', num(value))); stats.append(item);
     }
     box.append(stats, make('p', 'chart-note', '旧快照中的6篇 / 47候选片段只属于早期试点。此处展示现有完整中英文候选集；筛选覆盖仍需扩查，解析完成不等于用途或事实验收。'));
@@ -854,8 +866,8 @@ function openCorpusRecord(row) {
   body.append(badge(corpusLabel(row), 'warning'));
   const complete = row.content_completeness === 'complete_title_and_abstract' && row.boundary_repair?.approved_parent_sha256 === row.doc_version && row.char_start === 0 && row.char_end === row.boundary_repair?.approved_parent_chars;
   const content = make('section', 'record-section');
-  content.append(make('h3', '', complete ? '标题与完整摘要' : '检索片段正文'));
-  content.append(make('p', 'chart-note', complete ? `已核对原始 XML 和原有获准字符覆盖，共 ${num(row.char_end)} 个字符。摘要完整不代表论文全文或事实质量已验收。` : `本条是原文 ${row.char_start}–${row.char_end} 字符的检索片段，可能仅包含摘要的一部分；片段末尾不代表原文结束。`));
+  content.append(make('h3', '', complete ? '全部归档标题与摘要字符' : '检索片段正文'));
+  content.append(make('p', 'chart-note', complete ? `已核对全部 ${num(row.char_end)} 个归档字符；上游摘要自身是否完整仍须核对出处，不能由字符覆盖推定。` : `本条是归档原文 ${row.char_start}–${row.char_end} 字符的检索片段，可能仅包含摘要的一部分；片段末尾不代表原文结束。`));
   content.append(make('pre', '', row.text)); body.append(content);
   const context = make('section', 'record-section');
   const contextBody = make('div');
@@ -867,7 +879,7 @@ function openCorpusRecord(row) {
       const data = await api('/api/global-context', {id: row.chunk_id, run: contextRun, offset, limit: 12000});
       if (token !== contextToken || !$('knowledgeDialog').open) return;
       if (data.status !== 'ready') {contextBody.replaceChildren(make('p', 'chart-note', data.message)); return;}
-      contextBody.replaceChildren(make('h3', '', data.source_complete ? '已入库的完整来源文本' : '本篇已入库上下文 · 缺口显式保留'));
+      contextBody.replaceChildren(make('h3', '', data.source_complete ? '全部归档来源字符已入库' : '本篇已入库上下文 · 缺口显式保留'));
       contextBody.append(make('p', 'chart-note', `${num(data.contributing_chunks)} 个实际索引片段合并去除重叠，保留 ${num(data.covered_chars)} 个源字符。本页 ${num(offset + 1)}–${num(offset + [...data.text].length)} / ${num(data.total)} 展示字符。完整性针对来源元数据或文章文本，内容类型与用途仍依许可范围。`), make('pre', 'wiki-fulltext', data.text));
       const controls = make('div', 'pagination'), previous = button('← 上一页上下文', () => readContext(Math.max(0, offset - 12000))), next = button('下一页上下文 →', () => readContext(data.next_offset));
       previous.disabled = offset === 0; next.disabled = data.next_offset == null; controls.append(previous, next); contextBody.append(controls);

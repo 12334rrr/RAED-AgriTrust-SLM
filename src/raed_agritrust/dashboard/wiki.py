@@ -1,5 +1,6 @@
 """Bounded, version-bound inspection of parsed Wikipedia candidates."""
 from functools import lru_cache
+from contextlib import closing
 import json
 import re
 import sqlite3
@@ -8,6 +9,8 @@ import zlib
 from .data import DashboardError
 from ..auto_release.agris_metadata import local
 from ..data_pipeline.contract import file_hash
+from ..data_pipeline.contract import text_hash
+from ..data_pipeline.reading_units import units, VERSION as READING_VERSION
 
 
 @lru_cache(maxsize=8)
@@ -41,7 +44,7 @@ def page(root,after=0,limit=10,language='',q='',expected_run=''):
     if active is None:return dict(status='not_ready',items=[],next_cursor=None)
     ref,m,path=active
     if expected_run and expected_run!=ref['run_id']:raise DashboardError('维基解析版本已更新，请刷新。')
-    with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)as db:
+    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True))as db:
         rows=db.execute('SELECT rowid,id,language,title,source_chars,parsed_chars,templates,tables,state FROM records WHERE rowid>? AND(?="" OR language=?)AND(?="" OR instr(lower(title),lower(?))>0) ORDER BY rowid LIMIT ?',(after,language,language,q,q,limit+1)).fetchall()
         total=db.execute('SELECT count(*)FROM records WHERE(?="" OR language=?)AND(?="" OR instr(lower(title),lower(?))>0)',(language,language,q,q)).fetchone()[0]
     keys=['ordinal','record_id','language','title','source_chars','parsed_chars','templates','tables','state']
@@ -50,12 +53,12 @@ def page(root,after=0,limit=10,language='',q='',expected_run=''):
 
 
 def detail(root,record_id,view='parsed',offset=0,limit=12000,expected_run=''):
-    if not re.fullmatch('[0-9a-f]{64}',record_id)or view not in ('parsed','source','tables','templates','references','json')or type(offset)is not int or offset<0 or type(limit)is not int or not 1<=limit<=20000:raise DashboardError('维基详情参数无效。')
+    if not re.fullmatch('[0-9a-f]{64}',record_id)or view not in ('parsed','source','sentences','tables','templates','references','json')or type(offset)is not int or offset<0 or type(limit)is not int or not 1<=limit<=20000:raise DashboardError('维基详情参数无效。')
     active=_active(root)
     if active is None:raise DashboardError('维基解析暂不可用。')
     ref,_,path=active
     if expected_run and expected_run!=ref['run_id']:raise DashboardError('维基解析版本已更新，请刷新。')
-    with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)as db:
+    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True))as db:
         found=db.execute('SELECT payload FROM records WHERE id=?',(record_id,)).fetchone()
     if found is None:raise DashboardError('维基条目不存在。')
     inflater=zlib.decompressobj();raw=inflater.decompress(found[0],64*1024*1024+1)
@@ -63,7 +66,8 @@ def detail(root,record_id,view='parsed',offset=0,limit=12000,expected_run=''):
     row=json.loads(raw)
     if row['record_id']!=record_id:raise DashboardError('维基条目身份不符。')
     if view=='json':return dict(run_id=ref['run_id'],record=row,scope='Complete parsed candidate JSON, not an approved consultation record.')
-    content=row['parsed']['text']if view=='parsed'else row['source_text']if view=='source'else row['parsed'][view]
+    content=(list(units(row['parsed']['text'])) if view=='sentences' else
+             row['parsed']['text']if view=='parsed'else row['source_text']if view=='source'else row['parsed'][view])
     if offset>len(content):raise DashboardError('维基详情游标超出范围。')
     size=limit if isinstance(content,str)else min(limit,10)
     return dict(status='ready',run_id=ref['run_id'],record_id=record_id,title=row['title'],language=row['language'],view=view,
@@ -72,4 +76,8 @@ def detail(root,record_id,view='parsed',offset=0,limit=12000,expected_run=''):
                 attribution=row['source_attribution'],source_hash=row['source_hash'],parent_doc_version=row['parent_doc_version'],
                 source_node_coverage=row['parsed']['source_node_coverage'],templates=row['parsed']['unresolved_template_count'],
                 tables=len(row['parsed']['tables']),references=len(row['parsed']['references']),state=row['state'],
+                reading_version=READING_VERSION if view=='sentences' else None,
+                parsed_text_sha256=text_hash(row['parsed']['text']),
+                span_coordinate_system='frozen_parsed_text_unicode_characters' if view=='sentences' else None,
+                reading_scope='按标点/段落展示全部解析字符；边界为启发式，末段不证明上游句子完整，数量不计知识片段。' if view=='sentences' else None,
                 scope='解析候选审查；模板/表格等未决项显式保留，原有用途许可不因解析而改变。')

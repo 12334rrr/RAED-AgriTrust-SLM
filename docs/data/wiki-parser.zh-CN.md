@@ -10,6 +10,10 @@
 
 接口：`/api/wiki` 是解析汇总；`/api/wiki-records` 以语言、标题和版本绑定的键集游标分页；`/api/wiki-record` 分页读取parsed/source/tables/templates/references，view=json导出完整候选。`/api/global-context` 只读取实际索引ID的上下文侧表；`/api/global-parent` 单独读取经哈希核对的归档来源记录。上下文指针必须匹配当前语料版本；新版本尚未生成时提示处理中，不混用旧上下文。
 
+2026-10-30增加“逐句 / 段核对”（`view=sentences`）：每页最多10个阅读单元，保留解析正文的Unicode字符范围及全部空白、句后引用和末尾残段，不按长度硬裁。小数、常见缩写、单个版面换行有保守保护；这是标点/段落启发式阅读视图，不是语义分句、合格知识切块或新的数据增量。全部8,403篇、45,080,136个解析字符的守恒审计见[本轮报告](../research/wiki-reading-20261030-01/progress.md)。原始文件列表与预览增加维基正文入口；旧规范化源码明确标明源码，避免把原件预览误作解析结果。
+
+来源完整性另分层表达：`archive_coverage_complete=true`只表示能够读出全部冻结归档字符；`upstream_completeness=not_verified`表示尚未证明上游摘要或文章自身完整。界面不再仅凭哈希和字符覆盖把它称为“完整摘要”。上游本身缺字时不能用自动补写填充，也不能把链接论文全文视为已取得。
+
 普通处理快照详情也已改为读取完整规范记录并默认打开正文，完整JSON不再被20,000字符/数组100项的预览规则裁剪。底层兼容预览接口仍保留旧限制；界面使用`/api/record?full=1`，单条解压上限64MiB。来源wikitext记录可按标题进入维基解析视图查找，历史误检不保证出现在新的农业候选集中。原件页继续保留原HTML/XML或压缩包的原始视图与元数据，用于追溯。
 
 解析工具是可选的mwparserfromhell 0.7.2，在 `data/interim/corpus-wiki-remediation-20261028-01/_runtime` 隔离安装。官方PyPI wheel SHA及全部运行代码文件SHA固定在 `configs/acquisition/global-expansion-20261024/wiki-structured-parse-20261028.json`；当前wheel是cp313/macOS arm64，不能将其冒充跨平台锁。没有在基础环境安装该库，基础工具保留零依赖路径；其他平台须另核官方兼容包并冻结新运行。安装仅涉及软件包，农业内容自己的许可与用途仍单独审核。

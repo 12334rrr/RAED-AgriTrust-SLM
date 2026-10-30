@@ -125,5 +125,6 @@ def archived_parent(root,cid,offset=0,limit=12000,expected_run=''):
     return dict(status='ready',run_id=ref['run_id'],chunk_id=cid,title=parent['content']['title'],text=text[offset:offset+limit],
                 offset=offset,total=len(text),next_offset=offset+limit if offset+limit<len(text)else None,
                 parent_text_sha256=chunk['doc_version'],source_hash=chunk['source_hash'],record_id=chunk['record_id'],
+                archive_coverage_complete=True,upstream_completeness='not_verified',
                 parent_quality_state=parent['quality']['terminal_state'],coordinate_system='normalized_parent_text_unicode_characters',
-                scope='完整归档父记录，可能包含尚未获准入库的区间；仅供来源审查，不扩大咨询、训练或外发许可。')
+                scope='全部归档父记录字符；这不证明上游摘要或论文完整。可能包含尚未获准入库的区间，仅供来源审查，不扩大咨询、训练或外发许可。')

@@ -77,6 +77,8 @@ class ContextDashboardTests(unittest.TestCase):
         self.assertEqual(''.join(parts),text)
         self.assertIn('仅供来源审查',result['scope'])
         self.assertEqual(result['parent_quality_state'],'needs_review')
+        self.assertTrue(result['archive_coverage_complete'])
+        self.assertEqual(result['upstream_completeness'],'not_verified')
         with self.assertRaises(DashboardError):archived_parent(self.root,'a'*64,expected_run='old')
 
 
