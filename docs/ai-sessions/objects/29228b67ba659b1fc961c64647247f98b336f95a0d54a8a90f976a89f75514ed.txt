@@ -1,0 +1,67 @@
+{
+  "at": "2026-10-30T12:56:11+00:00",
+  "records": [
+    {
+      "bytes": 153152,
+      "final_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 30 Oct 2026 12:55:58 GMT",
+        "Last-Modified": "Fri, 30 Oct 2026 11:55:58 GMT"
+      },
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_foundation.html",
+      "retrieved_at": "2026-10-30T12:55:58+00:00",
+      "role": "foundation",
+      "sha256": "502124cae8517c558685fa5e43778f4a0b525d5db502c471df657afe06b322f9",
+      "status": 200,
+      "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+    },
+    {
+      "bytes": 226921,
+      "final_url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+      "headers": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Fri, 30 Oct 2026 12:53:39 GMT",
+        "Last-Modified": "Thu, 29 Oct 2026 01:57:51 GMT"
+      },
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_copyrights.html",
+      "retrieved_at": "2026-10-30T12:56:02+00:00",
+      "role": "copyrights",
+      "sha256": "1cf02e2410b32419e248cd1d53af80945108e2c73fd25a4f91d78f217f0f7a6e",
+      "status": 200,
+      "url": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights"
+    },
+    {
+      "bytes": 35530,
+      "final_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "headers": {
+        "Content-Type": "text/html",
+        "Date": "Fri, 30 Oct 2026 12:56:04 GMT",
+        "Last-Modified": "Thu, 01 Oct 2026 17:09:56 GMT"
+      },
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_deed.html",
+      "retrieved_at": "2026-10-30T12:56:05+00:00",
+      "role": "deed",
+      "sha256": "b462fb0a649a8ec875bba7590abad7dc1e72c0456ddec070cf3a28183689dceb",
+      "status": 200,
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "bytes": 51645,
+      "final_url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "headers": {
+        "Content-Type": "text/html",
+        "Date": "Fri, 30 Oct 2026 12:56:08 GMT",
+        "Last-Modified": "Thu, 01 Oct 2026 17:09:56 GMT"
+      },
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_legalcode.html",
+      "retrieved_at": "2026-10-30T12:56:09+00:00",
+      "role": "legalcode",
+      "sha256": "47c0a954c88d793bdefe92fb007ae3c038fb3807f1a27083433d01aa7542c0d8",
+      "status": 200,
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en"
+    }
+  ],
+  "scope": "Official public policy/license caches for scope review. No acceptance button, source-record approval, index/train/teacher grant or legal/factual qualification performed. Full pages stay local interim; Git report contains only URLs/headers/hashes.",
+  "status": "cached"
+}

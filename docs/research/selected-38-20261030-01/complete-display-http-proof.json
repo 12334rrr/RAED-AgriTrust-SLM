@@ -1,0 +1,46 @@
+{
+  "active_run": "global-selected-38-scope-20261030-index",
+  "at": "2026-10-30T14:36:34+00:00",
+  "browser_proof": {
+    "bytes": 57761,
+    "observed": "Actual browser displayed parsed body/structures, 1–25 of 428 reading units and 10/25/50 selector; existing-tab binding failed, new tab worked.",
+    "path": "data/interim/selected-38-20261030-01/_wiki-reading-25.png",
+    "sha256": "83c78b5307c29c24d7b1919d1aec1f7a9ab5230cec559eaa1d5990d80d8b059a"
+  },
+  "formal_R1": 0,
+  "original_agris_complaint": {
+    "archive_coverage_complete": true,
+    "archived_chars": 1830,
+    "chunk_id": "4b8ebfdd40c2b85ecbd1d652dcbbb3992f39678e8a9387ba5ec2302c7078f2fa",
+    "fragment_context_and_archived_parent_equal": true,
+    "upstream_completeness": "not_verified"
+  },
+  "scope": "Full actual HTTP source/parsed/sentence pagination compared to frozen Wiki payload; exact original AGRIS complaint now has 1830 archived characters. Source completeness, semantic rendering and factual qualification remain distinct. Screenshot/raw text stay local.",
+  "status": "passed",
+  "wiki_database_sha256": "ccc2460a8b3d8168fbf7196ab0558166b4850923eaee1c63f8f180e71cc56455",
+  "wiki_modes": {
+    "parsed": {
+      "all_pages_equal_frozen_parent": true,
+      "chars": 19701,
+      "pages": 2,
+      "text_sha256": "8abdc5b76c2d23e6f9cb49018002fd65dc2aab75f123aabd530ce131c248e404"
+    },
+    "sentences": {
+      "all_coordinates_contiguous": true,
+      "all_pages_equal_frozen_parent": true,
+      "chars": 19701,
+      "pages": 18,
+      "text_sha256": "8abdc5b76c2d23e6f9cb49018002fd65dc2aab75f123aabd530ce131c248e404",
+      "units": 428,
+      "units_per_page": 25
+    },
+    "source": {
+      "all_pages_equal_frozen_parent": true,
+      "chars": 131615,
+      "pages": 11,
+      "text_sha256": "0bfa876a8359f8c7867ebeb2d4abc8727d901f104e1f32273d38f4fbab049735"
+    }
+  },
+  "wiki_run": "global-wiki-parsed-20261028-v2",
+  "wiki_title": "农业"
+}

@@ -1,0 +1,44 @@
+{
+  "actual_index_ids_equal_corpus": true,
+  "all_accepted_ascii_opening_quotation_signals_absent": true,
+  "all_accepted_residual_wiki_markup_signals_absent": true,
+  "all_actual_index_ids_fields_lengths_and_parsed_spans_checked": true,
+  "all_original_parents_and_derived_contracts_checked": 8403,
+  "all_projected_packs_replayed": 26598,
+  "all_purpose_decisions_and_source_namespace_separation_checked": true,
+  "at": "2026-10-30T14:23:27+00:00",
+  "by_language": {
+    "en": 9708,
+    "zh": 1780
+  },
+  "corpus_sha256": "8d59e7cc7206d185fe61ef45a6be6432141d6479c33a19bd38314986ea92268c",
+  "formal_R1": 0,
+  "full_exact_family_group_closure_independently_reconstructed": true,
+  "index_eligible_chunks": 11488,
+  "manifest_sha256": "a26fc137f0ab814898a5d2ee26f6bf7cf2e687ec7949d411148ac3254739ab47",
+  "prior_release_supersession_checked": true,
+  "raw_archive_bytes": 51399999254,
+  "raw_archive_files_fully_hashed": 22,
+  "run_id": "global-wiki-selected-prose-v3-20261030-index",
+  "schema_version": "wiki-prose-source-index-reference-audit-v1",
+  "scope": "Every original/derived parent, complete frozen projection protocol, separate text-key graph, purpose decision and accepted field/span/index member checked. Complete referenced compressed source files hashed; individual XML pages were not independently re-extracted from those archives. Scope and quality classifiers replay the same frozen rules, not independent factual/legal calibration or semantic recall; query smoke is not R2. Not globally merged or formal R1.",
+  "script_sha256": "b871a6027e76476af9442c9c3480d36b0ef23243b99b6aaa491a3f167408769f",
+  "smoke_query_ids": {
+    "wheat irrigation soil": [
+      "5d320e6f5b13a4beac203aa27ad94b6b22ad98d3c6f3ada02cbd2a4cb7f4758d",
+      "f4881f0a8da8219780b02cbd00cde17276032b128f1cd3fbe05224f3dd030dc5",
+      "bae68c5fb0b49fefb9cad73c5d65795e318c42776125381951032dd6dbfc62f6",
+      "50ddab8d2d13927ede70e3ce484930aafab4300025804cf27b5b3719075c5137",
+      "10531001cdee9f838ac0a2ad5f71191dd8c0c3588ca26ce471fb7972dc161a49"
+    ],
+    "小麦 土壤": [
+      "aa643df593f10c1327f2b0787496263e4ab3592b553cd2a98807e8dd58ad559b",
+      "396fc4e9b225cd091734b35d16b447da733da9e4b72441e802bfda12fb0912bb",
+      "2be82fa8dd05e2f1ca34342b83aac4df3d81a0e433c5afe1a49664ef7bb88afb",
+      "2824af6aa80026022ca90ac5fcf13a593085f4aff9cb56b5ff78dcf5db52b07f",
+      "3b0b3b12ca65340081d0771ba89fb429e2ba4c76efe5fbc45dab199a47b9fed9"
+    ]
+  },
+  "status": "passed",
+  "train": 0
+}

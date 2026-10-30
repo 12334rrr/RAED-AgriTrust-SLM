@@ -1,0 +1,46 @@
+"""Check every character of real Wiki pages and the original AGRIS complaint."""
+from pathlib import Path
+import json,urllib.request,urllib.parse
+from raed_agritrust.data_pipeline.contract import file_hash,text_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.data_pipeline.store import Store
+import sqlite3
+r=Path.cwd();docs=r/'docs/research/selected-38-20261030-01';output=docs/'complete-display-http-proof.json'
+assert not output.exists()
+def get(route,**params):
+    with urllib.request.urlopen('http://127.0.0.1:8767'+route+('?' +urllib.parse.urlencode(params)if params else ''),timeout=55)as response:return json.load(response)
+wm=get('/api/wiki');page=get('/api/wiki-records',q='农业',language='zh',run=wm['run_id']);item=next(x for x in page['items']if x['title']=='农业');rid=item['record_id']
+pointer=json.loads((r/'data/manifests/active-wiki-parsed.json').read_text());mp=r/pointer['consumption_path'];m=json.loads(mp.read_text())
+dbpath=r/m['database_path'];assert file_hash(dbpath)==m['database_sha256']
+with sqlite3.connect(dbpath.as_uri()+'?mode=ro',uri=True)as db:row=Store.unpack(db.execute('SELECT payload FROM records WHERE id=?',(rid,)).fetchone()[0])
+checks={}
+for mode in ('source','parsed','sentences'):
+    offset=0;parts=[];pages=0;units=0;cursor=0
+    while True:
+        result=get('/api/wiki-record',id=rid,run=wm['run_id'],view=mode,offset=offset,limit=25 if mode=='sentences'else 12000)
+        assert result['offset']==offset
+        if mode=='sentences':
+            for unit in result['content']:
+                assert unit['start']==cursor and row['parsed']['text'][unit['start']:unit['end']]==unit['text'];cursor=unit['end'];parts.append(unit['text']);units+=1
+        else:parts.append(result['content'])
+        pages+=1
+        if result['next_offset']is None:break
+        assert result['next_offset']>offset;offset=result['next_offset']
+    expected=row['source_text']if mode=='source'else row['parsed']['text'];assert ''.join(parts)==expected
+    checks[mode]=dict(pages=pages,chars=len(expected),text_sha256=text_hash(expected),all_pages_equal_frozen_parent=True)
+    if mode=='sentences':assert units==428;checks[mode].update(units=units,units_per_page=25,all_coordinates_contiguous=True)
+run='global-selected-38-scope-20261030-index';assert get('/api/global-index')['run_id']==run
+rows=[json.loads(line)for line in(r/'data/processed/acquisition-release/global-agris-calibration-boundary-20261028-index/knowledge_corpus.jsonl').open()]
+sample=next(x for x in rows if x['doc_id']=='d063456133f2a8ff6d32459231650ecfeb0bd5ff18dc643812e78a7f8c12a8cb')
+assert sample['char_start']==0 and sample['char_end']==1830
+context=get('/api/global-context',id=sample['chunk_id'],run=run,json=1)['context'];parent=get('/api/global-parent',id=sample['chunk_id'],run=run)
+assert context['source_complete']and context['segments']==[dict(start=0,end=1830,text=sample['text'])]
+assert parent['text']==sample['text']and parent['total']==1830
+assert parent['archive_coverage_complete']and parent['upstream_completeness']=='not_verified'
+shot=r/'data/interim/selected-38-20261030-01/_wiki-reading-25.png';assert shot.is_file()
+atomic_json(output,dict(at=now(),status='passed',active_run=run,wiki_run=wm['run_id'],wiki_title='农业',wiki_modes=checks,
+    wiki_database_sha256=m['database_sha256'],browser_proof=dict(path=str(shot.relative_to(r)),sha256=file_hash(shot),bytes=shot.stat().st_size,
+        observed='Actual browser displayed parsed body/structures, 1–25 of 428 reading units and 10/25/50 selector; existing-tab binding failed, new tab worked.'),
+    original_agris_complaint=dict(chunk_id=sample['chunk_id'],archived_chars=1830,fragment_context_and_archived_parent_equal=True,archive_coverage_complete=True,upstream_completeness='not_verified'),formal_R1=0,
+    scope='Full actual HTTP source/parsed/sentence pagination compared to frozen Wiki payload; exact original AGRIS complaint now has 1830 archived characters. Source completeness, semantic rendering and factual qualification remain distinct. Screenshot/raw text stay local.'))
+print('Full source, parsed, all 428 units and original AGRIS complaint verified')

@@ -69,7 +69,7 @@ def detail(root,record_id,view='parsed',offset=0,limit=12000,expected_run=''):
     content=(list(units(row['parsed']['text'])) if view=='sentences' else
              row['parsed']['text']if view=='parsed'else row['source_text']if view=='source'else row['parsed'][view])
     if offset>len(content):raise DashboardError('维基详情游标超出范围。')
-    size=limit if isinstance(content,str)else min(limit,10)
+    size=limit if isinstance(content,str)else min(limit,50 if view=='sentences'else 10)
     return dict(status='ready',run_id=ref['run_id'],record_id=record_id,title=row['title'],language=row['language'],view=view,
                 offset=offset,total=len(content),content=content[offset:offset+size],next_offset=offset+size if offset+size<len(content)else None,
                 coordinate_system='unicode_characters'if isinstance(content,str)else'array_items',

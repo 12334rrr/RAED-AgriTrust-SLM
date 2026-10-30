@@ -49,7 +49,7 @@ class WikiDashboardTests(unittest.TestCase):
         pieces=[];offset=0;cursor=0;pages=0
         while True:
             result=detail(self.root,'a'*64,'sentences',offset,20000,self.run)
-            self.assertLessEqual(len(result['content']),10)
+            self.assertLessEqual(len(result['content']),50)
             self.assertEqual(result['span_coordinate_system'],'frozen_parsed_text_unicode_characters')
             for unit in result['content']:
                 self.assertEqual(unit['start'],cursor)
@@ -57,10 +57,11 @@ class WikiDashboardTests(unittest.TestCase):
             pages+=1
             if result['next_offset']is None:break
             offset=result['next_offset']
-        self.assertGreater(pages,100)
+        self.assertGreater(pages,20)
         self.assertEqual(''.join(pieces),self.text)
         self.assertIn('数量不计知识片段',result['reading_scope'])
         self.assertEqual(detail(self.root,'a'*64,'json')['record'],self.row)
+        self.assertEqual(len(detail(self.root,'a'*64,'sentences',0,25,self.run)['content']),25)
 
     def test_unapproved_pointer_or_modified_database_fails_closed(self):
         with self.db.open('ab')as handle:handle.write(b'tamper')

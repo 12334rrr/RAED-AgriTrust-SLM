@@ -1,0 +1,78 @@
+{
+  "all_current_purpose_decisions_preserved": true,
+  "all_original_parent_fields_rights_quality_and_node_ranges_reverified": true,
+  "at": "2026-10-30T13:47:39+00:00",
+  "by_language": {
+    "en": 6825,
+    "zh": 1578
+  },
+  "counts": {
+    "existing_index_permission_true_paragraphs": 0,
+    "paragraph_chars": 45079409,
+    "paragraphs": 267259,
+    "parsed_chars": 45080136,
+    "records": 8403,
+    "shape_and_parent_candidate_paragraphs": 76860,
+    "shape_candidate_paragraphs": 99812,
+    "unique_shape_and_parent_text_keys_not_R1": 74856,
+    "unique_shape_text_keys_not_R1": 97129
+  },
+  "dependencies": [
+    {
+      "path": "data/manifests/global-wiki-parsed-20261028-v2/consumption.json",
+      "sha256": "626f233f4bcfa60453d83e597f376d6dd8633cc1e7e02c6e8e2068adac0e3666"
+    },
+    {
+      "path": "data/quarantine/wiki-parsed/global-wiki-parsed-20261028-v2/records.sqlite",
+      "sha256": "ccc2460a8b3d8168fbf7196ab0558166b4850923eaee1c63f8f180e71cc56455"
+    },
+    {
+      "path": "scripts/inventory_wiki_prose_scope.py",
+      "sha256": "c053e8e393152fa51239ef98561abd3bc2d397b2d8f0cc3317502e4d495c677e"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/wiki_prose_scope.py",
+      "sha256": "cebcaa6482774a880102b6508e16cd8be7e27bbe2b00cb7a290aa453de14d046"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/pipeline.py",
+      "sha256": "66971c91665a7b508f7847672cda09d7a612f7084440aa27ed08bad39bbdafca"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-wiki-zh-20261024-v2-full/state.sqlite",
+      "sha256": "7c12c661dcd5957177dd4beabf0bf8ff6a60843eea2b1f8c042366c962c340e0"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-wiki-en-20261024-v2-full/state.sqlite",
+      "sha256": "3e4c4400b50aa8b26cfe3b72628d9bb6d846b7b646679663c3932fa82c146ae0"
+    }
+  ],
+  "evidence": {
+    "bytes": 436992291,
+    "path": "data/interim/selected-38-20261030-01/_wiki-prose-v2/_paragraphs.jsonl",
+    "sha256": "086bb31bfcad3c98da2508da758cf4c87752c07cd2fa9d0eeefad2098ad95410"
+  },
+  "formal_R1": 0,
+  "index_eligible_chunks": 0,
+  "original_quality_states": {
+    "content_candidate": 7009,
+    "needs_review": 1394
+  },
+  "schema_version": "wiki-paragraph-scope-inventory-v2",
+  "scope": "Paragraph-shape inventory of every parsed candidate. Inline nodes kept together; removed/unknown nodes, quotes, attribution notices and parent high-risk state retained as signals. Unique paragraph keys are local diagnostics, not knowledge chunks, a source permission grant, factual calibration or R1 qualification.",
+  "scope_reason_counts": {
+    "heading_not_standalone_prose": 62803,
+    "literal_quotation_requires_scope_review": 20530,
+    "page_attribution_or_copyright_notice_requires_review": 4430,
+    "parser_issue:explicit_superscript_or_subscript": 1535,
+    "parser_issue:media_or_category_omitted": 18766,
+    "parser_issue:table_requires_structural_review": 4208,
+    "parser_issue:third_party_quotation": 429,
+    "parser_issue:unexpanded_template": 61952,
+    "parser_issue:unrecognized_html_tag": 4173,
+    "parser_issue:unrendered_structure": 439,
+    "too_short": 86518
+  },
+  "status": "complete",
+  "train": 0
+}

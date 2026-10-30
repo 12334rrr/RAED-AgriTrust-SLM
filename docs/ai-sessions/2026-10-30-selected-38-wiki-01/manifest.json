@@ -1,0 +1,519 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-10-30-selected-38-wiki-01",
+  "created_at_utc": "2026-10-30T14:38:52.216855+00:00",
+  "git_head_before_archive": "0ed99011a038c974bbe7ddd1243214cee65fd1eb",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "src/raed_agritrust/data_pipeline/wiki_prose_scope.py",
+      "archive_path": "docs/ai-sessions/objects/efb47bcf8cd4513baa1bde989f4a84923279b408a8d0265c1fdef8c1582ebe73.txt",
+      "sha256": "efb47bcf8cd4513baa1bde989f4a84923279b408a8d0265c1fdef8c1582ebe73",
+      "bytes": 5126
+    },
+    {
+      "original_path": "src/raed_agritrust/data_pipeline/wiki_prose_chunks.py",
+      "archive_path": "docs/ai-sessions/objects/4cf55c8eaecf7ed52621a277697eca62eaa7a32a454611b55d4d58136f89a737.txt",
+      "sha256": "4cf55c8eaecf7ed52621a277697eca62eaa7a32a454611b55d4d58136f89a737",
+      "bytes": 4728
+    },
+    {
+      "original_path": "src/raed_agritrust/auto_release/wiki_prose.py",
+      "archive_path": "docs/ai-sessions/objects/5c0ec8a17ad64610f08d14afb0069029bf41c989ffa3104d39ed4fee0c59dcc4.txt",
+      "sha256": "5c0ec8a17ad64610f08d14afb0069029bf41c989ffa3104d39ed4fee0c59dcc4",
+      "bytes": 21330
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/wiki.py",
+      "archive_path": "docs/ai-sessions/objects/f28aed9ea368553b2b1c10146f697139385e999f9b07b52f5cc837bf922cd0cb.txt",
+      "sha256": "f28aed9ea368553b2b1c10146f697139385e999f9b07b52f5cc837bf922cd0cb",
+      "bytes": 6203
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/app.js",
+      "archive_path": "docs/ai-sessions/objects/7dea8b6d928a30d29fe0f384266ca1fba5bf6c22eb33929082e4770796da4838.txt",
+      "sha256": "7dea8b6d928a30d29fe0f384266ca1fba5bf6c22eb33929082e4770796da4838",
+      "bytes": 102704
+    },
+    {
+      "original_path": "scripts/inventory_wiki_prose_scope.py",
+      "archive_path": "docs/ai-sessions/objects/c053e8e393152fa51239ef98561abd3bc2d397b2d8f0cc3317502e4d495c677e.txt",
+      "sha256": "c053e8e393152fa51239ef98561abd3bc2d397b2d8f0cc3317502e4d495c677e",
+      "bytes": 6551
+    },
+    {
+      "original_path": "scripts/release_wiki_prose.py",
+      "archive_path": "docs/ai-sessions/objects/ea1a134d574c57a1eb742c55ff2766de43b45aaacf4967bd1d3c6cf2c19025cd.txt",
+      "sha256": "ea1a134d574c57a1eb742c55ff2766de43b45aaacf4967bd1d3c6cf2c19025cd",
+      "bytes": 607
+    },
+    {
+      "original_path": "scripts/audit_wiki_prose.py",
+      "archive_path": "docs/ai-sessions/objects/b871a6027e76476af9442c9c3480d36b0ef23243b99b6aaa491a3f167408769f.txt",
+      "sha256": "b871a6027e76476af9442c9c3480d36b0ef23243b99b6aaa491a3f167408769f",
+      "bytes": 17149
+    },
+    {
+      "original_path": "tests/test_wiki_prose_scope.py",
+      "archive_path": "docs/ai-sessions/objects/31f8b074d24c177da0410a890787332df5d7455c3c154e4da5e3d504004cc832.txt",
+      "sha256": "31f8b074d24c177da0410a890787332df5d7455c3c154e4da5e3d504004cc832",
+      "bytes": 5317
+    },
+    {
+      "original_path": "tests/test_wiki_prose_chunks.py",
+      "archive_path": "docs/ai-sessions/objects/ea9dd05c2235fcba7df5df339a4cf9311ba5dad800ea27e7101fd7533436f99b.txt",
+      "sha256": "ea9dd05c2235fcba7df5df339a4cf9311ba5dad800ea27e7101fd7533436f99b",
+      "bytes": 3459
+    },
+    {
+      "original_path": "tests/test_wiki_prose_release.py",
+      "archive_path": "docs/ai-sessions/objects/58e7ad4e677d2de2eb80c30dcd7c2da20ab61cb0e9d55c8f5315b437a5c90cd5.txt",
+      "sha256": "58e7ad4e677d2de2eb80c30dcd7c2da20ab61cb0e9d55c8f5315b437a5c90cd5",
+      "bytes": 2949
+    },
+    {
+      "original_path": "tests/test_dashboard_wiki.py",
+      "archive_path": "docs/ai-sessions/objects/d97b8d94ca1afd53c939f521009986543d4828d17bc0872d6c81bc493b822553.txt",
+      "sha256": "d97b8d94ca1afd53c939f521009986543d4828d17bc0872d6c81bc493b822553",
+      "bytes": 5206
+    },
+    {
+      "original_path": "docs/adr/0016-wiki-selected-prose-scope.md",
+      "archive_path": "docs/ai-sessions/objects/8c82020819baecbced6a5c053bb4fce2f7eac7749bdff00e599082a7ab45eaf6.txt",
+      "sha256": "8c82020819baecbced6a5c053bb4fce2f7eac7749bdff00e599082a7ab45eaf6",
+      "bytes": 4524
+    },
+    {
+      "original_path": "docs/data/wiki-parser.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/de695c64a0ad4aa1ddb8d8ac16fa986babe612ae8390be5014837e1d1697a8a8.txt",
+      "sha256": "de695c64a0ad4aa1ddb8d8ac16fa986babe612ae8390be5014837e1d1697a8a8",
+      "bytes": 7625
+    },
+    {
+      "original_path": "data/manifests/global-wiki-en-20261024-v2-full/sources.normalization.json",
+      "archive_path": "docs/ai-sessions/objects/2f82ca0fb38c5b1b0275a9b3114e8369f70622ac7ca10dda8e46495603643702.txt",
+      "sha256": "2f82ca0fb38c5b1b0275a9b3114e8369f70622ac7ca10dda8e46495603643702",
+      "bytes": 835
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/frozen-selection-38-preaudit-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/49251d0df5ff0801d0768f31400d6bf93349115618602c0710ef3408908b1470.txt",
+      "sha256": "49251d0df5ff0801d0768f31400d6bf93349115618602c0710ef3408908b1470",
+      "bytes": 26349
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/frozen-selection-38-closed-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/95fc4745e9c147d1abdda3d8e6a5f5110bdd0faeb5ba3aa95cdc22e8e4aad5c9.txt",
+      "sha256": "95fc4745e9c147d1abdda3d8e6a5f5110bdd0faeb5ba3aa95cdc22e8e4aad5c9",
+      "bytes": 26713
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/frozen-selection-38-scope-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/863c1b7f2c3eb16a156c3e5b62c1a806b4f8331c6057ddf4955afbfbc9c1e915.txt",
+      "sha256": "863c1b7f2c3eb16a156c3e5b62c1a806b4f8331c6057ddf4955afbfbc9c1e915",
+      "bytes": 26899
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/selected-38-lexical-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/9db2b33e8a3d29b4bcb76c8efb4d5d7adf1ebabbd8b80d322297ad0df4f25a4d.txt",
+      "sha256": "9db2b33e8a3d29b4bcb76c8efb4d5d7adf1ebabbd8b80d322297ad0df4f25a4d",
+      "bytes": 689
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/wiki-selected-prose-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/5b9a31ed02b7f0fb92730f42961817371581a551eaef5b619d59026b30932b5d.txt",
+      "sha256": "5b9a31ed02b7f0fb92730f42961817371581a551eaef5b619d59026b30932b5d",
+      "bytes": 11888
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/wiki-selected-prose-v2-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/e1488c38d6066452dbc40028169454faf6e4a5a40e71bb2e9f92616f799ef816.txt",
+      "sha256": "e1488c38d6066452dbc40028169454faf6e4a5a40e71bb2e9f92616f799ef816",
+      "bytes": 12087
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/wiki-selected-prose-v3-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/90b64bbfc1a1463e57d5af50ac9dba8bbd2ec9d5973aad935efc98d7a320fb9d.txt",
+      "sha256": "90b64bbfc1a1463e57d5af50ac9dba8bbd2ec9d5973aad935efc98d7a320fb9d",
+      "bytes": 12090
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/frozen-selection-39v3-preaudit-20261030.json",
+      "archive_path": "docs/ai-sessions/objects/ead26e62e22cd4aa4d14b8d5584453aad87df53ee328bb43d1e2e852278c9b1b.txt",
+      "sha256": "ead26e62e22cd4aa4d14b8d5584453aad87df53ee328bb43d1e2e852278c9b1b",
+      "bytes": 27433
+    },
+    {
+      "original_path": "data/manifests/global-selected-38-preaudit-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/53afe6e715abcef340b240805897703f7894d93a6a448e26e2ee589e37c8cf4b.txt",
+      "sha256": "53afe6e715abcef340b240805897703f7894d93a6a448e26e2ee589e37c8cf4b",
+      "bytes": 183470
+    },
+    {
+      "original_path": "data/manifests/global-selected-38-closed-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/18afb9a3adf61b13bf62b6234118ff9d2f250279c4711ad23127f88af1f2da33.txt",
+      "sha256": "18afb9a3adf61b13bf62b6234118ff9d2f250279c4711ad23127f88af1f2da33",
+      "bytes": 185599
+    },
+    {
+      "original_path": "data/manifests/global-selected-38-scope-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/ac44e17285cf20f1664038094df229b7e74f6c85853012c63399d5216fdd9f8c.txt",
+      "sha256": "ac44e17285cf20f1664038094df229b7e74f6c85853012c63399d5216fdd9f8c",
+      "bytes": 186881
+    },
+    {
+      "original_path": "data/manifests/global-selected-38-lexical-20261030-01/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/6cab62dd67eca22582da98055210baab335a1ef0d7b13a5ad609803246971adb.txt",
+      "sha256": "6cab62dd67eca22582da98055210baab335a1ef0d7b13a5ad609803246971adb",
+      "bytes": 72264
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/b47f0e97867e9379bd35b5b38bf5772b6465c65d07de0d03e3ddc61164e87a81.txt",
+      "sha256": "b47f0e97867e9379bd35b5b38bf5772b6465c65d07de0d03e3ddc61164e87a81",
+      "bytes": 28348
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-20261030-index/sources.auto-verified.json",
+      "archive_path": "docs/ai-sessions/objects/852af22de4aeb7fb105d9a14124fe7580481c49d38bb3b8d8abb818175570ab7.txt",
+      "sha256": "852af22de4aeb7fb105d9a14124fe7580481c49d38bb3b8d8abb818175570ab7",
+      "bytes": 5008
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-20261030-index/sources.researched.json",
+      "archive_path": "docs/ai-sessions/objects/b34dfe7305028bf0d8fa71afc457d6d5777ac7d50178beb5dc260e92559ab7e7.txt",
+      "sha256": "b34dfe7305028bf0d8fa71afc457d6d5777ac7d50178beb5dc260e92559ab7e7",
+      "bytes": 2335
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-v2-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/b8516861f68a68a64a4ae2635fcafc82f6d1847da03d01cc5784c2083a95307e.txt",
+      "sha256": "b8516861f68a68a64a4ae2635fcafc82f6d1847da03d01cc5784c2083a95307e",
+      "bytes": 28775
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-v2-20261030-index/sources.auto-verified.json",
+      "archive_path": "docs/ai-sessions/objects/fcf7b6b51bdd2cd1c0cfaa087934b1661e6497cae8afd2358f73ffd813d8e7dd.txt",
+      "sha256": "fcf7b6b51bdd2cd1c0cfaa087934b1661e6497cae8afd2358f73ffd813d8e7dd",
+      "bytes": 5029
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-v2-20261030-index/sources.researched.json",
+      "archive_path": "docs/ai-sessions/objects/d45dd65d9fddb931e87781c19cde0011c3c656ebb0a38674b558b3265f7be742.txt",
+      "sha256": "d45dd65d9fddb931e87781c19cde0011c3c656ebb0a38674b558b3265f7be742",
+      "bytes": 2335
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-v3-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/a26fc137f0ab814898a5d2ee26f6bf7cf2e687ec7949d411148ac3254739ab47.txt",
+      "sha256": "a26fc137f0ab814898a5d2ee26f6bf7cf2e687ec7949d411148ac3254739ab47",
+      "bytes": 28781
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-v3-20261030-index/sources.auto-verified.json",
+      "archive_path": "docs/ai-sessions/objects/9899d963720d226fe9c5630b65ea0bd54c14face4788b56cf7beca12e0ef592d.txt",
+      "sha256": "9899d963720d226fe9c5630b65ea0bd54c14face4788b56cf7beca12e0ef592d",
+      "bytes": 5029
+    },
+    {
+      "original_path": "data/manifests/global-wiki-selected-prose-v3-20261030-index/sources.researched.json",
+      "archive_path": "docs/ai-sessions/objects/0c595090007ea02001e0d04eab52648939e866bed37e5944ffa0b221e8823180.txt",
+      "sha256": "0c595090007ea02001e0d04eab52648939e866bed37e5944ffa0b221e8823180",
+      "bytes": 2335
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation22-licensed-recovery-20261030-index/sources.auto-verified.json",
+      "archive_path": "docs/ai-sessions/objects/8ada2728876a39b0f05f130bdf6f399d97a89c466e234ac03cfc2b6c779a032e.txt",
+      "sha256": "8ada2728876a39b0f05f130bdf6f399d97a89c466e234ac03cfc2b6c779a032e",
+      "bytes": 1565639
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation22-licensed-recovery-20261030-index/sources.researched.json",
+      "archive_path": "docs/ai-sessions/objects/0b8eb899924c1e7f4b81d1a3817f38fbd68905aaf9d5872b37654cad54843680.txt",
+      "sha256": "0b8eb899924c1e7f4b81d1a3817f38fbd68905aaf9d5872b37654cad54843680",
+      "bytes": 626737
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation23-licensed-20261030-index/sources.auto-verified.json",
+      "archive_path": "docs/ai-sessions/objects/ae13067dc590f851a8171fda4e6b7ad92d51b33d111da485aede33205f3d2021.txt",
+      "sha256": "ae13067dc590f851a8171fda4e6b7ad92d51b33d111da485aede33205f3d2021",
+      "bytes": 1613274
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation23-licensed-20261030-index/sources.researched.json",
+      "archive_path": "docs/ai-sessions/objects/2d168c63f8a69aa89201fdc876b4c666e2c9dcecda51bded6bb2a59a312a9b3b.txt",
+      "sha256": "2d168c63f8a69aa89201fdc876b4c666e2c9dcecda51bded6bb2a59a312a9b3b",
+      "bytes": 654481
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation24-scope-20261030-index/sources.auto-verified.json",
+      "archive_path": "docs/ai-sessions/objects/4b4528c7e666285e8dedf18436bc4519abc2e708885c5e812d26d99c18368d4f.txt",
+      "sha256": "4b4528c7e666285e8dedf18436bc4519abc2e708885c5e812d26d99c18368d4f",
+      "bytes": 1541990
+    },
+    {
+      "original_path": "data/manifests/global-pmc-continuation24-scope-20261030-index/sources.researched.json",
+      "archive_path": "docs/ai-sessions/objects/6025d2157e27d3d770e99b93086bde4cb86954d2da6f8c360b89647dea071a06.txt",
+      "sha256": "6025d2157e27d3d770e99b93086bde4cb86954d2da6f8c360b89647dea071a06",
+      "bytes": 628369
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/closed-independent.json",
+      "archive_path": "docs/ai-sessions/objects/597a3c573850ac2fc68a06f5ae342996f72298382b7a370d0a50405213ad0c03.txt",
+      "sha256": "597a3c573850ac2fc68a06f5ae342996f72298382b7a370d0a50405213ad0c03",
+      "bytes": 5396
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/closed-parent-coverage.json",
+      "archive_path": "docs/ai-sessions/objects/9499098ce8d8d0731a175669e4f452d1013990eb0189073f28b7832375aa2da8.txt",
+      "sha256": "9499098ce8d8d0731a175669e4f452d1013990eb0189073f28b7832375aa2da8",
+      "bytes": 84065
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/dashboard-reading-reload.json",
+      "archive_path": "docs/ai-sessions/objects/ed51b2ae506088e85590ba1e05fb5010f19b513a8cab2a5a932256d4ed57f675.txt",
+      "sha256": "ed51b2ae506088e85590ba1e05fb5010f19b513a8cab2a5a932256d4ed57f675",
+      "bytes": 603
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/inactive-large-shard-storage.json",
+      "archive_path": "docs/ai-sessions/objects/d5e3a38baa1f746d8693b81edb3a57e70af2a27efd20c4af1b2fa32b0884b3ea.txt",
+      "sha256": "d5e3a38baa1f746d8693b81edb3a57e70af2a27efd20c4af1b2fa32b0884b3ea",
+      "bytes": 68035
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/inactive-large-shard-storage02.json",
+      "archive_path": "docs/ai-sessions/objects/7ac03dfee9c58cf013373d3453be6b7f4ab70d470ce98724d192e61337c74e8b.txt",
+      "sha256": "7ac03dfee9c58cf013373d3453be6b7f4ab70d470ce98724d192e61337c74e8b",
+      "bytes": 38333
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/lexical-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/bdb7375932f1384bae78996ae306a15071a0ca94e7e4515d5add5f48aa281305.txt",
+      "sha256": "bdb7375932f1384bae78996ae306a15071a0ca94e7e4515d5add5f48aa281305",
+      "bytes": 1566
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/membership-delta.json",
+      "archive_path": "docs/ai-sessions/objects/9aee2e14a9a783c1fbe9eefe66d042131520c1628ba8233731e95f1e0cb1348a.txt",
+      "sha256": "9aee2e14a9a783c1fbe9eefe66d042131520c1628ba8233731e95f1e0cb1348a",
+      "bytes": 1478
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/nested-jats-scope.json",
+      "archive_path": "docs/ai-sessions/objects/d2829ee6a61fb23944df40484c998010d93a7e97992eb13aaaa360301f5277f4.txt",
+      "sha256": "d2829ee6a61fb23944df40484c998010d93a7e97992eb13aaaa360301f5277f4",
+      "bytes": 9974
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/preaudit-independent.json",
+      "archive_path": "docs/ai-sessions/objects/1c5e3e48bfad19e91a684adda748ed86294ffad9aa3e7f5aa462f14e320ba062.txt",
+      "sha256": "1c5e3e48bfad19e91a684adda748ed86294ffad9aa3e7f5aa462f14e320ba062",
+      "bytes": 5398
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/progress.md",
+      "archive_path": "docs/ai-sessions/objects/844bb42aa8634a493f9784476490e1d1fe8b89c00527c662e8b7078d1a78f76a.txt",
+      "sha256": "844bb42aa8634a493f9784476490e1d1fe8b89c00527c662e8b7078d1a78f76a",
+      "bytes": 10028
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/scope-view-independent-audit.json",
+      "archive_path": "docs/ai-sessions/objects/ac1b7053e6cc99500facbe736570964d9733cdd830cfe74c79508c298b4bd965.txt",
+      "sha256": "ac1b7053e6cc99500facbe736570964d9733cdd830cfe74c79508c298b4bd965",
+      "bytes": 6006
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-prose-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/2860c628ec53c42fc14b15f9d7d307f25a734cccd065e08bf5b597ba43c39202.txt",
+      "sha256": "2860c628ec53c42fc14b15f9d7d307f25a734cccd065e08bf5b597ba43c39202",
+      "bytes": 2318
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-prose-scope-v2.json",
+      "archive_path": "docs/ai-sessions/objects/f1a1330401efae54be9a0855e2ce46a0756170f6b14c4df4685a66454fb58868.txt",
+      "sha256": "f1a1330401efae54be9a0855e2ce46a0756170f6b14c4df4685a66454fb58868",
+      "bytes": 3195
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-prose-scope-v3.json",
+      "archive_path": "docs/ai-sessions/objects/a9b1d86abb09b84f85bee2e061688ad1663f8a0624e370502a10274eaf1ff31a.txt",
+      "sha256": "a9b1d86abb09b84f85bee2e061688ad1663f8a0624e370502a10274eaf1ff31a",
+      "bytes": 3306
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-prose-scope.json",
+      "archive_path": "docs/ai-sessions/objects/9582eb37e613da9fdfda24d835b119802e883d4038045476310c4793722db9be.txt",
+      "sha256": "9582eb37e613da9fdfda24d835b119802e883d4038045476310c4793722db9be",
+      "bytes": 3193
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-prose-v2-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/1b48719a6f5b4b93ee8e8a53f53243980f8da50bbb2a2a2c2102c04d5872c062.txt",
+      "sha256": "1b48719a6f5b4b93ee8e8a53f53243980f8da50bbb2a2a2c2102c04d5872c062",
+      "bytes": 2429
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-prose-v3-reference-audit.json",
+      "archive_path": "docs/ai-sessions/objects/c0cc8939907fb7944ce8e915d27a764edf21ca6b5c51b54fd07fe5cbe0e7eddc.txt",
+      "sha256": "c0cc8939907fb7944ce8e915d27a764edf21ca6b5c51b54fd07fe5cbe0e7eddc",
+      "bytes": 2489
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-terms-evidence.json",
+      "archive_path": "docs/ai-sessions/objects/29228b67ba659b1fc961c64647247f98b336f95a0d54a8a90f976a89f75514ed.txt",
+      "sha256": "29228b67ba659b1fc961c64647247f98b336f95a0d54a8a90f976a89f75514ed",
+      "bytes": 2838
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-v1-reference-note.md",
+      "archive_path": "docs/ai-sessions/objects/d90ed2d60c13a6a676c6fb0e752ed8bace070d162d227253262035f5b7362a3c.txt",
+      "sha256": "d90ed2d60c13a6a676c6fb0e752ed8bace070d162d227253262035f5b7362a3c",
+      "bytes": 2163
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/wiki-v2-reference-note.md",
+      "archive_path": "docs/ai-sessions/objects/158150d8f8be5883c80a0635fc858152b531cbfc8302a636b720c39d26998b5a.txt",
+      "sha256": "158150d8f8be5883c80a0635fc858152b531cbfc8302a636b720c39d26998b5a",
+      "bytes": 1379
+    },
+    {
+      "original_path": "README.md",
+      "archive_path": "docs/ai-sessions/objects/377d9321b4c065d9f78c22b8468180618fdef58d7e2506823c12a7d5318a678d.txt",
+      "sha256": "377d9321b4c065d9f78c22b8468180618fdef58d7e2506823c12a7d5318a678d",
+      "bytes": 17797
+    },
+    {
+      "original_path": "data/manifests/active-consolidated-index.json",
+      "archive_path": "docs/ai-sessions/objects/92a8e8b0180d41b602197105069e70a7bab9aa34564ec81f559cbbef8ce972d5.txt",
+      "sha256": "92a8e8b0180d41b602197105069e70a7bab9aa34564ec81f559cbbef8ce972d5",
+      "bytes": 476
+    },
+    {
+      "original_path": "data/manifests/active-corpus-context.json",
+      "archive_path": "docs/ai-sessions/objects/47cfcf068dec4d139f65e28a4838431fcb2e31e1ec1a21c36ec7f4fb42c44b03.txt",
+      "sha256": "47cfcf068dec4d139f65e28a4838431fcb2e31e1ec1a21c36ec7f4fb42c44b03",
+      "bytes": 345
+    },
+    {
+      "original_path": "data/manifests/selected-38-scope-context-20261030-01/contexts.json",
+      "archive_path": "docs/ai-sessions/objects/8f5edaeea051a5ae0550aaeba9d79a88077c54fc3a5bcc28cfc5f2810d274c29.txt",
+      "sha256": "8f5edaeea051a5ae0550aaeba9d79a88077c54fc3a5bcc28cfc5f2810d274c29",
+      "bytes": 718
+    },
+    {
+      "original_path": "data/manifests/global-selected-39v3-preaudit-20261030-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/701557599b731c6382d8e8b00705ecb76fb34860ca997f5b3943a00186861c68.txt",
+      "sha256": "701557599b731c6382d8e8b00705ecb76fb34860ca997f5b3943a00186861c68",
+      "bytes": 198565
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/activation-http-proof.json",
+      "archive_path": "docs/ai-sessions/objects/bf9af62fb960b921b44229e5af4f61a1840bbfcab7b67bf67fc4d7cae29df301.txt",
+      "sha256": "bf9af62fb960b921b44229e5af4f61a1840bbfcab7b67bf67fc4d7cae29df301",
+      "bytes": 2309
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/checkpoint-final.json",
+      "archive_path": "docs/ai-sessions/objects/5cebc1b7c030e67f75e9b00372a3c0c35321b7bbdef400a98ac06f57c3543e2f.txt",
+      "sha256": "5cebc1b7c030e67f75e9b00372a3c0c35321b7bbdef400a98ac06f57c3543e2f",
+      "bytes": 9452
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/complete-display-http-proof.json",
+      "archive_path": "docs/ai-sessions/objects/ba00a3a60b96894b2171cae68c64d67c62cd6a9ef1863dc056413eaf3028a334.txt",
+      "sha256": "ba00a3a60b96894b2171cae68c64d67c62cd6a9ef1863dc056413eaf3028a334",
+      "bytes": 1943
+    },
+    {
+      "original_path": "docs/research/selected-38-20261030-01/final-parent-coverage.json",
+      "archive_path": "docs/ai-sessions/objects/688c1b94b6bcf93fc6e6425c237e032feeb0d875a22ba5ecb97db761562dec50.txt",
+      "sha256": "688c1b94b6bcf93fc6e6425c237e032feeb0d875a22ba5ecb97db761562dec50",
+      "bytes": 84026
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_run_pipeline.py",
+      "archive_path": "docs/ai-sessions/objects/465a00ea69de5f552ce5dc0014ce92d8f8b07c775d28ae03e5e61a604739aaeb.txt",
+      "sha256": "465a00ea69de5f552ce5dc0014ce92d8f8b07c775d28ae03e5e61a604739aaeb",
+      "bytes": 7701
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_validate_wiki_v2_then_expand.py",
+      "archive_path": "docs/ai-sessions/objects/b581c186f748b106fce73cbd69d32d52f4bbbad1f20e474157a0b4ca4013933f.txt",
+      "sha256": "b581c186f748b106fce73cbd69d32d52f4bbbad1f20e474157a0b4ca4013933f",
+      "bytes": 3746
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_validate_wiki_v3_then_expand.py",
+      "archive_path": "docs/ai-sessions/objects/c40312a94a0ac25a6b00f4159ba55069d1f41262efbe95250527105af0df94fc.txt",
+      "sha256": "c40312a94a0ac25a6b00f4159ba55069d1f41262efbe95250527105af0df94fc",
+      "bytes": 3819
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_activate_scope.py",
+      "archive_path": "docs/ai-sessions/objects/26842ec70d091599eced940bc0637e9516584cc118e1f44fad45371d2930cb57.txt",
+      "sha256": "26842ec70d091599eced940bc0637e9516584cc118e1f44fad45371d2930cb57",
+      "bytes": 6067
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_activate_scope_v2.py",
+      "archive_path": "docs/ai-sessions/objects/4f6d182edb89993eb2c502da5d4b0df5d708b2b4f4b7b1c2e96576d216a268db.txt",
+      "sha256": "4f6d182edb89993eb2c502da5d4b0df5d708b2b4f4b7b1c2e96576d216a268db",
+      "bytes": 6067
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_activate_when_ready.py",
+      "archive_path": "docs/ai-sessions/objects/d65dc8275cacf7ec985c7cb03d4703a46e798ab243642d5a05f70d11edd3215e.txt",
+      "sha256": "d65dc8275cacf7ec985c7cb03d4703a46e798ab243642d5a05f70d11edd3215e",
+      "bytes": 2711
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_verify_complete_display.py",
+      "archive_path": "docs/ai-sessions/objects/c058955c3707736c1c4f31e2ad2cd8fe36e4445b816f4eca16d09c252212c738.txt",
+      "sha256": "c058955c3707736c1c4f31e2ad2cd8fe36e4445b816f4eca16d09c252212c738",
+      "bytes": 4202
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_reload_dashboard.py",
+      "archive_path": "docs/ai-sessions/objects/54ba74a701d95204c3c44c6ce373b88d650c798419198e473d1b15f93193dc03.txt",
+      "sha256": "54ba74a701d95204c3c44c6ce373b88d650c798419198e473d1b15f93193dc03",
+      "bytes": 2982
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_checkpoint_final.py",
+      "archive_path": "docs/ai-sessions/objects/8a8905951922968d1dd8f45e144e568132aeaad2ddf097ca56c86255c7632277.txt",
+      "sha256": "8a8905951922968d1dd8f45e144e568132aeaad2ddf097ca56c86255c7632277",
+      "bytes": 3399
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_compress_large_inactive_shards.py",
+      "archive_path": "docs/ai-sessions/objects/21f6afd343b0d9c5f7ceb52b9aa55aa960381c0161b60b3baa29c5e9b1c23a45.txt",
+      "sha256": "21f6afd343b0d9c5f7ceb52b9aa55aa960381c0161b60b3baa29c5e9b1c23a45",
+      "bytes": 4847
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_compress_large_inactive_shards02.py",
+      "archive_path": "docs/ai-sessions/objects/6a6cee018670679c46135b659594d7561c6317424fb2a9bd4ea66e413479f4a8.txt",
+      "sha256": "6a6cee018670679c46135b659594d7561c6317424fb2a9bd4ea66e413479f4a8",
+      "bytes": 5111
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_cache_wiki_terms.py",
+      "archive_path": "docs/ai-sessions/objects/736f721939d3f1321b525036ebbcd90dfa34b1484ec65c966d4c77667574943d.txt",
+      "sha256": "736f721939d3f1321b525036ebbcd90dfa34b1484ec65c966d4c77667574943d",
+      "bytes": 2509
+    },
+    {
+      "original_path": "data/interim/selected-38-20261030-01/_precommit_checks.py",
+      "archive_path": "docs/ai-sessions/objects/239f25886b168f2f13a3980b0fee695182372e4d3efe4503c7b54995a516ab6c.txt",
+      "sha256": "239f25886b168f2f13a3980b0fee695182372e4d3efe4503c7b54995a516ab6c",
+      "bytes": 2437
+    },
+    {
+      "original_path": "data/interim/selected-39v3-20261030-01/_run_pipeline.py",
+      "archive_path": "docs/ai-sessions/objects/f733e497ace07a427207b4bd8fb7091da7ad8574c4a1e43595975d58294af89d.txt",
+      "sha256": "f733e497ace07a427207b4bd8fb7091da7ad8574c4a1e43595975d58294af89d",
+      "bytes": 7403
+    }
+  ]
+}

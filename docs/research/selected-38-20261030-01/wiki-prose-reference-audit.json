@@ -1,0 +1,41 @@
+{
+  "actual_index_ids_equal_corpus": true,
+  "all_actual_index_ids_fields_lengths_and_parsed_spans_checked": true,
+  "all_original_parents_and_derived_contracts_checked": 8403,
+  "all_projected_packs_replayed": 27251,
+  "all_purpose_decisions_and_source_namespace_separation_checked": true,
+  "at": "2026-10-30T13:37:59+00:00",
+  "by_language": {
+    "en": 10003,
+    "zh": 1789
+  },
+  "corpus_sha256": "0188ed9e1ae45043f9904caba6ba6188dbc18e769e55b25432564e315afa5a2c",
+  "formal_R1": 0,
+  "full_exact_family_group_closure_independently_reconstructed": true,
+  "index_eligible_chunks": 11792,
+  "manifest_sha256": "b47f0e97867e9379bd35b5b38bf5772b6465c65d07de0d03e3ddc61164e87a81",
+  "raw_archive_bytes": 51399999254,
+  "raw_archive_files_fully_hashed": 22,
+  "run_id": "global-wiki-selected-prose-20261030-index",
+  "schema_version": "wiki-prose-source-index-reference-audit-v1",
+  "scope": "Every original/derived parent, complete frozen projection protocol, separate text-key graph, purpose decision and accepted field/span/index member checked. Complete referenced compressed source files hashed; individual XML pages were not independently re-extracted from those archives. Scope and quality classifiers replay the same frozen rules, not independent factual/legal calibration or semantic recall; query smoke is not R2. Not globally merged or formal R1.",
+  "script_sha256": "1c0b7d8e073b6f345cab7bd69a3a5224e89086aebd3a73d5107746ac1eccf187",
+  "smoke_query_ids": {
+    "wheat irrigation soil": [
+      "751cfb5c79af63fba63e0dd949197141f26fd6ab33669c0865e901abd3345a47",
+      "1da9c9e4e69e8c3ab32e689527bb0132ff902e319d118e2b7ffdab319d4f592d",
+      "bff3f52bdcc0064dd5325eb0e33246abfb6c8fceb9754d26409e91736bf94b60",
+      "df6c327def8c83cb497a9f74c9d8293e26b37c669c0c9957e7d8696ad2372a04",
+      "2ad7253664f0a9dc6bd060c8a6f0affaf2ae77eafda3e7582b42d6ea718922f2"
+    ],
+    "小麦 土壤": [
+      "ea6ac0b024a6583f7ec9c66f11b34a99cee0c1db65b9db019d67bb1502efb937",
+      "787b9cef460b6ce305048bd8eee530742e56c65e45b9c4c0745e3efd164fa2dd",
+      "72b1d7d4bab497632af9955cfa54c826da535e21f3de87751fa93f9bffa25100",
+      "4574b30ed36c0df2a5ff96532a34db6a0eb1d4c85e3ab6df65805f3a444c8321",
+      "f4e9fb0dade9f38beab61d1d718b706c3d51f28cf44c8b31b4c59d223a78d4b7"
+    ]
+  },
+  "status": "passed",
+  "train": 0
+}

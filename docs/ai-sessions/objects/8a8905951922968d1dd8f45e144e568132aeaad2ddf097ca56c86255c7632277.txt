@@ -1,0 +1,31 @@
+"""Freeze the actual pointers, completed evidence and live process identities."""
+from pathlib import Path
+import hashlib,json,shutil,subprocess
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();out=r/'docs/research/selected-38-20261030-01/checkpoint-final.json';assert not out.exists()
+pointer=json.loads((r/'data/manifests/active-consolidated-index.json').read_text());mp=r/pointer['consumption_path'];m=json.loads(mp.read_text());assert file_hash(mp)==pointer['consumption_sha256']
+assert m['output_id']=='global-selected-38-scope-20261030-index'and m['index_eligible_chunks']==970162
+proofs=['activation-http-proof.json','complete-display-http-proof.json','scope-view-independent-audit.json','wiki-prose-v3-reference-audit.json']
+for name in proofs:assert json.loads((out.parent/name).read_text())['status']=='passed'
+names=['data/interim/selected-38-20261030-01/_status.json','data/interim/selected-39v3-20261030-01/_status.json',
+       'data/interim/global-ilri-detail-continuation-20261030-02/_status.json','data/interim/global-pmc-continuation-supervisor-20261030-02/_status.json',
+       'data/interim/pmc25-26-scope-consumption-20261030-01/_status.json']
+states={}
+for name in names:
+    b=(r/name).read_bytes();states[name]=dict(sha256=hashlib.sha256(b).hexdigest(),snapshot=json.loads(b))
+pids={37045,26225,26224,26543,38316}
+for value in states.values():
+    for key in ('pid','child_pid'):
+        if value['snapshot'].get(key):pids.add(value['snapshot'][key])
+processes={str(pid):subprocess.run(['ps','-p',str(pid),'-o','stat=,etime=,command='],capture_output=True,text=True).stdout.strip()for pid in sorted(pids)}
+test=r/'data/interim/selected-38-20261030-01/_tests-v3.log';log=test.read_text();assert 'Ran 687 tests'in log and log.rstrip().endswith('OK')and 'skipped='not in log
+wiki=r/'data/manifests/global-wiki-selected-prose-v3-20261030-index/consumption.json';wm=json.loads(wiki.read_text())
+atomic_json(out,dict(at=now(),baseline_git_head=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True,check=True).stdout.strip(),
+    active_pointer=pointer,active_corpus_sha256=m['corpus_sha256'],selection_sha256=m['selection_sha256'],engineering_chunks=m['index_eligible_chunks'],parent_contexts=m['parent_contexts'],
+    net_engineering_additions=43861,removed_nested_media_chunks=m['additional_quarantine_from_structural_scope'],source_statuses=states,actual_process_commands=processes,
+    pending_wiki_leaf=dict(run_id=wm['output_id'],manifest_sha256=file_hash(wiki),actual_leaf_chunks=wm['index_eligible_chunks'],actual_parent_records=wm['indexed_parent_records'],global_merge_in_progress=True,counted_in_active=False),
+    free_bytes=shutil.disk_usage(r).free,acquisition_reserve_bytes=100*1024**3,tests=dict(passed=687,log_path=str(test.relative_to(r)),log_sha256=file_hash(test),skip_count=0),
+    qualified_R1='not_demonstrated',independent_R2='not_measured',formal_R3=0,formal_R4='not_demonstrated',goal_status='active',
+    scope='Actual 38-leaf CAS/HTTP/display checks passed. Wiki leaf independently source/namespace/span/graph/index verified; entire 39-leaf rebuild active, leaf count not added. OS commands inspected at timestamp; empty command means exited, never infer source restart solely from status age. No teacher/GPU/paid/public upload.'))
+print(out)

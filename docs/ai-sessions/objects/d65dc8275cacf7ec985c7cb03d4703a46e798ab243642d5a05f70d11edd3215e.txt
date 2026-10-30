@@ -1,0 +1,36 @@
+"""Observe the real full audit controller, then CAS and verify complete display."""
+from pathlib import Path
+import json,os,subprocess,sys,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/selected-38-20261030-01'
+helpers=[w/'_activate_scope.py',w/'_verify_complete_display.py',Path(__file__).resolve()]
+bindings={p:file_hash(p)for p in helpers}
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('activation helper changed')
+def state(phase,**extra):atomic_json(w/'_activation-status.json',dict(at=now(),pid=os.getpid(),status=phase,**extra))
+with lease(w/'_activation-observer.lock'):
+    marker=w/'_activation-observer-started.json';assert not marker.exists()
+    atomic_json(marker,dict(at=now(),pid=os.getpid(),controller_pid=28070,bindings={str(p.relative_to(r)):sha for p,sha in bindings.items()}))
+    try:
+        deadline=time.monotonic()+3600
+        while True:
+            checked();p=subprocess.run(['ps','-p','28070','-o','command='],capture_output=True,text=True)
+            if p.returncode==1:break
+            if p.returncode or 'data/interim/selected-38-20261030-01/_run_pipeline.py'not in p.stdout:raise RuntimeError('controller PID identity changed')
+            state('waiting_for_actual_complete_38_controller',controller_pid=28070)
+            if time.monotonic()>deadline:raise TimeoutError('controller still alive at observer deadline; no restart')
+            time.sleep(10)
+        status=json.loads((w/'_status.json').read_text());assert status['status']=='independently_audited_ready_for_activation'
+        coverage=json.loads((r/'docs/research/selected-38-20261030-01/final-parent-coverage.json').read_text())
+        assert coverage['status']=='complete'and coverage['all_selected_chunks_and_parent_spans_reverified']is True
+        for helper in helpers[:2]:
+            checked()
+            with(w/('_'+helper.stem.removeprefix('_')+'-execution.log')).open('xb')as log:
+                child=subprocess.Popen([sys.executable,'-u',str(helper.relative_to(r))],cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=log,stderr=subprocess.STDOUT)
+                state('executing_'+helper.stem,child_pid=child.pid);code=child.wait()
+            if code:raise RuntimeError(helper.name+' exited '+str(code))
+        checked();state('activated_and_all_real_display_checks_passed',active_run='global-selected-38-scope-20261030-index',engineering_chunks=970162,formal_R1=0)
+    except Exception as e:state('activation_observer_stopped',error_type=type(e).__name__,error=str(e));raise

@@ -777,11 +777,11 @@ async function openWikiRecord(id, run) {
   $('wikiTitle').textContent = '正在读取维基条目…'; body.replaceChildren(); dialog.showModal();
   const tabs = make('div', 'dialog-tools'), info = make('div'), view = make('section'), pager = make('div', 'pagination');
   body.append(tabs, info, view, pager);
-  let currentView = 'parsed';
+  let currentView = 'parsed', readingPageSize = 25;
   async function load(mode, offset = 0) {
     const token = ++state.wikiDetailToken; currentView = mode; view.textContent = '正在读取全部内容中的这一页…';
     try {
-      const data = await api('/api/wiki-record', {id, run, view: mode, offset, limit: 12000});
+      const data = await api('/api/wiki-record', {id, run, view: mode, offset, limit: mode === 'sentences' ? readingPageSize : 12000});
       if (token !== state.wikiDetailToken || !dialog.open) return;
       $('wikiTitle').textContent = data.title;
       info.replaceChildren(make('p', 'chart-note', `${data.scope} · ${num(data.templates)} 个未展开模板 · ${num(data.tables)} 张表格 · ${num(data.references)} 条引用。`));
@@ -807,7 +807,7 @@ async function openWikiRecord(id, run) {
         }
       } else view.append(make('pre', 'wiki-fulltext', typeof data.content === 'string' ? data.content : JSON.stringify(data.content, null, 2)));
       pager.replaceChildren();
-      const step = data.coordinate_system === 'unicode_characters' ? 12000 : 10;
+      const step = mode === 'sentences' ? readingPageSize : data.coordinate_system === 'unicode_characters' ? 12000 : 10;
       const previous = button('← 上一页内容', () => load(mode, Math.max(0, offset - step)));
       const next = button('下一页内容 →', () => load(mode, data.next_offset));
       previous.disabled = offset === 0; next.disabled = data.next_offset == null;
@@ -815,6 +815,11 @@ async function openWikiRecord(id, run) {
     } catch (error) {if (token === state.wikiDetailToken) view.replaceChildren(make('p', 'page-error', error.message));}
   }
   for (const [mode, label] of [['parsed', '解析正文'], ['sentences', '逐句 / 段核对'], ['source', '源码对照'], ['tables', '结构化表格'], ['templates', '模板参数'], ['references', '引用']]) tabs.append(button(label, () => load(mode)));
+  const readingSize = make('select'); readingSize.setAttribute('aria-label', '逐句每页条数');
+  for (const value of [10, 25, 50]) {const option = make('option', '', `逐句每页 ${value} 项`); option.value = String(value); readingSize.append(option);}
+  readingSize.value = String(readingPageSize);
+  readingSize.addEventListener('change', () => {readingPageSize = Number(readingSize.value); if (currentView === 'sentences') load('sentences');});
+  tabs.append(readingSize);
   tabs.append(button('保存本篇完整 JSON', async () => {
     try {const data = await api('/api/wiki-record', {id, run, view: 'json'}); saveFile(JSON.stringify(data.record, null, 2), id + '.json', 'application/json');}
     catch (error) {toast(error.message);}
@@ -857,6 +862,7 @@ async function renderWiki(host, preview = false) {
 
 function corpusLabel(row) {
   if (row.origin_record_type === 'qa') return '问答片段 · 事实质量未校准';
+  if (row.evidence_level === 'encyclopedia_prose_uncalibrated') return '百科正文 · 事实质量未校准';
   return row.evidence_level === 'research_fulltext_uncalibrated' ? '研究全文 · 事实质量未校准' : '研究摘要 / 来源片段 · 事实质量未校准';
 }
 

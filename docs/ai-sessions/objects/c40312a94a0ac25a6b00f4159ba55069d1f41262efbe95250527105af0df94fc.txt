@@ -1,0 +1,44 @@
+"""Observe the actual Wiki producer, audit it, then build the complete union."""
+from pathlib import Path
+import json,os,subprocess,sys,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/selected-38-20261030-01';run='global-wiki-selected-prose-v3-20261030-index'
+cfg=r/'configs/acquisition/global-expansion-20261024/wiki-selected-prose-v3-20261030.json'
+audit=r/'docs/research/selected-38-20261030-01/wiki-prose-v3-reference-audit.json'
+next_helper=r/'data/interim/selected-39v3-20261030-01/_run_pipeline.py'
+bound=[Path(__file__),cfg,next_helper,r/'scripts/audit_wiki_prose.py',r/'src/raed_agritrust/auto_release/wiki_prose.py',r/'src/raed_agritrust/data_pipeline/wiki_prose_scope.py',r/'src/raed_agritrust/data_pipeline/wiki_prose_chunks.py']
+bindings={p:file_hash(p)for p in bound}
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('Wiki continuation dependency changed: '+str(p.relative_to(r)))
+def status(phase,**extra):atomic_json(w/'_wiki-v3-validation-status.json',dict(at=now(),pid=os.getpid(),status=phase,formal_R1=0,**extra))
+def alive(pid):
+    result=subprocess.run(['ps','-p',str(pid),'-o','command='],capture_output=True,text=True)
+    if result.returncode==1:return False
+    if result.returncode or 'scripts/release_wiki_prose.py'not in result.stdout or run not in result.stdout:raise RuntimeError('producer PID identity changed')
+    return True
+with lease(w/'_wiki-v3-validation.lock'):
+    started=w/'_wiki-v3-validation-started.json'
+    if started.exists():raise FileExistsError('inspect actual producer/auditor/controller; do not duplicate')
+    atomic_json(started,dict(at=now(),pid=os.getpid(),producer_pid=36848,bindings={str(p.relative_to(r)):sha for p,sha in bindings.items()}))
+    try:
+        deadline=time.monotonic()+2*3600;mp=r/'data/manifests'/run/'consumption.json'
+        while alive(36848):
+            checked();status('waiting_on_actual_producer',producer_pid=36848)
+            if time.monotonic()>deadline:raise TimeoutError('producer remains alive at bounded observer deadline; no restart')
+            time.sleep(12)
+        checked()
+        if not mp.exists():raise RuntimeError('producer exited without a completed immutable manifest')
+        with(w/'_wiki-v3-independent.log').open('xb')as log:
+            child=subprocess.Popen([sys.executable,'-u','scripts/audit_wiki_prose.py','--root','.', '--config',str(cfg.relative_to(r)), '--run-id',run,'--output',str(audit.relative_to(r))],cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=log,stderr=subprocess.STDOUT)
+            status('independent_wiki_source_span_purpose_graph_and_index_audit',child_pid=child.pid);code=child.wait()
+        checked()
+        if code:raise RuntimeError('Wiki independent audit exited '+str(code))
+        proof=json.loads(audit.read_text());assert proof['status']=='passed'and proof['manifest_sha256']==file_hash(mp)
+        assert proof['all_accepted_ascii_opening_quotation_signals_absent']is True and proof['all_accepted_residual_wiki_markup_signals_absent']is True
+        with(r/'data/interim/selected-39v3-20261030-01/_pipeline.log').open('xb')as log:
+            child=subprocess.Popen([sys.executable,'-u',str(next_helper.relative_to(r))],cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+        status('wiki_v2_independently_verified_complete_union_started',wiki_chunks=proof['index_eligible_chunks'],audit_sha256=file_hash(audit),union_controller_pid=child.pid,active_pointer_changed=False)
+    except Exception as e:status('observer_stopped',error_type=type(e).__name__,error=str(e));raise

@@ -1,0 +1,599 @@
+{
+  "at": "2026-10-30T13:24:03+00:00",
+  "base_run": "global-wiki-selected-prose-20261030-index-parents",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 10,
+      "rows_without_family": 0,
+      "sha256": "f1ca75705b418286d09f346e2ae4bd078d451f36d205efbe4c63c198ac787c06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 39403,
+      "rows_without_family": 0,
+      "sha256": "2afaacaff303f9ab49ee6d754b1dab95c7c950cbff6c3f045e79eabca8dcae39"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "rows": 111,
+      "rows_without_family": 0,
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "rows": 15046,
+      "rows_without_family": 0,
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 10598,
+      "rows_without_family": 0,
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 357,
+      "rows_without_family": 0,
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 1836,
+      "rows_without_family": 0,
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 17556,
+      "rows_without_family": 0,
+      "sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-full-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 279025,
+      "rows_without_family": 0,
+      "sha256": "bc2e5d7e4caf09d213adeac712b5bf9d7184f1ae699143e227c467ab36515b5f"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-legacy-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 226012,
+      "rows_without_family": 0,
+      "sha256": "1b8fe48913636b36356db11fe4add2515eda670c472ba4c484929f908e2c4801"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16052,
+      "rows_without_family": 0,
+      "sha256": "279f9d0654e658788ba29bd6af7eea1ff8e40ab6562cbcd38a4f1b50f1c3d2ad"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14045,
+      "rows_without_family": 0,
+      "sha256": "a3ce3adbab94c6b3b11be38f0e47b9011bd2be20c3e08a16ca84d463bf598720"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-access-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 13254,
+      "rows_without_family": 0,
+      "sha256": "f3119aa943079f3089a3e533315b08f4499accd8035f01b8a779c5d939884a42"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-12-body-v2-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14929,
+      "rows_without_family": 0,
+      "sha256": "a8902b13a564ce53d61b16b77bf6c32cd3ca8fdbac02145d634b011cf975db77"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 13235,
+      "rows_without_family": 0,
+      "sha256": "004a43b8db4cef2ae01a4f1c543838fa1ec4126fc38416df27ccc7faeac72878"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14162,
+      "rows_without_family": 0,
+      "sha256": "5b3415934e79d29ed65a0649c1a5aaa05d3ae55e95d74c21150c7c83145d720f"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-04-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15026,
+      "rows_without_family": 0,
+      "sha256": "f98e7ec0dcebb7a59fab30d48c9393176a01910d447c9ea5a9321c7273491a07"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-south-priority-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16120,
+      "rows_without_family": 0,
+      "sha256": "84fd041e4eab936e206bffe4a5c03a5439316a2004792680bb107d5ca694217e"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-05-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15352,
+      "rows_without_family": 0,
+      "sha256": "6be573f670a156b0900903274931511a5e704d700a4354c9e38ffb6389d68351"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-06-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15592,
+      "rows_without_family": 0,
+      "sha256": "8379ffe4d642d4e21565f6e25469f32095c00886f08e6b0755ab725ad1f0e232"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-07-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15851,
+      "rows_without_family": 0,
+      "sha256": "d3b282d6f2ecc1c5ecb60795cfdc74a653956cf92ac533230f75aaf3ad15f17c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-08-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 3647,
+      "rows_without_family": 0,
+      "sha256": "68425b13899469eccd11b375ee3ae8b40c89dbf1b5df4374519d64068fd7205c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-09-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 17814,
+      "rows_without_family": 0,
+      "sha256": "9da26e120fbb2a1e219ab576518c7a6f9d019d3a977d44b0fa0ceef9296b5427"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 11198,
+      "rows_without_family": 0,
+      "sha256": "ab480cf727b2ae076f60ccdb59705ab44ba81a5f85d725f677fb5ecedc547c39"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15520,
+      "rows_without_family": 0,
+      "sha256": "811d46513ae426f45b6c5d09817df798df90c408963cbb10edda1ea700b31bfe"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-12-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16673,
+      "rows_without_family": 0,
+      "sha256": "9a6b069dd51f5d4125a5b8cbff1aef58a511ecd1a46ed8e049aa7de432a9f5ee"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-13-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16556,
+      "rows_without_family": 0,
+      "sha256": "5a6e2e775fbacfa3d652d57cbf5547ae35102715633a1be5ce0cbab357383bdc"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-14-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 9259,
+      "rows_without_family": 0,
+      "sha256": "0317bbe590d45065b8bb313da649758b9f2576f392e223ceaece83ecd3091f69"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-15-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 18408,
+      "rows_without_family": 0,
+      "sha256": "617875e1e7a7c66d21e61fb7d7a1e6f3e321e8013aa6b13dfb46e06337305390"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-16-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14360,
+      "rows_without_family": 0,
+      "sha256": "ba6c559be2534872ce722192797d56550edbe9a1ac30ad9d35e87517a7c6e6e8"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-17-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16718,
+      "rows_without_family": 0,
+      "sha256": "a656d27e515bccf02fa90943b177ccc2628551fdf91d59d7bb0a946910e0ebd1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-18-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16574,
+      "rows_without_family": 0,
+      "sha256": "a076f739f11288a1a27bfc7dbedfb8ff239e380539096939a268029c3bc76fec"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-19-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16840,
+      "rows_without_family": 0,
+      "sha256": "7f4db19837dc39a5b6bb3a7dcbcbda163b8640f5c6f06651582250f51f3dd41a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation20-licensed-20261030-index/knowledge_corpus.jsonl",
+      "rows": 18525,
+      "rows_without_family": 0,
+      "sha256": "586216e7fb7c66b4133bd49e52e18d16675352610eae71a12642a152c2aaa911"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation21-licensed-20261030-index/knowledge_corpus.jsonl",
+      "rows": 17736,
+      "rows_without_family": 0,
+      "sha256": "5b8d79659cb855c86cd17a72bfb6f0458a7f11936c7808afe6b8bd4a17757cd0"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation22-licensed-recovery-20261030-index/knowledge_corpus.jsonl",
+      "rows": 15667,
+      "rows_without_family": 0,
+      "sha256": "54ef6e043db5083a8057c3c721cb1791e485833c7e77be9728be498303cc5d8c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation23-licensed-20261030-index/knowledge_corpus.jsonl",
+      "rows": 16710,
+      "rows_without_family": 0,
+      "sha256": "0bcd099541f208fe6cbbe0eb746126dd833a5e5fc23ffe0c95fc50c8118abac9"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation24-scope-20261030-index/knowledge_corpus.jsonl",
+      "rows": 15256,
+      "rows_without_family": 0,
+      "sha256": "a5f2bf5516c08eb023f0a282953ce4fd1856e40fe29352ee27c1e44a05d6025e"
+    }
+  ],
+  "by_language": {
+    "en": 10003,
+    "zh": 1789
+  },
+  "candidate_scope_evidence": {
+    "path": "data/interim/global-wiki-selected-prose-20261030-index/_candidate-packs.jsonl",
+    "sha256": "e60aefc0632c024963de3b056990bb39ef445e5d46ec7e6d945ef431194e86ef"
+  },
+  "config_sha256": "5b9a31ed02b7f0fb92730f42961817371581a551eaef5b619d59026b30932b5d",
+  "corpus_sha256": "0188ed9e1ae45043f9904caba6ba6188dbc18e769e55b25432564e315afa5a2c",
+  "counts": {
+    "denied_projected_packs": 15459,
+    "derived_parent_records": 5943,
+    "parsed_parents_checked": 8403,
+    "projected_packs": 27251
+  },
+  "dependencies": [
+    {
+      "path": "configs/acquisition/global-expansion-20261024/wiki-selected-prose-20261030.json",
+      "sha256": "5b9a31ed02b7f0fb92730f42961817371581a551eaef5b619d59026b30932b5d"
+    },
+    {
+      "path": "src/raed_agritrust/auto_release/wiki_prose.py",
+      "sha256": "10dc551587a65cae623fef9a65d191a092942f1e1115fcedb06a27cd141486f5"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/wiki_prose_chunks.py",
+      "sha256": "393effdbc85496b84dfec62379a7f185c5c422bbf6e7009c3050c277c544e269"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/wiki_prose_scope.py",
+      "sha256": "e29d86d7d4998264e76333ff8c0c3ebc54bcb2c86cd9331c8bea628cd805dea4"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/quality.py",
+      "sha256": "06dae54b38999812dfa0890868d208d59213189c1edf71e982b6d34748b3b6e8"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/contract.py",
+      "sha256": "f34248f547ff9831583705197708c9b04487e4637733120388fe4bd7bd17bcca"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/pipeline.py",
+      "sha256": "66971c91665a7b508f7847672cda09d7a612f7084440aa27ed08bad39bbdafca"
+    },
+    {
+      "path": "src/raed_agritrust/auto_release/canonical_audit.py",
+      "sha256": "917b78604d68709f74e6425d8e601c521a13bd37ae36ddafa84db74a97381569"
+    },
+    {
+      "path": "src/raed_agritrust/auto_release/ledger_v2.py",
+      "sha256": "c1e2fd3973e890fcd679270ed81e2ab9106ece2e2eb531717375325e1df98ba7"
+    },
+    {
+      "path": "src/raed_agritrust/auto_release/protocol.py",
+      "sha256": "2cf7ba2a616a2c54b4d777679599a4c42f7f05bbb4d4af5cacc00dff6d1f8830"
+    },
+    {
+      "path": "src/raed_agritrust/auto_release/index_v2.py",
+      "sha256": "4856bd25695ad651b2fa47c0cbd08670ce726046e40aeed5bc7985b859c43b27"
+    },
+    {
+      "path": "src/raed_agritrust/auto_release/agris_metadata.py",
+      "sha256": "c8db14fe377b58146e30e67962b2dae6f290ecac87df6dae75490a7d352cb64e"
+    },
+    {
+      "path": "docs/research/selected-38-20261030-01/wiki-terms-evidence.json",
+      "sha256": "29228b67ba659b1fc961c64647247f98b336f95a0d54a8a90f976a89f75514ed"
+    },
+    {
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_foundation.html",
+      "sha256": "502124cae8517c558685fa5e43778f4a0b525d5db502c471df657afe06b322f9"
+    },
+    {
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_copyrights.html",
+      "sha256": "1cf02e2410b32419e248cd1d53af80945108e2c73fd25a4f91d78f217f0f7a6e"
+    },
+    {
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_deed.html",
+      "sha256": "b462fb0a649a8ec875bba7590abad7dc1e72c0456ddec070cf3a28183689dceb"
+    },
+    {
+      "path": "data/interim/selected-38-20261030-01/_wiki-rights/_legalcode.html",
+      "sha256": "47c0a954c88d793bdefe92fb007ae3c038fb3807f1a27083433d01aa7542c0d8"
+    },
+    {
+      "path": "data/manifests/global-wiki-parsed-20261028-v2/consumption.json",
+      "sha256": "626f233f4bcfa60453d83e597f376d6dd8633cc1e7e02c6e8e2068adac0e3666"
+    },
+    {
+      "path": "data/quarantine/wiki-parsed/global-wiki-parsed-20261028-v2/records.sqlite",
+      "sha256": "ccc2460a8b3d8168fbf7196ab0558166b4850923eaee1c63f8f180e71cc56455"
+    },
+    {
+      "path": "docs/research/selected-38-20261030-01/wiki-prose-scope.json",
+      "sha256": "9582eb37e613da9fdfda24d835b119802e883d4038045476310c4793722db9be"
+    },
+    {
+      "path": "docs/adr/0016-wiki-selected-prose-scope.md",
+      "sha256": "eba5b8a10e146b813b5245bd4281cc0e7fe9aea6a6f48a7c8d326764d8bc1899"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-wiki-zh-20261024-v2-full/state.sqlite",
+      "sha256": "7c12c661dcd5957177dd4beabf0bf8ff6a60843eea2b1f8c042366c962c340e0"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-wiki-en-20261024-v2-full/state.sqlite",
+      "sha256": "3e4c4400b50aa8b26cfe3b72628d9bb6d846b7b646679663c3932fa82c146ae0"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-boundary-20261028-index/knowledge_corpus.jsonl",
+      "sha256": "f1ca75705b418286d09f346e2ae4bd078d451f36d205efbe4c63c198ac787c06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-boundary-20261028-index/knowledge_corpus.jsonl",
+      "sha256": "2afaacaff303f9ab49ee6d754b1dab95c7c950cbff6c3f045e79eabca8dcae39"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-full-boundary-20261028-index/knowledge_corpus.jsonl",
+      "sha256": "bc2e5d7e4caf09d213adeac712b5bf9d7184f1ae699143e227c467ab36515b5f"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-legacy-boundary-20261028-index/knowledge_corpus.jsonl",
+      "sha256": "1b8fe48913636b36356db11fe4add2515eda670c472ba4c484929f908e2c4801"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "279f9d0654e658788ba29bd6af7eea1ff8e40ab6562cbcd38a4f1b50f1c3d2ad"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "a3ce3adbab94c6b3b11be38f0e47b9011bd2be20c3e08a16ca84d463bf598720"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-access-boundary-20261028-index/knowledge_corpus.jsonl",
+      "sha256": "f3119aa943079f3089a3e533315b08f4499accd8035f01b8a779c5d939884a42"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-12-body-v2-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "a8902b13a564ce53d61b16b77bf6c32cd3ca8fdbac02145d634b011cf975db77"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "004a43b8db4cef2ae01a4f1c543838fa1ec4126fc38416df27ccc7faeac72878"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "5b3415934e79d29ed65a0649c1a5aaa05d3ae55e95d74c21150c7c83145d720f"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-04-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "f98e7ec0dcebb7a59fab30d48c9393176a01910d447c9ea5a9321c7273491a07"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-south-priority-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "84fd041e4eab936e206bffe4a5c03a5439316a2004792680bb107d5ca694217e"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-05-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "6be573f670a156b0900903274931511a5e704d700a4354c9e38ffb6389d68351"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-06-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "8379ffe4d642d4e21565f6e25469f32095c00886f08e6b0755ab725ad1f0e232"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-07-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "d3b282d6f2ecc1c5ecb60795cfdc74a653956cf92ac533230f75aaf3ad15f17c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-08-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "68425b13899469eccd11b375ee3ae8b40c89dbf1b5df4374519d64068fd7205c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-09-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "9da26e120fbb2a1e219ab576518c7a6f9d019d3a977d44b0fa0ceef9296b5427"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "ab480cf727b2ae076f60ccdb59705ab44ba81a5f85d725f677fb5ecedc547c39"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "811d46513ae426f45b6c5d09817df798df90c408963cbb10edda1ea700b31bfe"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-12-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "9a6b069dd51f5d4125a5b8cbff1aef58a511ecd1a46ed8e049aa7de432a9f5ee"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-13-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "5a6e2e775fbacfa3d652d57cbf5547ae35102715633a1be5ce0cbab357383bdc"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-14-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "0317bbe590d45065b8bb313da649758b9f2576f392e223ceaece83ecd3091f69"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-15-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "617875e1e7a7c66d21e61fb7d7a1e6f3e321e8013aa6b13dfb46e06337305390"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-16-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "ba6c559be2534872ce722192797d56550edbe9a1ac30ad9d35e87517a7c6e6e8"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-17-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "a656d27e515bccf02fa90943b177ccc2628551fdf91d59d7bb0a946910e0ebd1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-18-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "a076f739f11288a1a27bfc7dbedfb8ff239e380539096939a268029c3bc76fec"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-19-licensed-v2-index/knowledge_corpus.jsonl",
+      "sha256": "7f4db19837dc39a5b6bb3a7dcbcbda163b8640f5c6f06651582250f51f3dd41a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation20-licensed-20261030-index/knowledge_corpus.jsonl",
+      "sha256": "586216e7fb7c66b4133bd49e52e18d16675352610eae71a12642a152c2aaa911"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation21-licensed-20261030-index/knowledge_corpus.jsonl",
+      "sha256": "5b8d79659cb855c86cd17a72bfb6f0458a7f11936c7808afe6b8bd4a17757cd0"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation22-licensed-recovery-20261030-index/knowledge_corpus.jsonl",
+      "sha256": "54ef6e043db5083a8057c3c721cb1791e485833c7e77be9728be498303cc5d8c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation23-licensed-20261030-index/knowledge_corpus.jsonl",
+      "sha256": "0bcd099541f208fe6cbbe0eb746126dd833a5e5fc23ffe0c95fc50c8118abac9"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation24-scope-20261030-index/knowledge_corpus.jsonl",
+      "sha256": "a5f2bf5516c08eb023f0a282953ce4fd1856e40fe29352ee27c1e44a05d6025e"
+    },
+    {
+      "path": "data/manifests/global-wiki-en-20261024-v2-full/sources.normalization.json",
+      "sha256": "2f82ca0fb38c5b1b0275a9b3114e8369f70622ac7ca10dda8e46495603643702"
+    },
+    {
+      "path": "data/interim/global-wiki-selected-prose-20261030-index/_research-wikimedia-prose-enwiki-5b9a31ed02b7.json",
+      "sha256": "7de170bed07703bc47f34377896e55aa607dc996da2848860f1f8f36dda4f46e"
+    },
+    {
+      "path": "data/interim/global-wiki-selected-prose-20261030-index/_rights-wikimedia-prose-enwiki-5b9a31ed02b7.json",
+      "sha256": "d68f70537143b1c4b048949ea2528992b38aaba82face77f0e6d82019fccc189"
+    },
+    {
+      "path": "data/manifests/global-wiki-zh-20261024-v2-full/sources.normalization.json",
+      "sha256": "36eb23f8dcf7f63817a62b5edd109912fba145831b18fb647ae7f18a21a461c1"
+    },
+    {
+      "path": "data/interim/global-wiki-selected-prose-20261030-index/_research-wikimedia-prose-zhwiki-5b9a31ed02b7.json",
+      "sha256": "5400f273c6d70a980153710f1797a9a2fae1414a1801ee77822a9bcba2cf6340"
+    },
+    {
+      "path": "data/interim/global-wiki-selected-prose-20261030-index/_rights-wikimedia-prose-zhwiki-5b9a31ed02b7.json",
+      "sha256": "d68f70537143b1c4b048949ea2528992b38aaba82face77f0e6d82019fccc189"
+    },
+    {
+      "path": "data/manifests/global-wiki-selected-prose-20261030-index/sources.researched.json",
+      "sha256": "b34dfe7305028bf0d8fa71afc457d6d5777ac7d50178beb5dc260e92559ab7e7"
+    },
+    {
+      "path": "data/manifests/global-wiki-selected-prose-20261030-index/sources.auto-verified.json",
+      "sha256": "852af22de4aeb7fb105d9a14124fe7580481c49d38bb3b8d8abb818175570ab7"
+    }
+  ],
+  "distillation_generated": 0,
+  "factual_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 11792,
+  "indexed_id_coverage": 1.0,
+  "indexed_parent_records": 4439,
+  "input_manifest": {
+    "path": "data/manifests/global-wiki-parsed-20261028-v2/consumption.json",
+    "sha256": "626f233f4bcfa60453d83e597f376d6dd8633cc1e7e02c6e8e2068adac0e3666"
+  },
+  "ledger_sha256": "852af22de4aeb7fb105d9a14124fe7580481c49d38bb3b8d8abb818175570ab7",
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "751cfb5c79af63fba63e0dd949197141f26fd6ab33669c0865e901abd3345a47",
+      "score": 10.556584996223972
+    },
+    {
+      "chunk_id": "1da9c9e4e69e8c3ab32e689527bb0132ff902e319d118e2b7ffdab319d4f592d",
+      "score": 9.19832065749172
+    },
+    {
+      "chunk_id": "bff3f52bdcc0064dd5325eb0e33246abfb6c8fceb9754d26409e91736bf94b60",
+      "score": 9.133882226876134
+    },
+    {
+      "chunk_id": "df6c327def8c83cb497a9f74c9d8293e26b37c669c0c9957e7d8696ad2372a04",
+      "score": 9.105680187691878
+    },
+    {
+      "chunk_id": "2ad7253664f0a9dc6bd060c8a6f0affaf2ae77eafda3e7582b42d6ea718922f2",
+      "score": 8.647120292407319
+    }
+  ],
+  "original_source_permissions_unchanged": true,
+  "original_to_scoped_source_ids": {
+    "wikimedia-current-enwiki": "wikimedia-prose-enwiki-5b9a31ed02b7",
+    "wikimedia-current-zhwiki": "wikimedia-prose-zhwiki-5b9a31ed02b7"
+  },
+  "output_id": "global-wiki-selected-prose-20261030-index",
+  "paragraph_scope_evidence": {
+    "path": "data/interim/global-wiki-selected-prose-20261030-index/_paragraph-decisions.jsonl",
+    "sha256": "aacdcaab4f0acb49b79a0e942cdf2f48c4982e4dc96408a3ef55b65884008c70"
+  },
+  "projected_graph_rows": 27251,
+  "projected_graph_selected": 27044,
+  "projected_unique_texts": 27140,
+  "quarantine_reason_counts": {
+    "benchmark_or_eval_origin_excluded": 12,
+    "not_selected_by_full_frozen_exact_family_group_graph": 207,
+    "quality_v2_not_candidate:needs_review": 1403,
+    "quality_v2_not_candidate:rejected_content": 14009
+  },
+  "release_module_sha256": "10dc551587a65cae623fef9a65d191a092942f1e1115fcedb06a27cd141486f5",
+  "release_protocol": "wiki-selected-prose-release-v1",
+  "researched_ledger_sha256": "b34dfe7305028bf0d8fa71afc457d6d5777ac7d50178beb5dc260e92559ab7e7",
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Actually indexed, attributed CC BY-SA 4.0 encyclopedia prose leaf. Source-exact selected paragraphs, no overlap; parser/quote/media/nonprose/risk signals excluded under frozen rules. Automatic rule basis, no human/expert verification. Not yet globally merged, independent retrieval quality, factual or formal R1 acceptance. Other purposes remain unknown.",
+  "semantic_duplicate_recall": "not_measured",
+  "source_parent_database": {
+    "path": "data/quarantine/full-unification/global-wiki-selected-prose-20261030-index-parents/state.sqlite",
+    "sha256": "34739c206d7fa96166e628a7603de4ae945e8beabc0b7545e2354ea7c990d22c"
+  },
+  "status": "ready",
+  "supersedes": [],
+  "terms_evidence": {
+    "path": "docs/research/selected-38-20261030-01/wiki-terms-evidence.json",
+    "sha256": "29228b67ba659b1fc961c64647247f98b336f95a0d54a8a90f976a89f75514ed"
+  },
+  "train": 0
+}

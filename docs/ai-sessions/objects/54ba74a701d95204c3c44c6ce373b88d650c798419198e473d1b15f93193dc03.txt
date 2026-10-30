@@ -1,0 +1,37 @@
+"""Reload the local read-only dashboard and verify the actual new sentence API."""
+from pathlib import Path
+import json,os,signal,subprocess,sys,time,urllib.request,urllib.parse
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/selected-38-20261030-01';output=r/'docs/research/selected-38-20261030-01/dashboard-reading-reload.json'
+assert not output.exists()
+assert 'Ran 687 tests'in(w/'_tests-v3.log').read_text()and(w/'_tests-v3.log').read_text().rstrip().endswith('OK')
+old=subprocess.run(['ps','-p','83394','-o','command='],capture_output=True,text=True,check=True).stdout.strip()
+assert '-m raed_agritrust.dashboard'in old and '--port 8767'in old and '--run-id global-wave01-20261024-02-full'in old
+os.kill(83394,signal.SIGTERM)
+for _ in range(50):
+    if subprocess.run(['ps','-p','83394'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==1:break
+    time.sleep(.2)
+else:raise RuntimeError('old dashboard has not exited; no duplicate listener started')
+cmd=[sys.executable,'-u','-m','raed_agritrust.dashboard','--root',str(r),'--run-id','global-wave01-20261024-02-full','--port','8767']
+with(w/'_dashboard.log').open('xb')as log:
+    child=subprocess.Popen(cmd,cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+atomic_json(w/'_dashboard-started.json',dict(at=now(),pid=child.pid,command=cmd,old_pid=83394))
+def get(path,**params):
+    with urllib.request.urlopen('http://127.0.0.1:8767'+path+('?' +urllib.parse.urlencode(params)if params else ''),timeout=50)as response:return json.load(response)
+deadline=time.monotonic()+150
+while True:
+    try:meta=get('/api/wiki');break
+    except (OSError,ValueError):
+        if child.poll()is not None or time.monotonic()>deadline:raise
+        time.sleep(1)
+assert meta['status']=='ready'and meta['counts']['parsed_records']==8403
+items=get('/api/wiki-records',q='农业',language='zh',limit=10,run=meta['run_id'])['items'];row=next(x for x in items if x['title']=='农业')
+params=dict(id=row['record_id'],run=meta['run_id'],view='sentences',limit=25)
+first=get('/api/wiki-record',**params);second=get('/api/wiki-record',offset=first['next_offset'],**params)
+assert len(first['content'])==len(second['content'])==25 and first['total']==428
+assert first['content'][-1]['end']==second['content'][0]['start']and second['offset']==25
+atomic_json(output,dict(at=now(),status='passed',old_pid=83394,pid=child.pid,run_id=meta['run_id'],parsed_records=8403,
+    checked_title='农业',actual_sentence_total=428,actual_first_and_second_page_units=25,continuous_source_offsets=True,
+    default_ui_units=25,available_ui_units=[10,25,50],formal_R1=0,
+    scope='Actual local service reloaded after 687 regression tests; HTTP 25-unit consecutive pages checked. Complete body/source/structure remain paginated, units not knowledge acceptance.'))
+print('Dashboard restarted and HTTP verified',child.pid)

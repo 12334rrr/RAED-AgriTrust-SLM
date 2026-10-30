@@ -1,0 +1,54 @@
+"""Recover physical space without removing historical index bytes or paths."""
+from pathlib import Path
+import json,os,re,shutil,subprocess
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/selected-38-20261030-01/_storage02';w.mkdir(exist_ok=False)
+output=r/'docs/research/selected-38-20261030-01/inactive-large-shard-storage02.json';assert not output.exists()
+pointer=json.loads((r/'data/manifests/active-consolidated-index.json').read_text());m=json.loads((r/pointer['consumption_path']).read_text())
+protected={x['path']for x in m['dependencies']}
+for name in ['global-selected-38-scope-20261030-index','global-wiki-selected-prose-v3-20261030-index']:
+    pending=json.loads((r/'data/manifests'/name/'consumption.json').read_text());protected.update(x['path']for x in pending['dependencies'])
+rows=json.loads((r/'data/interim/qualification-closure-20261030-01/_inactive-shard-space.json').read_text());results=[];no_gain=0
+def closed(path):
+    x=subprocess.run(['lsof','-F','p','--',str(path)],capture_output=True,text=True)
+    if x.returncode!=1 or x.stdout.strip()or x.stderr.strip():raise ValueError('open handle or uncertain lsof result')
+def attributes(path):
+    names=subprocess.run(['/usr/bin/xattr',str(path)],capture_output=True,text=True,check=True).stdout.splitlines()
+    return {key:subprocess.run(['/usr/bin/xattr','-px',key,str(path)],capture_output=True,check=True).stdout for key in names}
+for i,row in enumerate(rows):
+    if shutil.disk_usage(r).free>=116*1024**3:break
+    rel=row['path'];p=r/rel;name=p.parent.parent.name
+    if rel in protected or '20261030'in name or re.search(r'-(?:22|23|24)-index$',name):continue
+    if not re.search(r'202610(?:20|24|25|26|27|28)',name):continue
+    st=p.stat()
+    if not 190*1024**2<st.st_size<=300*1024**2 or st.st_nlink!=1 or p.is_symlink()or getattr(st,'st_flags',0)&32:continue
+    if any(Path(str(p)+suffix).exists()for suffix in ('-wal','-shm','-journal')):continue
+    # Preserve active and pending-view dependencies; reclaim only inactive
+    # storage. A single temporary copy is capped at 300 MiB.
+    if shutil.disk_usage(r).free<5*1024**3+2*st.st_size:raise OSError('storage recovery working-copy headroom')
+    closed(p);before_attrs=attributes(p)
+    if 'com.apple.ResourceFork'in before_attrs or 'com.apple.decmpfs'in before_attrs:continue
+    sha=file_hash(p);tmp=w/f'_native-shard-copy-{i}.sqlite';assert not tmp.exists()
+    subprocess.run(['/usr/bin/ditto','--hfsCompression',str(p),str(tmp)],check=True)
+    copied=tmp.stat();assert file_hash(tmp)==sha and copied.st_size==st.st_size
+    assert(copied.st_mode,copied.st_uid,copied.st_gid,copied.st_mtime_ns)==(st.st_mode,st.st_uid,st.st_gid,st.st_mtime_ns)
+    copied_attrs=attributes(tmp)
+    for key,value in before_attrs.items():assert copied_attrs[key]==value
+    receipt=dict(path=rel,sha256=sha,bytes=st.st_size,mtime_ns=st.st_mtime_ns,before_allocated_bytes=st.st_blocks*512,copy_allocated_bytes=copied.st_blocks*512,copy_flags=getattr(copied,'st_flags',None))
+    if copied.st_blocks<st.st_blocks and getattr(copied,'st_flags',0)&32:
+        closed(p);closed(tmp);current=p.stat()
+        assert(current.st_ino,current.st_size,current.st_mtime_ns)==(st.st_ino,st.st_size,st.st_mtime_ns)and file_hash(p)==sha
+        atomic_json(w/f'_native-shard-{i}-before.json',receipt)
+        os.replace(tmp,p);after=p.stat();assert file_hash(p)==sha and after.st_mtime_ns==st.st_mtime_ns
+        receipt.update(status='compressed_exact_file_in_place',after_allocated_bytes=after.st_blocks*512,allocated_bytes_reclaimed=(st.st_blocks-after.st_blocks)*512)
+    else:tmp.unlink();receipt.update(status='no_gain_original_unchanged',allocated_bytes_reclaimed=0)
+    atomic_json(w/f'_native-shard-{i}-after.json',receipt);results.append(receipt)
+    no_gain=no_gain+1 if receipt['status']=='no_gain_original_unchanged'else 0
+    if no_gain>=8:break
+    if len(results)%10==0:
+        atomic_json(w/'_shard-storage-status.json',dict(at=now(),status='running',files=len(results),allocated_bytes_reclaimed=sum(x['allocated_bytes_reclaimed']for x in results),free_bytes=shutil.disk_usage(r).free))
+        print('historical shards',len(results),'reclaimed',sum(x['allocated_bytes_reclaimed']for x in results),flush=True)
+atomic_json(output,dict(at=now(),files=results,allocated_bytes_reclaimed=sum(x['allocated_bytes_reclaimed']for x in results),free_bytes=shutil.disk_usage(r).free,
+    scope='Transparent compression of closed, non-shared, inactive historical index shards in (190,300] MiB; stops after eight consecutive no-gain copies. Full bytes/hash/size/mtime/mode/owner/original attributes preserved; no source raw, active dependency, pending PMC22-24 index, queue or 100 GiB acquisition/publishing gate changed. Ordinary historical paths remain readable.'))
+atomic_json(w/'_shard-storage-status.json',dict(at=now(),status='complete',files=len(results),allocated_bytes_reclaimed=sum(x['allocated_bytes_reclaimed']for x in results),free_bytes=shutil.disk_usage(r).free))

@@ -1,0 +1,38 @@
+{
+  "added_by_cohort": {
+    "global-pmc-continuation22-licensed-recovery-20261030-index": 13703,
+    "global-pmc-continuation23-licensed-20261030-index": 14970,
+    "global-pmc-continuation24-scope-20261030-index": 15190
+  },
+  "at": "2026-10-30T14:20:27+00:00",
+  "dependencies": [
+    {
+      "path": "data/manifests/global-selected-scope-20261030-index/consumption.json",
+      "sha256": "81a7d3256acff35b835b2aef0c5b45494a8fd636e17479d5f673e4aced43073d"
+    },
+    {
+      "path": "data/manifests/global-selected-38-scope-20261030-index/consumption.json",
+      "sha256": "ac44e17285cf20f1664038094df229b7e74f6c85853012c63399d5216fdd9f8c"
+    }
+  ],
+  "formal_R1": 0,
+  "net_added": 43861,
+  "new_engineering_chunks": 970162,
+  "new_run": "global-selected-38-scope-20261030-index",
+  "old_engineering_chunks": 926301,
+  "old_members_removed": 2,
+  "old_run": "global-selected-scope-20261030-index",
+  "previous_structural_exclusions_checked": 35759,
+  "previous_structural_exclusions_reintroduced": 0,
+  "removed_members": [
+    [
+      "2018d25d654dc30eae8b2e27c63cba522a4ad11351644e05fd9ce3fb07dd5e2b",
+      "global-agris-full-boundary-20261028-index"
+    ],
+    [
+      "32b9ae25b612625f7107e705cba36087f97f9a8df5d885f29d13820b7219e536",
+      "global-agris-full-boundary-20261028-index"
+    ]
+  ],
+  "scope": "Exact all-ID old/new selection comparison. Independent final source/index audit still required before activation; engineering membership is not formal R1."
+}

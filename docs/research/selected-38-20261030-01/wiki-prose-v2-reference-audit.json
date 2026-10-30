@@ -1,0 +1,43 @@
+{
+  "actual_index_ids_equal_corpus": true,
+  "all_accepted_ascii_opening_quotation_signals_absent": true,
+  "all_actual_index_ids_fields_lengths_and_parsed_spans_checked": true,
+  "all_original_parents_and_derived_contracts_checked": 8403,
+  "all_projected_packs_replayed": 26628,
+  "all_purpose_decisions_and_source_namespace_separation_checked": true,
+  "at": "2026-10-30T13:56:29+00:00",
+  "by_language": {
+    "en": 9716,
+    "zh": 1788
+  },
+  "corpus_sha256": "0a88714045232ed2f9d23e43db34cc1fe0f2f7205cfffcef12cc8f94d9522745",
+  "formal_R1": 0,
+  "full_exact_family_group_closure_independently_reconstructed": true,
+  "index_eligible_chunks": 11504,
+  "manifest_sha256": "b8516861f68a68a64a4ae2635fcafc82f6d1847da03d01cc5784c2083a95307e",
+  "prior_release_supersession_checked": true,
+  "raw_archive_bytes": 51399999254,
+  "raw_archive_files_fully_hashed": 22,
+  "run_id": "global-wiki-selected-prose-v2-20261030-index",
+  "schema_version": "wiki-prose-source-index-reference-audit-v1",
+  "scope": "Every original/derived parent, complete frozen projection protocol, separate text-key graph, purpose decision and accepted field/span/index member checked. Complete referenced compressed source files hashed; individual XML pages were not independently re-extracted from those archives. Scope and quality classifiers replay the same frozen rules, not independent factual/legal calibration or semantic recall; query smoke is not R2. Not globally merged or formal R1.",
+  "script_sha256": "d8fa527280e0b16816c34e9522cdcfdbbb0355ea1aeedafe482772d29dd26277",
+  "smoke_query_ids": {
+    "wheat irrigation soil": [
+      "2123c77e8c2e6c0a5a18672a144bcd778a637fe59e1cd4b508123ac3d9ed82ca",
+      "4ed9c4083d2566b5b6b8894a70eaaec2765e19cd1a2f0d898eb4e343e2d812b5",
+      "dc81d8b57de973b27afbf8ca7389d32cf5ee518953c9996de9e0da5a88608b1b",
+      "7e1127abc04787b4760c1f95bac1789ed7b6fe59beb3a28c0943552a876e68d7",
+      "a742ddc568efa66c0045f1bd01e4cd767b39ad59d2e2ed7254c96a8f2818219a"
+    ],
+    "小麦 土壤": [
+      "305455bd9e8f5286d2f197b587c00f942991991d3d1533aa2009466a47686ac3",
+      "324beea3a9ab31274fca4889239228557d081011a80b44d99495e8775d370b8a",
+      "b56ba0974fd0c485929f6ab56de0ecc84c1cc09db7f83c1091d162f8d1f745c8",
+      "0a0a4c58860257102cdd4638c842f321f79c24a4728be484910170563f8026b8",
+      "483537de3e4d00196b9e0e39a95c6aa04655b984dc7d3b93469e64579338dcea"
+    ]
+  },
+  "status": "passed",
+  "train": 0
+}

@@ -1,0 +1,172 @@
+{
+  "acquisition_reserve_bytes": 107374182400,
+  "active_corpus_sha256": "94fd303ee1da8ffad52c3f0d806f50d4cadd8d9366168db909ba6a3ece92b776",
+  "active_pointer": {
+    "audit_path": "docs/research/selected-38-20261030-01/scope-view-independent-audit.json",
+    "audit_sha256": "ac1b7053e6cc99500facbe736570964d9733cdd830cfe74c79508c298b4bd965",
+    "consumption_path": "data/manifests/global-selected-38-scope-20261030-index/consumption.json",
+    "consumption_sha256": "ac44e17285cf20f1664038094df229b7e74f6c85853012c63399d5216fdd9f8c",
+    "run_id": "global-selected-38-scope-20261030-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "actual_process_commands": {
+    "26224": "Ss   02:16:50 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/qualification-closure-20261030-01/_consume_ilri_continuation02.py",
+    "26225": "Ss   02:16:49 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_pmc_waves.py --discovery data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json --first-search data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json --prior-run global-pmc-broad-20261024-11 --run-id global-pmc-continuation-supervisor-20261030-02 --max-hours 4 --wave-prefix global-pmc-continuation-20261027 --versions data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+    "26226": "S    02:16:49 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u /Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_pmc.py --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --search /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-02/_search-wave-25.json --run-id global-pmc-continuation-20261027-25 --config-dir /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-02/_configs-wave-25 --versions /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+    "26543": "Ss   02:13:20 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/qualification-closure-20261030-01/_consume_pmc25_26_scope.py",
+    "28070": "",
+    "37045": "Ss   21:23 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u -m raed_agritrust.dashboard --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --run-id global-wave01-20261024-02-full --port 8767",
+    "38316": "Ss   14:05 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/selected-39v3-20261030-01/_run_pipeline.py",
+    "39077": "R    04:22 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/audit_selected_index.py --root . --config configs/acquisition/global-expansion-20261024/frozen-selection-39v3-preaudit-20261030.json --run-id global-selected-39v3-preaudit-20261030-index --output docs/research/selected-39v3-20261030-01/preaudit-independent.json"
+  },
+  "at": "2026-10-30T14:37:33+00:00",
+  "baseline_git_head": "0ed99011a038c974bbe7ddd1243214cee65fd1eb",
+  "engineering_chunks": 970162,
+  "formal_R3": 0,
+  "formal_R4": "not_demonstrated",
+  "free_bytes": 120755531776,
+  "goal_status": "active",
+  "independent_R2": "not_measured",
+  "net_engineering_additions": 43861,
+  "parent_contexts": 501778,
+  "pending_wiki_leaf": {
+    "actual_leaf_chunks": 11488,
+    "actual_parent_records": 4345,
+    "counted_in_active": false,
+    "global_merge_in_progress": true,
+    "manifest_sha256": "a26fc137f0ab814898a5d2ee26f6bf7cf2e687ec7949d411148ac3254739ab47",
+    "run_id": "global-wiki-selected-prose-v3-20261030-index"
+  },
+  "qualified_R1": "not_demonstrated",
+  "removed_nested_media_chunks": 39462,
+  "scope": "Actual 38-leaf CAS/HTTP/display checks passed. Wiki leaf independently source/namespace/span/graph/index verified; entire 39-leaf rebuild active, leaf count not added. OS commands inspected at timestamp; empty command means exited, never infer source restart solely from status age. No teacher/GPU/paid/public upload.",
+  "selection_sha256": "8c3581752f95fd7550f9d1f3612e4ec32a49b7d1fd65f732887b471174610d97",
+  "source_statuses": {
+    "data/interim/global-ilri-detail-continuation-20261030-02/_status.json": {
+      "sha256": "90b20dcad2b465056c570e342b06b00d6f0657382029d89cd2fd7711568a7ccc",
+      "snapshot": {
+        "active_batch": "global-ilri-detail-continuation-20261030-02-b0053",
+        "at": "2026-10-30T14:35:37+00:00",
+        "completed_batches": 53,
+        "config_sha256": "8b51a3bc23b7ea6f58f957a06afb33eef6102af20dd3fef38821ec22999ca2c0",
+        "cost": 0,
+        "expected_unique_urls": 7092,
+        "formal_R1": 0,
+        "formal_R3": 0,
+        "formal_R4": 0,
+        "parse_failures": 0,
+        "parse_review_records": 717,
+        "parsed_abstract_records": 599,
+        "parsed_records": 1316,
+        "pid": 26224,
+        "requests": 1349,
+        "run_id": "global-ilri-detail-continuation-20261030-02",
+        "schema_version": "ilri-publication-details-controller-v1",
+        "status": "acquiring_and_parsing_publication_details",
+        "teacher_calls": 0,
+        "transferred_bytes": 136258457,
+        "unacquired_urls": 5776,
+        "verified_bytes": 136258457,
+        "verified_objects": 1316
+      }
+    },
+    "data/interim/global-pmc-continuation-supervisor-20261030-02/_status.json": {
+      "sha256": "25dceab2e8e98aa143d4db03056d269bc5b119698e31921372e5135ed8a15aa2",
+      "snapshot": {
+        "at": "2026-10-30T12:20:44+00:00",
+        "command": [
+          "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+          "-u",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_pmc.py",
+          "--root",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+          "--search",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-02/_search-wave-25.json",
+          "--run-id",
+          "global-pmc-continuation-20261027-25",
+          "--config-dir",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-02/_configs-wave-25",
+          "--versions",
+          "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+        ],
+        "deadline": 1793377244.621185,
+        "log": "data/interim/global-pmc-continuation-supervisor-20261030-02/_wave-25.log",
+        "pid": 26226,
+        "remaining_ids": 147239,
+        "status": "running",
+        "wave": 25
+      }
+    },
+    "data/interim/pmc25-26-scope-consumption-20261030-01/_status.json": {
+      "sha256": "31c85ea54cbec96777ba0d4c9c0eb4eaedafec80fca963ed14998083e60dc2ac",
+      "snapshot": {
+        "active_pointer_changed": false,
+        "at": "2026-10-30T14:37:19+00:00",
+        "completed": [],
+        "formal_R1": 0,
+        "pid": 26543,
+        "source_pid": 26226,
+        "status": "waiting_for_verified_live_source",
+        "wave": 25
+      }
+    },
+    "data/interim/selected-38-20261030-01/_status.json": {
+      "sha256": "cef7f028a7fd2d472380b0defdeec3706a39585f26ce904664ab881d777010f5",
+      "snapshot": {
+        "active_pointer_changed": false,
+        "at": "2026-10-30T14:32:55+00:00",
+        "audit_sha256": "ac1b7053e6cc99500facbe736570964d9733cdd830cfe74c79508c298b4bd965",
+        "completed": [
+          "built_global-selected-38-preaudit-20261030-index",
+          "independent_global-selected-38-preaudit-20261030-index",
+          "full_new_lexical_audit",
+          "independent_all_lexical_relations_and_members",
+          "built_global-selected-38-closed-20261030-index",
+          "independent_global-selected-38-closed-20261030-index",
+          "complete_closed_parent_coverage",
+          "complete_new_union_jats_scope",
+          "built_global-selected-38-scope-20261030-index",
+          "independent_global-selected-38-scope-20261030-index",
+          "complete_final_parent_coverage"
+        ],
+        "formal_R1": 0,
+        "index_eligible_chunks": 970162,
+        "manifest_sha256": "ac44e17285cf20f1664038094df229b7e74f6c85853012c63399d5216fdd9f8c",
+        "output_id": "global-selected-38-scope-20261030-index",
+        "pid": 28070,
+        "status": "independently_audited_ready_for_activation"
+      }
+    },
+    "data/interim/selected-39v3-20261030-01/_status.json": {
+      "sha256": "1b8cd3d0d55b8ccf1953dc28cb3cbb0a41b291d8d30c55aadae7da29d9028e45",
+      "snapshot": {
+        "active_pointer_changed": false,
+        "at": "2026-10-30T14:33:11+00:00",
+        "child_pid": 39077,
+        "command": [
+          "scripts/audit_selected_index.py",
+          "--root",
+          ".",
+          "--config",
+          "configs/acquisition/global-expansion-20261024/frozen-selection-39v3-preaudit-20261030.json",
+          "--run-id",
+          "global-selected-39v3-preaudit-20261030-index",
+          "--output",
+          "docs/research/selected-39v3-20261030-01/preaudit-independent.json"
+        ],
+        "completed": [
+          "built_global-selected-39v3-preaudit-20261030-index"
+        ],
+        "formal_R1": 0,
+        "pid": 38316,
+        "status": "independent_global-selected-39v3-preaudit-20261030-index"
+      }
+    }
+  },
+  "tests": {
+    "log_path": "data/interim/selected-38-20261030-01/_tests-v3.log",
+    "log_sha256": "fa91cfa02656fc99d5349e6118b87e059dbb1ef42639605331c0aa086ae4fcfe",
+    "passed": 687,
+    "skip_count": 0
+  }
+}
