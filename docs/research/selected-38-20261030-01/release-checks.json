@@ -1,0 +1,44 @@
+{
+  "actual_process_commands": {
+    "26224": "Ss   02:21:20 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/qualification-closure-20261030-01/_consume_ilri_continuation02.py",
+    "26225": "Ss   02:21:19 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_pmc_waves.py --discovery data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json --first-search data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json --prior-run global-pmc-broad-20261024-11 --run-id global-pmc-continuation-supervisor-20261030-02 --max-hours 4 --wave-prefix global-pmc-continuation-20261027 --versions data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+    "26226": "R    02:21:19 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u /Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_pmc.py --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --search /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-02/_search-wave-25.json --run-id global-pmc-continuation-20261027-25 --config-dir /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-02/_configs-wave-25 --versions /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+    "26543": "Ss   02:17:50 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/qualification-closure-20261030-01/_consume_pmc25_26_scope.py",
+    "37045": "Ss   25:53 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u -m raed_agritrust.dashboard --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --run-id global-wave01-20261024-02-full --port 8767",
+    "38316": "Ss   18:35 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/selected-39v3-20261030-01/_run_pipeline.py",
+    "39077": "R    08:52 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/audit_selected_index.py --root . --config configs/acquisition/global-expansion-20261024/frozen-selection-39v3-preaudit-20261030.json --run-id global-selected-39v3-preaudit-20261030-index --output docs/research/selected-39v3-20261030-01/preaudit-independent.json"
+  },
+  "at": "2026-10-30T14:42:03+00:00",
+  "formal_R1": "not_demonstrated",
+  "goal_status": "active",
+  "main_commit": "eb0722181672a2219f373e5e9adc7a16247f5f17",
+  "preserved_background_tracked_modifications": [
+    "data/manifests/dashboard-raw-extensions.json",
+    "data/manifests/global-cgspace-normalized-20261025-01/consumption.json"
+  ],
+  "push": {
+    "configured_ssh_remote": "git@github.com:12334rrr/RAED-AgriTrust-SLM.git",
+    "origin_main_equal_head": true,
+    "status": "succeeded"
+  },
+  "reviewed_main_staging": {
+    "at": "2026-10-30T14:38:54+00:00",
+    "forbidden_paths": [],
+    "json_files_parsed": 56,
+    "reviewed_staged_files": 172,
+    "root_whitelist_passed": true,
+    "schema_version": "reviewed-staging-check-v1",
+    "scope": "Limited credential-pattern scan plus manual source/path review, not a guarantee of absence of all sensitive material. User application files, raw/training material, active partials and transient locks excluded. Main session snapshot may be appended after this check; same checks repeated then.",
+    "secret_pattern_hits": [],
+    "staged_bytes": 16771116,
+    "staged_diff_check": "passed"
+  },
+  "scope": "Main result commit actually pushed; only two ongoing background tracked modifications remain outside it. Main session immutable; closeout creates a new immutable session then repeats archive/path/diff checks. Source bodies/databases/index/log/cache/screenshot not committed.",
+  "status": "passed",
+  "tests": {
+    "passed": 687,
+    "skipped": 0
+  },
+  "verified_archived_artifacts_before_closeout": 1335,
+  "verified_sessions_before_closeout": 93
+}
