@@ -1,0 +1,17 @@
+{
+  "archive_bytes": 799637439,
+  "archive_path": "data/interim/global-selected-lexical-20261030-01/_features.sqlite.recovery.gz",
+  "archive_sha256": "e79d6c5a2b79dd3fa011ffd7e0e4c6ae0d5c69bc7605fa2cb5a85b425b7face8",
+  "at": "2026-10-30T08:40:17+00:00",
+  "bytes_reclaimed": 290271297,
+  "full_decompression_sha_and_size_verified": true,
+  "no_live_handles_before_and_after_compression": true,
+  "schema_version": "recoverable-audit-feature-storage-v1",
+  "scope": "Closed intermediate SimHash/token computation DB. Serving dependencies use frozen selected sources and emitted JSONL artifacts; restore the original ordinary path with xb, check SHA/bytes and restore mtime before any historical feature SQL analysis.",
+  "source_bytes": 1089908736,
+  "source_mtime_ns": 1793347682445421552,
+  "source_path": "data/interim/global-selected-lexical-20261030-01/_features.sqlite",
+  "source_rehash_before_unlink_verified": true,
+  "source_sha256": "a0e74c6677d55f78ed25d69c7892928b5874fddb32598a9e7b448ca0722661f4",
+  "state": "ordinary_path_coldstored_recoverable"
+}

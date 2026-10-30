@@ -1,0 +1,26 @@
+from pathlib import Path
+from contextlib import closing
+import json,sqlite3
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd();old='global-selected-union-20261028-03-index';pre='global-selected-preaudit-20261030-index';new='global-selected-closed-20261030-index'
+refs={};manifests={}
+for name in [old,pre,new]:
+    mp=r/'data/manifests'/name/'consumption.json';m=json.loads(mp.read_text());p=r/'data/processed/acquisition-release'/name/'selection.sqlite'
+    assert file_hash(p)==m['selection_sha256'];manifests[name]=m;refs[name]=dict(manifest_path=str(mp.relative_to(r)),manifest_sha256=file_hash(mp),selection_sha256=m['selection_sha256'])
+path=r/'data/processed/acquisition-release'/new/'selection.sqlite'
+with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True))as db:
+    for alias,name in [('previous',old),('pre',pre)]:db.execute('ATTACH DATABASE ? AS '+alias,((r/'data/processed/acquisition-release'/name/'selection.sqlite').as_uri()+'?mode=ro',))
+    retained=db.execute('SELECT count(*)FROM selected n JOIN previous.selected p ON p.cid=n.cid').fetchone()[0]
+    removed=db.execute('SELECT count(*)FROM previous.selected p LEFT JOIN selected n ON p.cid=n.cid WHERE n.cid IS NULL').fetchone()[0]
+    added=db.execute('SELECT count(*)FROM selected n LEFT JOIN previous.selected p ON p.cid=n.cid WHERE p.cid IS NULL').fetchone()[0]
+    absent=db.execute('SELECT count(*)FROM selected n LEFT JOIN pre.selected p ON p.cid=n.cid WHERE p.cid IS NULL').fetchone()[0]
+    closed_out=db.execute('SELECT count(*)FROM pre.selected p LEFT JOIN selected n ON p.cid=n.cid WHERE n.cid IS NULL').fetchone()[0]
+assert absent==0 and closed_out>=36 and retained+removed==manifests[old]['index_eligible_chunks']
+assert retained+added==manifests[new]['index_eligible_chunks']
+for name in refs:assert file_hash(r/'data/processed/acquisition-release'/name/'selection.sqlite')==refs[name]['selection_sha256']
+report=dict(schema_version='selected-id-membership-comparison-v1',at=now(),status='passed',references=refs,retained_actual_previous_ids=retained,removed_actual_previous_ids=removed,new_actual_selected_ids=added,
+    new_view_members=manifests[new]['index_eligible_chunks'],quarantined_from_pre_view=closed_out,no_new_ids_outside_frozen_pre_view=True,net_change_from_previous=added-removed,formal_R1_added=0,
+    scope='Exact actual SQLite ID sets after full frozen graph closure. Engineering members only; activation is separately verified.')
+with(r/'docs/research/selected-expansion-20261030-01/closed-membership-comparison.json').open('x')as f:json.dump(report,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+print(json.dumps(report,indent=2))

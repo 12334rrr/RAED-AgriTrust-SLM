@@ -1,0 +1,16 @@
+{
+  "consumption_path": "data/manifests/global-selected-preaudit-20261030-index/consumption.json",
+  "consumption_sha256": "f112dd7d433630901a8a655484ea17c4b3635df65992b05e25466a1611c281e4",
+  "corpus_sha256": "bb7d120bbdda94695b0dcabdc1fd3b6446cb40fb92cdc865253a509d44a423b5",
+  "hamming_radius": 3,
+  "jaccard_min_percent": 90,
+  "min_features": 20,
+  "reserve_bytes": 107374182400,
+  "schema_version": "global-lexical-near-audit-v1",
+  "selection_audit_ref": {
+    "path": "docs/research/selected-expansion-20261030-01/preaudit-independent.json",
+    "sha256": "7ef3bfa0f7ed6f9dbb8afa35a614f2f2c33172a79ddd7b3455a2a0d0055b1e09"
+  },
+  "shingle_width": 3,
+  "source_kind": "selected_view"
+}

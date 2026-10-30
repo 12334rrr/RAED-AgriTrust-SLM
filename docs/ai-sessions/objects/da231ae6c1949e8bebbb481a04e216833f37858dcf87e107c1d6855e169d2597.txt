@@ -1,0 +1,10 @@
+from pathlib import Path
+import json,urllib.request
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd()
+with urllib.request.urlopen('http://127.0.0.1:8767/api/global-index',timeout=180)as response:data=json.load(response)
+assert data['run_id']=='global-selected-union-20261028-03-index'and data['chunks']==861347 and data['cohort_count']==29
+report=dict(at=now(),status='passed',run_id=data['run_id'],chunks=data['chunks'],cohorts=data['cohort_count'],
+    not_prematurely_activated=True,scope='Actual localhost active index response while new 35-leaf lexical audit is running; no independent agronomic quality claim.')
+with(r/'docs/research/selected-expansion-20261030-01/active-http-proof.json').open('x')as f:json.dump(report,f,sort_keys=True,indent=2);f.write('\n')
+print(json.dumps(report,indent=2))

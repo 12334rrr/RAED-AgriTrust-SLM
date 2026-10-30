@@ -123,6 +123,32 @@ def source_spec(root,run_id):
     finally:index.close()
 
 
+def lexical_source_bindings(root,a,inputs,physical_runs):
+    """Require the audited view's complete frozen leaf set to remain present."""
+    if a.get('source_kind','jsonl')=='jsonl':
+        ref=dict(path=a['corpus_path'],sha256=a['corpus_sha256']);verify(root,ref)
+        if not any(json.loads((root/'data/manifests'/name/'consumption.json').read_text()).get('corpus_sha256')==a['corpus_sha256']for name in physical_runs):
+            raise ValueError('lexical audit is not bound to a physical source corpus')
+        return [ref]
+    if a.get('source_kind')!='selected_view':raise ValueError('unknown lexical audit source')
+    ref=a['source_view'];mp=verify(root,ref);source=json.loads(mp.read_text())
+    name=source.get('output_id','')
+    if (source.get('schema_version')!=VERSION or source.get('status')!='ready' or source.get('indexed_id_coverage')!=1.0
+            or not re.fullmatch('[a-z0-9][a-z0-9-]{2,90}',name)or source.get('corpus_sha256')!=a['corpus_sha256']
+            or a.get('consumption_sha256')!=ref['sha256'] or a.get('metrics',{}).get('observed_records')!=source['index_eligible_chunks']):
+        raise ValueError('lexical audit selected source binding mismatch')
+    by_name={i['run_id']:i for i in inputs}
+    if not source.get('inputs')or any(by_name.get(i['run_id'])!=i for i in source['inputs']):
+        raise ValueError('audited view leaves are not an identical frozen subset of the new union')
+    selection=dict(path=f'data/processed/acquisition-release/{name}/selection.sqlite',sha256=source['selection_sha256'])
+    refs=[ref,selection,dict(path=f'data/processed/acquisition-release/{name}/consumption.json',sha256=ref['sha256'])]
+    dependencies=a.get('dependencies',[])
+    if selection not in dependencies:raise ValueError('lexical audit lacks frozen selected membership dependency')
+    refs.extend(dependencies)
+    for item in refs:verify(root,item)
+    return refs
+
+
 class View:
     def __init__(self,root,manifest,base):
         self.root=Path(root).resolve();self.m=manifest;self.base=Path(base).resolve();self.indexes={};self.corpora={};self.allowed={}
@@ -219,9 +245,7 @@ def build(root,config_path,run_id):
         for ref in cfg['lexical_audits']:
             ap=verify(root,ref);a=json.loads(ap.read_text());bindings.append(ref)
             if a.get('schema_version')!='global-lexical-near-audit-v1'or a.get('status')!='lexical_audit_complete':raise ValueError('incomplete lexical evidence')
-            cp=verify(root,dict(path=a['corpus_path'],sha256=a['corpus_sha256']))
-            bindings.append(dict(path=str(cp.relative_to(root)),sha256=a['corpus_sha256']))
-            if not any(json.loads((root/'data/manifests'/name/'consumption.json').read_text()).get('corpus_sha256')==a['corpus_sha256']for name in cfg['index_source_runs']):raise ValueError('lexical audit is not bound to a physical source corpus')
+            bindings.extend(lexical_source_bindings(root,a,inputs,cfg['index_source_runs']))
             for artifact in a['artifacts']:
                 path=verify(root,artifact);bindings.append(artifact)
                 if path.name!='relations.jsonl':continue

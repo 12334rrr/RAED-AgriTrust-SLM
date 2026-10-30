@@ -1,0 +1,35 @@
+"""Explicit fresh-output recovery for a relative-ledger argument error."""
+from pathlib import Path
+import json,os,subprocess,sys
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/pmc22-relative-recovery-20261030-01'
+cfg=r/'configs/acquisition/global-expansion-20261024/pmc22-licensed-20261030.json'
+plan=r/'data/interim/global-pmc-continuation-supervisor-20261030-01/_configs-wave-22/pmc-fulltext.json'
+ledger=r/'data/manifests/global-pmc-continuation-20261027-22/sources.normalization.json'
+audit_script=r/'data/interim/global-index-20261026-01/_audit_article_release.py'
+old='global-pmc-continuation22-licensed-20261030-index';output='global-pmc-continuation22-licensed-recovery-20261030-index'
+bindings={p:file_hash(p)for p in [Path(__file__),cfg,plan,ledger,audit_script,r/'src/raed_agritrust/auto_release/licensed_articles.py']}
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('recovery binding changed')
+def status(phase,**extra):atomic_json(w/'_status.json',dict(at=now(),pid=os.getpid(),status=phase,output_id=output,failed_output_preserved=old,formal_R1=0,**extra))
+def execute(command,phase,log):
+    checked()
+    with(w/log).open('xb')as f:p=subprocess.Popen(command,cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=f,stderr=subprocess.STDOUT)
+    status(phase,child_pid=p.pid,command=command);code=p.wait();checked()
+    if code:raise RuntimeError(phase+' exited '+str(code))
+with lease(w/'_worker.lock'):
+    assert not(w/'_started.json').exists()
+    assert subprocess.run(['ps','-p','88549','-o','pid='],capture_output=True).returncode!=0
+    assert not(r/'data/manifests'/old/'consumption.json').exists()and not(r/'data/processed/acquisition-release'/old).exists()
+    assert (r/'data/processed/full-unification/global-pmc-continuation-20261027-22-normalized/COMPLETED').exists()
+    atomic_json(w/'_started.json',dict(at=now(),pid=os.getpid(),bindings={str(p.relative_to(r)):s for p,s in bindings.items()}))
+    try:
+        execute([sys.executable,'-u','scripts/release_licensed_articles.py','--base-run','global-pmc-continuation-20261027-22-normalized','--output-id',output,'--supersedes','global-pmc-continuation-20261027-22-index','--plan',str(plan),'--source-ledger',str(ledger.relative_to(r)),'--config',str(cfg)],'licensed_narrative_recovery','_release.log')
+        report=r/'docs/research/selected-expansion-20261030-01/pmc22-recovery-reference-audit.json'
+        execute([sys.executable,'-u',str(audit_script),'--run',output,'--output',str(report)],'independent_raw_reference_audit','_reference.log')
+        mp=r/'data/manifests'/output/'consumption.json';m=json.loads(mp.read_text())
+        status('audited_leaf_ready_not_globally_merged',index_eligible_chunks=m['index_eligible_chunks'],consumption_sha256=file_hash(mp),reference_audit_sha256=file_hash(report))
+    except Exception as e:status('recovery_stopped',error_type=type(e).__name__,error=str(e));raise

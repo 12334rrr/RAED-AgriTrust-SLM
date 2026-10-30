@@ -1,0 +1,65 @@
+"""Activate only the independently closed view, verify real HTTP, bind contexts."""
+from pathlib import Path
+import json,urllib.request,urllib.parse,urllib.error
+from raed_agritrust.acquisition import lease
+from raed_agritrust.selection_view import View,activate
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/selected-expansion-20261030-01';run='global-selected-closed-20261030-index'
+report=r/'docs/research/selected-expansion-20261030-01/activation-http-proof.json'
+ap=r/'data/manifests/active-consolidated-index.json';cp=r/'data/manifests/active-corpus-context.json'
+mp=r/'data/manifests'/run/'consumption.json';audit=r/'docs/research/selected-expansion-20261030-01/closed-view-independent-audit.json'
+assert not report.exists()and not(w/'_activation-started.json').exists(),'Inspect previous activation, never overwrite it'
+m=json.loads(mp.read_text());a=json.loads(audit.read_text());old=json.loads(ap.read_text());old_context=json.loads(cp.read_text())
+assert old['run_id']=='global-selected-union-20261028-03-index'and m['cohort_count']==35
+assert a['status']=='passed'and a['lexical_source_bindings_independently_verified']is True
+base=r/'data/processed/acquisition-release'/run;view=View(r,m,base)
+queries=['wheat irrigation soil yield','水稻 灌溉 土壤']
+try:
+    expected={q:[(x['chunk_id'],x['score'])for x in view.search(q,5)]for q in queries}
+    first,cursor=view.page(0,10);second,_=view.page(cursor,10)
+    assert set(x['chunk_id']for x in first).isdisjoint(x['chunk_id']for x in second)
+    sample=first[0]['chunk_id'];context=view.context(sample)
+finally:view.close()
+def get(path,**params):
+    url='http://127.0.0.1:8767'+path+('?' +urllib.parse.urlencode(params)if params else '')
+    with urllib.request.urlopen(url,timeout=180)as response:return json.load(response)
+atomic_json(w/'_activation-started.json',dict(at=now(),old_pointer=old,old_context_pointer=old_context,run_id=run,audit_sha256=file_hash(audit)))
+activate(r,run,audit,old['run_id']);published=json.loads(ap.read_text());new_context=None
+try:
+    actual=get('/api/global-index');assert actual['run_id']==run and actual['chunks']==m['index_eligible_chunks']and actual['cohort_count']==35
+    p1=get('/api/global-records',run=run,limit=10);p2=get('/api/global-records',run=run,limit=10,after=p1['next_cursor'])
+    assert [x['chunk_id']for x in p1['items']]==[x['chunk_id']for x in first]
+    assert [x['chunk_id']for x in p2['items']]==[x['chunk_id']for x in second]
+    checked=[]
+    for q in queries:
+        results=get('/api/global-index',q=q)['results'];want=expected[q]
+        assert [x['chunk_id']for x in results]==[cid for cid,_ in want]
+        assert all(abs(row['score']-score)<1e-10 for row,(_,score)in zip(results,want))
+        checked.append(dict(query=q,ids=[cid for cid,_ in want],http_equal_independently_audited_reader=True))
+    served=get('/api/global-context',id=sample,run=run,json=1)['context'];assert served==context
+    parent=get('/api/global-parent',id=sample,run=run);assert parent['archive_coverage_complete']and parent['upstream_completeness']=='not_verified'
+    pending=r/'data/quarantine/near-duplicates/global-selected-lexical-20261030-01/review-pending-members.jsonl'
+    with pending.open()as f:blocked=json.loads(next(f))['chunk_id']
+    try:get('/api/global-context',id=blocked,run=run)
+    except urllib.error.HTTPError as e:
+        assert e.code==400 and '选择视图'in json.load(e)['error']
+    else:raise AssertionError('new cross-split member still served')
+    descriptor=r/'data/manifests/selected-closed-context-20261030-01/contexts.json'
+    assert not descriptor.exists()
+    atomic_json(descriptor,dict(schema_version='frozen-selection-context-release-v1',at=now(),status='context_ready',run_id=run,source_consumption=str(mp.relative_to(r)),source_consumption_sha256=file_hash(mp),selection_sha256=m['selection_sha256'],context_chunks=m['index_eligible_chunks'],parent_contexts=m['parent_contexts'],formal_R1=0,scope='由冻结选择成员按需合并实际索引跨度；排除的片段不进入上下文，源文缺口不补齐，不另计知识。'))
+    new_context=dict(schema_version='active-selected-context-v1',run_id=run,consumption_path=str(descriptor.relative_to(r)),consumption_sha256=file_hash(descriptor),serving_mode='on_demand_from_frozen_selection')
+    with lease(r/'data/interim/consolidated-index-activation/_worker.lock'):
+        assert json.loads(ap.read_text())==published,'active pointer advanced during HTTP verification'
+        assert json.loads(cp.read_text())==old_context,'context pointer advanced during HTTP verification'
+        atomic_json(cp,new_context)
+    atomic_json(report,dict(at=now(),status='passed',run_id=run,old_active_run=old['run_id'],index_eligible_chunks=m['index_eligible_chunks'],cohorts=35,consumption_sha256=file_hash(mp),source_audit_sha256=file_hash(audit),disjoint_first_two_pages=True,queries=checked,actual_context_equal_reader=True,sample_archived_parent_chars=parent['total'],new_cross_split_member_refused=True,context_pointer=new_context,formal_R1=0,scope='CAS activated only after independent full closure audit, then real HTTP selected membership, reader/query identity and excluded-context rejection verified; not formal R1 or independent agronomic Hit@5.'))
+    print('Activated and HTTP verified',run,m['index_eligible_chunks'])
+except Exception as e:
+    rolled_back=False
+    with lease(r/'data/interim/consolidated-index-activation/_worker.lock'):
+        if json.loads(ap.read_text())==published:
+            atomic_json(ap,old);rolled_back=True
+            if new_context is not None and json.loads(cp.read_text())==new_context:atomic_json(cp,old_context)
+    atomic_json(w/'_activation-error.json',dict(at=now(),error_type=type(e).__name__,error=str(e),old_pointer_restored=rolled_back))
+    raise

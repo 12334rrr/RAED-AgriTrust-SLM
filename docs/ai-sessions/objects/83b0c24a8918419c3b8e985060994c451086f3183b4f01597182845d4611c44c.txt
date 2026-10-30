@@ -1,0 +1,44 @@
+"""Finish full-frozen-set remediation after the actual lexical job, no activation."""
+from pathlib import Path
+import json,os,subprocess,sys,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.selection_view import build
+r=Path.cwd();w=r/'data/interim/selected-closure-20261030-01';near_run='global-selected-lexical-20261030-01'
+mp=r/'data/manifests'/near_run/'consumption.json';report=r/'docs/research/selected-expansion-20261030-01/new-lexical-reference-audit.json'
+base_config=r/'configs/acquisition/global-expansion-20261024/frozen-selection-preaudit-20261030.json'
+config=base_config.with_name('frozen-selection-closed-20261030.json');run='global-selected-closed-20261030-index'
+bindings={p:file_hash(p)for p in [Path(__file__),base_config,r/'scripts/verify_lexical_relations.py',r/'scripts/audit_selected_index.py',r/'src/raed_agritrust/selection_view.py',r/'src/raed_agritrust/near_duplicate_audit.py']}
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('closure input/code changed')
+def status(phase,**extra):atomic_json(w/'_status.json',dict(at=now(),pid=os.getpid(),status=phase,run_id=run,formal_R1=0,active_pointer_changed=False,**extra))
+def execute(command,phase,log):
+    checked()
+    with(w/log).open('xb')as f:p=subprocess.Popen(command,cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=f,stderr=subprocess.STDOUT)
+    status(phase,child_pid=p.pid,command=command);code=p.wait();checked()
+    if code:raise RuntimeError(phase+' exited '+str(code))
+with lease(w/'_worker.lock'):
+    if(w/'_started.json').exists():raise FileExistsError('existing closure controller; audit actual handle before recovery')
+    atomic_json(w/'_started.json',dict(at=now(),pid=os.getpid(),bindings={str(p.relative_to(r)):s for p,s in bindings.items()}))
+    deadline=time.monotonic()+4*3600
+    try:
+        while not mp.exists():
+            checked();ps=subprocess.run(['ps','-p','90754','-o','stat=,command='],capture_output=True,text=True)
+            if ps.returncode or ps.stdout.strip().startswith('Z'):raise RuntimeError('lexical job ended without complete evidence; no restart attempted')
+            if 'audit_global_near_duplicates.py'not in ps.stdout or near_run not in ps.stdout:raise RuntimeError('lexical PID identity changed')
+            if time.monotonic()>=deadline:raise TimeoutError('closure observation limit; lexical process left intact')
+            status('waiting_on_verified_lexical_process',source_pid=90754);time.sleep(20)
+        m=json.loads(mp.read_text());assert m['status']=='lexical_audit_complete'
+        execute([sys.executable,'-u','scripts/verify_lexical_relations.py','--root',str(r),'--run-id',near_run,'--output',str(report)],'independent_lexical_edge_and_family_audit','_lexical-reference.log')
+        proof=json.loads(report.read_text());assert proof['status']=='passed'and proof['audit_manifest_sha256']==file_hash(mp)
+        cfg=json.loads(base_config.read_text());cfg['lexical_audits'].append(dict(path=str(mp.relative_to(r)),sha256=file_hash(mp)))
+        cfg['reference_audits'].append(dict(path=str(report.relative_to(r)),sha256=file_hash(report)))
+        with config.open('x')as f:json.dump(cfg,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+        checked();status('constructing_full_frozen_35_leaf_closure')
+        result=build(r,config,run);checked()
+        target=r/'docs/research/selected-expansion-20261030-01/closed-view-independent-audit.json'
+        execute([sys.executable,'-u','scripts/audit_selected_index.py','--root',str(r),'--config',str(config),'--run-id',run,'--output',str(target)],'independent_closed_selection_audit','_closed-view-audit.log')
+        status('closed_view_audited_ready_for_activation',index_eligible_chunks=result['index_eligible_chunks'],audit_sha256=file_hash(target))
+    except Exception as e:status('closure_stopped',error_type=type(e).__name__,error=str(e));raise

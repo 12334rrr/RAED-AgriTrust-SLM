@@ -1,0 +1,39 @@
+from pathlib import Path
+import json,os,subprocess,sys,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/pmc22-license-consumption-20261030-01'
+cfg=r/'configs/acquisition/global-expansion-20261024/pmc22-licensed-20261030.json'
+prior='global-pmc-continuation-20261027-22-index';output='global-pmc-continuation22-licensed-20261030-index'
+mp=r/'data/manifests'/prior/'consumption.json';plan=r/'data/interim/global-pmc-continuation-supervisor-20261030-01/_configs-wave-22/pmc-fulltext.json'
+ledger=r/'data/manifests/global-pmc-continuation-20261027-22/sources.normalization.json'
+audit_script=r/'data/interim/global-index-20261026-01/_audit_article_release.py'
+bindings={p:file_hash(p)for p in [Path(__file__),cfg,plan,audit_script,r/'src/raed_agritrust/auto_release/licensed_articles.py']}
+def status(phase,**extra):atomic_json(w/'_status.json',dict(at=now(),pid=os.getpid(),status=phase,source_run='global-pmc-continuation-20261027-22',output_id=output,formal_R1=0,active_pointer_changed=False,**extra))
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('watcher implementation/config changed')
+def child(command,phase,log):
+    checked()
+    with(w/log).open('xb')as f:p=subprocess.Popen(command,cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=f,stderr=subprocess.STDOUT)
+    status(phase,child_pid=p.pid,command=command);code=p.wait();checked()
+    if code:raise RuntimeError(phase+' exited '+str(code))
+with lease(w/'_worker.lock'):
+    if(w/'_started.json').exists():raise FileExistsError('existing watcher requires actual-handle audit, never blind restart')
+    atomic_json(w/'_started.json',dict(at=now(),pid=os.getpid(),bindings={str(p.relative_to(r)):s for p,s in bindings.items()}))
+    deadline=time.monotonic()+4*3600
+    try:
+        while not mp.exists():
+            checked();ps=subprocess.run(['ps','-p','72347','-o','stat=,command='],capture_output=True,text=True)
+            if ps.returncode or ps.stdout.strip().startswith('Z'):raise RuntimeError('source acquisition exited without a completed prior release')
+            if 'scripts/acquire_pmc.py'not in ps.stdout or '--run-id global-pmc-continuation-20261027-22'not in ps.stdout:raise RuntimeError('source process identity changed')
+            if time.monotonic()>=deadline:raise TimeoutError('watch observation limit; source process remains untouched')
+            status('waiting_on_verified_live_source',source_pid=72347);time.sleep(20)
+        original=json.loads(mp.read_text());assert original['output_id']==prior
+        atomic_json(w/'_source-bindings.json',dict(at=now(),prior_manifest_sha256=file_hash(mp),source_ledger_sha256=file_hash(ledger),plan_sha256=file_hash(plan)))
+        child([sys.executable,'-u','scripts/release_licensed_articles.py','--base-run','global-pmc-continuation-20261027-22-normalized','--output-id',output,'--supersedes',prior,'--plan',str(plan),'--source-ledger',str(ledger),'--config',str(cfg)],'licensed_narrative_release','_release.log')
+        report=r/'docs/research/selected-expansion-20261030-01/pmc22-reference-audit.json'
+        child([sys.executable,'-u',str(audit_script),'--run',output,'--output',str(report)],'independent_raw_reference_audit','_reference.log')
+        m=r/'data/manifests'/output/'consumption.json';status('audited_leaf_ready_not_globally_merged',consumption_sha256=file_hash(m),reference_audit_sha256=file_hash(report))
+    except Exception as e:status('watcher_stopped',error_type=type(e).__name__,error=str(e));raise

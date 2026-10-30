@@ -1,0 +1,43 @@
+from pathlib import Path
+import json,os,subprocess,sys,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/selected-expansion-20261030-01';run='global-selected-preaudit-20261030-index'
+mp=r/'data/manifests'/run/'consumption.json';config=r/'configs/acquisition/global-expansion-20261024/frozen-selection-preaudit-20261030.json'
+audit=r/'docs/research/selected-expansion-20261030-01/preaudit-independent.json'
+near_run='global-selected-lexical-20261030-01';near_config=r/'configs/acquisition/global-expansion-20261024/selected-lexical-preaudit-20261030.json'
+bindings={p:file_hash(p)for p in [Path(__file__),config,r/'src/raed_agritrust/selection_view.py',r/'src/raed_agritrust/near_duplicate_audit.py',r/'scripts/audit_selected_index.py']}
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('controller input/implementation changed: '+str(p))
+def status(phase,**extra):atomic_json(w/'_pipeline-status.json',dict(at=now(),pid=os.getpid(),status=phase,run_id=run,near_run_id=near_run,formal_R1=0,active_pointer_changed=False,**extra))
+def execute(command,phase,log):
+    checked()
+    with(w/log).open('xb')as output:
+        p=subprocess.Popen(command,cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=output,stderr=subprocess.STDOUT)
+        status(phase,child_pid=p.pid,command=command);code=p.wait()
+    if code:raise RuntimeError(phase+' exited '+str(code))
+    checked()
+with lease(w/'_pipeline.lock'):
+    assert not(w/'_pipeline-started.json').exists(),'Do not restart an existing pipeline without auditing its actual handle'
+    atomic_json(w/'_pipeline-started.json',dict(at=now(),pid=os.getpid(),bindings={str(p.relative_to(r)):s for p,s in bindings.items()}))
+    try:
+        builder=json.loads((w/'_build-started.json').read_text())['pid']
+        status('waiting_for_existing_builder',child_pid=builder)
+        while True:
+            ps=subprocess.run(['ps','-p',str(builder),'-o','stat=,command='],capture_output=True,text=True)
+            if ps.returncode or ps.stdout.strip().startswith('Z'):break
+            assert '_build_pre_audit.py'in ps.stdout and str(sys.executable)in ps.stdout,'builder PID identity changed'
+            checked();time.sleep(10)
+        if not mp.exists():raise RuntimeError('builder exited without a complete frozen view; no restart attempted')
+        execute([sys.executable,'-u','scripts/audit_selected_index.py','--root',str(r),'--config',str(config),'--run-id',run,'--output',str(audit)],'independent_selection_audit','_independent.log')
+        m=json.loads(mp.read_text());a=json.loads(audit.read_text())
+        assert a['status']=='passed'and a['consumption_sha256']==file_hash(mp)and a['index_eligible_chunks']==m['index_eligible_chunks']
+        cfg=dict(schema_version='global-lexical-near-audit-v1',hamming_radius=3,shingle_width=3,min_features=20,jaccard_min_percent=90,
+            source_kind='selected_view',corpus_sha256=m['corpus_sha256'],consumption_path=str(mp.relative_to(r)),consumption_sha256=file_hash(mp),reserve_bytes=100*1024**3,
+            selection_audit_ref=dict(path=str(audit.relative_to(r)),sha256=file_hash(audit)))
+        with near_config.open('x')as f:json.dump(cfg,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+        execute([sys.executable,'-u','scripts/audit_global_near_duplicates.py','--config',str(near_config),'--run-id',near_run,'--max-hours','4'],'global_lexical_audit','_near.log')
+        status('lexical_audit_completed_not_activated',selection_audit_sha256=file_hash(audit))
+    except Exception as e:status('pipeline_stopped',error_type=type(e).__name__,error=str(e));raise

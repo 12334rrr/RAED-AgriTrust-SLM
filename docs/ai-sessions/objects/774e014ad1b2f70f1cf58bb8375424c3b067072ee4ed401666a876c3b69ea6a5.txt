@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,os,subprocess,sys
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd();w=r/'data/interim/selected-closure-20261030-01';w.mkdir(exist_ok=True)
+script=r/'data/interim/selected-expansion-20261030-01/_close_after_near.py'
+with(w/'_supervisor.log').open('xb')as f:p=subprocess.Popen([sys.executable,'-u',str(script.relative_to(r))],cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+with(w/'_launch.json').open('x')as f:json.dump(dict(at=now(),pid=p.pid),f,indent=2)
+print(p.pid)

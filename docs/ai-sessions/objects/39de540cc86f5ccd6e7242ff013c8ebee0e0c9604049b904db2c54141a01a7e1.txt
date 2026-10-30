@@ -1,0 +1,35 @@
+"""Recoverable cold storage of this turn's closed audit computation database."""
+from pathlib import Path
+import gzip,hashlib,json,os,subprocess
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();source=r/'data/interim/global-selected-lexical-20261030-01/_features.sqlite'
+target=source.with_name(source.name+'.recovery.gz');partial=target.with_name(target.name+'.partial')
+out=r/'docs/research/selected-expansion-20261030-01/feature-storage.json'
+def closed():
+    result=subprocess.run(['lsof','-nP','--',str(source)],capture_output=True,text=True)
+    assert result.returncode==1 and not result.stdout and not result.stderr,'database has a live reader or lsof failed'
+assert not out.exists()and not target.exists()and not partial.exists()
+mp=r/'data/manifests/global-selected-lexical-20261030-01/consumption.json'
+assert json.loads(mp.read_text())['status']=='lexical_audit_complete'
+assert subprocess.run(['ps','-p','90754','-o','pid='],capture_output=True).returncode!=0
+with lease(source.parent/'_worker.lock'):
+    closed();st=source.stat();assert st.st_nlink==1 and not source.is_symlink()
+    sha=file_hash(source)
+    with source.open('rb')as original,partial.open('xb')as sink:
+        with gzip.GzipFile(fileobj=sink,mode='wb',compresslevel=1,mtime=int(st.st_mtime))as archive:
+            while chunk:=original.read(8*1024**2):archive.write(chunk)
+        sink.flush();os.fsync(sink.fileno())
+    observed=hashlib.sha256();size=0
+    with gzip.open(partial,'rb')as stream:
+        while chunk:=stream.read(8*1024**2):observed.update(chunk);size+=len(chunk)
+    assert observed.hexdigest()==sha and size==st.st_size
+    assert file_hash(source)==sha and source.stat().st_mtime_ns==st.st_mtime_ns
+    closed();partial.rename(target)
+    report=dict(schema_version='recoverable-audit-feature-storage-v1',at=now(),source_path=str(source.relative_to(r)),source_sha256=sha,source_bytes=st.st_size,source_mtime_ns=st.st_mtime_ns,
+        archive_path=str(target.relative_to(r)),archive_sha256=file_hash(target),archive_bytes=target.stat().st_size,
+        bytes_reclaimed=st.st_size-target.stat().st_size,full_decompression_sha_and_size_verified=True,source_rehash_before_unlink_verified=True,no_live_handles_before_and_after_compression=True,
+        state='verified_archive_before_ordinary_path_removal',scope='Closed intermediate SimHash/token computation DB. Serving dependencies use frozen selected sources and emitted JSONL artifacts; restore the original ordinary path with xb, check SHA/bytes and restore mtime before any historical feature SQL analysis.')
+    atomic_json(out,report);source.unlink();report['state']='ordinary_path_coldstored_recoverable';atomic_json(out,report)
+    print(json.dumps(report,indent=2))

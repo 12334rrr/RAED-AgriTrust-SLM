@@ -1,0 +1,6 @@
+from pathlib import Path
+import json
+from raed_agritrust.selection_view import build
+root=Path.cwd()
+result=build(root,root/'configs/acquisition/global-expansion-20261024/frozen-selection-preaudit-20261030.json','global-selected-preaudit-20261030-index')
+print(json.dumps(result,ensure_ascii=False,indent=2))

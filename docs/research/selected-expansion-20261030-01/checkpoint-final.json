@@ -1,0 +1,302 @@
+{
+  "active_cohorts": 35,
+  "active_context_pointer": {
+    "consumption_path": "data/manifests/selected-closed-context-20261030-01/contexts.json",
+    "consumption_sha256": "91cc9fec0b820ea943b64ed7066b56d09f3f4383ed15d5d4721f5be65c1c471f",
+    "run_id": "global-selected-closed-20261030-index",
+    "schema_version": "active-selected-context-v1",
+    "serving_mode": "on_demand_from_frozen_selection"
+  },
+  "active_engineering_chunks": 962060,
+  "active_pointer": {
+    "audit_path": "docs/research/selected-expansion-20261030-01/closed-view-independent-audit.json",
+    "audit_sha256": "4cc7660a6e65187d0d77dd9efe3ab110e1e60ffc4a7c3516ee8655b8d391ad05",
+    "consumption_path": "data/manifests/global-selected-closed-20261030-index/consumption.json",
+    "consumption_sha256": "24d81d99e3a37ba25f94cc5478fc54871e9b1970cff96d2a66b18b24930d1a52",
+    "run_id": "global-selected-closed-20261030-index",
+    "schema_version": "active-consolidated-index-v1"
+  },
+  "at": "2026-10-30T09:04:37+00:00",
+  "baseline_head": "f04b306",
+  "cli_verified": {
+    "full_record_chars": 1830,
+    "query_ids_equal_actual_http": true,
+    "query_results": 5,
+    "run_id": "global-selected-closed-20261030-index"
+  },
+  "conclusion_artifacts": [
+    {
+      "bytes": 2225,
+      "path": "docs/research/selected-expansion-20261030-01/activation-http-proof.json",
+      "sha256": "53d3b7755a04964acc54712ee5031b274f177703faca574434f992f7e30a32b7"
+    },
+    {
+      "bytes": 328,
+      "path": "docs/research/selected-expansion-20261030-01/active-http-proof.json",
+      "sha256": "ff204c67818ee145df6af2f5ca381eeb4506678e05ee516d4dbfb4ad8fe0d622"
+    },
+    {
+      "bytes": 13035,
+      "path": "docs/research/selected-expansion-20261030-01/checkpoint.json",
+      "sha256": "db24196f96dc3c1620ed467f30242ccd00d0547db8cadc7c334bac32669f23ed"
+    },
+    {
+      "bytes": 1585,
+      "path": "docs/research/selected-expansion-20261030-01/closed-membership-comparison.json",
+      "sha256": "daaa4f9c327ad04157cde725d322363eb0af0f6dca610bcaa88067448a20ec83"
+    },
+    {
+      "bytes": 5137,
+      "path": "docs/research/selected-expansion-20261030-01/closed-view-independent-audit.json",
+      "sha256": "4cc7660a6e65187d0d77dd9efe3ab110e1e60ffc4a7c3516ee8655b8d391ad05"
+    },
+    {
+      "bytes": 1065,
+      "path": "docs/research/selected-expansion-20261030-01/feature-storage.json",
+      "sha256": "6ceea0cc7abe01c9a2af7ba21182eebb54692ff86f16ba348fe7148c4e1c49a0"
+    },
+    {
+      "bytes": 88045,
+      "path": "docs/research/selected-expansion-20261030-01/ilri-rights-inventory.json",
+      "sha256": "7aba2604a4c9779f6388502594bf303fa166d9b805389549f1f5c93589ed8fd9"
+    },
+    {
+      "bytes": 1561,
+      "path": "docs/research/selected-expansion-20261030-01/new-lexical-reference-audit.json",
+      "sha256": "cf78230436c705f495c5c0c08534c66a7c62b4688abf3690f59159ce5adc0a38"
+    },
+    {
+      "bytes": 1714,
+      "path": "docs/research/selected-expansion-20261030-01/pmc22-recovery-reference-audit.json",
+      "sha256": "026772a2c73ec7eb7ed57f40978722245bd235cb999123eb6b55ec6ecacf523e"
+    },
+    {
+      "bytes": 5139,
+      "path": "docs/research/selected-expansion-20261030-01/preaudit-independent.json",
+      "sha256": "7ef3bfa0f7ed6f9dbb8afa35a614f2f2c33172a79ddd7b3455a2a0d0055b1e09"
+    },
+    {
+      "bytes": 1199,
+      "path": "docs/research/selected-expansion-20261030-01/preaudit-membership-comparison.json",
+      "sha256": "75b7e28018f5a5199ffc4a4d45b03895fef1971d48f339078fa3f168f37555a0"
+    }
+  ],
+  "corpus_sha256": "a35552d625f987a5916e18bd43b22287b23345446160ed3d3187d353c86a9c3c",
+  "disk_free_bytes": 108995649536,
+  "formal_R1_added": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "goal_status": "active",
+  "live_processes": [
+    {
+      "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/selection-activation-20261030-01/_consume_ilri_continuation.py",
+      "expected": "_consume_ilri_continuation.py",
+      "live": true,
+      "pid": 68943
+    },
+    {
+      "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/run_pmc_waves.py --discovery data/manifests/global-pmc-broad-discovery-20261024-01/search-partitions.json --first-search data/interim/global-near-duplicate-20261027-01/_previously-assigned-pmc-ids.json --prior-run global-pmc-broad-20261024-11 --run-id global-pmc-continuation-supervisor-20261030-01 --max-hours 4 --wave-prefix global-pmc-continuation-20261027 --versions data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+      "expected": "run_pmc_waves.py",
+      "live": true,
+      "pid": 72342
+    },
+    {
+      "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u /Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_pmc.py --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --search /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-01/_search-wave-23.json --run-id global-pmc-continuation-20261027-23 --config-dir /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-01/_configs-wave-23 --versions /Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+      "expected": "--run-id global-pmc-continuation-20261027-23",
+      "live": true,
+      "pid": 96473
+    },
+    {
+      "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u data/interim/selected-expansion-20261030-01/_consume_next_waves.py",
+      "expected": "_consume_next_waves.py",
+      "live": true,
+      "pid": 190
+    },
+    {
+      "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u -m raed_agritrust.dashboard --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --run-id global-wave01-20261024-02-full --port 8767",
+      "expected": "raed_agritrust.dashboard",
+      "live": true,
+      "pid": 83394
+    }
+  ],
+  "local_log_refs": [
+    {
+      "bytes": 115684,
+      "path": "data/interim/selected-expansion-20261030-01/_tests-final-portable.log",
+      "sha256": "2c5be1be46ac53e3da7891d49b90114355d58f5d028ab75a9d10ceea4ade816a"
+    },
+    {
+      "bytes": 115684,
+      "path": "data/interim/selected-expansion-20261030-01/_tests-final.log",
+      "sha256": "405920fc9e8054d0646f5797a0d2f6845d6e15f134ae5642e8ec34cee96adbf1"
+    },
+    {
+      "bytes": 4634,
+      "path": "data/interim/selected-expansion-20261030-01/_selection-tests.log",
+      "sha256": "267fdbe14e06beb8efd2919aab9a668e1fa0e7ceeb81cea09b6ed8993379d697"
+    },
+    {
+      "bytes": 2882,
+      "path": "data/interim/selected-expansion-20261030-01/_selection-tests-v2.log",
+      "sha256": "d3a92f9f0bf0024e92564ac62077765cef55edf6326b5d28bf973a33f4030078"
+    },
+    {
+      "bytes": 2980,
+      "path": "data/interim/selected-expansion-20261030-01/_selection-tests-v3.log",
+      "sha256": "0711dd41e3090db49e808ff1be7dea704bdd50c9d02b128ebb1228afbbfac756"
+    },
+    {
+      "bytes": 2980,
+      "path": "data/interim/selected-expansion-20261030-01/_selection-tests-v4.log",
+      "sha256": "f79d74d69d44e9f83ca1d84fbe07b2ac5bc022808b62d82b2ada19361310dd43"
+    },
+    {
+      "bytes": 160459,
+      "path": "data/interim/selected-expansion-20261030-01/_build.log",
+      "sha256": "340c2428e4067d59a6799b61d1bd0cb8b180ccf8f7b87dd50ae679994b6a82d5"
+    },
+    {
+      "bytes": 12851,
+      "path": "data/interim/selected-expansion-20261030-01/_independent.log",
+      "sha256": "df129c091033fa138e85a6439d772f5f0659d30e5c2acb7f77281fd066f3293a"
+    },
+    {
+      "bytes": 61361,
+      "path": "data/interim/selected-expansion-20261030-01/_near.log",
+      "sha256": "b5f39a5374cb61efe488bf7de74e8cda29fb9aac080ae2af611d7ed4b8177875"
+    },
+    {
+      "bytes": 73,
+      "path": "data/interim/selected-expansion-20261030-01/_activation.log",
+      "sha256": "7f9c4163eae096823669987d184eed68cfe65df56cf4271b05e87e27a1c305da"
+    },
+    {
+      "bytes": 6762,
+      "path": "data/interim/selected-expansion-20261030-01/_cli-record.json",
+      "sha256": "2b1df2e334e9c46848a614c71b0c852522b71fdaf06e498ac1bebd258ae152a9"
+    },
+    {
+      "bytes": 34150,
+      "path": "data/interim/selected-expansion-20261030-01/_cli-query.json",
+      "sha256": "ba3eb0ddec8ecefab6d976c8e73f6eb87a8711719aa2b6a46e3486140301d182"
+    },
+    {
+      "bytes": 1065,
+      "path": "data/interim/selected-expansion-20261030-01/_feature-storage.log",
+      "sha256": "ffab018fc716b96779d592a3295c7ac396a759934e9675ce6214954d03bf9bc3"
+    }
+  ],
+  "metadata_counts": {
+    "applicable_conditions_null": 962060,
+    "crop_null": 962060,
+    "growth_stage_null": 962060,
+    "language_known": 962060,
+    "region_null": 962060,
+    "validity_null": 962060
+  },
+  "net_new_engineering_chunks": 100713,
+  "new_ids": 100749,
+  "observed_states": {
+    "data/interim/global-ilri-detail-continuation-20261030-01/_status.json": {
+      "active_batch": "global-ilri-detail-continuation-20261030-01-b0071",
+      "at": "2026-10-30T09:03:13+00:00",
+      "completed_batches": 71,
+      "config_sha256": "1452217774c2ca7ffac69639f3831280aba57fb916a505b0112aeeff3faf435b",
+      "cost": 0,
+      "expected_unique_urls": 9867,
+      "formal_R1": 0,
+      "formal_R3": 0,
+      "formal_R4": 0,
+      "parse_failures": 0,
+      "parse_review_records": 786,
+      "parsed_abstract_records": 989,
+      "parsed_records": 1775,
+      "pid": 68943,
+      "requests": 1777,
+      "run_id": "global-ilri-detail-continuation-20261030-01",
+      "schema_version": "ilri-publication-details-controller-v1",
+      "status": "acquiring_and_parsing_publication_details",
+      "teacher_calls": 0,
+      "transferred_bytes": 184157731,
+      "unacquired_urls": 8092,
+      "verified_bytes": 184157731,
+      "verified_objects": 1775
+    },
+    "data/interim/global-pmc-continuation-supervisor-20261030-01/_status.json": {
+      "at": "2026-10-30T08:33:55+00:00",
+      "command": [
+        "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+        "-u",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/scripts/acquire_pmc.py",
+        "--root",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+        "--search",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-01/_search-wave-23.json",
+        "--run-id",
+        "global-pmc-continuation-20261027-23",
+        "--config-dir",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-continuation-supervisor-20261030-01/_configs-wave-23",
+        "--versions",
+        "/Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json"
+      ],
+      "deadline": 1793357021.309112,
+      "log": "data/interim/global-pmc-continuation-supervisor-20261030-01/_wave-23.log",
+      "pid": 96473,
+      "remaining_ids": 149239,
+      "status": "running",
+      "wave": 23
+    },
+    "data/interim/pmc22-license-consumption-20261030-01/_status.json": {
+      "active_pointer_changed": false,
+      "at": "2026-10-30T08:35:11+00:00",
+      "error": "licensed_narrative_release exited 1",
+      "error_type": "RuntimeError",
+      "formal_R1": 0,
+      "output_id": "global-pmc-continuation22-licensed-20261030-index",
+      "pid": 88549,
+      "source_run": "global-pmc-continuation-20261027-22",
+      "status": "watcher_stopped"
+    },
+    "data/interim/pmc22-relative-recovery-20261030-01/_status.json": {
+      "at": "2026-10-30T08:45:21+00:00",
+      "consumption_sha256": "24e8c2ba433d12a3a9e629275f31462e70dfcbf9c383d00f2c4f75eace4859ef",
+      "failed_output_preserved": "global-pmc-continuation22-licensed-20261030-index",
+      "formal_R1": 0,
+      "index_eligible_chunks": 15667,
+      "output_id": "global-pmc-continuation22-licensed-recovery-20261030-index",
+      "pid": 98034,
+      "reference_audit_sha256": "026772a2c73ec7eb7ed57f40978722245bd235cb999123eb6b55ec6ecacf523e",
+      "status": "audited_leaf_ready_not_globally_merged"
+    },
+    "data/interim/pmc23-24-license-consumption-20261030-01/_status.json": {
+      "active_pointer_changed": false,
+      "at": "2026-10-30T09:04:19+00:00",
+      "completed": [],
+      "formal_R1": 0,
+      "pid": 190,
+      "source_pid": 96473,
+      "status": "waiting_for_verified_live_source",
+      "wave": 23
+    },
+    "data/interim/selected-closure-20261030-01/_status.json": {
+      "active_pointer_changed": false,
+      "at": "2026-10-30T08:29:01+00:00",
+      "audit_sha256": "4cc7660a6e65187d0d77dd9efe3ab110e1e60ffc4a7c3516ee8655b8d391ad05",
+      "formal_R1": 0,
+      "index_eligible_chunks": 962060,
+      "pid": 91352,
+      "run_id": "global-selected-closed-20261030-index",
+      "status": "closed_view_audited_ready_for_activation"
+    }
+  },
+  "old_ids_quarantined": 36,
+  "parent_contexts": 500088,
+  "previous_goal_turn": "progress",
+  "reserve_bytes": 107374182400,
+  "schema_version": "selected-expansion-checkpoint-v1",
+  "scope": "Current 35-leaf view activated after complete actual graph, original fields/parents/docs/byte pointers/logical SHA and observed relation closure checks plus real HTTP. Qualification, semantic recall, independent agronomic evaluation and research acceptance remain unproven; acquisition continues.",
+  "separate_audited_pmc22_leaf_chunks_not_globally_merged": 15667,
+  "source_requests_or_training_calls_added_by_audits": 0,
+  "tests_passed": 649,
+  "tests_skipped": 0
+}

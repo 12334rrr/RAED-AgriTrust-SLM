@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,os,subprocess,sys
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd();w=r/'data/interim/selected-expansion-20261030-01'
+script=w/'_build_pre_audit.py'
+with(w/'_build.log').open('xb')as f:p=subprocess.Popen([sys.executable,'-u',str(script.relative_to(r))],cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+with(w/'_build-started.json').open('x')as f:json.dump(dict(at=now(),pid=p.pid,run_id='global-selected-preaudit-20261030-index'),f,indent=2)
+print(p.pid)

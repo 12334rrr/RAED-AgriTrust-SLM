@@ -1,6 +1,8 @@
 from pathlib import Path
 from contextlib import closing
 import json, math, sqlite3, tempfile, unittest
+import importlib.util
+from unittest.mock import patch
 from raed_agritrust.selection_view import build,View,VERSION,activate
 from raed_agritrust.auto_release.index_v2 import build_sharded_index
 from raed_agritrust.data_pipeline.contract import text_hash,digest,file_hash
@@ -103,5 +105,63 @@ class SelectionViewTests(unittest.TestCase):
         with self.assertRaises(ValueError):parent_fields(parent,row,{'path':'fixture','sha256':'x'})
         self.cfg['index_source_runs']=['left'];self.config.write_text(json.dumps(self.cfg))
         with self.assertRaises(ValueError):build(self.root,self.config,'missing-index-fixture')
+
+    def test_selected_near_stream_matches_materialized_oracle_and_closes_full_leaf_union(self):
+        from raed_agritrust.near_duplicate_audit import run,VERSION as NEAR_VERSION,MASK
+        from raed_agritrust.selection_view import lexical_source_bindings
+        body=' '.join('word'+chr(97+i//26)+chr(97+i%26)for i in range(180))
+        self.add_leaf('longs', [('long-a',body+' dose 40 mg','long-a','train',{}),('long-b',body+' dose 4 mg','long-b','test',{})])
+        self.cfg['index_source_runs'].append('longs');self.config.write_text(json.dumps(self.cfg))
+        m,v=self.view();base=self.root/'data/processed/acquisition-release/view-fixture'
+        mp=self.root/'data/manifests/view-fixture/consumption.json'
+        cfg=dict(schema_version=NEAR_VERSION,hamming_radius=3,shingle_width=3,min_features=5,jaccard_min_percent=90,
+            source_kind='selected_view',corpus_sha256=m['corpus_sha256'],consumption_path=str(mp.relative_to(self.root)),consumption_sha256=file_hash(mp),reserve_bytes=0)
+        near=self.root/'configs/near.json';near.write_text(json.dumps(cfg))
+        with patch('raed_agritrust.near_duplicate_audit.signature',return_value=MASK):a=run(self.root,near,'selected-near')
+        materialized=self.root/'materialized.jsonl'
+        materialized.write_bytes(''.join(json.dumps(item['record'],ensure_ascii=False,sort_keys=True)+'\n'for item in v.page(0,20)[0]).encode('utf-8'))
+        self.assertEqual(file_hash(materialized),m['corpus_sha256'])
+        cfg.pop('source_kind');cfg['corpus_path']='materialized.jsonl'
+        physical_config=self.root/'configs/materialized-near.json';physical_config.write_text(json.dumps(cfg))
+        with patch('raed_agritrust.near_duplicate_audit.signature',return_value=MASK):b=run(self.root,physical_config,'materialized-near')
+        self.assertEqual(a['metrics'],b['metrics']);self.assertEqual(a['metrics']['lexical_near_relations'],1)
+        self.assertEqual((self.root/a['artifacts'][0]['path']).read_bytes(),(self.root/b['artifacts'][0]['path']).read_bytes())
+        self.assertNotIn('corpus_path',a);self.assertEqual(a['source_kind'],'selected_view')
+        self.assertEqual(a['formal_R1'],0)
+        changed=[dict(i)for i in self.inputs];changed[0]['sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'identical frozen subset'):lexical_source_bindings(self.root,a,changed,self.cfg['index_source_runs'])
+        ap=self.root/'data/manifests/selected-near/consumption.json'
+        self.cfg['lexical_audits'].append(dict(path=str(ap.relative_to(self.root)),sha256=file_hash(ap)))
+        closed_config=self.root/'configs/closed-view.json';closed_config.write_text(json.dumps(self.cfg))
+        closed=build(self.root,closed_config,'closed-view-fixture')
+        self.assertEqual(closed['index_eligible_chunks'],2)
+        script=Path(__file__).resolve().parents[1]/'scripts/audit_selected_index.py'
+        spec=importlib.util.spec_from_file_location('independent_selected_audit',script)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        output=self.root/'docs/research/selected-audit.json'
+        report=module.audit(self.root,closed_config,'closed-view-fixture',output)
+        self.assertTrue(report['lexical_source_bindings_independently_verified'])
+        self.assertEqual(report['index_eligible_chunks'],2)
+        with self.assertRaises(FileExistsError):module.audit(self.root,closed_config,'closed-view-fixture',output)
+        # Verify a real, unpatched signature audit with the separate scalar algorithm.
+        real_config=self.root/'configs/real-near.json';real_cfg=json.loads(near.read_text());real_config.write_text(json.dumps(real_cfg))
+        real=run(self.root,real_config,'real-selected-near')
+        self.assertGreater(real['metrics']['lexical_near_relations'],0)
+        script=script.with_name('verify_lexical_relations.py');spec=importlib.util.spec_from_file_location('independent_lexical_relations',script)
+        verifier=importlib.util.module_from_spec(spec);spec.loader.exec_module(verifier)
+        report=verifier.audit(self.root,'real-selected-near',self.root/'docs/research/real-near-verified.json')
+        self.assertTrue(report['full_family_group_edge_closure_reconstructed'])
+        self.assertEqual(report['all_actual_member_fields_checked'],m['index_eligible_chunks'])
+
+    def test_selected_near_rejects_false_logical_hash_without_a_completed_report(self):
+        from raed_agritrust.near_duplicate_audit import run,VERSION as NEAR_VERSION
+        m,v=self.view();v.close();base=self.root/'data/processed/acquisition-release/view-fixture'
+        mp=self.root/'data/manifests/view-fixture/consumption.json';m['corpus_sha256']='0'*64
+        mp.write_text(json.dumps(m));(base/'consumption.json').write_bytes(mp.read_bytes())
+        cfg=dict(schema_version=NEAR_VERSION,hamming_radius=3,shingle_width=3,min_features=5,jaccard_min_percent=90,
+            source_kind='selected_view',corpus_sha256=m['corpus_sha256'],consumption_path=str(mp.relative_to(self.root)),consumption_sha256=file_hash(mp),reserve_bytes=0)
+        near=self.root/'configs/near.json';near.write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(ValueError,'logical corpus hash mismatch'):run(self.root,near,'false-logical-near')
+        self.assertFalse((self.root/'data/manifests/false-logical-near/consumption.json').exists())
 
 if __name__=='__main__':unittest.main()

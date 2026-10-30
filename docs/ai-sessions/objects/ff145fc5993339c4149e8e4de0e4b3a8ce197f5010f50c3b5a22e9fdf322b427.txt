@@ -1,0 +1,31 @@
+from pathlib import Path
+import json,shutil,subprocess
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd();w=r/'data/interim/selected-expansion-20261030-01';d=r/'docs/research/selected-expansion-20261030-01'
+pointer=json.loads((r/'data/manifests/active-consolidated-index.json').read_text());assert pointer['run_id']=='global-selected-closed-20261030-index'
+mp=r/pointer['consumption_path'];m=json.loads(mp.read_text());assert file_hash(mp)==pointer['consumption_sha256']and m['index_eligible_chunks']==962060
+tests=w/'_tests-final-portable.log';assert 'Ran 649 tests'in tests.read_text()and tests.read_text().rstrip().endswith('OK')
+record=json.loads((w/'_cli-record.json').read_text());query=json.loads((w/'_cli-query.json').read_text());http=json.loads((d/'activation-http-proof.json').read_text())
+assert len(record['result']['text'])==1830 and len(query['result'])==5
+assert [x['chunk_id']for x in query['result']]==http['queries'][0]['ids']
+processes=[]
+for pid,expected in [(68943,'_consume_ilri_continuation.py'),(72342,'run_pmc_waves.py'),(96473,'--run-id global-pmc-continuation-20261027-23'),(190,'_consume_next_waves.py'),(83394,'raed_agritrust.dashboard')]:
+    ps=subprocess.run(['ps','-p',str(pid),'-o','command='],capture_output=True,text=True)
+    command=ps.stdout.strip();live=ps.returncode==0 and expected in command
+    processes.append(dict(pid=pid,expected=expected,live=live,command=command if live else None));assert live,(pid,expected)
+states={}
+for rel in ['data/interim/global-ilri-detail-continuation-20261030-01/_status.json','data/interim/global-pmc-continuation-supervisor-20261030-01/_status.json','data/interim/pmc23-24-license-consumption-20261030-01/_status.json','data/interim/pmc22-license-consumption-20261030-01/_status.json','data/interim/pmc22-relative-recovery-20261030-01/_status.json','data/interim/selected-closure-20261030-01/_status.json']:
+    states[rel]=json.loads((r/rel).read_text())
+assert states['data/interim/pmc22-relative-recovery-20261030-01/_status.json']['status']=='audited_leaf_ready_not_globally_merged'
+artifacts=[dict(path=str(p.relative_to(r)),sha256=file_hash(p),bytes=p.stat().st_size)for p in sorted(d.glob('*.json'))if p.name!='checkpoint-final.json']
+logs=['_tests-final-portable.log','_tests-final.log','_selection-tests.log','_selection-tests-v2.log','_selection-tests-v3.log','_selection-tests-v4.log','_build.log','_independent.log','_near.log','_activation.log','_cli-record.json','_cli-query.json','_feature-storage.log']
+report=dict(schema_version='selected-expansion-checkpoint-v1',at=now(),baseline_head='f04b306',goal_status='active',previous_goal_turn='progress',active_pointer=pointer,active_context_pointer=json.loads((r/'data/manifests/active-corpus-context.json').read_text()),
+    active_engineering_chunks=962060,active_cohorts=35,net_new_engineering_chunks=100713,new_ids=100749,old_ids_quarantined=36,parent_contexts=m['parent_contexts'],formal_R1_added=0,formal_R3=0,formal_R4=0,
+    corpus_sha256=m['corpus_sha256'],metadata_counts=m['metadata_counts'],tests_passed=649,tests_skipped=0,live_processes=processes,observed_states=states,conclusion_artifacts=artifacts,
+    local_log_refs=[dict(path=str((w/name).relative_to(r)),sha256=file_hash(w/name),bytes=(w/name).stat().st_size)for name in logs],disk_free_bytes=shutil.disk_usage(r).free,reserve_bytes=100*1024**3,
+    cli_verified=dict(run_id=record['run_id'],full_record_chars=1830,query_results=5,query_ids_equal_actual_http=True),
+    separate_audited_pmc22_leaf_chunks_not_globally_merged=15667,source_requests_or_training_calls_added_by_audits=0,
+    scope='Current 35-leaf view activated after complete actual graph, original fields/parents/docs/byte pointers/logical SHA and observed relation closure checks plus real HTTP. Qualification, semantic recall, independent agronomic evaluation and research acceptance remain unproven; acquisition continues.')
+with(d/'checkpoint-final.json').open('x')as f:json.dump(report,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+print('Checkpoint written:962060 active, 649 tests, five verified live process handles')

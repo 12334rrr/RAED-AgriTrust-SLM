@@ -1,0 +1,7 @@
+from pathlib import Path
+import json
+r=Path.cwd();c=r/'configs/acquisition/global-expansion-20261024'
+old=json.loads((c/'pmc20-21-licensed-recovery-20261030.json').read_text())
+union=json.loads((c/'frozen-selection-preaudit-20261030.json').read_text())
+cfg={**old['article_config'],'baseline_corpora':[{'path':i['path'],'sha256':i['sha256']}for i in union['inputs']]}
+with(c/'pmc22-licensed-20261030.json').open('x')as f:json.dump(cfg,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')

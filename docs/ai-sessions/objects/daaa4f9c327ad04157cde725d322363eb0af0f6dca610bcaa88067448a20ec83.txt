@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-30T08:23:45+00:00",
+  "formal_R1_added": 0,
+  "net_change_from_previous": 100713,
+  "new_actual_selected_ids": 100749,
+  "new_view_members": 962060,
+  "no_new_ids_outside_frozen_pre_view": true,
+  "quarantined_from_pre_view": 36,
+  "references": {
+    "global-selected-closed-20261030-index": {
+      "manifest_path": "data/manifests/global-selected-closed-20261030-index/consumption.json",
+      "manifest_sha256": "24d81d99e3a37ba25f94cc5478fc54871e9b1970cff96d2a66b18b24930d1a52",
+      "selection_sha256": "b4cc42dd2bfc28f0d588d76e9f09f4255e26f34e07624374f0f4d9b38e451f04"
+    },
+    "global-selected-preaudit-20261030-index": {
+      "manifest_path": "data/manifests/global-selected-preaudit-20261030-index/consumption.json",
+      "manifest_sha256": "f112dd7d433630901a8a655484ea17c4b3635df65992b05e25466a1611c281e4",
+      "selection_sha256": "5b8d8f488e25d3d4f7ddd2933754c365d7c717a8dd4226cedf39f83af4981421"
+    },
+    "global-selected-union-20261028-03-index": {
+      "manifest_path": "data/manifests/global-selected-union-20261028-03-index/consumption.json",
+      "manifest_sha256": "ea8cfe1a8708592e7dd586acdbd1f49834222d1ad077e965c78d0933a64f7b15",
+      "selection_sha256": "5cba02df53d3d483b6f90a4ed4581603bf2517b32ea0c6dd32757fe2d3d26f98"
+    }
+  },
+  "removed_actual_previous_ids": 36,
+  "retained_actual_previous_ids": 861311,
+  "schema_version": "selected-id-membership-comparison-v1",
+  "scope": "Exact actual SQLite ID sets after full frozen graph closure. Engineering members only; activation is separately verified.",
+  "status": "passed"
+}

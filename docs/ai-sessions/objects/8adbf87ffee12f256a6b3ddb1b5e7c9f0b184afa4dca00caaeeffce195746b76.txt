@@ -1,0 +1,43 @@
+"""Inventory only primary-article signals; never grant rights from a footer."""
+from pathlib import Path
+from collections import Counter
+import json,re
+from urllib.parse import urlsplit
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd();refs=[];manifests=[]
+for prefix in ['global-ilri-publication-details-20261028-01','global-ilri-detail-continuation-20261030-01']:
+    for mp in sorted((r/'data/manifests').glob(prefix+'-b*/consumption.json')):
+        m=json.loads(mp.read_text());assert m['schema_version']=='ilri-publication-detail-batch-v1'and m['status']=='quarantine_projection_complete'
+        p=r/m['records_path'];assert p.resolve().is_relative_to(r/'data/quarantine/ilri')and file_hash(p)==m['records_sha256']
+        refs.extend([dict(path=str(mp.relative_to(r)),sha256=file_hash(mp)),dict(path=m['records_path'],sha256=m['records_sha256'])]);manifests.append(m)
+types=Counter();access=Counter();counts=Counter();seen=set();signals=[]
+for m in manifests:
+    batch=0
+    with(r/m['records_path']).open()as f:
+        for line in f:
+            row=json.loads(line);batch+=1;url=row['canonical_url'];assert url not in seen;seen.add(url)
+            counts['records']+=1;counts['with_abstract']+=int(bool(row.get('abstract')))
+            counts[row['parse_status']]+=1
+            for field in row.get('fields',[]):
+                if field['name']=='publication_type':types[field['text']]+=1
+                if field['name']=='accessibility':access[field['text']]+=1
+            primary_cc=[]
+            for link in row.get('observed_primary_article_links',[]):
+                u=urlsplit(link['url'])
+                if u.hostname=='creativecommons.org'and re.fullmatch(r'/licenses/[a-z-]+/[0-9.]+/?',u.path):primary_cc.append(link['url'])
+            primary_text='\n'.join(field['text']for field in row.get('fields',[]))
+            mentions=bool(re.search(r'creative commons|CC[ -]BY|copyright|all rights reserved|noncommercial',primary_text,re.I))
+            counts['primary_cc_url_records']+=bool(primary_cc);counts['primary_rights_word_records']+=mentions
+            if primary_cc or mentions:signals.append(dict(record_id=row['record_id'],canonical_url=url,source_path=row['source_path'],source_sha256=row['source_sha256'],primary_cc_urls=primary_cc,rights_word_signal=mentions,scope='Uncalibrated primary-article signal; may be quotation or third-party content, not a purpose decision.'))
+    assert batch==m['verified_objects']
+for ref in refs:assert file_hash(r/ref['path'])==ref['sha256']
+dest=r/'data/quarantine/ilri/global-ilri-rights-inventory-20261030-01/signals.jsonl';dest.parent.mkdir(parents=True,exist_ok=False)
+with dest.open('x')as f:
+    for row in signals:f.write(json.dumps(row,ensure_ascii=False,sort_keys=True)+'\n')
+report=dict(schema_version='ilri-primary-rights-signal-inventory-v1',at=now(),status='completed_inventory_only',completed_batches=len(manifests),counts=dict(counts),publication_types=dict(types),accessibility_values=dict(access),
+    input_refs=refs,signal_path=str(dest.relative_to(r)),signal_sha256=file_hash(dest),script_sha256=file_hash(Path(__file__)),formal_R1_added=0,purpose_grants_added=0,
+    official_rights_rechecked_url='https://www.ilri.org/rights-and-permissions',official_open_policy_rechecked_url='https://www.ilri.org/open',
+    scope='All completed batches at frozen enumeration time, not the live unfinished queue. Site CC-BY-4.0 declaration has exceptions; publication type, accessibility and keyword/URI observations do not establish per-publication abstract ownership or linked full-text permission.')
+with(r/'docs/research/selected-expansion-20261030-01/ilri-rights-inventory.json').open('x')as f:json.dump(report,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+print(json.dumps({k:v for k,v in report.items()if k!='input_refs'},ensure_ascii=False,indent=2))

@@ -8,7 +8,7 @@ Relations propose leakage groups, not factual equivalence or content deletion.
 from array import array
 from collections import Counter
 from functools import lru_cache
-from hashlib import blake2b
+from hashlib import blake2b, sha256
 from itertools import groupby
 import json
 import os
@@ -102,6 +102,53 @@ def protected_profile(text):
             tuple(re.findall(r'不得|不能|禁止|不应|禁用|\b(?:not|never|without|must|only)\b', text, re.I)))
 
 
+class FrozenSource:
+    """Read physical JSONL or every selected ID without a second corpus copy."""
+    def __init__(self, root, cfg, frozen):
+        self.root=root;self.cfg=cfg;self.frozen=frozen
+        self.kind=cfg.get('source_kind','jsonl')
+        self.bindings=[];self.code_bindings=[];self.description={'source_kind':self.kind}
+        if self.kind=='jsonl':
+            path=(root/cfg['corpus_path']).resolve()
+            if not path.is_relative_to(root)or file_hash(path)!=cfg['corpus_sha256']:
+                raise ValueError('frozen input changed')
+            self.path=path;self.bindings.append(dict(path=str(path.relative_to(root)),sha256=cfg['corpus_sha256']))
+            self.description['corpus_path']=str(path.relative_to(root))
+        elif self.kind=='selected_view':
+            from . import selection_view
+            name=frozen.get('output_id','')
+            if (frozen.get('schema_version')!=selection_view.VERSION or frozen.get('status')!='ready'
+                    or not re.fullmatch('[a-z0-9][a-z0-9-]{2,90}',name)
+                    or frozen.get('corpus_storage')!='logical_selected_jsonl_stream_not_materialized'):
+                raise ValueError('not a complete frozen selected view')
+            self.base=root/'data/processed/acquisition-release'/name
+            self.bindings=[dict(path=str((self.base/'consumption.json').relative_to(root)),sha256=cfg['consumption_sha256']),
+                dict(path=str((self.base/'selection.sqlite').relative_to(root)),sha256=frozen['selection_sha256'])]
+            self.code_bindings=[(Path(selection_view.__file__),file_hash(Path(selection_view.__file__)))]
+            self.bindings.extend(frozen.get('dependencies',[]))
+            for source in frozen['index_sources']:self.bindings.extend(source['dependencies'])
+            if file_hash(self.base/'consumption.json')!=cfg['consumption_sha256']:raise ValueError('selected manifest copy changed')
+            self.description['source_view']=dict(path=cfg['consumption_path'],sha256=cfg['consumption_sha256'])
+            self.description['source_reader_module_sha256']=self.code_bindings[0][1]
+            self.description['logical_corpus_verification']='all selected rows reserialized in frozen ordinal order and SHA-256 matched'
+        else:raise ValueError('unsupported audit source kind')
+
+    def rows(self):
+        if self.kind=='jsonl':
+            with self.path.open(encoding='utf-8')as source:
+                for line in source:yield json.loads(line)
+        else:
+            from .selection_view import View
+            view=View(self.root,self.frozen,self.base);logical=sha256()
+            try:
+                for cid, in view.db.execute('SELECT cid FROM selected ORDER BY ordinal'):
+                    row=view.get(cid)
+                    logical.update((json.dumps(row,ensure_ascii=False,sort_keys=True)+'\n').encode())
+                    yield row
+                if logical.hexdigest()!=self.cfg['corpus_sha256']:raise ValueError('selected logical corpus hash mismatch')
+            finally:view.close()
+
+
 def run(root, config_path, run_id, max_hours=24):
     root = Path(root).resolve()
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,90}', run_id) or not 0 < max_hours <= 24:
@@ -113,14 +160,15 @@ def run(root, config_path, run_id, max_hours=24):
     threshold = cfg['jaccard_min_percent']
     if not 80 <= threshold <= 100 or not 5 <= cfg['min_features'] <= 100:
         raise ValueError('invalid lexical threshold')
-    corpus = root/cfg['corpus_path']; manifest = root/cfg['consumption_path']
-    if not corpus.resolve().is_relative_to(root) or not manifest.resolve().is_relative_to(root):
+    manifest = root/cfg['consumption_path']
+    if not config_path.is_relative_to(root) or not manifest.resolve().is_relative_to(root):
         raise ValueError('input outside project')
-    if file_hash(corpus) != cfg['corpus_sha256'] or file_hash(manifest) != cfg['consumption_sha256']:
+    if file_hash(manifest) != cfg['consumption_sha256']:
         raise ValueError('frozen input changed')
     frozen = json.loads(manifest.read_text())
     if frozen.get('indexed_id_coverage') != 1.0 or frozen['corpus_sha256'] != cfg['corpus_sha256']:
         raise ValueError('input was not fully indexed')
+    source_spec=FrozenSource(root,cfg,frozen)
     config_sha = file_hash(config_path); module_sha = file_hash(Path(__file__))
     work = root/'data/interim'/run_id; destination = root/'data/quarantine/near-duplicates'/run_id
     deadline = time.monotonic()+max_hours*3600
@@ -133,12 +181,15 @@ def run(root, config_path, run_id, max_hours=24):
     def report(state, **extra):
         atomic_json(work/'_status.json', dict(schema_version=VERSION, at=now(), pid=os.getpid(),
                     run_id=run_id, status=state, metrics=dict(metrics), config_sha256=config_sha,
+                    source_kind=source_spec.kind,
                     corpus_sha256=cfg['corpus_sha256'], module_sha256=module_sha,
                     formal_R1=0, semantic_recall='not_measured', **extra))
 
     def check_deadline():
         if time.monotonic() >= deadline:
             raise TimeoutError('audit observation deadline; partial artifacts retained, no complete claim')
+        if shutil.disk_usage(root).free < cfg['reserve_bytes']:
+            raise OSError('audit disk reserve reached; partial artifacts retained')
 
     with lease(work/'_worker.lock'):
         if destination.exists() or (work/'_features.sqlite').exists():
@@ -150,9 +201,9 @@ def run(root, config_path, run_id, max_hours=24):
         db.execute('CREATE TABLE texts(n INTEGER PRIMARY KEY,cid TEXT UNIQUE,family TEXT,group_id TEXT,split TEXT,signature BLOB,tokens BLOB,protected TEXT)')
         db.execute('CREATE TABLE bands(band INTEGER,key INTEGER,n INTEGER)')
         try:
-            with corpus.open() as source:
-                for ordinal, line in enumerate(source):
-                    row = json.loads(line)
+            source=source_spec.rows()
+            try:
+                for ordinal, row in enumerate(source):
                     if not all(row.get(k) for k in ('chunk_id','source_family','split_group_id','split','text')):
                         raise ValueError('incomplete corpus identity/split')
                     values = tokens(row['text']); features = shingles(values, 3)
@@ -169,6 +220,7 @@ def run(root, config_path, run_id, max_hours=24):
                     metrics['observed_records'] += 1
                     if metrics['observed_records'] % 10000 == 0:
                         db.commit(); report('fingerprinting_global_corpus'); check_deadline()
+            finally:source.close()
             db.commit()
             if metrics['observed_records'] != frozen['index_eligible_chunks']:
                 raise ValueError('corpus record coverage differs from manifest')
@@ -225,18 +277,29 @@ def run(root, config_path, run_id, max_hours=24):
                                  potential_cross_split=conflict))+'\n')
             metrics['components'] = len(splits)
             metrics['potential_cross_split_components'] = sum(len(s)>1 for s in splits.values())
-            for path, expected in [(corpus,cfg['corpus_sha256']),(manifest,cfg['consumption_sha256']),
-                                   (config_path,config_sha),(Path(__file__),module_sha)]:
+            bindings=[dict(path=str(manifest.relative_to(root)),sha256=cfg['consumption_sha256']),
+                dict(path=str(config_path.relative_to(root)),sha256=config_sha)]+source_spec.bindings
+            unique={}
+            for ref in bindings:
+                if ref['path']in unique and unique[ref['path']]!=ref:raise ValueError('conflicting frozen audit dependencies')
+                unique[ref['path']]=ref
+            bindings=list(unique.values())
+            for ref in bindings:
+                path=(root/ref['path']).resolve();expected=ref['sha256']
+                if not path.is_relative_to(root):raise ValueError('audit dependency outside project')
                 if file_hash(path) != expected:
                     raise ValueError('input or implementation changed during audit')
+            for path,expected in [(Path(__file__),module_sha)]+source_spec.code_bindings:
+                if file_hash(path)!=expected:raise ValueError('source reader implementation changed during audit')
             destination.mkdir(parents=True)
             artifacts = []
             for source, name in [(work/'_relations.jsonl','relations.jsonl'),(work/'_cluster-members.jsonl','cluster-members.jsonl')]:
                 target = destination/name; source.rename(target)
                 artifacts.append(dict(path=str(target.relative_to(root)),sha256=file_hash(target)))
             result = dict(schema_version=VERSION, at=now(), run_id=run_id,status='lexical_audit_complete',
-                          metrics=dict(metrics), corpus_path=cfg['corpus_path'],corpus_sha256=cfg['corpus_sha256'],
+                          metrics=dict(metrics), **source_spec.description,corpus_sha256=cfg['corpus_sha256'],
                           consumption_sha256=cfg['consumption_sha256'],config_sha256=config_sha,module_sha256=module_sha,
+                          consumption_path=cfg['consumption_path'],dependencies=bindings,
                           artifacts=artifacts, formal_R1=0,formal_R3=0,formal_R4=0,
                           radius_candidate_enumeration='all eligible records, all four bands, no candidate or recent-row cap',
                           semantic_recall='not_measured',jaccard_threshold=threshold/100,

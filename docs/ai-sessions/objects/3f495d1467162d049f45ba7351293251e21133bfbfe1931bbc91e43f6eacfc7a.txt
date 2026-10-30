@@ -1,0 +1,21 @@
+from pathlib import Path
+import json
+from raed_agritrust.data_pipeline.contract import file_hash
+r=Path.cwd();cdir=r/'configs/acquisition/global-expansion-20261024'
+cfg=json.loads((cdir/'frozen-selection-union-20261028.json').read_text())
+proof=json.loads((r/'docs/research/selection-activation-20261030-01/checkpoint.json').read_text())
+added=0
+for item in proof['six_new_leaf_audits']:
+    ap=r/item['reference_audit_path'];assert file_hash(ap)==item['sha256']
+    audit=json.loads(ap.read_text());name=item['run_id'];mp=r/'data/manifests'/name/'consumption.json'
+    m=json.loads(mp.read_text());cp=r/'data/processed/acquisition-release'/name/'knowledge_corpus.jsonl'
+    assert audit['run_id']==m['output_id']==name and audit['actual_index_ids_equal_corpus']is True
+    assert audit['all_chunk_spans_checked']==m['index_eligible_chunks']and audit['manifest_sha256']==file_hash(mp)
+    assert audit['corpus_sha256']==m['corpus_sha256']==file_hash(cp)
+    cfg['inputs'].append(dict(run_id=name,path=str(cp.relative_to(r)),sha256=m['corpus_sha256'],consumption_path=str(mp.relative_to(r)),consumption_sha256=file_hash(mp)))
+    cfg['index_source_runs'].append(name);cfg['reference_audits'].append(dict(path=item['reference_audit_path'],sha256=item['sha256']))
+    added+=m['index_eligible_chunks']
+assert added==100753 and len(cfg['inputs'])==35 and len(cfg['index_source_runs'])==11
+out=cdir/'frozen-selection-preaudit-20261030.json'
+with out.open('x')as f:json.dump(cfg,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+print('Prepared complete frozen 35-leaf input; new leaf sum',added,'not global unique')
