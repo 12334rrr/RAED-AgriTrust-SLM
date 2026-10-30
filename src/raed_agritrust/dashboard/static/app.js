@@ -867,7 +867,7 @@ function openCorpusRecord(row) {
   const complete = row.content_completeness === 'complete_title_and_abstract' && row.boundary_repair?.approved_parent_sha256 === row.doc_version && row.char_start === 0 && row.char_end === row.boundary_repair?.approved_parent_chars;
   const content = make('section', 'record-section');
   content.append(make('h3', '', complete ? '全部归档标题与摘要字符' : '检索片段正文'));
-  content.append(make('p', 'chart-note', complete ? `已核对全部 ${num(row.char_end)} 个归档字符；上游摘要自身是否完整仍须核对出处，不能由字符覆盖推定。` : `本条是归档原文 ${row.char_start}–${row.char_end} 字符的检索片段，可能仅包含摘要的一部分；片段末尾不代表原文结束。`));
+  content.append(make('p', 'chart-note', complete ? `已核对全部 ${num(row.char_end)} 个归档字符；上游摘要自身是否完整仍须核对出处，不能由字符覆盖推定。` : `本条是归档原文 ${row.char_start}–${row.char_end} 字符的检索片段，可能仅包含原文的一部分；下方自动加载已入库上下文，片段末尾不代表原文结束。`));
   content.append(make('pre', '', row.text)); body.append(content);
   const context = make('section', 'record-section');
   const contextBody = make('div');
@@ -919,6 +919,7 @@ function openCorpusRecord(row) {
   const json = make('section', 'record-section'); json.append(make('h3', '', '本条检索记录 JSON'), make('pre', '', JSON.stringify(row, null, 2)));
   const tools = make('div', 'dialog-tools'); tools.append(button('复制 JSON', () => copy(JSON.stringify(row, null, 2))), button('保存本条 JSON', () => saveFile(JSON.stringify(row, null, 2), row.chunk_id + '.json', 'application/json'))); json.append(tools); body.append(json);
   $('knowledgeDialog').showModal();
+  if (!complete) readContext();
 }
 
 async function renderCorpus(host, preview = false) {

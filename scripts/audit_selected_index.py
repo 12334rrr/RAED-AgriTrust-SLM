@@ -96,8 +96,24 @@ def audit(root,config,run,out):
                 for edge in rows(p):join(cid_keys[edge['left_chunk_id']],cid_keys[edge['right_chunk_id']]);edge_count+=1
     expected={k:v for k,v in canonical.items()if bits[find(k)].bit_count()==1}
     assert input_count==m['input_rows'] and len(canonical)==m['exact_unique_before_closure']
-    assert len(before)==m['exact_only_selected'] and len(expected)==m['index_eligible_chunks']
+    assert len(before)==m['exact_only_selected']
     assert len(before)-len(expected)==m['additional_quarantine_from_lexical_closure'] and edge_count==m['lexical_relation_edges_consumed']
+    structural_proof=None;scope_raw_refs=[]
+    assert cfg.get('structural_audit')==m.get('structural_audit')
+    if cfg.get('structural_audit'):
+        scope=json.loads(check(cfg['structural_audit']).read_text());source=json.loads(check(scope['source_view']).read_text())
+        assert source['inputs']==cfg['inputs']and source['lexical_audits']==cfg['lexical_audits']
+        sp=check({'path':f"data/processed/acquisition-release/{source['output_id']}/selection.sqlite",'sha256':source['selection_sha256']})
+        from contextlib import closing
+        with closing(sqlite3.connect(sp.as_uri()+'?mode=ro',uri=True))as sdb:
+            assert {cid for cid, in sdb.execute('SELECT cid FROM selected')}=={v[0]for v in expected.values()}
+        from raed_agritrust.auto_release.jats_scope_reference import verify_scope
+        blocked,structural_proof=verify_scope(root,cfg['structural_audit'])
+        assert blocked.issubset({v[0]for v in expected.values()})and len(blocked)==m['additional_quarantine_from_structural_scope']
+        expected={k:v for k,v in expected.items()if v[0]not in blocked}
+        scope_raw_refs=json.loads(check(scope['raw_bindings']).read_text())
+    else:assert m.get('additional_quarantine_from_structural_scope',0)==0
+    assert len(expected)==m['index_eligible_chunks']
     del parents,weights,bits,owners,cid_keys,before
     for connection in legacy_connections.values():connection.close()
 
@@ -194,6 +210,7 @@ def audit(root,config,run,out):
         metadata_counts=dict(mdcounts),retained_by_cohort=dict(counts),removed_from_previous_active_index=len(removed),
         new_selected_physical_leaf_records=db.execute('SELECT count(*)FROM selected WHERE origin>0').fetchone()[0],
         script_sha256=script_sha,lexical_source_bindings_independently_verified=True,formal_R1=0,formal_R3=0,formal_R4=0,
+        structural_scope_reference_verification=structural_proof,
         scope='All selected original rows, actual BM25 documents, byte pointers, frozen parents and nullable metadata checked; exact-key rather than per-row graph independently reconstructs complete exact/family/observed-edge selection. Two real queries equal an oracle over every selected original text. Query equality is not independent agronomic Hit@5, semantic recall, factual or formal acceptance. All existing frozen source permissions/splits preserved.')
     view.close();db.close();parent.cache_clear()
     for h in handles.values():h.close()
@@ -201,6 +218,7 @@ def audit(root,config,run,out):
     for i in indices:i.close()
     assert file_hash(mp)==msha and file_hash(base/'selection.sqlite')==m['selection_sha256']
     for ref in m['dependencies']:assert file_hash(root/ref['path'])==ref['sha256']
+    for ref in scope_raw_refs:assert file_hash(root/ref['path'])==ref['sha256']
     assert file_hash(Path(__file__))==script_sha
     atomic_json(out,report);return report
 

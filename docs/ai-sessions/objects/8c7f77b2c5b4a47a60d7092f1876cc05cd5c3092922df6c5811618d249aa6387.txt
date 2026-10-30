@@ -1,0 +1,119 @@
+"""Acquire every audited observed detail URL in bounded registered batches.
+
+No linked publisher/handle/PDF requests. Canonical mismatches or incomplete
+HTML remain quarantine. A host denial stops every remaining batch.
+"""
+from pathlib import Path
+import json, os, shutil, sqlite3, time, urllib.robotparser
+from raed_agritrust.acquisition import Queue, lease, UA
+from raed_agritrust.ilri_publication import parse, VERSION
+from raed_agritrust.data_pipeline.contract import file_hash, digest, text_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json, now
+
+root=Path.cwd();run='global-ilri-detail-continuation-20261030-02';work=root/'data/interim'/run
+config_path=root/'configs/acquisition/global-expansion-20261024/ilri-detail-continuation-20261030-02.json'
+config_sha=file_hash(config_path);cfg=json.loads(config_path.read_text())
+bindings=[(config_path,config_sha)]
+for field in ('catalogue_manifest','catalogue_reference_audit','metadata','seed_plan','first_detail_plan','parser','text_projector','transport','script','continuation_parent','exclusion_audit'):
+    ref=cfg[field];path=root/ref['path'];assert file_hash(path)==ref['sha256'];bindings.append((path,ref['sha256']))
+seed=json.loads((root/cfg['seed_plan']['path']).read_text());first=json.loads((root/cfg['first_detail_plan']['path']).read_text())['objects'][0]
+rp=root/seed['robots_evidence']['path'];assert file_hash(rp)==seed['robots_evidence']['sha256'];bindings.append((rp,seed['robots_evidence']['sha256']))
+robots=urllib.robotparser.RobotFileParser();robots.parse(rp.read_text().splitlines())
+rows=list(map(json.loads,(root/cfg['metadata']['path']).open()));assert len(rows)==cfg['expected_unique_urls']
+assert len({row['canonical_url']for row in rows})==len(rows)
+for row in rows:assert robots.can_fetch(UA,row['canonical_url'])
+deadline=time.monotonic()+cfg['max_hours']*3600
+counts=dict(verified_objects=0,parsed_records=0,parsed_abstract_records=0,parse_review_records=0,parse_failures=0,verified_bytes=0,transferred_bytes=0,requests=0)
+completed=[];active=None;terminal='in_progress';host_next_retry=0
+
+def status(state,**extra):
+    atomic_json(work/'_status.json',dict(schema_version='ilri-publication-details-controller-v1',at=now(),pid=os.getpid(),
+        run_id=run,status=state,expected_unique_urls=len(rows),completed_batches=len(completed),active_batch=active,
+        **counts,unacquired_urls=len(rows)-counts['verified_objects'],config_sha256=config_sha,
+        formal_R1=0,formal_R3=0,formal_R4=0,cost=0,teacher_calls=0,**extra))
+
+def project_batch(state,batch_id):
+    dest=root/'data/quarantine/ilri'/batch_id;dest.mkdir(parents=True,exist_ok=False)
+    out=dest/'publication_records.jsonl';parsed=abstracts=review=failed=verified=bytecount=0
+    with out.open('x')as writer:
+        for obj in state['objects']:
+            if obj['state']!='downloaded_verified':continue
+            spec=obj['spec'];raw=root/spec['path'];assert file_hash(raw)==obj['sha256'] and raw.stat().st_size==obj['bytes']
+            verified+=1;bytecount+=obj['bytes']
+            try:
+                row=parse(raw.read_bytes().decode('utf-8'),canonical_url=spec['url'],source_path=spec['path'],source_sha256=obj['sha256'])
+                for field in row['fields']:
+                    span=field['source_span'];source=raw.read_bytes().decode('utf-8')
+                    assert source[span['start']:span['end']]==field['html'] and text_hash(field['html'])==span['sha256']
+                parsed+=1;abstracts+=int(bool(row['abstract']));review+=int(row['parse_status']!='fields_extracted')
+            except (ValueError,UnicodeError)as exc:
+                row=dict(schema_version=VERSION,canonical_url=spec['url'],source_path=spec['path'],source_sha256=obj['sha256'],
+                    parse_status='parse_failed',error_type=type(exc).__name__,rights=spec['rights'],formal_R1=0)
+                failed+=1
+            writer.write(json.dumps(row,ensure_ascii=False)+'\n')
+    report=dict(schema_version='ilri-publication-detail-batch-v1',at=now(),run_id=batch_id,status='quarantine_projection_complete',
+        verified_objects=verified,verified_bytes=bytecount,parsed_records=parsed,parsed_abstract_records=abstracts,
+        parse_review_records=review,parse_failures=failed,records_path=str(out.relative_to(root)),records_sha256=file_hash(out),
+        queue_snapshot_sha256=file_hash(root/'data/interim'/batch_id/'_status.json'),parser_sha256=cfg['parser']['sha256'],
+        formal_R1=0,formal_R3=0,formal_R4=0,indexed_chunks=0,
+        scope='Full selected primary-article HTML fields and text preserved as candidates. Not linked document full text, per-publication rights, current agricultural advice, factual calibration or new knowledge qualification.')
+    atomic_json(root/'data/manifests'/batch_id/'consumption.json',report)
+    return report
+
+with lease(work/'_worker.lock'):
+    try:
+        assert not (work/'_started.json').exists(),'Do not blindly restart an existing controller; audit live handles and frozen batches first'
+        atomic_json(work/'_started.json',dict(at=now(),pid=os.getpid(),config_sha256=config_sha))
+        for start in range(0,len(rows),cfg['batch_size']):
+            if time.monotonic()+max(0,host_next_retry-time.time())>=deadline:
+                terminal='source_cooldown_exceeds_observation_budget';break
+            while time.time()<host_next_retry:
+                status('waiting_for_source_cooldown');time.sleep(min(30,max(.1,host_next_retry-time.time())))
+            if time.monotonic()>=deadline:terminal='time_budget_partial';break
+            if counts['transferred_bytes']>=cfg['max_transfer_bytes'] or counts['requests']>=cfg['max_requests']:
+                terminal='transfer_or_request_budget_partial';break
+            if shutil.disk_usage(root).free<seed['reserve_bytes']+seed['expanded_max_bytes']:
+                terminal='disk_reserve_partial';break
+            assert all(file_hash(path)==sha for path,sha in bindings),'Frozen input/implementation drift'
+            batch_id=run+f'-b{start//cfg["batch_size"]:04d}';active=batch_id;objects=[]
+            for row in rows[start:start+cfg['batch_size']]:
+                url=row['canonical_url'];ident=digest(url)
+                spec={**seed['objects'][0], 'url':url,'object_id':ident,
+                    'dataset':'ILRI出版物详情[隔离:逐篇许可与正文待审]',
+                    'path':f'data/raw/external/ilri/{run}/{ident}.html'}
+                if url==first['url']:spec={**first,'object_id':ident}
+                objects.append(spec)
+            plan={**seed,'run_id':batch_id,'objects':objects,
+                'max_requests':min(2*len(objects),cfg['max_requests']-counts['requests']),
+                'max_transfer_bytes':min(128*1024**2,cfg['max_transfer_bytes']-counts['transferred_bytes'])}
+            pp=work/f'_plan-{start//cfg["batch_size"]:04d}.json';assert not pp.exists();atomic_json(pp,plan)
+            worker=Queue(root,plan);stopping=None
+            while True:
+                status('acquiring_and_parsing_publication_details')
+                state=worker.run()
+                if state['status']=='snapshot_complete':break
+                if any(o['state']=='blocked_access'for o in state['objects']):stopping='host_access_denied_remaining_urls_stopped';break
+                if state['status']=='blocked_by_resource' or any(o['state']=='blocked_by_resource'for o in state['objects']):stopping='resource_boundary_partial';break
+                with sqlite3.connect((worker.directory/'_queue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as q:
+                    retry=q.execute("SELECT MIN(MAX(o.next_retry,s.next_retry))FROM object o JOIN source s ON o.source_id=s.id WHERE o.state IN ('queued','retry_wait')AND o.attempts<2 AND s.blocked=0").fetchone()[0]
+                    requests=q.execute('SELECT COUNT(*)FROM attempt WHERE http IS NOT NULL').fetchone()[0]
+                if requests>=plan['max_requests'] or retry is None:break
+                if time.monotonic()+max(0,retry-time.time())>=deadline:stopping='source_cooldown_exceeds_observation_budget';break
+                while time.time()<retry:time.sleep(min(30,max(.1,retry-time.time())))
+            report=project_batch(state,batch_id);completed.append(dict(run_id=batch_id,manifest_sha256=file_hash(root/'data/manifests'/batch_id/'consumption.json')))
+            for field in ('verified_objects','verified_bytes','parsed_records','parsed_abstract_records','parse_review_records','parse_failures'):counts[field]+=report[field]
+            with sqlite3.connect((worker.directory/'_queue.sqlite').resolve().as_uri()+'?mode=ro',uri=True)as q:
+                counts['transferred_bytes']+=q.execute('SELECT COALESCE(SUM(bytes),0)FROM attempt').fetchone()[0]
+                counts['requests']+=q.execute('SELECT COUNT(*)FROM attempt WHERE http IS NOT NULL').fetchone()[0]
+                host_next_retry=q.execute('SELECT COALESCE(MAX(next_retry),0)FROM source').fetchone()[0]
+            if stopping:terminal=stopping;break
+            status('batch_projection_complete')
+        else:terminal='all_declared_detail_urls_attempted'
+        assert all(file_hash(path)==sha for path,sha in bindings)
+        result=dict(schema_version='ilri-publication-details-controller-v1',at=now(),run_id=run,status=terminal,
+            expected_unique_urls=len(rows),**counts,unacquired_urls=len(rows)-counts['verified_objects'],batches=completed,
+            config_sha256=config_sha,formal_R1=0,formal_R3=0,formal_R4=0,indexed_chunks=0,
+            scope='Bounded attempts of audited archive detail URLs only. All extracted fields remain quarantine; external handles and publisher files are discovery links, never fetched by this controller.')
+        atomic_json(root/'data/manifests'/run/'consumption.json',result);status(terminal)
+    except BaseException as exc:
+        status('controller_failed',error_type=type(exc).__name__,error=str(exc)[:160]);raise

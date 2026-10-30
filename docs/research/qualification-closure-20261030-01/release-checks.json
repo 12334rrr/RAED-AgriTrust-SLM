@@ -1,0 +1,20 @@
+{
+  "all_62_main_archive_entries_verified_in_git_index": true,
+  "at": "2026-10-30T12:31:14+00:00",
+  "browser_visual_check": "unavailable; actual HTTP, syntax and synthetic DOM checked separately",
+  "immutable_main_session_verification": "Verified 89 session manifest(s), 1211 archived artifact(s)",
+  "pre_closeout_staging_check": {
+    "at": "2026-10-30T12:30:27+00:00",
+    "forbidden_paths": [],
+    "json_files_parsed": 26,
+    "reviewed_staged_files": 104,
+    "root_whitelist_passed": true,
+    "schema_version": "reviewed-staging-check-v1",
+    "scope": "Limited credential-pattern scan plus manual source/path review, not a guarantee of absence of all sensitive material. User application files, raw/training material, active partials and transient locks excluded. Main session snapshot may be appended after this check; same checks repeated then.",
+    "secret_pattern_hits": [],
+    "staged_bytes": 2050761,
+    "staged_diff_check": "passed"
+  },
+  "scope": "Results recorded after main immutable session. This closeout adds its own report/helper snapshots; final staged-path/credential/diff and verify-all checks are repeated before commit. Commit is anchored by git log of the immutable manifest, avoiding a self-referential commit hash.",
+  "tests_passed": 668
+}

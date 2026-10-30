@@ -1,0 +1,25 @@
+"""Fresh immutable PMC24 release after resource stop, with nested scope gate."""
+from pathlib import Path
+import json,os,subprocess,sys
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/qualification-closure-20261030-01'
+cfg=r/'configs/acquisition/global-expansion-20261024/pmc24-scope-licensed-20261030.json'
+prototype=r/'data/interim/pmc23-24-license-consumption-20261030-01/_wave-24-licensed.json'
+assert not cfg.exists()
+with cfg.open('x')as f:json.dump(json.loads(prototype.read_text()),f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+source='global-pmc-continuation-20261027-24';output='global-pmc-continuation24-scope-20261030-index'
+proof=r/'docs/research/qualification-closure-20261030-01/pmc24-scope-reference-audit.json'
+commands=[['scripts/release_licensed_articles.py','--base-run',source+'-normalized','--output-id',output,'--supersedes',source+'-index',
+    '--plan','data/interim/global-pmc-continuation-supervisor-20261030-01/_configs-wave-24/pmc-fulltext.json',
+    '--source-ledger',f'data/manifests/{source}/sources.normalization.json','--config',str(cfg.relative_to(r))],
+    ['data/interim/global-index-20261026-01/_audit_article_release.py','--run',output,'--output',str(proof.relative_to(r))]]
+for i,command in enumerate(commands):
+    with(w/f'_pmc24-scope-{i}.log').open('xb')as log:
+        child=subprocess.Popen([sys.executable,'-u',*command],cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=log,stderr=subprocess.STDOUT)
+    atomic_json(w/'_pmc24-scope-status.json',dict(at=now(),pid=os.getpid(),child_pid=child.pid,status='running_release'if i==0 else'running_raw_reference_audit',output_id=output,active_pointer_changed=False))
+    code=child.wait()
+    if code:
+        atomic_json(w/'_pmc24-scope-status.json',dict(at=now(),status='stopped',exit_code=code,stage=i,output_id=output,active_pointer_changed=False));raise RuntimeError('PMC24 scope recovery exit '+str(code))
+mp=r/'data/manifests'/output/'consumption.json';m=json.loads(mp.read_text())
+atomic_json(w/'_pmc24-scope-status.json',dict(at=now(),status='audited_leaf_not_globally_merged',output_id=output,index_eligible_chunks=m['index_eligible_chunks'],manifest_sha256=file_hash(mp),reference_audit_sha256=file_hash(proof),nested_jats_scope=m['nested_jats_scope'],active_pointer_changed=False,formal_R1=0))

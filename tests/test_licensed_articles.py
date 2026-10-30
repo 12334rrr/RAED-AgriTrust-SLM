@@ -78,6 +78,12 @@ class LicensedArticleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'normalized source version'):
             assert_source_version({'source_hash':'a'*64},{'article_sha256':'b'*64})
 
+    def test_nested_media_block_cannot_pass_as_ordinary_paragraph(self):
+        row=dict(content={'text':'Wheat evidence.'},metadata=dict(evidence_class='research_fulltext',source_positions=[]))
+        chunk=dict(text='Wheat evidence for this field.',char_start=0,char_end=10)
+        self.assertIn('nested_media_block_scope_excluded',narrative_codes(row,chunk,r'\bpesticides?\b',[dict(char_start=5,char_end=20)]))
+        self.assertNotIn('nested_media_block_scope_excluded',narrative_codes(row,chunk,r'\bpesticides?\b',[dict(char_start=10,char_end=20)]))
+
     def test_adjacent_ali_reference_and_prose_keep_the_exact_uri(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp).resolve()

@@ -1,0 +1,38 @@
+from pathlib import Path
+import subprocess,sys
+r=Path.cwd();q='docs/research/qualification-closure-20261030-01/'
+tracked=[
+'README.md','docs/data/selected-index-view.zh-CN.md','docs/adr/0015-nested-jats-media-scope.md',
+'src/raed_agritrust/data_pipeline/context_boundaries.py','src/raed_agritrust/data_pipeline/jats_scope.py',
+'src/raed_agritrust/auto_release/jats_scope_reference.py','src/raed_agritrust/auto_release/licensed_articles.py',
+'src/raed_agritrust/selection_view.py','src/raed_agritrust/dashboard/static/app.js',
+'scripts/audit_selected_context_boundaries.py','scripts/audit_selected_jats_scope.py','scripts/audit_selected_index.py',
+'tests/test_context_boundaries.py','tests/test_jats_scope.py','tests/test_selection_view.py','tests/test_licensed_articles.py',
+'configs/acquisition/global-expansion-20261024/frozen-selection-scope-20261030.json',
+'configs/acquisition/global-expansion-20261024/pmc24-scope-licensed-20261030.json',
+'configs/acquisition/global-expansion-20261024/ilri-detail-continuation-20261030-02.json',
+'data/manifests/active-consolidated-index.json','data/manifests/active-corpus-context.json',
+'data/manifests/global-selected-scope-20261030-index/consumption.json',
+'data/manifests/selected-scope-context-20261030-01/contexts.json',
+'data/manifests/global-pmc-continuation24-scope-20261030-index/consumption.json',
+'data/manifests/global-pmc-continuation23-licensed-20261030-index/consumption.json',
+'docs/research/selected-expansion-20261030-01/pmc23-reference-audit.json']
+tracked += [str(p.relative_to(r))for p in sorted((r/q).iterdir())if p.suffix in ('.json','.md')]
+tracked=list(dict.fromkeys(tracked));work=r/'data/interim/qualification-closure-20261030-01'
+helpers=['_inventory_space.py','_index_duplicates.py','_coldstore_closed_work.py','_native_storage_probe.py','_native_storage_batch.py',
+'_compress_inactive_shards.py','_build_scope_view.py','_activate_scope.py','_verify_http.py','_check_context_ui.mjs','_context-ui-check.json',
+'_recover_pmc24_scope.py','_prepare_ilri02.py','_consume_ilri_continuation02.py','_consume_pmc25_26_scope.py','_checkpoint.py','_checkpoint_final.py']
+extra=[str((work/name).relative_to(r))for name in helpers]
+extra += ['data/interim/global-index-20261026-01/_audit_article_release.py','scripts/run_pmc_waves.py',
+'data/interim/pmc23-24-license-consumption-20261030-01/_wave-23-licensed.json']
+for rel in tracked+extra:
+    p=r/rel;assert p.is_file()and p.stat().st_size<=2000000,rel
+subprocess.run(['git','add','--',*tracked],cwd=r,check=True)
+command=[sys.executable,'-m','raed_agritrust.cli','record','--root','.', '--session','2026-10-30-qualification-closure-01']
+for rel in tracked+extra:command+=['--file',rel]
+subprocess.run(command,cwd=r,check=True)
+manifest=r/'docs/ai-sessions/2026-10-30-qualification-closure-01/manifest.json';assert manifest.exists()
+import json
+m=json.loads(manifest.read_text());snapshots=[str(manifest.relative_to(r))]+[item['archive_path']for item in m['artifacts']]
+subprocess.run(['git','add','--',*snapshots],cwd=r,check=True)
+print('Reviewed result files',len(tracked),'archived inputs',len(tracked+extra))

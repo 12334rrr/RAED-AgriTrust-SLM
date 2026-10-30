@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,os,subprocess
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd();base=r/'data/interim';rows=[]
+m=json.loads((r/'data/manifests/global-selected-closed-20261030-index/consumption.json').read_text())
+dependencies={x['path']for x in m['dependencies']}
+for directory,dirs,files in os.walk(base):
+    dirs[:]=[x for x in dirs if x not in ('__pycache__','_runtime','node_modules')]
+    for name in files:
+        p=Path(directory)/name
+        if p.is_symlink():continue
+        st=p.stat()
+        if st.st_size<128*1024**2 or name.endswith(('.gz','.bz2','.zip','.zst')):continue
+        rows.append(dict(path=str(p.relative_to(r)),bytes=st.st_size,mtime_ns=st.st_mtime_ns,nlink=st.st_nlink,active_dependency=str(p.relative_to(r))in dependencies))
+rows.sort(key=lambda x:-x['bytes'])
+out=r/'data/interim/qualification-closure-20261030-01/_space-inventory.json'
+with out.open('x')as f:json.dump(dict(at=now(),files=rows),f,indent=2)
+print(json.dumps(rows[:45],indent=2))

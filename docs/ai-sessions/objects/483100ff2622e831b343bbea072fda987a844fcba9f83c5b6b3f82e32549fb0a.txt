@@ -1,0 +1,43 @@
+"""Wait for the actual scope-audit process, then build/audit; never activate."""
+from pathlib import Path
+import json,os,subprocess,sys,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+from raed_agritrust.selection_view import build
+r=Path.cwd();w=r/'data/interim/qualification-closure-20261030-01'
+report=r/'docs/research/qualification-closure-20261030-01/nested-jats-scope.json'
+cfg=r/'configs/acquisition/global-expansion-20261024/frozen-selection-scope-20261030.json'
+run='global-selected-scope-20261030-index';proof=r/'docs/research/qualification-closure-20261030-01/scope-view-independent-audit.json'
+template=r/'configs/acquisition/global-expansion-20261024/frozen-selection-closed-20261030.json'
+bindings={p:file_hash(p)for p in [Path(__file__),template,r/'src/raed_agritrust/selection_view.py',r/'scripts/audit_selected_index.py',r/'src/raed_agritrust/auto_release/jats_scope_reference.py']}
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('scope controller code/input binding changed')
+def status(phase,**extra):atomic_json(w/'_scope-controller-status.json',dict(at=now(),pid=os.getpid(),status=phase,active_pointer_changed=False,**extra))
+with lease(w/'_scope-controller.lock'):
+    if(w/'_scope-controller-started.json').exists():raise FileExistsError('immutable controller already started')
+    atomic_json(w/'_scope-controller-started.json',dict(at=now(),pid=os.getpid(),bindings={str(p.relative_to(r)):s for p,s in bindings.items()}))
+    deadline=time.monotonic()+3600
+    try:
+        while not report.exists():
+            checked();p=subprocess.run(['ps','-p','8627','-o','stat=,command='],capture_output=True,text=True)
+            if p.returncode or p.stdout.strip().startswith('Z')or 'scripts/audit_selected_jats_scope.py'not in p.stdout:raise RuntimeError('actual source-scope audit process ended without a report')
+            if time.monotonic()>deadline:raise TimeoutError('scope audit observation limit')
+            status('waiting_for_actual_scope_audit',source_pid=8627);time.sleep(15)
+        data=json.loads(report.read_text());assert data['status']=='complete'
+        bindings[report]=file_hash(report);checked()
+        config=json.loads(template.read_text());config['structural_audit']=dict(path=str(report.relative_to(r)),sha256=file_hash(report))
+        with cfg.open('x')as f:json.dump(config,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+        bindings[cfg]=file_hash(cfg)
+        status('building_scope_filtered_view',output_id=run,excluded_selected_chunks=data['counts']['excluded_selected_chunks'])
+        m=build(r,cfg,run);checked()
+        command=[sys.executable,'-u','scripts/audit_selected_index.py','--root','.', '--config',str(cfg.relative_to(r)),'--run-id',run,'--output',str(proof.relative_to(r))]
+        with(w/'_scope-view-independent.log').open('xb')as log:
+            child=subprocess.Popen(command,cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=log,stderr=subprocess.STDOUT)
+        status('independent_complete_scope_and_selection_audit',output_id=run,child_pid=child.pid,index_eligible_chunks=m['index_eligible_chunks'])
+        code=child.wait();checked()
+        if code:raise RuntimeError('independent audit exit '+str(code))
+        a=json.loads(proof.read_text());assert a['status']=='passed'and a['structural_scope_reference_verification']['status']=='passed'
+        status('independently_audited_ready_for_activation',output_id=run,index_eligible_chunks=m['index_eligible_chunks'],manifest_sha256=file_hash(r/'data/manifests'/run/'consumption.json'),audit_sha256=file_hash(proof))
+    except Exception as e:status('controller_stopped',error_type=type(e).__name__,error=str(e));raise

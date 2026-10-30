@@ -19,6 +19,7 @@ from ..acquisition import lease, validate_asset
 from ..data_pipeline.contract import digest, file_hash, normalize, validate_chunk
 from ..data_pipeline.inventory import atomic_json, now
 from ..data_pipeline.jats import read, XLINK
+from ..data_pipeline import jats_scope
 from ..data_pipeline.pipeline import final_record
 from ..data_pipeline.store import Store
 from ..sources import PURPOSES
@@ -135,7 +136,7 @@ def article_basis(root, obj, terms):
         verdict={p: ('yes' if p in ('download', 'index') else 'unknown') for p in PURPOSES})
 
 
-def narrative_codes(row, chunk, risk_pattern):
+def narrative_codes(row, chunk, risk_pattern, nested_blocks=()):
     codes = quality_v2_codes_for_text(chunk['text'])
     if re.search(risk_pattern, row['content']['text'], re.I):
         codes.append('application_or_pesticide_conditions_not_approved')
@@ -145,6 +146,8 @@ def narrative_codes(row, chunk, risk_pattern):
         excluded = position['kind'] == 'table' or any(part in position['xpath'] for part in ('/fig[', '/graphic[', '/media[', '/caption[', '/supplementary-material['))
         if excluded and min(position['char_end'], chunk['char_end']) > max(position['char_start'], chunk['char_start']):
             codes.append('media_table_or_caption_scope_excluded')
+    if jats_scope.overlaps(nested_blocks,chunk['char_start'],chunk['char_end']):
+        codes.append('nested_media_block_scope_excluded')
     return sorted(set(codes))
 
 
@@ -163,6 +166,7 @@ def release(root, base_run, output_id, plan_path, source_ledger, config_path, su
     interim = root / 'data/interim' / output_id
     with lease(interim / '_worker.lock'):
         implementation_sha=file_hash(Path(__file__))
+        scope_module_sha=file_hash(Path(jats_scope.__file__))
         config_sha=file_hash(config_path)
         plan_sha=file_hash(plan_path)
         if not (root / 'data/processed/full-unification' / base_run / 'COMPLETED').exists():
@@ -217,6 +221,19 @@ def release(root, base_run, output_id, plan_path, source_ledger, config_path, su
             def parent(rid):
                 raw=db.execute('SELECT payload FROM records WHERE rid=?',(rid,)).fetchone()
                 return final_record(store,Store.unpack(raw[0]))
+            scope_counts=Counter();scope_sources={}
+            @lru_cache(maxsize=256)
+            def nested_scope(rid):
+                row=parent(rid);basis=bases.get(row.get('source_id'))
+                if basis is None:return []
+                assert_source_version(row,basis)
+                path=local(root,row['upstream_locator']['path'])
+                if file_hash(path)!=basis['article_sha256']:raise ValueError('JATS scope source changed')
+                article=ET.fromstring(read(path)['original_xml'])
+                blocks=jats_scope.excluded_blocks(article,row['content']['text'],row['metadata']['source_positions'])
+                scope_sources[str(path.relative_to(root))]=basis['article_sha256']
+                scope_counts['parent_checks']+=1;scope_counts['excluded_flattened_blocks']+=len(blocks)
+                return blocks
             staging=interim/'_release';staging.mkdir();corpus=staging/'knowledge_corpus.jsonl'
             ids=set();reasons=Counter();by_license=Counter();denied=0
             with corpus.open('w',encoding='utf-8',newline='\n') as writer,(staging/'purpose_decisions.jsonl').open('w',encoding='utf-8',newline='\n') as decisions:
@@ -224,7 +241,7 @@ def release(root, base_run, output_id, plan_path, source_ledger, config_path, su
                     chunk=json.loads(payload);row=parent(chunk['record_id']);validate_chunk(chunk,row)
                     if row.get('source_id') in bases:assert_source_version(row,bases[row['source_id']])
                     permission=ledger.decisions([row['source_id']] if row.get('source_id') else [])
-                    extra=narrative_codes(row,chunk,cfg['additional_risk_pattern'])
+                    extra=narrative_codes(row,chunk,cfg['additional_risk_pattern'],nested_scope(chunk['record_id']))
                     if digest(normalize(chunk['text'])) in other_texts:extra.append('exact_text_in_other_frozen_corpus')
                     splits=other_families.get(row['source_family'],set())
                     if splits and splits!={row['split']}:extra.append('other_frozen_family_split_conflict')
@@ -237,7 +254,7 @@ def release(root, base_run, output_id, plan_path, source_ledger, config_path, su
                         ids.add(chunk['chunk_id']);by_license[basis['license_name']]+=1
                         writer.write(json.dumps({**chunk,'source_hash':row['source_hash'],'upstream_locator':row['upstream_locator'],
                             'rights_decision_ref':permission['decision_ref'],'license':basis['license_name'],'license_scope':basis['scope'],
-                            'source_attribution':basis['attribution'],'review_basis':['official_source_checked','exact_span_checked','structured_rule_checked'],
+                            'source_attribution':basis['attribution'],'review_basis':['official_source_checked','exact_span_checked','structured_rule_checked','nested_jats_scope_checked'],
                             'human_review_performed':False,'evidence_level':'research_fulltext_uncalibrated'},ensure_ascii=False)+'\n')
                     else:denied+=1;reasons.update(verdict['index']['reason_codes'])
             result=dict(schema_version='acquisition-index-release-v2',at=now(),base_run=base_run,output_id=output_id,status='partial_ready' if ids else 'no_usable_data',
@@ -249,6 +266,10 @@ def release(root, base_run, output_id, plan_path, source_ledger, config_path, su
                 ledger_sha256=file_hash(manifests/'sources.auto-verified.json'),terms_evidence_sha256=file_hash(local(root,cfg['terms_evidence'])),
                 corpus_sha256=file_hash(corpus),formal_R1=0,formal_R3=0,formal_R4=0,train=0,distillation_generated=0,
                 expert_calibration='not_measured',near_duplicate_recall='not_measured',cross_snapshot_metrics=json.loads(state.get('cross_snapshot_metrics','null')))
+            scope_bindings=interim/'_nested-scope-source-bindings.json'
+            atomic_json(scope_bindings,[dict(path=path,sha256=sha)for path,sha in scope_sources.items()])
+            result['nested_jats_scope']=dict(protocol_version=jats_scope.VERSION,module_sha256=scope_module_sha,
+                counts=dict(scope_counts),unique_source_files=len(scope_sources),source_bindings_path=str(scope_bindings.relative_to(root)),source_bindings_sha256=file_hash(scope_bindings))
             atomic_json(staging/'indexed_chunk_ids.json',sorted(ids))
             if ids:
                 build_sharded_index(corpus,staging/'index',n_shards=cfg['index_shards'],corpus_sha256=result['corpus_sha256'])
@@ -260,7 +281,10 @@ def release(root, base_run, output_id, plan_path, source_ledger, config_path, su
                     result['loader_smoke_hits']=[dict(chunk_id=h.chunk_id,score=h.score) for h in index.search('wheat irrigation soil yield',top_k=5)]
                 finally:index.close()
             if (file_hash(db_path)!=input_sha or file_hash(Path(__file__))!=implementation_sha
-                    or file_hash(config_path)!=config_sha or file_hash(plan_path)!=plan_sha):
+                    or file_hash(config_path)!=config_sha or file_hash(plan_path)!=plan_sha
+                    or file_hash(Path(jats_scope.__file__))!=scope_module_sha):
                 raise ValueError('frozen input/implementation/config changed during release')
+            for path,sha in scope_sources.items():
+                if file_hash(local(root,path))!=sha:raise ValueError('JATS scope source changed during release')
             atomic_json(staging/'consumption.json',result);destination.parent.mkdir(parents=True,exist_ok=True);staging.rename(destination)
             atomic_json(manifests/'consumption.json',result);return result

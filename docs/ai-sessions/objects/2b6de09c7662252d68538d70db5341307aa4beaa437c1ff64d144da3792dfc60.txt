@@ -1,0 +1,691 @@
+{
+  "at": "2026-10-30T12:20:16+00:00",
+  "attempted_or_verified_urls": 2775,
+  "completed_batch_manifests": 111,
+  "completed_batches": [
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0000/consumption.json",
+      "manifest_sha256": "1633efddeb92a807a922decd3e648b27d747d8b77afccf3dffc7b16b24f349cc",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0000/_status.json",
+      "state_sha256": "6dfd223ca09875dccded366c261ab2954a8d696aff9b9c72ed4213f0cbc26b7b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0001/consumption.json",
+      "manifest_sha256": "168805c781c2f63e936ece1dcc09c5bf5c884b9c1ac4ee60717e37c31a1a30b7",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0001/_status.json",
+      "state_sha256": "abf52dfc7c4380133c5916e725f9bbab93cc6a0000216ec7d65c1f3a9ca14d8a"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0002/consumption.json",
+      "manifest_sha256": "6b1311a04e14fbc7a98e8ee7f50012ebcaf20e83f6c828541c0b3e1f69048c03",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0002/_status.json",
+      "state_sha256": "d36e64a4aee5531b6018277f4278e017185db29e430bfc6a056b1dfb8deceba0"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0003/consumption.json",
+      "manifest_sha256": "548d5d92d2993ace3993bbba5acbd09d5bdc730aeffb36bcab2da4ab0ad32305",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0003/_status.json",
+      "state_sha256": "fc7d6e485f7606878488f8ecf081fcced935062bfbaf4b578ade7dcee8fadeee"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0004/consumption.json",
+      "manifest_sha256": "e3d65c61162ee4a68c6a1a7a77106d5406ff8b8f532d3ffa0b137df856b63266",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0004/_status.json",
+      "state_sha256": "9787428f9077bc517c6b6d0e6c38b467ff400835a0b28676ac508425c3d7d62d"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0005/consumption.json",
+      "manifest_sha256": "7ccfc4f688416e82babfe66a0bbe4ee37e41efce1d5d9b8d3c43c09488ee184f",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0005/_status.json",
+      "state_sha256": "054067078af5534cdd2cbc76ccc1a1a990a8fff50a58e9c5b26c97db1a3ff192"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0006/consumption.json",
+      "manifest_sha256": "e498e22321b8351430343c8cd70c4e0879caee5b2ee2de72574c54e40230f4a9",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0006/_status.json",
+      "state_sha256": "7cb275269cbc42bd46b3a3df9414c985f80db78b50a046f45b85653296b18ebb"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0007/consumption.json",
+      "manifest_sha256": "8305852192c50001c733398f26f3f67e1ae9dd7dc2ff28e521c89b46d7f89eba",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0007/_status.json",
+      "state_sha256": "97e426a31e529c3204a947fdd355fb0b55d9a18e3bedc5a74f7c988dec041315"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0008/consumption.json",
+      "manifest_sha256": "48bbc802da606caff36ae8234d913fa61a1712078aba4da2d0a0d48e32652bdd",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0008/_status.json",
+      "state_sha256": "baae2eaff3eef80064e62bcfd9fa4a7f877b1e8da8550563ca21cb507fd28dae"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0009/consumption.json",
+      "manifest_sha256": "2f439a36d129264818d33bec81d79a4ae3063f4fe4068b36bcbc43a44d9585dd",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0009/_status.json",
+      "state_sha256": "2b804947594d7230830c9771d5df8bb55ad070ca9c5694cd3a661c5601689e6f"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0010/consumption.json",
+      "manifest_sha256": "e17d267094a54bfe0e3f0e73e68b6ff51f3a1cc56273d2a0c36112252220755d",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0010/_status.json",
+      "state_sha256": "c218837f6e2207e6be5c3ff769081bdc58c1573fe5130c0ed46cec11f33828c1"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0011/consumption.json",
+      "manifest_sha256": "19cec4d7e35431ca6c2ba63234bc1ed8c8a171e46fc0fef60e00ef98de92eb57",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0011/_status.json",
+      "state_sha256": "28a88112560815910dcedef0f993cfc7e52238af41d231db783bd00a85eecc15"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0012/consumption.json",
+      "manifest_sha256": "59b5e0a804ba5cab2d49b821037dd2f9d848776e4ef4bb7a7177d0aa15eb7480",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0012/_status.json",
+      "state_sha256": "50081352e65640e21916dcbe676cdf9e828554a0f76ed57d0e2780147d52e0b0"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0013/consumption.json",
+      "manifest_sha256": "cd9d26468b5434e790154a98ee6a40bd9f091628b255541148962a8c7de3dc51",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0013/_status.json",
+      "state_sha256": "ef79c5dceb804cf4a4ba967b15dc281865252e7b77fb6fe8d6a7c2d5308c4278"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0014/consumption.json",
+      "manifest_sha256": "71f95de3ed4570305f9539986d9eec9a71c1d74c534b8494a4cc812f0f12fd8e",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0014/_status.json",
+      "state_sha256": "df010bdbe5f98f853961e0fb94a6d76a5a04b5ee4335363ca3bea47ae23f8352"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0015/consumption.json",
+      "manifest_sha256": "12c89e0e359c3213e19211a928263a7a8a3dbf7a957d357e9fe6fc8f589043f7",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0015/_status.json",
+      "state_sha256": "16d13e361358a9f87d1ed535f2675913db18d5db57a994c14de027437d83acf8"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0016/consumption.json",
+      "manifest_sha256": "2c0553061e1286ecb0f5e0bbac3902090ec82a69268d65791b5db0081d803261",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0016/_status.json",
+      "state_sha256": "eff4715d0f267439d9eab0076f85a56f309c417a8ccb9b280ca08674fa07c694"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0017/consumption.json",
+      "manifest_sha256": "b277a83b4c5c454016ffa1672aa2ad4b06e39177978bcbf9478db36211222700",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0017/_status.json",
+      "state_sha256": "98b87553d4ed3357590b135adb8509ed8f73038fc5d421c6809ee4e9f5bed7e7"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0018/consumption.json",
+      "manifest_sha256": "9a14ffcdb74edf78b6a6ee3b56bf49e384d0bddb11c26cac2bde60a5368ed5ca",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0018/_status.json",
+      "state_sha256": "40a8783dcc48dff7f1344766c372dc2ede43eea9b08b1bc5ecf1c79c92b98f17"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0019/consumption.json",
+      "manifest_sha256": "75aa5023a4bf172ff2d19e0e2c55ab5a3417446be1174ddfdc0430fcab87a666",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0019/_status.json",
+      "state_sha256": "ee5232f39ba71316ccd1090d9a2a157f08b3455fca98c043ee7373aa6521b09b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0020/consumption.json",
+      "manifest_sha256": "bcabc010e81f88a5cc35843e5081eecdedefc4ffd4c8bdd56c21fee3aa29ddae",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0020/_status.json",
+      "state_sha256": "72614e28fa1b7f061af2567ddca646ce8791cf12e23a376fd5dc130ede3d61e1"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0021/consumption.json",
+      "manifest_sha256": "0a87321d7592c625efed50a23fec66336c9ff9b2fc5b68b347f0d9141c638ff9",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0021/_status.json",
+      "state_sha256": "925876352e79df7275668043ce11a227f8f802500bc534e8f87163cb5808169b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0022/consumption.json",
+      "manifest_sha256": "6b50335b2f2c3a481b9529bfe0775f40ca82d001a50790cd9c92cb5436ad2510",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0022/_status.json",
+      "state_sha256": "e9742cdfa6a55bd89d473e5329e7f88b59725a8461b5ef1d91dc47762cf5a039"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0023/consumption.json",
+      "manifest_sha256": "bfbe067c6866c1bcf57f104c13d1f839100f87692a4407b58d1acdb95de1cf88",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0023/_status.json",
+      "state_sha256": "902f92190ef0de8cff04d661777611f9cc1887844f0993fd2005dc86c8d5a6c5"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0024/consumption.json",
+      "manifest_sha256": "b21c5ca2c4cca8735f53f3236768d844583bb0f8a7d5fe8920f431bdc61548ce",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0024/_status.json",
+      "state_sha256": "a2e5cd110453197c5ec9323205c5d90f0dff85aff1d5b034765c0c5f0ef91d19"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0025/consumption.json",
+      "manifest_sha256": "5dac4d2fae89d207153a7750bbf780f0a6865d2dc6b769b2b2ebafe7374dec0f",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0025/_status.json",
+      "state_sha256": "6dd415cd07d3f997b17f49fa1fff23a8c34e86fbca5d2d63dd6e58a58971e7d3"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0026/consumption.json",
+      "manifest_sha256": "a162f223cf9f33b4555c6a682212c65c4aa5c513e2db47bf9cf5f94b4a3573d7",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0026/_status.json",
+      "state_sha256": "cdf9ff755b18717d2baf733c8690b576f7424d18f4dcf9df164dd9573e7c4173"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0027/consumption.json",
+      "manifest_sha256": "f2b8fdf0024ab6b2e68e6dafc6b8f02f9e936eb1267bd882c2988ab5f1ecbf47",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0027/_status.json",
+      "state_sha256": "46e0b0ab0214449ef5b84b47f1dec2faa6564f1c40a4edc317227a771fd7381d"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0028/consumption.json",
+      "manifest_sha256": "d9b71e3ecc39f05961bfb17b66e76cddb89b55dbd51dce74ac3f816d72355ee4",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0028/_status.json",
+      "state_sha256": "d730eb10f5fb2a95f6c30724744745e03112ea4939a05f4706dcf8c6de7433ea"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0029/consumption.json",
+      "manifest_sha256": "aa5f2320dbfb0d3c9c60a7d99a3e391cb5d177be8af32773f7e6b730400f01bd",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0029/_status.json",
+      "state_sha256": "1351a47c77640ad9214e8d7a7558bcbd4bb4ffea201cd62e2d20e85708fa5b30"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0030/consumption.json",
+      "manifest_sha256": "c2b8c436ca3bbdf5a80543c741aad49ae5c9e656f8f8511c618e65ed346f7806",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0030/_status.json",
+      "state_sha256": "2bef7ab5cd6fe1a43ed72176f689a9782106bf5c5ff1ae5b3afc6a911e04e02e"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0031/consumption.json",
+      "manifest_sha256": "c959c19ff36e3c9f01cff6072898ec52c7456f4f94081357d3d5ee7e73aafca3",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0031/_status.json",
+      "state_sha256": "215d8f70ebd1653cc2d3e286e60f13db8c7424461fd9116f8f0aa558330c5fb9"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0032/consumption.json",
+      "manifest_sha256": "fa825f16586f826671918a6ac2bd46567608a8802cb4db8075057253df9518b6",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0032/_status.json",
+      "state_sha256": "d8238705e03ee84082a3f223053d45400061471e112e8d803574ebbf8d9d63d5"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0033/consumption.json",
+      "manifest_sha256": "ec9ac8c8bd5a1bbdead0178ec5f00a0f2fd5e66cccceeb32057f19c8f4e02ea9",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0033/_status.json",
+      "state_sha256": "77a26aab2baf8eeaf33d3b830fce00da20517c1d566ff37b6021f3193f2905d4"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0034/consumption.json",
+      "manifest_sha256": "afdc1abcdff1f1bccfdb77f35b9dbc5ee8645724b2c2b0824b783b9177a938a7",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0034/_status.json",
+      "state_sha256": "25828fe3f61e3ffad3c856d45ac95386b35101792ccac4796a76fbdfa5aac218"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0035/consumption.json",
+      "manifest_sha256": "ca9aa195bde225e44afcfdf29c730308e0cf52a210a349cd4cb5a3e370e19cb7",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0035/_status.json",
+      "state_sha256": "e5297cb0b01ed2fda0e4fadfba6d31886678aed369a28d5c9d2c99b6ad845b84"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0036/consumption.json",
+      "manifest_sha256": "7f57953432490a846b679f4261bc0c55a385258cfef8ae9ed6374d3babd28cfb",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0036/_status.json",
+      "state_sha256": "4a91c50c95e2541900e41bbb2c8b31a6b9b7180641041533a83c99cc32a960c8"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0037/consumption.json",
+      "manifest_sha256": "4ee5ac71a6fa876f2a49e554f0450f0deb74ec4e09e28cb8b016dd9a5a57a518",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0037/_status.json",
+      "state_sha256": "5b4d4604e1d0b911517c7b8b23be3ce43955918326e61a41a0878154d7257df9"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0038/consumption.json",
+      "manifest_sha256": "82a6e8be3cbe535b7b417155b31c74f183bec28a0abcf8aa3b7bc1cede6a1635",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0038/_status.json",
+      "state_sha256": "ef96b511265cc7e997400c50e260b3c67f5d95432f93d7715cfe0c0350c3b82d"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0039/consumption.json",
+      "manifest_sha256": "b98c42854188bce8d89919dcf376db4cc9dadd56d04768b91a909caf9d31bc51",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0039/_status.json",
+      "state_sha256": "7c84e45173e5df749474344112a1853b94358bb4c926c0f6d30c817aa152b6f5"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0040/consumption.json",
+      "manifest_sha256": "ceec7279eff7b6f20b7f493982dcec227b9f674390b001dfb8cebab69b9dc808",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0040/_status.json",
+      "state_sha256": "8054acdcf19b53ff89295b567e2ee2b93a1dc1577a1435a4de674e2bf0093f44"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0041/consumption.json",
+      "manifest_sha256": "baac7587dca588d9bc370a693a3efdc1cfd123032328767dfc1337e7e670cf7d",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0041/_status.json",
+      "state_sha256": "2bf2c05e67b84f4e71ff7cbb5723d56f79b6a227d199e3501f0a7813e1a7cfe3"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0042/consumption.json",
+      "manifest_sha256": "da5e2b5efb0514dfa4e4db3d901c390399c42f1f3091ad5d5241d9234ac49a72",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0042/_status.json",
+      "state_sha256": "37fb80f95cf8ff2ac49745945c0d3984e4f4ddb04ccce58791360678d610bb09"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0043/consumption.json",
+      "manifest_sha256": "baa77ac9669285cc9e8efd62ad6c415452c5187b0299fa7bf8b5b08ebb74efcb",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0043/_status.json",
+      "state_sha256": "701b27193e3005fb71ef2ea41d733e086cd45d85d11c37905aef0741326a020e"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0044/consumption.json",
+      "manifest_sha256": "dcd0b6b67bb648b4e54b64a300eb35263f2bee6ee50fe48a467b7e236eae633e",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0044/_status.json",
+      "state_sha256": "aa6687f7c0e196ecdf56a5dd4bdd5e62d7ff8f36e3de7997fea6b0259b2a8158"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0045/consumption.json",
+      "manifest_sha256": "f6e07fad80e107da41af816bab2a1f50bf8e2a007925d2412be989032b7dc726",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0045/_status.json",
+      "state_sha256": "a2e531db7c1f3762943f262cc9e27475f3eca562cb90b0c7f10324f579ae140c"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0046/consumption.json",
+      "manifest_sha256": "91fb95ba55a12e1f2d230d8de19edd583f506cc8486b487291f72d0acf4cd663",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0046/_status.json",
+      "state_sha256": "613420f57edbdcc6665efcbdf20206857eb9a7b74c0217cae258ff0539c0bdf7"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0047/consumption.json",
+      "manifest_sha256": "f49562d8d8ff6e580395b5bff1e156efd158a406b435ae1fd2bc202a0a02983e",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0047/_status.json",
+      "state_sha256": "3b97aa3a5c8bc16ab457592da533ffb5ba894fc831d0617ac04f6c041f2817fb"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0048/consumption.json",
+      "manifest_sha256": "1242643b6aba3940f151bfd49d179e79a66178c8e207a9326f3f6cdb17824da3",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0048/_status.json",
+      "state_sha256": "5a63b1ff02f3faa2f1b850ccb04579c0c57596f67b2cf343bba6f2cf27b23018"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0049/consumption.json",
+      "manifest_sha256": "589e8bf2fef1abfa98e6d4096af0b07e9f3aff9e95a8089cf9b5d188f7fbbb32",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0049/_status.json",
+      "state_sha256": "5f1d7b72fa10430d65aa2e69c546e3233707b2e1a7ceaf94c4a0f9870afe56da"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0050/consumption.json",
+      "manifest_sha256": "c7a554f2c0fba576f5f6b254935e821cfdc22e487129c361a7cf804259146faa",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0050/_status.json",
+      "state_sha256": "e7062693a769a21a16e7d239aa128d0b3ce5dd4152d457746889aa62bfcfaf13"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0051/consumption.json",
+      "manifest_sha256": "e96c7275eac973db8d159c68250b4158d2253f5395270523f51c74d2b3233236",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0051/_status.json",
+      "state_sha256": "63e66d96d8c5f2d79b9782147595218120cdb69208d42ea30c0a7c8495a2b1a6"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0052/consumption.json",
+      "manifest_sha256": "5a37d58ecdfdf356a34ce7c6bd53d842bfc62436c040e84a8dcdb1cb9af154a0",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0052/_status.json",
+      "state_sha256": "22c1c7bc62c4c9af20b91b4fd02fa7459a1cc89d754e426a828d56fa5ab381a9"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0053/consumption.json",
+      "manifest_sha256": "d275ce161148b60cfd4e8574432d37bfa9f972d348d58ebb2096f305eb0bf0b8",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0053/_status.json",
+      "state_sha256": "d86bddd88974e93072d4a56b7caae29b9c4cb225e766b300cc4c5747045c4759"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0054/consumption.json",
+      "manifest_sha256": "04b18f0bae7d8d5cae68f497c25fe1430f95eb661aea0b099fb0be572365bc2f",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0054/_status.json",
+      "state_sha256": "71f512e1f692d639400253e6635591760414f3cca1080b072748778bdf725e39"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0055/consumption.json",
+      "manifest_sha256": "eb41f5ffb90c7adfa258b5159a77ea304ed606870487a5bde547c4b34281bd01",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0055/_status.json",
+      "state_sha256": "d70c9cd2d11a2f3414d3df9620f9fd7686142cc2f9a91cee7195ffca6d828e1a"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0056/consumption.json",
+      "manifest_sha256": "55fde987f49d7598e33e5be827ae3e0e8b5a60b4805af081a673598be8942e59",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0056/_status.json",
+      "state_sha256": "f6a51325dedfa67b68adf4810df28c1ce50dd6a98f524a91ae8550c95c3daf98"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0057/consumption.json",
+      "manifest_sha256": "97b261bdfb8f3ad83cc5e5921ee74810a0a0439c1519110b13d8835b14cd34b8",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0057/_status.json",
+      "state_sha256": "e84ee19ddead0a35296943f8510f8d859fb920e6355e9757147748b4d94c63e5"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0058/consumption.json",
+      "manifest_sha256": "c9166db8327962d0b8c2dd45e0148d4890b3192f2906ee5a0c11276998bd3e7f",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0058/_status.json",
+      "state_sha256": "2817fe6aff36849bc1ffad1e65b19eb33d164f99e97ee139283a14a21c305d6c"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0059/consumption.json",
+      "manifest_sha256": "d33fa6309af70d1ea992dcf191c56d2cbd6c2e942d0c0736ecdfeb08f47d4da9",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0059/_status.json",
+      "state_sha256": "740215af147cd3611a7df4b878ecb1d7c91c1671a656056e1a34dcd3683c9f60"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0060/consumption.json",
+      "manifest_sha256": "cd31fba6843086e886a89638ae07fd2c62e7c05771121da39fbc66ee7476f94f",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0060/_status.json",
+      "state_sha256": "d1395c6bcdb374212e2bc2de578bdfbfde04315cf8aacc5c82aad897fc420974"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0061/consumption.json",
+      "manifest_sha256": "0bdc4bb43c20f708db956be5f565f3fbccff5974d7ad1060e18650207be84992",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0061/_status.json",
+      "state_sha256": "eef8977be2ae0d4bf3c295fd500cd92b701f97a9af2622e3dfae5feb4790b83a"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0062/consumption.json",
+      "manifest_sha256": "f130782ad4ca4fdc44d467e6b20cdcd8f180c2066143ed04c504f8e0645942ef",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0062/_status.json",
+      "state_sha256": "ba0946a7d99dc2d1b9439209aaad0b355956ec9f0622eef9bc113740a94e7e25"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0063/consumption.json",
+      "manifest_sha256": "b2189537f185ecaeaad183ef947a680d50dd179520f949431893d9d2f979f813",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0063/_status.json",
+      "state_sha256": "5a4b89290f94338817d2a0ee7e4fae8931fc8d58f413120895fb336fe73193b4"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0064/consumption.json",
+      "manifest_sha256": "67e853aae42f18f7eef7a8d80809a760bdd3114ac8b757aee6b71ba9091d83ad",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0064/_status.json",
+      "state_sha256": "0c1ed817a62da0762eb7ba324bf14aad801274eefe5edf04e3e7159278d81098"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0065/consumption.json",
+      "manifest_sha256": "bc41ad818d19d6d773849fc884437c3bb10938d7e19c89d40e81537c0d7d5937",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0065/_status.json",
+      "state_sha256": "fb4b33534f87fbbf1036e45feb2187de7e2971734f6ec85c3eca25f714fa5aa0"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0066/consumption.json",
+      "manifest_sha256": "087817008012a8118c7d7124a8bc01f0d0d9449026a09a4f30dd98c9b4482193",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0066/_status.json",
+      "state_sha256": "73cf5e7e5c23205b2fc3e4e168e06411eafbd89cc03bec33ae70a00aa71a672b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0067/consumption.json",
+      "manifest_sha256": "8520ed003a0435361802704152771c308578985db218ca1d51622e9b6684ea13",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0067/_status.json",
+      "state_sha256": "b3a5ccb989ada323c0de7514318da593f9bb52e1dec4d3661fd9eb3f3ecdb3b6"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0068/consumption.json",
+      "manifest_sha256": "01c978f9dfb82e4f1b7cbe6bfcb52853c09751565b2bb9035f6b05711c7dbe7d",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0068/_status.json",
+      "state_sha256": "dcc40ec4c84dba81f65effda6a442c9733b15488cadd17aa7f6f7c974df08def"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0069/consumption.json",
+      "manifest_sha256": "0dfdec955c8083516037200fbe77733bf138118f01ef2e763656879603bcc9f5",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0069/_status.json",
+      "state_sha256": "aa7a143b5161c9afcd8de2daac5e0fe547b2f5a8fb3e2015178f86c84f8fb958"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0070/consumption.json",
+      "manifest_sha256": "3dc6f5291f5f6d8d9d8c0b0dea4cd2931b3bb2d40699d08f26b47d27c26f9f58",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0070/_status.json",
+      "state_sha256": "723b19eddd1d66c7485171e07d046be04336009fa8a08c16472310e73329ffcb"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0071/consumption.json",
+      "manifest_sha256": "2f9beefd5aa3e951e3162652347337a476a0ec132708b0a94d0feda886f6b9a4",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0071/_status.json",
+      "state_sha256": "9a4e3edc1830fb57365a41d103fe9115a7a8043bed33dcd8a92c08b17a6e791b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0072/consumption.json",
+      "manifest_sha256": "8781ab4b9bade4051ebc95ec4b86520c82ba3c27713ee9baeabc4b0e19a630e2",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0072/_status.json",
+      "state_sha256": "8bba759860ae0f0254a19639a3bfeb138f3ac0d9c65b7c239bd6b7d1366fd7ab"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0073/consumption.json",
+      "manifest_sha256": "5bb39d80bbbcf732bd6a98c5482c943c67b053774fa6b3fb0de8c1c30c7d161c",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0073/_status.json",
+      "state_sha256": "9503b35f788a40697c9f6f4655f456b24f737bc10ed4148f496091eadc7ba129"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0074/consumption.json",
+      "manifest_sha256": "17c8f29d7e248d71830c2d0507e986885a26f69fa98a64b123416c1050e98899",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0074/_status.json",
+      "state_sha256": "c9905f3d327af31206b3c6c3569bacb86ae1c119cd5805fd200d044bda6b6617"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0075/consumption.json",
+      "manifest_sha256": "22d78da364b0ba5201c73ea2f5182d332404fd88ee5ca72aa1a02748064bfc0d",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0075/_status.json",
+      "state_sha256": "59f00dd62656d89680bf8dd3ad6deb1c681e4b04d2f044d491c78e5de0f1ff5c"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0076/consumption.json",
+      "manifest_sha256": "3e15b2c2c4524f6f805ffee6268408d3b3fb47cec42e20ce5d1ba67f2e48f9f9",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0076/_status.json",
+      "state_sha256": "d46f7a161430f88e1d588c1076246f36f7d6ba620d2dd9c7ca98fd93f2058584"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0077/consumption.json",
+      "manifest_sha256": "0226e7350844af0a666d9b729267e6e658725f98833063d24fef9ed4ba1125d1",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0077/_status.json",
+      "state_sha256": "a886c62584a7a86aa61f9f699cc8aba5f860ed8aede295d72e6c95efeec1b08b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0078/consumption.json",
+      "manifest_sha256": "ea3d73f38f9fe4d33043fba9aba1ddc61ce8670d209d0e5b9ddef8cb04379a1c",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0078/_status.json",
+      "state_sha256": "eb271979cb90531821db0b61e3b24bd7ba1dfd4cb234cb69eb2a3651029d2e81"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0079/consumption.json",
+      "manifest_sha256": "91ab30ad02cf6e4dbf624ab06eb82581462378849e3c0d10e501204615ae8d3d",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0079/_status.json",
+      "state_sha256": "2c597df72ef88995ada34a1228c574b800cf33b496b5d266b60d0c4a34ae1b1f"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0080/consumption.json",
+      "manifest_sha256": "1ebba82f3bb0607e1ace4f5d9ad90bc51acaae89b1495f20d1abfe7b28a1173a",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0080/_status.json",
+      "state_sha256": "d8d47d1849b8fbddc86f28ca34f957859e2e34706acf4925db2fe3420902247e"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0081/consumption.json",
+      "manifest_sha256": "850631887c766c2ea1f12f66a8dd5c998c3f127f5bb0a56e87d24d52abd38933",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0081/_status.json",
+      "state_sha256": "8e2dd7e320330b0fb8eaa09364f2ebff05831f595c28f4f5bd7d780d9d14aa86"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0082/consumption.json",
+      "manifest_sha256": "204ea3e4ab3a17f8e5a1f3610bbf3fa7f1dcea4c417b126ca8518d13ef06362f",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0082/_status.json",
+      "state_sha256": "01cf497e7be9e67c29df52ee9a7a049209ba33a62346f20c034e0f0ab2791791"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0083/consumption.json",
+      "manifest_sha256": "5cfcb9904a4803b4d53f817f359da177173d80ba1783015afd12f6aef6423f5f",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0083/_status.json",
+      "state_sha256": "792b729edc6f06f64ca741dd38e44f06d7911b2fb07d9dfdef46c3dc9e87f797"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0084/consumption.json",
+      "manifest_sha256": "f95a678b6a7ab2b9c84c3fbd3bae49d33758bf45749e0db743d29f23cd8221bc",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0084/_status.json",
+      "state_sha256": "0d683645eed723529cc338bbb32d39000b16263abf9f2ac5d509025e0fd2e04b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0085/consumption.json",
+      "manifest_sha256": "9202dd15ac367b2e652c5752acc7536f11b584ff9acadffcf25b6b54c058732c",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0085/_status.json",
+      "state_sha256": "1cf881ef236e52871a2498a44636dfcda122b429e1b91a5447500f53a87d7f89"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0086/consumption.json",
+      "manifest_sha256": "5008df3faa61af2eac5648569dc1d637045fb8d6fb5ead2e0f78b3c9f35a1545",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0086/_status.json",
+      "state_sha256": "d2508de1095ffcd988a77cc9e02839e3e45e61e0f2a1bc0f74e48407ccce5a8a"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0087/consumption.json",
+      "manifest_sha256": "f3625150d72b3184278bb3ab5233ff99fdda012e6adabf3d8b744837cb320bd5",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0087/_status.json",
+      "state_sha256": "3a21441af303c6558e1c4e49a8bbb696519cdee108261159c235119639ac0e57"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0088/consumption.json",
+      "manifest_sha256": "a396125186a52abce6c2ed56f37e43ea7b5f7bebadf224a2d384e7a62fd7ea52",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0088/_status.json",
+      "state_sha256": "efe2928b31327fe7cd77dc643ccd8326674a129b10b19953b22961ea18f971b5"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0089/consumption.json",
+      "manifest_sha256": "d4878202a407a0fca0f52733af0c69ca210cac403ba80a718d82fa9af11879be",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0089/_status.json",
+      "state_sha256": "4a312ef2f1d98e5bf7857805185d0abaedd7a67344c46720cc159f2e96b34cbe"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0090/consumption.json",
+      "manifest_sha256": "cbadfbd252b8d8312bf76248d4baa059bb24209ecf0464a2901dba74405eb882",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0090/_status.json",
+      "state_sha256": "365455c4945f16b0881539e0af0c1962180ce9600c2c72b6277dcd40ad1c8838"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0091/consumption.json",
+      "manifest_sha256": "c4e25f23fd4a4b8b4cc93d465dbd02bf5fbca5f12bb21f7f95a160d577eaea0b",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0091/_status.json",
+      "state_sha256": "02a222eb1c576353b476729542c267c3e00182ea94810418f03e459c3488a2c1"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0092/consumption.json",
+      "manifest_sha256": "4b26bf027af6785d9649fc257160b04477b469a59d109fad50a31d8706f0aa8e",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0092/_status.json",
+      "state_sha256": "1271250ae0ec26c59b33d1cd9df2179e0a0b3a25565d2663249bd7285f770a7b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0093/consumption.json",
+      "manifest_sha256": "17ad3a59b3fa6747fd560641bfac6572ce2ad38048d7fcf55d90084fa885f786",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0093/_status.json",
+      "state_sha256": "b7bd0d112afbcda2501b819c40629cbcd745c6e8ff3e2a80722a4a1a40d2ad4c"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0094/consumption.json",
+      "manifest_sha256": "0e9c95e12812427e0a27387ab6484791a5c8e41bab6ca922fc2e76dac0f3e245",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0094/_status.json",
+      "state_sha256": "b0f344605744cc00f10699d231402e811f6db1b8bce3e1c9d202629c48a98c47"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0095/consumption.json",
+      "manifest_sha256": "0e6712ac08b19a20b376c9847c4c4f0c9ab11ac2639cee690b580e2496c2aee2",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0095/_status.json",
+      "state_sha256": "ce0c5ccb311967e7890fab0601b40b3799e13ff182d6ae6a7bf6ada453cda631"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0096/consumption.json",
+      "manifest_sha256": "cc422260c096d460354227973e282dfd5a29eb8e416a568eb9b7d6b309fc8a9a",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0096/_status.json",
+      "state_sha256": "0e66342a2e5925083a27ad58aacc434d2fc87db875e4411440b1fdafb155677b"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0097/consumption.json",
+      "manifest_sha256": "414433ef7b54cfbf592a7be1be096ce246b92d0c296378c6f4d4e3fad3406665",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0097/_status.json",
+      "state_sha256": "64acbbc51bb4a7fa22a9c8778ca8b93d48f4a36222a252b32056465596df3f03"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0098/consumption.json",
+      "manifest_sha256": "875c0f96fd5f0c88b18add1e6c90e36006f90937ab5a6946b67aa45a40e08b31",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0098/_status.json",
+      "state_sha256": "5e8c012600da1650b7abdce88dc82e8f3443456eba6c4931a2964664714289db"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0099/consumption.json",
+      "manifest_sha256": "de82e0a8bcc6298f877fc0b2fdc19992d7a811633c3a020bea97112b87551106",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0099/_status.json",
+      "state_sha256": "91e2e0577e7c8b1e90142ecf59e21185e610348c77e875da3d57e156bc7d699d"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0100/consumption.json",
+      "manifest_sha256": "0c5cb6213a56acd5ce31652299afe79fc55d66eab8c128347ae8ccf8e7726c20",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0100/_status.json",
+      "state_sha256": "0c3ebfe809d3b6e1c62637e05dab5ba59468ee9f6b1f206bfbfbb10e7dcad2f3"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0101/consumption.json",
+      "manifest_sha256": "378c04383dd3cb4e0574ec0509c21f886f59047d23c3556b61e4eb3852a38003",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0101/_status.json",
+      "state_sha256": "4b032fa90f7be1b356e2832c5036b39d4c68d1955488f80eee4c74c5e147b355"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0102/consumption.json",
+      "manifest_sha256": "e1f6f5380fc6fcc38fb80320522c245b5b1426482c143a26c67c55d71a0e34e4",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0102/_status.json",
+      "state_sha256": "36ceea037bd34620fed016ea97db3dca31b2aa1b04ed52aad4d306ac01437b39"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0103/consumption.json",
+      "manifest_sha256": "9adafc0b119fe02e7d82fa4c1d9ac39990dcb40c867c4f07b67287e68c984bf1",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0103/_status.json",
+      "state_sha256": "48bb9edaa8e15cd4c4a70da4222a91d9e230c0417d25ef7e430491802c02f006"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0104/consumption.json",
+      "manifest_sha256": "bac834b42df204f29948f47aae190a4ad4c049d86a9bf16c0740553edbae8714",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0104/_status.json",
+      "state_sha256": "2dc024d6085feb20c752f1df9c1a224a7431936cfc1571fb286a395896c9b3ac"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0105/consumption.json",
+      "manifest_sha256": "be63fdd80d4874dbc1f89c5ba58742e702d0cc27d48c78296ab94e43a3faa08b",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0105/_status.json",
+      "state_sha256": "64fdeb1c4d5e20ebbedf2f05e26cf3727008b86bb9ecf2b2ea7543c4bbd759dc"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0106/consumption.json",
+      "manifest_sha256": "f58d3e1113c4a1a63e202f24442f30d211abe4d38cc925b892457574b50bcd53",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0106/_status.json",
+      "state_sha256": "8908a61586c0aa7da10dc91de5f47e302afbf11bdf6e2a5cb63bab0282f6345a"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0107/consumption.json",
+      "manifest_sha256": "a7d845a24a0ab797ed04451dc3cd4a254f4c111a0a8d40e342b76c5111d866fb",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0107/_status.json",
+      "state_sha256": "6ea731fb08f7ca64dfab08deba5c69b73fd3e6aa0722bfad8feb6cc96c6fd562"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0108/consumption.json",
+      "manifest_sha256": "08bf8072aec15f4231b91eb8c3b87bc635d24b141cfda3ebfaf082568ad6bfe1",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0108/_status.json",
+      "state_sha256": "5988c636823599acf6c631318eed5697d0b1f3ee0b257f02198465bea845fe10"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0109/consumption.json",
+      "manifest_sha256": "e049ef1d9c79223895845bae0007becdda66a9015ef63ec7e76ad67452433bb0",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0109/_status.json",
+      "state_sha256": "2ef00c25a574422053f9b2feba24e3f3d10781a63de62f90018987ee2c0222fa"
+    },
+    {
+      "manifest_path": "data/manifests/global-ilri-detail-continuation-20261030-01-b0110/consumption.json",
+      "manifest_sha256": "5c037bd18ae2ba299a9c25267ac95d7604b2096eb61092fe026afc4d0771f424",
+      "state_path": "data/interim/global-ilri-detail-continuation-20261030-01-b0110/_status.json",
+      "state_sha256": "0a2fe59b20e3b5cee97dd6c75e50def637ec6a4f89834331946f5411f37ae06e"
+    }
+  ],
+  "failed_attempted_urls": 13,
+  "original_urls": 9867,
+  "parent": {
+    "path": "data/manifests/global-ilri-detail-continuation-20261030-01/consumption.json",
+    "sha256": "0a29c039c6b878e013e7e98466c32f3c18263fa7997eccb96ca0022bfd4dfd24"
+  },
+  "prior_metadata": {
+    "path": "data/quarantine/ilri/global-ilri-detail-continuation-20261030-01/unattempted_links.jsonl",
+    "sha256": "b89ae640d40eae38cd2d1fed9e59c4e8f5830c784a12a6fd0da3b7bd2f891437"
+  },
+  "remaining_metadata": {
+    "path": "data/quarantine/ilri/global-ilri-detail-continuation-20261030-02/remaining_urls.jsonl",
+    "sha256": "8dcbf4976462940d13df28190226caf230acf572cbd0194050e25739fd6cf87f"
+  },
+  "remaining_unattempted_urls": 7092,
+  "scope": "Previously attempted failures remain recorded and are not retried. Zero-attempt resource-blocked/never-scheduled URLs remain eligible to attempt. Unknown use rights unchanged; no external publisher or linked PDF fetch.",
+  "status": "verified_unattempted_subset",
+  "verified_urls": 2762
+}

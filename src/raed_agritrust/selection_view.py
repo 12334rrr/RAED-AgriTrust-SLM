@@ -149,6 +149,36 @@ def lexical_source_bindings(root,a,inputs,physical_runs):
     return refs
 
 
+def structural_scope_exclusions(root,reference,inputs,lexical_audits,wanted):
+    """Only subtract audited IDs from an identical, frozen pre-filter set."""
+    report=json.loads(verify(root,reference).read_text())
+    if (report.get('schema_version')!='jats-nested-media-scope-v1'or report.get('status')!='complete'
+            or report.get('all_selected_parents_evaluated')is not True
+            or report.get('all_jats_position_nodes_and_original_hashes_verified')is not True):raise ValueError('complete structural scope audit required')
+    source_ref=report['source_view'];source=json.loads(verify(root,source_ref).read_text())
+    if (source.get('schema_version')!=VERSION or source.get('status')!='ready'
+            or source['inputs']!=inputs or source['lexical_audits']!=lexical_audits
+            or source['selection_sha256']!=report['source_selection_sha256']
+            or source['corpus_sha256']!=report['source_corpus_sha256']):raise ValueError('structural source is not the identical frozen union')
+    source_name=source['output_id']
+    if not re.fullmatch('[a-z0-9][a-z0-9-]{2,90}',source_name):raise ValueError('invalid structural source ID')
+    selection=dict(path=f'data/processed/acquisition-release/{source_name}/selection.sqlite',sha256=source['selection_sha256'])
+    path=verify(root,selection)
+    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True))as db:
+        if {cid for cid, in db.execute('SELECT cid FROM selected')}!=set(wanted):raise ValueError('structural source membership differs from complete graph selection')
+    refs=[reference,source_ref,selection,report['exclusions'],report['raw_bindings']]+report['dependencies']
+    for ref in refs:verify(root,ref)
+    blocked=set()
+    for item in json_rows(local(root,report['exclusions']['path'])):
+        cid=item['chunk_id']
+        if cid not in wanted or cid in blocked or item.get('reason')!='flattened_block_contains_excluded_media':raise ValueError('invalid structural exclusion member')
+        blocked.add(cid)
+    if len(blocked)!=report['counts']['excluded_selected_chunks']:raise ValueError('structural exclusion count differs')
+    raw=json.loads(local(root,report['raw_bindings']['path']).read_text())
+    for ref in raw:verify(root,ref)
+    return blocked,refs,raw
+
+
 class View:
     def __init__(self,root,manifest,base):
         self.root=Path(root).resolve();self.m=manifest;self.base=Path(base).resolve();self.indexes={};self.corpora={};self.allowed={}
@@ -254,6 +284,11 @@ def build(root,config_path,run_id):
                     if x not in id_node or y not in id_node:raise ValueError('lexical endpoint outside frozen leaf union')
                     graph.join(id_node[x],id_node[y]);lexical_edges+=1
         expected=graph.expected();wanted={value[1]:(key,value)for key,value in expected.items()}
+        structural_blocked=set();structural_raw=[]
+        if cfg.get('structural_audit'):
+            structural_blocked,structural_refs,structural_raw=structural_scope_exclusions(root,cfg['structural_audit'],inputs,cfg['lexical_audits'],wanted)
+            bindings.extend(structural_refs)
+            wanted={cid:value for cid,value in wanted.items()if cid not in structural_blocked}
         if not wanted:raise ValueError('empty view')
         specs=[source_spec(root,name)for name in cfg['index_source_runs']]
         for spec in specs:bindings.extend(spec['dependencies'])
@@ -325,6 +360,8 @@ def build(root,config_path,run_id):
         unique={ref['path']:ref for ref in bindings}
         for ref in unique.values():
             if file_hash(local(root,ref['path']))!=ref['sha256']:raise ValueError('dependency changed during view construction')
+        for ref in structural_raw:
+            if file_hash(local(root,ref['path']))!=ref['sha256']:raise ValueError('structural source changed during view construction')
         if file_hash(Path(__file__))!=module_sha:raise ValueError('view implementation changed during construction')
         result=dict(schema_version=VERSION,status='ready',at=now(),output_id=run_id,index_role='consolidated_view',
             inputs=inputs,input_cohorts=[r['run_id']for r in inputs],cohort_count=len(inputs),retained_by_cohort=dict(counts),
@@ -334,6 +371,7 @@ def build(root,config_path,run_id):
             corpus_storage='logical_selected_jsonl_stream_not_materialized',config_sha256=cfgsha,module_sha256=module_sha,
             input_rows=len(graph.parents),exact_unique_before_closure=len(graph.canonical),exact_only_selected=len(exact_expected),
             additional_quarantine_from_lexical_closure=len(exact_expected)-len(expected),lexical_relation_edges_consumed=lexical_edges,
+            structural_audit=cfg.get('structural_audit'),additional_quarantine_from_structural_scope=len(structural_blocked),
             lexical_audits=cfg['lexical_audits'],reference_audits=cfg.get('reference_audits',[]),dependencies=list(unique.values()),formal_R1=0,formal_R3=0,formal_R4=0,train=0,distillation_generated=0,
             semantic_duplicate_recall='not_measured',expert_calibration='not_measured',
             scope='Frozen membership-gated union of existing physical lexical indices. All selected IDs and original fields backed by real BM25 documents and byte-addressed frozen corpus rows; global statistics use only selected IDs. Exact/family and observed lexical cross-split closures quarantined. New leaves have not received a new full semantic/lexical recall audit. Not independent factual, relevance or formal R1 acceptance.')
@@ -349,6 +387,10 @@ def activate(root,run_id,audit_path,expected_active_run):
     if (report.get('schema_version')!=AUDIT_VERSION or report.get('status')!='passed'or report.get('run_id')!=run_id
             or report.get('consumption_sha256')!=msha or any(report.get(k)is not True for k in flags)
             or report.get('index_eligible_chunks')!=m['index_eligible_chunks']or report.get('corpus_sha256')!=m['corpus_sha256']):raise ValueError('complete independent selection audit required')
+    structural=report.get('structural_scope_reference_verification')or {}
+    if (not m.get('structural_audit')or structural.get('status')!='passed'
+            or structural.get('all_source_parents_independently_evaluated')is not True
+            or structural.get('exact_exclusion_ids_fields_blocks_and_counts_equal')is not True):raise ValueError('independent complete nested JATS scope verification required before activation')
     base=root/'data/processed/acquisition-release'/run_id
     if m.get('schema_version')!=VERSION or file_hash(base/'consumption.json')!=msha:raise ValueError('view manifest changed')
     view=View(root,m,base);view.close()

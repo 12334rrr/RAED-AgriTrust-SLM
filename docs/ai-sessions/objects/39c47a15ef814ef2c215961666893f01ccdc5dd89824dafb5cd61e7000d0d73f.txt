@@ -1,0 +1,55 @@
+from pathlib import Path
+import hashlib,json,urllib.request,urllib.parse
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+root=Path.cwd();output=root/'docs/research/qualification-closure-20261030-01/http-complete-display-proof.json'
+assert not output.exists()
+def get(path,args=None):
+    request='http://127.0.0.1:8767'+path+('?' + urllib.parse.urlencode(args) if args else '')
+    with urllib.request.urlopen(request,timeout=55)as response:
+        assert response.status==200
+        return response.read()
+served=get('/app.js');app=root/'src/raed_agritrust/dashboard/static/app.js'
+assert served==app.read_bytes() and b'if (!complete) readContext();'in served
+index=json.loads(get('/api/global-index',{'q':'wheat irrigation soil yield'}))
+assert index['run_id']=='global-selected-closed-20261030-index' and index['chunks']==962060
+assert len(index['results'])==5
+row=index['results'][0]['record'];cid=row['chunk_id'];run=index['run_id']
+full=json.loads(get('/api/global-context',{'id':cid,'run':run,'json':1}))['context']
+parts=[];offset=0;pages=0
+while True:
+    page=json.loads(get('/api/global-context',{'id':cid,'run':run,'offset':offset,'limit':12000}))
+    assert page['offset']==offset and page['status']=='ready'
+    parts.append(page['text']);pages+=1
+    if page['next_offset']is None:break
+    assert page['next_offset']==offset+12000
+    offset=page['next_offset']
+from raed_agritrust.dashboard.context import display
+joined=''.join(parts)
+assert len(joined)==page['total']
+expected=[];cursor=0
+for span in full['segments']:
+    if span['start']>cursor:expected.append(f"\n\n[未入库原文区间 {cursor}–{span['start']}，此处保留缺口]\n\n")
+    expected.append(span['text']);cursor=span['end']
+if full['parent_chars']is not None and full['parent_chars']>cursor:
+    expected.append(f"\n\n[原文尾部 {cursor}–{full['parent_chars']} 未入库]\n")
+elif not full['source_complete']and full['parent_chars']is None:
+    expected.append('\n\n[本页仅含已入库区间，源文尾部完整性尚未证明]\n')
+assert joined==''.join(expected)
+parentparts=[];offset=0;parentpages=0
+while True:
+    parent=json.loads(get('/api/global-parent',{'id':cid,'run':run,'offset':offset,'limit':12000}))
+    parentparts.append(parent['text']);parentpages+=1
+    if parent['next_offset']is None:break
+    assert parent['next_offset']==offset+12000
+    offset=parent['next_offset']
+parenttext=''.join(parentparts)
+assert len(parenttext)==parent['total'] and hashlib.sha256(parenttext.encode()).hexdigest()==row['doc_version']
+for span in full['segments']:
+    assert parenttext[span['start']:span['end']]==span['text']
+wiki=json.loads(get('/api/wiki'))
+atomic_json(output,dict(at=now(),status='passed',run_id=run,app_sha256=hashlib.sha256(served).hexdigest(),
+    actual_query_results=5,chunk_id=cid,all_context_pages_joined=True,all_display_characters_and_gap_markers_compared=True,context_pages=pages,context_display_chars=len(joined),
+    archived_parent_pages=parentpages,archived_parent_chars=len(parenttext),parent_full_text_hash_verified=True,
+    all_selected_context_spans_match_archived_parent=True,wiki_overview_status=wiki['status'],
+    scope='Actual loopback HTTP script bytes, current query, complete context pagination and full archived parent hash/span readback. No browser visual check, no independent retrieval quality or factual acceptance.'))
+print(output)

@@ -38,7 +38,7 @@ class SelectionViewTests(unittest.TestCase):
             db.execute('CREATE TABLE records(rid TEXT PRIMARY KEY,payload BLOB)')
             for label,text,family,split,metadata in rows:
                 rid=digest(label);sha=text_hash(text);doc=digest(['doc',label]);source=digest(['source',label])
-                p=dict(record_id=rid,doc_id=doc,source_hash=source,metadata=metadata,content=dict(text=text,title=label))
+                p=dict(record_id=rid,doc_id=doc,source_hash=source,metadata=metadata,content=dict(text=text,title=label),upstream_locator={'type':'fixture'})
                 db.execute('INSERT INTO records VALUES(?,?)',(rid,Store.pack(p)))
                 row=dict(chunk_id=digest(['chunk',label]),record_id=rid,doc_id=doc,source_id=name,source_hash=source,doc_version=sha,
                     source_family=family,split_group_id=family,split=split,text=text,text_sha256=sha,char_start=0,char_end=len(text),
@@ -91,6 +91,54 @@ class SelectionViewTests(unittest.TestCase):
         m,v=self.view();path=self.root/m['index_sources'][0]['dependencies'][-1]['path']
         with path.open('ab')as f:f.write(b'tamper')
         with self.assertRaises(ValueError):View(self.root,m,self.root/'data/processed/acquisition-release/view-fixture')
+
+    def structural_fixture(self,cid=None):
+        m,v=self.view();v.close();work=self.root/'data/interim/scope';work.mkdir(parents=True)
+        exclusions=work/'_excluded.jsonl';exclusions.write_text(json.dumps(dict(chunk_id=cid or self.rows[-1]['chunk_id'],reason='flattened_block_contains_excluded_media'))+'\n')
+        raw=work/'_raw.json';raw.write_text('[]')
+        def ref(p):return dict(path=str(p.relative_to(self.root)),sha256=file_hash(p))
+        report=work/'_report.json';report.write_text(json.dumps(dict(schema_version='jats-nested-media-scope-v1',status='complete',
+            all_selected_parents_evaluated=True,all_jats_position_nodes_and_original_hashes_verified=True,
+            source_view=ref(self.root/'data/manifests/view-fixture/consumption.json'),source_selection_sha256=m['selection_sha256'],
+            source_corpus_sha256=m['corpus_sha256'],exclusions=ref(exclusions),raw_bindings=ref(raw),dependencies=[],
+            counts=dict(excluded_selected_chunks=1),scope='Synthetic gate fixture; not a real source audit.')))
+        cfg=dict(self.cfg,structural_audit=ref(report));path=self.config.with_name('scope-view.json');path.write_text(json.dumps(cfg))
+        return path,cfg,report,ref
+
+    def test_structural_exclusions_subtract_actual_search_and_context_members(self):
+        path,_,report,ref=self.structural_fixture()
+        m=build(self.root,path,'scope-view-fixture');v=View(self.root,m,self.root/'data/processed/acquisition-release/scope-view-fixture');self.addCleanup(v.close)
+        self.assertEqual(m['index_eligible_chunks'],1);self.assertEqual(m['additional_quarantine_from_structural_scope'],1)
+        self.assertEqual(v.search('yield'),[])
+        with self.assertRaises(ValueError):v.context(self.rows[-1]['chunk_id'])
+        # A fabricated fixture report may only subtract candidates; actual
+        # activation requires independent raw-source replay, which rejects it.
+        from raed_agritrust.auto_release.jats_scope_reference import verify_scope
+        with self.assertRaises(ValueError):verify_scope(self.root,ref(report))
+
+    def test_unknown_structural_exclusion_is_rejected(self):
+        path,_,_,_=self.structural_fixture('f'*64)
+        with self.assertRaises(ValueError):build(self.root,path,'scope-unknown-fixture')
+
+    def test_structural_report_cannot_be_reused_for_an_expanded_union(self):
+        path,cfg,_,_=self.structural_fixture()
+        self.add_leaf('extra',[('x','Another wheat source.','extra-family','train',{})])
+        cfg['inputs']=self.inputs;cfg['index_source_runs']=['left','right','extra'];path.write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(ValueError,'identical frozen union'):build(self.root,path,'scope-expanded-fixture')
+
+    def test_activation_requires_independent_nested_scope_replay(self):
+        m,_=self.view();p=self.root/'docs/research/old-audit.json';p.parent.mkdir(parents=True)
+        flags=('complete_selection_independently_reconstructed','all_original_fields_preserved','all_actual_index_members_verified',
+               'all_parent_metadata_and_child_spans_verified','logical_corpus_hash_verified','selected_context_membership_verified')
+        p.write_text(json.dumps(dict(schema_version='frozen-selection-index-independent-audit-v1',status='passed',run_id='view-fixture',
+            consumption_sha256=file_hash(self.root/'data/manifests/view-fixture/consumption.json'),index_eligible_chunks=m['index_eligible_chunks'],
+            corpus_sha256=m['corpus_sha256'],**{key:True for key in flags})))
+        with self.assertRaisesRegex(ValueError,'nested JATS scope verification'):activate(self.root,'view-fixture',p,'previous')
+
+    def test_structural_scope_report_requires_full_evaluation(self):
+        path,cfg,report,ref=self.structural_fixture();data=json.loads(report.read_text());data['all_selected_parents_evaluated']=False
+        report.write_text(json.dumps(data));cfg['structural_audit']=ref(report);path.write_text(json.dumps(cfg))
+        with self.assertRaises(ValueError):build(self.root,path,'scope-incomplete-fixture')
 
     def test_immutable_output_and_activation_require_full_audit(self):
         m,_=self.view()

@@ -1,0 +1,69 @@
+"""Continue waves 23/24 only from verified live producer handles or complete inputs."""
+from pathlib import Path
+import json,os,subprocess,sys,time
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/pmc25-26-scope-consumption-20261030-01'
+base_cfg=r/'configs/acquisition/global-expansion-20261024/frozen-selection-preaudit-20261030.json'
+prototype=r/'configs/acquisition/global-expansion-20261024/pmc20-21-licensed-recovery-20261030.json'
+audit_script=r/'data/interim/global-index-20261026-01/_audit_article_release.py'
+source_state=r/'data/interim/global-pmc-continuation-supervisor-20261030-02/_status.json'
+bindings={p:file_hash(p)for p in [Path(__file__),base_cfg,prototype,audit_script,r/'src/raed_agritrust/auto_release/licensed_articles.py',r/'src/raed_agritrust/data_pipeline/jats_scope.py']}
+base=json.loads(base_cfg.read_text());active=[dict(path=i['path'],sha256=i['sha256'])for i in base['inputs']]
+done=[]
+for leaf_name,report_path in [
+    ('global-pmc-continuation22-licensed-recovery-20261030-index','docs/research/selected-expansion-20261030-01/pmc22-recovery-reference-audit.json'),
+    ('global-pmc-continuation23-licensed-20261030-index','docs/research/selected-expansion-20261030-01/pmc23-reference-audit.json'),
+    ('global-pmc-continuation24-scope-20261030-index','docs/research/qualification-closure-20261030-01/pmc24-scope-reference-audit.json')]:
+    leaf=r/'data/manifests'/leaf_name/'consumption.json';proof=r/report_path
+    lm=json.loads(leaf.read_text());pa=json.loads(proof.read_text())
+    assert pa['manifest_sha256']==file_hash(leaf)and pa['actual_index_ids_equal_corpus']is True
+    active.append(dict(path='data/processed/acquisition-release/'+lm['output_id']+'/knowledge_corpus.jsonl',sha256=lm['corpus_sha256']))
+    bindings[leaf]=file_hash(leaf);bindings[proof]=file_hash(proof)
+def checked():
+    for p,sha in bindings.items():
+        if file_hash(p)!=sha:raise ValueError('consumer bindings changed')
+def status(phase,**extra):atomic_json(w/'_status.json',dict(at=now(),pid=os.getpid(),status=phase,completed=done,formal_R1=0,active_pointer_changed=False,**extra))
+def command_of(pid):
+    p=subprocess.run(['ps','-p',str(pid),'-o','stat=,command='],capture_output=True,text=True)
+    return p.stdout.strip()if p.returncode==0 and not p.stdout.strip().startswith('Z')else''
+def execute(command,phase,log,**extra):
+    checked()
+    with(w/log).open('xb')as f:p=subprocess.Popen(command,cwd=r,env={**os.environ,'PYTHONPATH':'src'},stdout=f,stderr=subprocess.STDOUT)
+    status(phase,child_pid=p.pid,command=command,**extra);code=p.wait();checked()
+    if code:raise RuntimeError(phase+' exited '+str(code))
+with lease(w/'_worker.lock'):
+    if(w/'_started.json').exists():raise FileExistsError('existing consumer requires actual-handle audit')
+    atomic_json(w/'_started.json',dict(at=now(),pid=os.getpid(),bindings={str(p.relative_to(r)):s for p,s in bindings.items()}))
+    deadline=time.monotonic()+4*3600
+    try:
+        for wave in [25,26]:
+            source='global-pmc-continuation-20261027-'+str(wave);prior=source+'-index';mp=r/'data/manifests'/prior/'consumption.json'
+            while not mp.exists():
+                checked();state=json.loads(source_state.read_text());observed=int(state['wave']);child=command_of(state.get('pid',0))
+                if observed==wave and 'scripts/acquire_pmc.py'in child and '--run-id '+source in child:
+                    status('waiting_for_verified_live_source',wave=wave,source_pid=state['pid'])
+                elif observed<wave:
+                    parent=command_of(26225)
+                    if 'run_pmc_waves.py'not in parent or 'global-pmc-continuation-supervisor-20261030-02'not in parent:raise RuntimeError('producer parent is absent before future wave')
+                    status('waiting_on_verified_live_producer_parent',wave=wave,source_pid=26225,observed_wave=observed)
+                else:raise RuntimeError('source handle missing/changed without complete prior release')
+                if time.monotonic()>=deadline:raise TimeoutError('observation limit; source processes remain untouched')
+                time.sleep(20)
+            output='global-pmc-continuation'+str(wave)+'-scope-20261030-index'
+            plan=r/f'data/interim/global-pmc-continuation-supervisor-20261030-02/_configs-wave-{wave}/pmc-fulltext.json'
+            ledger=r/'data/manifests'/source/'sources.normalization.json'
+            cfg={**json.loads(prototype.read_text())['article_config'],'baseline_corpora':list(active)}
+            config=w/f'_wave-{wave}-licensed.json'
+            with config.open('x')as f:json.dump(cfg,f,ensure_ascii=False,sort_keys=True,indent=2);f.write('\n')
+            atomic_json(w/f'_wave-{wave}-source-bindings.json',dict(prior_manifest_sha256=file_hash(mp),plan_sha256=file_hash(plan),source_ledger_sha256=file_hash(ledger),config_sha256=file_hash(config)))
+            execute([sys.executable,'-u','scripts/release_licensed_articles.py','--base-run',source+'-normalized','--output-id',output,'--supersedes',prior,'--plan',str(plan),'--source-ledger',str(ledger.relative_to(r)),'--config',str(config)],'licensed_narrative_release',f'_wave-{wave}-release.log',wave=wave)
+            report=r/f'docs/research/qualification-closure-20261030-01/pmc{wave}-scope-reference-audit.json'
+            execute([sys.executable,'-u',str(audit_script),'--run',output,'--output',str(report)],'independent_raw_reference_audit',f'_wave-{wave}-audit.log',wave=wave)
+            released=r/'data/manifests'/output/'consumption.json';m=json.loads(released.read_text())
+            active.append(dict(path=f'data/processed/acquisition-release/{output}/knowledge_corpus.jsonl',sha256=m['corpus_sha256']))
+            bindings[released]=file_hash(released);bindings[report]=file_hash(report)
+            done.append(dict(output_id=output,index_eligible_chunks=m['index_eligible_chunks'],consumption_sha256=file_hash(released),reference_audit_sha256=file_hash(report)))
+        status('audited_series_completed_not_globally_merged')
+    except Exception as e:status('consumer_stopped',error_type=type(e).__name__,error=str(e));raise

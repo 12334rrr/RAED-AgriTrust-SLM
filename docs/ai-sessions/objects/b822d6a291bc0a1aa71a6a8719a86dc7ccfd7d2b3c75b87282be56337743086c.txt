@@ -1,0 +1,44 @@
+"""Freeze only unattempted ILRI URLs after a verified resource stop."""
+from pathlib import Path
+import json,subprocess
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/qualification-closure-20261030-01';oldrun='global-ilri-detail-continuation-20261030-01';newrun='global-ilri-detail-continuation-20261030-02'
+parent=r/'data/manifests'/oldrun/'consumption.json';pm=json.loads(parent.read_text());assert pm['status']=='resource_boundary_partial'
+live=subprocess.run(['ps','-p','68943','-o','command='],capture_output=True,text=True);assert '_consume_ilri_continuation.py'not in live.stdout
+with lease(r/'data/interim'/oldrun/'_worker.lock'):pass
+oldcfg=r/'configs/acquisition/global-expansion-20261024/ilri-detail-continuation-20261030.json';cfg=json.loads(oldcfg.read_text())
+meta=r/cfg['metadata']['path'];assert file_hash(meta)==cfg['metadata']['sha256'];rows=[json.loads(line)for line in meta.open()]
+excluded=set();verified=set();batchrefs=[]
+for ref in pm['batches']:
+    mp=r/'data/manifests'/ref['run_id']/'consumption.json';assert file_hash(mp)==ref['manifest_sha256'];m=json.loads(mp.read_text())
+    state=r/'data/interim'/ref['run_id']/'_status.json';assert file_hash(state)==m['queue_snapshot_sha256'];s=json.loads(state.read_text())
+    batchrefs.append(dict(manifest_path=str(mp.relative_to(r)),manifest_sha256=file_hash(mp),state_path=str(state.relative_to(r)),state_sha256=file_hash(state)))
+    for obj in s['objects']:
+        url=obj['spec']['url']
+        if obj['state']=='downloaded_verified':
+            raw=r/obj['spec']['path'];assert file_hash(raw)==obj['sha256']and raw.stat().st_size==obj['bytes'];verified.add(url)
+        if obj['attempts']>0 or obj['state']=='downloaded_verified':excluded.add(url)
+original={row['canonical_url']for row in rows};assert excluded.issubset(original)
+remaining=[row for row in rows if row['canonical_url']not in excluded]
+dest=r/'data/quarantine/ilri'/newrun/'remaining_urls.jsonl';assert not dest.exists();dest.parent.mkdir(parents=True)
+with dest.open('x')as f:
+    for row in remaining:f.write(json.dumps(row,ensure_ascii=False)+'\n')
+audit=r/'docs/research/qualification-closure-20261030-01/ilri-continuation-filter.json';assert not audit.exists()
+atomic_json(audit,dict(at=now(),status='verified_unattempted_subset',parent=dict(path=str(parent.relative_to(r)),sha256=file_hash(parent)),
+    prior_metadata=cfg['metadata'],original_urls=len(rows),completed_batch_manifests=len(batchrefs),attempted_or_verified_urls=len(excluded),verified_urls=len(verified),
+    failed_attempted_urls=len(excluded-verified),remaining_unattempted_urls=len(remaining),remaining_metadata=dict(path=str(dest.relative_to(r)),sha256=file_hash(dest)),
+    completed_batches=batchrefs,scope='Previously attempted failures remain recorded and are not retried. Zero-attempt resource-blocked/never-scheduled URLs remain eligible to attempt. Unknown use rights unchanged; no external publisher or linked PDF fetch.'))
+script=w/'_consume_ilri_continuation02.py';assert not script.exists()
+oldscript=r/'data/interim/selection-activation-20261030-01/_consume_ilri_continuation.py';text=oldscript.read_text()
+assert text.count("run='"+oldrun+"'")==1
+text=text.replace("run='"+oldrun+"'","run='"+newrun+"'")
+text=text.replace('ilri-detail-continuation-20261030.json','ilri-detail-continuation-20261030-02.json')
+assert "'transport','script'):"in text
+text=text.replace("'transport','script'):","'transport','script','continuation_parent','exclusion_audit'):")
+with script.open('x')as f:f.write(text)
+cfg['metadata']=dict(path=str(dest.relative_to(r)),sha256=file_hash(dest));cfg['script']=dict(path=str(script.relative_to(r)),sha256=file_hash(script))
+cfg['expected_unique_urls']=len(remaining);cfg['continuation_parent']=dict(path=str(parent.relative_to(r)),sha256=file_hash(parent));cfg['exclusion_audit']=dict(path=str(audit.relative_to(r)),sha256=file_hash(audit))
+newcfg=r/'configs/acquisition/global-expansion-20261024/ilri-detail-continuation-20261030-02.json';assert not newcfg.exists()
+atomic_json(newcfg,cfg);print(json.dumps(dict(remaining_urls=len(remaining),excluded_attempted_failures=len(excluded-verified),script=str(script.relative_to(r))),ensure_ascii=False))

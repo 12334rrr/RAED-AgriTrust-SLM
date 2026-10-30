@@ -1,0 +1,192 @@
+{
+  "all_jats_position_nodes_and_original_hashes_verified": true,
+  "all_selected_parents_evaluated": true,
+  "at": "2026-10-30T09:49:22+00:00",
+  "code": [
+    {
+      "path": "scripts/audit_selected_jats_scope.py",
+      "sha256": "437a00fa1dcd03f5e0319bafe881484ae63f54d3061473c31b4a16aceb445989"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/jats_scope.py",
+      "sha256": "14e99dde5f352288f9ba0355bacef07d5f89ae5a12ec062a07322a89ece066d6"
+    },
+    {
+      "path": "src/raed_agritrust/data_pipeline/jats.py",
+      "sha256": "e32e93e9a156a552a1901b6340521522d9d7c71499d201c5987cec0bddd16a7e"
+    }
+  ],
+  "counts": {
+    "chunks": 962060,
+    "excluded_selected_chunks": 35759,
+    "jats_chunks": 405357,
+    "jats_parents": 14615,
+    "nested_media_blocks": 18338,
+    "parents": 500088,
+    "parents_with_nested_media_blocks": 3132
+  },
+  "dependencies": [
+    {
+      "path": "data/manifests/global-selected-closed-20261030-index/consumption.json",
+      "sha256": "24d81d99e3a37ba25f94cc5478fc54871e9b1970cff96d2a66b18b24930d1a52"
+    },
+    {
+      "path": "docs/research/qualification-closure-20261030-01/selected-parent-coverage.json",
+      "sha256": "94a498e2b5612c57b46a52a5e4894d344f11f3e83f62f1d60072aab1cace8b34"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-agris-normalized-20261025-01/state.sqlite",
+      "sha256": "eee89bab2463807fb72a0fe417ce01ab860e4423d079543a0deeb032ff594e16"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-agris-calibration-20261026-01/state.sqlite",
+      "sha256": "2c1203094675c6e34a2404e70b4a141ebe89add83a79fb81eb7e84e4ec16fc3a"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-agris-current-normalized-20261026-01/state.sqlite",
+      "sha256": "739a702e4a07bd691c9b4429f3cfc8c589caaccb0a14d8afe46922366857f400"
+    },
+    {
+      "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+      "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-20261024-01-normalized/state.sqlite",
+      "sha256": "e63807fea47b360c5d96e3a8c9bb94b15645dc1e55f31fdd5eae0fc35fd91ba2"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-20261024-02-normalized/state.sqlite",
+      "sha256": "2e1f3ff2b36b67b53f93aced932c5fffc6e21a3d60f49b7f783d5a89be81e9b0"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-20261024-03-normalized/state.sqlite",
+      "sha256": "3df0096841f941ca06af96ebe00b9858faab4c6d029caae5248980a161a8a46d"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-02-normalized/state.sqlite",
+      "sha256": "fe5255822284bde7a4c290fd996dd354764797c173892ccad1dfceb654a0e0ad"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-09-normalized/state.sqlite",
+      "sha256": "e5160983415e04d4dcd7b4ed0372b192600a30afee3391c96f1d53c31106d582"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-10-normalized/state.sqlite",
+      "sha256": "9a0acc61f64490a6bed3e3a1863d078af907fddbe9fccb0550c6655cde2e43c7"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-11-normalized/state.sqlite",
+      "sha256": "c99704ab51f03b6bf1de8f33432f9d7703adf71a1ca7930a5bea88e4ea7ee7ca"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-12-body-v2-normalized/state.sqlite",
+      "sha256": "47d6b83c872be5b71a0cb882ef43cc30b830a58b7a3ee778ff35d0a775d28e77"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-02-normalized/state.sqlite",
+      "sha256": "f6ba20d726caec0978104e6faa62019d1af5caf544af862a507b4d0d0ce66c57"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-03-normalized/state.sqlite",
+      "sha256": "e524add9f270360861613cd6b80a912ae2b37830294eb74ba5818d845464cebc"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-04-normalized/state.sqlite",
+      "sha256": "523735a68c0786353549e235d19d356aa9233538de5de8ddc6b661bdb072a21e"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-05-normalized/state.sqlite",
+      "sha256": "ee26e49b5ebb5eafaa089b6efee9d11ade544266395a54e3848a27afbaf3ac28"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-06-normalized/state.sqlite",
+      "sha256": "cd2a3397d3d729f1bcb12b4027acff2499f3fd88287e861fad723599c211ba87"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-07-normalized/state.sqlite",
+      "sha256": "9612726bd40c6eec462ecc9680fac05a53f71cf9fa0d25afe33ca05450808fe7"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-08-normalized/state.sqlite",
+      "sha256": "3394e5ba8074519f7d430b533caa4532a7626d48b3c269d14cda38475296f47a"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-09-normalized/state.sqlite",
+      "sha256": "d4f53a4589214ef1d27df251226079a249af7738f6bc8f90751cf016dcfe767d"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-10-normalized/state.sqlite",
+      "sha256": "f2d2e2e4dc101cf7fa9d13bc3952e11469c8e7399f2fb29b33251dae68613c7f"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-11-normalized/state.sqlite",
+      "sha256": "7d1f16bd20b35c6bed9338ef98d2f2218a49d7f6ae910ddaccbf1ab457389b27"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-12-normalized/state.sqlite",
+      "sha256": "3d60c1bfb56c7a0dd25fae55954556d3ff7cf7e4e6d589e4ce829f4191772d8c"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-13-normalized/state.sqlite",
+      "sha256": "33b0f332c07e61a36f0778bf4a80689a1b38a8529568075cb1a9da42222d43d6"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-14-normalized/state.sqlite",
+      "sha256": "b1331252a49598d6d8b1b4b0fbfdd419b995aea8b6db567479c64fc69ccfbcb7"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-15-normalized/state.sqlite",
+      "sha256": "30b579d2478e60bd53c35f1d15d68dd685b74ea4079113cd0e0f427f2408bf0e"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-16-normalized/state.sqlite",
+      "sha256": "c4c20a34fc0518c8200eae3044c2f28f907b9ede802d1d10ede7650746f46e82"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-17-normalized/state.sqlite",
+      "sha256": "2b343440324f8a713e0d65f79d9d3a2decdf78fc6a6c07e52c9632c8ccba8ce1"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-18-normalized/state.sqlite",
+      "sha256": "5be140c5d8217c6bbdbda3910d1a06b3f120dfdb86a8637f01a628fd25648923"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-19-normalized/state.sqlite",
+      "sha256": "8a9da4b91508610492027b2491e5a5bdab3f82d8ac7e49f1eeb4bc425084a098"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-20-normalized/state.sqlite",
+      "sha256": "22047d0fded4f352b8d746f17917626e64dc47677fa910d5507a2dc64b548a73"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-21-normalized/state.sqlite",
+      "sha256": "daa38d264a294f3e6488b4bd977028c27ce4ebba1f803038cf62fa6c20636643"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-pmc-south-priority-20261027-02-normalized/state.sqlite",
+      "sha256": "89573d1336c54478274f3fa2decdc507529fd990ccd44af060efb6239d737493"
+    },
+    {
+      "path": "data/quarantine/full-unification/global-wave01-20261024-02-full/state.sqlite",
+      "sha256": "0e198033d0e49f2e9d4403db2d7c9f7f95c34614d1ac648924979b79d33446ff"
+    }
+  ],
+  "exclusions": {
+    "path": "data/interim/qualification-closure-20261030-01/_structural-exclusions.jsonl",
+    "sha256": "6f9e4f4600e8ceeefd9dc4cbffff64b78ccef53474f4686586a38fbf270563ea"
+  },
+  "formal_R1": 0,
+  "raw_bindings": {
+    "path": "data/interim/qualification-closure-20261030-01/_jats-source-bindings.json",
+    "sha256": "58d12a6362b1889b9d65909261766d5176477556c71899196871e62635b429c3"
+  },
+  "schema_version": "jats-nested-media-scope-v1",
+  "scope": "All frozen selected parents inspected. Entire p/title block is excluded when it flattens a table/figure/graphic/media/caption/supplementary descendant; no guessed subnode text offsets or source rewrite. Existing explicit block exclusions continue separately. A conservative scope restriction, not new authorization or factual acceptance.",
+  "source_corpus_sha256": "a35552d625f987a5916e18bd43b22287b23345446160ed3d3187d353c86a9c3c",
+  "source_selection_sha256": "b4cc42dd2bfc28f0d588d76e9f09f4255e26f34e07624374f0f4d9b38e451f04",
+  "source_view": {
+    "path": "data/manifests/global-selected-closed-20261030-index/consumption.json",
+    "sha256": "24d81d99e3a37ba25f94cc5478fc54871e9b1970cff96d2a66b18b24930d1a52"
+  },
+  "status": "complete"
+}

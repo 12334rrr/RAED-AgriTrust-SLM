@@ -1,0 +1,53 @@
+{
+  "batch_size": 25,
+  "catalogue_manifest": {
+    "path": "data/manifests/global-ilri-publications-archive-20261028-01/consumption.json",
+    "sha256": "8e2b7aa3443f6bfa8e7a3bbe3d3b682366d4a7860bae2cd81c0c9b9817c8a0ce"
+  },
+  "catalogue_reference_audit": {
+    "path": "docs/research/global-quality-followup-20261028-01/ilri-archive-reference-audit.json",
+    "sha256": "9fbcafec4b51b21566b73b7627e97aa5bb455ddd1ca6341cf1c2af8e40067a9a"
+  },
+  "continuation_parent": {
+    "path": "data/manifests/global-ilri-detail-continuation-20261030-01/consumption.json",
+    "sha256": "0a29c039c6b878e013e7e98466c32f3c18263fa7997eccb96ca0022bfd4dfd24"
+  },
+  "exclusion_audit": {
+    "path": "docs/research/qualification-closure-20261030-01/ilri-continuation-filter.json",
+    "sha256": "2b6de09c7662252d68538d70db5341307aa4beaa437c1ff64d144da3792dfc60"
+  },
+  "expected_unique_urls": 7092,
+  "first_detail_plan": {
+    "path": "configs/acquisition/global-expansion-20261024/ilri-publication-detail-20261028.json",
+    "sha256": "6593c76f8dc7eed9eb6deabbbff6c1a8f0e2604450766a4772af01de5ef138de"
+  },
+  "max_hours": 8,
+  "max_requests": 19734,
+  "max_transfer_bytes": 1073741824,
+  "metadata": {
+    "path": "data/quarantine/ilri/global-ilri-detail-continuation-20261030-02/remaining_urls.jsonl",
+    "sha256": "8dcbf4976462940d13df28190226caf230acf572cbd0194050e25739fd6cf87f"
+  },
+  "parser": {
+    "path": "src/raed_agritrust/ilri_publication.py",
+    "sha256": "e9adbeaf8d79928292ecaaa7dfa55a65112af6c368a1bc6819411c7a2e8bc3a7"
+  },
+  "schema_version": "ilri-publication-details-controller-config-v1",
+  "scope": "Only previously unattempted observed URLs continued. All114 prior failures preserved and excluded, no access-denial retry, no new permission. Source links are not new knowledge.",
+  "script": {
+    "path": "data/interim/qualification-closure-20261030-01/_consume_ilri_continuation02.py",
+    "sha256": "8c7f77b2c5b4a47a60d7092f1876cc05cd5c3092922df6c5811618d249aa6387"
+  },
+  "seed_plan": {
+    "path": "configs/acquisition/global-expansion-20261024/ilri-publications-entry-20261028.json",
+    "sha256": "a797c29f9262d0928dbf32d7f4532d5517843dc23151758c0b3abf18bdc6d65b"
+  },
+  "text_projector": {
+    "path": "src/raed_agritrust/govuk_content.py",
+    "sha256": "e906db4a4da7267216cd1bb55b2912c4108f45ae2b21b7b10880aac921515847"
+  },
+  "transport": {
+    "path": "src/raed_agritrust/acquisition.py",
+    "sha256": "33f6b141fce8a5eec59262ccf04ba6be211ce4de91fb601c7c2d58c272a13381"
+  }
+}

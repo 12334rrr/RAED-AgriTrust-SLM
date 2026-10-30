@@ -1,0 +1,58 @@
+{
+  "at": "2026-10-30T09:20:42+00:00",
+  "bytes_reclaimed": 686708593,
+  "files": [
+    {
+      "archive_bytes": 168168886,
+      "archive_path": "data/interim/global-quality-followup-20261028-01/_corpus-fields.sqlite.recovery.gz",
+      "archive_sha256": "aa8b8a7199ca551ee2d1a921687bceed973a217f5080bf50ab2a34235d55c783",
+      "bytes": 354689024,
+      "mtime_ns": 1793162443215173281,
+      "path": "data/interim/global-quality-followup-20261028-01/_corpus-fields.sqlite",
+      "restore": "Stream gzip with xb to the original path; verify complete SHA/bytes, restore mtime before historical SQL work; preserve archive. Refuse overwrite or active readers.",
+      "sha256": "22c05add06aa57bc3e758e4f62940c3ec36b4d40ccd067ecff305991de182dab"
+    },
+    {
+      "archive_bytes": 83117997,
+      "archive_path": "data/interim/corpus-wiki-remediation-20261028-01/_approved-spans.sqlite.recovery.gz",
+      "archive_sha256": "c792e17c9c035a4f31fdf1254c9d1f5432f0db7baa61372f8ec26fd2d2323ae1",
+      "bytes": 270802944,
+      "mtime_ns": 1793155633578449907,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_approved-spans.sqlite",
+      "restore": "Stream gzip with xb to the original path; verify complete SHA/bytes, restore mtime before historical SQL work; preserve archive. Refuse overwrite or active readers.",
+      "sha256": "005643369ad1d6ee7fa7016c9560e4b70fb997192a451b34217b87e20b349d9a"
+    },
+    {
+      "archive_bytes": 129453467,
+      "archive_path": "data/interim/global-consolidated-full-boundary-20261028-01-index-contexts/_parts.sqlite.recovery.gz",
+      "archive_sha256": "578909e4261bed8fa323ff6b82597f5ce50b284c98119424100733427c2c5a6c",
+      "bytes": 251576320,
+      "mtime_ns": 1793157509225149920,
+      "path": "data/interim/global-consolidated-full-boundary-20261028-01-index-contexts/_parts.sqlite",
+      "restore": "Stream gzip with xb to the original path; verify complete SHA/bytes, restore mtime before historical SQL work; preserve archive. Refuse overwrite or active readers.",
+      "sha256": "006212878a9229e116a5a8496702f156aa8c0b2b0567b0a898cbd57bd543393a"
+    },
+    {
+      "archive_bytes": 61929840,
+      "archive_path": "data/interim/legacy-provenance-20261026-01/_full-agris-reference-audit.sqlite.recovery.gz",
+      "archive_sha256": "c0fb1b7de5b83f2eab94ce0f2dae402a826cd2c9976e210e1cc05515ffae5097",
+      "bytes": 158117888,
+      "mtime_ns": 1793020074096172200,
+      "path": "data/interim/legacy-provenance-20261026-01/_full-agris-reference-audit.sqlite",
+      "restore": "Stream gzip with xb to the original path; verify complete SHA/bytes, restore mtime before historical SQL work; preserve archive. Refuse overwrite or active readers.",
+      "sha256": "d1d1a5c2fb1b4da132d8c79eadccc386ccd5145d3d092e2f64f450068577e980"
+    },
+    {
+      "archive_bytes": 59591713,
+      "archive_path": "data/interim/legacy-provenance-20261026-01/_raw-reference-audit.sqlite.recovery.gz",
+      "archive_sha256": "2a8e8a252ad4228c8cb70fc047ebf5176b4e54f7a4e5f21127f35ee04855ac0d",
+      "bytes": 153784320,
+      "mtime_ns": 1793019858047534661,
+      "path": "data/interim/legacy-provenance-20261026-01/_raw-reference-audit.sqlite",
+      "restore": "Stream gzip with xb to the original path; verify complete SHA/bytes, restore mtime before historical SQL work; preserve archive. Refuse overwrite or active readers.",
+      "sha256": "1446403cd6ab389f329d287ee8498695bccb4c8ee9cef6eef2e86ed27561d2c1"
+    }
+  ],
+  "full_decompression_and_original_rehash_verified": true,
+  "scope": "Five closed intermediate audit/construction SQL caches. Historical ordinary paths require exact restoration; source raw, published indices, corpora, parent stores and current serving dependencies preserved. No resource threshold reduced."
+}

@@ -1,0 +1,58 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+
+const source = fs.readFileSync('src/raed_agritrust/dashboard/static/app.js', 'utf8');
+const start = source.indexOf('function openCorpusRecord(row) {');
+const end = source.indexOf('\nasync function renderCorpus(', start);
+assert(start >= 0 && end > start);
+class Element {
+  constructor(tag, text = '') {this.tag = tag; this.text = text; this.children = []; this.open = false;}
+  append(...items) {this.children.push(...items);}
+  replaceChildren(...items) {this.children = items;}
+  showModal() {this.open = true;}
+}
+const elements = new Map();
+const element = id => {if (!elements.has(id)) elements.set(id, new Element(id)); return elements.get(id);};
+const calls = [];
+const context = vm.createContext({
+  $: element, state: {knowledgeRun: 'frozen-run'}, stateNames: {}, URL,
+  make: (tag, cls, text) => new Element(tag, text), num: String,
+  badge: text => new Element('badge', text), corpusLabel: () => 'engineering',
+  button: (text, action) => Object.assign(new Element('button', text), {action}),
+  simpleTable: () => new Element('table'), copy: () => {}, saveFile: () => {},
+  api: async (url, args) => {
+    assert.equal(element('knowledgeDialog').open, true);
+    calls.push({url, args});
+    return {status: 'ready', source_complete: false, contributing_chunks: 2,
+      covered_chars: 22, total: 24001, text: 'Original text. [explicit gap]', next_offset: args.offset ? null : 12000};
+  }
+});
+new vm.Script(source.slice(start, end)).runInContext(context);
+const row = {chunk_id: 'c'.repeat(64), text: 'A child fragment', char_start: 10, char_end: 26};
+context.openCorpusRecord(row);
+await new Promise(setImmediate);
+assert.equal(calls.length, 1);
+assert.equal(calls[0].url, '/api/global-context');
+assert.equal(calls[0].args.offset, 0);
+const flat = el => [el, ...el.children.flatMap(x => x instanceof Element ? flat(x) : [])];
+const next = flat(element('knowledgeBody')).find(x => x.text === '下一页上下文 →');
+assert(next && !next.disabled);
+await next.action();
+await new Promise(setImmediate);
+assert.equal(calls.length, 2);
+assert.equal(calls[1].args.offset, 12000);
+assert(flat(element('knowledgeBody')).some(x => x.text === 'Original text. [explicit gap]'));
+const previousCalls = calls.length;
+context.openCorpusRecord({...row, char_start: 0, char_end: 26, doc_version: 'd',
+  content_completeness: 'complete_title_and_abstract',
+  boundary_repair: {approved_parent_sha256: 'd', approved_parent_chars: 26}});
+await new Promise(setImmediate);
+assert.equal(calls.length, previousCalls);
+const report = {status: 'passed', cases: ['automatic_context_after_dialog_open', 'explicit_gap_text_retained',
+  'next_page_cursor_preserved', 'complete_archived_abstract_no_duplicate_load'],
+  app_sha256: crypto.createHash('sha256').update(source).digest('hex'),
+  scope: 'Actual openCorpusRecord function under a minimal synthetic DOM and mocked API. Not a visual/browser or real HTTP integration test.'};
+fs.writeFileSync('data/interim/qualification-closure-20261030-01/_context-ui-check.json', JSON.stringify(report, null, 2)+'\n', {flag: 'wx'});
+console.log(JSON.stringify(report));

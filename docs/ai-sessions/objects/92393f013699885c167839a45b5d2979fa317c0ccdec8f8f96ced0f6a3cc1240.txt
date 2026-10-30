@@ -1,0 +1,35 @@
+from pathlib import Path
+import gzip,hashlib,json,os,subprocess
+from raed_agritrust.acquisition import lease
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import atomic_json,now
+r=Path.cwd();w=r/'data/interim/qualification-closure-20261030-01';receipts=[]
+names=['data/interim/global-quality-followup-20261028-01/_corpus-fields.sqlite','data/interim/corpus-wiki-remediation-20261028-01/_approved-spans.sqlite','data/interim/global-consolidated-full-boundary-20261028-01-index-contexts/_parts.sqlite','data/interim/legacy-provenance-20261026-01/_full-agris-reference-audit.sqlite','data/interim/legacy-provenance-20261026-01/_raw-reference-audit.sqlite']
+inv={x['path']:x for x in json.loads((w/'_space-inventory.json').read_text())['files']}
+m=json.loads((r/'data/manifests/global-selected-closed-20261030-index/consumption.json').read_text());protected={x['path']for x in m['dependencies']}
+def unused(path):
+    p=subprocess.run(['lsof','-nP','--',str(path)],capture_output=True,text=True)
+    if p.returncode!=1 or p.stdout or p.stderr:raise RuntimeError('live handle or failed lsof: '+str(path))
+for rel in names:
+    p=r/rel;target=p.with_name(p.name+'.recovery.gz');part=target.with_name(target.name+'.partial')
+    assert rel not in protected and not target.exists()and not part.exists()
+    with lease(p.parent/'_worker.lock'):
+        for lock in p.parent.glob('*.lock'):
+            if lock.name!='_worker.lock':unused(lock)
+        unused(p);st=p.stat();assert st.st_size==inv[rel]['bytes']and st.st_mtime_ns==inv[rel]['mtime_ns']and st.st_nlink==1
+        sha=file_hash(p)
+        with p.open('rb')as src,part.open('xb')as sink:
+            with gzip.GzipFile(fileobj=sink,mode='wb',compresslevel=1,mtime=int(st.st_mtime))as archive:
+                while chunk:=src.read(8*1024**2):archive.write(chunk)
+            sink.flush();os.fsync(sink.fileno())
+        read=hashlib.sha256();size=0
+        with gzip.open(part,'rb')as src:
+            while chunk:=src.read(8*1024**2):read.update(chunk);size+=len(chunk)
+        assert read.hexdigest()==sha and size==st.st_size and file_hash(p)==sha and p.stat().st_mtime_ns==st.st_mtime_ns
+        unused(p);part.rename(target)
+        receipt=dict(path=rel,sha256=sha,bytes=st.st_size,mtime_ns=st.st_mtime_ns,archive_path=str(target.relative_to(r)),archive_sha256=file_hash(target),archive_bytes=target.stat().st_size,
+            restore='Stream gzip with xb to the original path; verify complete SHA/bytes, restore mtime before historical SQL work; preserve archive. Refuse overwrite or active readers.')
+        atomic_json(w/('_storage-receipt-'+str(len(receipts))+'.json'),receipt);p.unlink();receipts.append(receipt);print('coldstored',rel,flush=True)
+out=r/'docs/research/qualification-closure-20261030-01/closed-work-storage.json';assert not out.exists()
+atomic_json(out,dict(at=now(),files=receipts,bytes_reclaimed=sum(x['bytes']-x['archive_bytes']for x in receipts),full_decompression_and_original_rehash_verified=True,
+    scope='Five closed intermediate audit/construction SQL caches. Historical ordinary paths require exact restoration; source raw, published indices, corpora, parent stores and current serving dependencies preserved. No resource threshold reduced.'))

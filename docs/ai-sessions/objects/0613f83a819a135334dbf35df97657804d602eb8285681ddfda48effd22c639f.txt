@@ -1,0 +1,26 @@
+from pathlib import Path
+from collections import defaultdict
+import hashlib,json
+from raed_agritrust.data_pipeline.contract import file_hash
+from raed_agritrust.data_pipeline.inventory import now
+r=Path.cwd();groups=defaultdict(list);seen=set();sampled=0
+for p in (r/'data/processed/acquisition-release').glob('*/index/shard-*.sqlite'):
+    st=p.stat()
+    if p.is_symlink()or st.st_size<8*1024**2 or(st.st_dev,st.st_ino)in seen:continue
+    seen.add((st.st_dev,st.st_ino));groups[st.st_size].append(p)
+matches=[]
+for size,paths in groups.items():
+    if len(paths)<2:continue
+    samples=defaultdict(list)
+    for p in paths:
+        with p.open('rb')as f:first=f.read(65536);f.seek(-65536,2);last=f.read()
+        samples[hashlib.sha256(first+last).hexdigest()].append(p);sampled+=1
+    for same in samples.values():
+        if len(same)<2:continue
+        complete=defaultdict(list)
+        for p in same:complete[file_hash(p)].append(p)
+        for sha,items in complete.items():
+            if len(items)>1:matches.append(dict(bytes=size,sha256=sha,paths=[str(p.relative_to(r))for p in items]))
+out=r/'data/interim/qualification-closure-20261030-01/_index-duplicate-candidates.json'
+with out.open('x')as f:json.dump(dict(at=now(),sampled=sampled,groups=matches),f,indent=2)
+print(json.dumps(dict(sampled=sampled,duplicate_groups=len(matches),logical_duplicate_bytes=sum(g['bytes']*(len(g['paths'])-1)for g in matches),groups=matches[:8]),indent=2))
