@@ -1,0 +1,22 @@
+{
+  "all_actual_member_fields_checked": 1021112,
+  "at": "2026-10-30T14:58:10+00:00",
+  "audit_manifest_sha256": "b941f7574d99d72c4639590e22c2a0d3c4e039ab695d493f5f85ecccf4db7f7c",
+  "components": 484317,
+  "corpus_sha256": "b4e5db5d611d6dc43721a0c257fa02351f567134d650cb0496947e293c8ce6f9",
+  "emitted_edges_independently_verified": 4995,
+  "formal_R1": 0,
+  "full_family_group_edge_closure_reconstructed": true,
+  "number_or_condition_difference_edges": 1012,
+  "pending_by_evidence_level": {},
+  "potential_cross_split_components": 0,
+  "records_in_potential_cross_split_components": 0,
+  "review_pending_path": "data/quarantine/near-duplicates/global-selected-39v3-lexical-20261030-01/review-pending-members.jsonl",
+  "review_pending_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scalar_simhash_endpoint_signatures_verified": 7789,
+  "schema_version": "lexical-relations-independent-audit-v1",
+  "scope": "All emitted edges independently checked against actual source text, scalar SimHash, 3-gram Jaccard and condition signals; every member and complete source-family/group/edge closure verified. This does not independently enumerate all radius candidates or measure semantic recall. The pending sidecar does not itself remove physical index records or change frozen splits, facts or permissions.",
+  "script_sha256": "de08560859595f082f45bf9502659d3bc46746817589cca52e5da1e7896e3aca",
+  "source_kind": "selected_view",
+  "status": "passed"
+}

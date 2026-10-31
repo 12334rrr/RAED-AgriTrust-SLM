@@ -1,0 +1,104 @@
+{
+  "schema_version": "selected-41-checkpoint-v1",
+  "at": "2026-10-31T07:20:00+00:00",
+  "baseline_git_head": "9d733d9799f2a6b313e38f4eb92afeecfc05e19d",
+  "active_pointer": {
+    "run_id": "global-selected-41-scope-20261031-index",
+    "consumption_path": "data/manifests/global-selected-41-scope-20261031-index/consumption.json",
+    "audit_path": "docs/research/selected-41-20261031-01/scope-view-independent-audit.json",
+    "context_pointer": "data/manifests/selected-41-scope-context-20261031-01/contexts.json"
+  },
+  "engineering_chunks": 1011583,
+  "cohort_count": 41,
+  "parent_contexts": 507332,
+  "total_selected_token_length": 187676164,
+  "previous_active": {
+    "run_id": "global-selected-39v3-scope-20261030-index",
+    "engineering_chunks": 981650,
+    "cohort_count": 39
+  },
+  "previous_active_before_this_turn": {
+    "run_id": "global-selected-38-scope-20261030-index",
+    "engineering_chunks": 970162,
+    "cohort_count": 38
+  },
+  "net_engineering_additions_this_turn": 29933,
+  "funnel": {
+    "input_rows": 1052512,
+    "exact_unique": 1052028,
+    "preaudit_selected": 1051103,
+    "closed_after_lexical": 1051045,
+    "final_after_structural_scope": 1011583,
+    "lexical_closure_removed_in_closed": 58,
+    "structural_scope_removed": 39462
+  },
+  "new_leaves": [
+    {
+      "run_id": "global-pmc-continuation25-scope-20261030-index",
+      "leaf_chunks": 15833,
+      "retained_in_41_leaf_view": 15804,
+      "reference_audit": "docs/research/qualification-closure-20261030-01/pmc25-scope-reference-audit.json"
+    },
+    {
+      "run_id": "global-pmc-continuation26-scope-20261031-index",
+      "leaf_chunks": 14158,
+      "retained_in_41_leaf_view": 14158,
+      "reference_audit": "docs/research/selected-41-20261031-01/pmc26-scope-reference-audit.json"
+    }
+  ],
+  "lexical_audit": {
+    "observed_records": 1051103,
+    "fingerprinted_records": 1049140,
+    "short_records_not_in_near_search": 1963,
+    "buckets_observed": 262144,
+    "unique_radius_candidates": 5735,
+    "lexical_near_relations": 5008,
+    "relations_with_number_or_condition_difference": 1014,
+    "potential_cross_split_components": 1,
+    "records_in_potential_cross_split_components": 58,
+    "semantic_recall": "not_measured"
+  },
+  "structural_scope": {
+    "parents": 507333,
+    "jats_parents": 17516,
+    "jats_chunks": 482856,
+    "parents_with_nested_media_blocks": 3891,
+    "nested_media_blocks": 23233,
+    "excluded_selected_chunks": 39462,
+    "independent_xml_ancestor_verification": "passed"
+  },
+  "independent_audits": {
+    "preaudit": "docs/research/selected-41-20261031-01/preaudit-independent.json",
+    "closed": "docs/research/selected-41-20261031-01/closed-independent.json",
+    "scope": "docs/research/selected-41-20261031-01/scope-view-independent-audit.json",
+    "lexical_relations": "docs/research/selected-41-20261031-01/lexical-reference-audit.json",
+    "all_status": "passed"
+  },
+  "http_activation_proof": "docs/research/selected-41-20261031-01/activation-http-proof.json",
+  "tests": {"command": "python -m unittest discover -s tests", "ran": 687, "failures": 0, "skipped": 0},
+  "metadata_counts": {
+    "crop_null": 1011583,
+    "region_null": 1011583,
+    "growth_stage_null": 1011583,
+    "validity_null": 1011583,
+    "applicable_conditions_null": 1011583,
+    "language_known": 1011583
+  },
+  "status_matrix": {
+    "R1_quantity_threshold": "engineering_chunks_ge_1000000_reached",
+    "R1_qualified": "not_demonstrated",
+    "R2_independent_Hit@5": "not_measured",
+    "R3": 0,
+    "R4": 0,
+    "R5": "not_measured_no_48gb_device",
+    "R6": "not_measured",
+    "R7": "awaiting_ADR-0001_clarification"
+  },
+  "blockers": [
+    "RAED_TEACHER_ENABLED=false: no distillation generation permitted, R3 stays 0 without explicit authorization",
+    "R4 formal set requires item_id/context/gold_evidence/expert_basis/answerable/source_family/split and real expert review",
+    "crop/region/growth_stage/validity/applicable_conditions are explicit null for every chunk",
+    "no 48GB GPU measurement"
+  ],
+  "scope": "Engineering chunk count crossed one million with complete independent selection/lexical/structural audits and real HTTP activation. This is not qualified R1: condition/crop metadata is null for all chunks, factual calibration and stratified chunk-quality statistics are not done, and R2/R3/R4/R5/R6/R7 remain unproven. No teacher, paid API, GPU or public upload was used."
+}

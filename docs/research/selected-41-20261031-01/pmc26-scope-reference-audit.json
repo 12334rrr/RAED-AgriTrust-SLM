@@ -1,0 +1,51 @@
+{
+  "schema_version": "licensed-article-reference-audit-v1",
+  "run_id": "global-pmc-continuation26-scope-20261031-index",
+  "corpus_sha256": "16b12265edfa59f36c8bc96c4ab617b7681626e378193d17bbff47e88a9ee119",
+  "manifest_sha256": "c5b393e203aefc650988a64424dff2a2b1c55f710d1207d4ab51704ba652660a",
+  "all_chunk_spans_checked": 14158,
+  "accepted_raw_articles_checked": 604,
+  "raw_article_hashes_digest": "e845ccae962e33d2ff0e7aff9f56569a519fc8be951d3a6d53b9e1b83cfa8edd",
+  "actual_index_ids_equal_corpus": true,
+  "query_smoke_hits": [
+    {
+      "chunk_id": "858555675514e9c6db827049dc480eb6f74a07d26c03c0ace38a3904aff6d7d4",
+      "score": 15.02835747658953
+    },
+    {
+      "chunk_id": "66f416ced12d224c6620a81fff541b9863e3eddfdd213aa4fa7f4c4986ea271a",
+      "score": 14.4685123788392
+    },
+    {
+      "chunk_id": "3e6330512ada8fd5b874a6e4b257963e0da5cc6c9806020743116dff63f70ca6",
+      "score": 14.460332012181812
+    },
+    {
+      "chunk_id": "610759e4446e7ecf833fb0efaaa954b510f3d67a465e8048b1b02549d7e1c93c",
+      "score": 14.316390755040604
+    },
+    {
+      "chunk_id": "4bd27ef93c2556528fb9a7d623afd4adffa0b0313ac16cb7fc33ebd955b5e587",
+      "score": 14.219170056205853
+    }
+  ],
+  "exact_normalized_unique_texts": 14158,
+  "source_family_split_conflicts": 0,
+  "by_license": {
+    "CC-BY-4.0": 12472,
+    "CC0-1.0": 89,
+    "CC-BY-3.0": 1300,
+    "CC-BY-2.0": 297
+  },
+  "comparison_to_original_v1": {
+    "retained": 12472,
+    "newly_indexed": 1686,
+    "removed": 10611,
+    "net_change": -8925
+  },
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "independent_retrieval_quality": "not_measured",
+  "semantic_duplicate_recall": "not_measured"
+}
