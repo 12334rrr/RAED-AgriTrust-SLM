@@ -1,0 +1,66 @@
+# 会话记录 2026-10-31-selected-41-01
+
+用户可见请求（摘要）：按项目要求以及目前的完成情况继续优化处理数据，直到完成整个项目要求的数据基础。
+
+本轮未新增人工审核条件、未缩小课题指标。没有使用子代理、没有公开上传、没有开启教师或付费 API、没有 GPU。
+
+## 实际起点
+
+- Git HEAD `9d733d9`，工作区有背景采集留下的未提交内容（`dashboard-raw-extensions.json`、CGSpace 消费清单、ILRI 续批清单、第 39 波冻结配置），全部保留，不并入本轮提交。
+- 活动索引为 38 叶 970,162 片段；39 叶 981,650 已审核未激活；第 25 波 PMC 已有可合并 scope 叶，第 26 波只有纯词面 index。
+- 采集进程均已停止：ILRI 续队列 `source_cooldown_exceeds_observation_budget`（200 批、4,987 条、2,105 未获取）；PMC 监督器 `time_cap_checkpoint`（next_wave 27，remaining 145,239）。
+
+## 决策与执行
+
+1. 先激活已审核的 39 叶视图（981,650），把既有验证结果落到线上，再做增量。
+2. 第 26 波缺 scope 叶与参考审核，因此以基线 40 份语料重新发布 `global-pmc-continuation26-scope-20261031-index`（14,158 片段）并独立审核，避免把未核对的纯词面 index 直接并入全局。
+3. 41 叶并集走与 39 叶相同的不可变流水线：预审视图 → 独立选择审核 → 全库词面审计 → 关系独立复核 → 闭包视图 → 独立审核 → 父覆盖 → 独立结构范围 → 最终视图 → 独立审核 → 最终父覆盖。
+4. 三次独立审核全部 `passed` 后才做 CAS 切换，并以真实 HTTP 复核。
+
+首次后台启动被会话回收，未产生配置/视图/清单产物；其启动记录与 29MB 半成品归档在 `data/interim/selected-41-20261031-01/_aborted-launch-01/`、`_aborted-launch-02/`，随后以同一不可变 ID 干净重启。第二次启动还发现重复实例风险，已先停止全部实例、确认无发布产物后重启，未留下并发写入。
+
+## 结果
+
+| 项目 | 数值 |
+|---|---:|
+| 活动索引 | `global-selected-41-scope-20261031-index` |
+| 工程片段 | 1,011,583（首次 ≥100 万） |
+| 叶/cohort | 41 |
+| 父上下文 | 507,332 |
+| 选中正文总 token | 187,676,164 |
+| 本轮净增片段 | +29,933（相对 39 叶 981,650） |
+| 结构排除 | 39,462 |
+| 跨拆分隔离 | 58 |
+| 测试 | 687 项通过，0 失败 0 跳过 |
+
+漏斗：输入 1,052,512 行 → 精确唯一 1,052,028 → 预审 1,051,103 → 闭包 1,051,045 → 结构范围 **1,011,583**。
+
+线上复核：`/api/global-index` 返回 `chunks=1,011,583`、`cohort_count=41`；两条中英文查询 Top5 与独立 reader 逐条相同（分数容差 1e-10）；两页不重叠；上下文与 reader 完全一致；隔离成员在 context 与 parent 两路由均 400。
+
+## 明确未完成的
+
+- 合格 R1 未建立：全部片段作物/地区/生育期/时效/适用条件仍为显式 null，语言未校准，事实与分块质量分层统计未做，`formal_R1=0`。
+- R2 无独立农业 Hit@5；R3 为 0（`RAED_TEACHER_ENABLED=false`）；R4 正式题为 0（现有 500 行是 2026-10-08 开发集，缺冻结契约字段与专家复核）；R5/R6/R7 未测。
+- 数量过百万不等于达标，本轮不宣布课题验收通过。
+
+## 命令
+
+```bash
+PYTHONPATH=src python -u data/interim/selected-39v3-activation-20261031-01/_activate_39v3.py
+PYTHONPATH=src python -u data/interim/selected-41-20261031-01/_consume_pmc26_scope.py
+PYTHONPATH=src python -u data/interim/selected-41-20261031-01/_run_pipeline.py
+PYTHONPATH=src python -u data/interim/selected-41-activation-20261031-01/_activate_41.py
+PYTHONPATH=data/interim/corpus-wiki-remediation-20261028-01/_runtime:src python -m unittest discover -s tests -v
+PYTHONPATH=src python -m raed_agritrust.cli verify-all --root .
+```
+
+## 留存范围
+
+本轮公开来源仅为既有 PMC/AGRIS 冻结语料与其许可证据，未新增联网抓取。原始正文、SQLite、指纹库、完整日志留本机受控目录，不入 Git。本记录只含结论、计数、哈希与路径，不含隐性推理；未取得客户端完整对话导出，范围为可见请求与可复核操作。
+
+## 下一步
+
+1. 对 1,011,583 片段建立作物/地区/生育期/时效/适用条件的可复核抽取或显式缺失分层，产出 `data_quality_report` 与分层 `rights_report`。
+2. R4：500 行开发集逐条分类为保留/重写/隔离，以真实证据生成待审包（`teacher_pending_expert`），不伪造签认。
+3. R3：教师门禁开启与费用上限需明确授权；否则只交付本地 mock 与三关验证。
+4. R2：固定检索参数后建立独立专家相关判定，单独测 Hit@5/Recall@5/nDCG。

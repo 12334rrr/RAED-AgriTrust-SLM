@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "membership": {
+      "extra": 0,
+      "missing": 0,
+      "passed": true,
+      "served": 1011583,
+      "stored": 1011583
+    },
+    "replay": {
+      "mismatched_payloads": 0,
+      "passed": true,
+      "sampled": 3191
+    },
+    "span_fidelity": {
+      "bad_spans": 0,
+      "passed": true,
+      "sampled": 3191
+    },
+    "vocabulary_closure": {
+      "nulls_without_reason": 0,
+      "passed": true,
+      "rows": 1011583,
+      "values_outside_lexicon": 0
+    }
+  },
+  "passed": true,
+  "run_id": "field-layer-20261031-01"
+}
