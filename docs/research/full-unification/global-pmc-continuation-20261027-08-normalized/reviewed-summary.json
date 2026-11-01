@@ -1,0 +1,265 @@
+{
+  "config_sha256": "1d87ce55f3d2926a4be299fdad8f2e7cbf1bc74160ecf7bd698f0db1d8e2160d",
+  "consumer_checks": {
+    "r4-evalset-v1": {
+      "error": "评测集为空。",
+      "expected_block": true,
+      "passed": false
+    },
+    "retrieval-eval-v1": {
+      "error": "语料为空",
+      "expected_block": true,
+      "passed": false
+    },
+    "training-messages": {
+      "consumer": "trl-0.23.1-conversational-jsonl",
+      "framework_runtime_test": "not_executed_empty_accepted_set_no_pinned_model",
+      "passed": true,
+      "result_scope": "format_adapter_validation",
+      "rows": 0,
+      "training_executed": false
+    }
+  },
+  "counts": {
+    "benchmark_or_eval_records": 0,
+    "candidate_unique_chunks": 6636,
+    "canonical_unique_records": 219,
+    "expert_verified": 0,
+    "formal_index_chunks": 0,
+    "formal_ordinary_qa_train": 0,
+    "formal_r3_samples": 0,
+    "formal_r4_items": 0,
+    "teacher_calls": 0
+  },
+  "distribution_note": "domain terms and multiple publication years may overlap; authority class is source type, not expert endorsement",
+  "distributions": {
+    "authority_levels": {
+      "research_fulltext": 219
+    },
+    "character_lengths": {
+      "1200-1999": 1,
+      "200-1199": 2,
+      "2000-7999": 9,
+      "8000+": 207
+    },
+    "crop_slots": {
+      "unknown": 219
+    },
+    "domain_signals": {
+      "Agronomic": 1,
+      "Agronomy": 2,
+      "Aquaculture": 1,
+      "Crop": 19,
+      "Crops": 11,
+      "Cultivar": 3,
+      "Cultivars": 2,
+      "Dairy": 5,
+      "Fertilisers": 1,
+      "Fertilization": 5,
+      "Fertilizer": 7,
+      "Greenhouse": 3,
+      "Herbicide": 1,
+      "Insecticide": 1,
+      "Insecticides": 1,
+      "Irrigation": 6,
+      "Livestock": 12,
+      "Maize": 12,
+      "Pasture": 1,
+      "Pesticide": 3,
+      "Pesticides": 1,
+      "Plant Pathology": 2,
+      "Plant pathology": 1,
+      "Poultry": 4,
+      "Rice Cultivation": 1,
+      "Rice Plants": 1,
+      "Rice plants": 4,
+      "Rice yield": 1,
+      "Soybean": 17,
+      "Swine": 4,
+      "Veterinary": 9,
+      "Wheat": 9,
+      "agronomic": 18,
+      "agronomy": 2,
+      "aquaculture": 11,
+      "crop": 92,
+      "crops": 79,
+      "cultivar": 31,
+      "cultivars": 34,
+      "dairy": 19,
+      "fertilisation": 1,
+      "fertiliser": 1,
+      "fertilisers": 3,
+      "fertilization": 19,
+      "fertilizer": 33,
+      "fertilizers": 24,
+      "fungicide": 4,
+      "fungicides": 7,
+      "greenhouse": 33,
+      "greenhouses": 1,
+      "harvesting": 21,
+      "herbicide": 5,
+      "herbicides": 5,
+      "insecticide": 5,
+      "insecticides": 7,
+      "irrigation": 19,
+      "livestock": 46,
+      "maize": 36,
+      "none": 16,
+      "pasture": 9,
+      "pastures": 5,
+      "pesticide": 7,
+      "pesticides": 16,
+      "poultry": 36,
+      "rice cultivation": 5,
+      "rice field": 4,
+      "rice fields": 7,
+      "rice plant": 6,
+      "rice plants": 12,
+      "rice production": 9,
+      "rice yield": 6,
+      "soybean": 33,
+      "soybeans": 10,
+      "swine": 9,
+      "veterinary": 16,
+      "wheat": 38
+    },
+    "publication_years": {
+      "unknown": 219
+    },
+    "region_slots": {
+      "unknown": 219
+    }
+  },
+  "expert_error_rates": "not_measured",
+  "facts_accuracy": "not_measured",
+  "grounding_rate": "not_measured",
+  "id_mapping": {
+    "status": "skipped_outside_selected_batch"
+  },
+  "index_coverage": {
+    "candidate_denominator": 6636,
+    "coverage": null,
+    "eligible_denominator": 0,
+    "indexed": 0,
+    "row_truncation": false
+  },
+  "input_manifest_sha256": "cbaf2aeaf1d9cc29d3890b43ae2e6fb4efd82315dca1f844c1cd179a91ddeab2",
+  "limitations": [
+    "automated_quality_signals_not_fact_certification",
+    "near_duplicate_global_recall_not_validated",
+    "translations_and_semantic_paraphrases_not_certified",
+    "rights_status_not_modified",
+    "no_external_teacher_embedding_new_collection_gpu_or_training",
+    "no_pinned_tokenizer_character_units_only",
+    "formal_empty_sets_are_blocks_not_successful_research_evaluations"
+  ],
+  "near_duplicate": {
+    "action": "preserve_variants_group_splits",
+    "algorithm": "global_disk_anchor_candidates_verified_sequence_similarity",
+    "candidate_cap": 16,
+    "global_recall": "not_measured",
+    "sketched_records": 212,
+    "translation_or_semantic_rewrite_recall": "not_measured"
+  },
+  "per_source": {
+    "PMC-OA-JATS": {
+      "candidate_unique_chunks": 6636,
+      "canonical_records": 219,
+      "content_candidate": 193,
+      "deduplicated_records": 219,
+      "high_risk": 18,
+      "input_records": 219,
+      "input_terminal:content_candidate": 193,
+      "input_terminal:needs_review": 19,
+      "input_terminal:rejected_content": 7,
+      "language:en": 219,
+      "needs_review": 19,
+      "parsed_success": 219,
+      "pending_evidence": 219,
+      "pending_expert": 219,
+      "pending_rights": 219,
+      "rejected_content": 7
+    }
+  },
+  "pipeline_version": "full-unification-v1",
+  "purpose_decisions": {
+    "distill": {
+      "blocked": 219,
+      "reason:claims_support_pending": 219,
+      "reason:quality_pending_expert": 219,
+      "reason:status_not_approved": 219,
+      "reason:three_filters_not_passed": 219
+    },
+    "download": {
+      "blocked": 219,
+      "reason:status_not_approved": 219
+    },
+    "external_teacher": {
+      "blocked": 219,
+      "reason:status_not_approved": 219
+    },
+    "index": {
+      "blocked": 219,
+      "reason:claims_support_pending": 219,
+      "reason:quality_pending_expert": 219,
+      "reason:status_not_approved": 219
+    },
+    "redistribute": {
+      "blocked": 219,
+      "reason:status_not_approved": 219
+    },
+    "train": {
+      "blocked": 219,
+      "reason:claims_support_pending": 219,
+      "reason:quality_pending_expert": 219,
+      "reason:status_not_approved": 219
+    }
+  },
+  "r4_migration": {
+    "formal_r4": 0,
+    "legacy_rows": 0,
+    "status": "skipped_outside_selected_batch",
+    "unique_pending_questions": 0
+  },
+  "requirements": {
+    "R1": {
+      "gap": 1000000,
+      "qualified": 0,
+      "status": "blocked_by_rights"
+    },
+    "R2": "not_measured",
+    "R3": {
+      "gap": 20000,
+      "grounding_rate": "not_measured",
+      "qualified": 0,
+      "status": "blocked_by_rights_and_evidence"
+    },
+    "R4": {
+      "gap": 500,
+      "qualified": 0,
+      "status": "pending_expert_review"
+    },
+    "R5": "not_measured",
+    "R6": "not_measured",
+    "R7": "pending_metric_definition"
+  },
+  "scope": "selected_primary_inputs",
+  "validation": {
+    "chunk_id_uniqueness": true,
+    "failures": [],
+    "full_primary_denominator": 219,
+    "group_split_leakage": false,
+    "input_conservation": true,
+    "input_records": 219,
+    "input_terminal_states": {
+      "content_candidate": 193,
+      "needs_review": 19,
+      "rejected_content": 7
+    },
+    "original_hashes_verified": true,
+    "record_id_uniqueness": true,
+    "schema_validated": true,
+    "validated_chunk_references": 6636,
+    "validated_records": 219
+  }
+}
