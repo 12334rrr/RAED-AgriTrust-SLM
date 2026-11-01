@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-28T15:41:02+00:00",
+  "exclusions": [
+    {
+      "object_id": "PMC5823212.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-20/xml/PMC5823212.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "f76e2e4e72884a0dad4eb66a50f486720fa2c8d97dd52c47bb53a97075d688a0"
+    },
+    {
+      "object_id": "PMC5848626.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-20/xml/PMC5848626.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "bbd74f3eb3393dca8ec041026a23e066180987a10d819baa32cce2a396158292"
+    },
+    {
+      "object_id": "PMC5848639.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-20/xml/PMC5848639.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "1f4c1901d009897d48035cc43a6250eec560f40c7067c8052b95f04a12c45a19"
+    },
+    {
+      "object_id": "PMC5848726.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-20/xml/PMC5848726.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "fc93af7c303870aad99f1956f285dc34b00ebee682d709b3f5e9eed04b1786e5"
+    }
+  ],
+  "formal_R1": 0,
+  "normalizable_fulltext_assets": 991,
+  "run_id": "global-pmc-continuation-20261027-20",
+  "schema_version": "pmc-normalization-preflight-v1",
+  "scope": "Per-asset verified SHA/body projection; no downstream permission or factual approval. All originals retained.",
+  "verified_original_assets": 995
+}

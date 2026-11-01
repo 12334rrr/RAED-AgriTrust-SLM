@@ -1,0 +1,501 @@
+{
+  "at": "2026-10-30T10:18:17+00:00",
+  "exclusions": [
+    {
+      "object_id": "PMC6083829.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083829.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "6bfc43aebb6afde6f8a2a348fe5c112731991fa2e56d60bf9e9973a193e1cf70"
+    },
+    {
+      "object_id": "PMC6083830.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083830.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "c523152bdb76cb7e5540c3cc3dc2822018394ef4e6d61843d93825a6d7fdd00f"
+    },
+    {
+      "object_id": "PMC6083838.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083838.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "7625584c1e5b97a67656412d8f0f3ad83b18deb08515e69c8eb803ae8eb2828a"
+    },
+    {
+      "object_id": "PMC6083842.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083842.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "04c15e6e70dd0788a0bc61511a139039b9a8bca46b570545032552829cc0ba33"
+    },
+    {
+      "object_id": "PMC6083923.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083923.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "98e4c33c854403487b9244fb0e1f247f3598df3f6aef091a409f50085cb07b93"
+    },
+    {
+      "object_id": "PMC6083925.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083925.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "bceafa33d24917daa2dc38b127f0db7d9f4241eadf5d48e1d778391dfcdc5281"
+    },
+    {
+      "object_id": "PMC6083927.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083927.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "81e2c907394afcf5e5f57676662ce10915465cf549e55b4aede3cd716c967814"
+    },
+    {
+      "object_id": "PMC6083929.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083929.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "404392a0f09b9c7cf2d092d1af98c5c6493b845e0ce22395458a3142155ec617"
+    },
+    {
+      "object_id": "PMC6083931.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083931.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "0a07d8eb1ead1a72699dfd14fe0fcf76b8347f34ae247ec091b0c48cd5f96db9"
+    },
+    {
+      "object_id": "PMC6083948.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083948.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "1743a84eadb32919021266ffea5123f2dbd4a09aa3b5846000b38df1755c7da3"
+    },
+    {
+      "object_id": "PMC6083950.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083950.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "83051a6ccb4f7867ac28f50a896fcd1cbfe3dfc6eed49cfc681990e8195b5c67"
+    },
+    {
+      "object_id": "PMC6083987.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083987.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "cef26a5a0404267f74a7de327f905ca589942b648c078fb3ad6be6769afaaff8"
+    },
+    {
+      "object_id": "PMC6083988.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083988.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "85842648e180948bc33ec1e237fce74ba67394e61d7cf7f6f47847a8bce5307c"
+    },
+    {
+      "object_id": "PMC6083991.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6083991.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "e8b6daf9fc08239069c27fbab700aa88d674e46d680bb870636123b8aa74a367"
+    },
+    {
+      "object_id": "PMC6084008.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084008.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "21649f96bfd1f23b2778699d1302eed3cb2104fb6207e8fb5fae1cbaf88bf468"
+    },
+    {
+      "object_id": "PMC6084023.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084023.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "b15ec686bc7aa164b4241a98e96dd32f7f4928c1f2f1e0a11ce247a9bcecd42f"
+    },
+    {
+      "object_id": "PMC6084027.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084027.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "b456cae32ba728087a5f352b9761dea897a638d32fcdefd40ae2b02661f4f378"
+    },
+    {
+      "object_id": "PMC6084031.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084031.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "5226276293b25cf7cf6216e07ccfd70d6c795af74346dbfb1950f7a2ecb5dcb4"
+    },
+    {
+      "object_id": "PMC6084032.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084032.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "fdc22c756c4cbcdcd6bad9af35ac59e5170da56ffd934e691e8f588c87f39d0c"
+    },
+    {
+      "object_id": "PMC6084038.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084038.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "f6ab5970e024fa237ab90d2ab77c393f6526fb7523fb592886acacd6d933a200"
+    },
+    {
+      "object_id": "PMC6084040.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084040.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "607f88324414e79d15c6028f8892cdea7bdf5487b7e60a852580d75a8ee8b494"
+    },
+    {
+      "object_id": "PMC6084050.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084050.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "f358c6a6345d594fc74da97a27404e357385abcf5bd1e6a7755d5dadfdcec844"
+    },
+    {
+      "object_id": "PMC6084052.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084052.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "dd819f486eace49fce72f00e9413c76e516cc80fe2193a427d27e5aae5accfa1"
+    },
+    {
+      "object_id": "PMC6084058.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084058.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "345960a570fb806ff2abe5cf8e96e0bf326560db52d5502880b7545b1a9bebff"
+    },
+    {
+      "object_id": "PMC6084060.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084060.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "0687bbb5cb6c5cb7ff0e6cfa704203a9c2e8ccafb4d1474b5dfd0a561d2b3130"
+    },
+    {
+      "object_id": "PMC6084062.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084062.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "9468d933ca1c87b0d13dca33e3f27c4482976f70131de6c87c4b7b4c0151d032"
+    },
+    {
+      "object_id": "PMC6084094.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084094.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "e995a59c1ed690fc29e6f6e517dc4db81d0ad2403981bb40198acddb826df440"
+    },
+    {
+      "object_id": "PMC6084095.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084095.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "3d593f5365094a09e49915af5b59d681a354efa213bac4ca6e691f8005d248ae"
+    },
+    {
+      "object_id": "PMC6084109.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084109.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "ea54eae007f834b69b7068bec0ddf5be952e369263ab03aea6fbe5fe8eef210a"
+    },
+    {
+      "object_id": "PMC6084118.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084118.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "b6f64a29544143435fb2df56e25ac03a3ae6a365e5c654e40b2221c985a70f5d"
+    },
+    {
+      "object_id": "PMC6084122.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084122.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "028ed796194d0ff06a5afc371d50ceca7a34f2cf18478a4a1ba032193725207f"
+    },
+    {
+      "object_id": "PMC6084124.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084124.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "455cb6d5032ca530bd2c0d564746cd0765dec370e1b926a079bdcadc56ce0fe4"
+    },
+    {
+      "object_id": "PMC6084132.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084132.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "9d2ad15b59dfd5457041dc17966735a6d547037df8b99ce968f3a3a7881319a4"
+    },
+    {
+      "object_id": "PMC6084136.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084136.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "2f2d5b1ec9bb16214c723710b8c2eb5aac1f735e0a6f2875fbaa1cd9d8ef1886"
+    },
+    {
+      "object_id": "PMC6084142.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084142.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "fa186f669439f989257008d1d66b9fce3c7f48da43fd47cf3680f576acf4676b"
+    },
+    {
+      "object_id": "PMC6084147.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084147.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "b0ef08d7379a09fab6bfe00afe2ba2282ee9e6979b11995159c1c4962615bf21"
+    },
+    {
+      "object_id": "PMC6084154.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084154.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "ac33308dab459308cd0312a999570a1fecac327b179a8f1dd24b7c151ebc22a7"
+    },
+    {
+      "object_id": "PMC6084157.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084157.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "e46d5fa995cb42daffe04b4e0b76b864bff6e7b92f8a56fca6119b57c2e8b5fc"
+    },
+    {
+      "object_id": "PMC6084167.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084167.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "53fc145b557d2fdabc595e80eba4062a58eda0dba2ec8ec9657996a4f63a425f"
+    },
+    {
+      "object_id": "PMC6084170.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084170.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "234494aaaaaa763c6962666aa6eae6114f0cfcd69fe1cfe838dbbacbad33b88f"
+    },
+    {
+      "object_id": "PMC6084195.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084195.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "af9ec580af2f66c46796c24c066ba1b30f17a98e20e60d2f7a770110a52afd12"
+    },
+    {
+      "object_id": "PMC6084196.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084196.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "f420e0b9c4d1d87e18572cc744d0043bd4edc1fb87b26159cff0b628bdd0e993"
+    },
+    {
+      "object_id": "PMC6084213.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084213.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "ffe69103e7c0373f142459efe027518d776ff2447673f96be7ad206a431afe2d"
+    },
+    {
+      "object_id": "PMC6084220.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084220.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "8d533f4f02d65b89ff52029b7b3f9a230ecf58e0fec7f2207c829a805e2782c8"
+    },
+    {
+      "object_id": "PMC6084225.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084225.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "f89ac123ab8ac5b3bc6a9923f6d7ddd3d44cbfc96020d0b0314c89dd331802ef"
+    },
+    {
+      "object_id": "PMC6084229.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084229.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "6e6450fe02feddbfb78a4f493a7d004e4c82ab25a3d3c57f26527d7f83357b98"
+    },
+    {
+      "object_id": "PMC6084230.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084230.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "26dd79dd7751554867ced8d7824e9a21bb9a4b01c92f75edb090bc84e468cce8"
+    },
+    {
+      "object_id": "PMC6084232.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084232.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "9605025c2ff1579432c6caa4f52f401ba7f778f987e24fde5fd851ca00ebb321"
+    },
+    {
+      "object_id": "PMC6084235.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084235.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "c8172fa217e0b302cfd630df0fc9baa78c94d4f9963cc271e7343284e453919a"
+    },
+    {
+      "object_id": "PMC6084245.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084245.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "85f43e87fcb215654503f50cdf2c6701eca4f28c2032927594b17dd3172e64d1"
+    },
+    {
+      "object_id": "PMC6084248.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084248.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "dc484d48f21baac34ccc63918f13c3a59f3675205deb2a99d34e10bf49121006"
+    },
+    {
+      "object_id": "PMC6084259.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084259.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "08511630134c1ac45670e80e4b850014bdb7491d9e4bccbb13fc77400c0df75b"
+    },
+    {
+      "object_id": "PMC6084268.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084268.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "7e8a357ba1a994864c7994689e8366d95be5be30e4c38cdef3e0c0eaea24aa24"
+    },
+    {
+      "object_id": "PMC6084271.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084271.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "08730110f6eb5c283155339d3cf2dbed8f8a04310c29892b9152a3d76c86e07b"
+    },
+    {
+      "object_id": "PMC6084275.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084275.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "796d5018df5ce707b6375350c6f349908690e3466de49a1043fc03f0809d7f42"
+    },
+    {
+      "object_id": "PMC6084277.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084277.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "ca8646684c89d28b064534c922083f2f77a7eb5e1e4a1108b425a067f3d4b7ce"
+    },
+    {
+      "object_id": "PMC6084376.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084376.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "a707f50a39537ea2b1dbf6c10ddaefe9a150d5a37aabe759a732bb02863fa9da"
+    },
+    {
+      "object_id": "PMC6084405.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084405.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "d1c642cba5403754088f33a19702005ba867ea3e4fad23de17d2ced7060b2598"
+    },
+    {
+      "object_id": "PMC6084509.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084509.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "471e60fa4aaecdf2276c6e1635bfea823ef90552e8188805eec409d18fcff5e9"
+    },
+    {
+      "object_id": "PMC6084510.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084510.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "5e031f0dc67f11a7341c06ecfd04020882c09051587cb584bcfa5bcafc94c65c"
+    },
+    {
+      "object_id": "PMC6084529.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084529.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "4c4f3fc3abcf56f3bbd5b40b0f8c1fb14be6844f297794ab1b8d0e98876fa910"
+    },
+    {
+      "object_id": "PMC6084533.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084533.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "5a8573bc3876790e80d37050f6aa8e3d07f12ec3add07cd4825f56d97b8250e4"
+    },
+    {
+      "object_id": "PMC6084536.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084536.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "7d460a6fcc98ecfa3e2d4331bbda0bb173a80d7287e9d736a768b66b36c4a6a0"
+    },
+    {
+      "object_id": "PMC6084540.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084540.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "802188320a8d722701eaa795c957b69c9d4563bd5af61a4b4c1cc902f6c9c292"
+    },
+    {
+      "object_id": "PMC6084541.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084541.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "da2d62a61e0b1ce0673eec177cc4f943bdc392fbdfa39e747e3ef4745049fd61"
+    },
+    {
+      "object_id": "PMC6084542.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084542.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "98d8f3f69314c8e7e962d402702d611563daeb254f9db6a1ee9d548a0dd80f0e"
+    },
+    {
+      "object_id": "PMC6084544.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084544.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "f13d6bbeefb1f837be31e6fb82aa3492817cfa148c5448033aea3154f433ded4"
+    },
+    {
+      "object_id": "PMC6084624.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084624.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "4b3c82e59b19bb46aa90e784f367c0378cc925f4e5a11ec11b78dda107e0d147"
+    },
+    {
+      "object_id": "PMC6084630.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084630.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "a1e83594ed6ad6ca6df7ddad070bd9790deca3ba43f34f6a6680ffc302b2e014"
+    },
+    {
+      "object_id": "PMC6084632.1.xml",
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6084632.1.xml",
+      "reason": "normalization_preflight: JATS has no full body; not a fulltext document",
+      "role": "quarantined_not_fulltext_knowledge",
+      "sha256": "c5e15840bdceef0af31a2f4265d3c34384ec5ec5abd4ed5f2b3315463eda90d8"
+    }
+  ],
+  "formal_R1": 0,
+  "normalizable_fulltext_assets": 923,
+  "run_id": "global-pmc-continuation-20261027-23",
+  "schema_version": "pmc-normalization-preflight-v1",
+  "scope": "Per-asset verified SHA/body projection; no downstream permission or factual approval. All originals retained.",
+  "verified_original_assets": 993
+}

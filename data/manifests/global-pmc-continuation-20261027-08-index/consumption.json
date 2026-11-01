@@ -1,0 +1,108 @@
+{
+  "at": "2026-10-27T09:22:02+00:00",
+  "base_run": "global-pmc-continuation-20261027-08-normalized",
+  "corpus_sha256": "0835fef391dabc986197abb3557041db63d5c580ee3a1c6beb3fc470e6cf8a84",
+  "cross_snapshot_metrics": {
+    "baseline_snapshots": 17,
+    "exact_duplicate_records": 0,
+    "exact_passage_hashes": 2,
+    "matched_records": 2,
+    "near_duplicate_recall": "not_measured",
+    "translation_recall": "not_measured"
+  },
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 6379,
+  "index_quarantined_chunks": 257,
+  "indexed_id_coverage": 1.0,
+  "ledger_sha256": "5870501c6d6ce94a0b5566c5414e8c0d50d6c00491ce77579732710610ccef70",
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "df1cebdb9445ac5f80766320ba4752289040aa75e33a190680cb18f9390c3072",
+      "score": 10.688971902510533
+    },
+    {
+      "chunk_id": "e0d9f9b79597377ffa9d65b2eaca076afac3f8f4b5b443d8cd7f184838fe75a1",
+      "score": 10.277635225406826
+    },
+    {
+      "chunk_id": "d941e62390abc3305d5a0632b7a1ff9af024454fde7e87d8f3954f2c417c6596",
+      "score": 9.927122126366541
+    },
+    {
+      "chunk_id": "2a75b0fbed01a22a23117e7bfb57752e80c2be0a1f38ed07a14bced00365ec34",
+      "score": 9.897430671927843
+    },
+    {
+      "chunk_id": "b58b46d909fadb74f6ca67b41ed97f6bf0c85d7f1ed153da6a3db069f3893591",
+      "score": 9.882595360428395
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "output_id": "global-pmc-continuation-20261027-08-index",
+  "rights_quarantined_objects": [
+    {
+      "object_id": "PMC4784724.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4790164.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4790166.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4790270.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4791112.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4791114.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4791119.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4791120.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4794195.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4794927.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC4871666.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4873247.1.xml",
+      "reason": "metadata and exact article CC BY 4.0 scope do not agree"
+    },
+    {
+      "object_id": "PMC4873265.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    },
+    {
+      "object_id": "PMC4874233.1.xml",
+      "reason": "retraction/correction is not ordinary research evidence"
+    }
+  ],
+  "schema_version": "acquisition-index-release-v1",
+  "scope": "article-body lexical index only",
+  "status": "partial_ready",
+  "train": 0
+}
