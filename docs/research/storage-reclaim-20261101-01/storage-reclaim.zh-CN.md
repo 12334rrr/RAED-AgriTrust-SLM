@@ -5,10 +5,10 @@
 | 项 | 数值 |
 |---|---:|
 | 起始占用 | 561 GiB（926 GiB 卷，剩 171 GiB） |
-| 已删除的历史波次索引分片 | 19 个波次 |
-| 删除的名义体积 | 22.0 GiB |
+| 已删除的历史波次索引分片 | 8 个波次 / 94 个目标 |
+| 删除的名义体积 | 15.8 GiB |
 | **实际释放** | **2 GiB** |
-| 仍待清理 | 87 个波次 × 108.8 GiB（名义） |
+| 仍待清理 | 86 个波次 × 106.7 GiB（名义） |
 | 活动索引 | 未动，`global-selected-41-scope-20261031-index` 正常可查 |
 | 回归 | 703 项测试通过；`verify-all` 96 份会话清单 / 1,349 个归档对象通过 |
 
@@ -23,20 +23,20 @@
 - 3 个 `_aborted-*` 中止运行目录（含 29 MiB 与 51 MiB 的两份半成品）
 - 全部 `.DS_Store`
 
-### 2.2 历史波次索引分片（Tier B，仅 19/106 完成）
+### 2.2 历史波次索引分片（Tier B，仅 8/94 完成）
 
 保留清单：`global-selected-41-scope-20261031-index`（活动索引）、`rebuild-20261020-01-provenance-v4-index`（`active-index-versions.json` 引用）。
 
 对其余每个波次删除 `index/` 分片目录与 `lookup.sqlite`，**保留** `consumption.json`、`knowledge_corpus.jsonl`、`duplicate_links.jsonl`、`selection.sqlite`。即：每个已发布波次仍可用自己的清单哈希、完整语料和选择视图复核，索引可在数分钟内重建。
 
-逐个波次的删除记录见 `data/interim/storage-reclaim-20261101-01/_batch1.json`、`_release-shard-reclaim.json`。
+逐个波次的删除记录见 `data/interim/storage-reclaim-20261101-01/_release-shard-reclaim.json`。实际被清理的 8 个波次：`global-agris-access-aware`、`global-agris-access-boundary`、`global-agris-calibration`、`global-agris-calibration-boundary`、`global-agris-current-boundary`、`global-agris-current-metadata`、`global-agris-full-boundary`、`global-consolidated-pmc11-followup`。
 
 ## 三 为什么没有删完
 
 两道路障，均需你介入：
 
 1. **环境安全闸**：单轮删除目标超过 50 个时工具直接拒绝（`SAFE_DELETE_BULK_CONFIRM_REQUIRED`，本次计数已累计 67）。绕过沙箱的执行请求被你明确拒绝，我没有重试。
-2. **克隆共享**：即使删完，实际回收也远小于名义的 108.8 GiB。真正的空间大头在 `data/quarantine/full-unification`（155 GiB）与 `data/processed/acquisition-release` 的 `knowledge_corpus.jsonl`（40 GiB）——这两类才是决定性的。
+2. **克隆共享**：即使删完，实际回收也远小于名义的 106.7 GiB。真正的空间大头在 `data/quarantine/full-unification`（155 GiB）与 `data/processed/acquisition-release` 的 `knowledge_corpus.jsonl`（40 GiB）——这两类才是决定性的。
 
 剩余可执行命令（一条，整批生效）：
 

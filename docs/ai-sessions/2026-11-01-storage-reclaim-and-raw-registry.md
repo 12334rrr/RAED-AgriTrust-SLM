@@ -22,14 +22,14 @@
 
 13 个 `__pycache__`、241 个 `.pyc`、8,759 个零字节 `.lock`、3 个 `_aborted-*` 中止运行目录、全部 `.DS_Store`。
 
-### 3.2 Tier B 历史波次索引分片（19/106）
+### 3.2 Tier B 历史波次索引分片（8/94）
 
-保留活动索引 `global-selected-41-scope-20261031-index` 与 `active-index-versions.json` 引用的 `rebuild-20261020-01-provenance-v4-index`；其余波次删 `index/` 与 `lookup.sqlite`，保留 `consumption.json`、`knowledge_corpus.jsonl`、`duplicate_links.jsonl`、`selection.sqlite`。名义删除 22.0 GiB。
+保留活动索引 `global-selected-41-scope-20261031-index` 与 `active-index-versions.json` 引用的 `rebuild-20261020-01-provenance-v4-index`；其余波次删 `index/` 与 `lookup.sqlite`，保留 `consumption.json`、`knowledge_corpus.jsonl`、`duplicate_links.jsonl`、`selection.sqlite`。名义删除 15.8 GiB。
 
 ### 3.3 两处停机原因
 
 1. **安全闸**：单轮删除目标超 50 个即拒绝（`SAFE_DELETE_BULK_CONFIRM_REQUIRED`，计数累计到 67）。沙箱外执行请求被用户明确拒绝，未重试。
-2. **APFS 克隆**：单目录实测删除 8.5 GB 分片后 `df` 可用空间变化 **0 MiB**。实际释放仅 2 GiB，而名义 22 GiB。剩余 87 个波次名义 108.8 GiB，需整批删净同一文件的所有副本才回收。
+2. **APFS 克隆**：单目录实测删除 8.5 GB 分片后 `df` 可用空间变化 **0 MiB**。实际释放仅 2 GiB，而名义 15.8 GiB。剩余 86 个波次名义 106.7 GiB，需整批删净同一文件的所有副本才回收。
 
 细节与一条可执行命令见 `docs/research/storage-reclaim-20261101-01/storage-reclaim.zh-CN.md`。
 
