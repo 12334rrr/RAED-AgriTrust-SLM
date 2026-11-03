@@ -1,0 +1,265 @@
+{
+  "R2_confidence_interval": null,
+  "R3_confidence_interval": null,
+  "R3_expert_grounding_rate": null,
+  "R4_candidate_dimensions": 4,
+  "R4_candidate_items": 590,
+  "R4_candidate_pesticide_items": 130,
+  "activation_negative": {
+    "active_pointer_unchanged": true,
+    "no_success_output_created": true,
+    "wrong_previous_pointer_sha_rejected": true
+  },
+  "actual_stale_view": {
+    "actual_old_view_token": "49e9f60c5cd943ea147a12812c6856d6d128dd5cef2949710930f868c98f8156",
+    "http_status": 400,
+    "new_quality_manifest": {
+      "bytes": 18734,
+      "mtime_ns": 1793718355524308661,
+      "path": "data/processed/source-integrity/source-integrity-20261103-02/manifest.json",
+      "sha256": "0d3ff941cc09c3f2a53548cf6f93a2de6337d68e7b43e481114babcf8d8d9998"
+    },
+    "old_quality_manifest": {
+      "bytes": 18734,
+      "mtime_ns": 1793716676509968353,
+      "path": "data/processed/source-integrity/source-integrity-20261103-01/manifest.json",
+      "sha256": "341c3a0db1ec03437cec2af4e3c9d2c46c807b180228dfa00df79965607bb9a2"
+    },
+    "same_engineering_snapshot": true,
+    "stale_actual_manifest_view_rejected": true
+  },
+  "browser": {
+    "active_integrity_pointer": {
+      "bytes": 374,
+      "mtime_ns": 1793718599917555022,
+      "path": "data/manifests/active-source-integrity.json",
+      "sha256": "ee048f226cb242e731d658391194f4413c6ac85fafc193df99167f0171e001ab"
+    },
+    "browser_visual_test": true,
+    "default_candidates_observed": 802956,
+    "final_view_reloaded_after02_activation": true,
+    "formal_R1": 0,
+    "initial_numeric_review_detail_opened": true,
+    "limitation": "Manual browser UI checks on one viewport, not all responsive breakpoints, all source facts or performance acceptance. Full context membership checked separately over actual HTTP.",
+    "review_scope_count_observed": 12,
+    "scope_dropdown_and_review_warning_rendered": true,
+    "screenshot": {
+      "bytes": 62444,
+      "mtime_ns": 1793719539595101569,
+      "path": "data/interim/source-integrity-20261103-01/_review-browser-02.png",
+      "sha256": "e12226a090e7d561e8b5f9fe8b676e11c3940c92ceb5b813e063058d5b0cf132"
+    },
+    "url": "http://127.0.0.1:8767/#knowledge",
+    "viewport": {
+      "height": 4292542531,
+      "width": 65536
+    }
+  },
+  "cli": [
+    {
+      "scope": "agri_candidate",
+      "scope_candidates": 802956,
+      "source_role_candidates": 804407,
+      "status": "ready"
+    },
+    {
+      "scope": "integrity_review",
+      "scope_candidates": 12,
+      "source_role_candidates": 804407,
+      "status": "ready"
+    }
+  ],
+  "expert_available": false,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "http": {
+    "all_flagged_context_denial_cases": 12,
+    "all_flagged_review_context_cases": 12,
+    "default_and_review_queries_passed": true,
+    "formal_R1": 0,
+    "live_url": "http://127.0.0.1:8767/#knowledge",
+    "negative_statuses": {
+      "external_host": 403,
+      "invalid_scope": 400,
+      "stale_view": 400
+    },
+    "old_engineering_and_role_and_title_counts_preserved": true,
+    "retained_sibling_gap_checked": true,
+    "review_pagination_exact_ids": true,
+    "scopes": {
+      "agri_candidate": 802956,
+      "engineering": 1011524,
+      "integrity_review": 12,
+      "ordinary_qa": 207117,
+      "original_evidence": 804407,
+      "topic_review": 1439
+    },
+    "status": "passed"
+  },
+  "independent_R2_hit_at_5": null,
+  "limitation": "Literal source-integrity and consumer-scope correction, not semantic relevance, expert qualification, formal Hit@5, all numeric/OCR quality or all data completion. No source rights, generation, training or hardware acceptance added.",
+  "mechanical_validation": {
+    "activated_pointer": {
+      "bytes": 374,
+      "mtime_ns": 1793718599917555022,
+      "path": "data/manifests/active-source-integrity.json",
+      "sha256": "ee048f226cb242e731d658391194f4413c6ac85fafc193df99167f0171e001ab"
+    },
+    "all_ordered_ids_signatures_and_literal_decisions_replayed": true,
+    "blocked_get_and_context_cases": 12,
+    "by_reason": {
+      "citation_or_link_only": 3,
+      "publication_declaration_only": 4,
+      "suspect_source_numeric_transcription": 5
+    },
+    "expert_precision": null,
+    "expert_recall": null,
+    "flagged_chunks": 12,
+    "formal_R1": 0,
+    "frozen_r4_modified": false,
+    "inputs": [
+      {
+        "bytes": 15476,
+        "mtime_ns": 1793718286977466649,
+        "path": "scripts/validate_source_integrity.py",
+        "sha256": "c1ffbfc0dfc825cc19992ba10a5140ffdb18eceece12131a7151e388eebc38df"
+      },
+      {
+        "bytes": 18734,
+        "mtime_ns": 1793718355524308661,
+        "path": "data/processed/source-integrity/source-integrity-20261103-02/manifest.json",
+        "sha256": "0d3ff941cc09c3f2a53548cf6f93a2de6337d68e7b43e481114babcf8d8d9998"
+      },
+      {
+        "bytes": 18734,
+        "mtime_ns": 1793716676509968353,
+        "path": "data/processed/source-integrity/source-integrity-20261103-01/manifest.json",
+        "sha256": "341c3a0db1ec03437cec2af4e3c9d2c46c807b180228dfa00df79965607bb9a2"
+      },
+      {
+        "bytes": 1361356,
+        "mtime_ns": 1793432625942011742,
+        "path": "data/eval/r4-evalset-20261031-01/items.jsonl",
+        "sha256": "dbe40b84d4ba2c368cb83a91f5b8a1e7fed8b42dd1856012c6ebc825f6ee26dc"
+      }
+    ],
+    "jats_raw_files_replayed": 7,
+    "limitation": "Mechanical all-row literal replay and independent SQL member/statistic scoring; source replay uses the same frozen JATS/Wiki parser, not independent fact calibration or raw Wiki bz2 replay. No inference that unflagged candidates pass quality.",
+    "previous_dataset_byte_identical": {
+      "/checked.jsonl": true,
+      "/flagged.jsonl": true,
+      "/flags.sqlite": true
+    },
+    "queries": [
+      {
+        "independent_sql_posting_oracle_equal": true,
+        "query": "wheat irrigation soil",
+        "top5_ids": [
+          "94737a1d8c62ffc3e1214bc5286087f344823a62fdc2a4b59b456b453d967226",
+          "7a02472e4255b457c4442dec31cee673167768eced4b47982784b07973b9b797",
+          "5e47c52dfdd08c72a81aeac45d9aa1150aae2da276037699b3fcc909308ac06d",
+          "63013cd85bb6cac2920567c2972fd8f4e7c8129b0d0f99cc76117973d4041d6a",
+          "0425db57b33cfd8a8b277ab820271996c86c6b03958bffeebe3a74233ec3cc52"
+        ]
+      },
+      {
+        "independent_sql_posting_oracle_equal": true,
+        "query": "耕地面积 国内生产总值",
+        "top5_ids": [
+          "2fa875acbc67e70e3069978f894aca214e20057196700d74fb62b799a9867293",
+          "3e51b2e69d899cc206c19dea6bae4b4916c732cadec4e40b7af5d35f9d637250",
+          "e5d708cc6a3c1c711265321f604d5fd600168124e799eec2970ba43651db385d",
+          "548d303cbc468daaac5dc53ab6e780e3828c4836692cce2ffddb6d9c7d04c269",
+          "5bdc136670c2a5c9db3861861b6487f35bbdbf944e5ce16e716a574de15a3122"
+        ]
+      },
+      {
+        "independent_sql_posting_oracle_equal": true,
+        "query": "Conflict of Interest",
+        "top5_ids": [
+          "6064741fd55aa82360aa5590c4b851a3b4d1b7d65dabac297d4536f3793756ef",
+          "50d9504fa020e29842a38d88f289215cb0fb032f38b351f830f5f9b43f116166",
+          "769519ce26ed4d78e36c0d3b285e6128392a7ee02cd8b1ce7e1a2eb42019a13e",
+          "0306a80de0ab0ef9452565db7fa6b3a77509d53f8e3ec0270e0d01d260c8115e",
+          "3362abfd83cbab6252e36cffd94c429011054565b3ca3232bb47f586b1cc4e93"
+        ]
+      }
+    ],
+    "r4_affected_gold": [],
+    "r4_counts": {
+      "candidates": 590,
+      "gold_empty": 130,
+      "gold_present": 460
+    },
+    "retained_sibling_context_gap_cases": 10,
+    "review_get_cases": 12,
+    "scanned_chunks": 804407,
+    "schema_version": "source-integrity-independent-validation-v1",
+    "scoped_candidates": 802956,
+    "scoped_token_length": 157437371,
+    "status": "complete",
+    "wiki_chunks_scanned": 11429,
+    "wiki_parents_replayed": 3
+  },
+  "minimum_additional_original_candidates_before_other_quality": 195593,
+  "provisional_default_candidates": 802956,
+  "provisional_default_gap": 197044,
+  "schema_version": "source-integrity-delivery-v1",
+  "single_query_plan_measurement": {
+    "indexed": {
+      "invalid": 0,
+      "plan": [
+        "SCAN f",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH s USING INDEX sqlite_autoindex_selected_1 (cid=?)",
+        "SEARCH r USING INDEX sqlite_autoindex_roles_1 (pkey=?)"
+      ],
+      "query": "SELECT count(*) FROM integritydb.flags f WHERE NOT EXISTS(SELECT 1 FROM frozen.selected s JOIN rolesdb.roles r ON r.pkey=s.pkey WHERE s.cid=f.cid AND r.r1_candidate=1 AND s.pkey=f.pkey AND s.row_sha=f.row_sha)",
+      "seconds": 0.00014270799874793738
+    },
+    "old": {
+      "invalid": 0,
+      "plan": [
+        "MATERIALIZE original_selected",
+        "SCAN s",
+        "SEARCH r USING INDEX sqlite_autoindex_roles_1 (pkey=?)",
+        "SCAN f",
+        "BLOOM FILTER ON s (cid=?)",
+        "SEARCH s USING AUTOMATIC COVERING INDEX (cid=?) LEFT-JOIN"
+      ],
+      "query": "SELECT count(*) FROM integritydb.flags f LEFT JOIN original_selected s ON s.cid=f.cid WHERE s.cid IS NULL OR s.pkey!=f.pkey OR s.row_sha!=f.row_sha",
+      "seconds": 4.011911167006474
+    }
+  },
+  "source_integrity": {
+    "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "additional_default_exclusions": 12,
+    "by_reason": {
+      "citation_or_link_only": 3,
+      "publication_declaration_only": 4,
+      "suspect_source_numeric_transcription": 5
+    },
+    "checked_membership_sha256": "0963bbd6af90a0516d00d07a9918b370367bd4949309a1df9ab2946b94e3764d",
+    "counts": {
+      "flagged_already_title_blocked": 0,
+      "flagged_chunks": 12,
+      "scanned_chunks": 804407,
+      "wiki_chunks_scanned": 11429
+    },
+    "expert_precision": null,
+    "expert_recall": null,
+    "flagged_parents": 10,
+    "formal_R1": 0,
+    "jats_raw_files_replayed": 7,
+    "limitation": "All original-role chunks checked for exact publication/link fullmatches; only Wiki chunks checked for two literal numeric surfaces. Source replay for flagged parents only. Unflagged is not quality passed; no inferred replacement numbers, semantic relevance or new rights.",
+    "remaining_candidate_chunks": 802956,
+    "schema_version": "selected-source-integrity-v1",
+    "status": "complete",
+    "title_scope_candidates": 802968,
+    "wiki_parents_replayed": 3
+  },
+  "source_role_candidate_upper_bound": 804407,
+  "status": "in_progress",
+  "tests_passed": 827
+}

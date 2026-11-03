@@ -1,0 +1,11 @@
+{
+  "schema_version": "source-integrity-policy-v1",
+  "numeric_scope": "wiki_parsed_prose_only",
+  "numeric_patterns": [
+    "[0-9]+\\([Xx]\\)(?=万?元|公顷|亩|吨|户|人)",
+    "巧[0-9]+\\.[0-9]+(?=公顷|亩|平方公里|平方千米)"
+  ],
+  "noncontent_rules": "raed_agritrust.short_context.METADATA_and_CITATION_fullmatch_after_whitespace_folding",
+  "decision": "Reversible review exclusion of exact selected chunks. Numeric findings are source transcription suspects, never inferred corrections. Fullmatch publication declarations and citation-only links are not standalone agronomic evidence. Unflagged remains unqualified.",
+  "expert_validation": "not_measured"
+}

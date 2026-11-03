@@ -1,0 +1,26 @@
+{
+  "old": {
+    "query": "SELECT count(*) FROM integritydb.flags f LEFT JOIN original_selected s ON s.cid=f.cid WHERE s.cid IS NULL OR s.pkey!=f.pkey OR s.row_sha!=f.row_sha",
+    "plan": [
+      "MATERIALIZE original_selected",
+      "SCAN s",
+      "SEARCH r USING INDEX sqlite_autoindex_roles_1 (pkey=?)",
+      "SCAN f",
+      "BLOOM FILTER ON s (cid=?)",
+      "SEARCH s USING AUTOMATIC COVERING INDEX (cid=?) LEFT-JOIN"
+    ],
+    "invalid": 0,
+    "seconds": 4.011911167006474
+  },
+  "indexed": {
+    "query": "SELECT count(*) FROM integritydb.flags f WHERE NOT EXISTS(SELECT 1 FROM frozen.selected s JOIN rolesdb.roles r ON r.pkey=s.pkey WHERE s.cid=f.cid AND r.r1_candidate=1 AND s.pkey=f.pkey AND s.row_sha=f.row_sha)",
+    "plan": [
+      "SCAN f",
+      "CORRELATED SCALAR SUBQUERY 1",
+      "SEARCH s USING INDEX sqlite_autoindex_selected_1 (cid=?)",
+      "SEARCH r USING INDEX sqlite_autoindex_roles_1 (pkey=?)"
+    ],
+    "invalid": 0,
+    "seconds": 0.00014270799874793738
+  }
+}

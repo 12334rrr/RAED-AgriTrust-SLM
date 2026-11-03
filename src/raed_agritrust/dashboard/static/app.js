@@ -39,7 +39,7 @@ const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: 
   cursors: [0], page: 0, next: null, request: 0, index: null, chartDialog: null, recordToken: 0,
   recordsMode: 'json', pageSize: 10, rawFile: null, rawOffset: 0, rawLimit: 5, rawFilesPage: 1, rawQuery: '', rawContentQuery: '', rawRequest: 0, sampleRequest: 0,
   releaseRun: '', releaseFile: '', releaseCursor: 0, releaseF1: '', releaseF2: '', releaseQ: '', releaseToken: 0, releaseTilesDone: false};
-Object.assign(state, {knowledgeQuery: '', knowledgeCursors: [0], knowledgePage: 0, knowledgeToken: 0, acquisitionToken: 0, knowledgeRun: ''});
+Object.assign(state, {knowledgeQuery: '', knowledgeScope: 'agri_candidate', knowledgeView: '', knowledgeCursors: [0], knowledgePage: 0, knowledgeToken: 0, acquisitionToken: 0, knowledgeRun: ''});
 Object.assign(state, {wikiQuery: '', wikiLanguage: '', wikiCursors: [0], wikiPage: 0, wikiToken: 0, wikiDetailToken: 0});
 let observer, dialogInstance, toastTimer;
 const instances = new Map();
@@ -866,10 +866,11 @@ function corpusLabel(row) {
   return row.evidence_level === 'research_fulltext_uncalibrated' ? '研究全文 · 事实质量未校准' : '研究摘要 / 来源片段 · 事实质量未校准';
 }
 
-function openCorpusRecord(row) {
+function openCorpusRecord(row, evidenceScope = 'engineering', evidenceView = '') {
   $('knowledgeTitle').textContent = row.source_attribution?.title || row.title_path?.join(' / ') || '统一语料片段';
   const body = $('knowledgeBody'); body.replaceChildren();
   body.append(badge(corpusLabel(row), 'warning'));
+  if (['integrity_review', 'topic_review'].includes(evidenceScope)) body.append(make('p', 'chart-note', evidenceScope === 'integrity_review' ? '原文质量待审：本片段已从默认候选范围暂隔离；数字疑点保留原文，未作猜填修复。' : '标题范围待审：本片段已从默认候选范围暂隔离；尚无领域相关性终审。'));
   const complete = row.content_completeness === 'complete_title_and_abstract' && row.boundary_repair?.approved_parent_sha256 === row.doc_version && row.char_start === 0 && row.char_end === row.boundary_repair?.approved_parent_chars;
   const content = make('section', 'record-section');
   content.append(make('h3', '', complete ? '全部归档标题与摘要字符' : '检索片段正文'));
@@ -882,10 +883,11 @@ function openCorpusRecord(row) {
   async function readContext(offset = 0) {
     const token = ++contextToken; contextBody.textContent = '正在读取本篇已入库的全部上下文…';
     try {
-      const data = await api('/api/global-context', {id: row.chunk_id, run: contextRun, offset, limit: 12000});
+      const data = await api('/api/candidate-context', {id: row.chunk_id, run: contextRun, scope: evidenceScope, view: evidenceView, offset, limit: 12000});
       if (token !== contextToken || !$('knowledgeDialog').open) return;
       if (data.status !== 'ready') {contextBody.replaceChildren(make('p', 'chart-note', data.message)); return;}
       contextBody.replaceChildren(make('h3', '', data.source_complete ? '全部归档来源字符已入库' : '本篇已入库上下文 · 缺口显式保留'));
+      contextBody.append(make('p', 'chart-note', data.scope_notice));
       contextBody.append(make('p', 'chart-note', `${num(data.contributing_chunks)} 个实际索引片段合并去除重叠，保留 ${num(data.covered_chars)} 个源字符。本页 ${num(offset + 1)}–${num(offset + [...data.text].length)} / ${num(data.total)} 展示字符。完整性针对来源元数据或文章文本，内容类型与用途仍依许可范围。`), make('pre', 'wiki-fulltext', data.text));
       const controls = make('div', 'pagination'), previous = button('← 上一页上下文', () => readContext(Math.max(0, offset - 12000))), next = button('下一页上下文 →', () => readContext(data.next_offset));
       previous.disabled = offset === 0; next.disabled = data.next_offset == null; controls.append(previous, next); contextBody.append(controls);
@@ -955,12 +957,15 @@ async function renderCorpus(host, preview = false) {
   const {box, head} = panel('当前统一语料', '已完成索引和引用核对的真实片段；工程可检索与正式知识验收分别呈现。');
   box.classList.add('corpus-panel');
   if (preview) head.append(button('浏览全部片段 →', () => {location.hash = '#knowledge';}, 'button'));
-  head.append(button('刷新语料', () => renderCorpus(host, preview)));
+  head.append(button('刷新语料', () => {state.knowledgeView = ''; state.knowledgeCursors = [0]; state.knowledgePage = 0; renderCorpus(host, preview);}));
   const stats = make('div', 'corpus-stats'); stats.textContent = '正在读取当前索引…'; box.append(stats);
   const form = make('form', 'corpus-search');
   const label = make('label', '', '搜索当前统一语料'), input = make('input'); input.type = 'search'; input.maxLength = 120; input.placeholder = '例如：小麦 灌溉 或 wheat irrigation'; input.value = state.knowledgeQuery; label.append(input);
+  const scopeLabel = make('label', '', '浏览范围'), scope = make('select');
+  for (const [value, text] of [['agri_candidate', '原文候选（待验收）'], ['integrity_review', '原文异常待审'], ['topic_review', '标题范围待审'], ['original_evidence', '全部原文角色（复核）'], ['ordinary_qa', '普通问答复核'], ['engineering', '全部工程片段']]) {const option = make('option', '', text); option.value = value; scope.append(option);}
+  scope.value = state.knowledgeScope; scopeLabel.append(scope);
   const submit = make('button', 'button', '检索片段'); submit.type = 'submit'; submit.disabled = true;
-  form.append(label, submit, button('清除检索', () => {input.value = ''; state.knowledgeQuery = ''; resetPage(); loadList();})); box.append(form);
+  form.append(scopeLabel, label, submit, button('清除检索', () => {input.value = ''; state.knowledgeQuery = ''; resetPage(); loadList();})); box.append(form);
   const note = make('p', 'chart-note', '来源、原文位置与用途判断随片段保留。检索结果不等同农技处方或独立事实认证。'); box.append(note);
   const list = make('div', 'corpus-list'); list.setAttribute('aria-live', 'polite'); box.append(list);
   const pagination = make('div', 'pagination'); box.append(pagination); host.replaceChildren(box);
@@ -972,18 +977,20 @@ async function renderCorpus(host, preview = false) {
     const request = ++sequence; submit.disabled = true; list.replaceChildren(make('p', 'index-status', '正在读取真实片段…')); pagination.replaceChildren();
     try {
       const searching = Boolean(state.knowledgeQuery);
-      const data = searching ? await api('/api/global-index', {q: state.knowledgeQuery}) : await api('/api/global-records', {after: preview ? 0 : state.knowledgeCursors[state.knowledgePage], limit: preview ? 3 : 10, run: meta.run_id});
+      const data = await api('/api/candidate-records', {scope: state.knowledgeScope, view: state.knowledgeView, q: state.knowledgeQuery, after: searching || preview ? 0 : state.knowledgeCursors[state.knowledgePage], limit: preview ? 3 : 10, run: meta.run_id});
       if (!valid() || request !== sequence) return;
       if (data.run_id !== meta.run_id) throw new Error('统一语料版本已更新，请刷新后重新浏览。');
+      state.knowledgeView = data.view_sha256;
       const rows = searching ? data.results : data.items;
       list.replaceChildren(...(rows || []).map(item => {
         const row = item.record, card = make('article', 'corpus-card');
         const top = make('div', 'corpus-card-heading'); top.append(badge(corpusLabel(row), 'warning'), make('span', 'mono', row.license || row.license_family || '见用途台账')); card.append(top);
+        if (['integrity_review', 'topic_review'].includes(data.scope)) top.append(badge(data.scope === 'integrity_review' ? '原文质量待审' : '标题范围待审', 'warning'));
         card.append(make('h3', '', row.source_attribution?.title || row.title_path?.join(' / ') || row.source_id), make('p', 'corpus-text', row.text));
-        const tools = make('div', 'corpus-card-footer'); tools.append(make('span', 'mono', `来源 ${row.source_id}`), button('正文、来源与 JSON', () => openCorpusRecord(row))); card.append(tools); return card;
+        const tools = make('div', 'corpus-card-footer'); tools.append(make('span', 'mono', `来源 ${row.source_id}`), button('正文、来源与 JSON', () => openCorpusRecord(row, data.scope, data.view_sha256))); card.append(tools); return card;
       }));
       if (!rows?.length) list.append(make('p', 'index-status', searching ? '没有检索到匹配的片段。可以调整关键词或清除检索后浏览。' : '当前页没有片段。'));
-      pagination.append(make('span', '', searching ? `前 ${num(rows?.length || 0)} 条检索结果` : preview ? '当前统一语料中的首3条真实记录 · 不是抽样统计' : `第 ${state.knowledgePage + 1} 页 · 共 ${num(meta.chunks)} 个工程片段`));
+      pagination.append(make('span', '', searching ? `本范围前 ${num(rows?.length || 0)} 条检索结果` : preview ? '所选范围中的首3条真实记录 · 不是抽样统计' : `第 ${state.knowledgePage + 1} 页 · 本范围共 ${num(data.scope_chunks)} 条候选/复核片段`));
       if (!preview && !searching) {
         const controls = make('div', 'page-buttons');
         const prev = button('← 上一页', () => {state.knowledgePage--; loadList();}); prev.disabled = state.knowledgePage === 0;
@@ -994,10 +1001,11 @@ async function renderCorpus(host, preview = false) {
     finally {if (valid() && request === sequence) submit.disabled = false;}
   }
   form.addEventListener('submit', event => {event.preventDefault(); state.knowledgeQuery = input.value.trim(); resetPage(); loadList();});
+  scope.addEventListener('change', () => {state.knowledgeScope = scope.value; state.knowledgeView = ''; resetPage(); loadList();});
   try {
     meta = await api('/api/global-index'); if (!valid()) return;
     if (meta.status !== 'ready') {stats.textContent = meta.message || '统一索引暂未就绪。'; return;}
-    if (state.knowledgeRun !== meta.run_id) {state.knowledgeRun = meta.run_id; resetPage();}
+    if (state.knowledgeRun !== meta.run_id) {state.knowledgeRun = meta.run_id; state.knowledgeView = ''; resetPage();}
     stats.replaceChildren(...[['当前可检索', num(meta.chunks), '个工程片段'], ['冻结来源批次', num(meta.cohort_count), '批次，不重复累加'], ['正式知识验收', '尚未通过', '独立事实质量与命中率待验证']].map(([label, value, hint]) => {
       const stat = make('div', 'corpus-stat'); stat.append(make('span', '', label), make('strong', '', value), make('small', '', hint)); return stat;
     }));
@@ -1012,6 +1020,10 @@ async function renderCorpus(host, preview = false) {
       const titles = await api('/api/title-review');
       if (valid() && titles.status === 'ready') note.append(make('span', '', ` 其中 ${num(titles.provisionally_blocked_chunks)} 条片段的源标题呈现临床/工业范围风险，暂从默认知识查询隔离；保留农业与安全接口，误删/漏检尚未测量。`));
     } catch (error) {if (valid()) note.append(make('span', '', ' 标题范围尚未核对，不代表主题相关性已通过。'));}
+    try {
+      const integrity = await api('/api/source-integrity');
+      if (valid() && integrity.status === 'ready') note.append(make('span', '', ` 原文字面质量复核另暂隔离 ${num(integrity.additional_default_exclusions)} 条，当前默认候选 ${num(integrity.remaining_candidate_chunks)} 条；数字疑点保留原文，未猜填修复，仍非合格R1。`));
+    } catch (error) {if (valid()) note.append(make('span', '', ' 原文字面质量复核当前不可读取。'));}
   } catch (error) {if (valid()) stats.replaceChildren(make('p', 'page-error', error.message));}
 }
 

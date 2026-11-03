@@ -95,6 +95,18 @@ def handler_for(snapshot: Snapshot):
                     from .title_scope import current
                     try:result=current(snapshot.root,arg('q'),arg('scope','agri_candidate'))
                     except (ValueError,OSError,KeyError):raise DashboardError('标题复核未就绪或版本校验未通过。')
+                elif parsed.path == '/api/source-integrity':
+                    from .source_integrity import current
+                    try:result=current(snapshot.root,arg('q'),arg('scope','agri_candidate'))
+                    except (ValueError,OSError,KeyError):raise DashboardError('原文质量复核未就绪或版本校验未通过。')
+                elif parsed.path == '/api/candidate-records':
+                    from .candidates import records
+                    try:result=records(snapshot.root,arg('scope','agri_candidate'),arg('q'),int(arg('after','0')),int(arg('limit','10')),arg('run'),arg('view'))
+                    except (ValueError,OSError,KeyError):raise DashboardError('候选/复核记录不可读取或版本校验未通过，请刷新。')
+                elif parsed.path == '/api/candidate-context':
+                    from .candidates import context
+                    try:result=context(snapshot.root,arg('id'),arg('scope','agri_candidate'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'),arg('view'),arg('json','0')=='1')
+                    except (ValueError,OSError,KeyError):raise DashboardError('该片段不在当前范围，或候选/复核版本已变化，请刷新。')
                 elif parsed.path == '/api/global-records':
                     from .global_index import records_page
                     try:result=records_page(snapshot.root,int(arg('after','0')),int(arg('limit','10')),arg('run'))

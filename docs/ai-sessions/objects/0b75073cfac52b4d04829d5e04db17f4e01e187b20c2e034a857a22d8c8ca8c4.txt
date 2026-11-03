@@ -1,0 +1,103 @@
+{
+  "activated_pointer": {
+    "bytes": 374,
+    "mtime_ns": 1793718599917555022,
+    "path": "data/manifests/active-source-integrity.json",
+    "sha256": "ee048f226cb242e731d658391194f4413c6ac85fafc193df99167f0171e001ab"
+  },
+  "all_ordered_ids_signatures_and_literal_decisions_replayed": true,
+  "blocked_get_and_context_cases": 12,
+  "by_reason": {
+    "citation_or_link_only": 3,
+    "publication_declaration_only": 4,
+    "suspect_source_numeric_transcription": 5
+  },
+  "expert_precision": null,
+  "expert_recall": null,
+  "flagged_chunks": 12,
+  "formal_R1": 0,
+  "frozen_r4_modified": false,
+  "inputs": [
+    {
+      "bytes": 15476,
+      "mtime_ns": 1793718286977466649,
+      "path": "scripts/validate_source_integrity.py",
+      "sha256": "c1ffbfc0dfc825cc19992ba10a5140ffdb18eceece12131a7151e388eebc38df"
+    },
+    {
+      "bytes": 18734,
+      "mtime_ns": 1793718355524308661,
+      "path": "data/processed/source-integrity/source-integrity-20261103-02/manifest.json",
+      "sha256": "0d3ff941cc09c3f2a53548cf6f93a2de6337d68e7b43e481114babcf8d8d9998"
+    },
+    {
+      "bytes": 18734,
+      "mtime_ns": 1793716676509968353,
+      "path": "data/processed/source-integrity/source-integrity-20261103-01/manifest.json",
+      "sha256": "341c3a0db1ec03437cec2af4e3c9d2c46c807b180228dfa00df79965607bb9a2"
+    },
+    {
+      "bytes": 1361356,
+      "mtime_ns": 1793432625942011742,
+      "path": "data/eval/r4-evalset-20261031-01/items.jsonl",
+      "sha256": "dbe40b84d4ba2c368cb83a91f5b8a1e7fed8b42dd1856012c6ebc825f6ee26dc"
+    }
+  ],
+  "jats_raw_files_replayed": 7,
+  "limitation": "Mechanical all-row literal replay and independent SQL member/statistic scoring; source replay uses the same frozen JATS/Wiki parser, not independent fact calibration or raw Wiki bz2 replay. No inference that unflagged candidates pass quality.",
+  "previous_dataset_byte_identical": {
+    "/checked.jsonl": true,
+    "/flagged.jsonl": true,
+    "/flags.sqlite": true
+  },
+  "queries": [
+    {
+      "independent_sql_posting_oracle_equal": true,
+      "query": "wheat irrigation soil",
+      "top5_ids": [
+        "94737a1d8c62ffc3e1214bc5286087f344823a62fdc2a4b59b456b453d967226",
+        "7a02472e4255b457c4442dec31cee673167768eced4b47982784b07973b9b797",
+        "5e47c52dfdd08c72a81aeac45d9aa1150aae2da276037699b3fcc909308ac06d",
+        "63013cd85bb6cac2920567c2972fd8f4e7c8129b0d0f99cc76117973d4041d6a",
+        "0425db57b33cfd8a8b277ab820271996c86c6b03958bffeebe3a74233ec3cc52"
+      ]
+    },
+    {
+      "independent_sql_posting_oracle_equal": true,
+      "query": "耕地面积 国内生产总值",
+      "top5_ids": [
+        "2fa875acbc67e70e3069978f894aca214e20057196700d74fb62b799a9867293",
+        "3e51b2e69d899cc206c19dea6bae4b4916c732cadec4e40b7af5d35f9d637250",
+        "e5d708cc6a3c1c711265321f604d5fd600168124e799eec2970ba43651db385d",
+        "548d303cbc468daaac5dc53ab6e780e3828c4836692cce2ffddb6d9c7d04c269",
+        "5bdc136670c2a5c9db3861861b6487f35bbdbf944e5ce16e716a574de15a3122"
+      ]
+    },
+    {
+      "independent_sql_posting_oracle_equal": true,
+      "query": "Conflict of Interest",
+      "top5_ids": [
+        "6064741fd55aa82360aa5590c4b851a3b4d1b7d65dabac297d4536f3793756ef",
+        "50d9504fa020e29842a38d88f289215cb0fb032f38b351f830f5f9b43f116166",
+        "769519ce26ed4d78e36c0d3b285e6128392a7ee02cd8b1ce7e1a2eb42019a13e",
+        "0306a80de0ab0ef9452565db7fa6b3a77509d53f8e3ec0270e0d01d260c8115e",
+        "3362abfd83cbab6252e36cffd94c429011054565b3ca3232bb47f586b1cc4e93"
+      ]
+    }
+  ],
+  "r4_affected_gold": [],
+  "r4_counts": {
+    "candidates": 590,
+    "gold_empty": 130,
+    "gold_present": 460
+  },
+  "retained_sibling_context_gap_cases": 10,
+  "review_get_cases": 12,
+  "scanned_chunks": 804407,
+  "schema_version": "source-integrity-independent-validation-v1",
+  "scoped_candidates": 802956,
+  "scoped_token_length": 157437371,
+  "status": "complete",
+  "wiki_chunks_scanned": 11429,
+  "wiki_parents_replayed": 3
+}

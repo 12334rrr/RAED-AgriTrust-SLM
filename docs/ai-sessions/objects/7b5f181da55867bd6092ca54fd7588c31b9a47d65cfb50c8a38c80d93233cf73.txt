@@ -1,0 +1,27 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "additional_default_exclusions": 12,
+  "by_reason": {
+    "citation_or_link_only": 3,
+    "publication_declaration_only": 4,
+    "suspect_source_numeric_transcription": 5
+  },
+  "checked_membership_sha256": "0963bbd6af90a0516d00d07a9918b370367bd4949309a1df9ab2946b94e3764d",
+  "counts": {
+    "flagged_already_title_blocked": 0,
+    "flagged_chunks": 12,
+    "scanned_chunks": 804407,
+    "wiki_chunks_scanned": 11429
+  },
+  "expert_precision": null,
+  "expert_recall": null,
+  "flagged_parents": 10,
+  "formal_R1": 0,
+  "jats_raw_files_replayed": 7,
+  "limitation": "All original-role chunks checked for exact publication/link fullmatches; only Wiki chunks checked for two literal numeric surfaces. Source replay for flagged parents only. Unflagged is not quality passed; no inferred replacement numbers, semantic relevance or new rights.",
+  "remaining_candidate_chunks": 802956,
+  "schema_version": "selected-source-integrity-v1",
+  "status": "complete",
+  "title_scope_candidates": 802968,
+  "wiki_parents_replayed": 3
+}

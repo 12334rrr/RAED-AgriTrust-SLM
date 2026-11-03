@@ -1,0 +1,442 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+  "inputs": [
+    {
+      "bytes": 487,
+      "mtime_ns": 1793701373954667655,
+      "path": "data/manifests/active-consolidated-index.json",
+      "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+    },
+    {
+      "bytes": 368,
+      "mtime_ns": 1793704021105901770,
+      "path": "data/manifests/active-evidence-roles.json",
+      "sha256": "a1d11570e500088527b8d8cc72777b784dc2657affa0abcb7ceb36846ede9171"
+    },
+    {
+      "bytes": 360,
+      "mtime_ns": 1793708756811411034,
+      "path": "data/manifests/active-title-review.json",
+      "sha256": "cdac05b45ad6cbf34afd1110a63672bd88af8f7985e52d19e959ce6c9ba02486"
+    },
+    {
+      "bytes": 233012,
+      "mtime_ns": 1793686900621925909,
+      "path": "data/manifests/global-selected-41-wiki-sections-20261103-index/consumption.json",
+      "sha256": "57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21"
+    },
+    {
+      "bytes": 12756,
+      "mtime_ns": 1793703813588726253,
+      "path": "data/processed/evidence-roles/evidence-roles-20261103-02/manifest.json",
+      "sha256": "dd6e5182652e65e6cb8f5362c89c287762c9d76a9050dc18214b1b818d932bf7"
+    },
+    {
+      "bytes": 14368,
+      "mtime_ns": 1793707788650444830,
+      "path": "data/processed/title-scope/title-scope-20261103-03/manifest.json",
+      "sha256": "1691ec328697695fbe7524e13048ec362781b01480f071e4adee884c87f0a174"
+    },
+    {
+      "bytes": 845524992,
+      "mtime_ns": 1793686863606455199,
+      "path": "data/processed/acquisition-release/global-selected-41-wiki-sections-20261103-index/selection.sqlite",
+      "sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7"
+    },
+    {
+      "bytes": 680,
+      "mtime_ns": 1793716325330196297,
+      "path": "configs/data-quality/source-integrity-v1.json",
+      "sha256": "073d00b98e7f14646e73faebb81b2fb753b7c42c6deb18f963347e04dbec3596"
+    },
+    {
+      "bytes": 12525,
+      "mtime_ns": 1793716451399796202,
+      "path": "scripts/audit_source_integrity.py",
+      "sha256": "aa542774523ff587df940cbc03f37f5d34f976d424ae851689796ec0c6e489de"
+    },
+    {
+      "bytes": 4133,
+      "mtime_ns": 1793718286976981315,
+      "path": "src/raed_agritrust/source_integrity.py",
+      "sha256": "ad3bb66be2f2aadd54fbf651dac1ae04fbb3cabc5a7ecbfd5111f0a934574567"
+    },
+    {
+      "bytes": 2829,
+      "mtime_ns": 1793704221256444471,
+      "path": "src/raed_agritrust/short_context.py",
+      "sha256": "c5a11693766197049067c54eae5319db898b1f8ab5ea7ad5261aaea9d6101700"
+    },
+    {
+      "bytes": 3911,
+      "mtime_ns": 1792847904646910186,
+      "path": "src/raed_agritrust/data_pipeline/jats.py",
+      "sha256": "e32e93e9a156a552a1901b6340521522d9d7c71499d201c5987cec0bddd16a7e"
+    },
+    {
+      "bytes": 6615,
+      "mtime_ns": 1793156407534832604,
+      "path": "src/raed_agritrust/data_pipeline/wiki_plaintext.py",
+      "sha256": "8059e7b9229087157cb29a6ec24a7aaef76c8828a9106be66b1dedded3a0511d"
+    },
+    {
+      "bytes": 33589,
+      "mtime_ns": 1792848145664069120,
+      "path": "src/raed_agritrust/data_pipeline/pipeline.py",
+      "sha256": "66971c91665a7b508f7847672cda09d7a612f7084440aa27ed08bad39bbdafca"
+    },
+    {
+      "bytes": 203567104,
+      "mtime_ns": 1793703792005672232,
+      "path": "data/processed/evidence-roles/evidence-roles-20261103-02/roles.sqlite",
+      "sha256": "d230b54991ea83c24a084b70b7fe598a58ba46477e849c5238aa2393697e12b7"
+    },
+    {
+      "bytes": 119971840,
+      "mtime_ns": 1793707765764448091,
+      "path": "data/processed/title-scope/title-scope-20261103-03/topics.sqlite",
+      "sha256": "a2bc469889ecc025eacc193c0c30b84ca0b0503c76651f61f489c98b2784c660"
+    },
+    {
+      "bytes": 28781,
+      "mtime_ns": 1793369924372266903,
+      "path": "data/manifests/global-wiki-selected-prose-v3-20261030-index/consumption.json",
+      "sha256": "a26fc137f0ab814898a5d2ee26f6bf7cf2e687ec7949d411148ac3254739ab47"
+    },
+    {
+      "bytes": 7101,
+      "mtime_ns": 1793156446763362282,
+      "path": "data/manifests/global-wiki-parsed-20261028-v2/consumption.json",
+      "sha256": "626f233f4bcfa60453d83e597f376d6dd8633cc1e7e02c6e8e2068adac0e3666"
+    },
+    {
+      "bytes": 246927360,
+      "mtime_ns": 1793065089925680220,
+      "path": "data/quarantine/full-unification/global-pmc-south-priority-20261027-02-normalized/state.sqlite",
+      "sha256": "89573d1336c54478274f3fa2decdc507529fd990ccd44af060efb6239d737493"
+    },
+    {
+      "bytes": 136187,
+      "mtime_ns": 1793063669738683946,
+      "path": "data/raw/external/pmc/global-pmc-south-priority-20261027-02/xml/PMC11420101.1.xml",
+      "sha256": "325ac1a1f4784f737817d3d91cbc6aeb8fdf2ea6233a2417644cd2351579ba2e"
+    },
+    {
+      "bytes": 302501888,
+      "mtime_ns": 1793088270611026579,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-07-normalized/state.sqlite",
+      "sha256": "9612726bd40c6eec462ecc9680fac05a53f71cf9fa0d25afe33ca05450808fe7"
+    },
+    {
+      "bytes": 112042,
+      "mtime_ns": 1793085188058711780,
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-07/xml/PMC4722689.2.xml",
+      "sha256": "8e824bdaefad024dc29cf2c4b165faeb95712881eb80afe69efc5129d5a735db"
+    },
+    {
+      "bytes": 300294144,
+      "mtime_ns": 1793101892634964168,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-09-normalized/state.sqlite",
+      "sha256": "d4f53a4589214ef1d27df251226079a249af7738f6bc8f90751cf016dcfe767d"
+    },
+    {
+      "bytes": 59141,
+      "mtime_ns": 1793099258624131862,
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-09/xml/PMC4890173.1.xml",
+      "sha256": "26ec4290cf92e72df54ed1592a6e22d27164266eb511d06bdac44c00e0562269"
+    },
+    {
+      "bytes": 108276,
+      "mtime_ns": 1793100926093336581,
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-09/xml/PMC4937382.1.xml",
+      "sha256": "a38b3ca754fd274abfb2e7eff8614932a0cdb0aa4f212c7fafc682aac37eb634"
+    },
+    {
+      "bytes": 241111040,
+      "mtime_ns": 1793169761103514467,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-16-normalized/state.sqlite",
+      "sha256": "c4c20a34fc0518c8200eae3044c2f28f907b9ede802d1d10ede7650746f46e82"
+    },
+    {
+      "bytes": 25338,
+      "mtime_ns": 1793169393056699306,
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-16/xml/PMC5593475.1.xml",
+      "sha256": "4f3f3206747419a0e6044a636134e94a6ce4c168ee6237dae6033028f05242d7"
+    },
+    {
+      "bytes": 317960192,
+      "mtime_ns": 1793202163972968477,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-20-normalized/state.sqlite",
+      "sha256": "22047d0fded4f352b8d746f17917626e64dc47677fa910d5507a2dc64b548a73"
+    },
+    {
+      "bytes": 49868,
+      "mtime_ns": 1793197862185735953,
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-20/xml/PMC5829522.1.xml",
+      "sha256": "f9c66de99da3e707190d5bab0edaf20743736781ea77195fbfb709f22eb8078e"
+    },
+    {
+      "bytes": 283107328,
+      "mtime_ns": 1793355593394770031,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-23-normalized/state.sqlite",
+      "sha256": "4ed27512646ad2ab7ab7114eb78923cb12a13c0d65b9e3aa38fee8fc1c06d7b1"
+    },
+    {
+      "bytes": 142955,
+      "mtime_ns": 1793353445040929628,
+      "path": "data/raw/external/pmc/global-pmc-continuation-20261027-23/xml/PMC6041949.1.xml",
+      "sha256": "c6de61840b11e27e835969a89b0a1c5d2ff0f4cd9153c5ab0ae38ef2756a694f"
+    },
+    {
+      "bytes": 48193536,
+      "mtime_ns": 1793369900390901579,
+      "path": "data/quarantine/full-unification/global-wiki-selected-prose-v3-20261030-index-parents/state.sqlite",
+      "sha256": "2570dc6ffb605dd1bd946ddb83bd46628a2382ffc7aff52cd7bba7b46a1167d7"
+    },
+    {
+      "bytes": 203554816,
+      "mtime_ns": 1793156446381931334,
+      "path": "data/quarantine/wiki-parsed/global-wiki-parsed-20261028-v2/records.sqlite",
+      "sha256": "ccc2460a8b3d8168fbf7196ab0558166b4850923eaee1c63f8f180e71cc56455"
+    },
+    {
+      "bytes": 114012160,
+      "mtime_ns": 1792861914907628274,
+      "path": "data/quarantine/full-unification/global-wiki-zh-20261024-v2-full/state.sqlite",
+      "sha256": "7c12c661dcd5957177dd4beabf0bf8ff6a60843eea2b1f8c042366c962c340e0"
+    },
+    {
+      "bytes": 7139,
+      "mtime_ns": 1793155881715108593,
+      "path": "configs/acquisition/global-expansion-20261024/wiki-structured-parse-20261028.json",
+      "sha256": "f387fd42325fbed960cea534c0624b2607fdc169544ab4971f38ac92edbea911"
+    },
+    {
+      "bytes": 2012,
+      "mtime_ns": 1793155533599745867,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/__init__.py",
+      "sha256": "62fdc858502bc9f70a0b4b8adb3506b16b87bb090f52a1fb5dbfc222bbba5779"
+    },
+    {
+      "bytes": 4036,
+      "mtime_ns": 1793155533599552948,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/definitions.py",
+      "sha256": "4fbbf0bec876ab72e5aecb67d1686f7cf09f349864804369b11b50397170c50b"
+    },
+    {
+      "bytes": 2070,
+      "mtime_ns": 1793155533600890500,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/__init__.py",
+      "sha256": "71cdb285040f2e46f397c0b50eed3e92dfe0eac4269127df12a352fc25f98d71"
+    },
+    {
+      "bytes": 2648,
+      "mtime_ns": 1793155533600602622,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/_base.py",
+      "sha256": "17a497d09427c2863093b96cf033490976b1db99d8b4e750e3297c9a5f899ff3"
+    },
+    {
+      "bytes": 3356,
+      "mtime_ns": 1793155533600531497,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/argument.py",
+      "sha256": "03277da83c15bdb9ae92eb9e8a77489727f23206bd284edd857c2351bf849aa7"
+    },
+    {
+      "bytes": 1828,
+      "mtime_ns": 1793155533600822999,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/comment.py",
+      "sha256": "453b4ea56c1517c3f16f9001255403f19bea8b6cedefe18d1bf72d4523576ae8"
+    },
+    {
+      "bytes": 3848,
+      "mtime_ns": 1793155533601346086,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/external_link.py",
+      "sha256": "82ae7dd47b8e41a2ef588986d71e4624143168971d9547a8c5b199f993e1644e"
+    },
+    {
+      "bytes": 1434,
+      "mtime_ns": 1793155533601531546,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/extras/__init__.py",
+      "sha256": "c0ce188d21f5a56b3d352948a3c70289547feddd143ffc0fd7aa7ef069588d4a"
+    },
+    {
+      "bytes": 5808,
+      "mtime_ns": 1793155533601464253,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/extras/attribute.py",
+      "sha256": "32da950382ce1bf12db23f85e5e3c93078e7a726f8dca8f1fa39331054133db3"
+    },
+    {
+      "bytes": 3142,
+      "mtime_ns": 1793155533601599796,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/extras/parameter.py",
+      "sha256": "1575bfd4f74cebb9a72220b4908b689a99831dbd164cd5c28311a846c13b6bc8"
+    },
+    {
+      "bytes": 2767,
+      "mtime_ns": 1793155533600960583,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/heading.py",
+      "sha256": "5e3d677e47f3c6dea331da1dd55b2ec2b94eb6d54184fe31d27914155d8710a7"
+    },
+    {
+      "bytes": 5931,
+      "mtime_ns": 1793155533600754082,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/html_entity.py",
+      "sha256": "78b9d55e60a24448bb07c4b8ede44f1809027ab5fa26fd0c391bfe574c3c021d"
+    },
+    {
+      "bytes": 12190,
+      "mtime_ns": 1793155533601269377,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/tag.py",
+      "sha256": "adca407e613db103265a27deed152dc837bb2522f8a223e83020da7cb5e4cb80"
+    },
+    {
+      "bytes": 16860,
+      "mtime_ns": 1793155533601139834,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/template.py",
+      "sha256": "bd96eb2f08beaed8c85b8902ccef3b0516dfd8a1ec816deb18349f1ead99e392"
+    },
+    {
+      "bytes": 2056,
+      "mtime_ns": 1793155533601026209,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/text.py",
+      "sha256": "c339d743c0f8737f49b61ebad7476e969fa902c9ca1e8a207262d9418084a555"
+    },
+    {
+      "bytes": 3101,
+      "mtime_ns": 1793155533600672081,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/nodes/wikilink.py",
+      "sha256": "e2420e4e86536b21b259e106ac73537400d2f0f3b9e851e1c1bb93e0ade23dea"
+    },
+    {
+      "bytes": 3452,
+      "mtime_ns": 1793155533601708588,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/__init__.py",
+      "sha256": "6ec712c3b6aedb82e75630e8ef52dc49fd4def639317fe173ce28b10aa282f43"
+    },
+    {
+      "bytes": 102688,
+      "mtime_ns": 1793155533602146675,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/_tokenizer.cpython-313-darwin.so",
+      "sha256": "fc1054b20a08cadf372581aebe05761622dff3ea9ffd47b2d8acc2c3b3492f51"
+    },
+    {
+      "bytes": 13072,
+      "mtime_ns": 1793155533601869256,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/builder.py",
+      "sha256": "8be91e53fbc82cddb3cf0b0af9d99728b8fe94eadcc98b460fb33083b01e608d"
+    },
+    {
+      "bytes": 6133,
+      "mtime_ns": 1793155533602476385,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/contexts.py",
+      "sha256": "cf101b751f0fa6d9e757baf5d0c9bed559a4705fe1fb311ec756f1c345e2e7e1"
+    },
+    {
+      "bytes": 1709,
+      "mtime_ns": 1793155533602394718,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/errors.py",
+      "sha256": "ddbce0188812a5d738449c3f26e20298734cf066b4da7cea4d0b316b1edf7c58"
+    },
+    {
+      "bytes": 60928,
+      "mtime_ns": 1793155533602317343,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/tokenizer.py",
+      "sha256": "ae803daf50c380a1173b192a162cd8cb4da429c68b109743d3122530d6ce6b3f"
+    },
+    {
+      "bytes": 3866,
+      "mtime_ns": 1793155533601779172,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/parser/tokens.py",
+      "sha256": "087fe51e2d5dd5cdce666ce50b9b8e82449144a12cd0555b4b010438f461bab3"
+    },
+    {
+      "bytes": 1488,
+      "mtime_ns": 1793155533600222370,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/__init__.py",
+      "sha256": "223642aaa346fe41c0a432e87b29b17674bf9ad8f7a3efaf28b1fbf3f1d30f9f"
+    },
+    {
+      "bytes": 8206,
+      "mtime_ns": 1793155533600343662,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/list_proxy.py",
+      "sha256": "fcaadc1b0fb04fbecd5254e18fd720cacae80e675f589ca8335e77aff383053d"
+    },
+    {
+      "bytes": 5737,
+      "mtime_ns": 1793155533600141078,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/smart_list.py",
+      "sha256": "1d53a493a33b9e5a270336b6f5a000eeef125cab24e64915cf7f266a9fca55a0"
+    },
+    {
+      "bytes": 2718,
+      "mtime_ns": 1793155533600422871,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/smart_list/utils.py",
+      "sha256": "1495fe5abd8d8a6aed3613a3068c01576f06d4625fd44e3d97ff78209b16d6b7"
+    },
+    {
+      "bytes": 9781,
+      "mtime_ns": 1793155533599668783,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/string_mixin.py",
+      "sha256": "676e356f920e24ca464248556269732b0e8ae7075223884fcd4997ef2139b85a"
+    },
+    {
+      "bytes": 3468,
+      "mtime_ns": 1793155533599978993,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/utils.py",
+      "sha256": "ccca4d9b78eaa1b719ac6992d3c95dc42a1bcc56b7f169ee5fc6cf1a7e75ceaf"
+    },
+    {
+      "bytes": 42668,
+      "mtime_ns": 1793155533599897492,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/wikicode.py",
+      "sha256": "eaa9888389c7044eaef67ac3e18caa0c67f0fccb63facd256c4c937fd90138f5"
+    },
+    {
+      "bytes": 154618,
+      "mtime_ns": 1793155462787638186,
+      "path": "data/interim/corpus-wiki-remediation-20261028-01/_packages/mwparserfromhell-0.7.2-cp313-cp313-macosx_11_0_arm64.whl",
+      "sha256": "6316f6bd1ca8451b312399b44b0b75096981f0fe92fbea108bade29af66bea9b"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 12288,
+      "mtime_ns": 1793718352979055350,
+      "path": "data/processed/source-integrity/source-integrity-20261103-02/flags.sqlite",
+      "sha256": "030a7738709c8d0fe0fa6866f8b6a60680df0b152ac406303676f568932c1717"
+    },
+    {
+      "bytes": 27084,
+      "mtime_ns": 1793718353226969907,
+      "path": "data/processed/source-integrity/source-integrity-20261103-02/flagged.jsonl",
+      "sha256": "20e4d787b318a30699c30d6a58934acb7c4c5c97fc981854e22a32aec7553b3b"
+    },
+    {
+      "bytes": 114225782,
+      "mtime_ns": 1793718353226932574,
+      "path": "data/processed/source-integrity/source-integrity-20261103-02/checked.jsonl",
+      "sha256": "0963bbd6af90a0516d00d07a9918b370367bd4949309a1df9ab2946b94e3764d"
+    },
+    {
+      "bytes": 1101,
+      "mtime_ns": 1793718355479808935,
+      "path": "data/processed/source-integrity/source-integrity-20261103-02/report.json",
+      "sha256": "7b5f181da55867bd6092ca54fd7588c31b9a47d65cfb50c8a38c80d93233cf73"
+    }
+  ],
+  "role_manifest": {
+    "bytes": 12756,
+    "mtime_ns": 1793703813588726253,
+    "path": "data/processed/evidence-roles/evidence-roles-20261103-02/manifest.json",
+    "sha256": "dd6e5182652e65e6cb8f5362c89c287762c9d76a9050dc18214b1b818d932bf7"
+  },
+  "schema_version": "selected-source-integrity-v1",
+  "selection_sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7",
+  "topic_manifest": {
+    "bytes": 14368,
+    "mtime_ns": 1793707788650444830,
+    "path": "data/processed/title-scope/title-scope-20261103-03/manifest.json",
+    "sha256": "1691ec328697695fbe7524e13048ec362781b01480f071e4adee884c87f0a174"
+  }
+}

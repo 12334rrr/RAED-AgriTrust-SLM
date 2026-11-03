@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-03-source-integrity-initial",
+  "created_at_utc": "2026-11-03T15:03:40.781270+00:00",
+  "git_head_before_archive": "26cfe93661d72646b191ab95c3890d23a8d0794f",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "docs/ai-sessions/2026-11-03-source-integrity-initial.md",
+      "archive_path": "docs/ai-sessions/objects/49fe9c154eee72bd7516698fd4845a5151ff449b5f049245758e2bfdc6e05cbf.txt",
+      "sha256": "49fe9c154eee72bd7516698fd4845a5151ff449b5f049245758e2bfdc6e05cbf",
+      "bytes": 1530
+    },
+    {
+      "original_path": "src/raed_agritrust/source_integrity.py",
+      "archive_path": "docs/ai-sessions/objects/fedc6b39019ddc5d82898eeb37df4b35c327c7b25118d7f25910864e57940c7a.txt",
+      "sha256": "fedc6b39019ddc5d82898eeb37df4b35c327c7b25118d7f25910864e57940c7a",
+      "bytes": 4071
+    },
+    {
+      "original_path": "scripts/audit_source_integrity.py",
+      "archive_path": "docs/ai-sessions/objects/aa542774523ff587df940cbc03f37f5d34f976d424ae851689796ec0c6e489de.txt",
+      "sha256": "aa542774523ff587df940cbc03f37f5d34f976d424ae851689796ec0c6e489de",
+      "bytes": 12525
+    },
+    {
+      "original_path": "scripts/validate_source_integrity.py",
+      "archive_path": "docs/ai-sessions/objects/572f18658215517aa785cd133749c6aecc8e6a16d5ac17192294d438c652e8e5.txt",
+      "sha256": "572f18658215517aa785cd133749c6aecc8e6a16d5ac17192294d438c652e8e5",
+      "bytes": 14260
+    },
+    {
+      "original_path": "data/processed/source-integrity/source-integrity-20261103-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/341c3a0db1ec03437cec2af4e3c9d2c46c807b180228dfa00df79965607bb9a2.txt",
+      "sha256": "341c3a0db1ec03437cec2af4e3c9d2c46c807b180228dfa00df79965607bb9a2",
+      "bytes": 18734
+    },
+    {
+      "original_path": "data/processed/source-integrity/source-integrity-20261103-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/7b5f181da55867bd6092ca54fd7588c31b9a47d65cfb50c8a38c80d93233cf73.txt",
+      "sha256": "7b5f181da55867bd6092ca54fd7588c31b9a47d65cfb50c8a38c80d93233cf73",
+      "bytes": 1101
+    },
+    {
+      "original_path": "data/interim/source-integrity-20261103-01/_independent-proof.json",
+      "archive_path": "docs/ai-sessions/objects/41ca52c8e94693a6780f205c5cd205def764b6ccfcb0420e621fca2a05c511ed.txt",
+      "sha256": "41ca52c8e94693a6780f205c5cd205def764b6ccfcb0420e621fca2a05c511ed",
+      "bytes": 3593
+    },
+    {
+      "original_path": "data/interim/source-integrity-20261103-01/_http-proof.json",
+      "archive_path": "docs/ai-sessions/objects/2f1d687239a59305df76a7323a7c3ce5a30e32831ffd987517f73267f7f0d79a.txt",
+      "sha256": "2f1d687239a59305df76a7323a7c3ce5a30e32831ffd987517f73267f7f0d79a",
+      "bytes": 658
+    },
+    {
+      "original_path": "data/interim/source-integrity-20261103-01/_sql-plan.json",
+      "archive_path": "docs/ai-sessions/objects/7f9de153b08d3f9726eab286f50a29a6f7b31fbf15c2b106fd80e2b6fb8f8e3c.txt",
+      "sha256": "7f9de153b08d3f9726eab286f50a29a6f7b31fbf15c2b106fd80e2b6fb8f8e3c",
+      "bytes": 997
+    },
+    {
+      "original_path": "data/manifests/active-source-integrity.json",
+      "archive_path": "docs/ai-sessions/objects/089ddffbcf85007d9d88496b0f4ece9a6066f08e75d1f4624e2b26a5d5ef26f3.txt",
+      "sha256": "089ddffbcf85007d9d88496b0f4ece9a6066f08e75d1f4624e2b26a5d5ef26f3",
+      "bytes": 374
+    }
+  ]
+}
