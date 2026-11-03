@@ -1,7 +1,7 @@
 """新获取知识的统一检索演示（stage-4 前的临时查询层）。
 
 覆盖：农知 12 万条（摘要层）、CropDP 3,523 实体（隔离区，演示用）、
-ADI 表 640、农药公告 195、国标目录 435。
+ADI旧抽取已隔离；农药公告195、国标目录435。
 纯标准库：CJK 二元倒排索引 + 覆盖度打分。
 正式版由 data-unify + 检索管线替换。
 """
@@ -52,14 +52,9 @@ def load_docs():
             text = f"{r.get('名称')}（{r.get('英文名')}）。为害症状：{r.get('为害症状')} 防治：{r.get('防治')}"
             docs.append({"src": "CropDP[隔离:许可未知]", "title": str(r.get("名称"))[:60],
                          "text": text[:900], "ref": "CropDP-KG"})
-    # ADI 表
-    p = REPO / "data/raw/standards/aqsc/adi_table.jsonl"
-    if p.exists():
-        for line in p.open(encoding="utf-8"):
-            r = json.loads(line)
-            docs.append({"src": "ADI标准(NYT2874-2025)", "title": f"{r['name_cn']} ADI",
-                         "text": f"{r['name_cn']}（{r['name_en']}）每日允许摄入量 ADI={r['adi_mg_kg_bw']} mg/kg bw {r['adi_note']}",
-                         "ref": "NY/T 2874-2025"})
+    # ADI legacy extraction is known to have shifted labels and damaged glyphs.
+    # Keep the raw file for evidence; do not serve its numeric values as knowledge.
+    # Versioned candidate review: scripts/query_adi_candidates.py (not field dosage).
     # 农药公告
     p = REPO / "data/raw/external/chinapesticide/announcements.jsonl"
     if p.exists():

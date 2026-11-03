@@ -1,0 +1,35 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1105665,
+      "mtime_ns": 1791723168802173200,
+      "path": "data/raw/standards/aqsc/NYT2874-2025_pesticide_ADI.pdf",
+      "sha256": "d12a72c7fef92bf1088f00a480ffe80fda8639d5666acef8d6425e2aadba2077"
+    },
+    {
+      "bytes": 88696,
+      "mtime_ns": 1791723890389762600,
+      "path": "data/raw/standards/aqsc/adi_table.jsonl",
+      "sha256": "ec7fdaa8c82a4f56fa4aeaa19841b5aa3733c3dfc1427d3c941af8e5d5d3ebd8"
+    },
+    {
+      "bytes": 2111473,
+      "mtime_ns": 1793681338062452433,
+      "path": "data/processed/adi-repair/adi-repair-20261103-01/adi_candidates.jsonl",
+      "sha256": "edb353039d811fe80dd65f3e5205e3228fae1b88c9c67180735697e5898fc116"
+    }
+  ],
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "image_character_rows_pending": 16,
+  "review_status": "pending_expert_and_full_visual_review",
+  "schema_version": "adi-repair-delivery-v1",
+  "visual_pages": [
+    4,
+    5,
+    12,
+    13,
+    17
+  ]
+}
