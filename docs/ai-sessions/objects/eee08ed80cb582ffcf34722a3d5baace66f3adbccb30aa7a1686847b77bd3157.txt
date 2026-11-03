@@ -1,0 +1,25 @@
+{
+  "formal_R1": 0,
+  "language_confusion_matrix": null,
+  "limitation": "Exact source field tag/range evidence, not expert language identification. Existing chunk labels and active index unchanged; English vocabulary cannot be globally applied to multilingual title text.",
+  "old_unsupported_with_readable_tagged_segment": 1680,
+  "raw_xml_files": 50,
+  "rows": 4696,
+  "schema_version": "field-bound-language-review-v2",
+  "segment_review_reasons": {
+    "missing_source_language_tag": 743,
+    "other_script_inside_english_field": 76,
+    "short_or_script_incompatible_with_source_tag": 6
+  },
+  "statuses": {
+    "field_languages_recorded": 1536,
+    "has_readable_tagged_segment": 4291,
+    "mixed_field_scripts": 1872,
+    "non_agris_field_mapping_pending": 10,
+    "partial_field_scope_pending": 536,
+    "wiki_content_language_review_pending": 16,
+    "wiki_parser_marker_reconciled": 2598
+  },
+  "unique_parents": 3564,
+  "xml_parent_bindings_verified": 2067
+}
