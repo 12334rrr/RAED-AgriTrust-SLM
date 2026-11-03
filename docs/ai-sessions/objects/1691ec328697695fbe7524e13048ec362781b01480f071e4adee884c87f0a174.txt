@@ -1,0 +1,334 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+  "inputs": [
+    {
+      "bytes": 487,
+      "mtime_ns": 1793701373954667655,
+      "path": "data/manifests/active-consolidated-index.json",
+      "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+    },
+    {
+      "bytes": 233012,
+      "mtime_ns": 1793686900621925909,
+      "path": "data/manifests/global-selected-41-wiki-sections-20261103-index/consumption.json",
+      "sha256": "57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21"
+    },
+    {
+      "bytes": 368,
+      "mtime_ns": 1793704021105901770,
+      "path": "data/manifests/active-evidence-roles.json",
+      "sha256": "a1d11570e500088527b8d8cc72777b784dc2657affa0abcb7ceb36846ede9171"
+    },
+    {
+      "bytes": 12756,
+      "mtime_ns": 1793703813588726253,
+      "path": "data/processed/evidence-roles/evidence-roles-20261103-02/manifest.json",
+      "sha256": "dd6e5182652e65e6cb8f5362c89c287762c9d76a9050dc18214b1b818d932bf7"
+    },
+    {
+      "bytes": 2945,
+      "mtime_ns": 1793707509429289837,
+      "path": "configs/data-quality/title-scope-v2.json",
+      "sha256": "edf503f4d47b0f15ebb9fd3443f2b4eb9528ea78554adfd94846c91a497aac2d"
+    },
+    {
+      "bytes": 6325,
+      "mtime_ns": 1793707604531125886,
+      "path": "scripts/audit_title_scope.py",
+      "sha256": "99d1cc1c2ce06a542ab9ce1a588c098bd7412a72c5629c0ae2919d971402b9a1"
+    },
+    {
+      "bytes": 2851,
+      "mtime_ns": 1793707509402585457,
+      "path": "src/raed_agritrust/title_scope.py",
+      "sha256": "826f3277b1a8aa61333ead2cb6d06c8d6a5195b49024fc241f66fb015c154878"
+    },
+    {
+      "bytes": 845524992,
+      "mtime_ns": 1793686863606455199,
+      "path": "data/processed/acquisition-release/global-selected-41-wiki-sections-20261103-index/selection.sqlite",
+      "sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7"
+    },
+    {
+      "bytes": 203567104,
+      "mtime_ns": 1793703792005672232,
+      "path": "data/processed/evidence-roles/evidence-roles-20261103-02/roles.sqlite",
+      "sha256": "d230b54991ea83c24a084b70b7fe598a58ba46477e849c5238aa2393697e12b7"
+    },
+    {
+      "bytes": 35983577088,
+      "mtime_ns": 1793011871382688921,
+      "path": "data/quarantine/full-unification/global-agris-normalized-20261025-01/state.sqlite",
+      "sha256": "eee89bab2463807fb72a0fe417ce01ab860e4423d079543a0deeb032ff594e16"
+    },
+    {
+      "bytes": 4207288320,
+      "mtime_ns": 1793013349741603656,
+      "path": "data/quarantine/full-unification/global-agris-current-normalized-20261026-01/state.sqlite",
+      "sha256": "739a702e4a07bd691c9b4429f3cfc8c589caaccb0a14d8afe46922366857f400"
+    },
+    {
+      "bytes": 296333312,
+      "mtime_ns": 1793349155214744915,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-22-normalized/state.sqlite",
+      "sha256": "bc3fdf10972060c5d49d10043c7c8c64cd36ff55bae9a028c2bb82b4f72c5582"
+    },
+    {
+      "bytes": 283107328,
+      "mtime_ns": 1793355593394770031,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-23-normalized/state.sqlite",
+      "sha256": "4ed27512646ad2ab7ab7114eb78923cb12a13c0d65b9e3aa38fee8fc1c06d7b1"
+    },
+    {
+      "bytes": 301481984,
+      "mtime_ns": 1793177077517129197,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-17-normalized/state.sqlite",
+      "sha256": "2b343440324f8a713e0d65f79d9d3a2decdf78fc6a6c07e52c9632c8ccba8ce1"
+    },
+    {
+      "bytes": 313593856,
+      "mtime_ns": 1793371505364825638,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-25-normalized/state.sqlite",
+      "sha256": "f517b9327b980a74299b5801c90bc52d317101b145650a30c896a909b794a9b5"
+    },
+    {
+      "bytes": 48193536,
+      "mtime_ns": 1793369900390901579,
+      "path": "data/quarantine/full-unification/global-wiki-selected-prose-v3-20261030-index-parents/state.sqlite",
+      "sha256": "2570dc6ffb605dd1bd946ddb83bd46628a2382ffc7aff52cd7bba7b46a1167d7"
+    },
+    {
+      "bytes": 6936240128,
+      "mtime_ns": 1792462006311672349,
+      "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+      "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+    },
+    {
+      "bytes": 312877056,
+      "mtime_ns": 1793183828975949818,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-18-normalized/state.sqlite",
+      "sha256": "5be140c5d8217c6bbdbda3910d1a06b3f120dfdb86a8637f01a628fd25648923"
+    },
+    {
+      "bytes": 297369600,
+      "mtime_ns": 1793018093956590556,
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-10-normalized/state.sqlite",
+      "sha256": "9a0acc61f64490a6bed3e3a1863d078af907fddbe9fccb0550c6655cde2e43c7"
+    },
+    {
+      "bytes": 304472064,
+      "mtime_ns": 1793210563331071867,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-21-normalized/state.sqlite",
+      "sha256": "daa38d264a294f3e6488b4bd977028c27ce4ebba1f803038cf62fa6c20636643"
+    },
+    {
+      "bytes": 209440768,
+      "mtime_ns": 1793109125376162462,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-10-normalized/state.sqlite",
+      "sha256": "f2d2e2e4dc101cf7fa9d13bc3952e11469c8e7399f2fb29b33251dae68613c7f"
+    },
+    {
+      "bytes": 315895808,
+      "mtime_ns": 1793362038498632615,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-24-normalized/state.sqlite",
+      "sha256": "6f7dc7a9e18e87d53af385ea6f6e806b048dbae5a6179bbfd9964733d4208a3a"
+    },
+    {
+      "bytes": 259104768,
+      "mtime_ns": 1792853278558109561,
+      "path": "data/quarantine/full-unification/global-pmc-20261024-01-normalized/state.sqlite",
+      "sha256": "e63807fea47b360c5d96e3a8c9bb94b15645dc1e55f31fdd5eae0fc35fd91ba2"
+    },
+    {
+      "bytes": 298782720,
+      "mtime_ns": 1793146814827513021,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-13-normalized/state.sqlite",
+      "sha256": "33b0f332c07e61a36f0778bf4a80689a1b38a8529568075cb1a9da42222d43d6"
+    },
+    {
+      "bytes": 308199424,
+      "mtime_ns": 1793132859258309354,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-12-normalized/state.sqlite",
+      "sha256": "3d60c1bfb56c7a0dd25fae55954556d3ff7cf7e4e6d589e4ce829f4191772d8c"
+    },
+    {
+      "bytes": 304467968,
+      "mtime_ns": 1793057850277224666,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-03-normalized/state.sqlite",
+      "sha256": "e524add9f270360861613cd6b80a912ae2b37830294eb74ba5818d845464cebc"
+    },
+    {
+      "bytes": 291213312,
+      "mtime_ns": 1793040243192924589,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-02-normalized/state.sqlite",
+      "sha256": "f6ba20d726caec0978104e6faa62019d1af5caf544af862a507b4d0d0ce66c57"
+    },
+    {
+      "bytes": 302501888,
+      "mtime_ns": 1793088270611026579,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-07-normalized/state.sqlite",
+      "sha256": "9612726bd40c6eec462ecc9680fac05a53f71cf9fa0d25afe33ca05450808fe7"
+    },
+    {
+      "bytes": 283971584,
+      "mtime_ns": 1793380350314607870,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-26-normalized/state.sqlite",
+      "sha256": "a049c352fa8fe1b11d0f993e94f6fbd7b4f63a4ff7ac3e19789bfb2a7617356b"
+    },
+    {
+      "bytes": 300052480,
+      "mtime_ns": 1793034587735529981,
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-12-body-v2-normalized/state.sqlite",
+      "sha256": "47d6b83c872be5b71a0cb882ef43cc30b830a58b7a3ee778ff35d0a775d28e77"
+    },
+    {
+      "bytes": 310923264,
+      "mtime_ns": 1793191429900624020,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-19-normalized/state.sqlite",
+      "sha256": "8a9da4b91508610492027b2491e5a5bdab3f82d8ac7e49f1eeb4bc425084a098"
+    },
+    {
+      "bytes": 246927360,
+      "mtime_ns": 1793065089925680220,
+      "path": "data/quarantine/full-unification/global-pmc-south-priority-20261027-02-normalized/state.sqlite",
+      "sha256": "89573d1336c54478274f3fa2decdc507529fd990ccd44af060efb6239d737493"
+    },
+    {
+      "bytes": 306774016,
+      "mtime_ns": 1793064325737051110,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-04-normalized/state.sqlite",
+      "sha256": "523735a68c0786353549e235d19d356aa9233538de5de8ddc6b661bdb072a21e"
+    },
+    {
+      "bytes": 166633472,
+      "mtime_ns": 1793154812350629680,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-14-normalized/state.sqlite",
+      "sha256": "b1331252a49598d6d8b1b4b0fbfdd419b995aea8b6db567479c64fc69ccfbcb7"
+    },
+    {
+      "bytes": 308199424,
+      "mtime_ns": 1793080415408948339,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-06-normalized/state.sqlite",
+      "sha256": "cd2a3397d3d729f1bcb12b4027acff2499f3fd88287e861fad723599c211ba87"
+    },
+    {
+      "bytes": 291401728,
+      "mtime_ns": 1793026849060972673,
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-11-normalized/state.sqlite",
+      "sha256": "c99704ab51f03b6bf1de8f33432f9d7703adf71a1ca7930a5bea88e4ea7ee7ca"
+    },
+    {
+      "bytes": 2756608,
+      "mtime_ns": 1793007965298218145,
+      "path": "data/quarantine/full-unification/global-agris-calibration-20261026-01/state.sqlite",
+      "sha256": "2c1203094675c6e34a2404e70b4a141ebe89add83a79fb81eb7e84e4ec16fc3a"
+    },
+    {
+      "bytes": 241111040,
+      "mtime_ns": 1793169761103514467,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-16-normalized/state.sqlite",
+      "sha256": "c4c20a34fc0518c8200eae3044c2f28f907b9ede802d1d10ede7650746f46e82"
+    },
+    {
+      "bytes": 292229120,
+      "mtime_ns": 1793071541822538900,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-05-normalized/state.sqlite",
+      "sha256": "ee26e49b5ebb5eafaa089b6efee9d11ade544266395a54e3848a27afbaf3ac28"
+    },
+    {
+      "bytes": 319901696,
+      "mtime_ns": 1793161762726487445,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-15-normalized/state.sqlite",
+      "sha256": "30b579d2478e60bd53c35f1d15d68dd685b74ea4079113cd0e0f427f2408bf0e"
+    },
+    {
+      "bytes": 175210496,
+      "mtime_ns": 1792858466997759997,
+      "path": "data/quarantine/full-unification/global-pmc-20261024-02-normalized/state.sqlite",
+      "sha256": "2e1f3ff2b36b67b53f93aced932c5fffc6e21a3d60f49b7f783d5a89be81e9b0"
+    },
+    {
+      "bytes": 250634240,
+      "mtime_ns": 1793011659157029543,
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-09-normalized/state.sqlite",
+      "sha256": "e5160983415e04d4dcd7b4ed0372b192600a30afee3391c96f1d53c31106d582"
+    },
+    {
+      "bytes": 300294144,
+      "mtime_ns": 1793101892634964168,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-09-normalized/state.sqlite",
+      "sha256": "d4f53a4589214ef1d27df251226079a249af7738f6bc8f90751cf016dcfe767d"
+    },
+    {
+      "bytes": 317960192,
+      "mtime_ns": 1793202163972968477,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-20-normalized/state.sqlite",
+      "sha256": "22047d0fded4f352b8d746f17917626e64dc47677fa910d5507a2dc64b548a73"
+    },
+    {
+      "bytes": 297304064,
+      "mtime_ns": 1793123328884412250,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-11-normalized/state.sqlite",
+      "sha256": "7d1f16bd20b35c6bed9338ef98d2f2218a49d7f6ae910ddaccbf1ab457389b27"
+    },
+    {
+      "bytes": 69693440,
+      "mtime_ns": 1793092898659099984,
+      "path": "data/quarantine/full-unification/global-pmc-continuation-20261027-08-normalized/state.sqlite",
+      "sha256": "3394e5ba8074519f7d430b533caa4532a7626d48b3c269d14cda38475296f47a"
+    },
+    {
+      "bytes": 36016128,
+      "mtime_ns": 1792867497938133444,
+      "path": "data/quarantine/full-unification/global-pmc-broad-20261024-02-normalized/state.sqlite",
+      "sha256": "fe5255822284bde7a4c290fd996dd354764797c173892ccad1dfceb654a0e0ad"
+    },
+    {
+      "bytes": 5345280,
+      "mtime_ns": 1792866174058329089,
+      "path": "data/quarantine/full-unification/global-pmc-20261024-03-normalized/state.sqlite",
+      "sha256": "3df0096841f941ca06af96ebe00b9858faab4c6d029caae5248980a161a8a46d"
+    },
+    {
+      "bytes": 954212352,
+      "mtime_ns": 1792849702548246476,
+      "path": "data/quarantine/full-unification/global-wave01-20261024-02-full/state.sqlite",
+      "sha256": "0e198033d0e49f2e9d4403db2d7c9f7f95c34614d1ac648924979b79d33446ff"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 119971840,
+      "mtime_ns": 1793707765764448091,
+      "path": "data/processed/title-scope/title-scope-20261103-03/topics.sqlite",
+      "sha256": "a2bc469889ecc025eacc193c0c30b84ca0b0503c76651f61f489c98b2784c660"
+    },
+    {
+      "bytes": 589990030,
+      "mtime_ns": 1793707765757266716,
+      "path": "data/processed/title-scope/title-scope-20261103-03/title-review.jsonl",
+      "sha256": "2835adf9ac40bd0acff776c5a67d6b4955788557ec22b93d236aa50bf3d34e7d"
+    },
+    {
+      "bytes": 493457,
+      "mtime_ns": 1793707765757366759,
+      "path": "data/processed/title-scope/title-scope-20261103-03/blocked-title-review.jsonl",
+      "sha256": "10b69b9aded9ed14e03277b90f8e942c5aa377b3147b07f47ac59341c448eeae"
+    },
+    {
+      "bytes": 2061,
+      "mtime_ns": 1793707788389804465,
+      "path": "data/processed/title-scope/title-scope-20261103-03/report.json",
+      "sha256": "53819ca934a304943023de4e2880bd2be8f2e322f5a6a73bcf214b68298b4a22"
+    }
+  ],
+  "role_manifest": {
+    "bytes": 12756,
+    "mtime_ns": 1793703813588726253,
+    "path": "data/processed/evidence-roles/evidence-roles-20261103-02/manifest.json",
+    "sha256": "dd6e5182652e65e6cb8f5362c89c287762c9d76a9050dc18214b1b818d932bf7"
+  },
+  "schema_version": "source-title-risk-review-v2",
+  "selection_sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7"
+}

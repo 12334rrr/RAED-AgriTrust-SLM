@@ -1008,6 +1008,10 @@ async function renderCorpus(host, preview = false) {
       const roles = await api('/api/evidence-roles');
       if (valid() && roles.status === 'ready') note.textContent = `工程总量包含 ${num(roles.by_role?.ordinary_qa?.chunks || 0)} 条普通问答；研究摘要、全文和百科正文候选共 ${num(roles.r1_source_role_candidate_upper_bound)} 条，距离百万至少缺 ${num(roles.r1_minimum_gap_before_other_quality_losses)} 条，尚未扣其他质量损失。来源类型不代表事实、适用性或正式验收。`;
     } catch (error) {if (valid()) note.append(make('span', '', ' 来源角色审查当前不可读取；工程总量不代表合格知识数量。'));}
+    try {
+      const titles = await api('/api/title-review');
+      if (valid() && titles.status === 'ready') note.append(make('span', '', ` 其中 ${num(titles.provisionally_blocked_chunks)} 条片段的源标题呈现临床/工业范围风险，暂从默认知识查询隔离；保留农业与安全接口，误删/漏检尚未测量。`));
+    } catch (error) {if (valid()) note.append(make('span', '', ' 标题范围尚未核对，不代表主题相关性已通过。'));}
   } catch (error) {if (valid()) stats.replaceChildren(make('p', 'page-error', error.message));}
 }
 

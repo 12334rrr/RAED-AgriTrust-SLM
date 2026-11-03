@@ -1,0 +1,63 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "by_status": {
+    "agricultural_title_signals_only": {
+      "chunks": 256943,
+      "parents": 120637,
+      "token_length": 49475495
+    },
+    "clinical_food_title_review": {
+      "chunks": 637,
+      "parents": 100,
+      "token_length": 131026
+    },
+    "clinical_title_review": {
+      "chunks": 575,
+      "parents": 75,
+      "token_length": 116947
+    },
+    "food_background_signals_only": {
+      "chunks": 146242,
+      "parents": 35632,
+      "token_length": 29340841
+    },
+    "industrial_title_review": {
+      "chunks": 227,
+      "parents": 43,
+      "token_length": 46364
+    },
+    "mixed_agricultural_interface_review": {
+      "chunks": 196,
+      "parents": 36,
+      "token_length": 39814
+    },
+    "unresolved_title_scope": {
+      "chunks": 399587,
+      "parents": 143690,
+      "token_length": 78581904
+    }
+  },
+  "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+  "counts": {
+    "chunks": 804407,
+    "parents": 300213
+  },
+  "expert_precision": null,
+  "expert_recall": null,
+  "formal_R1": 0,
+  "limitation": "Every original-role parent title checked, not every child semantic topic. Literal title signals; reversibly blocked whole parents can contain useful background. No source license or expert/factual acceptance added.",
+  "minimum_source_gap_under_provisional_scope": 197032,
+  "policy_sha256": "6a6506de5caafd062d590e6755af5dca246300ff250b742f04d3ca0ac7f54e51",
+  "provisionally_blocked_chunks": 1439,
+  "remaining_title_scope_candidates": 802968,
+  "role_manifest": {
+    "bytes": 12756,
+    "mtime_ns": 1793703813588726253,
+    "path": "data/processed/evidence-roles/evidence-roles-20261103-02/manifest.json",
+    "sha256": "dd6e5182652e65e6cb8f5362c89c287762c9d76a9050dc18214b1b818d932bf7"
+  },
+  "run_id": "title-scope-20261103-03",
+  "schema_version": "source-title-risk-review-v2",
+  "selection_sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7",
+  "status": "complete"
+}

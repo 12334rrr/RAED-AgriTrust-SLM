@@ -91,6 +91,10 @@ def handler_for(snapshot: Snapshot):
                     from .evidence_roles import current
                     try:result=current(snapshot.root,arg('q'),arg('scope','original_evidence'))
                     except (ValueError,OSError,KeyError):raise DashboardError('来源角色审查未就绪或版本校验未通过。')
+                elif parsed.path == '/api/title-review':
+                    from .title_scope import current
+                    try:result=current(snapshot.root,arg('q'),arg('scope','agri_candidate'))
+                    except (ValueError,OSError,KeyError):raise DashboardError('标题复核未就绪或版本校验未通过。')
                 elif parsed.path == '/api/global-records':
                     from .global_index import records_page
                     try:result=records_page(snapshot.root,int(arg('after','0')),int(arg('limit','10')),arg('run'))

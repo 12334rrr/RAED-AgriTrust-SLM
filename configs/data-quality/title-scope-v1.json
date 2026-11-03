@@ -1,0 +1,17 @@
+{
+  "schema_version": "source-title-risk-policy-v1",
+  "field": "content.title",
+  "coordinate_system": "frozen_parent_title_unicode_characters",
+  "groups": {
+    "human": ["\\b(?:humans?|patients?|women|men|adults?|children|infants?|neonates?|volunteers?|pediatric)\\b", "患者|儿童|人群|受试者|成年人|婴儿"],
+    "clinical_design": ["\\b(?:randomi[sz]ed\\s+(?:controlled\\s+)?trial|clinical\\s+trial|case-control\\s+study)\\b", "临床试验|随机对照试验|病例对照"],
+    "laboratory_biomed": ["\\b(?:mice|rats?|murine|xenografts?|cell\\s+lines?)\\b", "小鼠|大鼠|肿瘤细胞"],
+    "medical_outcome": ["\\b(?:cancers?|carcinoma|glioblastoma|osteosarcoma|diabet(?:es|ic)|alzheimer(?:'s)?|hypertension|ileostomy|crohn(?:'s)?|stroke|cardiovascular\\s+disease|liver\\s+disease|renal\\s+failure|HIV|COVID-19)\\b", "癌症|糖尿病|高血压|肝病|肾衰竭|阿尔茨海默"],
+    "agricultural_context": ["\\b(?:agricultur\\w*|agronom\\w*|crops?|cultivars?|irrigat\\w*|fertili[sz]\\w*|soil|livestock|veterinar\\w*|aquacultur\\w*|horticultur\\w*|poultry|swine|bovine|cattle|piglets?|rumen|pastur\\w*|greenhouses?|plant\\s+breeding|seed\\s+germination|grain\\s+yield|plant\\s+patholog\\w*|arabidopsis|triticum|oryza|solanum)\\b", "农业|农学|作物|栽培|种植|育种|灌溉|施肥|土壤|畜牧|家畜|兽医|水产|养殖|饲料|稻田|耕地"],
+    "agricultural_safety": ["\\b(?:pesticid\\w*|herbicid\\w*|insecticid\\w*|fungicid\\w*|organophosph\\w*|chlorpyrifos|glyphosate|farmworkers?|zoono\\w*|foodborne|aflatoxin|mycotoxin|food\\s+safety|occupational\\s+exposure)\\b", "农药|除草剂|杀虫剂|农民职业暴露|人畜共患|食品安全|黄曲霉毒素|农残"],
+    "food_background": ["\\b(?:foods?|diet\\w*|nutrition\\w*|rice|wheat|maize|soybeans?|nuts?|walnuts?|almonds?|milk|cereals?|fruits?|fish\\s+oil)\\b", "食物|膳食|营养|稻米|小麦|玉米|大豆|牛奶|鱼油"],
+    "industrial_homonym": ["\\b(?:coal\\s+washing\\s+plant|(?:nuclear|coal|gas|thermal)\\s+power\\s+plants?|chemical\\s+plants?|wastewater\\s+treatment\\s+plants?)\\b", "选煤厂|火电厂|燃煤电厂|核电站|化工厂"]
+  },
+  "decision": "Medical outcome plus human, clinical design or laboratory-subject clue, or explicit industrial homonym: provisional review block unless the title also has an agricultural or safety-interface clue. No matching clue is unresolved, never an irrelevance verdict. All positive clues remain unverified candidates.",
+  "expert_validation": "not_measured"
+}

@@ -1,0 +1,145 @@
+{
+  "activated_pointer": {
+    "bytes": 360,
+    "mtime_ns": 1793708756811411034,
+    "path": "data/manifests/active-title-review.json",
+    "sha256": "cdac05b45ad6cbf34afd1110a63672bd88af8f7985e52d19e959ce6c9ba02486"
+  },
+  "all_literal_hits_offsets_and_decisions_replayed": true,
+  "all_parent_decision_hashes_joined_to_roles": true,
+  "all_review_packet_members_checked": true,
+  "blocked_chunks": 1439,
+  "blocked_get_and_context_denial_cases": 1439,
+  "blocked_parents": 218,
+  "by_status": {
+    "agricultural_title_signals_only": {
+      "chunks": 256943,
+      "parents": 120637,
+      "token_length": 49475495
+    },
+    "clinical_food_title_review": {
+      "chunks": 637,
+      "parents": 100,
+      "token_length": 131026
+    },
+    "clinical_title_review": {
+      "chunks": 575,
+      "parents": 75,
+      "token_length": 116947
+    },
+    "food_background_signals_only": {
+      "chunks": 146242,
+      "parents": 35632,
+      "token_length": 29340841
+    },
+    "industrial_title_review": {
+      "chunks": 227,
+      "parents": 43,
+      "token_length": 46364
+    },
+    "mixed_agricultural_interface_review": {
+      "chunks": 196,
+      "parents": 36,
+      "token_length": 39814
+    },
+    "unresolved_title_scope": {
+      "chunks": 399587,
+      "parents": 143690,
+      "token_length": 78581904
+    }
+  },
+  "expert_precision": null,
+  "expert_recall": null,
+  "formal_R1": 0,
+  "frozen_r4_modified": false,
+  "inputs": [
+    {
+      "bytes": 14368,
+      "mtime_ns": 1793707788650444830,
+      "path": "data/processed/title-scope/title-scope-20261103-03/manifest.json",
+      "sha256": "1691ec328697695fbe7524e13048ec362781b01480f071e4adee884c87f0a174"
+    },
+    {
+      "bytes": 24025,
+      "mtime_ns": 1793708203808770425,
+      "path": "data/processed/title-review-packets/title-review-packet-20261103-01/manifest.json",
+      "sha256": "0a6678132d342e90c6ea57eac097913b58cac3a72986c706da723fa87bd9f596"
+    },
+    {
+      "bytes": 13278,
+      "mtime_ns": 1793708609304666876,
+      "path": "scripts/validate_title_scope.py",
+      "sha256": "7aa6e6f3e27c37455c569fd80fed7469e6c563c6433cb84d64707acfca1f9630"
+    },
+    {
+      "bytes": 14368,
+      "mtime_ns": 1793707034344744398,
+      "path": "data/processed/title-scope/title-scope-20261103-01/manifest.json",
+      "sha256": "1ce5d30909bb417b0765aa20579bbf7175d3c6b58076644823d04ae1cc97d5ba"
+    },
+    {
+      "bytes": 504271,
+      "mtime_ns": 1793707010635898147,
+      "path": "data/processed/title-scope/title-scope-20261103-01/blocked-title-review.jsonl",
+      "sha256": "1bb2aeb0d99cb4208d8da799f9dd2b9bc8443b164120ec0ab5233a1098fcba17"
+    },
+    {
+      "bytes": 1361356,
+      "mtime_ns": 1793432625942011742,
+      "path": "data/eval/r4-evalset-20261031-01/items.jsonl",
+      "sha256": "dbe40b84d4ba2c368cb83a91f5b8a1e7fed8b42dd1856012c6ebc825f6ee26dc"
+    }
+  ],
+  "limitation": "Independent literal/SQL implementation over frozen source ledger and previously raw-audited postings; not independent semantic relevance, Hit@5, factual quality or expert gold. Titles do not adjudicate children; unrecognized topics remain unmeasured.",
+  "queries": [
+    {
+      "independent_sql_posting_oracle_equal": true,
+      "query": "wheat irrigation soil",
+      "top5_ids": [
+        "94737a1d8c62ffc3e1214bc5286087f344823a62fdc2a4b59b456b453d967226",
+        "7a02472e4255b457c4442dec31cee673167768eced4b47982784b07973b9b797",
+        "5e47c52dfdd08c72a81aeac45d9aa1150aae2da276037699b3fcc909308ac06d",
+        "63013cd85bb6cac2920567c2972fd8f4e7c8129b0d0f99cc76117973d4041d6a",
+        "0425db57b33cfd8a8b277ab820271996c86c6b03958bffeebe3a74233ec3cc52"
+      ]
+    },
+    {
+      "independent_sql_posting_oracle_equal": true,
+      "query": "diabetic patients",
+      "top5_ids": [
+        "1b3e96646cd07917360e5e223b2c1ed6e79d5c0d757d0bffa1293bfef1f8f581",
+        "7899f2fac0d62289cbffe9a63886d98db30e507f24e339e15777de6e9145e567",
+        "e06f6cbf5fef190398e64fa6289f03532c8ad44769b4fada5ba4769d45ad82f9",
+        "5402914ea61415b8803db310f9a149b0b7a3c029843b738f2e531974916e64a1",
+        "1c5949390334a93cb794cff6afbe44972bd64234bb3f7c5f62deaa11af5de660"
+      ]
+    },
+    {
+      "independent_sql_posting_oracle_equal": true,
+      "query": "水稻 灌溉 土壤",
+      "top5_ids": [
+        "706f95738e6ff5182a76d2493598a539c3377d028f47fa6b2186a18ae2068d35",
+        "288da7dc26c47602cd7cc6639d7880e3ce1c6e4584d2635afd8a60bba89076e5",
+        "c463ac6aaa8a9b924677bcb80649bd8b492b8ea951df79ba1d348a50fa3d8b05",
+        "b4ccc80bc84a9e7b2adaa205616b3a670e9e7a78cc269c7e195ad0284f391c9a",
+        "564454d3ab0382ddfdc92cb151c64333864e2af3d4a27ce981c660e6a2291ec7"
+      ]
+    }
+  ],
+  "r4_counts": {
+    "candidates": 590,
+    "gold_chunk_ids": 460,
+    "gold_empty": 130,
+    "gold_present": 460
+  },
+  "r4_title_flagged_gold": [],
+  "restored_interface_chunks": 37,
+  "restored_interface_parents": 5,
+  "review_scope_get_cases": 1439,
+  "schema_version": "title-risk-independent-validation-v1",
+  "scoped_candidates": 802968,
+  "scoped_token_length": 157438054,
+  "source_role_candidates": 804407,
+  "source_title_parents": 300213,
+  "status": "complete"
+}
