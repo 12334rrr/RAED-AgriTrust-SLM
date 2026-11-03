@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "candidate_chunks": 16920,
+    "condition_mention": 5847,
+    "crop_mention": 5899,
+    "index_scope_pass": 16919
+  },
+  "formal_inputs": 0,
+  "input_review": {
+    "bytes": 22247763,
+    "mtime_ns": 1793680746575082719,
+    "path": "data/processed/distillation-input-review/distillation-input-review-20261103-01/input-review.jsonl",
+    "sha256": "cac13952b55e4a267273f99a253a94a37221d2d8d2df4a5b5d4044559c534301"
+  },
+  "language_declarations": {
+    "en": 16920
+  },
+  "limitation": "Frozen parent/child/raw hashes and existing INDEX abstract scope checked. Closed lexicon mentions do not establish applicability or quality. New train/external-teacher scope not approved by this audit.",
+  "parent_database": {
+    "bytes": 6936240128,
+    "mtime_ns": 1792462006311672349,
+    "path": "data/quarantine/full-unification/rebuild-20261020-01-full/state.sqlite",
+    "sha256": "31bb23e253248ab6a64b5ec175c5c32a5af508cace51b6ccdf2a2e774644be11"
+  },
+  "raw_packages_verified": 41,
+  "reasons": {
+    "chunk_has_insufficient_abstract_context": 1,
+    "language_review_pending": 8,
+    "semantic_support_review_pending": 16920,
+    "training_abstract_scope_review_pending": 16920
+  },
+  "selection": {
+    "bytes": 845541376,
+    "mtime_ns": 1793429591285154443,
+    "path": "data/processed/acquisition-release/global-selected-41-scope-20261031-index/selection.sqlite",
+    "sha256": "2866974455aa29016d73bfdcd80dc1148279cbbaf86efe5d80f0c52bb0bbd954"
+  },
+  "unique_parent_records": 12406
+}
