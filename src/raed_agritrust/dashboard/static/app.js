@@ -904,6 +904,28 @@ function openCorpusRecord(row) {
     } catch (error) {if (token === contextToken) contextBody.replaceChildren(make('p', 'page-error', error.message));}
   }
   context.append(button('查看本篇已入库上下文', () => readContext()), button('查看完整归档父记录（审查用）', () => readParent()), contextBody); body.append(context);
+  const quality = make('section', 'record-section'), qualityBody = make('div');
+  quality.append(make('h3', '', '语言与上下文字段审查'), make('p', 'chart-note', '专项诊断只覆盖已复核的问题片段。自动提及不等同农业适用结论。'));
+  quality.append(button('查看本条诊断与证据位置', async () => {
+    qualityBody.textContent = '正在核对诊断与原文版本…';
+    try {
+      const data = await api('/api/global-quality', {id: row.chunk_id, run: contextRun});
+      if (!body.contains(qualityBody)) return;
+      qualityBody.replaceChildren(make('p', 'chart-note', data.message));
+      if (data.status !== 'ready') return;
+      const language = data.language;
+      const languageNames = {en: '英语', zh: '中文'}, scriptNames = {latin: '拉丁文字', cyrillic: '西里尔文字', arabic: '阿拉伯文字', cjk: '中日韩表意文字', none: '无可检测文字'};
+      const reviewNames = {field_languages_recorded: '字段语言已记录', partial_field_scope_pending: '部分字段仍待审', wiki_parser_marker_reconciled: '解析标记已排除', wiki_content_language_review_pending: '正文语言待审', non_agris_field_mapping_pending: '来源字段待核对'};
+      qualityBody.append(make('p', '', `原声明：${languageNames[language.original_declared_language] || language.original_declared_language || '未知'} · 原脚本：${scriptNames[language.original_coarse_script] || '未知'} · 复核状态：${reviewNames[language.status] || '待审'}`));
+      for (const scope of data.scoped_fields.scopes || []) {
+        const labels = {crop: '作物提及', region: '地区提及', growth_stage: '生育期提及', applicable_conditions: '条件提及'};
+        const values = Object.entries(labels).map(([key, label]) => ({字段: label, 值: (scope.fields[key]?.evidence || []).map(item => item.raw_surface).join('、') || '该范围无可核对词表命中'}));
+        qualityBody.append(make('p', 'mono', `原文范围 ${scope.scope_chunk_span.join('–')} · 来源语言 ${languageNames[scope.source_language] || scope.source_language}`), simpleTable(values));
+      }
+      if (!data.scoped_fields.scopes?.length) qualityBody.append(make('p', 'chart-note', '暂无可直接处理的语言范围，保留待审。'));
+      const evidence = make('details'); evidence.append(make('summary', '', '逐字证据、坐标及待审原因'), make('pre', '', JSON.stringify({language, scoped_fields: data.scoped_fields}, null, 2))); qualityBody.append(evidence);
+    } catch (error) {qualityBody.replaceChildren(make('p', 'page-error', error.message));}
+  }), qualityBody); body.append(quality);
   const source = make('section', 'record-section'); source.append(make('h3', '', '来源、许可与原文位置'));
   source.append(simpleTable([
     {字段: '来源', 值: row.source_id}, {字段: '许可', 值: row.license || row.license_family || '见用途台账'},

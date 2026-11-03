@@ -94,6 +94,9 @@ def handler_for(snapshot: Snapshot):
                 elif parsed.path == '/api/wiki':
                     from .wiki import overview
                     result=overview(snapshot.root)
+                elif parsed.path == '/api/global-quality':
+                    from .quality_review import detail
+                    result=detail(snapshot.root,arg('id'),arg('run'))
                 elif parsed.path == '/api/global-context':
                     from .context import page
                     result=page(snapshot.root,arg('id'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'),arg('json','0')=='1')
