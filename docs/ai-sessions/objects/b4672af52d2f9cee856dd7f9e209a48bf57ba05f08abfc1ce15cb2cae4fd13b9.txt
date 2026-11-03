@@ -1,0 +1,118 @@
+{
+  "current_engineering_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "formal_acceptance_granted": false,
+  "local_artifacts": [
+    {
+      "bytes": 12756,
+      "mtime_ns": 1793703813588726253,
+      "path": "data/processed/evidence-roles/evidence-roles-20261103-02/manifest.json",
+      "sha256": "dd6e5182652e65e6cb8f5362c89c287762c9d76a9050dc18214b1b818d932bf7"
+    },
+    {
+      "bytes": 1350,
+      "mtime_ns": 1793703813513020568,
+      "path": "data/processed/evidence-roles/evidence-roles-20261103-02/report.json",
+      "sha256": "e141932c2636f668abd2e7208361e1f164bfa281fada31196a24df6f7725775d"
+    },
+    {
+      "bytes": 10688,
+      "mtime_ns": 1793704255329117901,
+      "path": "data/processed/short-context-review/short-context-20261103-03/manifest.json",
+      "sha256": "b0ad93301600ffde7f09e9c9d9813e3bc27bb52e9341b4eea2f2c5a29e19ba28"
+    },
+    {
+      "bytes": 1210,
+      "mtime_ns": 1793704255304476376,
+      "path": "data/processed/short-context-review/short-context-20261103-03/report.json",
+      "sha256": "ebb65ad8864f9093ab538efd5cf5705f99c25f66102d73c36d75a3c6e7979d0e"
+    },
+    {
+      "bytes": 368,
+      "mtime_ns": 1793704021105901770,
+      "path": "data/manifests/active-evidence-roles.json",
+      "sha256": "a1d11570e500088527b8d8cc72777b784dc2657affa0abcb7ceb36846ede9171"
+    },
+    {
+      "bytes": 487,
+      "mtime_ns": 1793701373954667655,
+      "path": "data/manifests/active-consolidated-index.json",
+      "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+    },
+    {
+      "bytes": 1852,
+      "mtime_ns": 1793704021106423900,
+      "path": "data/interim/short-context-20261103-01/_role-query-proof.json",
+      "sha256": "4b9714f579d6706fb202692834ded58c910ede142da2effb12e7425c531ce1b6"
+    },
+    {
+      "bytes": 368,
+      "mtime_ns": 1793704314705185229,
+      "path": "data/interim/short-context-20261103-01/_http-role-proof.json",
+      "sha256": "535b17c012629e007b582dac90bb7d4c17cfa2c1ed70944d7ebffb802b6ee590"
+    },
+    {
+      "bytes": 142475,
+      "mtime_ns": 1793704263842491505,
+      "path": "data/interim/short-context-20261103-01/_tests-final.log",
+      "sha256": "71050bfaae3c7f11a7fe8de0c7ea6362201e9161dd76f07eb9ac60848ed208ae"
+    },
+    {
+      "bytes": 129,
+      "mtime_ns": 1793704675899943570,
+      "path": "data/interim/short-context-20261103-01/_r4-role-probe.json",
+      "sha256": "14c1bb0a10bc7e83d09847647c00b0ee509860ee169ebf181950b3cc94d8165e"
+    },
+    {
+      "bytes": 39877,
+      "mtime_ns": 1793704269793200979,
+      "path": "data/interim/short-context-20261103-01/_original-query.json",
+      "sha256": "dfd33132ef9a8e7ccf6f078a25e866b56ab7dc1333fee53d518bf599a361a150"
+    },
+    {
+      "bytes": 27059,
+      "mtime_ns": 1793704280590814777,
+      "path": "data/interim/short-context-20261103-01/_qa-query.json",
+      "sha256": "bf47b53edf5ee0981be7137f060fa3045062c0ce6e6784394e8dd2cd503ed492"
+    },
+    {
+      "bytes": 386,
+      "mtime_ns": 1793704288792752465,
+      "path": "data/interim/short-context-20261103-01/_empty-query.json",
+      "sha256": "9dc03fbf8e95de707464bbb30cc027e5d4d4dc3a8423c50626d8586f98513678"
+    },
+    {
+      "bytes": 5029,
+      "mtime_ns": 1793703978668521762,
+      "path": "data/interim/short-context-20261103-01/_verify_role_search.py",
+      "sha256": "b7330bd5db319c7e53b30a8b0237fe683a5e8466c2f22df323fe5a69f262a5ec"
+    },
+    {
+      "bytes": 2809,
+      "mtime_ns": 1793704300479946712,
+      "path": "data/interim/short-context-20261103-01/_http_role_proof.py",
+      "sha256": "93e817431ee8d21f4663a20d58f012ecebbbf1b04b14adf1501b9fe803434dae"
+    },
+    {
+      "bytes": 1361356,
+      "mtime_ns": 1793432625942011742,
+      "path": "data/eval/r4-evalset-20261031-01/items.jsonl",
+      "sha256": "dbe40b84d4ba2c368cb83a91f5b8a1e7fed8b42dd1856012c6ebc825f6ee26dc"
+    },
+    {
+      "bytes": 3016,
+      "mtime_ns": 1793704977037508580,
+      "path": "docs/adr/0019-source-role-candidates.md",
+      "sha256": "e424f899ff97847541dbab86bf9c628d8614de0431fee7fff091fda4d4b3cd6f"
+    }
+  ],
+  "minimum_additional_source_candidates_before_quality": 195593,
+  "report_files": [
+    "progress.md",
+    "report.json"
+  ],
+  "reproduction": "See progress.md. Raw/SQLite/JSONL/runtime/probes remain controlled local data; exact paths/hashes above. New run IDs required.",
+  "run_id": "evidence-roles-20261103-02",
+  "schema_version": "data-remediation-delivery-v2",
+  "source_role_candidate_upper_bound": 804407,
+  "status": "in_progress"
+}

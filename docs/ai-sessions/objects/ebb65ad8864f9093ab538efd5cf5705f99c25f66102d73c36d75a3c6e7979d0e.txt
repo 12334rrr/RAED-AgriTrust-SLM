@@ -1,0 +1,29 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "by_role": {
+    "ordinary_qa": 102770,
+    "original_evidence": 367
+  },
+  "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+  "counts": {
+    "jats_raw_replayed_chunks": 14,
+    "rows": 103137,
+    "suspect_numeric_surface": 2,
+    "whole_available_parent": 102770
+  },
+  "dispositions": {
+    "citation_or_dataset_link_requires_source_content": 3,
+    "heading_requires_body_context": 5,
+    "lead_in_requires_following_context": 1,
+    "ordinary_qa_not_original_knowledge": 102770,
+    "publication_metadata_not_standalone_agronomic_evidence": 4,
+    "short_sentence_shape_not_a_quality_failure": 252,
+    "short_source_span_requires_review": 67,
+    "subject_requires_bound_parent_context": 35
+  },
+  "formal_R1": 0,
+  "jats_raw_files": 14,
+  "schema_version": "short-source-context-review-v2",
+  "scope": "Reuses the frozen all-row under-80 scan only after exact current row-signature subset comparison; rechecks every flagged text. No new scan of unflagged lengths. QA is not merged; sentence shape/context snippets are not expert semantic or numerical validation.",
+  "status": "complete"
+}

@@ -1,0 +1,38 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "by_evidence_class": {
+    "encyclopedia_background": 11429,
+    "research_abstract": 349584,
+    "research_fulltext": 443394,
+    "unverified_qa": 207117
+  },
+  "by_role": {
+    "ordinary_qa": {
+      "chunks": 207117,
+      "parents": 207117,
+      "token_length": 29934962
+    },
+    "original_evidence": {
+      "chunks": 804407,
+      "parents": 300213,
+      "token_length": 157732391
+    }
+  },
+  "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+  "counts": {
+    "chunks": 1011524,
+    "parents": 507330
+  },
+  "formal_R1": 0,
+  "limitation": "Every current selected parent payload verified. Role candidate is an upper bound, not qualified R1 or authority/factual quality. Engineering index unchanged.",
+  "r1_minimum_gap_before_other_quality_losses": 195593,
+  "r1_source_role_candidate_upper_bound": 804407,
+  "run_id": "evidence-roles-20261103-01",
+  "schema_version": "selected-evidence-role-inventory-v1",
+  "selection_sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7",
+  "source_manifest": {
+    "path": "data/manifests/global-selected-41-wiki-sections-20261103-index/consumption.json",
+    "sha256": "57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21"
+  },
+  "status": "complete"
+}

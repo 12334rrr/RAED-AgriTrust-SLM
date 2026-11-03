@@ -1,0 +1,146 @@
+{
+  "R2_confidence_interval": null,
+  "R3_confidence_interval": null,
+  "R3_expert_grounding_rate": null,
+  "R4_candidate_dimensions": 4,
+  "R4_candidate_items": 590,
+  "R4_candidate_pesticide_items": 130,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "http": {
+    "browser_visual_test": false,
+    "empty_scope_returns_empty": true,
+    "engineering_count_unchanged": 1011524,
+    "formal_R1": 0,
+    "negative_statuses": {
+      "external_host": 403,
+      "invalid_scope": 400
+    },
+    "original_scope_candidates": 804407,
+    "qa_scope_candidates": 207117,
+    "real_searches_have_only_requested_source_roles": true,
+    "summary_ready": true
+  },
+  "independent_R2_hit_at_5": null,
+  "r4_gold_roles": {
+    "affected_item_ids": [],
+    "gold_role_occurrences": {
+      "original_evidence": 460
+    },
+    "items_with_ordinary_qa_gold": 0
+  },
+  "retrieval_code_validation": {
+    "active_pointer": {
+      "bytes": 368,
+      "mtime_ns": 1793704021105901770,
+      "path": "data/manifests/active-evidence-roles.json",
+      "sha256": "a1d11570e500088527b8d8cc72777b784dc2657affa0abcb7ceb36846ede9171"
+    },
+    "all_scoped_postings_sql_membership_applied_before_statistics": true,
+    "empty_scope_query_succeeded": true,
+    "formal_R1": 0,
+    "limitation": "Oracle uses physical tf/length already verified against all raw texts by the current full selection audit, then an independent SQL role join. Not independent relevance or expert Hit@5.",
+    "ordinary_qa_candidates": 207117,
+    "ordinary_qa_get_and_context_denial_cases": 20,
+    "original_evidence_role_candidates": 804407,
+    "original_token_length": 157732391,
+    "qa_scope_query_succeeded": true,
+    "queries": [
+      {
+        "independent_sql_posting_oracle_equal": true,
+        "query": "wheat irrigation soil",
+        "top5_ids": [
+          "94737a1d8c62ffc3e1214bc5286087f344823a62fdc2a4b59b456b453d967226",
+          "7a02472e4255b457c4442dec31cee673167768eced4b47982784b07973b9b797",
+          "5e47c52dfdd08c72a81aeac45d9aa1150aae2da276037699b3fcc909308ac06d",
+          "63013cd85bb6cac2920567c2972fd8f4e7c8129b0d0f99cc76117973d4041d6a",
+          "0425db57b33cfd8a8b277ab820271996c86c6b03958bffeebe3a74233ec3cc52"
+        ]
+      },
+      {
+        "independent_sql_posting_oracle_equal": true,
+        "query": "水稻 灌溉 土壤",
+        "top5_ids": [
+          "706f95738e6ff5182a76d2493598a539c3377d028f47fa6b2186a18ae2068d35",
+          "288da7dc26c47602cd7cc6639d7880e3ce1c6e4584d2635afd8a60bba89076e5",
+          "c463ac6aaa8a9b924677bcb80649bd8b492b8ea951df79ba1d348a50fa3d8b05",
+          "b4ccc80bc84a9e7b2adaa205616b3a670e9e7a78cc269c7e195ad0284f391c9a",
+          "564454d3ab0382ddfdc92cb151c64333864e2af3d4a27ce981c660e6a2291ec7"
+        ]
+      }
+    ],
+    "role_databases_01_02_byte_identical": true
+  },
+  "roles": {
+    "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "by_evidence_class": {
+      "encyclopedia_background": 11429,
+      "research_abstract": 349584,
+      "research_fulltext": 443394,
+      "unverified_qa": 207117
+    },
+    "by_role": {
+      "ordinary_qa": {
+        "chunks": 207117,
+        "parents": 207117,
+        "token_length": 29934962
+      },
+      "original_evidence": {
+        "chunks": 804407,
+        "parents": 300213,
+        "token_length": 157732391
+      }
+    },
+    "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+    "counts": {
+      "chunks": 1011524,
+      "parents": 507330
+    },
+    "formal_R1": 0,
+    "limitation": "Every current selected parent payload verified. Role candidate is an upper bound, not qualified R1 or authority/factual quality. Engineering index unchanged.",
+    "r1_minimum_gap_before_other_quality_losses": 195593,
+    "r1_source_role_candidate_upper_bound": 804407,
+    "run_id": "evidence-roles-20261103-02",
+    "schema_version": "selected-evidence-role-inventory-v1",
+    "selection_sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7",
+    "source_manifest": {
+      "path": "data/manifests/global-selected-41-wiki-sections-20261103-index/consumption.json",
+      "sha256": "57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21"
+    },
+    "status": "complete"
+  },
+  "schema_version": "source-role-and-short-delivery-v1",
+  "scope": "Engineering source-role upper bound and short-span review, not topic or data acceptance.",
+  "short_review": {
+    "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "by_role": {
+      "ordinary_qa": 102770,
+      "original_evidence": 367
+    },
+    "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+    "counts": {
+      "jats_raw_replayed_chunks": 14,
+      "rows": 103137,
+      "suspect_numeric_surface": 2,
+      "whole_available_parent": 102770
+    },
+    "dispositions": {
+      "citation_or_dataset_link_requires_source_content": 3,
+      "heading_requires_body_context": 5,
+      "lead_in_requires_following_context": 1,
+      "ordinary_qa_not_original_knowledge": 102770,
+      "publication_metadata_not_standalone_agronomic_evidence": 4,
+      "short_sentence_shape_not_a_quality_failure": 252,
+      "short_source_span_requires_review": 67,
+      "subject_requires_bound_parent_context": 35
+    },
+    "formal_R1": 0,
+    "jats_raw_files": 14,
+    "schema_version": "short-source-context-review-v2",
+    "scope": "Reuses the frozen all-row under-80 scan only after exact current row-signature subset comparison; rechecks every flagged text. No new scan of unflagged lengths. QA is not merged; sentence shape/context snippets are not expert semantic or numerical validation.",
+    "status": "complete"
+  },
+  "status": "in_progress",
+  "tests_passed": 807
+}
