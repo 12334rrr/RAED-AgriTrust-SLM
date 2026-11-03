@@ -1,0 +1,68 @@
+{
+  "candidate_families": 12245,
+  "counts": {
+    "excluded_not_train": 22632,
+    "excluded_qa_or_benchmark": 186267,
+    "legacy_selected_checked": 225819,
+    "needs_content_and_safety_review": 16920,
+    "rights_candidate_rows": 225819
+  },
+  "formal_distillation_inputs": 0,
+  "inputs": [
+    {
+      "bytes": 845541376,
+      "mtime_ns": 1793429591285154443,
+      "path": "data/processed/acquisition-release/global-selected-41-scope-20261031-index/selection.sqlite",
+      "sha256": "2866974455aa29016d73bfdcd80dc1148279cbbaf86efe5d80f0c52bb0bbd954"
+    },
+    {
+      "bytes": 3338691628,
+      "mtime_ns": 1793157114597972734,
+      "path": "data/processed/acquisition-release/global-consolidated-full-boundary-20261028-01-index/knowledge_corpus.jsonl",
+      "sha256": "8e3a2c1095936ec98f2cb4162f4dd46823abe232fc055e2e5498ccf44994e533"
+    }
+  ],
+  "limitations": [
+    "Scope: selected legacy cohort only. Source grant alone is not content/quality/effective-label approval.",
+    "QA/dataset string classification is a conservative exclusion signal, not a full origin taxonomy.",
+    "No text sent externally; no teacher requests; pending candidates not accepted."
+  ],
+  "source_dataset_splits": [
+    {
+      "dataset": "AGRIS-ODS",
+      "rows": 924,
+      "source_id": "disc-415063f52fe9b496",
+      "split": "dev"
+    },
+    {
+      "dataset": "AGRIS-ODS",
+      "rows": 858,
+      "source_id": "disc-415063f52fe9b496",
+      "split": "test"
+    },
+    {
+      "dataset": "AGRIS-ODS",
+      "rows": 16920,
+      "source_id": "disc-415063f52fe9b496",
+      "split": "train"
+    },
+    {
+      "dataset": "Mxode",
+      "rows": 10360,
+      "source_id": "disc-mxode-chinese-qa-afaf",
+      "split": "dev"
+    },
+    {
+      "dataset": "Mxode",
+      "rows": 10490,
+      "source_id": "disc-mxode-chinese-qa-afaf",
+      "split": "test"
+    },
+    {
+      "dataset": "Mxode",
+      "rows": 186267,
+      "source_id": "disc-mxode-chinese-qa-afaf",
+      "split": "train"
+    }
+  ]
+}

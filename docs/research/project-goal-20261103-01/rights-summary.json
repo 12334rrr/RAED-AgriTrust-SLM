@@ -1,0 +1,25 @@
+{
+  "full_report": {
+    "bytes": 26317,
+    "mtime_ns": 1793680328876637846,
+    "path": "data/processed/rights-review/rights-review-20261103-02/rights_report.json",
+    "sha256": "b596b14a03c72eec9b2608b877a0fa00c6e77f9d98f247c03384f72fd59c1e33"
+  },
+  "limitation": "Existing ledger replay, not a new grant. No chunk/source mapping or downstream qualification inferred. Unresolved leaves remain closed. Provider service authorization is separate.",
+  "resolved_cohorts": 41,
+  "summary": {
+    "distill=eligible": 26,
+    "distill=quarantine": 23754,
+    "download=eligible": 23695,
+    "download=quarantine": 85,
+    "external_teacher=eligible": 19,
+    "external_teacher=quarantine": 23761,
+    "index=eligible": 23669,
+    "index=quarantine": 111,
+    "redistribute=eligible": 30,
+    "redistribute=quarantine": 23750,
+    "train=eligible": 26,
+    "train=quarantine": 23754
+  },
+  "unique_ledger_count": 41
+}

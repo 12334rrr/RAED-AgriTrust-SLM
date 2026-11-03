@@ -10,6 +10,38 @@ from raed_agritrust.data_completion import binding, dump
 from raed_agritrust.data_pipeline.contract import file_hash
 
 
+def resolve_ledger(root, reference):
+    """Follow hash-bound modern and legacy consumption links, without guessing."""
+    current=dict(path=reference['consumption_path'],sha256=reference['consumption_sha256'])
+    trace=[];seen=set()
+    for _ in range(20):
+        cp=(root/current['path']).resolve()
+        if not cp.is_relative_to(root) or str(cp) in seen:
+            raise ValueError('unsafe or cyclic consumption reference')
+        seen.add(str(cp))
+        if file_hash(cp)!=current['sha256']:raise ValueError('consumption reference drift')
+        trace.append(binding(root,cp));payload=json.loads(cp.read_text())
+        explicit=payload.get('inputs',{}).get('v2_ledger')
+        if explicit:
+            lp=(root/explicit['path']).resolve()
+            if not lp.is_relative_to(root) or file_hash(lp)!=explicit['sha256']:
+                raise ValueError('explicit legacy ledger drift')
+            return lp,trace
+        lp=cp.parent/'sources.auto-verified.json'
+        if lp.is_file():
+            expected=payload.get('ledger_sha256')
+            if expected and file_hash(lp)!=expected:raise ValueError('ledger drift')
+            return lp,trace
+        nxt=payload.get('input')
+        if isinstance(nxt,dict) and 'consumption_path' in nxt:
+            current=dict(path=nxt['consumption_path'],sha256=nxt['consumption_sha256'])
+        else:
+            nxt=payload.get('inputs',{}).get('consumption')
+            if not nxt:return None,trace
+            current=nxt
+    raise ValueError('consumption chain depth exceeded')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',default='.');p.add_argument('--run-id',required=True)
     args=p.parse_args();root=Path(args.root).resolve()
@@ -37,14 +69,8 @@ def main():
                     obligations=record.get('obligations'),purposes=result)
     with (out/'source-purpose-decisions.jsonl').open('w') as f:
         for leaf in manifest['inputs']:
-            current=leaf;paths=[];found=None
-            for _ in range(10):
-                cp=root/current['consumption_path'];payload=json.loads(cp.read_text());paths.append(binding(root,cp))
-                lp=cp.parent/'sources.auto-verified.json'
-                if lp.is_file():found=lp;break
-                nxt=payload.get('input')
-                if not isinstance(nxt,dict) or 'consumption_path' not in nxt:break
-                current=nxt
+            found,paths=resolve_ledger(root,leaf)
+            bindings.extend(paths)
             if found:
                 ref=binding(root,found);bindings.append(ref)
                 if str(found) not in seen:
