@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-03-wiki-sections-remediation",
+  "created_at_utc": "2026-11-03T10:35:44.042099+00:00",
+  "git_head_before_archive": "38dda66d10d6a983236bd92cc21f2f2ac70d414c",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "README.md",
+      "archive_path": "docs/ai-sessions/objects/a99bba9e020e7737b688e6d08908fd5161fbef20d9e0f90a55c2d3ea9c7395af.txt",
+      "sha256": "a99bba9e020e7737b688e6d08908fd5161fbef20d9e0f90a55c2d3ea9c7395af",
+      "bytes": 18579
+    },
+    {
+      "original_path": "configs/acquisition/global-expansion-20261024/frozen-selection-41-wiki-sections-20261103.json",
+      "archive_path": "docs/ai-sessions/objects/21d813d5bafca6d690f95094429ccb8812e046b900ccfb4ea22128d1cbcf5e30.txt",
+      "sha256": "21d813d5bafca6d690f95094429ccb8812e046b900ccfb4ea22128d1cbcf5e30",
+      "bytes": 30070
+    },
+    {
+      "original_path": "data/manifests/active-consolidated-index.json",
+      "archive_path": "docs/ai-sessions/objects/ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048.txt",
+      "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048",
+      "bytes": 487
+    },
+    {
+      "original_path": "data/manifests/active-corpus-context.json",
+      "archive_path": "docs/ai-sessions/objects/123d8d4774be6bbc8249d6b3e27d33cf7f4ea9c4bf16a1bd7f0b68889fa37191.txt",
+      "sha256": "123d8d4774be6bbc8249d6b3e27d33cf7f4ea9c4bf16a1bd7f0b68889fa37191",
+      "bytes": 361
+    },
+    {
+      "original_path": "data/manifests/active-data-quality-review.json",
+      "archive_path": "docs/ai-sessions/objects/135b8bb522d70acfabe9e75a49714c94c2e8ac06e80df3f0654e0daedaae73fa.txt",
+      "sha256": "135b8bb522d70acfabe9e75a49714c94c2e8ac06e80df3f0654e0daedaae73fa",
+      "bytes": 773
+    },
+    {
+      "original_path": "data/manifests/global-selected-41-wiki-sections-20261103-index/consumption.json",
+      "archive_path": "docs/ai-sessions/objects/57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21.txt",
+      "sha256": "57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21",
+      "bytes": 233012
+    },
+    {
+      "original_path": "data/manifests/selected-41-wiki-sections-context-20261103-01/contexts.json",
+      "archive_path": "docs/ai-sessions/objects/7a46194f6d1eef042ceac1e42207074e345b3185b330b80aec45ded974cd5570.txt",
+      "sha256": "7a46194f6d1eef042ceac1e42207074e345b3185b330b80aec45ded974cd5570",
+      "bytes": 668
+    },
+    {
+      "original_path": "docs/adr/0018-wiki-nonprose-selection.md",
+      "archive_path": "docs/ai-sessions/objects/45e8fe79ec2768e8a1e699ec42ca4055f6abe7043a953690f936899b5ae18f53.txt",
+      "sha256": "45e8fe79ec2768e8a1e699ec42ca4055f6abe7043a953690f936899b5ae18f53",
+      "bytes": 3276
+    },
+    {
+      "original_path": "docs/ai-sessions/2026-11-03-wiki-sections-remediation.md",
+      "archive_path": "docs/ai-sessions/objects/01d615ccdf6a7614d969044de552b9afbc0fa66f1606dfdfe5bfb3f21581a935.txt",
+      "sha256": "01d615ccdf6a7614d969044de552b9afbc0fa66f1606dfdfe5bfb3f21581a935",
+      "bytes": 4911
+    },
+    {
+      "original_path": "docs/research/wiki-sections-20261103-05/independent-selection.json",
+      "archive_path": "docs/ai-sessions/objects/856f23cb18a4c21b6c5c0f20c89140fcd3edf5862a726c3d8e9f523f92764d57.txt",
+      "sha256": "856f23cb18a4c21b6c5c0f20c89140fcd3edf5862a726c3d8e9f523f92764d57",
+      "bytes": 6693
+    },
+    {
+      "original_path": "docs/research/wiki-sections-20261103-05/progress.md",
+      "archive_path": "docs/ai-sessions/objects/5424b674d311283b29c204d3d9f90fde5b3c5fe5992d02276891b6f4ff6fe4d7.txt",
+      "sha256": "5424b674d311283b29c204d3d9f90fde5b3c5fe5992d02276891b6f4ff6fe4d7",
+      "bytes": 10287
+    },
+    {
+      "original_path": "docs/research/wiki-sections-20261103-05/release_manifest.json",
+      "archive_path": "docs/ai-sessions/objects/e84eb179e9a8c4adfbebe979946e3b0f4dee5e67d8ef2e5a566399865d3efa96.txt",
+      "sha256": "e84eb179e9a8c4adfbebe979946e3b0f4dee5e67d8ef2e5a566399865d3efa96",
+      "bytes": 5429
+    },
+    {
+      "original_path": "docs/research/wiki-sections-20261103-05/report.json",
+      "archive_path": "docs/ai-sessions/objects/d4db572a19a0f0968e57276d2df4d2f8845a41c7ec5dc0afb8360f8be0a51de0.txt",
+      "sha256": "d4db572a19a0f0968e57276d2df4d2f8845a41c7ec5dc0afb8360f8be0a51de0",
+      "bytes": 5009
+    },
+    {
+      "original_path": "scripts/audit_selected_index.py",
+      "archive_path": "docs/ai-sessions/objects/f517f577319906ad106634912fe96f5ea1cb177f52b8de2b512f0c0aad88b0ec.txt",
+      "sha256": "f517f577319906ad106634912fe96f5ea1cb177f52b8de2b512f0c0aad88b0ec",
+      "bytes": 19000
+    },
+    {
+      "original_path": "scripts/audit_selected_wiki_sections.py",
+      "archive_path": "docs/ai-sessions/objects/cefa3205239b3472e4368e8001f0aeb75a7db5f6234b536adc10cc1df15b8c9b.txt",
+      "sha256": "cefa3205239b3472e4368e8001f0aeb75a7db5f6234b536adc10cc1df15b8c9b",
+      "bytes": 759
+    },
+    {
+      "original_path": "scripts/reconcile_language_fields.py",
+      "archive_path": "docs/ai-sessions/objects/5b4d5c9ff2574c9e85b65d8ea3de78c549f909c30d59976037a90b5c7d5af5f0.txt",
+      "sha256": "5b4d5c9ff2574c9e85b65d8ea3de78c549f909c30d59976037a90b5c7d5af5f0",
+      "bytes": 7305
+    },
+    {
+      "original_path": "src/raed_agritrust/auto_release/wiki_prose.py",
+      "archive_path": "docs/ai-sessions/objects/aa9d1ff5c9b7406656e4ef89de4f6a4df4dc97a4b775599e6fa381f2f284c6d5.txt",
+      "sha256": "aa9d1ff5c9b7406656e4ef89de4f6a4df4dc97a4b775599e6fa381f2f284c6d5",
+      "bytes": 21358
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/app.js",
+      "archive_path": "docs/ai-sessions/objects/03bfb56cfabe0f5409c4b71915fe7c18de2c2f9e769fed7fad99849cec3bd690.txt",
+      "sha256": "03bfb56cfabe0f5409c4b71915fe7c18de2c2f9e769fed7fad99849cec3bd690",
+      "bytes": 105587
+    },
+    {
+      "original_path": "src/raed_agritrust/data_pipeline/wiki_prose_chunks.py",
+      "archive_path": "docs/ai-sessions/objects/06005e0a32dcfca9d61c4e84e7f9d9e2ba70dd711f89974f2c3bfbca917ce413.txt",
+      "sha256": "06005e0a32dcfca9d61c4e84e7f9d9e2ba70dd711f89974f2c3bfbca917ce413",
+      "bytes": 4485
+    },
+    {
+      "original_path": "src/raed_agritrust/data_pipeline/wiki_sections.py",
+      "archive_path": "docs/ai-sessions/objects/1e6b7634309988673014da4bf7b6d13b1fe6677e52220dd53d2fb44c94b4115d.txt",
+      "sha256": "1e6b7634309988673014da4bf7b6d13b1fe6677e52220dd53d2fb44c94b4115d",
+      "bytes": 4864
+    },
+    {
+      "original_path": "src/raed_agritrust/language_reconciliation.py",
+      "archive_path": "docs/ai-sessions/objects/d81718cc241e8745032160d5c436eb58f3c214237f39caca04e848dbeeb6cfee.txt",
+      "sha256": "d81718cc241e8745032160d5c436eb58f3c214237f39caca04e848dbeeb6cfee",
+      "bytes": 9270
+    },
+    {
+      "original_path": "src/raed_agritrust/scoped_fields.py",
+      "archive_path": "docs/ai-sessions/objects/db03ad24a1c567c362c10dd1437e5a8254d411fc3380b2331386d63e065676d4.txt",
+      "sha256": "db03ad24a1c567c362c10dd1437e5a8254d411fc3380b2331386d63e065676d4",
+      "bytes": 5124
+    },
+    {
+      "original_path": "src/raed_agritrust/selection_view.py",
+      "archive_path": "docs/ai-sessions/objects/ecf0a926a5b1c18b217d830f09152e5a5bbe40c4196638d2469c91a7f979766f.txt",
+      "sha256": "ecf0a926a5b1c18b217d830f09152e5a5bbe40c4196638d2469c91a7f979766f",
+      "bytes": 32899
+    },
+    {
+      "original_path": "src/raed_agritrust/wiki_section_audit.py",
+      "archive_path": "docs/ai-sessions/objects/22ae02eb74935cc20d2c5c96dadc1760ee3aa1834cbf5c8a32dfb3f21c0cad26.txt",
+      "sha256": "22ae02eb74935cc20d2c5c96dadc1760ee3aa1834cbf5c8a32dfb3f21c0cad26",
+      "bytes": 7948
+    },
+    {
+      "original_path": "src/raed_agritrust/wiki_section_reference.py",
+      "archive_path": "docs/ai-sessions/objects/b849a57bb1ebe0438f7111fbce77cf2bd102cb387defcfee48313d351b3a9984.txt",
+      "sha256": "b849a57bb1ebe0438f7111fbce77cf2bd102cb387defcfee48313d351b3a9984",
+      "bytes": 7324
+    },
+    {
+      "original_path": "tests/test_language_reconciliation.py",
+      "archive_path": "docs/ai-sessions/objects/905d72700cd8694303f8d055f5f81a0d528a5f7b3c30df56d8dafecdeafb786d.txt",
+      "sha256": "905d72700cd8694303f8d055f5f81a0d528a5f7b3c30df56d8dafecdeafb786d",
+      "bytes": 7602
+    },
+    {
+      "original_path": "tests/test_selection_view.py",
+      "archive_path": "docs/ai-sessions/objects/5c2b6ae05752297ea577457471f8e0b4870a74d5d3e849b21c2a5878367133f4.txt",
+      "sha256": "5c2b6ae05752297ea577457471f8e0b4870a74d5d3e849b21c2a5878367133f4",
+      "bytes": 20977
+    },
+    {
+      "original_path": "tests/test_wiki_prose_chunks.py",
+      "archive_path": "docs/ai-sessions/objects/03b202d7b11a1755c861b4f5ea0829c927f29a287e0c1f3807eb2375584ba7c3.txt",
+      "sha256": "03b202d7b11a1755c861b4f5ea0829c927f29a287e0c1f3807eb2375584ba7c3",
+      "bytes": 4042
+    },
+    {
+      "original_path": "tests/test_wiki_sections.py",
+      "archive_path": "docs/ai-sessions/objects/e5f79e6e39ec9c9050fe391340dbae6489f84e572ad4d7884b9342074085cc42.txt",
+      "sha256": "e5f79e6e39ec9c9050fe391340dbae6489f84e572ad4d7884b9342074085cc42",
+      "bytes": 4024
+    }
+  ]
+}

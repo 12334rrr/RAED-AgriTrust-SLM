@@ -1,11 +1,12 @@
 """Field-bound language evidence; no script-to-language guessing or corpus rewrite."""
 from collections import Counter
 import re
+import unicodedata
 from .data_pipeline.contract import normalize, text_hash
 from .data_pipeline.quality import LANG_CODES
 from .field_layer import detect_script
 
-VERSION='field-bound-language-review-v3'
+VERSION='field-bound-language-review-v4'
 PATTERNS={'latin':r'[A-Za-zÀ-ÿ]','cjk':r'[\u3400-\u4dbf\u4e00-\u9fff]',
           'cyrillic':r'[\u0400-\u04ff]','arabic':r'[\u0600-\u06ff]',
           'kana':r'[\u3040-\u30ff]','hangul':r'[\uac00-\ud7af]'}
@@ -95,6 +96,8 @@ def reconcile_wiki(parent,chunk):
     compatible=script==expected
     enough=counts[expected]>=20
     resolved=lang if compatible and enough else None
+    if lang=='en' and not resolved and enough:
+        return reconcile_wiki_partial(parent,chunk,clean,spans,script,counts)
     return dict(schema_version=VERSION,chunk_id=chunk['chunk_id'],status='wiki_parser_marker_reconciled' if resolved else 'wiki_content_language_review_pending',
                 resolved_language=resolved,source_language=lang,segments=[],ignored_parser_markers=spans,cleaned_coarse_script=script,
                 cleaned_script_counts=counts,cleaned_text_sha256=text_hash(clean),readable_tagged_chars=sum(counts.values()) if resolved else 0,
@@ -102,3 +105,32 @@ def reconcile_wiki(parent,chunk):
                 reasons=['synthetic_chinese_parser_markers_excluded_from_language_detection'] if spans else [],
                 quality_reasons=['empty_after_parser_marker_mask'] if not clean.strip() else [],
                 basis='frozen_wiki_edition_metadata_and_parser_markers; not raw_dump_reparse_or_expert_language_gold')
+
+
+def reconcile_wiki_partial(parent,chunk,clean,markers,script,counts):
+    """Edition-tagged Latin scopes; embedded names stay original and unresolved."""
+    a,b=chunk['char_start'],chunk['char_end'];body=parent['content']['text']
+    working,_=mask_wiki_markers(body)
+    if working[a:b]!=clean:raise ValueError('Wiki chunk boundary truncates a parser marker')
+    excluded=[]
+    for token in re.finditer(r'\S+',working):
+        if not any(unicodedata.category(c).startswith('L') and 'LATIN' not in unicodedata.name(c,'') for c in token.group()):continue
+        lo,hi=max(a,token.start()),min(b,token.end())
+        if lo<hi:excluded.append((lo-a,hi-a))
+    segments=[];cursor=0
+    for lo,hi in excluded+[(len(clean),len(clean))]:
+        if cursor<lo:
+            value=clean[cursor:lo]
+            if script_counts(value)['latin']>=8:
+                segments.append(dict(field='wiki_edition_tagged_latin_scope',ordinal=len(segments),parent_span=[a+cursor,a+lo],chunk_span=[cursor,lo],
+                                     coordinate_system='original_unicode_characters',text_sha256=text_hash(chunk['text'][cursor:lo]),
+                                     source_language_tag='en',language_from_compatible_source_tag='en',review_reasons=[],
+                                     parser_markers_masked=True,working_text_sha256=text_hash(value),
+                                     basis='bound_edition_metadata_not_expert_language_gold'))
+        cursor=hi
+    return dict(schema_version=VERSION,chunk_id=chunk['chunk_id'],status='wiki_partial_body_scope_recorded',resolved_language=None,source_language='en',
+                segments=segments,ignored_parser_markers=markers,cleaned_coarse_script=script,cleaned_script_counts=counts,
+                cleaned_text_sha256=text_hash(clean),readable_tagged_chars=sum(s['chunk_span'][1]-s['chunk_span'][0] for s in segments),
+                excluded_non_latin_tokens=[dict(chunk_span=[lo,hi],parent_span=[a+lo,a+hi],surface=chunk['text'][lo:hi],reason='embedded_token_language_pending') for lo,hi in excluded],
+                mixed_field_scripts=True,language_gold_verified=False,formal_R1=False,reasons=['embedded_non_latin_names_or_quotes_require_review'],
+                basis='frozen_wiki_edition_metadata_and_exact_parsed_ranges; not raw_dump_reparse_or_expert_language_gold')

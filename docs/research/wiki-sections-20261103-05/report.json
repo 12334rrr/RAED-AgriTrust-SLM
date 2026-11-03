@@ -1,0 +1,133 @@
+{
+  "R2_Hit_at_5": null,
+  "R2_confidence_interval": null,
+  "R3_confidence_interval": null,
+  "R3_expert_grounding_rate": null,
+  "R4_candidate_dimensions": 4,
+  "R4_candidate_items": 590,
+  "R4_candidate_pesticide_items": 130,
+  "activation": {
+    "active_index": "global-selected-41-wiki-sections-20261103-index",
+    "active_pointer": {
+      "bytes": 487,
+      "mtime_ns": 1793701373954667655,
+      "path": "data/manifests/active-consolidated-index.json",
+      "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+    },
+    "all_59_ids_rejected_by_get_and_context": true,
+    "compare_and_swap_wrong_expected_rejected": true,
+    "context_pointer": {
+      "bytes": 361,
+      "mtime_ns": 1793701373966473035,
+      "path": "data/manifests/active-corpus-context.json",
+      "sha256": "123d8d4774be6bbc8249d6b3e27d33cf7f4ea9c4bf16a1bd7f0b68889fa37191"
+    },
+    "formal_R1": 0,
+    "index_eligible_chunks": 1011524,
+    "real_pointer_rollback_and_reactivation_passed": true,
+    "surviving_parent_reference_gap_verified": true
+  },
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+  "current_priority": "data_first_no_full_system_acceptance",
+  "engineering_chunks": 1011524,
+  "expert_review_available": false,
+  "fields": {
+    "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "corpus_sha256": "474d8f7de88bd3ee7856fffa09907e240274e4dd31391b29b79a063221071206",
+    "counts": {
+      "applicable_conditions_mention": 713,
+      "crop_mention": 1477,
+      "growth_stage_mention": 626,
+      "no_supported_scope": 379,
+      "region_mention": 1359,
+      "rejected_matches": 0,
+      "rows": 4684,
+      "scoped_mentions_available": 4305
+    },
+    "formal_R1": 0,
+    "language_population": 4684,
+    "limitation": "Re-extracted affected scopes only; not all million rows, expert quality or applicability. Frozen original field layer unchanged.",
+    "previously_unsupported_mentions": {
+      "applicable_conditions_mention": 253,
+      "crop_mention": 613,
+      "growth_stage_mention": 356,
+      "region_mention": 121
+    },
+    "schema_version": "scoped-context-mentions-v2"
+  },
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "gpu_48gb_available": false,
+  "http": {
+    "all_review_ids_text_and_doc_versions_match_current_members": true,
+    "browser_visual_test": false,
+    "chunks": 1011524,
+    "current_index": "global-selected-41-wiki-sections-20261103-index",
+    "current_language_rows_verified": 4684,
+    "diagnostic_pointer": {
+      "bytes": 773,
+      "mtime_ns": 1793701819053167747,
+      "path": "data/manifests/active-data-quality-review.json",
+      "sha256": "135b8bb522d70acfabe9e75a49714c94c2e8ac06e80df3f0654e0daedaae73fa"
+    },
+    "field_outputs_03_04_identical": true,
+    "foreign_tokens_do_not_contribute_to_supported_scopes": true,
+    "formal_R1": 0,
+    "http_summary_and_partial_diagnostic_ready": true,
+    "language_outputs_05_06_identical": true,
+    "negative_statuses": {
+      "external_host": 403,
+      "removed_context": 400,
+      "removed_quality": 400
+    },
+    "wiki_partial_rows": 6
+  },
+  "language": {
+    "formal_R1": 0,
+    "jats_chunks_verified": 10,
+    "jats_excluded_token_occurrences": 70,
+    "jats_raw_files": 4,
+    "jats_readable_tagged_chars": 12685,
+    "language_confusion_matrix": null,
+    "limitation": "Exact source field tag/range evidence, not expert language identification. Existing chunk labels and active index unchanged; English vocabulary cannot be globally applied to multilingual title text.",
+    "old_unsupported_with_readable_tagged_segment": 1688,
+    "raw_xml_files": 50,
+    "rows": 4684,
+    "schema_version": "field-bound-language-review-v4",
+    "segment_review_reasons": {
+      "missing_source_language_tag": 743,
+      "non_latin_token_requires_review": 70,
+      "other_script_inside_english_field": 76,
+      "short_or_script_incompatible_with_source_tag": 6,
+      "short_scope_not_language_gold": 10
+    },
+    "statuses": {
+      "field_languages_recorded": 1536,
+      "has_readable_tagged_segment": 4305,
+      "jats_partial_field_scope_recorded": 10,
+      "mixed_field_scripts": 1888,
+      "partial_field_scope_pending": 536,
+      "wiki_parser_marker_reconciled": 2596,
+      "wiki_partial_body_scope_recorded": 6
+    },
+    "unique_parents": 3559,
+    "wiki_excluded_token_occurrences": 17,
+    "xml_parent_bindings_verified": 2067
+  },
+  "parent_contexts": 507330,
+  "r4_removed_evidence": {
+    "affected": [],
+    "candidate_items_with_removed_evidence": 0
+  },
+  "schema_version": "wiki-remediation-delivery-v1",
+  "scope": "Current engineering selection and diagnostic evidence only; not R1-R4 acceptance or a trained model.",
+  "status": "in_progress",
+  "tests_passed": 788,
+  "wiki_scope_counts": {
+    "excluded_selected_chunks": 59,
+    "parents_checked": 4345,
+    "selected_wiki_chunks_checked": 11488
+  }
+}

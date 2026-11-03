@@ -179,6 +179,31 @@ def structural_scope_exclusions(root,reference,inputs,lexical_audits,wanted):
     return blocked,refs,raw
 
 
+def wiki_scope_exclusions(root,reference,inputs,lexical_audits,structural_audit,wanted):
+    """Subtract source-node-verified nonprose from the identical prior selection."""
+    report=json.loads(verify(root,reference).read_text())
+    if (report.get('schema_version')!='selected-wiki-nonprose-audit-v1' or report.get('status')!='complete'
+            or report.get('all_selected_wiki_cohorts_evaluated')is not True
+            or report.get('all_archived_heading_node_chains_verified')is not True):raise ValueError('complete Wiki section audit required')
+    source_ref=report['source_view'];source=json.loads(verify(root,source_ref).read_text())
+    if (source.get('schema_version')!=VERSION or source.get('status')!='ready' or source['inputs']!=inputs
+            or source['lexical_audits']!=lexical_audits or source.get('structural_audit')!=structural_audit
+            or source.get('wiki_section_audit') or source['selection_sha256']!=report['source_selection_sha256']
+            or source['corpus_sha256']!=report['source_corpus_sha256']):raise ValueError('Wiki section source differs from exact prior selection')
+    selection=dict(path=f"data/processed/acquisition-release/{source['output_id']}/selection.sqlite",sha256=source['selection_sha256'])
+    with closing(sqlite3.connect(verify(root,selection).as_uri()+'?mode=ro',uri=True))as db:
+        if {cid for cid, in db.execute('SELECT cid FROM selected')}!=set(wanted):raise ValueError('Wiki section source selected ID set differs')
+    refs=[reference,source_ref,selection,report['exclusions'],report['checked']]+report['dependencies']
+    for ref in refs:verify(root,ref)
+    blocked=set()
+    for item in json_rows(local(root,report['exclusions']['path'])):
+        cid=item['chunk_id']
+        if cid not in wanted or cid in blocked or item.get('reason')!='non_prose_section' or not item.get('non_prose_overlaps'):raise ValueError('invalid Wiki exclusion member')
+        blocked.add(cid)
+    if len(blocked)!=report['counts']['excluded_selected_chunks']:raise ValueError('Wiki exclusion count differs')
+    return blocked,refs
+
+
 class View:
     def __init__(self,root,manifest,base):
         self.root=Path(root).resolve();self.m=manifest;self.base=Path(base).resolve();self.indexes={};self.corpora={};self.allowed={}
@@ -289,6 +314,11 @@ def build(root,config_path,run_id):
             structural_blocked,structural_refs,structural_raw=structural_scope_exclusions(root,cfg['structural_audit'],inputs,cfg['lexical_audits'],wanted)
             bindings.extend(structural_refs)
             wanted={cid:value for cid,value in wanted.items()if cid not in structural_blocked}
+        wiki_blocked=set()
+        if cfg.get('wiki_section_audit'):
+            wiki_blocked,wiki_refs=wiki_scope_exclusions(root,cfg['wiki_section_audit'],inputs,cfg['lexical_audits'],cfg.get('structural_audit'),wanted)
+            bindings.extend(wiki_refs)
+            wanted={cid:value for cid,value in wanted.items()if cid not in wiki_blocked}
         if not wanted:raise ValueError('empty view')
         specs=[source_spec(root,name)for name in cfg['index_source_runs']]
         for spec in specs:bindings.extend(spec['dependencies'])
@@ -372,6 +402,7 @@ def build(root,config_path,run_id):
             input_rows=len(graph.parents),exact_unique_before_closure=len(graph.canonical),exact_only_selected=len(exact_expected),
             additional_quarantine_from_lexical_closure=len(exact_expected)-len(expected),lexical_relation_edges_consumed=lexical_edges,
             structural_audit=cfg.get('structural_audit'),additional_quarantine_from_structural_scope=len(structural_blocked),
+            wiki_section_audit=cfg.get('wiki_section_audit'),additional_quarantine_from_wiki_sections=len(wiki_blocked),
             lexical_audits=cfg['lexical_audits'],reference_audits=cfg.get('reference_audits',[]),dependencies=list(unique.values()),formal_R1=0,formal_R3=0,formal_R4=0,train=0,distillation_generated=0,
             semantic_duplicate_recall='not_measured',expert_calibration='not_measured',
             scope='Frozen membership-gated union of existing physical lexical indices. All selected IDs and original fields backed by real BM25 documents and byte-addressed frozen corpus rows; global statistics use only selected IDs. Exact/family and observed lexical cross-split closures quarantined. New leaves have not received a new full semantic/lexical recall audit. Not independent factual, relevance or formal R1 acceptance.')
@@ -391,6 +422,9 @@ def activate(root,run_id,audit_path,expected_active_run):
     if (not m.get('structural_audit')or structural.get('status')!='passed'
             or structural.get('all_source_parents_independently_evaluated')is not True
             or structural.get('exact_exclusion_ids_fields_blocks_and_counts_equal')is not True):raise ValueError('independent complete nested JATS scope verification required before activation')
+    wiki=report.get('wiki_section_reference_verification')or {}
+    if m.get('wiki_section_audit') and (wiki.get('status')!='passed' or wiki.get('all_selected_wiki_independently_evaluated')is not True
+            or wiki.get('exact_exclusion_ids_spans_and_paths_equal')is not True):raise ValueError('independent complete Wiki section verification required before activation')
     base=root/'data/processed/acquisition-release'/run_id
     if m.get('schema_version')!=VERSION or file_hash(base/'consumption.json')!=msha:raise ValueError('view manifest changed')
     view=View(root,m,base);view.close()

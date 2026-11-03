@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 from ..acquisition import lease
 from ..sources import PURPOSES
-from ..data_pipeline import wiki_prose_chunks,wiki_prose_scope
+from ..data_pipeline import wiki_prose_chunks,wiki_prose_scope,wiki_sections
 from ..data_pipeline.contract import digest,file_hash,normalize,seal,text_hash,validate_chunk,validate_record
 from ..data_pipeline.inventory import atomic_json,now
 from ..data_pipeline.pipeline import final_record
@@ -83,7 +83,7 @@ def release(root,config_path,output_id):
     work=root/'data/interim'/output_id;dest=root/'data/processed/acquisition-release'/output_id
     parentdest=root/'data/quarantine/full-unification'/(output_id+'-parents');manifests=root/'data/manifests'/output_id
     bindings={config_path:file_hash(config_path),Path(__file__).resolve():file_hash(Path(__file__).resolve())}
-    for module in (wiki_prose_chunks,wiki_prose_scope):bindings[Path(module.__file__)]=file_hash(Path(module.__file__))
+    for module in (wiki_prose_chunks,wiki_prose_scope,wiki_sections):bindings[Path(module.__file__)]=file_hash(Path(module.__file__))
     for name in ('data_pipeline/quality.py','data_pipeline/contract.py','data_pipeline/pipeline.py','auto_release/canonical_audit.py',
                  'auto_release/ledger_v2.py','auto_release/protocol.py','auto_release/index_v2.py','auto_release/agris_metadata.py'):
         p=root/'src/raed_agritrust'/name;bindings[p]=file_hash(p)

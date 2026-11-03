@@ -915,7 +915,7 @@ function openCorpusRecord(row) {
       if (data.status !== 'ready') return;
       const language = data.language;
       const languageNames = {en: '英语', zh: '中文'}, scriptNames = {latin: '拉丁文字', cyrillic: '西里尔文字', arabic: '阿拉伯文字', cjk: '中日韩表意文字', none: '无可检测文字'};
-      const reviewNames = {field_languages_recorded: '字段语言已记录', partial_field_scope_pending: '部分字段仍待审', wiki_parser_marker_reconciled: '解析标记已排除', wiki_content_language_review_pending: '正文语言待审', non_agris_field_mapping_pending: '来源字段待核对', jats_partial_field_scope_recorded: 'XML范围已核对，异文待审', jats_field_scopes_recorded: 'XML字段语言范围已记录'};
+      const reviewNames = {field_languages_recorded: '字段语言已记录', partial_field_scope_pending: '部分字段仍待审', wiki_parser_marker_reconciled: '解析标记已排除', wiki_content_language_review_pending: '正文语言待审', wiki_partial_body_scope_recorded: '正文范围已记录，异文待审', non_agris_field_mapping_pending: '来源字段待核对', jats_partial_field_scope_recorded: 'XML范围已核对，异文待审', jats_field_scopes_recorded: 'XML字段语言范围已记录'};
       qualityBody.append(make('p', '', `原声明：${languageNames[language.original_declared_language] || language.original_declared_language || '未知'} · 原脚本：${scriptNames[language.original_coarse_script] || '未知'} · 复核状态：${reviewNames[language.status] || '待审'}`));
       for (const scope of data.scoped_fields.scopes || []) {
         const labels = {crop: '作物提及', region: '地区提及', growth_stage: '生育期提及', applicable_conditions: '条件提及'};

@@ -116,6 +116,39 @@ class SelectionViewTests(unittest.TestCase):
         from raed_agritrust.auto_release.jats_scope_reference import verify_scope
         with self.assertRaises(ValueError):verify_scope(self.root,ref(report))
 
+    def wiki_fixture(self):
+        m,v=self.view();v.close();work=self.root/'data/interim/wiki-scope';work.mkdir(parents=True)
+        def ref(p):return dict(path=str(p.relative_to(self.root)),sha256=file_hash(p))
+        exclusions=work/'_excluded.jsonl';exclusions.write_text(json.dumps(dict(chunk_id=self.rows[-1]['chunk_id'],reason='non_prose_section',non_prose_overlaps=[{'fixture':True}]))+'\n')
+        checked=work/'_checked.jsonl';checked.write_text('')
+        report=work/'_report.json';report.write_text(json.dumps(dict(schema_version='selected-wiki-nonprose-audit-v1',status='complete',
+            all_selected_wiki_cohorts_evaluated=True,all_archived_heading_node_chains_verified=True,
+            source_view=ref(self.root/'data/manifests/view-fixture/consumption.json'),source_selection_sha256=m['selection_sha256'],source_corpus_sha256=m['corpus_sha256'],
+            exclusions=ref(exclusions),checked=ref(checked),dependencies=[],counts={'excluded_selected_chunks':1})))
+        cfg=dict(self.cfg,wiki_section_audit=ref(report));path=self.config.with_name('wiki-view.json');path.write_text(json.dumps(cfg))
+        return path,cfg,report,ref
+
+    def test_wiki_exclusion_removes_postings_pagination_and_context(self):
+        path,cfg,_,_=self.wiki_fixture();m=build(self.root,path,'wiki-view-fixture')
+        v=View(self.root,m,self.root/'data/processed/acquisition-release/wiki-view-fixture');self.addCleanup(v.close)
+        self.assertEqual(m['index_eligible_chunks'],1);self.assertEqual(m['additional_quarantine_from_wiki_sections'],1)
+        self.assertEqual(v.search('yield'),[]);self.assertEqual(len(v.page(0,20)[0]),1)
+        for method in (v.get,v.context):
+            with self.assertRaises(ValueError):method(self.rows[-1]['chunk_id'])
+        # Synthetic subtraction fixture cannot serve as raw-source evidence.
+        from raed_agritrust.wiki_section_reference import verify_scope
+        with self.assertRaises(AssertionError):verify_scope(self.root,cfg['wiki_section_audit'])
+
+    def test_wiki_report_must_match_complete_prior_union_and_dependency_hashes(self):
+        path,cfg,report,ref=self.wiki_fixture();data=json.loads(report.read_text());data['source_corpus_sha256']='0'*64
+        report.write_text(json.dumps(data));cfg['wiki_section_audit']=ref(report);path.write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(ValueError,'exact prior selection'):build(self.root,path,'wiki-mismatched-fixture')
+
+    def test_incomplete_wiki_audit_does_not_subtract_anything(self):
+        path,cfg,report,ref=self.wiki_fixture();data=json.loads(report.read_text());data['all_selected_wiki_cohorts_evaluated']=False
+        report.write_text(json.dumps(data));cfg['wiki_section_audit']=ref(report);path.write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(ValueError,'complete Wiki section audit'):build(self.root,path,'wiki-incomplete-fixture')
+
     def test_unknown_structural_exclusion_is_rejected(self):
         path,_,_,_=self.structural_fixture('f'*64)
         with self.assertRaises(ValueError):build(self.root,path,'scope-unknown-fixture')

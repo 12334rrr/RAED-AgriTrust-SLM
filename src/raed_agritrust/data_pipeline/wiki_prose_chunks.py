@@ -3,9 +3,9 @@ import re
 
 from .contract import digest, text_hash
 from .wiki_prose_scope import paragraphs
+from .wiki_sections import non_prose_title
 
-VERSION='wiki-source-paragraph-pack-v3'
-NON_PROSE=re.compile(r'^(?:references|bibliography|external links|see also|notes|further reading|sources|works cited|参考文献|參考文獻|参考资料|參考資料|外部链接|外部連結|参见|參見|注释|註釋|注釋|注解|注釈|延伸阅读|延伸閱讀)\s*$',re.I)
+VERSION='wiki-source-paragraph-pack-v4'
 
 
 def project(row, rules, cfg):
@@ -28,7 +28,7 @@ def project(row, rules, cfg):
             section=[part for part in section if part[0]<level]
             unresolved=bool(codes-{'heading_not_standalone_prose','too_short'})
             section.append((level,title,unresolved))
-        if any(NON_PROSE.fullmatch(part[1])for part in section):codes.add('non_prose_section')
+        if any(non_prose_title(part[1])for part in section):codes.add('non_prose_section')
         if any(part[2]for part in section):codes.add('unresolved_section_heading')
         if re.search(r'(?m)^[ \t]*[*#;:]',value):codes.add('list_or_definition_not_plain_prose')
         if not item['parent_quality_candidate']:codes.add('original_parent_quality_not_candidate')

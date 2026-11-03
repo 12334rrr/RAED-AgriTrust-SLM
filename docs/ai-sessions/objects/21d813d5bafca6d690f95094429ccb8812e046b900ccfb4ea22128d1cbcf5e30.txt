@@ -1,0 +1,494 @@
+{
+  "index_source_runs": [
+    "global-consolidated-full-boundary-20261028-01-index",
+    "global-pmc-continuation-20261027-12-licensed-v2-index",
+    "global-pmc-continuation-20261027-13-licensed-v2-index",
+    "global-pmc-continuation-20261027-14-licensed-v2-index",
+    "global-pmc-continuation-20261027-15-licensed-v2-index",
+    "global-pmc-continuation-20261027-16-licensed-v2-index",
+    "global-pmc-continuation-20261027-17-licensed-v2-index",
+    "global-pmc-continuation-20261027-18-licensed-v2-index",
+    "global-pmc-continuation-20261027-19-licensed-v2-index",
+    "global-pmc-continuation20-licensed-20261030-index",
+    "global-pmc-continuation21-licensed-20261030-index",
+    "global-pmc-continuation22-licensed-recovery-20261030-index",
+    "global-pmc-continuation23-licensed-20261030-index",
+    "global-pmc-continuation24-scope-20261030-index",
+    "global-wiki-selected-prose-v3-20261030-index",
+    "global-pmc-continuation25-scope-20261030-index",
+    "global-pmc-continuation26-scope-20261031-index"
+  ],
+  "inputs": [
+    {
+      "consumption_path": "data/manifests/global-agris-calibration-boundary-20261028-index/consumption.json",
+      "consumption_sha256": "28392bcf1309cd2d32853d5c028cc048ad936366f7ddfe25642c8c1f6b3a7c10",
+      "path": "data/processed/acquisition-release/global-agris-calibration-boundary-20261028-index/knowledge_corpus.jsonl",
+      "run_id": "global-agris-calibration-boundary-20261028-index",
+      "sha256": "f1ca75705b418286d09f346e2ae4bd078d451f36d205efbe4c63c198ac787c06"
+    },
+    {
+      "consumption_path": "data/manifests/global-agris-current-boundary-20261028-index/consumption.json",
+      "consumption_sha256": "960ccf99b3d65bfd5d4af40bcc8069b016ab1f1089e3d79741c3df016f8fe1d6",
+      "path": "data/processed/acquisition-release/global-agris-current-boundary-20261028-index/knowledge_corpus.jsonl",
+      "run_id": "global-agris-current-boundary-20261028-index",
+      "sha256": "2afaacaff303f9ab49ee6d754b1dab95c7c950cbff6c3f045e79eabca8dcae39"
+    },
+    {
+      "consumption_path": "data/manifests/global-wave01-20261024-index/consumption.json",
+      "consumption_sha256": "2ebb485277ec92ff7483d013504d1d64751abc7d912ecd94a76acd717afb24f7",
+      "normalized_database": {
+        "path": "data/quarantine/full-unification/global-wave01-20261024-02-full/state.sqlite",
+        "sha256": "0e198033d0e49f2e9d4403db2d7c9f7f95c34614d1ac648924979b79d33446ff"
+      },
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "run_id": "global-wave01-20261024-index",
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-09-licensed-v2c-index/consumption.json",
+      "consumption_sha256": "16fdac4ac548f22d486c9ed240c764457855f73939ca6e67312c1b639e8c2c64",
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-broad-20261024-09-licensed-v2c-index",
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-20261024-02-licensed-v2-index/consumption.json",
+      "consumption_sha256": "e4fedf668b85e2151046443f56e1050321857925ec1e1d6c6294a1b6fca3b0b8",
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-20261024-02-licensed-v2-index",
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-20261024-03-licensed-v2-index/consumption.json",
+      "consumption_sha256": "1e1483217c1ca16c8badbfd52c767bd5ea0f582d2249391cc2ed7133ead16e09",
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-20261024-03-licensed-v2-index",
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-02-licensed-v2-index/consumption.json",
+      "consumption_sha256": "03aa91d57ea4fb53fbe1bee885063e3dbd6ed9b4e6c1dd08d8cfb695abca2db4",
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-broad-20261024-02-licensed-v2-index",
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-20261024-01-licensed-v2-index/consumption.json",
+      "consumption_sha256": "1b1ca3a40815ed3a685befcf2cb17b4ef3a0663837bd557278cd91e73e4473eb",
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-20261024-01-licensed-v2-index",
+      "sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080"
+    },
+    {
+      "consumption_path": "data/manifests/global-agris-full-boundary-20261028-index/consumption.json",
+      "consumption_sha256": "60b4e67b142e081969bbc5c145bc6a2da9a43ad920cbf8db9f32e104376b9751",
+      "path": "data/processed/acquisition-release/global-agris-full-boundary-20261028-index/knowledge_corpus.jsonl",
+      "run_id": "global-agris-full-boundary-20261028-index",
+      "sha256": "bc2e5d7e4caf09d213adeac712b5bf9d7184f1ae699143e227c467ab36515b5f"
+    },
+    {
+      "consumption_path": "data/manifests/global-legacy-boundary-20261028-index/consumption.json",
+      "consumption_sha256": "36c71671da71bc6e1fdf32b503ec45234ba0f0c726e8c2a477a0e5097e3262d0",
+      "path": "data/processed/acquisition-release/global-legacy-boundary-20261028-index/knowledge_corpus.jsonl",
+      "run_id": "global-legacy-boundary-20261028-index",
+      "sha256": "1b8fe48913636b36356db11fe4add2515eda670c472ba4c484929f908e2c4801"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-10-licensed-v2-index/consumption.json",
+      "consumption_sha256": "be435d28fe952daebfe99993d7a50ef610175c875c61089467f676001a903b78",
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-broad-20261024-10-licensed-v2-index",
+      "sha256": "279f9d0654e658788ba29bd6af7eea1ff8e40ab6562cbcd38a4f1b50f1c3d2ad"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-11-licensed-v2-index/consumption.json",
+      "consumption_sha256": "f6988bd9f3af98b294ab26681e670904b621d60ed965972e9bdf6f6178c01509",
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-broad-20261024-11-licensed-v2-index",
+      "sha256": "a3ce3adbab94c6b3b11be38f0e47b9011bd2be20c3e08a16ca84d463bf598720"
+    },
+    {
+      "consumption_path": "data/manifests/global-agris-access-boundary-20261028-index/consumption.json",
+      "consumption_sha256": "cba7ac276dce479fcf21ac130cbe71c33555a1baa8c2ba847997c7f6bfc94cbd",
+      "path": "data/processed/acquisition-release/global-agris-access-boundary-20261028-index/knowledge_corpus.jsonl",
+      "run_id": "global-agris-access-boundary-20261028-index",
+      "sha256": "f3119aa943079f3089a3e533315b08f4499accd8035f01b8a779c5d939884a42"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-broad-20261024-12-body-v2-licensed-v2-index/consumption.json",
+      "consumption_sha256": "13aef725da553a2a2b8ba0688142b214f1c75aa06b11831887adc637165d26fd",
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-12-body-v2-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-broad-20261024-12-body-v2-licensed-v2-index",
+      "sha256": "a8902b13a564ce53d61b16b77bf6c32cd3ca8fdbac02145d634b011cf975db77"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-02-licensed-v2-index/consumption.json",
+      "consumption_sha256": "08a9724ec9efe616f91827a2f463bf56f450b04038890294e56e8363934d03db",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-02-licensed-v2-index",
+      "sha256": "004a43b8db4cef2ae01a4f1c543838fa1ec4126fc38416df27ccc7faeac72878"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-03-licensed-v2-index/consumption.json",
+      "consumption_sha256": "1b0b2ec71f8476815a7622e31044fb0dff91870966f2251eb0fc64d64aeae47b",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-03-licensed-v2-index",
+      "sha256": "5b3415934e79d29ed65a0649c1a5aaa05d3ae55e95d74c21150c7c83145d720f"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-04-licensed-v2-index/consumption.json",
+      "consumption_sha256": "7a6c9b6a6fc07e44794f41b62b6b9b8448ecc9fefcaacf24954f0dbef8f629fe",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-04-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-04-licensed-v2-index",
+      "sha256": "f98e7ec0dcebb7a59fab30d48c9393176a01910d447c9ea5a9321c7273491a07"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-south-priority-20261027-02-licensed-v2-index/consumption.json",
+      "consumption_sha256": "e47589fa94e7c137fa8ee15d9b2f06c5a6ce389385e4974ee582ffdfb31b4050",
+      "path": "data/processed/acquisition-release/global-pmc-south-priority-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-south-priority-20261027-02-licensed-v2-index",
+      "sha256": "84fd041e4eab936e206bffe4a5c03a5439316a2004792680bb107d5ca694217e"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-05-licensed-v2-index/consumption.json",
+      "consumption_sha256": "ab842b1c829e8d95045efb353971abf30642ec6415b46bd426b1103f0f12f7fe",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-05-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-05-licensed-v2-index",
+      "sha256": "6be573f670a156b0900903274931511a5e704d700a4354c9e38ffb6389d68351"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-06-licensed-v2-index/consumption.json",
+      "consumption_sha256": "2592e270fcb6fdd660b771c5f4764392f7b2559d41600c205d0b53ac37c2c09e",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-06-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-06-licensed-v2-index",
+      "sha256": "8379ffe4d642d4e21565f6e25469f32095c00886f08e6b0755ab725ad1f0e232"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-07-licensed-v2-index/consumption.json",
+      "consumption_sha256": "be6bc56328fddb9af9e2aa5bc99f18f3998dab563dd3155e1701f9a2ec31d1a8",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-07-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-07-licensed-v2-index",
+      "sha256": "d3b282d6f2ecc1c5ecb60795cfdc74a653956cf92ac533230f75aaf3ad15f17c"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-08-licensed-v2-index/consumption.json",
+      "consumption_sha256": "48e1385fa73c06546851cf981b74f560bf487556cc4b58f52df29b078c6528fb",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-08-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-08-licensed-v2-index",
+      "sha256": "68425b13899469eccd11b375ee3ae8b40c89dbf1b5df4374519d64068fd7205c"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-09-licensed-v2-index/consumption.json",
+      "consumption_sha256": "93681919d37be9c70b41706bb5a5dd5bd5bccdfe036ee4376108ca4e748a08ce",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-09-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-09-licensed-v2-index",
+      "sha256": "9da26e120fbb2a1e219ab576518c7a6f9d019d3a977d44b0fa0ceef9296b5427"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-10-licensed-v2-index/consumption.json",
+      "consumption_sha256": "6227e3937ca7a36657aad98aa6b434be848a1b9329f988293d4b0f0a8550919e",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-10-licensed-v2-index",
+      "sha256": "ab480cf727b2ae076f60ccdb59705ab44ba81a5f85d725f677fb5ecedc547c39"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-11-licensed-v2-index/consumption.json",
+      "consumption_sha256": "acbd2e120a64422d12cb52196e9c06dd84db17d7efc873f24d8312f4954d33bf",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-11-licensed-v2-index",
+      "sha256": "811d46513ae426f45b6c5d09817df798df90c408963cbb10edda1ea700b31bfe"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-12-licensed-v2-index/consumption.json",
+      "consumption_sha256": "c4c4f6b8159d162515338e645ed190425d1f3091a8ec370c893adc6cdfe07500",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-12-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-12-licensed-v2-index",
+      "sha256": "9a6b069dd51f5d4125a5b8cbff1aef58a511ecd1a46ed8e049aa7de432a9f5ee"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-13-licensed-v2-index/consumption.json",
+      "consumption_sha256": "e31044cced7c0cb44b4bb0d0bbb79ad46d20019a3f739dd89afb80d32d76f60c",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-13-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-13-licensed-v2-index",
+      "sha256": "5a6e2e775fbacfa3d652d57cbf5547ae35102715633a1be5ce0cbab357383bdc"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-14-licensed-v2-index/consumption.json",
+      "consumption_sha256": "129d8d63dca46f892a684d0db02942d6f24f2d056c58e88b9f91e4a2984c0b5c",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-14-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-14-licensed-v2-index",
+      "sha256": "0317bbe590d45065b8bb313da649758b9f2576f392e223ceaece83ecd3091f69"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-15-licensed-v2-index/consumption.json",
+      "consumption_sha256": "542ce35bf54d11a26136bd7d2480753501ea61c414c234ee79a7adb80ee971e7",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-15-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-15-licensed-v2-index",
+      "sha256": "617875e1e7a7c66d21e61fb7d7a1e6f3e321e8013aa6b13dfb46e06337305390"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-16-licensed-v2-index/consumption.json",
+      "consumption_sha256": "7b10cc32056b3ea700d71255c0ffb8217eccb578b277e397c51eefa67efc71e3",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-16-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-16-licensed-v2-index",
+      "sha256": "ba6c559be2534872ce722192797d56550edbe9a1ac30ad9d35e87517a7c6e6e8"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-17-licensed-v2-index/consumption.json",
+      "consumption_sha256": "cd73f7ed214c46447031c481de5741d17db4cc53a81aab4f761f43523d760a83",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-17-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-17-licensed-v2-index",
+      "sha256": "a656d27e515bccf02fa90943b177ccc2628551fdf91d59d7bb0a946910e0ebd1"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-18-licensed-v2-index/consumption.json",
+      "consumption_sha256": "2ba64c7fe639cc90114959aab8ff0010da421b7b6db5dfc5aefa202b551f1b1e",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-18-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-18-licensed-v2-index",
+      "sha256": "a076f739f11288a1a27bfc7dbedfb8ff239e380539096939a268029c3bc76fec"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation-20261027-19-licensed-v2-index/consumption.json",
+      "consumption_sha256": "6a731082778f39bbfceb253dc510c7ff1a805f1d62a51d46e892bef5a9d9ef88",
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-19-licensed-v2-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation-20261027-19-licensed-v2-index",
+      "sha256": "7f4db19837dc39a5b6bb3a7dcbcbda163b8640f5c6f06651582250f51f3dd41a"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation20-licensed-20261030-index/consumption.json",
+      "consumption_sha256": "57e3815d3cff6198380b303f2486fad9254b9fbc3917c3e29821b31f46f8c0b2",
+      "path": "data/processed/acquisition-release/global-pmc-continuation20-licensed-20261030-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation20-licensed-20261030-index",
+      "sha256": "586216e7fb7c66b4133bd49e52e18d16675352610eae71a12642a152c2aaa911"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation21-licensed-20261030-index/consumption.json",
+      "consumption_sha256": "e189f96c7f5e0fd28620a8190aa6622c7cc595552d703f16fef8305520e8aa25",
+      "path": "data/processed/acquisition-release/global-pmc-continuation21-licensed-20261030-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation21-licensed-20261030-index",
+      "sha256": "5b8d79659cb855c86cd17a72bfb6f0458a7f11936c7808afe6b8bd4a17757cd0"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation22-licensed-recovery-20261030-index/consumption.json",
+      "consumption_sha256": "24e8c2ba433d12a3a9e629275f31462e70dfcbf9c383d00f2c4f75eace4859ef",
+      "path": "data/processed/acquisition-release/global-pmc-continuation22-licensed-recovery-20261030-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation22-licensed-recovery-20261030-index",
+      "sha256": "54ef6e043db5083a8057c3c721cb1791e485833c7e77be9728be498303cc5d8c"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation23-licensed-20261030-index/consumption.json",
+      "consumption_sha256": "07399d4316e3ba7cab4b6c5dd89137c4fd7bd7f01d023f6dadd12e3e92cb2ca0",
+      "path": "data/processed/acquisition-release/global-pmc-continuation23-licensed-20261030-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation23-licensed-20261030-index",
+      "sha256": "0bcd099541f208fe6cbbe0eb746126dd833a5e5fc23ffe0c95fc50c8118abac9"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation24-scope-20261030-index/consumption.json",
+      "consumption_sha256": "2fe14560a61389e3f5934e595a367a27c8d7752d5715f270a99e2c10f65ff68a",
+      "path": "data/processed/acquisition-release/global-pmc-continuation24-scope-20261030-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation24-scope-20261030-index",
+      "sha256": "a5f2bf5516c08eb023f0a282953ce4fd1856e40fe29352ee27c1e44a05d6025e"
+    },
+    {
+      "consumption_path": "data/manifests/global-wiki-selected-prose-v3-20261030-index/consumption.json",
+      "consumption_sha256": "a26fc137f0ab814898a5d2ee26f6bf7cf2e687ec7949d411148ac3254739ab47",
+      "path": "data/processed/acquisition-release/global-wiki-selected-prose-v3-20261030-index/knowledge_corpus.jsonl",
+      "run_id": "global-wiki-selected-prose-v3-20261030-index",
+      "sha256": "8d59e7cc7206d185fe61ef45a6be6432141d6479c33a19bd38314986ea92268c"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation25-scope-20261030-index/consumption.json",
+      "consumption_sha256": "82903155569ee852bff84aae442c0fdd3ff4aec1e027f751bb7642beca9100e7",
+      "path": "data/processed/acquisition-release/global-pmc-continuation25-scope-20261030-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation25-scope-20261030-index",
+      "sha256": "7fef9f9daa599ec2f19fcf4b6f752456e3c6abc147ccf7fc2df929e8a3556d28"
+    },
+    {
+      "consumption_path": "data/manifests/global-pmc-continuation26-scope-20261031-index/consumption.json",
+      "consumption_sha256": "c5b393e203aefc650988a64424dff2a2b1c55f710d1207d4ab51704ba652660a",
+      "path": "data/processed/acquisition-release/global-pmc-continuation26-scope-20261031-index/knowledge_corpus.jsonl",
+      "run_id": "global-pmc-continuation26-scope-20261031-index",
+      "sha256": "16b12265edfa59f36c8bc96c4ab617b7681626e378193d17bbff47e88a9ee119"
+    }
+  ],
+  "lexical_audits": [
+    {
+      "path": "data/manifests/global-lexical-full-boundary-20261028-01/consumption.json",
+      "sha256": "b614167fece22301a32fdf5b81b5a4b4e0937b00f4a7103fdc8b17c202d603f7"
+    },
+    {
+      "path": "data/manifests/global-selected-lexical-20261030-01/consumption.json",
+      "sha256": "210f72d7945dc40559364cb02a350fed0e08e6cf3948585c6e86f2849d37cc04"
+    },
+    {
+      "path": "data/manifests/global-selected-38-lexical-20261030-01/consumption.json",
+      "sha256": "6cab62dd67eca22582da98055210baab335a1ef0d7b13a5ad609803246971adb"
+    },
+    {
+      "path": "data/manifests/global-selected-39v3-lexical-20261030-01/consumption.json",
+      "sha256": "b941f7574d99d72c4639590e22c2a0d3c4e039ab695d493f5f85ecccf4db7f7c"
+    },
+    {
+      "path": "data/manifests/global-selected-41-lexical-20261031-01/consumption.json",
+      "sha256": "26d035e8398f67d4e965459840e8fa60f245a5ee2744b58f16f274e4c478bc4d"
+    }
+  ],
+  "reference_audits": [
+    {
+      "path": "docs/research/global-source-consumption-20261027-02/pmc04-reference-audit.json",
+      "sha256": "0dcd763ccbcb544b9be42868c1510ce2bb7bfc3d7daeee91d39afc65bcd7b43a"
+    },
+    {
+      "path": "docs/research/global-source-consumption-20261027-02/south-priority-reference-audit.json",
+      "sha256": "f5c551914fd7a9a958580f3106d20d6b18f7a2d5fc5fd1776f44091d19c634e4"
+    },
+    {
+      "path": "docs/research/global-document-extension-20261027-01/pmc05-reference-audit.json",
+      "sha256": "b8ba71a4eb0a9c3d73745a59d53d027c8ae19beeaf2116119973ea5d4208c253"
+    },
+    {
+      "path": "docs/research/global-completed-consumption-20261028-01/06-reference-audit.json",
+      "sha256": "11ad5672ba51c8951269e0a8cc90b9acb390080229fc083b645fa45cc1c2d013"
+    },
+    {
+      "path": "docs/research/global-completed-consumption-20261028-01/07-reference-audit.json",
+      "sha256": "c5478f911a8bf2da3f37abead5459bfe91f3e0e921c83a31f99c77c09483ec87"
+    },
+    {
+      "path": "docs/research/global-completed-consumption-20261028-01/08-reference-audit.json",
+      "sha256": "f63964518b3ba9f1c474d6a717f877742dbfcbf47b33b88ee2d82b1ccf3d667d"
+    },
+    {
+      "path": "docs/research/global-completed-consumption-20261028-01/09-reference-audit.json",
+      "sha256": "31015423b2c70a0c8ef62a5ace33456defb997f77e3390de028f6a7af1202f5c"
+    },
+    {
+      "path": "docs/research/global-completed-consumption-20261028-01/10-reference-audit.json",
+      "sha256": "9e952989a970437a57ab7ba66f24f4a00b0467bfa93f55533431cffb75ad7eb1"
+    },
+    {
+      "path": "docs/research/global-continuation-review-20261028-01/pmc11-reference-audit.json",
+      "sha256": "55d799db5ea1b908d8f48db1c4f44555f01049b48d151345d6f6b81623d6faad"
+    },
+    {
+      "path": "docs/research/abstract-boundary-20261028-01/calibration-source-audit.json",
+      "sha256": "ed869eb884a203eab93395a6f11f706793e99cf890bd47615e7c2a861d436abf"
+    },
+    {
+      "path": "docs/research/corpus-wiki-remediation-20261028-01/global-agris-current-boundary-20261028-index-audit.json",
+      "sha256": "10af872d20ee45045f2b172f55a6bc829a159257e43f38de138ab0c9339e5baa"
+    },
+    {
+      "path": "docs/research/corpus-wiki-remediation-20261028-01/global-agris-full-boundary-20261028-index-audit.json",
+      "sha256": "7f4f69fc7d07d964f46049e22ff608cbfc0dd49ea8e3f607f18655b61d6c2b14"
+    },
+    {
+      "path": "docs/research/corpus-wiki-remediation-20261028-01/global-legacy-boundary-20261028-index-audit.json",
+      "sha256": "660a3140c9ca4fa9ceb72119f9518f9752c11393ab449420c4428e497d68680f"
+    },
+    {
+      "path": "docs/research/corpus-wiki-remediation-20261028-01/global-agris-access-boundary-20261028-index-audit.json",
+      "sha256": "437b24481ab7e223aa350d3cc259111e92ea57b6dea141d30c3e6abf79ca313f"
+    },
+    {
+      "path": "docs/research/global-quality-followup-20261028-01/pmc12-reference-audit.json",
+      "sha256": "02c29f325d892f5decab4fc78b18678f607b2ba88df51bc21d32478fa75f782e"
+    },
+    {
+      "path": "docs/research/global-quality-followup-20261028-01/pmc13-reference-audit.json",
+      "sha256": "634d812dbcf19f8bcfa3839eed8a456d744ac01120f34e94914d946017699879"
+    },
+    {
+      "path": "docs/research/global-quality-followup-20261028-01/pmc14-reference-audit.json",
+      "sha256": "19da846235a1f4f67942f09084e1ce3f9d464421c3dcf669e6eb5aec5c4ab7ac"
+    },
+    {
+      "path": "docs/research/global-quality-followup-20261028-01/pmc15-reference-audit.json",
+      "sha256": "dfefe12d0210544c0e94d609287f5959c0cdb2e18466e5ff051f728083ed2893"
+    },
+    {
+      "path": "docs/research/global-quality-followup-20261028-01/lexical-relations-independent-audit.json",
+      "sha256": "0860f9a2053be5f8c9c44bd040c96fe05f05fca72f519ae5274b653bcaefb54e"
+    },
+    {
+      "path": "docs/research/corpus-wiki-remediation-20261028-01/full-boundary-union-audit.json",
+      "sha256": "777f5fa8693e24db173b097890472a269a6f4c74f1cba95dc7ea0a0f1e9fd343"
+    },
+    {
+      "path": "docs/research/selection-activation-20261030-01/pmc16-reference-audit.json",
+      "sha256": "0c53a7369347dcb56330d67810c310a973c4b3f1a8dc73ea2b0344f0ce139055"
+    },
+    {
+      "path": "docs/research/selection-activation-20261030-01/pmc17-reference-audit.json",
+      "sha256": "3ae8b6e13a04fec23096eb3db74f3658f59567beccc315b2ba45474a52017586"
+    },
+    {
+      "path": "docs/research/selection-activation-20261030-01/pmc18-reference-audit.json",
+      "sha256": "40a1318ece367a0d305d06888f2044547ff26d191ecbb528df31e35919cb8a5f"
+    },
+    {
+      "path": "docs/research/selection-activation-20261030-01/pmc19-reference-audit.json",
+      "sha256": "d181afefdedf68e64f01c1f67b68960aeb633c7faae37d7e3357efcd3f0bd963"
+    },
+    {
+      "path": "docs/research/selection-activation-20261030-01/pmc20-recovery-reference-audit.json",
+      "sha256": "b42c46eb1925635854b574717c186824af73cab931b3e199d845edc8c05c56c3"
+    },
+    {
+      "path": "docs/research/selection-activation-20261030-01/pmc21-recovery-reference-audit.json",
+      "sha256": "49d86350f15f73608bdd8373a6a6047b446eed435c5a036ade1d56c19b364be7"
+    },
+    {
+      "path": "docs/research/selected-expansion-20261030-01/new-lexical-reference-audit.json",
+      "sha256": "cf78230436c705f495c5c0c08534c66a7c62b4688abf3690f59159ce5adc0a38"
+    },
+    {
+      "path": "docs/research/selected-expansion-20261030-01/pmc22-recovery-reference-audit.json",
+      "sha256": "026772a2c73ec7eb7ed57f40978722245bd235cb999123eb6b55ec6ecacf523e"
+    },
+    {
+      "path": "docs/research/selected-expansion-20261030-01/pmc23-reference-audit.json",
+      "sha256": "5806dbb396eee5836f2185841d0c06fd5a728bccf03d86836e4600302988466d"
+    },
+    {
+      "path": "docs/research/qualification-closure-20261030-01/pmc24-scope-reference-audit.json",
+      "sha256": "f842a00af3a4fa5a4756a2c6cb28011735c83e67b8285871f4c079b62b7a63c8"
+    },
+    {
+      "path": "docs/research/selected-38-20261030-01/lexical-reference-audit.json",
+      "sha256": "bdb7375932f1384bae78996ae306a15071a0ca94e7e4515d5add5f48aa281305"
+    },
+    {
+      "path": "docs/research/selected-38-20261030-01/wiki-prose-v3-reference-audit.json",
+      "sha256": "c0cc8939907fb7944ce8e915d27a764edf21ca6b5c51b54fd07fe5cbe0e7eddc"
+    },
+    {
+      "path": "docs/research/selected-39v3-20261030-01/lexical-reference-audit.json",
+      "sha256": "14b82aaaffd077282f3b4458f3fee0ba84496e1b40b1832e78649d09daee3088"
+    },
+    {
+      "path": "docs/research/qualification-closure-20261030-01/pmc25-scope-reference-audit.json",
+      "sha256": "6dac283ab374e06e9746136bbb25dca4ce36cb53a4e10fae3690b7a62dd72353"
+    },
+    {
+      "path": "docs/research/selected-41-20261031-01/pmc26-scope-reference-audit.json",
+      "sha256": "ae196ee19156f864978b5b32cfa1982f61d06984c0f47076b9cab81c63446d46"
+    },
+    {
+      "path": "docs/research/selected-41-20261031-01/lexical-reference-audit.json",
+      "sha256": "542b125feb57229076ef95b30e53a28ec1314f2cca8afd5abff9b1768098a6fc"
+    }
+  ],
+  "reserve_bytes": 107374182400,
+  "schema_version": "frozen-selection-index-view-v1",
+  "structural_audit": {
+    "path": "docs/research/selected-41-20261031-01/nested-jats-scope.json",
+    "sha256": "a4d7badf7acd853bb98c69ea4c2a92176ab29c02160764ce68e637bc57f0706d"
+  },
+  "wiki_section_audit": {
+    "bytes": 12935,
+    "mtime_ns": 1793686392736579173,
+    "path": "data/processed/wiki-section-review/wiki-sections-20261103-05/report.json",
+    "sha256": "60da48978db8acaea022e52babe897163faead658988a6b99d4ce6432dd5d703"
+  }
+}

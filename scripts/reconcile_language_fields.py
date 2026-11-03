@@ -80,7 +80,8 @@ def main():
     report=dict(schema_version=VERSION,rows=len(rows),unique_parents=len(parents),raw_xml_files=len(wanted),xml_parent_bindings_verified=verified,
                 jats_raw_files=len(jats_records),jats_chunks_verified=sum(r.get('raw_reparse_verified',False) for r in rows),
                 jats_readable_tagged_chars=sum(r.get('readable_tagged_chars',0) for r in rows if r.get('raw_reparse_verified')),
-                jats_excluded_token_occurrences=sum(len(r.get('excluded_non_latin_tokens',[])) for r in rows),
+                jats_excluded_token_occurrences=sum(len(r.get('excluded_non_latin_tokens',[])) for r in rows if r['source_locator']['type']=='jats_xml'),
+                wiki_excluded_token_occurrences=sum(len(r.get('excluded_non_latin_tokens',[])) for r in rows if r['source_locator']['type']=='wiki_parsed_prose'),
                 statuses=dict(counts),segment_review_reasons=dict(reasons),old_unsupported_with_readable_tagged_segment=readable_old_unsupported,
                 formal_R1=0,language_confusion_matrix=None,limitation='Exact source field tag/range evidence, not expert language identification. Existing chunk labels and active index unchanged; English vocabulary cannot be globally applied to multilingual title text.')
     dump(dest/'report.json',report);dump(dest/'manifest.json',dict(inputs=refs,outputs=[binding(root,output),binding(root,dest/'report.json')]))

@@ -113,6 +113,19 @@ def audit(root,config,run,out):
         expected={k:v for k,v in expected.items()if v[0]not in blocked}
         scope_raw_refs=json.loads(check(scope['raw_bindings']).read_text())
     else:assert m.get('additional_quarantine_from_structural_scope',0)==0
+    wiki_proof=None
+    assert cfg.get('wiki_section_audit')==m.get('wiki_section_audit')
+    if cfg.get('wiki_section_audit'):
+        wiki_scope=json.loads(check(cfg['wiki_section_audit']).read_text());prior=json.loads(check(wiki_scope['source_view']).read_text())
+        assert prior['inputs']==cfg['inputs'] and prior['lexical_audits']==cfg['lexical_audits'] and prior.get('structural_audit')==cfg.get('structural_audit')
+        sp=check({'path':f"data/processed/acquisition-release/{prior['output_id']}/selection.sqlite",'sha256':prior['selection_sha256']})
+        with sqlite3.connect(sp.as_uri()+'?mode=ro',uri=True)as prior_db:
+            assert {cid for cid, in prior_db.execute('SELECT cid FROM selected')}=={v[0] for v in expected.values()}
+        from raed_agritrust.wiki_section_reference import verify_scope as verify_wiki_scope
+        wiki_blocked,wiki_proof=verify_wiki_scope(root,cfg['wiki_section_audit'])
+        assert wiki_blocked.issubset({v[0] for v in expected.values()}) and len(wiki_blocked)==m['additional_quarantine_from_wiki_sections']
+        expected={k:v for k,v in expected.items()if v[0]not in wiki_blocked}
+    else:assert m.get('additional_quarantine_from_wiki_sections',0)==0
     assert len(expected)==m['index_eligible_chunks']
     del parents,weights,bits,owners,cid_keys,before
     for connection in legacy_connections.values():connection.close()
@@ -211,6 +224,7 @@ def audit(root,config,run,out):
         new_selected_physical_leaf_records=db.execute('SELECT count(*)FROM selected WHERE origin>0').fetchone()[0],
         script_sha256=script_sha,lexical_source_bindings_independently_verified=True,formal_R1=0,formal_R3=0,formal_R4=0,
         structural_scope_reference_verification=structural_proof,
+        wiki_section_reference_verification=wiki_proof,
         scope='All selected original rows, actual BM25 documents, byte pointers, frozen parents and nullable metadata checked; exact-key rather than per-row graph independently reconstructs complete exact/family/observed-edge selection. Two real queries equal an oracle over every selected original text. Query equality is not independent agronomic Hit@5, semantic recall, factual or formal acceptance. All existing frozen source permissions/splits preserved.')
     view.close();db.close();parent.cache_clear()
     for h in handles.values():h.close()

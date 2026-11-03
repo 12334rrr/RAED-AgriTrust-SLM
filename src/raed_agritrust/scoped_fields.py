@@ -6,7 +6,7 @@ from . import field_layer
 from .data_pipeline.contract import text_hash
 from .language_reconciliation import mask_wiki_markers
 
-VERSION='scoped-context-mentions-v1'
+VERSION='scoped-context-mentions-v2'
 FIELDS=('crop','region','growth_stage','applicable_conditions')
 
 
@@ -40,7 +40,11 @@ def annotate_scopes(chunk,review):
             a,b=s['chunk_span']
             if type(a)is not int or type(b)is not int or not 0<=a<b<=len(text):raise ValueError('source field span invalid')
             if text_hash(text[a:b])!=s['text_sha256']:raise ValueError('source field text changed')
-            scopes.append((a,b,s['language_from_compatible_source_tag'],text[a:b],s['field']))
+            working=text[a:b]
+            if s.get('parser_markers_masked'):
+                working,_=mask_wiki_markers(working)
+                if text_hash(working)!=s.get('working_text_sha256'):raise ValueError('scoped wiki marker replay differs')
+            scopes.append((a,b,s['language_from_compatible_source_tag'],working,s['field']))
     records=[]
     for a,b,language,working,kind in scopes:
         original=text[a:b];body=field_layer.normalise(working);fields={};rejected=[]

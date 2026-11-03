@@ -25,6 +25,14 @@ class WikiProseChunkTests(unittest.TestCase):
         result=project(row,self.rules(),self.cfg());self.assertEqual(len(result['chunks']),1)
         self.assertNotIn('bibliography',result['chunks'][0]['text']);self.assertNotIn('* Wheat',result['chunks'][0]['text'])
 
+    def test_observed_chinese_bibliography_variants_are_not_prose(self):
+        for title in ['參考','參考來源','書目','著作與論文','進一步閱讀']:
+            row=self.setup_row('Wheat grows in suitable soil.\n\n## '+title+'\n\nWheat bibliography is cited here.\n\n## 栽培\n\nWheat irrigation affects crop growth.')
+            with self.subTest(title=title):
+                chunks=project(row,self.rules(),self.cfg())['chunks']
+                self.assertEqual(len(chunks),2)
+                self.assertFalse(any('bibliography' in c['text'] for c in chunks))
+
     def test_additional_plural_risk_does_not_bypass_parent_gate(self):
         row=self.setup_row('Wheat grows in suitable soil.\n\nPesticides are mentioned in the source.')
         self.assertEqual(project(row,self.rules(),self.cfg())['chunks'],[])

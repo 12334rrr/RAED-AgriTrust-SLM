@@ -49,3 +49,42 @@ class LanguageTests(unittest.TestCase):
         clean,spans=mask_wiki_markers(c['text']);self.assertEqual(len(clean),len(c['text']));self.assertEqual(len(spans),2)
         r=reconcile(p,c);self.assertEqual(r['resolved_language'],'en');self.assertEqual(r['status'],'wiki_parser_marker_reconciled')
         self.assertFalse(r['language_gold_verified'])
+
+    def wiki_row(self,text):
+        p,c=self.make('',text)
+        p['metadata']['titles']=[];p['content']['text']=c['text']=text;c['char_end']=len(text);c['doc_version']=text_hash(text)
+        p['upstream_locator']=dict(type='wiki_parsed_prose',path='data/raw/wikipedia/enwiki/snapshot.xml.bz2')
+        p['metadata'].update(language='en',canonical_url='https://en.wikipedia.org/w/index.php?curid=1',wiki_derivation={'original_parent_ref':{'language':'en'}})
+        c.update(source_family='f',split='train')
+        return p,c
+
+    def test_embedded_foreign_name_does_not_erase_english_prose_or_get_translated(self):
+        from raed_agritrust.scoped_fields import annotate_scopes
+        text='Rice production in Japan includes 日本の棚田百選一覧 among local names. Irrigation affects crop yield.[参考16]'
+        p,c=self.wiki_row(text);r=reconcile(p,c)
+        self.assertEqual(r['status'],'wiki_partial_body_scope_recorded');self.assertIsNone(r['resolved_language'])
+        self.assertEqual(r['excluded_non_latin_tokens'][0]['surface'],'日本の棚田百選一覧')
+        self.assertGreater(r['readable_tagged_chars'],70);r['text_sha256']=text_hash(text)
+        fields=annotate_scopes(c,r)
+        self.assertTrue(fields['scopes']);self.assertFalse(r['language_gold_verified'])
+        for scope in fields['scopes']:
+            for excluded in r['excluded_non_latin_tokens']:
+                a,b=scope['scope_chunk_span'];lo,hi=excluded['chunk_span'];self.assertTrue(b<=lo or a>=hi)
+
+    def test_wiki_chinese_edition_latin_bibliography_is_not_promoted_to_english(self):
+        p,c=self.wiki_row('Agronomy textbook citation published by an international agricultural publisher.')
+        p['upstream_locator']['path']='data/raw/wikipedia/zhwiki/snapshot.xml.bz2';p['metadata'].update(language='zh',canonical_url='https://zh.wikipedia.org/w/index.php?curid=1',wiki_derivation={'original_parent_ref':{'language':'zh'}})
+        r=reconcile(p,c);self.assertIsNone(r['resolved_language']);self.assertFalse(r['segments'])
+
+    def test_wiki_partial_scope_cannot_turn_truncated_foreign_token_into_english(self):
+        # Include a second visible foreign token so the chunk still requires a partial scope.
+        p,c=self.wiki_row('Wheat uses ЖLongMixedScriptToken in a name with Травополье. Irrigation affects crop yield.')
+        start=c['text'].index('LongMixed');c['char_start']=start;c['text']=c['text'][start:]
+        r=reconcile(p,c)
+        self.assertEqual(r['excluded_non_latin_tokens'][0]['surface'],'LongMixedScriptToken')
+
+    def test_changed_scoped_marker_replay_is_rejected(self):
+        from raed_agritrust.scoped_fields import annotate_scopes
+        p,c=self.wiki_row('Wheat irrigation uses Травополье in an original name. Crop yield varies.[参考16]')
+        r=reconcile(p,c);r['text_sha256']=text_hash(c['text']);r['segments'][-1]['working_text_sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'marker replay differs'):annotate_scopes(c,r)
