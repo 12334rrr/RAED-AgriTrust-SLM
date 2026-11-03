@@ -1,0 +1,80 @@
+{
+  "R2": "not_measured",
+  "current_dashboard_members_checked": 10,
+  "domain_expert_available": false,
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "gpu_48gb_available": false,
+  "http": {
+    "browser_visual_test": false,
+    "chunk_id": "cb4d3135700b983139ccc45be26171e8a4d0b4fbe042e03872b016a4a305397a",
+    "excluded_scientific_symbol": "ФC31",
+    "formal_R1": 0,
+    "negative_statuses": {
+      "external_host": 403,
+      "invalid_id": 400
+    },
+    "raw_xml_reparse_verified": true,
+    "review_run": "scoped-fields-20261103-02",
+    "status": 200
+  },
+  "language_report": {
+    "formal_R1": 0,
+    "jats_chunks_verified": 10,
+    "jats_excluded_token_occurrences": 70,
+    "jats_raw_files": 4,
+    "jats_readable_tagged_chars": 12685,
+    "language_confusion_matrix": null,
+    "limitation": "Exact source field tag/range evidence, not expert language identification. Existing chunk labels and active index unchanged; English vocabulary cannot be globally applied to multilingual title text.",
+    "old_unsupported_with_readable_tagged_segment": 1683,
+    "raw_xml_files": 50,
+    "rows": 4696,
+    "schema_version": "field-bound-language-review-v3",
+    "segment_review_reasons": {
+      "missing_source_language_tag": 743,
+      "non_latin_token_requires_review": 70,
+      "other_script_inside_english_field": 76,
+      "short_or_script_incompatible_with_source_tag": 6,
+      "short_scope_not_language_gold": 10
+    },
+    "statuses": {
+      "field_languages_recorded": 1536,
+      "has_readable_tagged_segment": 4301,
+      "jats_partial_field_scope_recorded": 10,
+      "mixed_field_scripts": 1882,
+      "partial_field_scope_pending": 536,
+      "wiki_content_language_review_pending": 16,
+      "wiki_parser_marker_reconciled": 2598
+    },
+    "unique_parents": 3564,
+    "xml_parent_bindings_verified": 2067
+  },
+  "scoped_fields_report": {
+    "active_snapshot": "global-selected-41-scope-20261031-index",
+    "corpus_sha256": "ca3eaaa079293f83bcadcb5847040f4bea22a009382304ba93951f7416e89d0a",
+    "counts": {
+      "applicable_conditions_mention": 710,
+      "crop_mention": 1474,
+      "growth_stage_mention": 626,
+      "no_supported_scope": 395,
+      "region_mention": 1357,
+      "rejected_matches": 0,
+      "rows": 4696,
+      "scoped_mentions_available": 4301
+    },
+    "formal_R1": 0,
+    "language_population": 4696,
+    "limitation": "Re-extracted affected scopes only; not all million rows, expert quality or applicability. Frozen original field layer unchanged.",
+    "previously_unsupported_mentions": {
+      "applicable_conditions_mention": 250,
+      "crop_mention": 611,
+      "growth_stage_mention": 356,
+      "region_mention": 118
+    },
+    "schema_version": "scoped-context-mentions-v1"
+  },
+  "tests_passed": 772,
+  "unchanged_non_jats_rows": 4686,
+  "user_current_priority": "data_only_no_full_system_acceptance"
+}

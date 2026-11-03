@@ -10,6 +10,9 @@ from raed_agritrust.data_pipeline.contract import digest,text_hash
 from raed_agritrust.data_pipeline.adapters import iter_agris
 from raed_agritrust.language_reconciliation import reconcile,VERSION
 import raed_agritrust.language_reconciliation as language_module
+from raed_agritrust.jats_language import reconcile_jats
+from raed_agritrust.data_pipeline import jats
+import raed_agritrust.jats_language as jats_language_module
 
 
 def main():
@@ -19,11 +22,11 @@ def main():
     import re
     if not re.fullmatch('[a-z0-9][a-z0-9-]{2,90}',a.run_id):p.error('invalid run id')
     dest=root/'data/processed/language-review'/a.run_id;dest.mkdir(parents=True,exist_ok=False)
-    issues_path=root/a.issues;refs=[binding(root,issues_path),binding(root,Path(__file__)),binding(root,Path(language_module.__file__))];issues=[json.loads(s) for s in issues_path.read_text().splitlines()]
+    issues_path=root/a.issues;refs=[binding(root,issues_path),binding(root,Path(__file__)),binding(root,Path(language_module.__file__)),binding(root,Path(jats_language_module.__file__)),binding(root,Path(jats.__file__))];issues=[json.loads(s) for s in issues_path.read_text().splitlines()]
     if len({r['chunk_id'] for r in issues})!=len(issues):raise ValueError('duplicate issue id')
     pp=root/'data/manifests/active-consolidated-index.json';pointer=json.loads(pp.read_text());mp=verify(root,dict(path=pointer['consumption_path'],sha256=pointer['consumption_sha256']))
     refs.extend([binding(root,pp),binding(root,mp)]);m=json.loads(mp.read_text());v=View(root,m,root/'data/processed/acquisition-release'/pointer['run_id'])
-    parents={};handles={};wanted=defaultdict(dict);rows=[];counts=Counter();reasons=Counter();readable_old_unsupported=0
+    parents={};handles={};wanted=defaultdict(dict);jats_records={};rows=[];counts=Counter();reasons=Counter();readable_old_unsupported=0
     try:
         for issue in issues:
             row=v.get(issue['chunk_id']);md=row['context_metadata_provenance'];ref=md['parent_reference'];key=(ref['path'],md['parent_record_id'])
@@ -37,7 +40,14 @@ def main():
                     wanted[loc['path']].setdefault((loc['upstream_id'],loc['position']),[]).append(par)
             par=parents[key]
             if text_hash(row['text'])!=issue['text_sha256']:raise ValueError('issue/text binding differs')
-            result=reconcile(par,row);result.update(original_declared_language=issue['declared'],original_coarse_script=issue['script'],
+            if par['upstream_locator']['type']=='jats_xml':
+                loc=par['upstream_locator'];key_xml=(loc['path'],par['source_hash'])
+                if key_xml not in jats_records:
+                    raw=verify(root,dict(path=loc['path'],sha256=par['source_hash']));refs.append(binding(root,raw));jats_records[key_xml]=jats.read(raw)
+                result=reconcile_jats(par,row,jats_records[key_xml])
+            else:
+                result=reconcile(par,row)
+            result.update(original_declared_language=issue['declared'],original_coarse_script=issue['script'],
                                                    old_vocabulary_supported=issue['supported'],parent_reference=ref,parent_record_id=key[1],
                                                    source_hash=par['source_hash'],source_locator=par['upstream_locator'],text_sha256=issue['text_sha256'])
             rows.append(result);counts[result['status']]+=1;counts['mixed_field_scripts']+=int(result.get('mixed_field_scripts',False))
@@ -62,12 +72,15 @@ def main():
     finally:
         v.close()
         for h in handles.values():h.close()
-    for r in rows:r['xml_fields_verified']=r['source_locator']['type']=='agris'
+    for r in rows:r['xml_fields_verified']=r['source_locator']['type']=='agris' or r.get('raw_reparse_verified',False)
     for ref in refs:verify_binding(root,ref)
     output=dest/'field-language-review.jsonl'
     with output.open('w') as f:
         for r in rows:f.write(json.dumps(r,ensure_ascii=False,sort_keys=True)+'\n')
     report=dict(schema_version=VERSION,rows=len(rows),unique_parents=len(parents),raw_xml_files=len(wanted),xml_parent_bindings_verified=verified,
+                jats_raw_files=len(jats_records),jats_chunks_verified=sum(r.get('raw_reparse_verified',False) for r in rows),
+                jats_readable_tagged_chars=sum(r.get('readable_tagged_chars',0) for r in rows if r.get('raw_reparse_verified')),
+                jats_excluded_token_occurrences=sum(len(r.get('excluded_non_latin_tokens',[])) for r in rows),
                 statuses=dict(counts),segment_review_reasons=dict(reasons),old_unsupported_with_readable_tagged_segment=readable_old_unsupported,
                 formal_R1=0,language_confusion_matrix=None,limitation='Exact source field tag/range evidence, not expert language identification. Existing chunk labels and active index unchanged; English vocabulary cannot be globally applied to multilingual title text.')
     dump(dest/'report.json',report);dump(dest/'manifest.json',dict(inputs=refs,outputs=[binding(root,output),binding(root,dest/'report.json')]))

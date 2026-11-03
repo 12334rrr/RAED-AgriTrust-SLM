@@ -5,7 +5,7 @@ from .data_pipeline.contract import normalize, text_hash
 from .data_pipeline.quality import LANG_CODES
 from .field_layer import detect_script
 
-VERSION='field-bound-language-review-v2'
+VERSION='field-bound-language-review-v3'
 PATTERNS={'latin':r'[A-Za-zÀ-ÿ]','cjk':r'[\u3400-\u4dbf\u4e00-\u9fff]',
           'cyrillic':r'[\u0400-\u04ff]','arabic':r'[\u0600-\u06ff]',
           'kana':r'[\u3040-\u30ff]','hangul':r'[\uac00-\ud7af]'}
