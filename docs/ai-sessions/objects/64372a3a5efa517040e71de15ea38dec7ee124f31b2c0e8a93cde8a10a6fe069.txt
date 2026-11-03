@@ -1,0 +1,33 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "confidence_interval": null,
+  "counts": {
+    "dev_source_candidates": 39383,
+    "dev_token_length": 7698902,
+    "formal_evaluation_gate_blocked": 79206,
+    "reserved_r4_non_test_source_chunks": 2129,
+    "source_candidates_scanned": 802956,
+    "test_source_candidates": 39823,
+    "test_token_length": 7818188
+  },
+  "cross_split_documents": 0,
+  "cross_split_families": 0,
+  "formal_R2_eligible": false,
+  "formal_evaluation_index": false,
+  "hit_at_5": null,
+  "limitation": "Separate dev/test annotation candidates only; train and reserved non-test R4 families excluded. Source quality is unqualified, formal evaluation gate rejects every member. Existing R4 original split mismatches are recorded, not silently relabeled or passed.",
+  "r4_family_non_test_conflicts": 368,
+  "r4_split_proposals": {
+    "quarantine_source_split_mismatch": 570,
+    "retain_candidate_pending_expert_and_semantic_review": 20
+  },
+  "schema_version": "retrieval-annotation-source-scope-v2",
+  "source_scan_logical_sha256": "d94db2466dc7483f4df28f4219183d4f3c39d41d920c64b2d6c3090baada3b7e",
+  "source_splits": {
+    "dev": 39596,
+    "test": 39823,
+    "train": 723537
+  },
+  "status": "complete",
+  "test_source_families": 14589
+}

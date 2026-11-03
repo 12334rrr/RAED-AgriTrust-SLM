@@ -1,0 +1,24 @@
+{
+  "answerability": "null until source-bound expert review; no positive qrels for unanswerable queries",
+  "bm25_top_k": 10,
+  "disagreement": "pending_adjudication; no majority vote or automatic promotion",
+  "formal_export": "Requires reviewed independence, answerability, all pooled candidates, qualified evidence and protocol-bound measurement; this annotation pool is unqualified",
+  "non_safety_reviewers": 1,
+  "outside_pool_search": "Required recorded source-bound search; random audit is incomplete and cannot prove absence",
+  "pesticide_safety_reviewers": 2,
+  "policy_revision": 2,
+  "purpose": "Candidate annotation preparation; no automatic qrels or R2 acceptance",
+  "query_provenance": "Project-authored AI-assisted constructed scenarios, not farmer records; writer has prior project context. Freeze before retrieval; independent provenance remains pending real review.",
+  "random_outside_top_k": 5,
+  "random_seed": "annotation-pilot-20261103-v1",
+  "rank_blind_review_order": true,
+  "relevance_grades": {
+    "0": "No usable evidence for the consultation, including mere topic/commodity mention or out-of-scope material",
+    "1": "Directly useful partial evidence for a necessary subquestion; more evidence or clarification required",
+    "2": "Substantive evidence directly addresses the consultation and its stated conditions"
+  },
+  "reserved_families": "Every existing R4 family remains reserved; non-test R4 families excluded from development annotation. Original source split is immutable; conflicts quarantined.",
+  "schema_version": "retrieval-annotation-plan-v1",
+  "source_scope": "original_role_title_integrity_dev_and_test_separate_no_train",
+  "unjudged": "null; never infer zero"
+}

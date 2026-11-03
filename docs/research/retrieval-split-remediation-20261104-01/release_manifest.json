@@ -1,0 +1,275 @@
+{
+  "baseline_commit": "7641c9e",
+  "current_engineering_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "formal_acceptance_granted": false,
+  "local_artifacts": [
+    {
+      "bytes": 2002,
+      "mtime_ns": 1793722146079076612,
+      "path": "data/processed/consultation-queries/consultation-queries-20261104-01/manifest.json",
+      "sha256": "88c50b50dcbdcd209a51c05c9b752e03af2b505326c92ce40a6d97b78bb4bc40"
+    },
+    {
+      "bytes": 5771,
+      "mtime_ns": 1793722107833965201,
+      "path": "data/processed/retrieval-annotation-scope/retrieval-annotation-scope-20261104-01/manifest.json",
+      "sha256": "c09dbf3999b3fb3c6de479a78320fa7cb1708dcb1f5bf44c5ee90b95cacd9437"
+    },
+    {
+      "bytes": 2891,
+      "mtime_ns": 1793722647721993610,
+      "path": "data/processed/retrieval-review/retrieval-review-20261104-01/manifest.json",
+      "sha256": "fe6dd3dd02f1d88d9e8369728c586eb8b3d6fe0d8bdd2b2507169b87079ed418"
+    },
+    {
+      "bytes": 9164,
+      "mtime_ns": 1793723747180528816,
+      "path": "data/processed/retrieval-annotation-audit/retrieval-annotation-audit-20261104-01/manifest.json",
+      "sha256": "d67cd1adcc5053e0aa7e0149d7af464f07ca8724b437df3bb429fea0a1e2ad77"
+    },
+    {
+      "bytes": 2421,
+      "mtime_ns": 1793723141469989653,
+      "path": "data/processed/retrieval-annotation-reviews/consultation-reviews-empty-20261104-01/manifest.json",
+      "sha256": "cdef0c4abe10a2f58126238796dae09fe445f3f480fc2dcc6c3d9655551ea0e0"
+    },
+    {
+      "bytes": 26271,
+      "mtime_ns": 1793724570964158710,
+      "path": "data/eval/r4-test-source-candidates-20261104-03/manifest.json",
+      "sha256": "3de32a7edf834bb58db773156cfef7aae01965082e37797427f80d04fddf28d4"
+    },
+    {
+      "bytes": 1755,
+      "mtime_ns": 1793724703073706863,
+      "path": "data/processed/r4-source-audit/r4-source-audit-20261104-03/manifest.json",
+      "sha256": "b236c3be795c8f8d9e7b61d9af31bd08c11adff51418b67b089cd4d0cf58b2a8"
+    },
+    {
+      "bytes": 1520,
+      "mtime_ns": 1793724681728093558,
+      "path": "data/processed/r4-construction-audit/r4-construction-audit-20261104-03/manifest.json",
+      "sha256": "f08d02cc5c3f56b1fe88574a1d052cc2ad9f0dde3d148b81becb55d8aa80ceda"
+    },
+    {
+      "bytes": 1216,
+      "mtime_ns": 1793724777964346585,
+      "path": "data/processed/r4-reviewed/r4-test-source-empty-20261104-03/manifest.json",
+      "sha256": "b4d17a5a4dee68c6e5362eeefb8cc8319e00c5f7c12a701216538cc754b75043"
+    },
+    {
+      "bytes": 60656,
+      "mtime_ns": 1793724778093048178,
+      "path": "data/processed/evaluation-reservations/evaluation-reservations-20261104-02/manifest.json",
+      "sha256": "1286e1d334f260071a34c67c7913585a2b65aa95c733b1dd1a92ba11ed8d1124"
+    },
+    {
+      "bytes": 903,
+      "mtime_ns": 1793723870559872429,
+      "path": "data/manifests/active-retrieval-annotation.json",
+      "sha256": "05f6ac4070a870e7b4d2acbaa658079836a87ca123417c2e171fc6e3a3ba57be"
+    },
+    {
+      "bytes": 1662,
+      "mtime_ns": 1793724778095834887,
+      "path": "data/manifests/active-r4-candidates.json",
+      "sha256": "51bfba7d36b0983d3cf221ddb32e9c2c5a33c65c4e2f0acb4bd4dfe51b4fb14c"
+    },
+    {
+      "bytes": 362,
+      "mtime_ns": 1793724778094091845,
+      "path": "data/manifests/active-evaluation-reservations.json",
+      "sha256": "bc55dfe37c8310a504cea7a4205010d75825f9ccdadd7d017795d94f08bfffc2"
+    },
+    {
+      "bytes": 612,
+      "mtime_ns": 1793724354409566339,
+      "path": "data/processed/r4-construction-audit/r4-construction-audit-20261104-01/report.json",
+      "sha256": "cc1d07f81b3d57eccde34b46591c9c7c5e678f43679997600e858658eadf59cc"
+    },
+    {
+      "bytes": 1298,
+      "mtime_ns": 1793722107771878176,
+      "path": "data/processed/retrieval-annotation-scope/retrieval-annotation-scope-20261104-01/report.json",
+      "sha256": "64372a3a5efa517040e71de15ea38dec7ee124f31b2c0e8a93cde8a10a6fe069"
+    },
+    {
+      "bytes": 397,
+      "mtime_ns": 1793721507574646264,
+      "path": "data/interim/retrieval-review-20261103-02/_r4-source-split-audit.json",
+      "sha256": "b24ceee70625a3710059772e395ed669cb62c36ce8ec74315499633d389e6f63"
+    },
+    {
+      "bytes": 252,
+      "mtime_ns": 1793720422385134359,
+      "path": "data/interim/retrieval-review-20261103-02/_old-pool-audit.json",
+      "sha256": "9301cadb33907c3da9d7b1af1a2eee7691c9abb853f2a69bf9d5d821aa39c599"
+    },
+    {
+      "bytes": 9958,
+      "mtime_ns": 1793719721390877384,
+      "path": "docs/research/source-integrity-20261103-02/release_manifest.json",
+      "sha256": "52b912db126fbb8e0da814fb5a47c5f8ab6dcc87329c547400e4aa5785bcba25"
+    },
+    {
+      "bytes": 2979,
+      "mtime_ns": 1793724855355583933,
+      "path": "scripts/verify_annotation_release.py",
+      "sha256": "2e841befea4d052a98161d23706aae08a207bc445852e81bd5d8e6371f9f52db"
+    },
+    {
+      "bytes": 482,
+      "mtime_ns": 1793724911244230539,
+      "path": "data/processed/distillation-contract/heldout-guard-negative-20261104-02/report.json",
+      "sha256": "cf36e7511b0fbac730fa323266e73326e7afc074573a0a0803e444640987f05f"
+    },
+    {
+      "bytes": 4577,
+      "mtime_ns": 1793724911247693791,
+      "path": "data/processed/distillation-contract/heldout-guard-negative-20261104-02/reservation-guard.json",
+      "sha256": "39aaf1230fbe14ef5b1dc45f84373df1d66936866bb9f02ce96a417d48ce3cef"
+    },
+    {
+      "bytes": 8773,
+      "mtime_ns": 1793725041515211789,
+      "path": "docs/research/retrieval-split-remediation-20261104-01/progress.md",
+      "sha256": "f68716940a98f5b3de071b30011eedf66d3347c760cf472247905f675fe9a847"
+    },
+    {
+      "bytes": 5805,
+      "mtime_ns": 1793725088305725957,
+      "path": "docs/research/retrieval-split-remediation-20261104-01/report.json",
+      "sha256": "356f62f27d751922efe3ad5010dbb86294a9d9b6f6505019d0a86ee7921a15c4"
+    },
+    {
+      "bytes": 2835,
+      "mtime_ns": 1793724682785358357,
+      "path": "docs/adr/0022-original-splits-and-annotation-readiness.md",
+      "sha256": "8f20a54a81fd92fe620e0f448cffee74252f98075a9636c95b8aa4e2ab24b7ee"
+    },
+    {
+      "bytes": 4525,
+      "mtime_ns": 1793724682788810650,
+      "path": "docs/data/consultation-annotation.zh-CN.md",
+      "sha256": "341edc785666dd9368850a0e2e1168ff92e2db1e5b910e4dbf3672bfc9a9428d"
+    },
+    {
+      "bytes": 15057,
+      "mtime_ns": 1793720658506676696,
+      "path": "src/raed_agritrust/evaluation.py",
+      "sha256": "9384ae58a6d61f2a77519f2b23a059e0d2369a29efbb47af419b32194fd808f8"
+    },
+    {
+      "bytes": 15921,
+      "mtime_ns": 1793723833502272161,
+      "path": "src/raed_agritrust/auto_release/teacher_pilot.py",
+      "sha256": "fe2a8eef6604b1a8419a369dd1df58e50aef25323cfc4299b8da8ec0394a2382"
+    },
+    {
+      "bytes": 3223,
+      "mtime_ns": 1793724778110137226,
+      "path": "src/raed_agritrust/dashboard/evaluation_candidates.py",
+      "sha256": "ef68a0eb331e8d1b67487da017df96b83c0f0303b19fbfbfc3dfb7e420531624"
+    },
+    {
+      "bytes": 325,
+      "mtime_ns": 1793724913169422644,
+      "path": "data/interim/retrieval-review-20261103-02/_readiness-check-results.json",
+      "sha256": "c759171aa22818768624e16368a951411dc2dc92565ba2da4eede06f486f1f81"
+    },
+    {
+      "bytes": 1123,
+      "mtime_ns": 1793724918116368086,
+      "path": "data/interim/retrieval-review-20261103-02/_dashboard-final-http.json",
+      "sha256": "e69be9ceeb890e33fdd0ea11f1687cae360c5e0b72604cc6ccad4a395e550cbc"
+    },
+    {
+      "bytes": 29740,
+      "mtime_ns": 1793722396180205759,
+      "path": "data/eval/r4-test-source-candidates-20261104-01/manifest.json",
+      "sha256": "eda35b1a03cb6766404568d1652ce76251cefeb5e6ab0e88dec69f1403a5a926"
+    },
+    {
+      "bytes": 25911,
+      "mtime_ns": 1793724334304637698,
+      "path": "data/eval/r4-test-source-candidates-20261104-02/manifest.json",
+      "sha256": "d0744d1a9adbbf123ab3bec268f3a6035643bcb2a4e2c5093316239bd852eb8d"
+    },
+    {
+      "bytes": 1260,
+      "mtime_ns": 1793724543995820610,
+      "path": "docs/ai-sessions/2026-11-04-r4-span-failure/manifest.json",
+      "sha256": "ae98be71965a89cd6b596512db57f34eb7d32772eee5e668345905bb23c7edfe"
+    }
+  ],
+  "schema_version": "retrieval-split-remediation-release-v1",
+  "scope": "Frozen current candidate audit and review preparation only; all raw files remain controlled local. Failed and prior candidate versions are reserved but never added to current qualified counts.",
+  "verification_manifests": [
+    {
+      "bytes": 2002,
+      "mtime_ns": 1793722146079076612,
+      "path": "data/processed/consultation-queries/consultation-queries-20261104-01/manifest.json",
+      "sha256": "88c50b50dcbdcd209a51c05c9b752e03af2b505326c92ce40a6d97b78bb4bc40"
+    },
+    {
+      "bytes": 5771,
+      "mtime_ns": 1793722107833965201,
+      "path": "data/processed/retrieval-annotation-scope/retrieval-annotation-scope-20261104-01/manifest.json",
+      "sha256": "c09dbf3999b3fb3c6de479a78320fa7cb1708dcb1f5bf44c5ee90b95cacd9437"
+    },
+    {
+      "bytes": 2891,
+      "mtime_ns": 1793722647721993610,
+      "path": "data/processed/retrieval-review/retrieval-review-20261104-01/manifest.json",
+      "sha256": "fe6dd3dd02f1d88d9e8369728c586eb8b3d6fe0d8bdd2b2507169b87079ed418"
+    },
+    {
+      "bytes": 9164,
+      "mtime_ns": 1793723747180528816,
+      "path": "data/processed/retrieval-annotation-audit/retrieval-annotation-audit-20261104-01/manifest.json",
+      "sha256": "d67cd1adcc5053e0aa7e0149d7af464f07ca8724b437df3bb429fea0a1e2ad77"
+    },
+    {
+      "bytes": 2421,
+      "mtime_ns": 1793723141469989653,
+      "path": "data/processed/retrieval-annotation-reviews/consultation-reviews-empty-20261104-01/manifest.json",
+      "sha256": "cdef0c4abe10a2f58126238796dae09fe445f3f480fc2dcc6c3d9655551ea0e0"
+    },
+    {
+      "bytes": 26271,
+      "mtime_ns": 1793724570964158710,
+      "path": "data/eval/r4-test-source-candidates-20261104-03/manifest.json",
+      "sha256": "3de32a7edf834bb58db773156cfef7aae01965082e37797427f80d04fddf28d4"
+    },
+    {
+      "bytes": 1755,
+      "mtime_ns": 1793724703073706863,
+      "path": "data/processed/r4-source-audit/r4-source-audit-20261104-03/manifest.json",
+      "sha256": "b236c3be795c8f8d9e7b61d9af31bd08c11adff51418b67b089cd4d0cf58b2a8"
+    },
+    {
+      "bytes": 1520,
+      "mtime_ns": 1793724681728093558,
+      "path": "data/processed/r4-construction-audit/r4-construction-audit-20261104-03/manifest.json",
+      "sha256": "f08d02cc5c3f56b1fe88574a1d052cc2ad9f0dde3d148b81becb55d8aa80ceda"
+    },
+    {
+      "bytes": 1216,
+      "mtime_ns": 1793724777964346585,
+      "path": "data/processed/r4-reviewed/r4-test-source-empty-20261104-03/manifest.json",
+      "sha256": "b4d17a5a4dee68c6e5362eeefb8cc8319e00c5f7c12a701216538cc754b75043"
+    },
+    {
+      "bytes": 60656,
+      "mtime_ns": 1793724778093048178,
+      "path": "data/processed/evaluation-reservations/evaluation-reservations-20261104-02/manifest.json",
+      "sha256": "1286e1d334f260071a34c67c7913585a2b65aa95c733b1dd1a92ba11ed8d1124"
+    },
+    {
+      "bytes": 4577,
+      "mtime_ns": 1793724911247693791,
+      "path": "data/processed/distillation-contract/heldout-guard-negative-20261104-02/reservation-guard.json",
+      "sha256": "39aaf1230fbe14ef5b1dc45f84373df1d66936866bb9f02ce96a417d48ce3cef"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "confidence_interval": null,
+  "counts": {
+    "dev": 24,
+    "test": 48
+  },
+  "cross_split_lexical_review": [],
+  "exact_r4_question_or_answer_copies": 0,
+  "expert_qrels": 0,
+  "formal_R2_queries": 0,
+  "hit_at_5": null,
+  "known_dev_questions_promoted_to_test": 0,
+  "languages": {
+    "en": 34,
+    "zh": 38
+  },
+  "limitations": [
+    "New constructed questions frozen before this bundle retrieval; writer had prior project context, not independent farmer sampling or proof of zero corpus exposure.",
+    "Exact/character overlap checks are not semantic duplicate or full corpus-copy recall calibration.",
+    "Test denotes held-out annotation candidates, not expert-approved test gold. Null answerability stays unknown."
+  ],
+  "pesticide_safety_queries": 16,
+  "schema_version": "constructed-consultation-candidate-bundle-v1",
+  "status": "frozen_candidate_queries"
+}

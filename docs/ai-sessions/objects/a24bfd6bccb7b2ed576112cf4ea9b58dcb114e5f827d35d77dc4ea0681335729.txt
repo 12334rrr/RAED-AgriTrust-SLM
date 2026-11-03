@@ -1,0 +1,21 @@
+{
+  "confidence_interval": null,
+  "formal_R2_eligible": false,
+  "hit_at_5": null,
+  "limitations": [
+    "Roster hashes do not by themselves establish human identity or competence; independently controlled records still required.",
+    "No majority-vote adjudication, null-to-zero conversion, missing-pool-label omission or top10 absence as proof of unanswerability.",
+    "Source quality remains unqualified: reviewed annotation, if any, is not a formal R2 export or result. Candidate dev/test split is retained."
+  ],
+  "pending_queries": 72,
+  "query_candidates": 72,
+  "reviewed_qrel_rows": 0,
+  "reviewed_queries": 0,
+  "schema_version": "controlled-consultation-review-import-v1",
+  "status": "pending_expert_review",
+  "synthetic_review_inputs": false,
+  "target_counts": {
+    "evidence_pending_expert_review": 1080,
+    "query_pending_expert_review": 72
+  }
+}

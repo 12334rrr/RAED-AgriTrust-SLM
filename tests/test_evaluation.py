@@ -159,6 +159,27 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaises(EvaluationError):
             self.load()
 
+    def test_pending_or_string_answerability_is_not_coerced_to_refusal(self):
+        for value in (None, 'false', 'true', 0, 1):
+            with self.subTest(value=value):
+                self.write('queries.jsonl', [dict(QUERIES[0], answerable=value), *QUERIES[1:]])
+                with self.assertRaises(EvaluationError):self.load()
+
+    def test_graded_relevance_is_not_coerced_or_overwritten(self):
+        for grade in (None, True, -1, 1.7, '2'):
+            with self.subTest(grade=grade):
+                self.write('qrels.jsonl', [dict(QRELS[0], relevance=grade), QRELS[1]])
+                with self.assertRaises(EvaluationError):self.load()
+        for duplicate in (QRELS[0], dict(QRELS[0], relevance=0)):
+            self.write('qrels.jsonl', QRELS+[duplicate])
+            with self.assertRaises(EvaluationError):self.load()
+
+    def test_answerable_query_requires_positive_relevance_but_zero_grades_can_be_retained(self):
+        self.write('qrels.jsonl', [dict(QRELS[0], relevance=0), QRELS[1]])
+        with self.assertRaises(EvaluationError):self.load()
+        self.write('qrels.jsonl', QRELS+[dict(query_id='q001', chunk_id='doc002#c001', relevance=0)])
+        dataset=self.load();self.assertEqual(dataset.qrels['q001']['doc002#c001'],0)
+
     def test_qrels_pointing_at_an_unknown_chunk_is_rejected(self):
         self.write("qrels.jsonl", QRELS + [
             {"query_id": "q002", "chunk_id": "doc999#c001", "relevance": 1}

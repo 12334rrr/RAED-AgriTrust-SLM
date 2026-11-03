@@ -487,6 +487,13 @@ function renderAcceptance() {
   const head = panel('达标与校验', '当前视图：' + (state.acceptTab === 'r9' ? 'R1–R9 项目口径核算（readiness-report-v2）' : '工程校验、统计口径与复现信息'));
   head.box.prepend(tabBar);
   $('acceptance').replaceChildren(head.box);
+  const annotation = make('p', 'chart-note', '正在读取当前评测候选审计…');
+  head.box.append(annotation);
+  api('/api/evaluation-candidates').then(d => {
+    if (!annotation.isConnected) return;
+    if (d.status !== 'ready') {annotation.textContent = d.message; return;}
+    annotation.textContent = `当前冻结候选：R2 开发 ${num(d.R2.dev_queries)} 问、测试候选 ${num(d.R2.test_query_candidates)} 问、待标关系 ${num(d.R2.relationships)} 条，已复核 ${num(d.R2.reviewed_queries)} 问，Hit@5 与区间未测。R4 ${num(d.R4.candidates)} 题、${d.R4.dimensions} 维、农药 ${num(d.R4.pesticide_candidates)} 题（距100题缺 ${d.R4.pesticide_minimum_gap}），已复核 ${num(d.R4.expert_reviewed)}；旧版 ${num(d.R4.prior_split_quarantined)} 题因原文拆分不符待隔离。${num(d.reserved_families)} 个来源族持续排除训练。${d.message}`;
+  }).catch(() => {if (annotation.isConnected) annotation.textContent = '当前评测候选审计不可读取或版本已变化；不沿用历史数量判定。';});
   if (state.acceptTab === 'r9') renderReadiness();
   else renderAudit();
 }

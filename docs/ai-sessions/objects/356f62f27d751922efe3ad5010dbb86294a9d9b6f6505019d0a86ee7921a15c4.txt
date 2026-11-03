@@ -1,0 +1,174 @@
+{
+  "R1": {
+    "confirmed_qualified": 0,
+    "current_unqualified_original_candidates": 802956,
+    "engineering": 1011524,
+    "min_gap_before_other_quality_losses": 195593,
+    "original_role_upper_bound": 804407,
+    "target": 1000000
+  },
+  "R2": {
+    "confidence_interval": null,
+    "contexts": 692,
+    "dev_queries": 24,
+    "expert_qrels": 0,
+    "formal_queries": 0,
+    "hit_at_5": null,
+    "pending_relations": 1080,
+    "test_constructed_candidates": 48
+  },
+  "R3": {
+    "confidence_interval": null,
+    "expert_grounding_rate": null,
+    "formal": 0,
+    "new_generated": 0,
+    "teacher_cost_this_turn": 0,
+    "teacher_enabled": false
+  },
+  "R4": {
+    "candidate_pesticide_gap": 100,
+    "candidate_total_gap": 40,
+    "candidates": 460,
+    "current_candidate_version": "r4-test-source-candidates-20261104-03",
+    "dimensions": 4,
+    "exact_question_overlap_with_prior590": 11,
+    "expert_formal": 0,
+    "failed460_non_original_citation_spans": 57,
+    "pesticide_candidates": 0,
+    "prior519_literal_flagged": 102,
+    "prior590_actual_source_splits": {
+      "dev": 28,
+      "test": 20,
+      "train": 542
+    },
+    "prior590_split_quarantined": 570,
+    "semantic_independence_pending": true
+  },
+  "annotation_source_counts": {
+    "dev": 39383,
+    "test": 39823
+  },
+  "current_engineering_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "dashboard": {
+    "api_status": 200,
+    "gui_limitation": "Computer-use inventory reported Mac locked; browser.user unavailable; no current-turn visual claim. Javascript syntax and actual HTTP metadata checked.",
+    "gui_verified": false,
+    "pid": 4120,
+    "status": {
+      "R2": {
+        "confidence_interval": null,
+        "dev_queries": 24,
+        "formal_queries": 0,
+        "hit_at_5": null,
+        "relationships": 1080,
+        "reviewed_queries": 0,
+        "test_query_candidates": 48
+      },
+      "R4": {
+        "candidates": 460,
+        "dimensions": 4,
+        "expert_reviewed": 0,
+        "formal": 0,
+        "pesticide_candidates": 0,
+        "pesticide_minimum_gap": 100,
+        "prior_split_quarantined": 570
+      },
+      "message": "只展示冻结候选审计。构造问题不是农户实录；相关性、可答性与独立性待真实复核。农药候选均为研究背景缺条件拒答，不能证明登记剂量能力；正式R1–R4均未完成。",
+      "reserved_families": 765,
+      "run_id": "global-selected-41-wiki-sections-20261103-index",
+      "scope": "frozen_annotation_audit_metadata_not_acceptance",
+      "status": "ready"
+    }
+  },
+  "family_reservations": 765,
+  "formal_acceptance_granted": false,
+  "independent_audit": {
+    "annotation_members_checked": 79206,
+    "bm25_scalar_probes": [
+      {
+        "hits": 10,
+        "ids_scores_equal": true,
+        "language": "zh",
+        "query_id": "consult-dev-001",
+        "source_text_token_statistics": true,
+        "split": "dev"
+      },
+      {
+        "hits": 10,
+        "ids_scores_equal": true,
+        "language": "en",
+        "query_id": "consult-dev-013",
+        "source_text_token_statistics": true,
+        "split": "dev"
+      },
+      {
+        "hits": 10,
+        "ids_scores_equal": true,
+        "language": "zh",
+        "query_id": "consult-test-candidate-3128ea4cdee76134e936",
+        "source_text_token_statistics": true,
+        "split": "test"
+      },
+      {
+        "hits": 10,
+        "ids_scores_equal": true,
+        "language": "en",
+        "query_id": "consult-test-candidate-53714367d95bee299eb3",
+        "source_text_token_statistics": true,
+        "split": "test"
+      }
+    ],
+    "confidence_interval": null,
+    "contexts_checked": 692,
+    "expert_qrels": 0,
+    "formal_R2_queries": 0,
+    "historical_dev_questions_unchanged": 24,
+    "hit_at_5": null,
+    "limitation": "Mechanical source/split/span/context/DF checks only. Four scalar ranking probes do not establish query independence, relevance, semantic duplicate recall, corpus quality or R2 accuracy.",
+    "original_source_rows_scanned": 802956,
+    "original_splits": {
+      "dev": 39596,
+      "test": 39823,
+      "train": 723537
+    },
+    "queries_checked": 72,
+    "query_splits": {
+      "dev": 24,
+      "test": 48
+    },
+    "relationships_checked": 1080,
+    "schema_version": "independent-consultation-annotation-audit-v1",
+    "scope_counts": {
+      "dev_chunks": 39383,
+      "dev_length": 7698902,
+      "test_chunks": 39823,
+      "test_length": 7818188
+    },
+    "status": "passed",
+    "trace_channels": {
+      "bm25": 720,
+      "nonranked_random_outside_top10": 360
+    },
+    "unlabelled_evidence_relations": 1080
+  },
+  "limitations": [
+    "Source quality and purpose-qualified formal corpus not established.",
+    "Constructed consultations and cloze span tasks remain pending semantic independence and real expert review.",
+    "Limited literal/same-sentence rules have no calibrated recall/precision or taxonomy validation. No pesticide candidates generated by current strict rules; not proof of corpus-wide absence.",
+    "Current candidate verifier cannot grant future full qualified R1-R4 acceptance.",
+    "Expert, controlled identity/authorization reviews, approved source egress and concrete generation budget remain missing; R7/GPU/full system work deferred by user."
+  ],
+  "schema_version": "retrieval-split-remediation-report-v1",
+  "status": "in_progress",
+  "verification": {
+    "cli_help_checks": 11,
+    "full_tests": 851,
+    "full_tests_passed": true,
+    "historical_baseline_accept_exit": 1,
+    "historical_baseline_accept_reason": "active snapshot differs; diagnostic correctly rejects stale frozen pointer",
+    "integrity_only_exit": 0,
+    "node_syntax_passed": true,
+    "readiness_exit": 2,
+    "tampered_reference_exit": 1
+  }
+}

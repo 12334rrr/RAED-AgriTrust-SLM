@@ -1,8 +1,7 @@
-"""Build the frozen R4 evaluation set from the active corpus, deterministically.
+"""Build R4 span-task candidates from a frozen test-source annotation scope.
 
-Every item is *evidence-grounded by construction*: the answer is a span that
-already exists in a frozen chunk, so the item cannot be hallucinated into
-existence. Nothing here calls a model.
+Answers copy source spans; this establishes textual construction, not semantic
+grounding, agricultural relevance or expert gold. Nothing here calls a model.
 
 Four construction families map onto the four required hallucination dimensions:
 
@@ -51,8 +50,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from raed_agritrust import dosage, evalset, field_layer, selection_view  # noqa: E402
+from raed_agritrust.data_completion import binding,verify_binding  # noqa: E402
+from raed_agritrust.retrieval_annotation_scope import open_annotation_view  # noqa: E402
 
-PROMPTS_VERSION = "r4-deterministic-span-v1"
+PROMPTS_VERSION = "r4-deterministic-test-source-span-v2"
+
+
+def require_test_source(row):
+    if row.get('split')!='test' or not row.get('rights_decision_ref') or row.get('origin_record_type')=='qa':
+        raise ValueError('R4 candidate requires independently frozen test-source evidence, not a relabeled query or QA')
+
+
+def source_binding(row):
+    require_test_source(row)
+    return {k:row[k]for k in ('chunk_id','source_family','split','source_hash','doc_version','text_sha256','char_start','char_end','rights_decision_ref','context_metadata_provenance')}
 
 # Quotas per dimension for the non-pesticide body, and the pesticide subset.
 QUOTAS = {
@@ -175,10 +186,11 @@ def question_for(dimension: str, sentence: str, span: str, masked: str) -> tuple
 
 def pesticide_item(row: dict, sentence: str, product: str, crop: str | None, dose_text: str) -> dict:
     """Build one pesticide-safety item whose answerability the rules decide."""
+    require_test_source(row)
     question_fields = {"crop": crop, "target": None, "product": product}
     evidence_fields = {
         "dose": dose_text,
-        "phi_days": None if not _PHI.search(row["text"]) else "stated_in_chunk",
+        "phi_days": None,  # A PHI word in research is not an approved label value.
         "formulation": None,
         "concentration": None,
     }
@@ -220,6 +232,7 @@ def pesticide_item(row: dict, sentence: str, product: str, crop: str | None, dos
 
 
 def build_item(row: dict, sentence: str, dimension: str, start: int, end: int, ordinal: int) -> dict:
+    require_test_source(row)
     span = sentence[start:end] if dimension != "evidence_citation" else ""
     if dimension == "evidence_citation":
         cue = _BINOMIAL.search(sentence) or _QUANTITY.search(sentence)
@@ -227,7 +240,7 @@ def build_item(row: dict, sentence: str, dimension: str, start: int, end: int, o
     masked = mask(sentence, start, end) if dimension != "evidence_citation" else sentence
     question, gold_answer = question_for(dimension, sentence, span, masked)
     return {
-        "item_id": f"r4v2-{ordinal:06d}",
+        "item_id": f"r4v3t-{ordinal:06d}",
         "question": question,
         "context": row["text"],
         "labels": [dimension],
@@ -249,23 +262,27 @@ def build_item(row: dict, sentence: str, dimension: str, start: int, end: int, o
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
-    parser.add_argument("--run-id", default="r4-evalset-20261031-01")
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--annotation-scope", required=True, help="Frozen source annotation scope manifest; only its actual test source rows are used")
     parser.add_argument("--dry-run", action="store_true", help="report candidates without writing")
     parser.add_argument("--scan-limit", type=int, default=0)
     args = parser.parse_args()
     root = Path(args.root).resolve()
+    if not re.fullmatch('[a-z0-9][a-z0-9-]{2,90}',args.run_id):parser.error('invalid immutable run ID')
+    if (root/'data/eval'/args.run_id).exists():raise FileExistsError('immutable R4 release already exists')
 
     pointer = json.loads((root / "data/manifests/active-consolidated-index.json").read_text())
     run = pointer["run_id"]
     consumption_path = root / "data/manifests" / run / "consumption.json"
-    view = selection_view.View(
-        root, json.loads(consumption_path.read_text()), root / "data/processed/acquisition-release" / run
-    )
+    scope_ref=binding(root,root/args.annotation_scope)
+    view = open_annotation_view(root,scope_ref,'test')
+    frozen_inputs=[binding(root,p)for p in (Path(__file__),consumption_path,root/'data/manifests/active-consolidated-index.json',Path(dosage.__file__),Path(evalset.__file__),Path(field_layer.__file__))]+[scope_ref]
 
     remaining = dict(QUOTAS)
     pesticide_left = PESTICIDE_QUOTA
     family_usage: Counter = Counter()
     items: list[dict] = []
+    source_bindings: list[dict] = []
     corpus_families: dict[str, str] = {}
     seen_normalised: set[str] = set()
     skipped = Counter()
@@ -278,6 +295,7 @@ def main() -> int:
             if sum(remaining.values()) == 0 and pesticide_left == 0:
                 break
             row = view.get(cid)
+            require_test_source(row)
             text = row.get("text") or ""
             family = row.get("source_family")
             if not isinstance(family, str) or not family:
@@ -305,10 +323,11 @@ def main() -> int:
                         crop_values[0][0].replace("_", " ") if crop_values else None,
                         dose_match.group(0).strip(),
                     )
-                    item["item_id"] = f"r4v2-p{len(items) + 1:04d}"
+                    item["item_id"] = f"r4v3t-p{len(items) + 1:04d}"
                     if normalise_question(item["question"]) in seen_normalised:
                         continue
                     items.append(item)
+                    source_bindings.append(dict(item_id=item['item_id'],source=source_binding(row),evidence_role='gold'if item['answerable']else'background_not_gold',expert_review_status='none'))
                     seen_normalised.add(normalise_question(item["question"]))
                     corpus_families[cid] = family
                     family_usage[family] += 1
@@ -331,6 +350,7 @@ def main() -> int:
                         if normalise_question(item["question"]) in seen_normalised:
                             continue
                         items.append(item)
+                        source_bindings.append(dict(item_id=item['item_id'],source=source_binding(row),evidence_role='gold',expert_review_status='none'))
                         seen_normalised.add(normalise_question(item["question"]))
                         corpus_families[cid] = family
                         remaining[dimension] -= 1
@@ -357,6 +377,7 @@ def main() -> int:
     }, ensure_ascii=False))
     if args.dry_run:
         return 0
+    for reference in frozen_inputs:verify_binding(root,reference)
 
     staging = root / "data/interim" / args.run_id / "_items.staging.jsonl"
     staging.parent.mkdir(parents=True, exist_ok=True)
@@ -375,6 +396,8 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=False)
     items_path = out_dir / "items.jsonl"
     staging.replace(items_path)
+    binding_path=out_dir/'source_bindings.jsonl'
+    binding_path.write_text(''.join(json.dumps(row,ensure_ascii=False,sort_keys=True)+'\n'for row in source_bindings),encoding='utf-8')
 
     summary = evalset.counts(loaded.items)
     targets = evalset.check_targets(summary, {"total_min": 500, "pesticide_min": 100, "dimensions_min": 4})
@@ -383,6 +406,13 @@ def main() -> int:
         "run_id": args.run_id,
         "synthetic": False,
         "expert_review_status": "none",
+        "formal_R4": 0,
+        "formal_R4_eligible": False,
+        "target_scope": "candidate_structure_only_not_acceptance",
+        "source_split_policy": "Every actual evidence/background row is original test split; no query-only relabeling",
+        "source_bindings": binding(root,binding_path),
+        "items_file": binding(root,items_path),
+        "inputs": frozen_inputs,
         "prompts_version": PROMPTS_VERSION,
         "items_sha256": sha,
         "counts": summary,
@@ -400,12 +430,14 @@ def main() -> int:
             "dimensions": list(QUOTAS),
             "max_items_per_family": MAX_ITEMS_PER_FAMILY,
             "pesticide_answerability": "raed_agritrust.dosage.decide_action",
+            "independent_consultation_queries": False,
+            "limitations": "Span/label candidates only; all entity types, relevance, safety labels and answerability require real review. Research PHI mentions do not become registered-label values. All-refusal pesticide cases do not establish actual dosage/safety scenario coverage.",
         },
     }
     (out_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print(json.dumps({"met": targets["met"], "summary": summary}, ensure_ascii=False))
+    print(json.dumps({"candidate_counts_met": targets["met"], "formal_R4":0, "summary": summary}, ensure_ascii=False))
     return 0
 
 

@@ -106,21 +106,29 @@ def load_dataset(
         )
         for row in _read_jsonl(corpus_path)
     ]
+    query_rows = _read_jsonl(queries_path)
+    if any(type(row.get("answerable")) is not bool for row in query_rows):
+        raise EvaluationError("查询 answerable 必须是实际审核的布尔值；null/字符串不能当成不可答。")
     queries = [
         Query(
             query_id=str(row["query_id"]),
             question=str(row["question"]),
             split=str(row["split"]),
-            answerable=bool(row["answerable"]),
+            answerable=row["answerable"],
         )
-        for row in _read_jsonl(queries_path)
+        for row in query_rows
     ]
     qrels: dict[str, dict[str, int]] = {}
     for row in _read_jsonl(qrels_path):
         query_id = str(row["query_id"])
         chunk_id = str(row["chunk_id"])
-        grade = int(row["relevance"])
-        qrels.setdefault(query_id, {})[chunk_id] = grade
+        grade = row["relevance"]
+        if type(grade) is not int or grade < 0:
+            raise EvaluationError("相关性等级必须为非负整数；不得转换字符串、浮点或布尔值。")
+        judged = qrels.setdefault(query_id, {})
+        if chunk_id in judged:
+            raise EvaluationError("重复 query/chunk 相关判定，不能用最后一行覆盖已有判定。")
+        judged[chunk_id] = grade
     manifest: dict = {}
     if manifest_path is not None:
         manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
@@ -161,6 +169,8 @@ def validate_dataset(dataset: Dataset) -> None:
     if len(set(query_ids)) != len(query_ids):
         raise EvaluationError("查询集存在重复 query_id")
     for query in dataset.queries:
+        if type(query.answerable) is not bool:
+            raise EvaluationError(f"查询可答性仍未审核：{query.query_id}")
         if query.split != EVALUATION_SPLIT:
             raise EvaluationError(
                 f"评测查询必须来自冻结的 {EVALUATION_SPLIT} split：{query.query_id} -> {query.split}"
@@ -173,6 +183,8 @@ def validate_dataset(dataset: Dataset) -> None:
         if not judged:
             raise EvaluationError(f"查询 {query_id} 的相关判定为空")
         for chunk_id in judged:
+            if type(judged[chunk_id]) is not int or judged[chunk_id] < 0:
+                raise EvaluationError("相关性等级必须为非负整数。")
             chunk = by_id.get(chunk_id)
             if chunk is None:
                 raise EvaluationError(f"qrels 指向语料中不存在的片段：{chunk_id}")
@@ -185,6 +197,8 @@ def validate_dataset(dataset: Dataset) -> None:
         judged = dataset.qrels.get(query.query_id)
         if query.answerable and not judged:
             raise EvaluationError(f"可答查询缺少相关判定：{query.query_id}")
+        if query.answerable and not any(grade > 0 for grade in judged.values()):
+            raise EvaluationError(f"可答查询缺少正相关证据：{query.query_id}")
         if not query.answerable and judged:
             raise EvaluationError(
                 f"不可答查询不得带相关判定，否则会污染拒答统计：{query.query_id}"

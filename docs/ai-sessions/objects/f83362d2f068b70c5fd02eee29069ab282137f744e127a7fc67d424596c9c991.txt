@@ -1,0 +1,69 @@
+{
+  "annotation_members_checked": 79206,
+  "bm25_scalar_probes": [
+    {
+      "hits": 10,
+      "ids_scores_equal": true,
+      "language": "zh",
+      "query_id": "consult-dev-001",
+      "source_text_token_statistics": true,
+      "split": "dev"
+    },
+    {
+      "hits": 10,
+      "ids_scores_equal": true,
+      "language": "en",
+      "query_id": "consult-dev-013",
+      "source_text_token_statistics": true,
+      "split": "dev"
+    },
+    {
+      "hits": 10,
+      "ids_scores_equal": true,
+      "language": "zh",
+      "query_id": "consult-test-candidate-3128ea4cdee76134e936",
+      "source_text_token_statistics": true,
+      "split": "test"
+    },
+    {
+      "hits": 10,
+      "ids_scores_equal": true,
+      "language": "en",
+      "query_id": "consult-test-candidate-53714367d95bee299eb3",
+      "source_text_token_statistics": true,
+      "split": "test"
+    }
+  ],
+  "confidence_interval": null,
+  "contexts_checked": 692,
+  "expert_qrels": 0,
+  "formal_R2_queries": 0,
+  "historical_dev_questions_unchanged": 24,
+  "hit_at_5": null,
+  "limitation": "Mechanical source/split/span/context/DF checks only. Four scalar ranking probes do not establish query independence, relevance, semantic duplicate recall, corpus quality or R2 accuracy.",
+  "original_source_rows_scanned": 802956,
+  "original_splits": {
+    "dev": 39596,
+    "test": 39823,
+    "train": 723537
+  },
+  "queries_checked": 72,
+  "query_splits": {
+    "dev": 24,
+    "test": 48
+  },
+  "relationships_checked": 1080,
+  "schema_version": "independent-consultation-annotation-audit-v1",
+  "scope_counts": {
+    "dev_chunks": 39383,
+    "dev_length": 7698902,
+    "test_chunks": 39823,
+    "test_length": 7818188
+  },
+  "status": "passed",
+  "trace_channels": {
+    "bm25": 720,
+    "nonranked_random_outside_top10": 360
+  },
+  "unlabelled_evidence_relations": 1080
+}

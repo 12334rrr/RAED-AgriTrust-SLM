@@ -99,6 +99,10 @@ def handler_for(snapshot: Snapshot):
                     from .source_integrity import current
                     try:result=current(snapshot.root,arg('q'),arg('scope','agri_candidate'))
                     except (ValueError,OSError,KeyError):raise DashboardError('原文质量复核未就绪或版本校验未通过。')
+                elif parsed.path == '/api/evaluation-candidates':
+                    from .evaluation_candidates import current
+                    try:result=current(snapshot.root)
+                    except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('评测候选审计未就绪、版本变化或尚未通过。')
                 elif parsed.path == '/api/candidate-records':
                     from .candidates import records
                     try:result=records(snapshot.root,arg('scope','agri_candidate'),arg('q'),int(arg('after','0')),int(arg('limit','10')),arg('run'),arg('view'))

@@ -1,0 +1,55 @@
+{
+  "annotation_plan": {
+    "bytes": 1497,
+    "mtime_ns": 1793721435465414823,
+    "path": "configs/retrieval-annotation-v1.json",
+    "sha256": "90c10f10692c96a951b75bef5d265bd45aaa4d4e20903fcc361c76f503cddac1"
+  },
+  "formal_R2_eligible": false,
+  "frozen_before_pool": true,
+  "inputs": [
+    {
+      "bytes": 43458,
+      "mtime_ns": 1793721039020836027,
+      "path": "data/interim/retrieval-review-20261103-02/_query-draft.json",
+      "sha256": "271bf2301cd3b9ca2afdaace36a1d2624f7d3ad7ce4c185d30f454a6e5bc1432"
+    },
+    {
+      "bytes": 1497,
+      "mtime_ns": 1793721435465414823,
+      "path": "configs/retrieval-annotation-v1.json",
+      "sha256": "90c10f10692c96a951b75bef5d265bd45aaa4d4e20903fcc361c76f503cddac1"
+    },
+    {
+      "bytes": 1361356,
+      "mtime_ns": 1793432625942011742,
+      "path": "data/eval/r4-evalset-20261031-01/items.jsonl",
+      "sha256": "dbe40b84d4ba2c368cb83a91f5b8a1e7fed8b42dd1856012c6ebc825f6ee26dc"
+    },
+    {
+      "bytes": 8859,
+      "mtime_ns": 1793678692572678179,
+      "path": "data/processed/retrieval-review/retrieval-review-20261103-01/queries.json",
+      "sha256": "2867c4db846cc02cf7aec9a46adc914118c6404fb930cfbdbae60ea31f1e2560"
+    },
+    {
+      "bytes": 4761,
+      "mtime_ns": 1793721435465848907,
+      "path": "src/raed_agritrust/consultation_queries.py",
+      "sha256": "551596f10b7138fc18d88973041e9144314a4cb1d907d85a8e8d6d5719d67a5b"
+    }
+  ],
+  "queries": {
+    "bytes": 49301,
+    "mtime_ns": 1793721435624340512,
+    "path": "data/processed/consultation-queries/consultation-queries-20261103-01/queries.jsonl",
+    "sha256": "096a378740dce8dd7b184af247930453a229826cd3801430624a038efdbc82b8"
+  },
+  "report": {
+    "bytes": 880,
+    "mtime_ns": 1793721435625289971,
+    "path": "data/processed/consultation-queries/consultation-queries-20261103-01/report.json",
+    "sha256": "f0c216bdad8612adb1299d1d11ef70b54d2dd257fbfba404f1bd9199cbe77eaa"
+  },
+  "schema_version": "constructed-consultation-candidate-bundle-v1"
+}

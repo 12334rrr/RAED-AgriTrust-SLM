@@ -109,3 +109,9 @@ dense 路径只有代码，没有实测结果：BGE-M3 权重 revision 未锁定
 ## 本地数据看板
 
 `dashboard` 使用 Python 标准库提供只监听 loopback 的只读接口，随代码提供固定版本 ECharts。完成快照汇总驱动图表，独立元数据浏览索引驱动规范记录分页；原始 JSON / JSONL / XML 按流、Parquet 按 row group 读取。前端区分统计摘要、规范 JSON、原始文件和 R1–R7 达标情况。没有新增模型调用、训练、正式授权或合格数据；运行与验证见 `docs/data/dashboard.zh-CN.md`。
+
+## 2026-11-04候选标注与来源拆分
+
+`consultation_queries`先冻结诚实标注的构造问题；`retrieval_annotation_scope`将实际dev/test原文、源角色/标题/原文掩码与成员哈希绑定，在N/DF计算前限制范围。该空间没有正式质量依据，不能当正式evaluation_index。`retrieval_annotation_pool`分离检索追踪与盲审包，`retrieval_annotation_reviews`保留null、实际身份/版本/跨度及分歧，当前不导出正式R2资格。`r4_construction`仅排除有限字面构造缺陷，真正原文绑定由独立审计复算；所有语义、农业适用与专家金标仍待审。
+
+`evaluation_reservations`保留历次冻结R4来源族并集，蒸馏审计及教师试点在provider前检查；当前门禁未开启，也未生成。看板`/api/evaluation-candidates`与达标页面展示当前冻结候选审计，与历史发布运行/正式指标分开。详见ADR-0022和`docs/data/consultation-annotation.zh-CN.md`。

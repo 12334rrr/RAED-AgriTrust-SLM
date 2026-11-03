@@ -1,0 +1,40 @@
+{
+  "audit_manifest": {
+    "bytes": 1755,
+    "mtime_ns": 1793724703073706863,
+    "path": "data/processed/r4-source-audit/r4-source-audit-20261104-03/manifest.json",
+    "sha256": "b236c3be795c8f8d9e7b61d9af31bd08c11adff51418b67b089cd4d0cf58b2a8"
+  },
+  "construction_manifest": {
+    "bytes": 1520,
+    "mtime_ns": 1793724681728093558,
+    "path": "data/processed/r4-construction-audit/r4-construction-audit-20261104-03/manifest.json",
+    "sha256": "f08d02cc5c3f56b1fe88574a1d052cc2ad9f0dde3d148b81becb55d8aa80ceda"
+  },
+  "formal_R4_eligible": false,
+  "manifest": {
+    "bytes": 26271,
+    "mtime_ns": 1793724570964158710,
+    "path": "data/eval/r4-test-source-candidates-20261104-03/manifest.json",
+    "sha256": "3de32a7edf834bb58db773156cfef7aae01965082e37797427f80d04fddf28d4"
+  },
+  "prior_construction_manifest": {
+    "bytes": 1520,
+    "mtime_ns": 1793724354409794630,
+    "path": "data/processed/r4-construction-audit/r4-construction-audit-20261104-01/manifest.json",
+    "sha256": "f8f461d76c4434a2a281a5a49ca54e726af6d39c481347a4763af3613a30f551"
+  },
+  "prior_dispositions": {
+    "bytes": 437745,
+    "mtime_ns": 1793722107770748884,
+    "path": "data/processed/retrieval-annotation-scope/retrieval-annotation-scope-20261104-01/r4-split-proposals.jsonl",
+    "sha256": "0072a0bfb0276297c66f685f7a8cec35328194c0fc385b09c7d07538ef58574f"
+  },
+  "review_manifest": {
+    "bytes": 1216,
+    "mtime_ns": 1793724777964346585,
+    "path": "data/processed/r4-reviewed/r4-test-source-empty-20261104-03/manifest.json",
+    "sha256": "b4d17a5a4dee68c6e5362eeefb8cc8319e00c5f7c12a701216538cc754b75043"
+  },
+  "schema_version": "active-r4-candidates-v1"
+}

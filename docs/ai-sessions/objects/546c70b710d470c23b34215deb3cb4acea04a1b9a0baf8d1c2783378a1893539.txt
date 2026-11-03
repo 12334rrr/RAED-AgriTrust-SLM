@@ -1,0 +1,83 @@
+{
+  "actual_source_splits": {
+    "test": 460
+  },
+  "answerable_exact_span_tasks": 460,
+  "candidate_count_targets": {
+    "met": false,
+    "results": {
+      "dimensions": true,
+      "pesticide": false,
+      "total": false
+    },
+    "summary": {
+      "answerable": 460,
+      "by_behavior": {
+        "answer_without_evidence": 0,
+        "evidence_conflict": 0
+      },
+      "by_dimension": {
+        "condition_timeliness": 115,
+        "evidence_citation": 115,
+        "fact_entity": 115,
+        "numeric_unit": 115
+      },
+      "dimension_intersections": {
+        "condition_timeliness+evidence_citation": 0,
+        "fact_entity+condition_timeliness": 0,
+        "fact_entity+evidence_citation": 0,
+        "fact_entity+numeric_unit": 0,
+        "numeric_unit+condition_timeliness": 0,
+        "numeric_unit+evidence_citation": 0
+      },
+      "dimensions_present": 4,
+      "note": "农药条数是 total 的子集，不另计；维度计数可重叠，故其和大于 total。",
+      "pesticide_subset": 0,
+      "split": "test",
+      "total": 460,
+      "unanswerable": 0
+    },
+    "targets": {
+      "dimensions_min": 4,
+      "pesticide_min": 100,
+      "total_min": 500
+    }
+  },
+  "counts": {
+    "answerable": 460,
+    "by_behavior": {
+      "answer_without_evidence": 0,
+      "evidence_conflict": 0
+    },
+    "by_dimension": {
+      "condition_timeliness": 115,
+      "evidence_citation": 115,
+      "fact_entity": 115,
+      "numeric_unit": 115
+    },
+    "dimension_intersections": {
+      "condition_timeliness+evidence_citation": 0,
+      "fact_entity+condition_timeliness": 0,
+      "fact_entity+evidence_citation": 0,
+      "fact_entity+numeric_unit": 0,
+      "numeric_unit+condition_timeliness": 0,
+      "numeric_unit+evidence_citation": 0
+    },
+    "dimensions_present": 4,
+    "note": "农药条数是 total 的子集，不另计；维度计数可重叠，故其和大于 total。",
+    "pesticide_subset": 0,
+    "split": "test",
+    "total": 460,
+    "unanswerable": 0
+  },
+  "exact_question_overlap_with_prior": 11,
+  "expert_reviewed": 0,
+  "formal_R4": 0,
+  "limitation": "Actual test-source/span/background and structural checks only; semantic entity labels, agriculture relevance, current applicability and all safety gold remain pending real review. All-refusal research-derived pesticide items do not establish registered-label dosage coverage.",
+  "old_new_versions_may_not_be_summed": true,
+  "pesticide_minimum_gap": 100,
+  "pesticide_rule_codes": {},
+  "source_families": 279,
+  "status": "source_binding_checks_passed",
+  "unanswerable_backgrounds": 0
+}

@@ -31,6 +31,8 @@ from ..providers import ArkClient, DeepSeekClient, TeacherWithFallback, load_env
 from ..data_pipeline.contract import digest, question_key, seal
 from ..evalset import EvalItem
 from .qa_build import apply_three_filters
+from ..evaluation_reservations import load_active
+from ..data_completion import verify_binding
 
 PILOT_SCHEMA = "auto-agri-teacher-pilot-v2"
 PROMPT_PATH = "prompts/teacher-grounded.md"
@@ -55,7 +57,7 @@ def _extract_json(text: str) -> dict | None:
 
 
 def _select_chunks(corpus_path: Path, elig, distill_sids: set[str],
-                   target: int, seed_tag: str) -> list[dict]:
+                   target: int, seed_tag: str, excluded_families=()) -> list[dict]:
     """Deterministic bottom-k of accepted CJK chunks from distill-yes sources.
 
     Selection uses the v2 ledger's ``rights.distill == yes`` (the recorded
@@ -75,7 +77,7 @@ def _select_chunks(corpus_path: Path, elig, distill_sids: set[str],
             if not hit:
                 continue
             sid, ok = hit
-            if sid not in distill_sids or chunk.get("split") != "train":
+            if sid not in distill_sids or chunk.get("split") != "train" or chunk.get('source_family') in excluded_families:
                 continue
             if ok[1] != "1":  # index quality/rights bit
                 continue
@@ -148,6 +150,7 @@ def run_pilot(root: Path, cfg: dict, paths: dict) -> dict:
     env = load_env(root / ".env")
     if env.get("RAED_TEACHER_ENABLED", "").strip().lower() != "true":
         raise ValueError("teacher gate closed; neither Ark nor DeepSeek may generate")
+    excluded_families,reservation_refs=load_active(root)
     system = (root / PROMPT_PATH).read_text(encoding="utf-8")
     prompt_sha = digest([system])
 
@@ -170,18 +173,21 @@ def run_pilot(root: Path, cfg: dict, paths: dict) -> dict:
     elig = sqlite3_connect_ro(paths["interim"] / "elig-v2.sqlite")
     corpus_path = paths["processed"] / "corpus" / "chunks.jsonl"
     chunks = _select_chunks(corpus_path, elig, distill_sids, target,
-                            auth.get("scope", "pilot"))
+                            auth.get("scope", "pilot"),excluded_families)
     elig.close()
     stats: Counter = Counter()
     if not chunks:
         raise ValueError("no distill-eligible CJK chunks found for the pilot")
 
+    for ref in reservation_refs:verify_binding(root,ref)
     client = _build_client(cfg, env)
     results: list[dict] = []
     import threading
     lock = threading.Lock()
 
     def work(chunk: dict) -> dict:
+        # A registry/version failure stops locally, before either provider.
+        for ref in reservation_refs:verify_binding(root,ref)
         with lock:
             if stats["requests"] >= max_requests:
                 return {"skipped": True}
@@ -273,6 +279,8 @@ def run_pilot(root: Path, cfg: dict, paths: dict) -> dict:
                 results.append(result["row"])
 
     out_path = paths["processed"] / "training" / "teacher_pilot.jsonl"
+    for ref in reservation_refs:verify_binding(root,ref)
+    grounding_rate = (stats["accepted"] / stats["request_ok"]) if stats["request_ok"] else None
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8", newline="\n") as fh:
         for row in results:
@@ -286,10 +294,10 @@ def run_pilot(root: Path, cfg: dict, paths: dict) -> dict:
         "accepted_samples": len(results),
         "three_filter_pass_rate": grounding_rate,
         "chunks_selected": len(chunks),
+        "evaluation_reservations": reservation_refs,
         "elapsed_seconds": round(time.perf_counter() - started, 1),
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    grounding_rate = (stats["accepted"] / stats["request_ok"]) if stats["request_ok"] else None
     return {
         "schema_version": PILOT_SCHEMA,
         "authorization": {"authorized": True, "date": auth.get("date"),
