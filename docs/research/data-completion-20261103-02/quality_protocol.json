@@ -1,0 +1,27 @@
+{
+  "confidence_interval": null,
+  "corpus_sha256": "ca3eaaa079293f83bcadcb5847040f4bea22a009382304ba93951f7416e89d0a",
+  "criteria": [
+    "agricultural relevance",
+    "independent comprehension",
+    "faithful source span",
+    "subject and applicability role",
+    "timeliness distinct from publication year",
+    "information density",
+    "safety applicability"
+  ],
+  "estimate": null,
+  "limitations": [
+    "No expert errors or precision/recall can be estimated yet. Script is not verified language.",
+    "Stratum population counts and reviewer agreement/adjudication required before a weighted population quality estimate.",
+    "Sample is for diagnosis and calibration, not a claim that all million rows were individually reviewed."
+  ],
+  "null_policy": "Absence of a lexicon match is uncertainty; crop/region/stage may be irrelevant and legitimately null with reviewed reason.",
+  "population_snapshot": "global-selected-41-scope-20261031-index",
+  "protocol_version": "r1-quality-review-plan-v1",
+  "review_status": "none",
+  "role_policy": "Mentions are not applicability; trial location is not recommendation region; stated years are not effective validity.",
+  "sample_size": 979,
+  "selection": "bottom 20 by SHA256(data-completion-ledger-v1, chunk_id) per observed stratum; census if smaller",
+  "strata": "cohort x detected script x existing RISK rule flag"
+}

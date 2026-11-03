@@ -75,7 +75,7 @@ def _select_chunks(corpus_path: Path, elig, distill_sids: set[str],
             if not hit:
                 continue
             sid, ok = hit
-            if sid not in distill_sids:
+            if sid not in distill_sids or chunk.get("split") != "train":
                 continue
             if ok[1] != "1":  # index quality/rights bit
                 continue
@@ -91,6 +91,8 @@ def _select_chunks(corpus_path: Path, elig, distill_sids: set[str],
 
 def _build_client(cfg: dict, env: dict):
     from ..providers import require_env
+    if env.get("RAED_TEACHER_ENABLED", "").strip().lower() != "true":
+        raise ValueError("teacher gate closed; neither provider may be constructed")
     primary = ArkClient(
         api_key=require_env(env, "ARK_API_KEY"),
         base_url=require_env(env, "ARK_BASE_URL"),
@@ -144,6 +146,8 @@ def run_pilot(root: Path, cfg: dict, paths: dict) -> dict:
     target = int(auth.get("target_items", 240))
 
     env = load_env(root / ".env")
+    if env.get("RAED_TEACHER_ENABLED", "").strip().lower() != "true":
+        raise ValueError("teacher gate closed; neither Ark nor DeepSeek may generate")
     system = (root / PROMPT_PATH).read_text(encoding="utf-8")
     prompt_sha = digest([system])
 
@@ -157,8 +161,11 @@ def run_pilot(root: Path, cfg: dict, paths: dict) -> dict:
     distill_sids: set[str] = set()
     for sid in sorted({*(ledger.researched or {}), *(ledger.baseline_refs or {})}):
         record = ledger.effective_record(sid)
-        if record and record.get("rights", {}).get("distill") == "yes":
-            distill_sids.add(sid)
+        if record:
+            decisions = ledger.decisions([sid])["purposes"]
+            if all(decisions.get(p, {}).get("eligible") is True
+                   for p in ("train", "distill", "external_teacher")):
+                distill_sids.add(sid)
 
     elig = sqlite3_connect_ro(paths["interim"] / "elig-v2.sqlite")
     corpus_path = paths["processed"] / "corpus" / "chunks.jsonl"

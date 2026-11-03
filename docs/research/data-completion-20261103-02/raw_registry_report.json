@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "actual_bytes": 93734300308,
+    "datasets": 1968,
+    "registered_entries": 101448,
+    "unique_paths": 101448
+  },
+  "pesticide_standard_asset_checks": [
+    {
+      "dataset": "标准-农药ADI(NYT2874-2025)",
+      "hash_matches": true,
+      "parsed_records": 640,
+      "path": "data/raw/standards/aqsc/adi_table.jsonl",
+      "sha256": "ec7fdaa8c82a4f56fa4aeaa19841b5aa3733c3dfc1427d3c941af8e5d5d3ebd8"
+    },
+    {
+      "dataset": "农药登记公告(chinapesticide)",
+      "hash_matches": true,
+      "parsed_records": 195,
+      "path": "data/raw/external/chinapesticide/announcements.jsonl",
+      "sha256": "da34fe378e6ce8cbc27b4da6a4e33233df0906f7b4ecb74996a5ac8e32798e35"
+    },
+    {
+      "dataset": "国标目录-涉农(openstd)",
+      "hash_matches": true,
+      "parsed_records": 435,
+      "path": "data/raw/external/openstd/agri_standards_catalog.jsonl",
+      "sha256": "d3eaf8b7ce1742f254a4c34922605bf772de0f6e8b0e62807f99d2d61a94bc6d"
+    },
+    {
+      "dataset": "CropDP-KG病虫害知识[隔离:许可未知]",
+      "hash_matches": true,
+      "parsed_records": 3523,
+      "path": "data/raw/external/cropdp-kg/entities.jsonl",
+      "sha256": "2b93b4f393b8d7b57014b1a3c0da62c53e8b3cae19617dc92c1ac8ac1b711211"
+    }
+  ],
+  "scope": "All registry entries stat checked; SHA256 recomputed only for explicitly listed pesticide/standard assets. Registration does not imply rights, parsed quality, complete label or R1 qualification."
+}

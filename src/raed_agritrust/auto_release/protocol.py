@@ -90,7 +90,10 @@ def purpose_decision_v2(*, rights_purposes: dict, state: str, benchmark: bool,
     benchmark_codes = ["benchmark_or_eval_origin_excluded"] if benchmark else []
     results: dict[str, dict] = {}
     for purpose in sources.PURPOSES:
-        codes = list(rights_purposes.get(purpose, {}).get("reason_codes", []))
+        verdict = rights_purposes.get(purpose, {})
+        codes = list(verdict.get("reason_codes", []))
+        if verdict.get("eligible") is not True:
+            codes.append(f"{V2_POLICY_PREFIX}purpose_not_explicitly_eligible:{purpose}")
         codes += quality_codes
         codes += benchmark_codes
         codes += list(evidence_extra or [])

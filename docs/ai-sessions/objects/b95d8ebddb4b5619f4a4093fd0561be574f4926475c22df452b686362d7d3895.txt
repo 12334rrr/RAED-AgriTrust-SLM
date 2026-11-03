@@ -1,0 +1,47 @@
+{
+  "local_artifacts": [
+    {
+      "bytes": 114680,
+      "mtime_ns": 1793678816263873296,
+      "path": "data/processed/data-completion/data-completion-20261103-02/manifest.json",
+      "sha256": "3fdbfaa6c4066e41b169fc748701588f54b01476a29ea4876c458218d1e78a20"
+    },
+    {
+      "bytes": 1344980,
+      "mtime_ns": 1793678783522754920,
+      "path": "data/processed/data-completion/data-completion-20261103-02/data_inventory.json",
+      "sha256": "8a13bcad89cd8b068e94be3e560101f2b0758970d649b12ba714647b4d5a6ecf"
+    },
+    {
+      "bytes": 11483,
+      "mtime_ns": 1793678763313350531,
+      "path": "data/processed/rights-review/rights-review-20261103-01/manifest.json",
+      "sha256": "12d3432c9f91c8ab2a98ae5b3ade8a7542b18031dad60f5ce20425dd58761561"
+    },
+    {
+      "bytes": 1226,
+      "mtime_ns": 1793678726115197090,
+      "path": "data/processed/retrieval-review/retrieval-review-20261103-01/manifest.json",
+      "sha256": "b4c271b6d5d9274915bdcbce39c8874720d9593b13e7e700143f37cff8713f31"
+    },
+    {
+      "bytes": 1202,
+      "mtime_ns": 1793678833295554587,
+      "path": "data/processed/expert-review/empty-import-20261103-01/manifest.json",
+      "sha256": "dc5ea5d7ed7cf0de00309c17961b57d059ea1f05959c836bb5b92c4c94b6b6a3"
+    }
+  ],
+  "report_files": [
+    "data_inventory.json",
+    "rights_report.json",
+    "quality_protocol.json",
+    "raw_registry_report.json",
+    "acceptance_report.json",
+    "progress.md",
+    "provider-review.md"
+  ],
+  "reproduction": "See progress.md; controlled local data required.",
+  "run_id": "data-completion-20261103-02",
+  "schema_version": "data-remediation-delivery-v1",
+  "status": "in_progress"
+}

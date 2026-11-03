@@ -1,0 +1,714 @@
+{
+  "cohorts": [
+    {
+      "cohort": "global-agris-calibration-boundary-20261028-index",
+      "ledger": {
+        "bytes": 2547,
+        "mtime_ns": 1793008032842503303,
+        "path": "data/manifests/global-agris-calibration-20261026-index/sources.auto-verified.json",
+        "sha256": "45155b4f9bf8a061e66d00d12638017610d3d2db34fd6be7a187cf0173a41b77"
+      },
+      "source_counts": {
+        "distill=quarantine": 1,
+        "download=eligible": 1,
+        "external_teacher=quarantine": 1,
+        "index=eligible": 1,
+        "redistribute=quarantine": 1,
+        "train=quarantine": 1
+      }
+    },
+    {
+      "cohort": "global-agris-current-boundary-20261028-index",
+      "ledger": {
+        "bytes": 2601,
+        "mtime_ns": 1793013364945697634,
+        "path": "data/manifests/global-agris-current-metadata-20261026-index/sources.auto-verified.json",
+        "sha256": "6ce3c3ea8a323f046e96e4a61d129d0f24cb663c74c90d035856df821007c501"
+      },
+      "source_counts": {
+        "distill=quarantine": 1,
+        "download=eligible": 1,
+        "external_teacher=quarantine": 1,
+        "index=eligible": 1,
+        "redistribute=quarantine": 1,
+        "train=quarantine": 1
+      }
+    },
+    {
+      "cohort": "global-wave01-20261024-index",
+      "ledger": {
+        "bytes": 13015,
+        "mtime_ns": 1792849753113857110,
+        "path": "data/manifests/global-wave01-20261024-index/sources.auto-verified.json",
+        "sha256": "358c7a5b76397d9872f52f230c6ee1c8311e712c141de8808fd9dcaac9866787"
+      },
+      "source_counts": {
+        "distill=quarantine": 6,
+        "download=eligible": 6,
+        "external_teacher=quarantine": 6,
+        "index=eligible": 6,
+        "redistribute=quarantine": 6,
+        "train=quarantine": 6
+      }
+    },
+    {
+      "cohort": "global-pmc-broad-20261024-09-licensed-v2c-index",
+      "ledger": {
+        "bytes": 1612824,
+        "mtime_ns": 1793017002909237036,
+        "path": "data/manifests/global-pmc-broad-20261024-09-licensed-v2c-index/sources.auto-verified.json",
+        "sha256": "e59214e40ae8f28d927ecae6d681ceea2b2c5631056a4ce85abc1a658188cc84"
+      },
+      "source_counts": {
+        "distill=quarantine": 807,
+        "download=eligible": 807,
+        "external_teacher=quarantine": 807,
+        "index=eligible": 807,
+        "redistribute=quarantine": 807,
+        "train=quarantine": 807
+      }
+    },
+    {
+      "cohort": "global-pmc-20261024-02-licensed-v2-index",
+      "ledger": {
+        "bytes": 1056844,
+        "mtime_ns": 1793019033335838524,
+        "path": "data/manifests/global-pmc-20261024-02-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "cd8e50e3e204814bcdfdbff8e622951d02d54d33b749dafc8ee8914720b50856"
+      },
+      "source_counts": {
+        "distill=quarantine": 536,
+        "download=eligible": 536,
+        "external_teacher=quarantine": 536,
+        "index=eligible": 536,
+        "redistribute=quarantine": 536,
+        "train=quarantine": 536
+      }
+    },
+    {
+      "cohort": "global-pmc-20261024-03-licensed-v2-index",
+      "ledger": {
+        "bytes": 31987,
+        "mtime_ns": 1793019199337007169,
+        "path": "data/manifests/global-pmc-20261024-03-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "a53b008f4d258fc9f1a5472616250c49671b8745321bb43ace3ae74d88622ff8"
+      },
+      "source_counts": {
+        "distill=quarantine": 16,
+        "download=eligible": 16,
+        "external_teacher=quarantine": 16,
+        "index=eligible": 16,
+        "redistribute=quarantine": 16,
+        "train=quarantine": 16
+      }
+    },
+    {
+      "cohort": "global-pmc-broad-20261024-02-licensed-v2-index",
+      "ledger": {
+        "bytes": 233676,
+        "mtime_ns": 1793019241928232874,
+        "path": "data/manifests/global-pmc-broad-20261024-02-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "9cc2fa0e585896de8ab35ead8957870890a5facdb8eb01df990dabaf5da404fb"
+      },
+      "source_counts": {
+        "distill=quarantine": 117,
+        "download=eligible": 117,
+        "external_teacher=quarantine": 117,
+        "index=eligible": 117,
+        "redistribute=quarantine": 117,
+        "train=quarantine": 117
+      }
+    },
+    {
+      "cohort": "global-pmc-20261024-01-licensed-v2-index",
+      "ledger": {
+        "bytes": 1191206,
+        "mtime_ns": 1793019300600698903,
+        "path": "data/manifests/global-pmc-20261024-01-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "bc558a675c6ac83d0de17e4ab28cee1ac80ece03f38cb127928465201270be44"
+      },
+      "source_counts": {
+        "distill=quarantine": 602,
+        "download=eligible": 602,
+        "external_teacher=quarantine": 602,
+        "index=eligible": 602,
+        "redistribute=quarantine": 602,
+        "train=quarantine": 602
+      }
+    },
+    {
+      "cohort": "global-agris-full-boundary-20261028-index",
+      "ledger": {
+        "bytes": 2555,
+        "mtime_ns": 1793011940395970006,
+        "path": "data/manifests/global-agris-full-metadata-20261026-index/sources.auto-verified.json",
+        "sha256": "4afafa21c9417eceae7c1c537d78c89b9c079e44e3b227c634e703472aee1936"
+      },
+      "source_counts": {
+        "distill=quarantine": 1,
+        "download=eligible": 1,
+        "external_teacher=quarantine": 1,
+        "index=eligible": 1,
+        "redistribute=quarantine": 1,
+        "train=quarantine": 1
+      }
+    },
+    {
+      "cohort": "global-legacy-boundary-20261028-index",
+      "status": "purpose_ledger_not_resolved",
+      "trace": [
+        {
+          "bytes": 2375,
+          "mtime_ns": 1793156633714705239,
+          "path": "data/manifests/global-legacy-boundary-20261028-index/consumption.json",
+          "sha256": "36c71671da71bc6e1fdf32b503ec45234ba0f0c726e8c2a477a0e5097e3262d0"
+        },
+        {
+          "bytes": 11458,
+          "mtime_ns": 1793019742057188933,
+          "path": "data/manifests/rebuild-20261020-01-provenance-v4-index/consumption.json",
+          "sha256": "62d3d442f3e9067a2f25f8fde2ae07354cbfdb5474d9e4d9af9099392ec5309f"
+        }
+      ]
+    },
+    {
+      "cohort": "global-pmc-broad-20261024-10-licensed-v2-index",
+      "ledger": {
+        "bytes": 1708151,
+        "mtime_ns": 1793020989803413007,
+        "path": "data/manifests/global-pmc-broad-20261024-10-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "f47f8546333f24bcac83f12acfe5f04a5048823b55a3d3eb5210a31ecc0fa10c"
+      },
+      "source_counts": {
+        "distill=quarantine": 856,
+        "download=eligible": 856,
+        "external_teacher=quarantine": 856,
+        "index=eligible": 856,
+        "redistribute=quarantine": 856,
+        "train=quarantine": 856
+      }
+    },
+    {
+      "cohort": "global-pmc-broad-20261024-11-licensed-v2-index",
+      "ledger": {
+        "bytes": 1510651,
+        "mtime_ns": 1793030494545363011,
+        "path": "data/manifests/global-pmc-broad-20261024-11-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "7828bbab42fe1d094c999d794c8a5ee4ba876f57e6e002053440292555590e77"
+      },
+      "source_counts": {
+        "distill=quarantine": 757,
+        "download=eligible": 757,
+        "external_teacher=quarantine": 757,
+        "index=eligible": 757,
+        "redistribute=quarantine": 757,
+        "train=quarantine": 757
+      }
+    },
+    {
+      "cohort": "global-agris-access-boundary-20261028-index",
+      "ledger": {
+        "bytes": 2551,
+        "mtime_ns": 1793022806164873010,
+        "path": "data/manifests/global-agris-access-aware-20261026-index/sources.auto-verified.json",
+        "sha256": "40ba3127a04748e40d0ea5bb3f74593d6b5c6cf7e5f02d57f6b4e2475a5cbc1e"
+      },
+      "source_counts": {
+        "distill=quarantine": 1,
+        "download=eligible": 1,
+        "external_teacher=quarantine": 1,
+        "index=eligible": 1,
+        "redistribute=quarantine": 1,
+        "train=quarantine": 1
+      }
+    },
+    {
+      "cohort": "global-pmc-broad-20261024-12-body-v2-licensed-v2-index",
+      "ledger": {
+        "bytes": 1583341,
+        "mtime_ns": 1793034761080446689,
+        "path": "data/manifests/global-pmc-broad-20261024-12-body-v2-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "09e917a1ad7c9eb8a8b82589aa98a6b32da44070baee0689eed00402452af8c2"
+      },
+      "source_counts": {
+        "distill=quarantine": 784,
+        "download=eligible": 784,
+        "external_teacher=quarantine": 784,
+        "index=eligible": 784,
+        "redistribute=quarantine": 784,
+        "train=quarantine": 784
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-02-licensed-v2-index",
+      "ledger": {
+        "bytes": 1463080,
+        "mtime_ns": 1793040416368927558,
+        "path": "data/manifests/global-pmc-continuation-20261027-02-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "299a7f42f0468a4fcb4737058e2c852311138174161ae91478eb22ecb0f55752"
+      },
+      "source_counts": {
+        "distill=quarantine": 723,
+        "download=eligible": 723,
+        "external_teacher=quarantine": 723,
+        "index=eligible": 723,
+        "redistribute=quarantine": 723,
+        "train=quarantine": 723
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-03-licensed-v2-index",
+      "ledger": {
+        "bytes": 1461047,
+        "mtime_ns": 1793058050803149573,
+        "path": "data/manifests/global-pmc-continuation-20261027-03-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "c7fcea727b343a7e84e727a2f4fa0b79e819c4a61912d2233397a8516b827b25"
+      },
+      "source_counts": {
+        "distill=quarantine": 722,
+        "download=eligible": 722,
+        "external_teacher=quarantine": 722,
+        "index=eligible": 722,
+        "redistribute=quarantine": 722,
+        "train=quarantine": 722
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-04-licensed-v2-index",
+      "ledger": {
+        "bytes": 1582422,
+        "mtime_ns": 1793064492852155439,
+        "path": "data/manifests/global-pmc-continuation-20261027-04-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "ea1e113ccded4b8581c91a382fd219ccbd5671655b55dcda1f99d6b7bf4c1f03"
+      },
+      "source_counts": {
+        "distill=quarantine": 782,
+        "download=eligible": 782,
+        "external_teacher=quarantine": 782,
+        "index=eligible": 782,
+        "redistribute=quarantine": 782,
+        "train=quarantine": 782
+      }
+    },
+    {
+      "cohort": "global-pmc-south-priority-20261027-02-licensed-v2-index",
+      "ledger": {
+        "bytes": 1336209,
+        "mtime_ns": 1793065242150733108,
+        "path": "data/manifests/global-pmc-south-priority-20261027-02-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "2008ba727a9ecd0c757ee13d980c99ce3b60b9305a9eff0cd5ed5eb920c22d61"
+      },
+      "source_counts": {
+        "distill=quarantine": 656,
+        "download=eligible": 656,
+        "external_teacher=quarantine": 656,
+        "index=eligible": 656,
+        "redistribute=quarantine": 656,
+        "train=quarantine": 656
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-05-licensed-v2-index",
+      "ledger": {
+        "bytes": 1624901,
+        "mtime_ns": 1793071705768781169,
+        "path": "data/manifests/global-pmc-continuation-20261027-05-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "f65f010735f9a91f2f3f0fdc93744a88d51402a022ea982c8d4c5182dcd6ab44"
+      },
+      "source_counts": {
+        "distill=quarantine": 803,
+        "download=eligible": 803,
+        "external_teacher=quarantine": 803,
+        "index=eligible": 803,
+        "redistribute=quarantine": 803,
+        "train=quarantine": 803
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-06-licensed-v2-index",
+      "ledger": {
+        "bytes": 1568271,
+        "mtime_ns": 1793080725062521105,
+        "path": "data/manifests/global-pmc-continuation-20261027-06-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "88e567f2d7c8c807371a76858e8e66081f8a82ffc677dfaee8e65bdc678b250d"
+      },
+      "source_counts": {
+        "distill=quarantine": 775,
+        "download=eligible": 775,
+        "external_teacher=quarantine": 775,
+        "index=eligible": 775,
+        "redistribute=quarantine": 775,
+        "train=quarantine": 775
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-07-licensed-v2-index",
+      "ledger": {
+        "bytes": 1661336,
+        "mtime_ns": 1793088470494185598,
+        "path": "data/manifests/global-pmc-continuation-20261027-07-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "b806f5155ace76578d653488f791fd73201b903f8362b05065376cb0f663decb"
+      },
+      "source_counts": {
+        "distill=quarantine": 821,
+        "download=eligible": 821,
+        "external_teacher=quarantine": 821,
+        "index=eligible": 821,
+        "redistribute=quarantine": 821,
+        "train=quarantine": 821
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-08-licensed-v2-index",
+      "ledger": {
+        "bytes": 340326,
+        "mtime_ns": 1793092995121024278,
+        "path": "data/manifests/global-pmc-continuation-20261027-08-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "5e27dde135b7714997ebc8fd11ac205dc27a52be68c545623640ae2e301d9e03"
+      },
+      "source_counts": {
+        "distill=quarantine": 168,
+        "download=eligible": 168,
+        "external_teacher=quarantine": 168,
+        "index=eligible": 168,
+        "redistribute=quarantine": 168,
+        "train=quarantine": 168
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-09-licensed-v2-index",
+      "ledger": {
+        "bytes": 1645150,
+        "mtime_ns": 1793102139556352807,
+        "path": "data/manifests/global-pmc-continuation-20261027-09-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "823f74b446780a8ecc7bc5148192b795f50bf1299e56da79074666e1c11a57d6"
+      },
+      "source_counts": {
+        "distill=quarantine": 813,
+        "download=eligible": 813,
+        "external_teacher=quarantine": 813,
+        "index=eligible": 813,
+        "redistribute=quarantine": 813,
+        "train=quarantine": 813
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-10-licensed-v2-index",
+      "ledger": {
+        "bytes": 1100965,
+        "mtime_ns": 1793109423260343528,
+        "path": "data/manifests/global-pmc-continuation-20261027-10-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "5b5f55389a8e1be65f0f342224b137d3a094f24f72946b3b6d74427bb37b583d"
+      },
+      "source_counts": {
+        "distill=quarantine": 544,
+        "download=eligible": 544,
+        "external_teacher=quarantine": 544,
+        "index=eligible": 544,
+        "redistribute=quarantine": 544,
+        "train=quarantine": 544
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-11-licensed-v2-index",
+      "ledger": {
+        "bytes": 1558161,
+        "mtime_ns": 1793123479714530077,
+        "path": "data/manifests/global-pmc-continuation-20261027-11-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "9bbe0a2bf51905aa89b47467188d03bc869f8f4fc72fd6483aa5dc8aaca987fd"
+      },
+      "source_counts": {
+        "distill=quarantine": 770,
+        "download=eligible": 770,
+        "external_teacher=quarantine": 770,
+        "index=eligible": 770,
+        "redistribute=quarantine": 770,
+        "train=quarantine": 770
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-12-licensed-v2-index",
+      "ledger": {
+        "bytes": 1653240,
+        "mtime_ns": 1793133025654206803,
+        "path": "data/manifests/global-pmc-continuation-20261027-12-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "06d5b773ab214878a9034af5471a64f7af1fa7b63391a176e42d38dc0422e7be"
+      },
+      "source_counts": {
+        "distill=quarantine": 817,
+        "download=eligible": 817,
+        "external_teacher=quarantine": 817,
+        "index=eligible": 817,
+        "redistribute=quarantine": 817,
+        "train=quarantine": 817
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-13-licensed-v2-index",
+      "ledger": {
+        "bytes": 1602670,
+        "mtime_ns": 1793146964468856096,
+        "path": "data/manifests/global-pmc-continuation-20261027-13-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "17c8ee3999fcd8846be3af2afd096db171d8bf431020dc1d840c6a7e854f9671"
+      },
+      "source_counts": {
+        "distill=quarantine": 792,
+        "download=eligible": 792,
+        "external_teacher=quarantine": 792,
+        "index=eligible": 792,
+        "redistribute=quarantine": 792,
+        "train=quarantine": 792
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-14-licensed-v2-index",
+      "ledger": {
+        "bytes": 860231,
+        "mtime_ns": 1793154925954789943,
+        "path": "data/manifests/global-pmc-continuation-20261027-14-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "7c374d8012e34dae483f753834f57491f99b0a5b38950b888236671b71da1a4a"
+      },
+      "source_counts": {
+        "distill=quarantine": 425,
+        "download=eligible": 425,
+        "external_teacher=quarantine": 425,
+        "index=eligible": 425,
+        "redistribute=quarantine": 425,
+        "train=quarantine": 425
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-15-licensed-v2-index",
+      "ledger": {
+        "bytes": 1697746,
+        "mtime_ns": 1793161915621507304,
+        "path": "data/manifests/global-pmc-continuation-20261027-15-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "cbb5fab54db231a1ab178ea7029b56a6ca192dcea7606d207e4fdb1496f8a3aa"
+      },
+      "source_counts": {
+        "distill=quarantine": 839,
+        "download=eligible": 839,
+        "external_teacher=quarantine": 839,
+        "index=eligible": 839,
+        "redistribute=quarantine": 839,
+        "train=quarantine": 839
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-16-licensed-v2-index",
+      "ledger": {
+        "bytes": 1287086,
+        "mtime_ns": 1793169934352469272,
+        "path": "data/manifests/global-pmc-continuation-20261027-16-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "1763deadf3709d42ed604bf6a128cb86f89566a19a86e881a7ecf6ebdfb27361"
+      },
+      "source_counts": {
+        "distill=quarantine": 636,
+        "download=eligible": 636,
+        "external_teacher=quarantine": 636,
+        "index=eligible": 636,
+        "redistribute=quarantine": 636,
+        "train=quarantine": 636
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-17-licensed-v2-index",
+      "ledger": {
+        "bytes": 1655264,
+        "mtime_ns": 1793177229316128405,
+        "path": "data/manifests/global-pmc-continuation-20261027-17-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "8d056743accd666788b0ac083427b6d3fbb8f6f9057c40afff9219087185478a"
+      },
+      "source_counts": {
+        "distill=quarantine": 818,
+        "download=eligible": 818,
+        "external_teacher=quarantine": 818,
+        "index=eligible": 818,
+        "redistribute=quarantine": 818,
+        "train=quarantine": 818
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-18-licensed-v2-index",
+      "ledger": {
+        "bytes": 1586482,
+        "mtime_ns": 1793183993146401551,
+        "path": "data/manifests/global-pmc-continuation-20261027-18-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "c744e8eb7a4b9d521dcf3f0ecea0d558f956a7558aa8a92850e5b7d16cf156c5"
+      },
+      "source_counts": {
+        "distill=quarantine": 784,
+        "download=eligible": 784,
+        "external_teacher=quarantine": 784,
+        "index=eligible": 784,
+        "redistribute=quarantine": 784,
+        "train=quarantine": 784
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation-20261027-19-licensed-v2-index",
+      "ledger": {
+        "bytes": 1606709,
+        "mtime_ns": 1793191588240029723,
+        "path": "data/manifests/global-pmc-continuation-20261027-19-licensed-v2-index/sources.auto-verified.json",
+        "sha256": "9fb94e987425c17d845dd39e03565852a94df25298490cd0487f251fd704e7aa"
+      },
+      "source_counts": {
+        "distill=quarantine": 794,
+        "download=eligible": 794,
+        "external_teacher=quarantine": 794,
+        "index=eligible": 794,
+        "redistribute=quarantine": 794,
+        "train=quarantine": 794
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation20-licensed-20261030-index",
+      "ledger": {
+        "bytes": 1727898,
+        "mtime_ns": 1793342648145067322,
+        "path": "data/manifests/global-pmc-continuation20-licensed-20261030-index/sources.auto-verified.json",
+        "sha256": "6278e919ff370c07f1e6dd1192bb818d3a83ab7f2eea90357236eba427c44e9d"
+      },
+      "source_counts": {
+        "distill=quarantine": 859,
+        "download=eligible": 859,
+        "external_teacher=quarantine": 859,
+        "index=eligible": 859,
+        "redistribute=quarantine": 859,
+        "train=quarantine": 859
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation21-licensed-20261030-index",
+      "ledger": {
+        "bytes": 1627346,
+        "mtime_ns": 1793342976377098852,
+        "path": "data/manifests/global-pmc-continuation21-licensed-20261030-index/sources.auto-verified.json",
+        "sha256": "dee94baa9dfbb5f54d025b7d0d76ec719fda18dba6b7f2b37477ed1559922512"
+      },
+      "source_counts": {
+        "distill=quarantine": 809,
+        "download=eligible": 809,
+        "external_teacher=quarantine": 809,
+        "index=eligible": 809,
+        "redistribute=quarantine": 809,
+        "train=quarantine": 809
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation22-licensed-recovery-20261030-index",
+      "ledger": {
+        "bytes": 1565639,
+        "mtime_ns": 1793349824743182710,
+        "path": "data/manifests/global-pmc-continuation22-licensed-recovery-20261030-index/sources.auto-verified.json",
+        "sha256": "8ada2728876a39b0f05f130bdf6f399d97a89c466e234ac03cfc2b6c779a032e"
+      },
+      "source_counts": {
+        "distill=quarantine": 768,
+        "download=eligible": 768,
+        "external_teacher=quarantine": 768,
+        "index=eligible": 768,
+        "redistribute=quarantine": 768,
+        "train=quarantine": 768
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation23-licensed-20261030-index",
+      "ledger": {
+        "bytes": 1613274,
+        "mtime_ns": 1793355752954520606,
+        "path": "data/manifests/global-pmc-continuation23-licensed-20261030-index/sources.auto-verified.json",
+        "sha256": "ae13067dc590f851a8171fda4e6b7ad92d51b33d111da485aede33205f3d2021"
+      },
+      "source_counts": {
+        "distill=quarantine": 802,
+        "download=eligible": 802,
+        "external_teacher=quarantine": 802,
+        "index=eligible": 802,
+        "redistribute=quarantine": 802,
+        "train=quarantine": 802
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation24-scope-20261030-index",
+      "ledger": {
+        "bytes": 1541990,
+        "mtime_ns": 1793362814789189854,
+        "path": "data/manifests/global-pmc-continuation24-scope-20261030-index/sources.auto-verified.json",
+        "sha256": "4b4528c7e666285e8dedf18436bc4519abc2e708885c5e812d26d99c18368d4f"
+      },
+      "source_counts": {
+        "distill=quarantine": 770,
+        "download=eligible": 770,
+        "external_teacher=quarantine": 770,
+        "index=eligible": 770,
+        "redistribute=quarantine": 770,
+        "train=quarantine": 770
+      }
+    },
+    {
+      "cohort": "global-wiki-selected-prose-v3-20261030-index",
+      "ledger": {
+        "bytes": 5029,
+        "mtime_ns": 1793369830966453272,
+        "path": "data/manifests/global-wiki-selected-prose-v3-20261030-index/sources.auto-verified.json",
+        "sha256": "9899d963720d226fe9c5630b65ea0bd54c14face4788b56cf7beca12e0ef592d"
+      },
+      "source_counts": {
+        "distill=quarantine": 2,
+        "download=eligible": 2,
+        "external_teacher=quarantine": 2,
+        "index=eligible": 2,
+        "redistribute=quarantine": 2,
+        "train=quarantine": 2
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation25-scope-20261030-index",
+      "ledger": {
+        "bytes": 1674122,
+        "mtime_ns": 1793371705290614169,
+        "path": "data/manifests/global-pmc-continuation25-scope-20261030-index/sources.auto-verified.json",
+        "sha256": "095607633e401a4bd3d8297ead12e5562c6aae768bfcdd58a5cc150343ade4d9"
+      },
+      "source_counts": {
+        "distill=quarantine": 836,
+        "download=eligible": 836,
+        "external_teacher=quarantine": 836,
+        "index=eligible": 836,
+        "redistribute=quarantine": 836,
+        "train=quarantine": 836
+      }
+    },
+    {
+      "cohort": "global-pmc-continuation26-scope-20261031-index",
+      "ledger": {
+        "bytes": 1660110,
+        "mtime_ns": 1793424442047812076,
+        "path": "data/manifests/global-pmc-continuation26-scope-20261031-index/sources.auto-verified.json",
+        "sha256": "3bc55cd34652a4a816f615f095976b534ba5d91b3969ab0c5c4992f6d4b706b0"
+      },
+      "source_counts": {
+        "distill=quarantine": 829,
+        "download=eligible": 829,
+        "external_teacher=quarantine": 829,
+        "index=eligible": 829,
+        "redistribute=quarantine": 829,
+        "train=quarantine": 829
+      }
+    }
+  ],
+  "limitation": "Existing ledger replay, not a new grant. No chunk/source mapping or downstream qualification inferred. Unresolved leaves remain closed. Provider service authorization is separate.",
+  "schema_version": "active-purpose-ledger-recheck-v1",
+  "snapshot": "global-selected-41-scope-20261031-index",
+  "summary": {
+    "distill=quarantine": 23642,
+    "download=eligible": 23642,
+    "external_teacher=quarantine": 23642,
+    "index=eligible": 23642,
+    "redistribute=quarantine": 23642,
+    "train=quarantine": 23642
+  },
+  "unique_ledger_count": 40
+}

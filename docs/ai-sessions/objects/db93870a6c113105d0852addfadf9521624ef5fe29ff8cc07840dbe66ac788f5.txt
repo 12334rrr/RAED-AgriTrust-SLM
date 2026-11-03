@@ -1,0 +1,37 @@
+{
+  "schema_version": "data-completion-ledger-v1",
+  "status": "in_progress",
+  "R1": {
+    "status": "in_progress",
+    "candidate": 1011583,
+    "qualified": 0,
+    "target": 1000000
+  },
+  "R2": {
+    "status": "not_measured",
+    "hit_at_5": null,
+    "ci": null,
+    "target": 0.85
+  },
+  "R3": {
+    "status": "blocked_by_rights",
+    "formal": 0,
+    "target": 20000,
+    "grounding_rate": null,
+    "ci": null
+  },
+  "R4": {
+    "status": "pending_expert_review",
+    "candidate": 590,
+    "formal": 0,
+    "target": 500,
+    "pesticide_candidates": 130
+  },
+  "missing_evidence": [
+    "qualified corpus and per-purpose rights proof",
+    "independent expert qrels and measured retrieval",
+    "approved teacher gate/budget/source egress and calibrated distillation snapshot",
+    "real expert reviews and safety coverage"
+  ],
+  "limitation": "Baseline diagnostic command fails closed; full future release proof verifier remains to implement."
+}
