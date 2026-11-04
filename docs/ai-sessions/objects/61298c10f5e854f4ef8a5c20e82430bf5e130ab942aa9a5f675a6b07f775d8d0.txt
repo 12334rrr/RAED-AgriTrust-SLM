@@ -1,0 +1,21 @@
+{
+  "access": "Controlled local project data and configured private SSH history only; preserve full original bytes/mtime/SHA. Restore dependent raw datasets per docs/data/compact-reproduction.zh-CN.md. Large manifest and registry exceed 2 MB session limit; archive metadata references, do not split or rewrite originals.",
+  "artifacts": [
+    {
+      "bytes": 5757754,
+      "mtime_ns": 1793812087533685967,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+      "role": "full_original_training_manifest",
+      "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+    },
+    {
+      "bytes": 52380414,
+      "mtime_ns": 1793811347200577878,
+      "path": "data/manifests/dashboard-raw-extensions.json",
+      "role": "append_only_raw_registration_manifest",
+      "sha256": "fe2e6b68f3c14c526a06caef7732a3d041640633b08938cd75f44f315e90f9c5"
+    }
+  ],
+  "schema_version": "controlled-local-artifact-references-v1",
+  "verification_command": "PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/recover_paragraph_licenses.py verify --manifest data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json"
+}

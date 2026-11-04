@@ -1,0 +1,34 @@
+{
+  "active_manifest": {
+    "bytes": 5757754,
+    "mtime_ns": 1793812087533685967,
+    "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+    "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+  },
+  "actual_training_rows": 129548,
+  "additional_rows": 20181,
+  "by_license": {
+    "CC-BY-2.0": 7275,
+    "CC-BY-2.5": 297,
+    "CC-BY-3.0": 10589,
+    "CC-BY-4.0": 109367,
+    "CC0-1.0": 2020
+  },
+  "distinct_nonempty_dois": 5454,
+  "distinct_source_families": 5461,
+  "distinct_source_urls": 5461,
+  "documents": 5461,
+  "documents_with_missing_doi": 7,
+  "duplicate_views_not_additive": true,
+  "first_new_id": "0f5049c42c3643cadaddc8b7cb8853d92bad470c9fc536e326e5a5f0bc3cbb45",
+  "first_new_license": "CC0-1.0",
+  "formal_R1": 0,
+  "global_math_candidate_chunks": 778915,
+  "new_used_documents": 885,
+  "original_paragraph_inventory": 730727,
+  "retained_rows": 109367,
+  "schema_version": "open-license-paragraph-inventory-v1",
+  "source_targets_processed": 886,
+  "teacher_distillation": 0,
+  "unresolved_source_paragraph_inventory": 0
+}

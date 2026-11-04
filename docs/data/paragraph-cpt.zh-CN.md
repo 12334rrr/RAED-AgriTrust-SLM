@@ -1,6 +1,8 @@
 # 直接使用批量整理的农业正文
 
-交付版本 `pmc-paragraph-cpt-20261104-06`：**109,367个完整段落，4,576篇论文，英文**。这是实际text训练导出和可检索正文；知识与训练文件是同一批记录的两个视图，不相加。
+当前已扩展到**129,548段/5,461篇**，默认加载器读取新版，见[当前训练使用指南](paragraph-license-recovery.zh-CN.md)。下文为保留06版的历史复现说明，不把两版相加。
+
+历史交付版本 `pmc-paragraph-cpt-20261104-06`：**109,367个完整段落，4,576篇论文，英文**。这是实际text训练导出和可检索正文；知识与训练文件是同一批记录的两个视图，不相加。
 
 已发布入口：[可训练农业正文](http://127.0.0.1:8767/text-training)。可以浏览、搜索wheat/maize/soil/irrigation、看原始位置与许可、下载训练正文及知识定位JSONL。55组[证据问答训练](http://127.0.0.1:8767/training-data)保留，旧23组也可显式加载；三者用途、来源粒度与重合内容分别核算，不能当相互独立数据简单求和。
 
@@ -22,7 +24,7 @@
 实际消费命令：
 
 ```bash
-PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/consume_paragraph_cpt.py --root . --batch-size 32
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/consume_paragraph_cpt.py --root . --manifest data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/manifest.json --batch-size 32
 ```
 
 切换活动版本前或消费保留版本时可明确指定：
@@ -80,6 +82,6 @@ PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/r
 
 2026-11-05已另以原始JATS数学层精炼旧阅读库和当前默认候选，见[数学范围说明](source-math.zh-CN.md)。旧严格资格视图仍按原快照保留并明确标注；其他数学语义未由此认证。课题R1–R4及R5–R9仍未全部完成；R2相关性、R3接地率和R4专家依据未因这个正文出口获得。详见[本轮报告](../research/pmc-paragraph-cpt-20261104-01/progress.md)。
 
-CLI回放输出中的历史字段 `declarations_quarantined` 在精炼扩展后代表全部精炼隔离条目；精确类型与重合应读取 `report.json.refinement.reasons` 和逐条排除表，不把全部隔离都解释成出版声明。当前完整CPU消费为3,418批、末批23条；浏览器实际下载位于本机Downloads/cpt-train.jsonl，SHA与发布清单一致。
+CLI回放输出中的历史字段 `declarations_quarantined` 在精炼扩展后代表全部精炼隔离条目；精确类型与重合应读取 `report.json.refinement.reasons` 和逐条排除表，不把全部隔离都解释成出版声明。06版原发布完整CPU消费为3,418批、末批23条；浏览器实际下载位于本机Downloads/cpt-train.jsonl，SHA与发布清单一致。
 
 被发布manifest引用的interim审计、许可和稳定源校验日志是生产依赖，不能作为普通临时缓存删除；受控迁移须一并恢复并保持其冻结完整性。

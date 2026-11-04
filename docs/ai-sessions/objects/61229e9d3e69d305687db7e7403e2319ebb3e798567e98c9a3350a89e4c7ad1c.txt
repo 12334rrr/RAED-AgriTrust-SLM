@@ -1,0 +1,122 @@
+{
+  "additional_heldout_records": 93,
+  "additional_heldout_scope": "Pre-existing local dev/test definitions; normalized containment and word-5gram Jaccard screen, not measured semantic recall",
+  "by_license": {
+    "CC-BY-2.0": 7275,
+    "CC-BY-2.5": 297,
+    "CC-BY-3.0": 10589,
+    "CC-BY-4.0": 109367,
+    "CC0-1.0": 2020
+  },
+  "cpt_train": 129548,
+  "documents": 5461,
+  "expert_verified": 0,
+  "formal_R1_R4_completion": false,
+  "human_review_performed": false,
+  "intended_use": "Local continued pretraining on complete original low-risk agricultural research paragraphs; not instruction QA, agronomic truth certification, teacher distillation or R1-R4 acceptance.",
+  "knowledge": 129548,
+  "language": "en",
+  "license_recovery": {
+    "additional_paragraphs": 20181,
+    "reasons": {
+      "excluded_media_or_secondary_scope": 6250,
+      "instruction_in_source": 7,
+      "markup_or_decoding_unresolved": 5,
+      "normalized_exact_duplicate": 4,
+      "not_body_narrative": 1555,
+      "not_fully_covered_by_current_train_selection": 13102,
+      "numeric_base_superscript_flattening": 293,
+      "paragraph_end_unresolved": 2428,
+      "paragraph_start_unresolved": 363,
+      "publication_administrative_declaration": 22,
+      "publication_funding_declaration": 8,
+      "secondary_quoted_or_boxed_scope": 7,
+      "unvalidated_rich_math_flattening": 230,
+      "whole_paragraph_length_boundary": 3678
+    },
+    "retained_source_paragraphs": 109367,
+    "run_id": "pmc-paragraph-license-recovery-20261105-01",
+    "source_targets_processed": 886,
+    "version": "paragraph-open-license-recovery-v1"
+  },
+  "markup_scope": {
+    "additional_risk_nodes_by_reason": {
+      "numeric_base_superscript_flattening": 421,
+      "unvalidated_rich_math_flattening": 590
+    },
+    "additional_sources_replayed": 886,
+    "retained_source_scope": {
+      "quarantined_candidates": 2987,
+      "reasons": {
+        "numeric_base_superscript_flattening": 1278,
+        "numeric_unicode_superscript_flattening": 16,
+        "unvalidated_rich_math_flattening": 1716
+      },
+      "scope": "Potential semantic loss in existing normalized view, not an assertion of incorrect source mathematics.",
+      "source_documents_scanned": 4587,
+      "source_paragraphs_scanned": 112711,
+      "version": "jats-paragraph-math-scope-v1"
+    },
+    "scope": "Original JATS nodes replayed; primary title risk applies to all paragraphs, other nodes to overlapping paragraphs. Not measured mathematical semantics or recall.",
+    "version": "selected-jats-math-review-v2"
+  },
+  "model_training_performed": false,
+  "notice": "完整农业研究段落，可用于本机正文训练、阅读和检索；新增源逐篇核对准确开放许可及训练依据，保留署名和修改说明。不是教师蒸馏、专家事实认证或R1–R4验收。",
+  "original_paragraphs_considered": 730727,
+  "parents_processed": 17455,
+  "parents_with_unresolved_paragraph_inventory": 0,
+  "reasons": {
+    "excluded_media_or_secondary_scope": 43852,
+    "held_out_or_unknown_origin": 1784,
+    "high_risk_animal_operation_scope": 37,
+    "human_dietary_or_occupational_study": 109,
+    "human_health_bioactivity_or_exposure_scope": 20,
+    "industrial_or_geotechnical_topic": 47,
+    "instruction_in_source": 41,
+    "markup_or_decoding_unresolved": 762,
+    "nonagricultural_mine_revegetation_scope": 19,
+    "normalized_exact_duplicate": 803,
+    "not_body_narrative": 7273,
+    "not_fully_covered_by_current_train_selection": 87545,
+    "numeric_base_superscript_flattening": 1571,
+    "numeric_unicode_superscript_flattening": 16,
+    "paragraph_end_unresolved": 17210,
+    "paragraph_start_unresolved": 2942,
+    "publication_administrative_declaration": 100,
+    "publication_authorship_or_acknowledgment": 16,
+    "publication_data_availability_declaration": 2,
+    "publication_funding_declaration": 41,
+    "secondary_quoted_or_boxed_scope": 32,
+    "source_wide_safety_scope_unresolved": 3113,
+    "topic_or_clinical_scope_unresolved": 10919,
+    "unvalidated_rich_math_flattening": 1946,
+    "whole_paragraph_length_boundary": 23433
+  },
+  "refinement": {
+    "excluded": 3344,
+    "reasons": {
+      "high_risk_animal_operation_scope": 37,
+      "human_dietary_or_occupational_study": 109,
+      "human_health_bioactivity_or_exposure_scope": 20,
+      "industrial_or_geotechnical_topic": 47,
+      "nonagricultural_mine_revegetation_scope": 19,
+      "numeric_base_superscript_flattening": 1278,
+      "numeric_unicode_superscript_flattening": 16,
+      "publication_administrative_declaration": 78,
+      "publication_authorship_or_acknowledgment": 16,
+      "publication_data_availability_declaration": 2,
+      "publication_funding_declaration": 33,
+      "unvalidated_rich_math_flattening": 1716
+    },
+    "schema_version": "paragraph-cpt-scope-refinement-v1",
+    "source_knowledge": 112711
+  },
+  "schema_version": "agri-paragraph-cpt-v1",
+  "semantic_duplicate_recall": null,
+  "source_cohorts": 34,
+  "source_entries": 5477,
+  "source_fact_accuracy": null,
+  "split": "train",
+  "status": "ready",
+  "teacher_distillation": 0
+}

@@ -1,0 +1,200 @@
+{
+  "artifacts": [
+    {
+      "bytes": 24491,
+      "mtime_ns": 1793813078334609366,
+      "path": "README.md",
+      "sha256": "59eeb94234d85ed50e1b32d42e470c87ed8e0686f826e2188038e1e3734c6061"
+    },
+    {
+      "bytes": 16263,
+      "mtime_ns": 1793813078335362948,
+      "path": "docs/architecture.md",
+      "sha256": "79e8794b08fc385f3af2f220fb82382b2f0a79b6e8dd1fc1a95a2f65b69cfb54"
+    },
+    {
+      "bytes": 3534,
+      "mtime_ns": 1793812124650001256,
+      "path": "docs/adr/0030-versioned-open-license-training-recovery.md",
+      "sha256": "a8fae64e8edb8ed4d2d2293825fedee0346039e93d3eb88c09ea22aade218133"
+    },
+    {
+      "bytes": 4700,
+      "mtime_ns": 1793813078315725273,
+      "path": "docs/data/paragraph-license-recovery.zh-CN.md",
+      "sha256": "6d187d0a0bf210e778ab4ed491ab3f6dd87094b599a6484af75ec463f2653919"
+    },
+    {
+      "bytes": 8042,
+      "mtime_ns": 1793813078334759324,
+      "path": "docs/data/paragraph-cpt.zh-CN.md",
+      "sha256": "9b4745b752cb7f2dededaac3acfb774c8a2012ca8ed326e7b2c92adfb40ce8ee"
+    },
+    {
+      "bytes": 5448,
+      "mtime_ns": 1793813078335075865,
+      "path": "docs/data/source-math.zh-CN.md",
+      "sha256": "dc51f552614936e6d3bfe4688059ad9920553cd2d1955b1e8d93a9eb6e20cbc3"
+    },
+    {
+      "bytes": 2896,
+      "mtime_ns": 1793813078334980949,
+      "path": "docs/data/reference-library.zh-CN.md",
+      "sha256": "41e70e5ebe0a3af3071b084369c1b29be938cbd6e08d336897c5d372ac006c44"
+    },
+    {
+      "bytes": 4940,
+      "mtime_ns": 1793813441980281242,
+      "path": "docs/data/knowledge-quality.zh-CN.md",
+      "sha256": "7505870c4beb0bc84c285e0fcfd089d472b9a5fc85a927b14f9ae849fb9c64b0"
+    },
+    {
+      "bytes": 6115,
+      "mtime_ns": 1793813330548025015,
+      "path": "docs/ai-sessions/2026-11-05-open-license-paragraph-recovery.md",
+      "sha256": "6803c6c641d4dd3534a91e9fb58c2ab02f05b270abc4f0c8ab2b347ac799e5f9"
+    },
+    {
+      "bytes": 4054,
+      "mtime_ns": 1793811604190769959,
+      "path": "configs/data/open-license-training-20261105-01.json",
+      "sha256": "565791376683343a2b1aa9c676543837122995a8e7fd1ca53a2aad5d80044d0f"
+    },
+    {
+      "bytes": 1525,
+      "mtime_ns": 1793811665101572557,
+      "path": "configs/data/pmc-license-recovery-20261105-01.json",
+      "sha256": "1b6b22cce1fcbef7decfe10df1877024652dfbaeb4765372c477955d1b3ae931"
+    },
+    {
+      "bytes": 2219,
+      "mtime_ns": 1793811664998638567,
+      "path": "src/raed_agritrust/open_license_training.py",
+      "sha256": "3ed393d1042d701d86a2d64ca4330020bbf0381cf424178e5290356d1306204d"
+    },
+    {
+      "bytes": 19960,
+      "mtime_ns": 1793811873321724130,
+      "path": "src/raed_agritrust/paragraph_license_recovery.py",
+      "sha256": "58fdb0e66f7470b565567ba760df383e9dc2b72984dab9a73f2033b05404ce73"
+    },
+    {
+      "bytes": 1256,
+      "mtime_ns": 1793811522799155493,
+      "path": "scripts/recover_paragraph_licenses.py",
+      "sha256": "58deb9ea2a71c0df2b182a5b2d05a11d9b72dbd4c1ed963671d0441a02d96f7d"
+    },
+    {
+      "bytes": 4208,
+      "mtime_ns": 1793811714277959076,
+      "path": "tests/test_open_license_training.py",
+      "sha256": "00df838836f44a951031706d0fa87b880dbfd94d8046420749e5bbbe1b932281"
+    },
+    {
+      "bytes": 312,
+      "mtime_ns": 1793812565128179960,
+      "path": "data/manifests/active-paragraph-cpt.json",
+      "sha256": "17fd9728cc48ecc519ffb28f2454072c65cbc7bd358a868a20c495f53ced2d95"
+    },
+    {
+      "bytes": 26330,
+      "mtime_ns": 1793795114883404555,
+      "path": "src/raed_agritrust/paragraph_cpt.py",
+      "sha256": "b411b97b74e453c0500134b332620c35e473ca462a4d26e0af2e5e29caad1b5f"
+    },
+    {
+      "bytes": 12989,
+      "mtime_ns": 1793804215505666909,
+      "path": "src/raed_agritrust/paragraph_cpt_refinement.py",
+      "sha256": "3d99b727402b1893febe15a2dadaa8b91a651e2adc77ff2525cca33a637abf75"
+    },
+    {
+      "bytes": 14078,
+      "mtime_ns": 1793808906711978287,
+      "path": "src/raed_agritrust/source_math.py",
+      "sha256": "bf5c42c03395973beda7fa2f476c8d746547fee8e7248ac51e7a34cd11f0f4b2"
+    },
+    {
+      "bytes": 3383,
+      "mtime_ns": 1793804215505289034,
+      "path": "src/raed_agritrust/paragraph_markup_scope.py",
+      "sha256": "1b1dec8e73bda1ef98dfe1e388e632b888c6c1970c7c57bc58a2248304363727"
+    },
+    {
+      "bytes": 6350,
+      "mtime_ns": 1793795297619087173,
+      "path": "src/raed_agritrust/paragraph_data.py",
+      "sha256": "91d8de4c46b9d072d24a3290f33527ca2660d0bfcfd32c8ec76119ead87ee31a"
+    },
+    {
+      "bytes": 1346,
+      "mtime_ns": 1793795201843523335,
+      "path": "scripts/consume_paragraph_cpt.py",
+      "sha256": "b28d0d5825134869ff92ff11a64eed0333a2314385a1e1e85c60ba142733c18d"
+    },
+    {
+      "bytes": 2236,
+      "mtime_ns": 1793813200811522230,
+      "path": "docs/research/source-recovery-20261105-01/acceptance-report.json",
+      "sha256": "22b157f96234eb4f80ea00f0d44515e1d11b7f7dd0a492eb1678a3771a32bda4"
+    },
+    {
+      "bytes": 18524,
+      "mtime_ns": 1793813200817463719,
+      "path": "docs/research/source-recovery-20261105-01/data-evidence.json",
+      "sha256": "477449825261804bc323f5ae2003eea517df7b98d2130cc0b4bb6e5bf953affe"
+    },
+    {
+      "bytes": 1116,
+      "mtime_ns": 1793813200811816229,
+      "path": "docs/research/source-recovery-20261105-01/data-inventory.json",
+      "sha256": "db93b91b154b96e7be25d80cf1aad76c39562b6e0864292da5c1590206926e8a"
+    },
+    {
+      "bytes": 1238,
+      "mtime_ns": 1793813200835807938,
+      "path": "docs/research/source-recovery-20261105-01/external-artifacts.json",
+      "sha256": "61298c10f5e854f4ef8a5c20e82430bf5e130ab942aa9a5f675a6b07f775d8d0"
+    },
+    {
+      "bytes": 637,
+      "mtime_ns": 1793812912019430576,
+      "path": "docs/research/source-recovery-20261105-01/leakage-report.json",
+      "sha256": "45615c8acba94dbcb963ff55d3bc833444299f755a85260255c881f7c08b4b08"
+    },
+    {
+      "bytes": 9036,
+      "mtime_ns": 1793813330545517103,
+      "path": "docs/research/source-recovery-20261105-01/progress.md",
+      "sha256": "8f3e10715eb732fbd4bad6a52189029c5b124869d510d00e591edd4f34cfd6f8"
+    },
+    {
+      "bytes": 333,
+      "mtime_ns": 1793812912019497118,
+      "path": "docs/research/source-recovery-20261105-01/raw-registration.json",
+      "sha256": "09717ede13887f130a9bfb7f9759abe989f0dcde7baa4eb152b28884396fb868"
+    },
+    {
+      "bytes": 5129,
+      "mtime_ns": 1793813200811266647,
+      "path": "docs/research/source-recovery-20261105-01/report.json",
+      "sha256": "61229e9d3e69d305687db7e7403e2319ebb3e798567e98c9a3350a89e4c7ad1c"
+    },
+    {
+      "bytes": 1041,
+      "mtime_ns": 1793812912019329410,
+      "path": "docs/research/source-recovery-20261105-01/rights-report.json",
+      "sha256": "048cb8e0c545365141b672e143e7e8bd7e2f27cb1e865f14916e4d4104a25455"
+    }
+  ],
+  "external_artifacts_reference": {
+    "bytes": 1238,
+    "mtime_ns": 1793813200835807938,
+    "path": "docs/research/source-recovery-20261105-01/external-artifacts.json",
+    "sha256": "61298c10f5e854f4ef8a5c20e82430bf5e130ab942aa9a5f675a6b07f775d8d0"
+  },
+  "formal_data_completion": false,
+  "goal_status": "active",
+  "schema_version": "open-license-paragraph-delivery-v1",
+  "scope": "Controlled local dataset; code/config/metadata/conclusions in configured private SSH repo. Full training manifest and large existing raw registry are externally referenced for session archive, not split or altered."
+}

@@ -4,7 +4,7 @@
 
 当前批`local-reference-math-20261105-01`：**11,408条、364篇**，中文47/英文11,361。来源许可、原件/父跨度、阅读规则及已列数学标记风险已自动核对；适用于本机阅读、引文查找和检索实验。农业事实、数学语义及风险召回未测，训练/蒸馏/外发/第三方再分发和正式R1–R4未由本版本放行。
 
-既有[正文训练109,367段](http://127.0.0.1:8767/text-training)和[定义训练55组](http://127.0.0.1:8767/training-data)有独立用途与加载器，继续可用。这些类型不能与阅读窗口相加计R1/R3。
+既有[正文训练129,548段](http://127.0.0.1:8767/text-training)和[定义训练55组](http://127.0.0.1:8767/training-data)有独立用途与加载器，继续可用。这些类型不能与阅读窗口相加计R1/R3。
 
 当前入口`data/manifests/active-reference-library.json`，实际数据目录`data/processed/reference-library/local-reference-math-20261105-01/`：
 
