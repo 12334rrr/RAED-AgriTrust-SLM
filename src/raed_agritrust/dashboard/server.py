@@ -14,6 +14,9 @@ from .release import ReleaseView
 
 STATIC = Path(__file__).parent / "static"
 ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
+          "/library": ("library.html", "text/html; charset=utf-8"),
+          "/library.js": ("library.js", "text/javascript; charset=utf-8"),
+          "/library.css": ("library.css", "text/css; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
@@ -80,6 +83,24 @@ def handler_for(snapshot: Snapshot):
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                elif parsed.path in ('/api/library', '/api/library-records', '/api/library-record', '/api/library-export'):
+                    from ..reference_library import Library
+                    lib = None
+                    try:
+                        lib = Library(snapshot.root)
+                        if parsed.path == '/api/library': result = lib.summary()
+                        elif parsed.path == '/api/library-records':
+                            if arg('view') != lib.view: raise ValueError('reference view changed')
+                            result = lib.page(arg('q'), arg('language'), int(arg('after', '0')), int(arg('limit', '10')))
+                        elif parsed.path == '/api/library-record': result = lib.detail(arg('id'), arg('view'))
+                        else:
+                            if arg('view') != lib.view: raise ValueError('reference view changed')
+                            self.send_bytes((lib.base/'records.jsonl').read_bytes(), 'application/x-ndjson; charset=utf-8')
+                            return
+                    except (ValueError, OSError, KeyError, StopIteration):
+                        raise DashboardError('资料库版本已变化或尚未发布，请刷新；不会退回未核验原始材料。')
+                    finally:
+                        if lib is not None: lib.close()
                 elif parsed.path == '/api/acquisition':
                     from .acquisition import status
                     result = status(snapshot.root)

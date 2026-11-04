@@ -1,0 +1,307 @@
+{
+  "schema_version": "usable-reference-delivery-v1",
+  "baseline_commit": "f07d7ca",
+  "current_run": "local-reference-20261104-04",
+  "local_reference_release": {
+    "by_language": {
+      "en": 12222,
+      "zh": 54
+    },
+    "documents": 365,
+    "excluded": 15719,
+    "exclusion_reasons": {
+      "held_out_family_or_split": 3762,
+      "outside_this_reference_batch_topics": 15097,
+      "reading_length_boundary": 375,
+      "sentence_end_unresolved": 7168,
+      "unresolved_markup_or_decoding": 81
+    },
+    "formal_R1": 0,
+    "human_review_performed": false,
+    "notice": "可用于本机原文阅读、引文查找和检索实验；自动核验不等于事实或专家验收。训练、蒸馏、外发和再分发未获本版本放行。",
+    "records": 12276,
+    "run_id": "local-reference-20261104-04",
+    "schema_version": "local-reference-library-v1",
+    "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "status": "ready_for_local_reference"
+  },
+  "official_data_completion": false,
+  "qualified_for_local_reading_and_retrieval": 12276,
+  "formal_R1_qualified": 0,
+  "R2": {
+    "hit_at_5": null,
+    "confidence_interval": null,
+    "dev_candidates": 24,
+    "test_candidates": 48,
+    "expert_qrels": 0
+  },
+  "R3": {
+    "formal": 0,
+    "grounding_rate": null,
+    "confidence_interval": null,
+    "teacher_enabled": false
+  },
+  "R4": {
+    "candidates": 460,
+    "dimensions": 4,
+    "pesticide_candidates": 0,
+    "formal": 0
+  },
+  "validation": {
+    "regression_tests": 876,
+    "regression_status": "passed",
+    "node_syntax": "passed",
+    "cli_help_subcommands": 3,
+    "full_frozen_release_and_real_index_coverage": "passed_in_build_before_activation",
+    "negative_cli_checks": [
+      {
+        "case": "bad-sha",
+        "exit": 1
+      },
+      {
+        "case": "missing-input",
+        "exit": 1
+      }
+    ],
+    "independent_source_text_bm25": {
+      "status": "passed",
+      "source_records": 12276,
+      "queries": [
+        {
+          "query": "育种",
+          "language_scope": "zh",
+          "scope_records": 54,
+          "matching_records": 30,
+          "ids_and_scores": "passed"
+        },
+        {
+          "query": "wheat",
+          "language_scope": "en",
+          "scope_records": 12222,
+          "matching_records": 3746,
+          "ids_and_scores": "passed"
+        },
+        {
+          "query": "soil",
+          "language_scope": "",
+          "scope_records": 12276,
+          "matching_records": 1823,
+          "ids_and_scores": "passed"
+        }
+      ],
+      "limitation": "Independent engineering score/member check, not agricultural Hit@5 or qrels."
+    },
+    "gui_and_topic_check": {
+      "final_run": "local-reference-20261104-04",
+      "reviewed_titles": 399,
+      "excluded_titles": 34,
+      "published_titles": 365,
+      "published_excluded_title_overlap": 0,
+      "topic_evidence": {
+        "path": "docs/research/usable-reference-20261104-01/topic-review.json",
+        "sha256": "941d2ca320b49dc4b8d29818d5bbfa25150d6fd3a755f269ee983c8cfb98c39c",
+        "bytes": 152645,
+        "mtime_ns": 1793759220896572681
+      },
+      "final_browser_download_path": "/Users/wangchunbo/Downloads/local-reference-20261104-04.jsonl",
+      "browser_download_bytes": 83140387,
+      "browser_download_sha256": "0a7273aaa2b24f20983fed02c9e565a19e274f406ad6d2aabe7cb2c36fcef436",
+      "browser_download_rows": 12276,
+      "screenshots": [
+        {
+          "path": "data/interim/usable-data-20261104-01/_library-final-compact.jpg",
+          "sha256": "5e28ae595b56b7621a7a4733a4b9e7600fd1f45f5b193c3d1a629ef799f089d0",
+          "bytes": 74214,
+          "mtime_ns": 1793759617381038520
+        },
+        {
+          "path": "data/interim/usable-data-20261104-01/_library-context.jpg",
+          "sha256": "54d3be388e8e6451e067366dab5df7536814137d5dd4e716f128631e3ff089c1",
+          "bytes": 57577,
+          "mtime_ns": 1793759652583721151
+        }
+      ]
+    },
+    "http": {
+      "summary": {
+        "by_language": {
+          "en": 12222,
+          "zh": 54
+        },
+        "documents": 365,
+        "excluded": 15719,
+        "exclusion_reasons": {
+          "held_out_family_or_split": 3762,
+          "outside_this_reference_batch_topics": 15097,
+          "reading_length_boundary": 375,
+          "sentence_end_unresolved": 7168,
+          "unresolved_markup_or_decoding": 81
+        },
+        "formal_R1": 0,
+        "human_review_performed": false,
+        "notice": "可用于本机原文阅读、引文查找和检索实验；自动核验不等于事实或专家验收。训练、蒸馏、外发和再分发未获本版本放行。",
+        "records": 12276,
+        "run_id": "local-reference-20261104-04",
+        "schema_version": "local-reference-library-v1",
+        "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+        "status": "ready_for_local_reference",
+        "view_sha256": "f1339c708febf636d2ab32f93ad783200e7097db0423dace9f0cdd13c427b3c3"
+      },
+      "checks": [
+        {
+          "path": "/api/library",
+          "http": 200,
+          "seconds": 0.1234,
+          "bytes": 809
+        },
+        {
+          "path": "/api/library-records",
+          "http": 200,
+          "seconds": 0.0032,
+          "bytes": 78327,
+          "query": "",
+          "language": "",
+          "total": 12276,
+          "returned": 10
+        },
+        {
+          "path": "/api/library-records",
+          "http": 200,
+          "seconds": 0.0075,
+          "bytes": 76800,
+          "query": "育种",
+          "language": "zh",
+          "total": 30,
+          "returned": 10
+        },
+        {
+          "path": "/api/library-records",
+          "http": 200,
+          "seconds": 0.0483,
+          "bytes": 66823,
+          "query": "wheat",
+          "language": "en",
+          "total": 3746,
+          "returned": 10
+        },
+        {
+          "path": "/api/library-records",
+          "http": 200,
+          "seconds": 0.0196,
+          "bytes": 68746,
+          "query": "soil",
+          "language": "en",
+          "total": 1822,
+          "returned": 10
+        },
+        {
+          "path": "/api/library-record",
+          "http": 200,
+          "seconds": 0.002,
+          "bytes": 8789,
+          "context_segments": 1
+        },
+        {
+          "path": "/api/library-export",
+          "http": 200,
+          "seconds": 0.0251,
+          "bytes": 83140387,
+          "lines": 12276,
+          "sha256": "0a7273aaa2b24f20983fed02c9e565a19e274f406ad6d2aabe7cb2c36fcef436"
+        },
+        {
+          "path": "/api/library-record",
+          "invalid_parameters_rejected": 400
+        },
+        {
+          "path": "/api/library-record",
+          "invalid_parameters_rejected": 400
+        },
+        {
+          "path": "/api/library-export",
+          "invalid_parameters_rejected": 400
+        },
+        {
+          "path": "/api/library-records",
+          "invalid_parameters_rejected": 400
+        },
+        {
+          "path": "/",
+          "http": 200,
+          "seconds": 0.0004,
+          "bytes": 6023
+        },
+        {
+          "path": "/library",
+          "http": 200,
+          "seconds": 0.0028,
+          "bytes": 2099
+        }
+      ],
+      "negative_cli_checks": [
+        {
+          "case": "bad-sha",
+          "exit": 1
+        },
+        {
+          "case": "missing-input",
+          "exit": 1
+        }
+      ]
+    }
+  },
+  "cost": {
+    "teacher_calls": 0,
+    "new_paid_spend": 0,
+    "new_downloaded_originals": 0
+  },
+  "process": {
+    "dashboard_pid": 12512,
+    "port": 8767,
+    "build_jobs": "terminal_success"
+  },
+  "limitations": [
+    "Accepted_auto for local original-text reading/citations/retrieval; not expert factual or R1 topic acceptance.",
+    "Title scope checked by AI, not expert or full-article factual review; all content remains attributed original text.",
+    "Only two existing source cohorts in this first practical release; Chinese coverage54 rows; no project crop/geography restriction.",
+    "Other-purpose eligibility remains closed; full qualified R1-R4 acceptance verifier/semantic calibration and real expert/generation evidence still incomplete."
+  ],
+  "local_proof_refs": [
+    {
+      "path": "data/interim/usable-data-20261104-01/_tests-final.log",
+      "sha256": "3a89c8e6d48733a80c1a80f872e0ca1b07a499b0b1292a3b33e8a8863520df3a",
+      "bytes": 156323,
+      "mtime_ns": 1793758453751603904
+    },
+    {
+      "path": "data/interim/usable-data-20261104-01/_baseline-probes.json",
+      "sha256": "45a859dce07dfda86f00473aa4c812b18a691d4f6c90a85c215dc3c335eca492",
+      "bytes": 349,
+      "mtime_ns": 1793754943499934088
+    },
+    {
+      "path": "data/interim/usable-data-20261104-01/_final-http-proof.json",
+      "sha256": "5aa0d85a3723041445be01c4722c38e98fe94f14fed99c149f65a4b0bcc0abef",
+      "bytes": 2956,
+      "mtime_ns": 1793759513107406961
+    },
+    {
+      "path": "data/interim/usable-data-20261104-01/_gui-and-topic-proof.json",
+      "sha256": "c24abcff2ab4a0a12cf908a5624124476005d70de2ce1274c664d237fb8066cc",
+      "bytes": 1170,
+      "mtime_ns": 1793759762828330094
+    },
+    {
+      "path": "data/interim/usable-data-20261104-01/_oracle-result.json",
+      "sha256": "7b69a76e2454728f8b0672e40ca7fdd9bbd3a221a47940fab8401b73913d674e",
+      "bytes": 646,
+      "mtime_ns": 1793759512682487584
+    },
+    {
+      "path": "data/interim/usable-data-20261104-01/_build-04.log",
+      "sha256": "f219085dbd6f6a66377457fd8bacd86768e51de811ecc5ae2781f5f1cca2bd2a",
+      "bytes": 29384,
+      "mtime_ns": 1793759381785042088
+    }
+  ]
+}

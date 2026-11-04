@@ -1,0 +1,10 @@
+{
+  "schema_version": "local-reference-library-v1",
+  "as_of": "2026-11-04",
+  "cohorts": ["global-wiki-selected-prose-v3-20261030-index", "global-pmc-20261024-01-licensed-v2-index"],
+  "min_chars": 80,
+  "max_chars": 4000,
+  "research_title_pattern": "\\b(?:wheat|rice|maize|crop|soil|agricultur\\w*|irrigation|soybean|sorghum|barley|potato|cotton|horticultur\\w*|plant breeding|seed germination)\\b",
+  "encyclopedia_titles": ["农作物", "农学", "农业工程", "农业机械", "农业气象", "农业气象学", "农业用水", "谷物", "水稻", "稻", "小麦", "玉米", "马铃薯", "高粱", "高粱屬", "大豆", "棉花", "蔬菜", "蔬菜種植", "二粒小麦", "豌豆", "蕎麥", "藜麥", "土壤", "灌溉", "作物残留", "作物野生近缘种", "双单倍体", "单性结实", "非生物胁迫", "雜交水稻", "野生稻", "農業生物多樣性", "雨养农业", "魚菜共生", "青贮饲料", "飼料轉化率", "Sorghum"],
+  "scope": "First materialized reference batch from existing data, not a crop/geography restriction on the project. Local reading, citations and retrieval experiments only; no truth certification, current pesticide advice, teacher, training or redistribution release."
+}

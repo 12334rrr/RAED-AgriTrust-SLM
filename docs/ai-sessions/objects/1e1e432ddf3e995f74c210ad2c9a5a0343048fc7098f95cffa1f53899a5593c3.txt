@@ -1,0 +1,118 @@
+{
+  "schema_version": "local-reference-delivery-entry-v1",
+  "scope": "Nonempty local reading and retrieval release only; no R1-R4 acceptance grant",
+  "active_run": "local-reference-20261104-04",
+  "local_artifacts": [
+    {
+      "path": "data/processed/reference-library/local-reference-20261104-04/manifest.json",
+      "sha256": "f1339c708febf636d2ab32f93ad783200e7097db0423dace9f0cdd13c427b3c3",
+      "bytes": 271509,
+      "mtime_ns": 1793759325586486436
+    },
+    {
+      "path": "data/processed/reference-library/local-reference-20261104-04/report.json",
+      "sha256": "be0c8dede200fd6e7ec1c111e1abdce93b0b67418255e6643fe8800847d1809d",
+      "bytes": 789,
+      "mtime_ns": 1793759322074956899
+    },
+    {
+      "path": "data/manifests/active-reference-library.json",
+      "sha256": "602ae453b88f25edcbbc4b922516bd78919763068f5cfbded5a6cf962e6d2b07",
+      "bytes": 310,
+      "mtime_ns": 1793759381784637050
+    },
+    {
+      "path": "src/raed_agritrust/reference_library.py",
+      "sha256": "7d44d6c5109091b89c8daab496b63c955050748f78060cc911d861afa35a86f2",
+      "bytes": 21484,
+      "mtime_ns": 1793758391682561101
+    },
+    {
+      "path": "scripts/reference_library.py",
+      "sha256": "c3dd4d8496fb7410ebfe968054ef544259725afbf92f047e08582e1f419603fc",
+      "bytes": 1498,
+      "mtime_ns": 1793758491716223496
+    },
+    {
+      "path": "src/raed_agritrust/dashboard/server.py",
+      "sha256": "6ac3ff7c193fe343624b130cb7847c46d4e914f8c6d4d381f96746d2f93d81b6",
+      "bytes": 15067,
+      "mtime_ns": 1793757031631353063
+    },
+    {
+      "path": "src/raed_agritrust/dashboard/static/index.html",
+      "sha256": "35c48010a6038c75bb864aa8390c708e921c1bb760ec34eef2a43ea0e18bbfd3",
+      "bytes": 6023,
+      "mtime_ns": 1793757031632313355
+    },
+    {
+      "path": "src/raed_agritrust/dashboard/static/library.html",
+      "sha256": "2a8b6f2d85b841cd503ccbc957017697c87743388e85bca1481f0bcd9b3c2552",
+      "bytes": 2099,
+      "mtime_ns": 1793757031632699355
+    },
+    {
+      "path": "src/raed_agritrust/dashboard/static/library.js",
+      "sha256": "83216e872a06400c6e460dcd996e21273da5cc437e64ed5cdbd702ca0e6d5d47",
+      "bytes": 5933,
+      "mtime_ns": 1793757031633160855
+    },
+    {
+      "path": "src/raed_agritrust/dashboard/static/library.css",
+      "sha256": "b6f1e79da71d3aa3488c9ccf5aaa5361a1064f3074e5c2955fa011804675f225",
+      "bytes": 3797,
+      "mtime_ns": 1793759594023753523
+    },
+    {
+      "path": "tests/test_reference_library.py",
+      "sha256": "5d5949e81541986bd3cf051b3ea92fa1c27dbc8908aa54fab9996ebf2e997231",
+      "bytes": 8035,
+      "mtime_ns": 1793758428706778445
+    },
+    {
+      "path": "configs/data/local-reference-20261104-03.json",
+      "sha256": "485dda046ce40d76234189d8017a3e9a9f438c5130941f9d9cc8a5aa3c137c82",
+      "bytes": 54538,
+      "mtime_ns": 1793759220899296737
+    },
+    {
+      "path": "docs/research/usable-reference-20261104-01/topic-review.json",
+      "sha256": "941d2ca320b49dc4b8d29818d5bbfa25150d6fd3a755f269ee983c8cfb98c39c",
+      "bytes": 152645,
+      "mtime_ns": 1793759220896572681
+    },
+    {
+      "path": "docs/research/usable-reference-20261104-01/progress.md",
+      "sha256": "5b4e12d0b93a8091b5827242029b8e86569c26e97df76f2daf35e7b418d07288",
+      "bytes": 6539,
+      "mtime_ns": 1793759445673083572
+    },
+    {
+      "path": "docs/research/usable-reference-20261104-01/report.json",
+      "sha256": "6eb72b67085e56145be37aa10780fc65a7209698c90f96538bd3342b1c4f1a70",
+      "bytes": 9650,
+      "mtime_ns": 1793759967943015773
+    },
+    {
+      "path": "docs/data/reference-library.zh-CN.md",
+      "sha256": "b0392e9842b374d63f6190089562c6831a96957bbaa8293eb18f8ff477546507",
+      "bytes": 3577,
+      "mtime_ns": 1793759445645036680
+    },
+    {
+      "path": "docs/adr/0024-materialized-local-reference-release.md",
+      "sha256": "7751057a9693dc117c49549e3efee132fa17842807ea8de20575ffec9dd065bb",
+      "bytes": 2760,
+      "mtime_ns": 1793759445601620939
+    }
+  ],
+  "data_manifest": {
+    "path": "data/processed/reference-library/local-reference-20261104-04/manifest.json",
+    "sha256": "f1339c708febf636d2ab32f93ad783200e7097db0423dace9f0cdd13c427b3c3",
+    "bytes": 271509,
+    "mtime_ns": 1793759325586486436
+  },
+  "verify_command": "PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/reference_library.py verify --root . --manifest data/processed/reference-library/local-reference-20261104-04/manifest.json",
+  "expected_exit": 0,
+  "formal_R1_R4_completed": false
+}

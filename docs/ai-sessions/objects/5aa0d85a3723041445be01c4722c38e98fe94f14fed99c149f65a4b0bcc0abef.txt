@@ -1,0 +1,127 @@
+{
+  "summary": {
+    "by_language": {
+      "en": 12222,
+      "zh": 54
+    },
+    "documents": 365,
+    "excluded": 15719,
+    "exclusion_reasons": {
+      "held_out_family_or_split": 3762,
+      "outside_this_reference_batch_topics": 15097,
+      "reading_length_boundary": 375,
+      "sentence_end_unresolved": 7168,
+      "unresolved_markup_or_decoding": 81
+    },
+    "formal_R1": 0,
+    "human_review_performed": false,
+    "notice": "可用于本机原文阅读、引文查找和检索实验；自动核验不等于事实或专家验收。训练、蒸馏、外发和再分发未获本版本放行。",
+    "records": 12276,
+    "run_id": "local-reference-20261104-04",
+    "schema_version": "local-reference-library-v1",
+    "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "status": "ready_for_local_reference",
+    "view_sha256": "f1339c708febf636d2ab32f93ad783200e7097db0423dace9f0cdd13c427b3c3"
+  },
+  "checks": [
+    {
+      "path": "/api/library",
+      "http": 200,
+      "seconds": 0.1234,
+      "bytes": 809
+    },
+    {
+      "path": "/api/library-records",
+      "http": 200,
+      "seconds": 0.0032,
+      "bytes": 78327,
+      "query": "",
+      "language": "",
+      "total": 12276,
+      "returned": 10
+    },
+    {
+      "path": "/api/library-records",
+      "http": 200,
+      "seconds": 0.0075,
+      "bytes": 76800,
+      "query": "育种",
+      "language": "zh",
+      "total": 30,
+      "returned": 10
+    },
+    {
+      "path": "/api/library-records",
+      "http": 200,
+      "seconds": 0.0483,
+      "bytes": 66823,
+      "query": "wheat",
+      "language": "en",
+      "total": 3746,
+      "returned": 10
+    },
+    {
+      "path": "/api/library-records",
+      "http": 200,
+      "seconds": 0.0196,
+      "bytes": 68746,
+      "query": "soil",
+      "language": "en",
+      "total": 1822,
+      "returned": 10
+    },
+    {
+      "path": "/api/library-record",
+      "http": 200,
+      "seconds": 0.002,
+      "bytes": 8789,
+      "context_segments": 1
+    },
+    {
+      "path": "/api/library-export",
+      "http": 200,
+      "seconds": 0.0251,
+      "bytes": 83140387,
+      "lines": 12276,
+      "sha256": "0a7273aaa2b24f20983fed02c9e565a19e274f406ad6d2aabe7cb2c36fcef436"
+    },
+    {
+      "path": "/api/library-record",
+      "invalid_parameters_rejected": 400
+    },
+    {
+      "path": "/api/library-record",
+      "invalid_parameters_rejected": 400
+    },
+    {
+      "path": "/api/library-export",
+      "invalid_parameters_rejected": 400
+    },
+    {
+      "path": "/api/library-records",
+      "invalid_parameters_rejected": 400
+    },
+    {
+      "path": "/",
+      "http": 200,
+      "seconds": 0.0004,
+      "bytes": 6023
+    },
+    {
+      "path": "/library",
+      "http": 200,
+      "seconds": 0.0028,
+      "bytes": 2099
+    }
+  ],
+  "negative_cli_checks": [
+    {
+      "case": "bad-sha",
+      "exit": 1
+    },
+    {
+      "case": "missing-input",
+      "exit": 1
+    }
+  ]
+}

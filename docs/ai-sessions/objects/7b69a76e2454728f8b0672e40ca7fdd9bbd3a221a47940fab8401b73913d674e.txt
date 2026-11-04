@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "source_records": 12276,
+  "queries": [
+    {
+      "query": "育种",
+      "language_scope": "zh",
+      "scope_records": 54,
+      "matching_records": 30,
+      "ids_and_scores": "passed"
+    },
+    {
+      "query": "wheat",
+      "language_scope": "en",
+      "scope_records": 12222,
+      "matching_records": 3746,
+      "ids_and_scores": "passed"
+    },
+    {
+      "query": "soil",
+      "language_scope": "",
+      "scope_records": 12276,
+      "matching_records": 1823,
+      "ids_and_scores": "passed"
+    }
+  ],
+  "limitation": "Independent engineering score/member check, not agricultural Hit@5 or qrels."
+}

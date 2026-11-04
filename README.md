@@ -2,7 +2,9 @@
 
 农业可信咨询研究系统：数据获取与清洗、来源及用途审核、证据 QA、检索评测和本地数据看板。
 
-当前已实现候选数据处理、检索与审核证据流程；合格数据发布、学生模型训练、专家审核和课题验收尚未完成。
+当前已实现候选处理、审核证据与本地参考资料发布；正式R1–R4数据验收、学生训练和课题验收尚未完成。
+
+**现在可直接使用**：[本地农业资料库](http://127.0.0.1:8767/library)，已发布12,276条正文、365篇资料（中文54/英文12,222），打开即能阅读、搜索、查看上下文和来源、下载JSONL。当前范围为本机文献阅读与检索，已自动核对许可用途、原文及阅读规则；不冒称正式R1或专家验收。见[使用说明](docs/data/reference-library.zh-CN.md)与[本轮处理报告](docs/research/usable-reference-20261104-01/progress.md)。
 
 **2026-11-04当前数据入口**：[农药官方来源处理与资格说明](docs/research/pesticide-evidence-20261104-01/progress.md)，接续[拆分整改与复核交付](docs/research/retrieval-split-remediation-20261104-01/progress.md)。本轮50个登记原页、84个公告链接（74份不同原件）已处理，去重为428个内容页、640个字面线索；连同960个登记字段，共1,600个来源待审目标，均不是新增R4题。145个原件/访问证据文件同步原始看板，866项回归通过。
 
@@ -26,16 +28,16 @@ Python 3.11–3.13；本机已配置的环境为 `raed-agritrust-migration`。
 # 新电脑首次创建环境；本机已有环境时跳过这一行
 conda env create -f infra/environments/macos-reproduction-minimal.yml
 conda activate raed-agritrust-migration
-bash scripts/start_data_dashboard.sh
+bash scripts/start_data_dashboard.sh --port 8767
 ```
 
 主界面已整合当前统一语料、正文检索/JSON详情及获取进度。本机现有服务可直接进入[统一数据观测台](http://127.0.0.1:8767/)，旧获取页会转入同一界面。
 
-打开 [本地看板](http://127.0.0.1:8765)。启动脚本默认读取 `rebuild-20261020-01-full`；可用 `--run-id RUN_ID --port 8766` 切换。Windows 启动方式见[看板指南](docs/data/dashboard.zh-CN.md)。
+打开 [本地看板](http://127.0.0.1:8767)或[可用资料库](http://127.0.0.1:8767/library)。上述命令显式使用8767；脚本原默认8765。默认读取 `rebuild-20261020-01-full`；可用 `--run-id RUN_ID --port 8766` 切换。Windows 启动方式见[看板指南](docs/data/dashboard.zh-CN.md)。
 
 ```bash
-# 消费本机已完成的自动发布数据
-PYTHONPATH=src python -m raed_agritrust.cli auto-release-query --run-id rebuild-20261020-01-release --query '水稻稻瘟病的症状' --top-k 5
+# 查询本机已发布的原文资料
+PYTHONPATH=src python scripts/reference_library.py query --query '育种' --language zh
 
 # 验证代码和会话证据
 PYTHONPATH=src python -m unittest discover -s tests -v
