@@ -1,0 +1,341 @@
+{
+  "status": "passed",
+  "releases": {
+    "text-training": {
+      "manifest": {
+        "bytes": 5757754,
+        "mtime_ns": 1793812087533685967,
+        "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+        "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+      },
+      "summary": {
+        "additional_heldout_records": 93,
+        "additional_heldout_scope": "Pre-existing local dev/test definitions; normalized containment and word-5gram Jaccard screen, not measured semantic recall",
+        "by_license": {
+          "CC-BY-2.0": 7275,
+          "CC-BY-2.5": 297,
+          "CC-BY-3.0": 10589,
+          "CC-BY-4.0": 109367,
+          "CC0-1.0": 2020
+        },
+        "cpt_train": 129548,
+        "documents": 5461,
+        "expert_verified": 0,
+        "formal_R1_R4_completion": false,
+        "human_review_performed": false,
+        "intended_use": "Local continued pretraining on complete original low-risk agricultural research paragraphs; not instruction QA, agronomic truth certification, teacher distillation or R1-R4 acceptance.",
+        "knowledge": 129548,
+        "language": "en",
+        "license_recovery": {
+          "additional_paragraphs": 20181,
+          "reasons": {
+            "excluded_media_or_secondary_scope": 6250,
+            "instruction_in_source": 7,
+            "markup_or_decoding_unresolved": 5,
+            "normalized_exact_duplicate": 4,
+            "not_body_narrative": 1555,
+            "not_fully_covered_by_current_train_selection": 13102,
+            "numeric_base_superscript_flattening": 293,
+            "paragraph_end_unresolved": 2428,
+            "paragraph_start_unresolved": 363,
+            "publication_administrative_declaration": 22,
+            "publication_funding_declaration": 8,
+            "secondary_quoted_or_boxed_scope": 7,
+            "unvalidated_rich_math_flattening": 230,
+            "whole_paragraph_length_boundary": 3678
+          },
+          "retained_source_paragraphs": 109367,
+          "run_id": "pmc-paragraph-license-recovery-20261105-01",
+          "source_targets_processed": 886,
+          "version": "paragraph-open-license-recovery-v1"
+        },
+        "markup_scope": {
+          "additional_risk_nodes_by_reason": {
+            "numeric_base_superscript_flattening": 421,
+            "unvalidated_rich_math_flattening": 590
+          },
+          "additional_sources_replayed": 886,
+          "retained_source_scope": {
+            "quarantined_candidates": 2987,
+            "reasons": {
+              "numeric_base_superscript_flattening": 1278,
+              "numeric_unicode_superscript_flattening": 16,
+              "unvalidated_rich_math_flattening": 1716
+            },
+            "scope": "Potential semantic loss in existing normalized view, not an assertion of incorrect source mathematics.",
+            "source_documents_scanned": 4587,
+            "source_paragraphs_scanned": 112711,
+            "version": "jats-paragraph-math-scope-v1"
+          },
+          "scope": "Original JATS nodes replayed; primary title risk applies to all paragraphs, other nodes to overlapping paragraphs. Not measured mathematical semantics or recall.",
+          "version": "selected-jats-math-review-v2"
+        },
+        "model_training_performed": false,
+        "notice": "完整农业研究段落，可用于本机正文训练、阅读和检索；新增源逐篇核对准确开放许可及训练依据，保留署名和修改说明。不是教师蒸馏、专家事实认证或R1–R4验收。",
+        "original_paragraphs_considered": 730727,
+        "parents_processed": 17455,
+        "parents_with_unresolved_paragraph_inventory": 0,
+        "reasons": {
+          "excluded_media_or_secondary_scope": 43852,
+          "held_out_or_unknown_origin": 1784,
+          "high_risk_animal_operation_scope": 37,
+          "human_dietary_or_occupational_study": 109,
+          "human_health_bioactivity_or_exposure_scope": 20,
+          "industrial_or_geotechnical_topic": 47,
+          "instruction_in_source": 41,
+          "markup_or_decoding_unresolved": 762,
+          "nonagricultural_mine_revegetation_scope": 19,
+          "normalized_exact_duplicate": 803,
+          "not_body_narrative": 7273,
+          "not_fully_covered_by_current_train_selection": 87545,
+          "numeric_base_superscript_flattening": 1571,
+          "numeric_unicode_superscript_flattening": 16,
+          "paragraph_end_unresolved": 17210,
+          "paragraph_start_unresolved": 2942,
+          "publication_administrative_declaration": 100,
+          "publication_authorship_or_acknowledgment": 16,
+          "publication_data_availability_declaration": 2,
+          "publication_funding_declaration": 41,
+          "secondary_quoted_or_boxed_scope": 32,
+          "source_wide_safety_scope_unresolved": 3113,
+          "topic_or_clinical_scope_unresolved": 10919,
+          "unvalidated_rich_math_flattening": 1946,
+          "whole_paragraph_length_boundary": 23433
+        },
+        "refinement": {
+          "excluded": 3344,
+          "reasons": {
+            "high_risk_animal_operation_scope": 37,
+            "human_dietary_or_occupational_study": 109,
+            "human_health_bioactivity_or_exposure_scope": 20,
+            "industrial_or_geotechnical_topic": 47,
+            "nonagricultural_mine_revegetation_scope": 19,
+            "numeric_base_superscript_flattening": 1278,
+            "numeric_unicode_superscript_flattening": 16,
+            "publication_administrative_declaration": 78,
+            "publication_authorship_or_acknowledgment": 16,
+            "publication_data_availability_declaration": 2,
+            "publication_funding_declaration": 33,
+            "unvalidated_rich_math_flattening": 1716
+          },
+          "schema_version": "paragraph-cpt-scope-refinement-v1",
+          "source_knowledge": 112711
+        },
+        "schema_version": "agri-paragraph-cpt-v1",
+        "semantic_duplicate_recall": null,
+        "source_cohorts": 34,
+        "source_entries": 5477,
+        "source_fact_accuracy": null,
+        "split": "train",
+        "status": "ready",
+        "teacher_distillation": 0,
+        "view": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+      }
+    },
+    "training-data": {
+      "manifest": {
+        "bytes": 11001,
+        "mtime_ns": 1793788999828668320,
+        "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/manifest.json",
+        "sha256": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+      },
+      "summary": {
+        "accepted_by_split": {
+          "dev": 83,
+          "test": 10,
+          "train": 55
+        },
+        "accepted_knowledge": 55,
+        "accepted_source_units": 36,
+        "agricultural_domain_concepts": 1032,
+        "evidence_qa_train": 55,
+        "expert_verified": 0,
+        "formal_R1_R4_completion": false,
+        "human_review_performed": false,
+        "input_definition_rows": 14075,
+        "languages": {
+          "en": 52,
+          "zh": 3
+        },
+        "messages_train": 55,
+        "model_training_performed": false,
+        "notice": "中英文完整术语定义，可用于本机证据使用SFT和检索；逐条RDF关系、原件和许可已核对。不是农事施用建议；未进行专家事实复核、教师蒸馏或模型效果验收。",
+        "quarantine_reasons": {
+          "declared_chinese_not_supported": 17,
+          "declared_english_not_supported": 2,
+          "definition_length": 895,
+          "definition_without_terminal_sentence": 869,
+          "future_citation_year_unresolved": 3,
+          "high_risk_or_advice_scope": 847,
+          "incomplete_preferred_label": 2,
+          "instruction_in_source": 1,
+          "invalid_or_placeholder_text": 24,
+          "missing_or_ambiguous_preferred_label": 1,
+          "outside_frozen_agricultural_domain": 13405,
+          "third_party_or_joint_source_rights_unresolved": 589,
+          "third_party_or_unresolved_definition_source": 11182,
+          "unbalanced_definition": 33
+        },
+        "quarantined_definitions": 13927,
+        "role_status": {
+          "evidence_qa": "ready",
+          "knowledge": "ready",
+          "messages_train": "ready"
+        },
+        "schema_version": "typed-definition-training-v1",
+        "semantic_duplicate_recall": null,
+        "source_fact_accuracy": null,
+        "source_units_label": "来源作品族",
+        "split_basis": "Full en/zh RDF inventory grouped by concept, cited-work aliases and exact normalized full definition before quality/QA; fixed hash split.",
+        "status": "ready",
+        "teacher_distillation": 0,
+        "view": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+      }
+    },
+    "library": {
+      "manifest": {
+        "bytes": 4673809,
+        "mtime_ns": 1793809641488214658,
+        "path": "data/processed/reference-library/local-reference-math-20261105-01/manifest.json",
+        "sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+      },
+      "summary": {
+        "by_language": {
+          "en": 11361,
+          "zh": 47
+        },
+        "documents": 364,
+        "excluded": 854,
+        "exclusion_reasons": {
+          "numeric_base_superscript_flattening": 304,
+          "numeric_unicode_superscript_flattening": 13,
+          "unvalidated_rich_math_flattening": 557
+        },
+        "formal_R1": 0,
+        "human_review_performed": false,
+        "input_reference_records": 12262,
+        "math_quarantined": 854,
+        "mathematical_semantic_accuracy": "not_measured",
+        "notice": "可用于本机阅读、引用和检索实验；已依据原始JATS隔离数字底数上标、数字Unicode上标及富数学风险窗口，并从上下文与索引排除。其他数学语义、事实准确率及风险召回未测。训练、蒸馏、外发、再分发与正式R1–R4未由本版本放行。",
+        "prior_safety_excluded": 14,
+        "records": 11408,
+        "run_id": "local-reference-math-20261105-01",
+        "schema_version": "local-reference-library-v1",
+        "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+        "status": "ready_for_local_reference",
+        "view_sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+      }
+    }
+  },
+  "downloads": [
+    {
+      "role": "text-training",
+      "rows": 129548,
+      "source": {
+        "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/cpt-train.jsonl",
+        "bytes": 339274119,
+        "mtime_ns": 1793812037214718866,
+        "sha256": "fc563b4dc35bcffd8e602468762baf712b8eb6ff8bfadb6a61336a40a2443c3e"
+      },
+      "actual_browser_download": {
+        "path": "/Users/wangchunbo/Downloads/cpt-train (2).jsonl",
+        "bytes": 339274119,
+        "mtime_ns": 1793814589410117713,
+        "sha256": "fc563b4dc35bcffd8e602468762baf712b8eb6ff8bfadb6a61336a40a2443c3e"
+      }
+    },
+    {
+      "role": "training-data",
+      "rows": 55,
+      "source": {
+        "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/messages-train.jsonl",
+        "bytes": 113907,
+        "mtime_ns": 1793788998784642866,
+        "sha256": "43bbd309a5e275e5032ec1954462944b59365be68df927514d2915e45ffa7d42"
+      },
+      "actual_browser_download": {
+        "path": "/Users/wangchunbo/Downloads/messages-train (2).jsonl",
+        "bytes": 113907,
+        "mtime_ns": 1793814622960183745,
+        "sha256": "43bbd309a5e275e5032ec1954462944b59365be68df927514d2915e45ffa7d42"
+      }
+    }
+  ],
+  "detail": {
+    "chunk_id": "2d1d4d2db57e0aab2d3422d7cd53cc6482f56d0cd944c092dc630288ea65b0f1",
+    "train": "yes"
+  },
+  "stale_views_rejected": 3,
+  "external_eval_quarantine": {
+    "documents": 1031,
+    "topics": 40,
+    "qrel_rows": 1104,
+    "unique_qrel_pairs": 1104,
+    "quantity_gold_rows": 404,
+    "primary_url": "https://zenodo.org/records/15631486",
+    "provider_declared_license": "cc-by-4.0",
+    "abstract_third_party_rights": "unknown",
+    "index_train_distill_external_teacher_redistribute": "quarantine",
+    "project_expert_reviewed": 0,
+    "formal_R2_R4_added": 0,
+    "raw_registration": [
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/zenodo-record.json",
+        "preview_available": true
+      },
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/quantities_ground_truth.json",
+        "preview_available": true
+      },
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/qrels.txt",
+        "preview_available": true
+      },
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/docs.json",
+        "preview_available": true
+      },
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/topics.xml",
+        "preview_available": true
+      }
+    ],
+    "registry_before": 101598,
+    "registry_after": 101603,
+    "registry_existing_unchanged": true,
+    "xml_declared_topics": 40,
+    "qrel_judged_topics": 39,
+    "topic_without_qrels": [
+      "38"
+    ],
+    "qrel_relevance_counts": {
+      "0": 700,
+      "1": 404
+    },
+    "unprovided_qrel_documents": 0,
+    "official_checksum_checks": [
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/quantities_ground_truth.json",
+        "official_checksum": "md5:cbb9512b341c3513abbbfb9fd8051718",
+        "matched": true
+      },
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/qrels.txt",
+        "official_checksum": "md5:efb51f59a071ba785b7cf14125b855c9",
+        "matched": true
+      },
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/docs.json",
+        "official_checksum": "md5:6d9b425774eeba94ca46ba17ab7f5647",
+        "matched": true
+      },
+      {
+        "path": "data/raw/external/peqqs-15631486-20261105-01/topics.xml",
+        "official_checksum": "md5:2abeac03002cf1444b3585f01b5f1cb0",
+        "matched": true
+      }
+    ]
+  },
+  "model_training_performed": false,
+  "formal_R1_R4_completion": false
+}

@@ -5,16 +5,23 @@ async function api(path, params = {}) {
   const res = await fetch(path + '?' + new URLSearchParams(params), {cache:'no-store'});
   const data = await res.json(); if (!res.ok) throw new Error(data.error || '读取失败，请刷新。'); return data;
 }
+function delivery(id, title, count, unit, description, browse, download, filename, view) {
+  if (!Number.isSafeInteger(count) || count < 1 || !/^[a-f0-9]{64}$/.test(view)) throw Error('发布数量或版本无效');
+  const box=$(id), n=make('p','','delivery-count');n.append(make('strong',count.toLocaleString()),document.createTextNode(' '+unit));
+  const actions=make('div','','delivery-actions'),open=make('a','查看数据 →'),save=make('a','下载 '+filename);
+  open.href=browse;save.href=download;save.download=filename;actions.append(open,save);
+  const proof=make('details'),label=make('summary','发布版本');proof.append(label,make('code',view));
+  box.replaceChildren(make('h2',title),n,make('p',description),actions,proof);
+}
 api('/api/training-data').then(d=>{
   if(d.status!=='ready')throw Error('当前训练版本尚未就绪');
-  const a=make('a','查看和下载可用训练数据 →');a.href='/training-data';
-  $('trainingStatus').replaceChildren(document.createTextNode(`已整理可用训练 ${d.messages_train} 组：知识正文、证据问答和 messages 均已导出；按自动协议放行，课题正式验收另计。 `),a);
-}).catch(()=>{$('trainingStatus').textContent='可用训练版本需要重新核验，请查看训练数据页和发布说明。';});
+  const languages=Object.entries(d.languages||{}).map(([k,v])=>`${k} ${v}`).join(' / ');
+  delivery('trainingStatus','证据问答 SFT',d.messages_train,'组',`完整定义、原文引用与训练 messages。可用于本机证据使用SFT；${languages}。问答与 messages 是同一批数据。`,'/training-data','/api/training-data-export?'+new URLSearchParams({view:d.view,role:'messages_train'}),'messages-train.jsonl',d.view);
+}).catch(()=>{$('trainingStatus').textContent='证据问答当前未通过核验，暂停提供数量与下载。请查看训练数据页和发布说明。';});
 api('/api/text-training').then(d=>{
   if(d.status!=='ready')throw Error('正文训练版本尚未发布');
-  const a=make('a','查看和下载可训练正文 →');a.href='/text-training';
-  $('corpusStatus').replaceChildren(document.createTextNode(`正文训练出口：${d.cpt_train.toLocaleString()} 个完整原始段落，来自 ${d.documents.toLocaleString()} 篇论文。规则放行本机训练与检索，独立于证据问答和正式蒸馏统计。 `),a);
-}).catch(()=>{$('corpusStatus').textContent='正文训练出口尚未发布或需要重新核验。';});
+  delivery('corpusStatus','完整正文训练',d.cpt_train,'段',`来自 ${d.documents.toLocaleString()} 篇论文的完整英文段落。已核对出处、许可、来源族拆分和文本规则，可用于本机继续预训练、阅读及检索。`,'/text-training','/api/text-training-export?'+new URLSearchParams({view:d.view,role:'cpt_train'}),'cpt-train.jsonl',d.view);
+}).catch(()=>{$('corpusStatus').textContent='正文训练当前未通过核验，暂停提供数量与下载。请查看正文训练页和发布说明。';});
 function sourceLink(url, label) {
   const a = make('a', label);
   try {const u = new URL(url); if (u.protocol !== 'https:') return make('span', label); a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer';} catch {return make('span', label);}
@@ -50,4 +57,4 @@ $('searchForm').onsubmit=e=>{e.preventDefault();search();};$('language').onchang
 for(const b of $('examples').querySelectorAll('button'))b.onclick=()=>{$('query').value=b.dataset.query;$('language').value='';search();};
 $('close').onclick=()=>$('detail').close();
 $('export').onclick=async()=>{const b=$('export');b.disabled=true;try{const r=await fetch('/api/library-export?'+new URLSearchParams({view:version}));if(!r.ok)throw new Error('版本已变化，请刷新后导出。');save(await r.text(),summary.run_id+'.jsonl');}catch(e){$('resultInfo').textContent=e.message;}finally{b.disabled=false;}};
-try{summary=await api('/api/library');version=summary.view_sha256;$('summary').textContent=`可直接阅读与检索 ${summary.records.toLocaleString()} 条正文 · ${summary.documents.toLocaleString()} 篇资料 · 中文 ${(summary.by_language.zh||0).toLocaleString()} / English ${(summary.by_language.en||0).toLocaleString()}`;$('scope').textContent=summary.notice;$('export').disabled=false;await load();}catch(e){$('summary').textContent='资料库尚未就绪';$('results').replaceChildren(make('p',e.message,'error'));}
+try{summary=await api('/api/library');if(summary.status!=='ready_for_local_reference')throw Error('阅读资料未通过核验');version=summary.view_sha256;delivery('referenceStatus','阅读与检索',summary.records,'条',`${summary.documents.toLocaleString()} 篇资料，中文 ${summary.by_language.zh||0} / English ${summary.by_language.en||0}。仅放行本机阅读、引用和检索实验，训练用途未放行。`,'#searchForm','/api/library-export?'+new URLSearchParams({view:version}),summary.run_id+'.jsonl',version);$('summary').textContent=`可直接阅读与检索 ${summary.records.toLocaleString()} 条正文 · ${summary.documents.toLocaleString()} 篇资料 · 中文 ${(summary.by_language.zh||0).toLocaleString()} / English ${(summary.by_language.en||0).toLocaleString()}`;$('scope').textContent=summary.notice;$('export').disabled=false;await load();}catch(e){$('referenceStatus').textContent='阅读资料当前未通过核验，暂停提供数量与下载。';$('summary').textContent='资料库尚未就绪';$('results').replaceChildren(make('p',e.message,'error'));}

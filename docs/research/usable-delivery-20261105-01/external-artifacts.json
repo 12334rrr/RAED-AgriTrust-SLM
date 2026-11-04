@@ -1,0 +1,115 @@
+{
+  "schema_version": "external-artifacts-v1",
+  "storage": "controlled local workspace; never public",
+  "verification": "Verify exact full-file bytes, mtime_ns and SHA-256; recover original private files before replay, do not concatenate partial archival objects.",
+  "artifacts": [
+    {
+      "path": "data/manifests/dashboard-raw-extensions.json",
+      "bytes": 52382733,
+      "mtime_ns": 1793813951930638358,
+      "sha256": "c655867f0485b34f9d4b974803e830ddac7adf6bb277aaf81a8d6b09b66d1caa"
+    },
+    {
+      "path": "data/interim/usable-delivery-20261105-01/_library.png",
+      "bytes": 77742,
+      "mtime_ns": 1793814578740982431,
+      "sha256": "879acdb832e0302209189da54c0e64f9b8286e95feac7c732fbe1bcfb527e832"
+    },
+    {
+      "path": "data/interim/external-eval-20261105-01/_peqqs.json",
+      "bytes": 6716,
+      "mtime_ns": 1793813816264804451,
+      "sha256": "300e7b9717b7f5ce4139e535525af765cf23737e0c2dcf713749e3a0a499af5c"
+    },
+    {
+      "path": "data/interim/external-eval-20261105-01/_downloads.json",
+      "bytes": 2291,
+      "mtime_ns": 1793813951940986965,
+      "sha256": "c661836fed1a7b1c6686b191cfe9af0d635f4ad68efa2b126b6d301afe23b8c5"
+    },
+    {
+      "path": "data/raw/external/peqqs-15631486-20261105-01/docs.json",
+      "bytes": 1957578,
+      "mtime_ns": 1793813949381841980,
+      "sha256": "2155bacc40db28ce113a2a6cecf6574a255edf79c53c34c379c3c28b6fcb16b5"
+    },
+    {
+      "path": "data/raw/external/peqqs-15631486-20261105-01/qrels.txt",
+      "bytes": 15915,
+      "mtime_ns": 1793813946015697504,
+      "sha256": "b30047945749c88e5130d8518746ef43c744d5862d945733c5b91f5f14efd2bb"
+    },
+    {
+      "path": "data/raw/external/peqqs-15631486-20261105-01/quantities_ground_truth.json",
+      "bytes": 37495,
+      "mtime_ns": 1793813938425545024,
+      "sha256": "4d06c864cccf6473253e32be04cc7330b7f105692413786ba8f5a1435dfcbd8a"
+    },
+    {
+      "path": "data/raw/external/peqqs-15631486-20261105-01/topics.xml",
+      "bytes": 6632,
+      "mtime_ns": 1793813951315515163,
+      "sha256": "83eb3cc06589d75d0872f3abce5d3df63c122d8723edf0a86e192390d0a023e5"
+    },
+    {
+      "path": "data/raw/external/peqqs-15631486-20261105-01/zenodo-record.json",
+      "bytes": 7535,
+      "mtime_ns": 1793813936735135549,
+      "sha256": "681d306b571799b3e3a8b5cc90ad2a5b8799d668f98a46afe06c675c773d940e"
+    },
+    {
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+      "bytes": 5757754,
+      "mtime_ns": 1793812087533685967,
+      "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+    },
+    {
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/manifest.json",
+      "bytes": 11001,
+      "mtime_ns": 1793788999828668320,
+      "sha256": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+    },
+    {
+      "path": "data/processed/reference-library/local-reference-math-20261105-01/manifest.json",
+      "bytes": 4673809,
+      "mtime_ns": 1793809641488214658,
+      "sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+    },
+    {
+      "path": "data/interim/usable-delivery-20261105-01/_verify.py",
+      "bytes": 5494,
+      "mtime_ns": 1793814727528885620,
+      "sha256": "7c7b33d03fab5270263f14adbdb4c6da191a0555a408b2b739f901b3c7f96f93"
+    },
+    {
+      "path": "data/interim/usable-delivery-20261105-01/_verify.log",
+      "bytes": 1574,
+      "mtime_ns": 1793814763848000527,
+      "sha256": "68719863e053d888b3aa045380bf172020ecdb54d8a7e614fff0dca2aaf54ccd"
+    },
+    {
+      "path": "data/interim/usable-delivery-20261105-01/_verification.json",
+      "bytes": 14164,
+      "mtime_ns": 1793814900843704027,
+      "sha256": "bc1184708120f6ca2cb9f73df2e930d941dcf11c869c843ebb35faa65c9aec98"
+    },
+    {
+      "path": "data/interim/usable-delivery-20261105-01/_tests.log",
+      "bytes": 170398,
+      "mtime_ns": 1793814672814288684,
+      "sha256": "819c12d8df4cdd74d97daba71a604d5ff87ede8933fd71088821a62ad8bcbfce"
+    },
+    {
+      "path": "data/interim/usable-delivery-20261105-01/_cpt-consume.json",
+      "bytes": 285,
+      "mtime_ns": 1793814578623874173,
+      "sha256": "2c62e1380170b8b8f1c6d627337352694f869cf67b63fa04ab7477848b89bae5"
+    },
+    {
+      "path": "data/interim/usable-delivery-20261105-01/_sft-consume.json",
+      "bytes": 307,
+      "mtime_ns": 1793814578725259083,
+      "sha256": "665daa30d81c276f0df095b85d6444c7da8c0b13e744238e9de72d133bea087e"
+    }
+  ]
+}

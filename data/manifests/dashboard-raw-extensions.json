@@ -1219216,8 +1219216,68 @@
       "role": "primary",
       "sha256": "e9338522cb67220a80148d9dba97b99eaabd0546cb355fc668cfb775e23a4d4f",
       "source_id": "cc-legal-training-20261105-01"
+    },
+    {
+      "adapter": "file_asset",
+      "bytes": 7535,
+      "dataset": "PEQQS v1 [评测侧-许可复核中]",
+      "mtime_ns": 1793813936735135549,
+      "parsed_records": 0,
+      "path": "data/raw/external/peqqs-15631486-20261105-01/zenodo-record.json",
+      "registered_at": "2026-11-04T17:39:11+00:00",
+      "role": "primary",
+      "sha256": "681d306b571799b3e3a8b5cc90ad2a5b8799d668f98a46afe06c675c773d940e",
+      "source_id": "peqqs-15631486"
+    },
+    {
+      "adapter": "json_array",
+      "bytes": 37495,
+      "dataset": "PEQQS v1 [评测侧-许可复核中]",
+      "mtime_ns": 1793813938425545024,
+      "parsed_records": 0,
+      "path": "data/raw/external/peqqs-15631486-20261105-01/quantities_ground_truth.json",
+      "registered_at": "2026-11-04T17:39:11+00:00",
+      "role": "primary",
+      "sha256": "4d06c864cccf6473253e32be04cc7330b7f105692413786ba8f5a1435dfcbd8a",
+      "source_id": "peqqs-15631486"
+    },
+    {
+      "adapter": "file_asset",
+      "bytes": 15915,
+      "dataset": "PEQQS v1 [评测侧-许可复核中]",
+      "mtime_ns": 1793813946015697504,
+      "parsed_records": 0,
+      "path": "data/raw/external/peqqs-15631486-20261105-01/qrels.txt",
+      "registered_at": "2026-11-04T17:39:11+00:00",
+      "role": "primary",
+      "sha256": "b30047945749c88e5130d8518746ef43c744d5862d945733c5b91f5f14efd2bb",
+      "source_id": "peqqs-15631486"
+    },
+    {
+      "adapter": "file_asset",
+      "bytes": 1957578,
+      "dataset": "PEQQS v1 [评测侧-许可复核中]",
+      "mtime_ns": 1793813949381841980,
+      "parsed_records": 0,
+      "path": "data/raw/external/peqqs-15631486-20261105-01/docs.json",
+      "registered_at": "2026-11-04T17:39:11+00:00",
+      "role": "primary",
+      "sha256": "2155bacc40db28ce113a2a6cecf6574a255edf79c53c34c379c3c28b6fcb16b5",
+      "source_id": "peqqs-15631486"
+    },
+    {
+      "adapter": "file_asset",
+      "bytes": 6632,
+      "dataset": "PEQQS v1 [评测侧-许可复核中]",
+      "mtime_ns": 1793813951315515163,
+      "parsed_records": 0,
+      "path": "data/raw/external/peqqs-15631486-20261105-01/topics.xml",
+      "registered_at": "2026-11-04T17:39:11+00:00",
+      "role": "primary",
+      "sha256": "83eb3cc06589d75d0872f3abce5d3df63c122d8723edf0a86e192390d0a023e5",
+      "source_id": "peqqs-15631486"
     }
   ],
-  "generated_at": "2026-11-04T16:55:46+00:00",
+  "generated_at": "2026-11-04T17:39:11+00:00",
   "schema_version": "dashboard-raw-extensions-v1"
 }
