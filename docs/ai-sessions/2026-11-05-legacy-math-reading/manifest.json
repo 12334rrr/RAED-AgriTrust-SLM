@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-05-legacy-math-reading",
+  "created_at_utc": "2026-11-04T16:47:47.573891+00:00",
+  "git_head_before_archive": "96db0b08c37016ffd2129a89a1751f98eb1df84f",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "README.md",
+      "archive_path": "docs/ai-sessions/objects/6ff6d1da7a318fc04f5f964d81e1486abd846bb41ed0db16a7220dd422f9992a.txt",
+      "sha256": "6ff6d1da7a318fc04f5f964d81e1486abd846bb41ed0db16a7220dd422f9992a",
+      "bytes": 24459
+    },
+    {
+      "original_path": "docs/architecture.md",
+      "archive_path": "docs/ai-sessions/objects/1d5436c3627a2d07995af6fd80626008271467ea73fbcc9bf323088611b893cd.txt",
+      "sha256": "1d5436c3627a2d07995af6fd80626008271467ea73fbcc9bf323088611b893cd",
+      "bytes": 15356
+    },
+    {
+      "original_path": "docs/adr/0029-original-jats-math-propagation.md",
+      "archive_path": "docs/ai-sessions/objects/66c8b516f215cf70b0c376354cbe3fd59ca74045a3f2a7e9fbf924037e6814b7.txt",
+      "sha256": "66c8b516f215cf70b0c376354cbe3fd59ca74045a3f2a7e9fbf924037e6814b7",
+      "bytes": 2768
+    },
+    {
+      "original_path": "docs/data/source-math.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/cb2032f90d9f897d3a379393ce069b2c1ca3b69362d0de81017bf6abbf2fec8b.txt",
+      "sha256": "cb2032f90d9f897d3a379393ce069b2c1ca3b69362d0de81017bf6abbf2fec8b",
+      "bytes": 5352
+    },
+    {
+      "original_path": "docs/data/reference-library.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/f014667c025059a483ab3126d2d5d6534fc7821caed1e8e8cc8e38eb4ad270fa.txt",
+      "sha256": "f014667c025059a483ab3126d2d5d6534fc7821caed1e8e8cc8e38eb4ad270fa",
+      "bytes": 2896
+    },
+    {
+      "original_path": "docs/data/knowledge-quality.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/954f8413452ab5851e4223ed3e825914b5b3e1a1240685be91884efb2366deac.txt",
+      "sha256": "954f8413452ab5851e4223ed3e825914b5b3e1a1240685be91884efb2366deac",
+      "bytes": 4875
+    },
+    {
+      "original_path": "docs/data/paragraph-cpt.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/0c8b0655020a505b59b2302e9337ccb6e9015f235dde0ee86105a94dbd960c94.txt",
+      "sha256": "0c8b0655020a505b59b2302e9337ccb6e9015f235dde0ee86105a94dbd960c94",
+      "bytes": 7734
+    },
+    {
+      "original_path": "docs/ai-sessions/2026-11-05-legacy-math-reading.md",
+      "archive_path": "docs/ai-sessions/objects/098ed197ca6768670572582eded66c2b72764a6f558be1b268772a950c80d8ae.txt",
+      "sha256": "098ed197ca6768670572582eded66c2b72764a6f558be1b268772a950c80d8ae",
+      "bytes": 5927
+    },
+    {
+      "original_path": "src/raed_agritrust/source_math.py",
+      "archive_path": "docs/ai-sessions/objects/bf5c42c03395973beda7fa2f476c8d746547fee8e7248ac51e7a34cd11f0f4b2.txt",
+      "sha256": "bf5c42c03395973beda7fa2f476c8d746547fee8e7248ac51e7a34cd11f0f4b2",
+      "bytes": 14078
+    },
+    {
+      "original_path": "src/raed_agritrust/reference_math.py",
+      "archive_path": "docs/ai-sessions/objects/6cff80752124acf8ac5c18608e076a01618a82081cd02a5113757c6c151d3199.txt",
+      "sha256": "6cff80752124acf8ac5c18608e076a01618a82081cd02a5113757c6c151d3199",
+      "bytes": 9208
+    },
+    {
+      "original_path": "src/raed_agritrust/paragraph_markup_scope.py",
+      "archive_path": "docs/ai-sessions/objects/1b1dec8e73bda1ef98dfe1e388e632b888c6c1970c7c57bc58a2248304363727.txt",
+      "sha256": "1b1dec8e73bda1ef98dfe1e388e632b888c6c1970c7c57bc58a2248304363727",
+      "bytes": 3383
+    },
+    {
+      "original_path": "scripts/release_source_math.py",
+      "archive_path": "docs/ai-sessions/objects/4af9f6b9ffaf87d08ef2ebd2b9d4cf7f36cc1a63f91f15e17a3dca65c053f1f7.txt",
+      "sha256": "4af9f6b9ffaf87d08ef2ebd2b9d4cf7f36cc1a63f91f15e17a3dca65c053f1f7",
+      "bytes": 1747
+    },
+    {
+      "original_path": "scripts/verify_math_view.py",
+      "archive_path": "docs/ai-sessions/objects/0222734a32321cd3ca94ae8ddc776a227ed3a27fbeae9a8446612dd9aea2a5fb.txt",
+      "sha256": "0222734a32321cd3ca94ae8ddc776a227ed3a27fbeae9a8446612dd9aea2a5fb",
+      "bytes": 3158
+    },
+    {
+      "original_path": "scripts/query_knowledge.py",
+      "archive_path": "docs/ai-sessions/objects/f28ca4edc1997332caf245d3c442125201bf3367d0fd932156d218f1245dd410.txt",
+      "sha256": "f28ca4edc1997332caf245d3c442125201bf3367d0fd932156d218f1245dd410",
+      "bytes": 2292
+    },
+    {
+      "original_path": "tests/test_source_math.py",
+      "archive_path": "docs/ai-sessions/objects/8168a51dfc49d1c2de215a6d0d348d34029111b08abbec8a5fe5fb150a27ecc9.txt",
+      "sha256": "8168a51dfc49d1c2de215a6d0d348d34029111b08abbec8a5fe5fb150a27ecc9",
+      "bytes": 7856
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/candidates.py",
+      "archive_path": "docs/ai-sessions/objects/0cb6eb4091c2261ed358f8653b5829105abf513a454ad6069024bdd788fe5295.txt",
+      "sha256": "0cb6eb4091c2261ed358f8653b5829105abf513a454ad6069024bdd788fe5295",
+      "bytes": 3822
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/source_math.py",
+      "archive_path": "docs/ai-sessions/objects/c049c0099f4f772e5184d1a83735c59e1cf0a6f25d53de9cc52b315a20de8768.txt",
+      "sha256": "c049c0099f4f772e5184d1a83735c59e1cf0a6f25d53de9cc52b315a20de8768",
+      "bytes": 804
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/server.py",
+      "archive_path": "docs/ai-sessions/objects/1776703139873391d2c149daaa58fc82926fa1591405e4f29bf96979f62794a3.txt",
+      "sha256": "1776703139873391d2c149daaa58fc82926fa1591405e4f29bf96979f62794a3",
+      "bytes": 20373
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/app.js",
+      "archive_path": "docs/ai-sessions/objects/43655a79a0807d0bde818c675bdfa74370888cb554c3cc1d4edec2710e628977.txt",
+      "sha256": "43655a79a0807d0bde818c675bdfa74370888cb554c3cc1d4edec2710e628977",
+      "bytes": 114146
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/library.html",
+      "archive_path": "docs/ai-sessions/objects/49146b2a57a3dad49a792123188dd28a86b28f2b95b80fb16aace567efc7dcd3.txt",
+      "sha256": "49146b2a57a3dad49a792123188dd28a86b28f2b95b80fb16aace567efc7dcd3",
+      "bytes": 2471
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/quality-data.html",
+      "archive_path": "docs/ai-sessions/objects/f33712b4e1fc1f562ba0ca815ca8fca04dba988220234e3ce1ab8970a5c3e7d7.txt",
+      "sha256": "f33712b4e1fc1f562ba0ca815ca8fca04dba988220234e3ce1ab8970a5c3e7d7",
+      "bytes": 1853
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/quality-data.js",
+      "archive_path": "docs/ai-sessions/objects/236168ab3f4c9c20d63e27220377abdedd6155ea2d18569468edf19eacce0b2c.txt",
+      "sha256": "236168ab3f4c9c20d63e27220377abdedd6155ea2d18569468edf19eacce0b2c",
+      "bytes": 3819
+    },
+    {
+      "original_path": "data/manifests/active-source-math.json",
+      "archive_path": "docs/ai-sessions/objects/1ee8d7eaf1393082ce273d6872fd9818082e523ff1cfa3de3c8e71715c74e220.txt",
+      "sha256": "1ee8d7eaf1393082ce273d6872fd9818082e523ff1cfa3de3c8e71715c74e220",
+      "bytes": 289
+    },
+    {
+      "original_path": "data/manifests/active-reference-library.json",
+      "archive_path": "docs/ai-sessions/objects/846abe407f125bcc23b53fd3eff40ab7383fd47bb087b8348ef8fd98ee54548d.txt",
+      "sha256": "846abe407f125bcc23b53fd3eff40ab7383fd47bb087b8348ef8fd98ee54548d",
+      "bytes": 316
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/acceptance-report.json",
+      "archive_path": "docs/ai-sessions/objects/22b157f96234eb4f80ea00f0d44515e1d11b7f7dd0a492eb1678a3771a32bda4.txt",
+      "sha256": "22b157f96234eb4f80ea00f0d44515e1d11b7f7dd0a492eb1678a3771a32bda4",
+      "bytes": 2236
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/data-evidence.json",
+      "archive_path": "docs/ai-sessions/objects/d40fcfce9b6a3d5e16b722f2a975e96cd3ebdcf8e503a9e6d2907cf72519a438.txt",
+      "sha256": "d40fcfce9b6a3d5e16b722f2a975e96cd3ebdcf8e503a9e6d2907cf72519a438",
+      "bytes": 15124
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/data-inventory.json",
+      "archive_path": "docs/ai-sessions/objects/8a705662ade6969ab9197286c12c83ddf3dac8e7ab67022de459bae2f0ab06e9.txt",
+      "sha256": "8a705662ade6969ab9197286c12c83ddf3dac8e7ab67022de459bae2f0ab06e9",
+      "bytes": 2691
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/external-artifacts.json",
+      "archive_path": "docs/ai-sessions/objects/f117372ec9f902bd90fb568f260c36a9bdc8520e9b65d7385b3301b059d26970.txt",
+      "sha256": "f117372ec9f902bd90fb568f260c36a9bdc8520e9b65d7385b3301b059d26970",
+      "bytes": 1453
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/progress.md",
+      "archive_path": "docs/ai-sessions/objects/3ed8bac5dd15e4fc05929379eb72dd31890cf00e9bcee7e2b248f4580f396d4e.txt",
+      "sha256": "3ed8bac5dd15e4fc05929379eb72dd31890cf00e9bcee7e2b248f4580f396d4e",
+      "bytes": 8668
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/reference-report.json",
+      "archive_path": "docs/ai-sessions/objects/66ab3a1827b0f9aed391e363b6d04f0a0312e0e971dbf317863f5092cf9b4f8e.txt",
+      "sha256": "66ab3a1827b0f9aed391e363b6d04f0a0312e0e971dbf317863f5092cf9b4f8e",
+      "bytes": 1023
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/source-math-report.json",
+      "archive_path": "docs/ai-sessions/objects/1e12f75296c9e69be8b2b0b9c3b93de51d37bba0d39fc750b4e0f44286cdd0a1.txt",
+      "sha256": "1e12f75296c9e69be8b2b0b9c3b93de51d37bba0d39fc750b4e0f44286cdd0a1",
+      "bytes": 819
+    },
+    {
+      "original_path": "docs/research/legacy-math-scope-20261105-01/delivery_manifest.json",
+      "archive_path": "docs/ai-sessions/objects/5c6d888d9363861d8f976e3ed5ac32bd8335940d6761e4d8317af2dcac87a8c5.txt",
+      "sha256": "5c6d888d9363861d8f976e3ed5ac32bd8335940d6761e4d8317af2dcac87a8c5",
+      "bytes": 6993
+    }
+  ]
+}

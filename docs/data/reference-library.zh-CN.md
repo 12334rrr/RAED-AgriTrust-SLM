@@ -1,40 +1,25 @@
 # 使用已发布农业资料
 
-本机直接打开 **http://127.0.0.1:8767/library**。首页上方也有“打开可用资料库”按钮。页面打开即显示正文，无需先看统计图。
+打开[本地资料库](http://127.0.0.1:8767/library)即能读到正文，可检索育种、作物、wheat、soil，按中文/English筛选，查看上下文与来源，保存单条JSON或下载完整JSONL。
 
-1. 点击“育种”“作物”“Wheat”“Soil”或输入关键词；可按中文/English筛选。
-2. 点击“阅读上下文与来源”，查看本篇已发布段落、原文字符位置、作者、固定版本、原件位置/哈希、许可及处理说明。段落间缺口是未发布部分，不补写。
-3. “保存本条 JSON”导出当前记录；“下载全部正文 JSONL”获取本批全部记录的本机副本。每条保留引用、用途、来源与质量说明。
+当前批`local-reference-math-20261105-01`：**11,408条、364篇**，中文47/英文11,361。来源许可、原件/父跨度、阅读规则及已列数学标记风险已自动核对；适用于本机阅读、引文查找和检索实验。农业事实、数学语义及风险召回未测，训练/蒸馏/外发/第三方再分发和正式R1–R4未由本版本放行。
 
-当前批local-reference-safety-20261104-02：12,262条，364篇资料，中文47/英文12,215。两种语言不均衡，是本批真实库存与规则结果，不宣称中文覆盖完整。基础01–04及安全筛查01为历史版本，不能相加。
+既有[正文训练109,367段](http://127.0.0.1:8767/text-training)和[定义训练55组](http://127.0.0.1:8767/training-data)有独立用途与加载器，继续可用。这些类型不能与阅读窗口相加计R1/R3。
 
-本批适用于本机原文阅读、引文查找和检索实验。是有真实原件/用途/阅读规则依据的accepted_auto发布，不是空文件或生成示例；没有把自动判定冒充专家事实或R1最终验收。没有训练、蒸馏、第三方再分发及外部教师用途放行。
+当前入口`data/manifests/active-reference-library.json`，实际数据目录`data/processed/reference-library/local-reference-math-20261105-01/`：
 
-## 文件与程序
-
-- 当前入口：data/manifests/active-reference-library.json。
-- 正文：data/processed/reference-library/local-reference-safety-20261104-02/records.jsonl。
-- 本地用途放行ID和来源证明：同目录accepted-ids.jsonl；本批未进入范围的逐条原因：excluded.jsonl。
-- 原文/上下文库：library.sqlite；真实四分片BM25：index/；输入和输出冻结：manifest.json。
-- 这些数据均在受控本地、不进Git。Git只保存代码、配置、审查结论及绑定元数据。
-
-在项目根目录，以本机已有环境运行：
+- `records.jsonl`、`accepted-ids.jsonl`：正文与逐条用途/来源证明。
+- `library.sqlite`、`index/`：只含当前成员的上下文与真实四分片BM25。
+- `math-excluded.jsonl`：本次数学隔离854条；`excluded.jsonl`：保留上游安全版14条排除，供旧安全链回放。
+- `report.json`、`manifest.json`：实际数量、输入/输出bytes/mtime/SHA、规则版本及用途范围。
 
 ```bash
-PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/reference_library.py query --root . --query 育种 --language zh
-PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/curate_reference_safety.py --root . --manifest data/processed/reference-library/local-reference-safety-20261104-02/manifest.json
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/reference_library.py query --query 育种 --language zh
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/release_source_math.py verify-library --manifest data/processed/reference-library/local-reference-math-20261105-01/manifest.json
 ```
 
-verify退出0只证明这批本地参考资料发布检查通过，不是百万合格R1或R2–R4通过。重建须新run：
+服务已在8767运行，无需重复启动。重启入口为激活既有环境后`bash scripts/start_data_dashboard.sh --port 8767`。API为`/api/library`、`/api/library-records`、`/api/library-record`和`/api/library-export`，后三项须带当前view；旧view及隔离ID拒绝读取。上下文缺口保留，不补写未发布原文。
 
-```bash
-PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/curate_reference_safety.py --root . --run-id NEW_UNIQUE_RUN --activate
-```
+历史安全02版12,262条及早期版本保留，均是替代关系。原始01–03曾有未解析来源/非农范围问题，基础04经399标题逐项AI复核后排除34篇，安全02又排除14条风险；本轮再以原始XML数学层隔离854个窗口。论文标题的数学风险会传播到同文所有来源栏，含风险段落按重叠隔离。没有猜改指数或单位，也不能将风险候选称为原论文错误。
 
-末条为基于当前安全版本重新筛查和冻结的模板，不扩大成员；不能原样复用已存在的run。扩展来源须在独立版本完成质量/安全核查后才激活，不能直接激活未做扩展安全筛查的基础构建。实际已运行安全02版，输入原件哈希重核耗时明显长于日常阅读；服务使用冻结独立小索引，避免每次打开页面都重建百万选择视图。该批离线可读，不调用模型/API。没有原始库存的单独Git克隆不能凭元数据恢复原文。
-
-服务当前已运行，无需重复启动。未来重启可用已激活环境执行`bash scripts/start_data_dashboard.sh --port 8767`；原脚本默认8765，显式参数统一到本机当前8767端口。API为/api/library、/api/library-records、/api/library-record和/api/library-export，后面三项须带当前view哈希。
-
-回滚保留所有产物。以历史manifest绑定原子替换active-reference-library.json，再刷新页面；不能回滚安全排除来源族或修改原件。01版只含56条，绑定适配前的历史源码，完整再现须使用会话冻结对象；02版含同名电视栏目，03版还含临床冲洗等范围问题；基础04版经399篇标题逐项AI复核后排除34篇；安全02版再排除14条繁体风险、临床和化学处理信号，并重新生成上下文和索引。风险召回未测，不能将字面筛选当专家质量验收。安全02为当前版本，不应回滚到已知较宽松版本。
-
-全量原文资格加工另见[资格浏览器说明](knowledge-quality.zh-CN.md)，候选待验证与阅读发布不是同一统计口径。
+数据、索引、原件、截图和大manifest保存在受控本机，不进Git；仅克隆仓库无法恢复原文。实际原件回放、当前候选778,915条、完整复现与范围局限见[数学风险说明](source-math.zh-CN.md)。原件、旧版本和会话对象须保留；不要把已知风险的旧版重新当作普通可用资料发布。

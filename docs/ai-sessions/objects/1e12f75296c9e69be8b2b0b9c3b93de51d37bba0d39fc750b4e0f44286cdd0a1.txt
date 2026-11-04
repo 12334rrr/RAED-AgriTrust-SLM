@@ -1,0 +1,23 @@
+{
+  "by_reason": {
+    "numeric_base_superscript_flattening": 13786,
+    "numeric_unicode_superscript_flattening": 77,
+    "unvalidated_rich_math_flattening": 10577
+  },
+  "counts": {
+    "candidate_chunks_inventoried": 802956,
+    "candidate_parents_inventoried": 299995,
+    "flagged_chunks": 24041,
+    "jats_chunks_in_scope": 442179,
+    "jats_parents_replayed": 17457,
+    "jats_risk_nodes": 25398,
+    "non_jats_chunks_not_math_certified": 360777
+  },
+  "expert_precision": null,
+  "expert_recall": null,
+  "formal_R1": 0,
+  "remaining_candidates": 778915,
+  "schema_version": "selected-jats-math-review-v2",
+  "scope": "Original JATS numeric-base superscripts, numeric Unicode superscripts and rich math; not all mathematical or factual correctness. Non-JATS untouched, not certified.",
+  "status": "complete"
+}

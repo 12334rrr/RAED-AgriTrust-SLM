@@ -1,0 +1,398 @@
+{
+  "costs": {
+    "external_messages": 0,
+    "new_GPU_runs": 0,
+    "new_dependencies": 0,
+    "new_raw_downloads": 0,
+    "new_teacher_calls": 0,
+    "public_uploads": 0
+  },
+  "logs": [
+    {
+      "bytes": 1505,
+      "mtime_ns": 1793808822307786697,
+      "path": "data/interim/legacy-math-scope-20261105-01/_inventory-build.log",
+      "sha256": "d29047df2d4d476438df41135edf7cbb23e43227f69a8d8181765b3c554b042f"
+    },
+    {
+      "bytes": 1190,
+      "mtime_ns": 1793809496905918255,
+      "path": "data/interim/legacy-math-scope-20261105-01/_inventory-build-02.log",
+      "sha256": "b6e7d8c91bc41312c9f662a2921193511dad0709c3b599f8012a39d937f889b3"
+    },
+    {
+      "bytes": 2657,
+      "mtime_ns": 1793810152727728187,
+      "path": "data/interim/legacy-math-scope-20261105-01/_inventory-verify-02.log",
+      "sha256": "43f2468c7fe1e36bdf831bac1024ea1865bfc6d38e60cb54f850ec90afb95b5c"
+    },
+    {
+      "bytes": 1103,
+      "mtime_ns": 1793809641543813104,
+      "path": "data/interim/legacy-math-scope-20261105-01/_library-build.log",
+      "sha256": "04ee0659d63f68483ab84ed582bf238643ccc413bcee18da6337ed8321037447"
+    },
+    {
+      "bytes": 887,
+      "mtime_ns": 1793809836715774560,
+      "path": "data/interim/legacy-math-scope-20261105-01/_library-verify.log",
+      "sha256": "6df21611a78d0997c59a912775ae0eb69db298dc998372e719f5ec010f6360b8"
+    }
+  ],
+  "metadata_scope": "This validates frozen source/data/software and actual consumers; not mathematical/agronomic accuracy or formal R1–R4 acceptance.",
+  "proofs": {
+    "activation": {
+      "artifact": {
+        "bytes": 2809,
+        "mtime_ns": 1793810253782135299,
+        "path": "data/interim/legacy-math-scope-20261105-01/_activation.json",
+        "sha256": "f4f31296a24a8f2d4b52a23c6361e65886eb91be3cc4afbe03bea63f38c68986"
+      },
+      "result": {
+        "active_math": {
+          "bytes": 289,
+          "mtime_ns": 1793810152717471288,
+          "path": "data/manifests/active-source-math.json",
+          "sha256": "1ee8d7eaf1393082ce273d6872fd9818082e523ff1cfa3de3c8e71715c74e220"
+        },
+        "active_reference": {
+          "bytes": 316,
+          "mtime_ns": 1793810224855873502,
+          "path": "data/manifests/active-reference-library.json",
+          "sha256": "846abe407f125bcc23b53fd3eff40ab7383fd47bb087b8348ef8fd98ee54548d"
+        },
+        "actual_missing_pointer_rollback": {
+          "active-reference-library.json": "missing_pointer_refused",
+          "active-source-math.json": "missing_pointer_refused"
+        },
+        "definition_rows_preserved": 55,
+        "inventory_verification": {
+          "by_reason": {
+            "numeric_base_superscript_flattening": 13786,
+            "numeric_unicode_superscript_flattening": 77,
+            "unvalidated_rich_math_flattening": 10577
+          },
+          "counts": {
+            "candidate_chunks_inventoried": 802956,
+            "candidate_parents_inventoried": 299995,
+            "flagged_chunks": 24041,
+            "jats_chunks_in_scope": 442179,
+            "jats_parents_replayed": 17457,
+            "jats_risk_nodes": 25398,
+            "non_jats_chunks_not_math_certified": 360777
+          },
+          "expert_precision": null,
+          "expert_recall": null,
+          "formal_R1": 0,
+          "remaining_candidates": 778915,
+          "schema_version": "selected-jats-math-review-v2",
+          "scope": "Original JATS numeric-base superscripts, numeric Unicode superscripts and rich math; not all mathematical or factual correctness. Non-JATS untouched, not certified.",
+          "status": "passed"
+        },
+        "library_verification": {
+          "documents": 364,
+          "formal_R1": 0,
+          "math_quarantined": 854,
+          "records": 11408,
+          "status": "passed"
+        },
+        "prior_pointer": {
+          "bytes": 317,
+          "mtime_ns": 1793810224855766543,
+          "path": "data/interim/legacy-math-scope-20261105-01/_prior-reference-pointer.json",
+          "sha256": "3936ac3f46258360afa1a21472057034b198f9729cc6422fc7aa25236516184d"
+        },
+        "reference_manifest": {
+          "bytes": 4673809,
+          "mtime_ns": 1793809641488214658,
+          "path": "data/processed/reference-library/local-reference-math-20261105-01/manifest.json",
+          "sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+        },
+        "schema_version": "math-reading-activation-receipt-v1",
+        "verification_exit_codes": [
+          0,
+          0
+        ],
+        "verification_logs": [
+          {
+            "bytes": 2657,
+            "mtime_ns": 1793810152727728187,
+            "path": "data/interim/legacy-math-scope-20261105-01/_inventory-verify-02.log",
+            "sha256": "43f2468c7fe1e36bdf831bac1024ea1865bfc6d38e60cb54f850ec90afb95b5c"
+          },
+          {
+            "bytes": 887,
+            "mtime_ns": 1793809836715774560,
+            "path": "data/interim/legacy-math-scope-20261105-01/_library-verify.log",
+            "sha256": "6df21611a78d0997c59a912775ae0eb69db298dc998372e719f5ec010f6360b8"
+          }
+        ]
+      }
+    },
+    "browser-download": {
+      "artifact": {
+        "bytes": 184,
+        "mtime_ns": 1793810464179651262,
+        "path": "data/interim/legacy-math-scope-20261105-01/_browser-download.json",
+        "sha256": "4f38ddeaf828f69689f137ac838ae1830313ed87a4b789e524c7cefd6066b91f"
+      },
+      "result": {
+        "bytes": 82370942,
+        "path": "/Users/wangchunbo/Downloads/local-reference-math-20261105-01.jsonl",
+        "sha256": "68635f69821dada9dc04d5f004338154709307628c593ce7d2c065cae092337d"
+      }
+    },
+    "cpt-consumer": {
+      "artifact": {
+        "bytes": 285,
+        "mtime_ns": 1793809496866876030,
+        "path": "data/interim/legacy-math-scope-20261105-01/_cpt-consumer.json",
+        "sha256": "1604eecbbb8755dd71a3dfe79ddfe5ba6ed960e9e61166e8bfa66656de339f29"
+      },
+      "result": {
+        "actual_training_rows": 109367,
+        "batch_size": 32,
+        "cpu_batches": 3418,
+        "knowledge": 109367,
+        "last_batch_size": 23,
+        "model_training_performed": false,
+        "seconds": 9.616,
+        "status": "loaded",
+        "view": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83"
+      }
+    },
+    "definition-consumer": {
+      "artifact": {
+        "bytes": 307,
+        "mtime_ns": 1793809487283232928,
+        "path": "data/interim/legacy-math-scope-20261105-01/_definition-consumer.json",
+        "sha256": "665daa30d81c276f0df095b85d6444c7da8c0b13e744238e9de72d133bea087e"
+      },
+      "result": {
+        "actual_batch_sizes": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7
+        ],
+        "evidence_qa": 55,
+        "knowledge": 55,
+        "messages_train": 55,
+        "model_training_performed": false,
+        "status": "loaded",
+        "validated_rows": 55,
+        "view": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+      }
+    },
+    "http-results": {
+      "artifact": {
+        "bytes": 567,
+        "mtime_ns": 1793810385008074280,
+        "path": "data/interim/legacy-math-scope-20261105-01/_http-results.json",
+        "sha256": "ed852e160587d3a7e626bb6decd2d50a419769bfa758f063665e8f6b3e0d0eab"
+      },
+      "result": {
+        "actual_detail": true,
+        "blocked_default_context_http": 400,
+        "current_candidates": 778915,
+        "definition_training_rows": 55,
+        "export": {
+          "bytes": 82370942,
+          "sha256": "68635f69821dada9dc04d5f004338154709307628c593ce7d2c065cae092337d"
+        },
+        "library_documents": 364,
+        "library_records": 11408,
+        "math_report_read": true,
+        "math_review_candidates": 24041,
+        "paragraph_training_rows": 109367,
+        "removed_reference_id_http": 400,
+        "stale_candidate_view_http": 400,
+        "stale_reference_view_http": 400,
+        "status": "passed",
+        "wheat_matches": 3595
+      }
+    },
+    "math-consumer-check": {
+      "artifact": {
+        "bytes": 1581,
+        "mtime_ns": 1793809610777542588,
+        "path": "data/interim/legacy-math-scope-20261105-01/_math-consumer-check.json",
+        "sha256": "fee6fac592f8f3bbaac550025df39a4825248f97d29b9278b417d6f6ae37203a"
+      },
+      "result": {
+        "actual_denied_get_and_context": 24,
+        "actual_queries": {
+          "soil": [
+            "d579e4887e98160e5873c994a8a551261e4e6ae3c7f762199bd30cf8352dfa9a",
+            "68beb9624b206e0123b73046fae87edc26013ec61fe446d936e533abb2b783b7",
+            "c162afb05cfcf5017b08f1848a0eb3e921ca4aa58a716a8cfada3d6f18b63246",
+            "e182cb494b765e34f221e86625a9690810e78bc378c47988a630373fde6a9597",
+            "75c6f132001efe8118c7432a77fe2ef0de563175b5f4c1e00e871086e31fd0e8"
+          ],
+          "wheat": [
+            "c1ced2670ff9af0b9c2b41c78c41c17b9a6dd97fd212ccadd03b201c83140560",
+            "cae01ae2360d8115f00fe6c7ab9d9cdb39343b6ebb2abf4a84a287ceb2262b14",
+            "30c4dd429232d39e71bb0fa54fcc17509e2db0c9dfd947fdb4e8a7e35aed5474",
+            "ba3a4b853e6f45c2b6999ee60e910caa24c91e7c18fb1f82d33825ae2c98e219",
+            "6778851640952056f5ccae6d01d5f5e5606d08f8c37fbf2582881554d925bcc0"
+          ],
+          "玉米": [
+            "c4ac31d47c671cf4f8a9f344e5865ea4eae337cf9169967b7e7b1bcfd4a1c0a4",
+            "87d54625c7853783920ceb59cadee1fb741fe499a621c458159ebf9be650c0de",
+            "6fd7463bd306d97ee2a4f8843590941732d45eadec0c26f460950fe3d8f24d9a",
+            "b8de05aac97fb2190b099adeab60f2ef0176adbddb4b03436df52ddeb976a95b",
+            "e56070db9a5c0d84df717ac82ac961c78ce34e8425b67d3a7118426227dd122c"
+          ]
+        },
+        "actual_sibling_contexts_checked": 12,
+        "current_candidates": 778915,
+        "current_length": 152346522,
+        "formal_R1": 0,
+        "historical_candidates": 802956,
+        "historical_length": 157437371,
+        "independent_hit_at_5": null,
+        "math_masked": 24041,
+        "mathematical_semantic_accuracy": null,
+        "removed_length": 5090849,
+        "status": "passed"
+      }
+    },
+    "service": {
+      "artifact": {
+        "bytes": 363,
+        "mtime_ns": 1793810327141816501,
+        "path": "data/interim/legacy-math-scope-20261105-01/_service.json",
+        "sha256": "96d5acd67234a26a3f6a525acdc1a12ead0861259dde6aee5c785b8ca66cd9eb"
+      },
+      "result": {
+        "host": "loopback",
+        "new_pid": 72123,
+        "port": 8767,
+        "prior_command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -m raed_agritrust.dashboard --root /Users/wangchunbo/Code/RAED-AgriTrust-SLM --run-id rebuild-20261020-01-full --port 8767",
+        "prior_pid": 59887,
+        "reason": "load math consumer and summary routes after verified activation"
+      }
+    },
+    "title-training-check": {
+      "artifact": {
+        "bytes": 204,
+        "mtime_ns": 1793809578390892352,
+        "path": "data/interim/legacy-math-scope-20261105-01/_title-training-check.json",
+        "sha256": "d3f6d8e235eb531449da5e76eb6132fd7401f0e362da7ffe84fd760690d22165"
+      },
+      "result": {
+        "cpt_documents_checked": 4576,
+        "cpt_title_risk_overlap": [],
+        "final_inventory_complete": true,
+        "old_23_records_checked": 23,
+        "old_23_title_risk_overlap": [],
+        "title_risk_source_hashes": 8
+      }
+    }
+  },
+  "quality_page_screenshot": {
+    "bytes": 85515,
+    "mtime_ns": 1793809224035599581,
+    "path": "data/interim/legacy-math-scope-20261105-01/_quality-usable.png",
+    "sha256": "c03b258250d829a89e89f04b943f3a0b860d365cd9196b4a5f2f787e58856ed5"
+  },
+  "reading_verification": {
+    "documents": 364,
+    "formal_R1": 0,
+    "math_quarantined": 854,
+    "records": 11408,
+    "status": "passed"
+  },
+  "releases": {
+    "paragraph-cpt": {
+      "bytes": 5528132,
+      "mtime_ns": 1793804522912594255,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/manifest.json",
+      "sha256": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83"
+    },
+    "reference-library": {
+      "bytes": 4673809,
+      "mtime_ns": 1793809641488214658,
+      "path": "data/processed/reference-library/local-reference-math-20261105-01/manifest.json",
+      "sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+    },
+    "source-bound-training": {
+      "bytes": 11001,
+      "mtime_ns": 1793788999828668320,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/manifest.json",
+      "sha256": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+    },
+    "source-math": {
+      "bytes": 4415875,
+      "mtime_ns": 1793809496891437571,
+      "path": "data/processed/source-math/source-math-20261105-02/manifest.json",
+      "sha256": "6fb038502e0a82f2140c0c74c5ab1eca625be38dac9fd2fef0415288786b415a"
+    }
+  },
+  "schema_version": "math-risk-reading-evidence-v1",
+  "screenshot": {
+    "bytes": 71404,
+    "mtime_ns": 1793810393260634040,
+    "path": "data/interim/legacy-math-scope-20261105-01/_library-final.png",
+    "sha256": "738324c0a9124766e9923cb13946c2d071dc2cf24f5ccf684fd368d40467368f"
+  },
+  "software_tests": {
+    "exit_code": 0,
+    "log": {
+      "bytes": 169240,
+      "mtime_ns": 1793809804567920164,
+      "path": "data/interim/legacy-math-scope-20261105-01/_tests-final.log",
+      "sha256": "ba44edfef8a5d6402453f3444cfb323766011e8c996b94c2eafb3b399c0d6275"
+    },
+    "seconds": 7.917,
+    "tests": 944
+  },
+  "source_inventory_verification": {
+    "by_reason": {
+      "numeric_base_superscript_flattening": 13786,
+      "numeric_unicode_superscript_flattening": 77,
+      "unvalidated_rich_math_flattening": 10577
+    },
+    "counts": {
+      "candidate_chunks_inventoried": 802956,
+      "candidate_parents_inventoried": 299995,
+      "flagged_chunks": 24041,
+      "jats_chunks_in_scope": 442179,
+      "jats_parents_replayed": 17457,
+      "jats_risk_nodes": 25398,
+      "non_jats_chunks_not_math_certified": 360777
+    },
+    "expert_precision": null,
+    "expert_recall": null,
+    "formal_R1": 0,
+    "remaining_candidates": 778915,
+    "schema_version": "selected-jats-math-review-v2",
+    "scope": "Original JATS numeric-base superscripts, numeric Unicode superscripts and rich math; not all mathematical or factual correctness. Non-JATS untouched, not certified.",
+    "status": "passed"
+  },
+  "strict_readiness": {
+    "exit_code": 2,
+    "formal_data_completion": false,
+    "integrity": "passed",
+    "manifest": {
+      "bytes": 4720902,
+      "mtime_ns": 1793810435404914038,
+      "path": "data/processed/data-readiness/data-readiness-20261105-02/manifest.json",
+      "sha256": "0ac07b0afad24533c6cec58f7d48e344aac2e6a267656d0dd3e3dfc01c919cf0"
+    },
+    "report": {
+      "bytes": 2236,
+      "mtime_ns": 1793810435392997309,
+      "path": "data/processed/data-readiness/data-readiness-20261105-02/report.json",
+      "sha256": "22b157f96234eb4f80ea00f0d44515e1d11b7f7dd0a492eb1678a3771a32bda4"
+    },
+    "status": "in_progress"
+  },
+  "verification_exit_codes": [
+    0,
+    0
+  ]
+}

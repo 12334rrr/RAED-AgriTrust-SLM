@@ -78,7 +78,7 @@ PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/r
 
 原始01在94,170条时完成真实中断/恢复验证；02主题过宽未激活；03旧精炼在源验证阶段因已确认规则问题停止；04未发布；05曾短暂激活，在网页回看确认上标丢失后撤回；06隔离已识别数学表示风险后作为最终交付目标。原始01与中间版保留以便审计，没有从中挑选更大的数量宣布达标。
 
-旧参考阅读库和全量候选的数学表示传播修复尚待接续，本批精炼不冒称已修好所有旧视图。课题R1–R4及R5–R9仍未全部完成；R2相关性、R3接地率和R4专家依据未因这个正文出口获得。详见[本轮报告](../research/pmc-paragraph-cpt-20261104-01/progress.md)。
+2026-11-05已另以原始JATS数学层精炼旧阅读库和当前默认候选，见[数学范围说明](source-math.zh-CN.md)。旧严格资格视图仍按原快照保留并明确标注；其他数学语义未由此认证。课题R1–R4及R5–R9仍未全部完成；R2相关性、R3接地率和R4专家依据未因这个正文出口获得。详见[本轮报告](../research/pmc-paragraph-cpt-20261104-01/progress.md)。
 
 CLI回放输出中的历史字段 `declarations_quarantined` 在精炼扩展后代表全部精炼隔离条目；精确类型与重合应读取 `report.json.refinement.reasons` 和逐条排除表，不把全部隔离都解释成出版声明。当前完整CPU消费为3,418批、末批23条；浏览器实际下载位于本机Downloads/cpt-train.jsonl，SHA与发布清单一致。
 

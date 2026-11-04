@@ -8,8 +8,9 @@ from ..selection_view import View
 from ..evidence_roles import RoleView
 from ..topic_view import TopicView
 from ..source_integrity import IntegrityView
+from ..source_math import apply_mask
 
-SCOPES={'agri_candidate','integrity_review','topic_review','original_evidence','ordinary_qa','engineering'}
+SCOPES={'math_safe_candidate','math_review','agri_candidate','integrity_review','topic_review','original_evidence','ordinary_qa','engineering'}
 
 
 def open_view(root,scope,expected_run='',expected_view=''):
@@ -21,11 +22,17 @@ def open_view(root,scope,expected_run='',expected_view=''):
     refs=[]
     for name in ([]if scope=='engineering'else ['active-evidence-roles.json']if scope in ('original_evidence','ordinary_qa')else ['active-evidence-roles.json','active-title-review.json']if scope=='topic_review'else ['active-evidence-roles.json','active-title-review.json','active-source-integrity.json']):
         refs.append(json.loads((root/'data/manifests'/name).read_text())['manifest'])
+    if scope in ('math_safe_candidate','math_review'):
+        refs.append(json.loads((root/'data/manifests/active-source-math.json').read_text())['manifest'])
     revision=digest([m['selection_sha256'],scope,refs])
     if expected_view and expected_view!=revision:raise DashboardError('候选/复核版本已更新，请刷新；保留旧记录引用。')
     if scope=='engineering':view=View(root,m,base)
     elif scope in ('original_evidence','ordinary_qa'):view=RoleView(root,m,base,*refs,scope)
     elif scope=='topic_review':view=TopicView(root,m,base,*refs,scope)
+    elif scope in ('math_safe_candidate','math_review'):
+        view=IntegrityView(root,m,base,*refs[:3])
+        try:apply_mask(view,refs[3],review=scope=='math_review')
+        except BaseException:view.close();raise
     else:view=IntegrityView(root,m,base,*refs,scope)
     return view,revision
 

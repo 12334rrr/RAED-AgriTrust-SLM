@@ -39,7 +39,7 @@ const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: 
   cursors: [0], page: 0, next: null, request: 0, index: null, chartDialog: null, recordToken: 0,
   recordsMode: 'json', pageSize: 10, rawFile: null, rawOffset: 0, rawLimit: 5, rawFilesPage: 1, rawQuery: '', rawContentQuery: '', rawRequest: 0, sampleRequest: 0,
   releaseRun: '', releaseFile: '', releaseCursor: 0, releaseF1: '', releaseF2: '', releaseQ: '', releaseToken: 0, releaseTilesDone: false};
-Object.assign(state, {knowledgeQuery: '', knowledgeScope: 'agri_candidate', knowledgeView: '', knowledgeCursors: [0], knowledgePage: 0, knowledgeToken: 0, acquisitionToken: 0, knowledgeRun: ''});
+Object.assign(state, {knowledgeQuery: '', knowledgeScope: 'math_safe_candidate', knowledgeView: '', knowledgeCursors: [0], knowledgePage: 0, knowledgeToken: 0, acquisitionToken: 0, knowledgeRun: ''});
 Object.assign(state, {wikiQuery: '', wikiLanguage: '', wikiCursors: [0], wikiPage: 0, wikiToken: 0, wikiDetailToken: 0});
 let observer, dialogInstance, toastTimer;
 const instances = new Map();
@@ -906,7 +906,7 @@ function openCorpusRecord(row, evidenceScope = 'engineering', evidenceView = '')
   $('knowledgeTitle').textContent = row.source_attribution?.title || row.title_path?.join(' / ') || '统一语料片段';
   const body = $('knowledgeBody'); body.replaceChildren();
   body.append(badge(corpusLabel(row), 'warning'));
-  if (['integrity_review', 'topic_review'].includes(evidenceScope)) body.append(make('p', 'chart-note', evidenceScope === 'integrity_review' ? '原文质量待审：本片段已从默认候选范围暂隔离；数字疑点保留原文，未作猜填修复。' : '标题范围待审：本片段已从默认候选范围暂隔离；尚无领域相关性终审。'));
+  if (['math_review', 'integrity_review', 'topic_review'].includes(evidenceScope)) body.append(make('p', 'chart-note', evidenceScope === 'math_review' ? '原始JATS存在数学表示风险，本窗口已从当前默认检索和上下文隔离；原件保留，未猜写数值。' : evidenceScope === 'integrity_review' ? '原文质量待审：本片段已从默认候选范围暂隔离；数字疑点保留原文，未作猜填修复。' : '标题范围待审：本片段已从默认候选范围暂隔离；尚无领域相关性终审。'));
   const complete = row.content_completeness === 'complete_title_and_abstract' && row.boundary_repair?.approved_parent_sha256 === row.doc_version && row.char_start === 0 && row.char_end === row.boundary_repair?.approved_parent_chars;
   const content = make('section', 'record-section');
   content.append(make('h3', '', complete ? '全部归档标题与摘要字符' : '检索片段正文'));
@@ -998,7 +998,7 @@ async function renderCorpus(host, preview = false) {
   const form = make('form', 'corpus-search');
   const label = make('label', '', '搜索当前统一语料'), input = make('input'); input.type = 'search'; input.maxLength = 120; input.placeholder = '例如：小麦 灌溉 或 wheat irrigation'; input.value = state.knowledgeQuery; label.append(input);
   const scopeLabel = make('label', '', '浏览范围'), scope = make('select');
-  for (const [value, text] of [['agri_candidate', '原文候选（待验收）'], ['integrity_review', '原文异常待审'], ['topic_review', '标题范围待审'], ['original_evidence', '全部原文角色（复核）'], ['ordinary_qa', '普通问答复核'], ['engineering', '全部工程片段']]) {const option = make('option', '', text); option.value = value; scope.append(option);}
+  for (const [value, text] of [['math_safe_candidate', '当前原文候选（已隔离数学风险）'], ['math_review', '数学表示风险复核'], ['agri_candidate', '历史原文候选（数学未筛）'], ['integrity_review', '原文异常待审'], ['topic_review', '标题范围待审'], ['original_evidence', '全部原文角色（复核）'], ['ordinary_qa', '普通问答复核'], ['engineering', '全部工程片段']]) {const option = make('option', '', text); option.value = value; scope.append(option);}
   scope.value = state.knowledgeScope; scopeLabel.append(scope);
   const submit = make('button', 'button', '检索片段'); submit.type = 'submit'; submit.disabled = true;
   form.append(scopeLabel, label, submit, button('清除检索', () => {input.value = ''; state.knowledgeQuery = ''; resetPage(); loadList();})); box.append(form);
@@ -1021,7 +1021,7 @@ async function renderCorpus(host, preview = false) {
       list.replaceChildren(...(rows || []).map(item => {
         const row = item.record, card = make('article', 'corpus-card');
         const top = make('div', 'corpus-card-heading'); top.append(badge(corpusLabel(row), 'warning'), make('span', 'mono', row.license || row.license_family || '见用途台账')); card.append(top);
-        if (['integrity_review', 'topic_review'].includes(data.scope)) top.append(badge(data.scope === 'integrity_review' ? '原文质量待审' : '标题范围待审', 'warning'));
+        if (['math_review', 'integrity_review', 'topic_review'].includes(data.scope)) top.append(badge(data.scope === 'math_review' ? '数学表示风险' : data.scope === 'integrity_review' ? '原文质量待审' : '标题范围待审', 'warning'));
         card.append(make('h3', '', row.source_attribution?.title || row.title_path?.join(' / ') || row.source_id), make('p', 'corpus-text', row.text));
         const tools = make('div', 'corpus-card-footer'); tools.append(make('span', 'mono', `来源 ${row.source_id}`), button('正文、来源与 JSON', () => openCorpusRecord(row, data.scope, data.view_sha256))); card.append(tools); return card;
       }));
@@ -1058,8 +1058,12 @@ async function renderCorpus(host, preview = false) {
     } catch (error) {if (valid()) note.append(make('span', '', ' 标题范围尚未核对，不代表主题相关性已通过。'));}
     try {
       const integrity = await api('/api/source-integrity');
-      if (valid() && integrity.status === 'ready') note.append(make('span', '', ` 原文字面质量复核另暂隔离 ${num(integrity.additional_default_exclusions)} 条，当前默认候选 ${num(integrity.remaining_candidate_chunks)} 条；数字疑点保留原文，未猜填修复，仍非合格R1。`));
+      if (valid() && integrity.status === 'ready') note.append(make('span', '', ` 原文字面质量复核另暂隔离 ${num(integrity.additional_default_exclusions)} 条，历史原文字面筛查候选 ${num(integrity.remaining_candidate_chunks)} 条；数字疑点保留原文，未猜填修复，仍非合格R1。`));
     } catch (error) {if (valid()) note.append(make('span', '', ' 原文字面质量复核当前不可读取。'));}
+    try {
+      const math = await api('/api/source-math');
+      if (valid() && math.status === 'ready') note.append(make('span', '', ` 原始JATS复核隔离 ${num(math.counts.flagged_chunks)} 个数学风险窗口，当前默认候选 ${num(math.remaining_candidates)} 条；非JATS及其他数学语义未由此认证。`));
+    } catch (error) {if (valid()) note.append(make('span', '', ' 数学复核当前不可读取，默认范围不会回退历史材料。'));}
   } catch (error) {if (valid()) stats.replaceChildren(make('p', 'page-error', error.message));}
 }
 

@@ -1,0 +1,25 @@
+{
+  "by_language": {
+    "en": 11361,
+    "zh": 47
+  },
+  "documents": 364,
+  "excluded": 854,
+  "exclusion_reasons": {
+    "numeric_base_superscript_flattening": 304,
+    "numeric_unicode_superscript_flattening": 13,
+    "unvalidated_rich_math_flattening": 557
+  },
+  "formal_R1": 0,
+  "human_review_performed": false,
+  "input_reference_records": 12262,
+  "math_quarantined": 854,
+  "mathematical_semantic_accuracy": "not_measured",
+  "notice": "可用于本机阅读、引用和检索实验；已依据原始JATS隔离数字底数上标、数字Unicode上标及富数学风险窗口，并从上下文与索引排除。其他数学语义、事实准确率及风险召回未测。训练、蒸馏、外发、再分发与正式R1–R4未由本版本放行。",
+  "prior_safety_excluded": 14,
+  "records": 11408,
+  "run_id": "local-reference-math-20261105-01",
+  "schema_version": "local-reference-library-v1",
+  "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "status": "ready_for_local_reference"
+}

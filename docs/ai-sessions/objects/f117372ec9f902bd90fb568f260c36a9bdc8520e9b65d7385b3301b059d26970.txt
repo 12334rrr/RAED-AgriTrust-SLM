@@ -1,0 +1,23 @@
+{
+  "access": "Controlled local project storage only. Restore full data per docs/data/compact-reproduction.zh-CN.md; no public upload. Preserve bytes/mtime/SHA and referenced dependencies.",
+  "archive_reason": "Each new original data manifest exceeds the session recorder 2,000,000-byte limit; preserve original full file locally with exact binding, do not split or alter it.",
+  "large_manifests": {
+    "reference-library": {
+      "bytes": 4673809,
+      "mtime_ns": 1793809641488214658,
+      "path": "data/processed/reference-library/local-reference-math-20261105-01/manifest.json",
+      "sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+    },
+    "source-math": {
+      "bytes": 4415875,
+      "mtime_ns": 1793809496891437571,
+      "path": "data/processed/source-math/source-math-20261105-02/manifest.json",
+      "sha256": "6fb038502e0a82f2140c0c74c5ab1eca625be38dac9fd2fef0415288786b415a"
+    }
+  },
+  "schema_version": "controlled-local-artifact-references-v1",
+  "verification_commands": [
+    "PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/release_source_math.py verify-inventory --manifest data/processed/source-math/source-math-20261105-02/manifest.json",
+    "PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/release_source_math.py verify-library --manifest data/processed/reference-library/local-reference-math-20261105-01/manifest.json"
+  ]
+}
