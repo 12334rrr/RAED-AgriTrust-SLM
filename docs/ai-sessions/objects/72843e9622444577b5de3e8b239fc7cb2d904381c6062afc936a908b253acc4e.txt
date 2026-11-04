@@ -1,0 +1,734 @@
+{
+  "formal_R4_eligible": false,
+  "inputs": [
+    {
+      "bytes": 30800,
+      "mtime_ns": 1793728283553436956,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/manifest.json",
+      "sha256": "8965b19c4f250039070469a247aabd8b8b70104e891002d5d8041ca6ded18098"
+    },
+    {
+      "bytes": 4943,
+      "mtime_ns": 1793728486484676783,
+      "path": "scripts/canonicalize_hse_notice_pages.py",
+      "sha256": "60a3e3e422a92834fef68440debe9587db5a7747145a4dbe3791f6fd4476402f"
+    },
+    {
+      "bytes": 78463,
+      "mtime_ns": 1793727615312420565,
+      "path": "configs/acquisition/hse-authorisation-notices-20261104-01.json",
+      "sha256": "de0edd848d4e8daaf2c53598148a2d47cd07dd17a96ea69895ff7bb18d68eab4"
+    },
+    {
+      "bytes": 105888,
+      "mtime_ns": 1793728046520778711,
+      "path": "data/interim/hse-authorisation-notices-20261104-01/_status.json",
+      "sha256": "79e81902b0b3415a8d9cc7d21ba958a0df247bf1e25dec817f5780625d15d20c"
+    },
+    {
+      "bytes": 10153,
+      "mtime_ns": 1793728270195360435,
+      "path": "scripts/extract_hse_notices.py",
+      "sha256": "cb0afafa89cf973cfeaa7e61955af421b3f6e552644eb951cd57b1c9a866acd5"
+    },
+    {
+      "bytes": 1142,
+      "mtime_ns": 1793728092937270855,
+      "path": "src/raed_agritrust/pesticide_notice.py",
+      "sha256": "68b2e5c5187a32dfe130bddd919c81baa72b028ba20215764591674977019236"
+    },
+    {
+      "bytes": 33173,
+      "mtime_ns": 1793727422290395542,
+      "path": "data/processed/hse-register/hse-register-20261104-02/manifest.json",
+      "sha256": "0467c03169fda84ccb423bd9b6104f65a176e49772f14c37c40144d5c6f35493"
+    },
+    {
+      "bytes": 7297,
+      "mtime_ns": 1793726682707326603,
+      "path": "data/interim/pesticide-evidence-20261104-01/_hse-notice-pilot-plan.json",
+      "sha256": "21d33c3ba4495214ddb785c15dc8c7e73a22d7668a12ec50285ceb18d5c9d371"
+    },
+    {
+      "bytes": 3928,
+      "mtime_ns": 1793727614057157230,
+      "path": "scripts/build_hse_notice_plan.py",
+      "sha256": "cbb85bceb3e22973a6f3069c2ae6b7876a72d3fde1da87390989361d826cdcdc"
+    },
+    {
+      "bytes": 71292,
+      "mtime_ns": 1793727422288682625,
+      "path": "data/processed/hse-register/hse-register-20261104-02/notice-discovery.jsonl",
+      "sha256": "978fb943885ab39f44a6fff85dea9e32f4dded09a9ce1e1dd9d16e872d587ab1"
+    },
+    {
+      "bytes": 83456,
+      "mtime_ns": 1793727362247397437,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-25800.asset",
+      "sha256": "3d0da490f3d64645227a12188f1861f3747b683d945617ee961cb1b421001357"
+    },
+    {
+      "bytes": 182495,
+      "mtime_ns": 1793727367768083401,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-52861.asset",
+      "sha256": "a6a108d5fdfdb247e79a0d48ea16fc9f7e27432d168989841d644b18cb5d8280"
+    },
+    {
+      "bytes": 293634,
+      "mtime_ns": 1793727373047990558,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-60274.asset",
+      "sha256": "8734fc9b2002d560faec5dbec0c3059364ca29d304725252e9dc493d4efd1107"
+    },
+    {
+      "bytes": 95744,
+      "mtime_ns": 1793727378266965858,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-43824.asset",
+      "sha256": "abe8328f91b31ae0313e8fa7fe002dc8cb3bd25f8e8e77216eeb30586f87b8d2"
+    },
+    {
+      "bytes": 188477,
+      "mtime_ns": 1793727383577287611,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-56581.asset",
+      "sha256": "282d54bed2656504b387b542fa39d19736942ef1d4d5ffa414d3aab55e0d1818"
+    },
+    {
+      "bytes": 172920,
+      "mtime_ns": 1793727389657747215,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57161.asset",
+      "sha256": "dc711c73bd3edfa5c5c66795b99f39ce845acea4db192a1b232fb0365a85cf8d"
+    },
+    {
+      "bytes": 152925,
+      "mtime_ns": 1793727394962870008,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57270.asset",
+      "sha256": "cf6637970da0fc87bfbe920388f671ef450876f7a29969a42a3c4f3992c122fb"
+    },
+    {
+      "bytes": 84992,
+      "mtime_ns": 1793727400367867757,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-39129.asset",
+      "sha256": "f1d6d124ce7c53cd3913951931c5323a85057c3d999f5ef10491c899b42e6847"
+    },
+    {
+      "bytes": 83456,
+      "mtime_ns": 1793727362247397437,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-25800.asset",
+      "sha256": "3d0da490f3d64645227a12188f1861f3747b683d945617ee961cb1b421001357"
+    },
+    {
+      "bytes": 182495,
+      "mtime_ns": 1793727367768083401,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-52861.asset",
+      "sha256": "a6a108d5fdfdb247e79a0d48ea16fc9f7e27432d168989841d644b18cb5d8280"
+    },
+    {
+      "bytes": 293634,
+      "mtime_ns": 1793727373047990558,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-60274.asset",
+      "sha256": "8734fc9b2002d560faec5dbec0c3059364ca29d304725252e9dc493d4efd1107"
+    },
+    {
+      "bytes": 219710,
+      "mtime_ns": 1793727624719867544,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59311-20261383.asset",
+      "sha256": "8a4d3ca89fc34a4a5510f63f98fac5ab84017bd2e3c315b5dbb7a7c65068cf5e"
+    },
+    {
+      "bytes": 95744,
+      "mtime_ns": 1793727378266965858,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-43824.asset",
+      "sha256": "abe8328f91b31ae0313e8fa7fe002dc8cb3bd25f8e8e77216eeb30586f87b8d2"
+    },
+    {
+      "bytes": 188477,
+      "mtime_ns": 1793727383577287611,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-56581.asset",
+      "sha256": "282d54bed2656504b387b542fa39d19736942ef1d4d5ffa414d3aab55e0d1818"
+    },
+    {
+      "bytes": 172920,
+      "mtime_ns": 1793727389657747215,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57161.asset",
+      "sha256": "dc711c73bd3edfa5c5c66795b99f39ce845acea4db192a1b232fb0365a85cf8d"
+    },
+    {
+      "bytes": 152925,
+      "mtime_ns": 1793727394962870008,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57270.asset",
+      "sha256": "cf6637970da0fc87bfbe920388f671ef450876f7a29969a42a3c4f3992c122fb"
+    },
+    {
+      "bytes": 84992,
+      "mtime_ns": 1793727400367867757,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-39129.asset",
+      "sha256": "f1d6d124ce7c53cd3913951931c5323a85057c3d999f5ef10491c899b42e6847"
+    },
+    {
+      "bytes": 169126,
+      "mtime_ns": 1793727640840215130,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-48803-20221116.asset",
+      "sha256": "3c21b7cbe151eed4fe0ff9c071c5e34066d075d3f226b7e5c61201feed492745"
+    },
+    {
+      "bytes": 192489,
+      "mtime_ns": 1793727646300048734,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58674-20260673.asset",
+      "sha256": "a3a011efbe488efffca9cf22df68ebc43ea60da2a8709d56f76ef6d907a70cf0"
+    },
+    {
+      "bytes": 144309,
+      "mtime_ns": 1793727651540192918,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59374-20261339.asset",
+      "sha256": "bd19d0ebdc5d434b98b7d803c021df429df9c34cee204744febbf01a672a1dbe"
+    },
+    {
+      "bytes": 172299,
+      "mtime_ns": 1793727656960740007,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57980-20253569.asset",
+      "sha256": "3cd3145e588b7737a81718eaccfa634c6cf3f00c998eafa55ab8c7d9874eeb25"
+    },
+    {
+      "bytes": 124416,
+      "mtime_ns": 1793727662010048322,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-41932-20194016.asset",
+      "sha256": "7e7385159472cb937f444ab735c55a21b25d7406f88e6c0891f3861c7cbbcad1"
+    },
+    {
+      "bytes": 174399,
+      "mtime_ns": 1793727667210315947,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53095-20240045.asset",
+      "sha256": "ee572d12d0982f31d572ae3a434b32f595690ebef54031d84facf7fb62fc46cc"
+    },
+    {
+      "bytes": 89045,
+      "mtime_ns": 1793727673290355842,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59153-20261136.asset",
+      "sha256": "6d823e68f06ff66f2c44d210c3db93e85f332c6a3323c7ed51a8881c61be9ebd"
+    },
+    {
+      "bytes": 92160,
+      "mtime_ns": 1793727678270386796,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-40721-20192708.asset",
+      "sha256": "147b4b736d951563c2a598c0f0d7e1ceafa7a2e6c774ed74c51b6cf6f08d83a0"
+    },
+    {
+      "bytes": 186848,
+      "mtime_ns": 1793727683451054248,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52925-20232769.asset",
+      "sha256": "5422a12755fcea6fa1ca1619056900fa84870e18f2f5b1f63f3afc7817bc6c56"
+    },
+    {
+      "bytes": 167251,
+      "mtime_ns": 1793727688790767221,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57040-20252297.asset",
+      "sha256": "c1a347c30e05e47ca28fe772054f370504b6a30c41d73a47c6016ffcf79754ae"
+    },
+    {
+      "bytes": 192421,
+      "mtime_ns": 1793727693841089662,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58543-20253344.asset",
+      "sha256": "9429df9c96296087fc1b006ea714a7d124eac0e38e80b0ef2b7e973025ddcc6b"
+    },
+    {
+      "bytes": 238821,
+      "mtime_ns": 1793727699310679562,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58350-20260236.asset",
+      "sha256": "8efe415b77f5c0a9f34d92d6250184a842139689d2347d1ca02b4d6ec03b1586"
+    },
+    {
+      "bytes": 164461,
+      "mtime_ns": 1793727704391180265,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56249-20250661.asset",
+      "sha256": "ab2efd21e93eb8d391982b321b1251bc404f5a947d80e81c2de5943edba9a438"
+    },
+    {
+      "bytes": 144229,
+      "mtime_ns": 1793727709380586348,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57686-20253081.asset",
+      "sha256": "d875f5a5b1a5c209ec9097babee3e78d0293f59d55fbda92fbe0e6ebde32e4a1"
+    },
+    {
+      "bytes": 163781,
+      "mtime_ns": 1793727716120468466,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57274-20253080.asset",
+      "sha256": "75af97e1ee0896aea890afbf123e417d068ab8f938572643323c4bafbcfd921b"
+    },
+    {
+      "bytes": 206817,
+      "mtime_ns": 1793727721300581375,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60276-20261386.asset",
+      "sha256": "d81400051ef304fce1b665308fa26cbe7b437dddf4d5be8893dbd24a9a767375"
+    },
+    {
+      "bytes": 220550,
+      "mtime_ns": 1793727726901093995,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59314-20261385.asset",
+      "sha256": "9babe0ec0b46dd08cddd930dc0c6e99c9b0313f478b1c07113a61a201a3e4c56"
+    },
+    {
+      "bytes": 85294,
+      "mtime_ns": 1793727732241388426,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53716-20240756.asset",
+      "sha256": "d214d6f2e3f20f1a03d4a3cb48b274da60353ec98930d0483113caddd0cbe2ba"
+    },
+    {
+      "bytes": 165672,
+      "mtime_ns": 1793727737531265171,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55442-20242140.asset",
+      "sha256": "37068f8b1ca5940972f722ec601a45a140c3d1005a0d45509c8e296cbd6e9e31"
+    },
+    {
+      "bytes": 164002,
+      "mtime_ns": 1793727742731047964,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-47408-20213340.asset",
+      "sha256": "c0a8154402928f1efc9543bead630a120c8422e25aa69c68d646f9801bf4a22b"
+    },
+    {
+      "bytes": 165769,
+      "mtime_ns": 1793727748001039534,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55579-20250015.asset",
+      "sha256": "32b627e64434da214b7e80e1c43246eb4033a6c193a0e8abce4ac5ce62429ab4"
+    },
+    {
+      "bytes": 82448,
+      "mtime_ns": 1793727753231951922,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59099-20261048.asset",
+      "sha256": "a68eafae3af6d1d93ae27ba2c120f7e36b9d69f5b5e9189cc720e9464974b869"
+    },
+    {
+      "bytes": 137026,
+      "mtime_ns": 1793727759031347538,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56786-20251198.asset",
+      "sha256": "39409be5f455b11c7e817ce7f048cc8cb8e744d19190ef12c07ab4fd49766d4c"
+    },
+    {
+      "bytes": 171076,
+      "mtime_ns": 1793727765592147209,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56785-20251186.asset",
+      "sha256": "fc2624bfe8d9f12f64e5e9cd789d482bf5b5f12542015af2bdbd6bc34abf3863"
+    },
+    {
+      "bytes": 217693,
+      "mtime_ns": 1793727771111246963,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59320-20261388.asset",
+      "sha256": "b68e166a381215b398f85495bbaaeea7d543368b07960148716aeb71df500600"
+    },
+    {
+      "bytes": 167581,
+      "mtime_ns": 1793727776553329393,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-54006-20241127.asset",
+      "sha256": "d21555e368c7e94d5a1ce2ccbdb64b7754a401426c7c274b8cbc1187839cc233"
+    },
+    {
+      "bytes": 89440,
+      "mtime_ns": 1793727782366188598,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59223-20261277.asset",
+      "sha256": "d8e23c7ae590090b99215f06b63a308ca8ac9b1b5b0a846c29966e17f046596a"
+    },
+    {
+      "bytes": 293634,
+      "mtime_ns": 1793727788011269277,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60274-20261389.asset",
+      "sha256": "8734fc9b2002d560faec5dbec0c3059364ca29d304725252e9dc493d4efd1107"
+    },
+    {
+      "bytes": 166447,
+      "mtime_ns": 1793727793241721456,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-48598-20220925.asset",
+      "sha256": "2078458972be41c8b8727c19e6ce8f599b6dd22875b87cf465822f1f8e62f252"
+    },
+    {
+      "bytes": 181054,
+      "mtime_ns": 1793727798521540572,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-49912-20223126.asset",
+      "sha256": "102d53ff9522067e226d7cdebceb782ae24b898f408e7eee8f5128635f0f4de1"
+    },
+    {
+      "bytes": 182495,
+      "mtime_ns": 1793727804021773861,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52861-20232690.asset",
+      "sha256": "a6a108d5fdfdb247e79a0d48ea16fc9f7e27432d168989841d644b18cb5d8280"
+    },
+    {
+      "bytes": 143275,
+      "mtime_ns": 1793727809361869083,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56567-20250979.asset",
+      "sha256": "bcdf2bd27960f5c2d8bbee1a6b936b1177266b529b6f29f1b1839f63967d5a8e"
+    },
+    {
+      "bytes": 132394,
+      "mtime_ns": 1793727814581651800,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57173-20252900.asset",
+      "sha256": "3ad2c5cba06bf870a3c3364702cba59388f634b0ac3b964aec45179fe51a4ef9"
+    },
+    {
+      "bytes": 220042,
+      "mtime_ns": 1793727820221946310,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60339-20262238.asset",
+      "sha256": "fc1e9fd81164a765b74d24cc66502033b4d0bcbb0406ba1705cf5b4a150c8941"
+    },
+    {
+      "bytes": 192656,
+      "mtime_ns": 1793727825742170065,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58562-20260414.asset",
+      "sha256": "53a0ead81a286e661d50aca19e5d6f134f2ee3013a06e86f256493353ae7cadc"
+    },
+    {
+      "bytes": 190088,
+      "mtime_ns": 1793727831041935481,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58563-20260428.asset",
+      "sha256": "a18b4ea62e92415e90f97e65d3dcf229bb9e9b10163639f47d68cd192f09411d"
+    },
+    {
+      "bytes": 131072,
+      "mtime_ns": 1793727836072053538,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-42099-20194157.asset",
+      "sha256": "e66fb8e32c906efaadd59aa3c256330e324610a45745a449c984b988e0222603"
+    },
+    {
+      "bytes": 188477,
+      "mtime_ns": 1793727841122234437,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56581-20250854.asset",
+      "sha256": "282d54bed2656504b387b542fa39d19736942ef1d4d5ffa414d3aab55e0d1818"
+    },
+    {
+      "bytes": 220985,
+      "mtime_ns": 1793727846698035630,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59959-20261865.asset",
+      "sha256": "f32aa12b1b1be982bf874c3ae994291569da5d12e6b64b5ed2fb7ea52f42d19c"
+    },
+    {
+      "bytes": 419076,
+      "mtime_ns": 1793727852444325682,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55071-20242022.asset",
+      "sha256": "3a1b2d8514d1dde0eef4c48f26bf5ff17d9254426f9f1aaee2eeda358aee8912"
+    },
+    {
+      "bytes": 203192,
+      "mtime_ns": 1793727858102370951,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58220-20253454.asset",
+      "sha256": "14717a0650b1a4fe3a5ed0d08fd81066f33226919b4d44d0658d970513000dd9"
+    },
+    {
+      "bytes": 168023,
+      "mtime_ns": 1793727863412733703,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57766-20253453.asset",
+      "sha256": "2050dcd1535bb13a6e2795ac1d1804b810b93f4ae08f6ed67a2012acb44490d7"
+    },
+    {
+      "bytes": 238426,
+      "mtime_ns": 1793727868822414122,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55895-20250240.asset",
+      "sha256": "0271ea93217244a12623ca5f9e55ff813b38e25e9adbc2b5fa6e522d74af6600"
+    },
+    {
+      "bytes": 206817,
+      "mtime_ns": 1793727874322410284,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60276-20261375.asset",
+      "sha256": "d81400051ef304fce1b665308fa26cbe7b437dddf4d5be8893dbd24a9a767375"
+    },
+    {
+      "bytes": 219517,
+      "mtime_ns": 1793727879422715703,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59587-20261374.asset",
+      "sha256": "24d9c0a63ede10ab6fbd7681ca4fa813582cf764e4f10a204480f319e7f2a65e"
+    },
+    {
+      "bytes": 137158,
+      "mtime_ns": 1793727884473887769,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-47635-20220314.asset",
+      "sha256": "060a2d4124913e6c595eb450ec002c46aaca5fa71507ccde04382016db4e207c"
+    },
+    {
+      "bytes": 88576,
+      "mtime_ns": 1793727889352729057,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-28867-20152886.asset",
+      "sha256": "f99348147f513b8ec3039178a95e88b440e24089271e1309549ef3fdb349f19f"
+    },
+    {
+      "bytes": 179044,
+      "mtime_ns": 1793727894483212322,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53158-20232852.asset",
+      "sha256": "20718dc9cb89fb620af31d794a28509be94c7b7b023b55236bcde26cb3f40380"
+    },
+    {
+      "bytes": 169233,
+      "mtime_ns": 1793727899632762552,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56169-20250645.asset",
+      "sha256": "2195a2287ebbb9a366f073d675a4fbd0af405c2faff2177bb0acc945e10ab553"
+    },
+    {
+      "bytes": 76288,
+      "mtime_ns": 1793727905182696818,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-16302-20111193.asset",
+      "sha256": "b21e811c29f5024757613b77f4e881499920b66b5c727eeb1c2c3024b60da707"
+    },
+    {
+      "bytes": 179044,
+      "mtime_ns": 1793727910942872877,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53158-20232854.asset",
+      "sha256": "20718dc9cb89fb620af31d794a28509be94c7b7b023b55236bcde26cb3f40380"
+    },
+    {
+      "bytes": 89600,
+      "mtime_ns": 1793727916101592903,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-40291-20192253.asset",
+      "sha256": "c73b337f6c0fa6b09f903227b8e76c1c7a702dbc3cdf9951d44e05f08df48a68"
+    },
+    {
+      "bytes": 182495,
+      "mtime_ns": 1793727926322856624,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52861-20232691.asset",
+      "sha256": "a6a108d5fdfdb247e79a0d48ea16fc9f7e27432d168989841d644b18cb5d8280"
+    },
+    {
+      "bytes": 148233,
+      "mtime_ns": 1793727932273554175,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-31968-20163000.asset",
+      "sha256": "5734c1631979f2dcc10ae655b8a423eaebfafe35b4737b4182ab60e6202b2e50"
+    },
+    {
+      "bytes": 98601,
+      "mtime_ns": 1793727937143273669,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57378-20253185.asset",
+      "sha256": "00f4d81846b4973191bca5bdf8bd00d97921db1566411670344294436a31b257"
+    },
+    {
+      "bytes": 166715,
+      "mtime_ns": 1793727942753069417,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57623-20253306.asset",
+      "sha256": "42e1980718313fbfb225cc3c182947770a42e464c43a81abf4159e56a8e81ddc"
+    },
+    {
+      "bytes": 188612,
+      "mtime_ns": 1793727948273507379,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58545-20253307.asset",
+      "sha256": "394ec7cfc6ef73b39ebb569a6bb9ca192f3593ce78c2c81489ef5e0adaba9f21"
+    },
+    {
+      "bytes": 167338,
+      "mtime_ns": 1793727953543485450,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57879-20253546.asset",
+      "sha256": "785256b3c2e010973f5ea2a20e38c1f64df0f09ea4475c027522775303e6995f"
+    },
+    {
+      "bytes": 187095,
+      "mtime_ns": 1793727958904310765,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58219-20253547.asset",
+      "sha256": "f53667adb698124f620b40ec6887486e87670736e22941e33959885e56cab051"
+    },
+    {
+      "bytes": 192262,
+      "mtime_ns": 1793727964023218733,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-51722-20231288.asset",
+      "sha256": "90303205b869baf07cd3be3bd747824614a444797c9ef764a77e5e6b2a4dcb43"
+    },
+    {
+      "bytes": 201766,
+      "mtime_ns": 1793727969334398861,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59068-20260968.asset",
+      "sha256": "4d943bce413c0c4a5d45114bdbeed374a36ba1dd60c4debae47f1c3dad9c39f7"
+    },
+    {
+      "bytes": 175699,
+      "mtime_ns": 1793727975523676717,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56764-20251885.asset",
+      "sha256": "21b92298e77b7fc692d29c226768719a0ee8ba597f335e0612a8785c81363fcc"
+    },
+    {
+      "bytes": 145794,
+      "mtime_ns": 1793727980713685547,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-50593-20223588.asset",
+      "sha256": "b32b1013101522e2b17b8fb3699be87047f2bbf75009f843fab244989d05fa04"
+    },
+    {
+      "bytes": 85294,
+      "mtime_ns": 1793727985893877998,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53716-20240757.asset",
+      "sha256": "d214d6f2e3f20f1a03d4a3cb48b274da60353ec98930d0483113caddd0cbe2ba"
+    },
+    {
+      "bytes": 220079,
+      "mtime_ns": 1793727991123693719,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59210-20261234.asset",
+      "sha256": "8550d4dea04bef1d8e7fa261b66712103efa33f02ca525a4142bd0cd9825fc62"
+    },
+    {
+      "bytes": 85294,
+      "mtime_ns": 1793727996313657090,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53716-20240758.asset",
+      "sha256": "d214d6f2e3f20f1a03d4a3cb48b274da60353ec98930d0483113caddd0cbe2ba"
+    },
+    {
+      "bytes": 104081,
+      "mtime_ns": 1793728001824092674,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56477-20251027.asset",
+      "sha256": "418c0803a17c0fa1e41ee4e3f8b2d4986f04a9b7d685bf6002c9c71f7f85dc3a"
+    },
+    {
+      "bytes": 163216,
+      "mtime_ns": 1793728007003657583,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57509-20253243.asset",
+      "sha256": "be55a9730f59c5da6767eeb260ac88e05bea729be0ddcdad398ba424bc508e85"
+    },
+    {
+      "bytes": 202036,
+      "mtime_ns": 1793728012183607450,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58549-20253244.asset",
+      "sha256": "3692276778720a876ba5cac4d1a84c8d680cf62e995f7438832b08de33108995"
+    },
+    {
+      "bytes": 172832,
+      "mtime_ns": 1793728017453872271,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-49239-20221956.asset",
+      "sha256": "98ce53d240c1cb825d35672d8e7459de7f2efcf79123f94fc302589a4298d370"
+    },
+    {
+      "bytes": 188752,
+      "mtime_ns": 1793728022963754396,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52540-20232344.asset",
+      "sha256": "0139139bd916550114f3a733e82ea8f01d592bae6c99c4aa66bd7ea96d943096"
+    },
+    {
+      "bytes": 72972,
+      "mtime_ns": 1793728028224458629,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60104-20251513.asset",
+      "sha256": "668eb10e80ff7ab32cfac403e699d0aa2a2290eddf38299a42ec42ae3551356e"
+    },
+    {
+      "bytes": 190088,
+      "mtime_ns": 1793728033384019072,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58563-20260429.asset",
+      "sha256": "a18b4ea62e92415e90f97e65d3dcf229bb9e9b10163639f47d68cd192f09411d"
+    },
+    {
+      "bytes": 192656,
+      "mtime_ns": 1793728038433984720,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58562-20260415.asset",
+      "sha256": "53a0ead81a286e661d50aca19e5d6f134f2ee3013a06e86f256493353ae7cadc"
+    },
+    {
+      "bytes": 167684,
+      "mtime_ns": 1793728043894169451,
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57875-20253455.asset",
+      "sha256": "bb50af90b61a2a5b7ebdd73de262ae20b819195ef3f97b838cfef324bbeea418"
+    },
+    {
+      "bytes": 11130241,
+      "mtime_ns": 1793728283535439698,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/pages.jsonl",
+      "sha256": "be2c9f23f88f94e44bff443250c90f15e9fb66212fafcacf950a3e213ccef463"
+    },
+    {
+      "bytes": 1039164,
+      "mtime_ns": 1793728283535508532,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/field-cue-review.jsonl",
+      "sha256": "424c068e51775808076be67b0972709eae8db16d32735af7c3a14ca6c36aeae7"
+    },
+    {
+      "bytes": 119319,
+      "mtime_ns": 1793728283548437745,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/documents.jsonl",
+      "sha256": "6c981e8e7e78d1150805af83eab18d0193fb38a525554590299b1fe1b0e8bea0"
+    },
+    {
+      "bytes": 0,
+      "mtime_ns": 1793728283548501287,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/quarantined.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1029,
+      "mtime_ns": 1793728283548593495,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/report.json",
+      "sha256": "755cfd585babdf2a64512836c97560d5bfd615ae0963f87e685738a26a7bb7c5"
+    },
+    {
+      "bytes": 115924,
+      "mtime_ns": 1793728270847844864,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-3d0da490f3d64645/_25800-20142948.pdf",
+      "sha256": "98a63e5c3ca8fb6b77f81f064de398f410044ba6ed1ccbc51fbe9981282c2b03"
+    },
+    {
+      "bytes": 153365,
+      "mtime_ns": 1793728272025341294,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-abe8328f91b31ae0/_43824-20201196.pdf",
+      "sha256": "d62d92b50372cca797d22420a4db14a01afbe2ffbee7d9bd799cecb794f9edbd"
+    },
+    {
+      "bytes": 112953,
+      "mtime_ns": 1793728272971663299,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-f1d6d124ce7c53cd/_39129-20190618.pdf",
+      "sha256": "57e0c47e027e962e4ec723022fec1cac3366eaa76d79b6d6db01a00214f3e31f"
+    },
+    {
+      "bytes": 135848,
+      "mtime_ns": 1793728273826418224,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-7e7385159472cb93/_41932-20194016.pdf",
+      "sha256": "562f9e110ed9dfeb7cf48d835ecb66cd3e8d4b046703597a21e10b9df57a0b0d"
+    },
+    {
+      "bytes": 135012,
+      "mtime_ns": 1793728274564320353,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-147b4b736d951563/_40721-20192708.pdf",
+      "sha256": "cdb56aba20a4893277bf0dba73a1df914c4ac8262a6151acfcc0e1945a209943"
+    },
+    {
+      "bytes": 161598,
+      "mtime_ns": 1793728277720590868,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-e66fb8e32c906efa/_42099-20194157.pdf",
+      "sha256": "948fc6d9e9f80bbe5558a43fe7bab60441ce226a74ebe8cdddbcbe61ab891c3e"
+    },
+    {
+      "bytes": 132315,
+      "mtime_ns": 1793728279338241141,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-f99348147f513b8e/_28867-20152886.pdf",
+      "sha256": "9017dd4ac9761d3d3502e65bd9a69683ff7ca8fdb019b35c326b9e045154ecf4"
+    },
+    {
+      "bytes": 117748,
+      "mtime_ns": 1793728280213560950,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-b21e811c29f50247/_16302-20111193.pdf",
+      "sha256": "7eef42b980b3feaa9f1f48662d4fa360c23523956f3e44b5320ea009f2389d9d"
+    },
+    {
+      "bytes": 126188,
+      "mtime_ns": 1793728280922087818,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-c73b337f6c0fa6b0/_40291-20192253.pdf",
+      "sha256": "29e081f6de1c1d038e6f948e8da73a292366bb3b79d1e6ab3fbdf257222804b1"
+    },
+    {
+      "bytes": 132651,
+      "mtime_ns": 1793728281641801981,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/derived-5734c1631979f2dc/_31968-20163000.pdf",
+      "sha256": "3fc3f1f6c13c43906a4a54995a1c70259d2bb3758a103888d4d302fa3f312a90"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 9347304,
+      "mtime_ns": 1793728486771273065,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/pages.jsonl",
+      "sha256": "da29ebc1272a17567e7f48fb3310dc448b4078caca01c2aab1cc35f747c83924"
+    },
+    {
+      "bytes": 381562,
+      "mtime_ns": 1793728486774253608,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/notice-page-relations.jsonl",
+      "sha256": "ff7762b3c9827e33e36e9bda515eadcc792c7e3bbbc59fe341b566901808d0fa"
+    },
+    {
+      "bytes": 581031,
+      "mtime_ns": 1793728486777378567,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/field-cue-review.jsonl",
+      "sha256": "114f1c4777b35a813b30c75537bfd521770d2089882fd6f0ff72551bfb598601"
+    },
+    {
+      "bytes": 546,
+      "mtime_ns": 1793728486777745026,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/report.json",
+      "sha256": "f80de3c0b12b74fbb4e58f0ef9172b5204141f4e3f0615d07a68970d57bb5a3e"
+    }
+  ],
+  "schema_version": "hse-byte-identical-page-canonical-v1"
+}

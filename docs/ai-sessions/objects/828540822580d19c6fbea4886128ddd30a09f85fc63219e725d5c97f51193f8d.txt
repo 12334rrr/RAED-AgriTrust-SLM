@@ -1,0 +1,48 @@
+{
+  "formal_R4_eligible": false,
+  "inputs": [
+    {
+      "bytes": 33173,
+      "mtime_ns": 1793727422290395542,
+      "path": "data/processed/hse-register/hse-register-20261104-02/manifest.json",
+      "sha256": "0467c03169fda84ccb423bd9b6104f65a176e49772f14c37c40144d5c6f35493"
+    },
+    {
+      "bytes": 31275,
+      "mtime_ns": 1793728486781571236,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/manifest.json",
+      "sha256": "72843e9622444577b5de3e8b239fc7cb2d904381c6062afc936a908b253acc4e"
+    },
+    {
+      "bytes": 3633,
+      "mtime_ns": 1793728607596674112,
+      "path": "scripts/build_pesticide_source_review.py",
+      "sha256": "3fe40bc0aaaf77746d47c3b1658490c326250bb6ecf6e42fad648739507816f0"
+    },
+    {
+      "bytes": 1291808,
+      "mtime_ns": 1793727422288149416,
+      "path": "data/processed/hse-register/hse-register-20261104-02/field-review.jsonl",
+      "sha256": "1c2bb0a1714a50be759ec1fed74bf7b619415d3cf6cf12269fa15cd5f492737a"
+    },
+    {
+      "bytes": 581031,
+      "mtime_ns": 1793728486777378567,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/field-cue-review.jsonl",
+      "sha256": "114f1c4777b35a813b30c75537bfd521770d2089882fd6f0ff72551bfb598601"
+    }
+  ],
+  "report": {
+    "bytes": 524,
+    "mtime_ns": 1793728607723776538,
+    "path": "data/processed/pesticide-source-review/pesticide-source-review-20261104-01/report.json",
+    "sha256": "4cd4e79569a002b0934a33da63a7cdcfc8f3ed097cf1621017ab4abdb5012221"
+  },
+  "review_packet": {
+    "bytes": 2959879,
+    "mtime_ns": 1793728607722672579,
+    "path": "data/processed/pesticide-source-review/pesticide-source-review-20261104-01/review-packet.jsonl",
+    "sha256": "fe45ea421175ff3dfa95fcd8129965e8ea5ef4e95aa673f584420356fc521fe2"
+  },
+  "schema_version": "pesticide-source-double-review-v1"
+}

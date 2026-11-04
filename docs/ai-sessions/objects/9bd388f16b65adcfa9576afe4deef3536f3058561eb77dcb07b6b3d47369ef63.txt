@@ -1,0 +1,31 @@
+{
+  "inputs": [
+    {
+      "bytes": 2959879,
+      "mtime_ns": 1793728607722672579,
+      "path": "data/processed/pesticide-source-review/pesticide-source-review-20261104-01/review-packet.jsonl",
+      "sha256": "fe45ea421175ff3dfa95fcd8129965e8ea5ef4e95aa673f584420356fc521fe2"
+    },
+    {
+      "bytes": 0,
+      "mtime_ns": 1793728607732851917,
+      "path": "data/interim/pesticide-evidence-20261104-01/_empty-expert-reviews.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3,
+      "mtime_ns": 1793728607732818750,
+      "path": "data/interim/pesticide-evidence-20261104-01/_empty-expert-roster.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "limitation": "Review import does not establish rights, safety coverage or full R4 acceptance. Controlled roster provenance must be independently checked.",
+  "results": {
+    "bytes": 409603,
+    "mtime_ns": 1793728607811970782,
+    "path": "data/processed/pesticide-source-reviewed/pesticide-source-reviewed-20261104-01/results.json",
+    "sha256": "049545a8d4bfa65a9714c70c93e94f54c40f2349dd359f13a5ab97658a360f8f"
+  },
+  "reviewed": 0,
+  "schema_version": "controlled-expert-import-v1"
+}

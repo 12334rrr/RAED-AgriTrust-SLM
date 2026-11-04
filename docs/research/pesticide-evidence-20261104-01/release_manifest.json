@@ -1,0 +1,228 @@
+{
+  "baseline_commit": "38dd605",
+  "formal_R1": 0,
+  "formal_R4": 0,
+  "local_artifacts": [
+    {
+      "bytes": 61861,
+      "mtime_ns": 1793728814741008253,
+      "path": "data/processed/hse-notice-audit/hse-notice-audit-20261104-01/manifest.json",
+      "sha256": "313ff194a573793750117bab2ed2e94c906828a713e4100494f298f7d0adc8ac"
+    },
+    {
+      "bytes": 31275,
+      "mtime_ns": 1793728486781571236,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/manifest.json",
+      "sha256": "72843e9622444577b5de3e8b239fc7cb2d904381c6062afc936a908b253acc4e"
+    },
+    {
+      "bytes": 30800,
+      "mtime_ns": 1793728283553436956,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/manifest.json",
+      "sha256": "8965b19c4f250039070469a247aabd8b8b70104e891002d5d8041ca6ded18098"
+    },
+    {
+      "bytes": 30437,
+      "mtime_ns": 1793727907937932339,
+      "path": "data/processed/hse-register-audit/hse-register-audit-20261104-01/manifest.json",
+      "sha256": "22c49b961ef6250bdf0aaca3db22ffd98e7ae7ebcde9b494e224781c7f1a252e"
+    },
+    {
+      "bytes": 33173,
+      "mtime_ns": 1793727422290395542,
+      "path": "data/processed/hse-register/hse-register-20261104-02/manifest.json",
+      "sha256": "0467c03169fda84ccb423bd9b6104f65a176e49772f14c37c40144d5c6f35493"
+    },
+    {
+      "bytes": 1869,
+      "mtime_ns": 1793728607725006830,
+      "path": "data/processed/pesticide-source-review/pesticide-source-review-20261104-01/manifest.json",
+      "sha256": "828540822580d19c6fbea4886128ddd30a09f85fc63219e725d5c97f51193f8d"
+    },
+    {
+      "bytes": 1267,
+      "mtime_ns": 1793728607812541824,
+      "path": "data/processed/pesticide-source-reviewed/pesticide-source-reviewed-20261104-01/manifest.json",
+      "sha256": "9bd388f16b65adcfa9576afe4deef3536f3058561eb77dcb07b6b3d47369ef63"
+    },
+    {
+      "bytes": 1970,
+      "mtime_ns": 1793728935566303925,
+      "path": "data/manifests/active-pesticide-evidence.json",
+      "sha256": "b8f464230526dfe8db0ca64deedbb4403fe7f47e041da3b50b509d06c15ff4f6"
+    },
+    {
+      "bytes": 47548,
+      "mtime_ns": 1793726668269875900,
+      "path": "configs/acquisition/hse-authorisation-products-20261104-01.json",
+      "sha256": "b5cbca9cbb1114c3b64bd32d7dea5192fb3fb5d42c126b92a9981e8957f4ca93"
+    },
+    {
+      "bytes": 65498,
+      "mtime_ns": 1793727184825333167,
+      "path": "configs/acquisition/hse-authorisation-products-20261104-02.json",
+      "sha256": "4a36ea943679345b0f26f1939b6732d6da035bc0c85f4ca65bdd7a33129b5c6c"
+    },
+    {
+      "bytes": 78463,
+      "mtime_ns": 1793727615312420565,
+      "path": "configs/acquisition/hse-authorisation-notices-20261104-01.json",
+      "sha256": "de0edd848d4e8daaf2c53598148a2d47cd07dd17a96ea69895ff7bb18d68eab4"
+    },
+    {
+      "bytes": 4085,
+      "mtime_ns": 1793726294271296348,
+      "path": "data/interim/hse-authorisation-pilot-20261104-01/_status.json",
+      "sha256": "7b041178c6900e9369c3947be2c754d0dea982543cc2d2c0354f48ba5859d73e"
+    },
+    {
+      "bytes": 63005,
+      "mtime_ns": 1793726924307905594,
+      "path": "data/interim/hse-authorisation-products-20261104-01/_status.json",
+      "sha256": "cddf5ce21f21230d28ed4b240fd4704aa0612a00cd57251462a6136b39359875"
+    },
+    {
+      "bytes": 68766,
+      "mtime_ns": 1793727294678098734,
+      "path": "data/interim/hse-authorisation-products-20261104-02/_status.json",
+      "sha256": "3b8702472615af424ab9f4137d3ce14726fdf7df770075216507103ddcb566b1"
+    },
+    {
+      "bytes": 105888,
+      "mtime_ns": 1793728046520778711,
+      "path": "data/interim/hse-authorisation-notices-20261104-01/_status.json",
+      "sha256": "79e81902b0b3415a8d9cc7d21ba958a0df247bf1e25dec817f5780625d15d20c"
+    },
+    {
+      "bytes": 2000,
+      "mtime_ns": 1793727306793539756,
+      "path": "data/interim/pesticide-evidence-20261104-01/_local-pesticide-inventory.json",
+      "sha256": "987e9078b5ca5d1099dc86533b2f357781800b7e2bdfa1b6433ef169726594f2"
+    },
+    {
+      "bytes": 2988,
+      "mtime_ns": 1793729427332838007,
+      "path": "scripts/verify_pesticide_source_release.py",
+      "sha256": "add8c9a780dec8a73737c26167cc91ad6005173e22828c673d78841b14eb358b"
+    },
+    {
+      "path": "docs/research/pesticide-evidence-20261104-01/raw-registry-delta.json",
+      "bytes": 80204,
+      "mtime_ns": 1793754386784718810,
+      "sha256": "6928f16c45258993ea3071d6787f979208a8450f866601a2f95808a7851ba859"
+    },
+    {
+      "path": "docs/research/pesticide-evidence-20261104-01/progress.md",
+      "bytes": 8803,
+      "mtime_ns": 1793754357216890210,
+      "sha256": "7e7d64835dadfd20604f8b86eb3b65934f10d4dc5bc44f45a41ccb24793be3fb"
+    },
+    {
+      "path": "docs/research/pesticide-evidence-20261104-01/report.json",
+      "bytes": 4740,
+      "mtime_ns": 1793754386785842144,
+      "sha256": "6168c6e750ff14bdd9d612f9205e4a460d701c3cd2a1e4a5a0e1d9cf74191d44"
+    },
+    {
+      "path": "docs/adr/0023-pesticide-source-evidence-and-qualification-status.md",
+      "bytes": 2433,
+      "mtime_ns": 1793754270087791501,
+      "sha256": "7c863797c2707dad02315d5c05c4045da8b8dcb0f7a8f82ce39102a062b502f9"
+    },
+    {
+      "path": "src/raed_agritrust/dashboard/static/app.js",
+      "bytes": 111592,
+      "mtime_ns": 1793754270086495792,
+      "sha256": "9d44c1b291cd55c14a077f3522913df45eef9f1b0eae06e17ec75cbcc96bf5d7"
+    },
+    {
+      "path": "src/raed_agritrust/dashboard/server.py",
+      "bytes": 13493,
+      "mtime_ns": 1793729008912534862,
+      "sha256": "62b5d1a683ebd969aaeb508a3dc30761c7f025006aa94a4bc8b146b512ba01d9"
+    },
+    {
+      "path": "src/raed_agritrust/pesticide_sources.py",
+      "bytes": 4738,
+      "mtime_ns": 1793729087065945183,
+      "sha256": "fba8259ad74604aadfe6b747bae3328911e7e7e77c875e8fb1eff9d1ae35d9a6"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_http-proof.json",
+      "bytes": 8189,
+      "mtime_ns": 1793729261846038062,
+      "sha256": "ba73c1f71d65cbf7d62c6a21075f1b0dd3862cfff751dabe97deb81e59374aab"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_source-verification-checks.json",
+      "bytes": 345,
+      "mtime_ns": 1793729551167848594,
+      "sha256": "f564b6aa06d07f455596e68c52302c708862ef00164742935cab8ed49c6aef37"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_full-tests.log",
+      "bytes": 154862,
+      "mtime_ns": 1793729094331501719,
+      "sha256": "57c851b840ab9176540c42c5c366dc899f1be0b2f43e4140977e7ee5c5facce4"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_prior-annotation-readiness.json",
+      "bytes": 1651,
+      "mtime_ns": 1793729552042119445,
+      "sha256": "aac34b42c89068b27a2cf7cf51c399d8a2d9e7bd7e2d227f918964f938d4e458"
+    }
+  ],
+  "raw_registry_delta": {
+    "path": "docs/research/pesticide-evidence-20261104-01/raw-registry-delta.json",
+    "bytes": 80204,
+    "mtime_ns": 1793754386784718810,
+    "sha256": "6928f16c45258993ea3071d6787f979208a8450f866601a2f95808a7851ba859"
+  },
+  "schema_version": "pesticide-source-remediation-release-v1",
+  "scope": "Source materials and controlled review preparation only; does not modify the current R1 corpus/R2 qrels/R3 samples/R4 candidate release. No qualified data grant.",
+  "verification_manifests": [
+    {
+      "bytes": 61861,
+      "mtime_ns": 1793728814741008253,
+      "path": "data/processed/hse-notice-audit/hse-notice-audit-20261104-01/manifest.json",
+      "sha256": "313ff194a573793750117bab2ed2e94c906828a713e4100494f298f7d0adc8ac"
+    },
+    {
+      "bytes": 31275,
+      "mtime_ns": 1793728486781571236,
+      "path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/manifest.json",
+      "sha256": "72843e9622444577b5de3e8b239fc7cb2d904381c6062afc936a908b253acc4e"
+    },
+    {
+      "bytes": 30800,
+      "mtime_ns": 1793728283553436956,
+      "path": "data/processed/hse-notices/hse-notices-20261104-01/manifest.json",
+      "sha256": "8965b19c4f250039070469a247aabd8b8b70104e891002d5d8041ca6ded18098"
+    },
+    {
+      "bytes": 30437,
+      "mtime_ns": 1793727907937932339,
+      "path": "data/processed/hse-register-audit/hse-register-audit-20261104-01/manifest.json",
+      "sha256": "22c49b961ef6250bdf0aaca3db22ffd98e7ae7ebcde9b494e224781c7f1a252e"
+    },
+    {
+      "bytes": 33173,
+      "mtime_ns": 1793727422290395542,
+      "path": "data/processed/hse-register/hse-register-20261104-02/manifest.json",
+      "sha256": "0467c03169fda84ccb423bd9b6104f65a176e49772f14c37c40144d5c6f35493"
+    },
+    {
+      "bytes": 1869,
+      "mtime_ns": 1793728607725006830,
+      "path": "data/processed/pesticide-source-review/pesticide-source-review-20261104-01/manifest.json",
+      "sha256": "828540822580d19c6fbea4886128ddd30a09f85fc63219e725d5c97f51193f8d"
+    },
+    {
+      "bytes": 1267,
+      "mtime_ns": 1793728607812541824,
+      "path": "data/processed/pesticide-source-reviewed/pesticide-source-reviewed-20261104-01/manifest.json",
+      "sha256": "9bd388f16b65adcfa9576afe4deef3536f3058561eb77dcb07b6b3d47369ef63"
+    }
+  ],
+  "qualification_status_explanation": "0 confirmed released records; the unassessed candidate population is not a rejected population. R1 qualification and full formal verifier remain engineering work."
+}

@@ -1,0 +1,1961 @@
+{
+  "allowed_hosts": [
+    "secure.pesticides.gov.uk"
+  ],
+  "expanded_max_bytes": 16000000,
+  "max_attempts": 2,
+  "max_requests": 168,
+  "max_transfer_bytes": 1344000000,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 83456,
+      "expected_sha256": "3d0da490f3d64645227a12188f1861f3747b683d945617ee961cb1b421001357",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-25800-20142948",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-25800.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=25800&approvalno=20142948"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 182495,
+      "expected_sha256": "a6a108d5fdfdb247e79a0d48ea16fc9f7e27432d168989841d644b18cb5d8280",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-52861-20232689",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-52861.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=52861&approvalno=20232689"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 293634,
+      "expected_sha256": "8734fc9b2002d560faec5dbec0c3059364ca29d304725252e9dc493d4efd1107",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-60274-20261384",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-60274.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=60274&approvalno=20261384"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59311-20261383",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59311-20261383.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59311&approvalno=20261383"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 95744,
+      "expected_sha256": "abe8328f91b31ae0313e8fa7fe002dc8cb3bd25f8e8e77216eeb30586f87b8d2",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-43824-20201196",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-43824.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=43824&approvalno=20201196"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 188477,
+      "expected_sha256": "282d54bed2656504b387b542fa39d19736942ef1d4d5ffa414d3aab55e0d1818",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56581-20250853",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-56581.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56581&approvalno=20250853"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 172920,
+      "expected_sha256": "dc711c73bd3edfa5c5c66795b99f39ce845acea4db192a1b232fb0365a85cf8d",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57161-20252801",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57161.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57161&approvalno=20252801"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 152925,
+      "expected_sha256": "cf6637970da0fc87bfbe920388f671ef450876f7a29969a42a3c4f3992c122fb",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57270-20252802",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57270.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57270&approvalno=20252802"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "expected_bytes": 84992,
+      "expected_sha256": "f1d6d124ce7c53cd3913951931c5323a85057c3d999f5ef10491c899b42e6847",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-39129-20190618",
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-39129.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=39129&approvalno=20190618"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-48803-20221116",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-48803-20221116.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=48803&approvalno=20221116"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58674-20260673",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58674-20260673.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58674&approvalno=20260673"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59374-20261339",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59374-20261339.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59374&approvalno=20261339"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57980-20253569",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57980-20253569.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57980&approvalno=20253569"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-41932-20194016",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-41932-20194016.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=41932&approvalno=20194016"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-53095-20240045",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53095-20240045.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=53095&approvalno=20240045"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59153-20261136",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59153-20261136.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59153&approvalno=20261136"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-40721-20192708",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-40721-20192708.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=40721&approvalno=20192708"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-52925-20232769",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52925-20232769.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=52925&approvalno=20232769"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57040-20252297",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57040-20252297.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57040&approvalno=20252297"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58543-20253344",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58543-20253344.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58543&approvalno=20253344"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58350-20260236",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58350-20260236.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58350&approvalno=20260236"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56249-20250661",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56249-20250661.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56249&approvalno=20250661"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57686-20253081",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57686-20253081.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57686&approvalno=20253081"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57274-20253080",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57274-20253080.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57274&approvalno=20253080"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-60276-20261386",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60276-20261386.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=60276&approvalno=20261386"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59314-20261385",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59314-20261385.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59314&approvalno=20261385"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-53716-20240756",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53716-20240756.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=53716&approvalno=20240756"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-55442-20242140",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55442-20242140.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=55442&approvalno=20242140"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-47408-20213340",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-47408-20213340.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=47408&approvalno=20213340"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-55579-20250015",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55579-20250015.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=55579&approvalno=20250015"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59099-20261048",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59099-20261048.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59099&approvalno=20261048"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56786-20251198",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56786-20251198.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56786&approvalno=20251198"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56785-20251186",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56785-20251186.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56785&approvalno=20251186"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59320-20261388",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59320-20261388.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59320&approvalno=20261388"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-54006-20241127",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-54006-20241127.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=54006&approvalno=20241127"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59223-20261277",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59223-20261277.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59223&approvalno=20261277"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-60274-20261389",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60274-20261389.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=60274&approvalno=20261389"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-48598-20220925",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-48598-20220925.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=48598&approvalno=20220925"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-49912-20223126",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-49912-20223126.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=49912&approvalno=20223126"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-52861-20232690",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52861-20232690.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=52861&approvalno=20232690"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56567-20250979",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56567-20250979.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56567&approvalno=20250979"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57173-20252900",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57173-20252900.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57173&approvalno=20252900"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-60339-20262238",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60339-20262238.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=60339&approvalno=20262238"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58562-20260414",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58562-20260414.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58562&approvalno=20260414"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58563-20260428",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58563-20260428.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58563&approvalno=20260428"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-42099-20194157",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-42099-20194157.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=42099&approvalno=20194157"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56581-20250854",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56581-20250854.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56581&approvalno=20250854"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59959-20261865",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59959-20261865.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59959&approvalno=20261865"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-55071-20242022",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55071-20242022.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=55071&approvalno=20242022"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58220-20253454",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58220-20253454.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58220&approvalno=20253454"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57766-20253453",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57766-20253453.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57766&approvalno=20253453"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-55895-20250240",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-55895-20250240.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=55895&approvalno=20250240"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-60276-20261375",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60276-20261375.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=60276&approvalno=20261375"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59587-20261374",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59587-20261374.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59587&approvalno=20261374"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-47635-20220314",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-47635-20220314.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=47635&approvalno=20220314"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-28867-20152886",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-28867-20152886.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=28867&approvalno=20152886"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-53158-20232852",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53158-20232852.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=53158&approvalno=20232852"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56169-20250645",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56169-20250645.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56169&approvalno=20250645"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-16302-20111193",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-16302-20111193.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=16302&approvalno=20111193"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-53158-20232854",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53158-20232854.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=53158&approvalno=20232854"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-40291-20192253",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-40291-20192253.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=40291&approvalno=20192253"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-52861-20232691",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52861-20232691.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=52861&approvalno=20232691"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-31968-20163000",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-31968-20163000.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=31968&approvalno=20163000"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57378-20253185",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57378-20253185.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57378&approvalno=20253185"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57623-20253306",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57623-20253306.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57623&approvalno=20253306"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58545-20253307",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58545-20253307.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58545&approvalno=20253307"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57879-20253546",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57879-20253546.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57879&approvalno=20253546"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58219-20253547",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58219-20253547.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58219&approvalno=20253547"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-51722-20231288",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-51722-20231288.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=51722&approvalno=20231288"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59068-20260968",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59068-20260968.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59068&approvalno=20260968"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56764-20251885",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56764-20251885.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56764&approvalno=20251885"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-50593-20223588",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-50593-20223588.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=50593&approvalno=20223588"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-53716-20240757",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53716-20240757.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=53716&approvalno=20240757"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-59210-20261234",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-59210-20261234.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=59210&approvalno=20261234"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-53716-20240758",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-53716-20240758.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=53716&approvalno=20240758"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-56477-20251027",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-56477-20251027.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=56477&approvalno=20251027"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57509-20253243",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57509-20253243.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57509&approvalno=20253243"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58549-20253244",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58549-20253244.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58549&approvalno=20253244"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-49239-20221956",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-49239-20221956.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=49239&approvalno=20221956"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-52540-20232344",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-52540-20232344.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=52540&approvalno=20232344"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-60104-20251513",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-60104-20251513.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=60104&approvalno=20251513"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58563-20260429",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58563-20260429.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58563&approvalno=20260429"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-58562-20260415",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-58562-20260415.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=58562&approvalno=20260415"
+    },
+    {
+      "dashboard_adapter": "file_asset",
+      "dataset": "[评测侧-非知识库] HSE公开授权公告原件 [格式/版次/安全待审]",
+      "format": "binary",
+      "max_bytes": 8000000,
+      "object_id": "notice-57875-20253455",
+      "path": "data/raw/external/hse/hse-authorisation-notices-20261104-01/notice-57875-20253455.asset",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/approvaldocs/",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfile.asp?documentid=57875&approvalno=20253455"
+    }
+  ],
+  "reserve_bytes": 50000000000,
+  "run_id": "hse-authorisation-notices-20261104-01",
+  "schema_version": "public-acquisition-queue-v1",
+  "scope": "Only public notice links observed in this source bundle. Compound document_id + notice_number identity retained, including shared document IDs. Raw binary acquisition alone does not validate document signature, content, rights, latest use permission or expert gold.",
+  "source_bindings": [
+    {
+      "bytes": 33173,
+      "mtime_ns": 1793727422290395542,
+      "path": "data/processed/hse-register/hse-register-20261104-02/manifest.json",
+      "sha256": "0467c03169fda84ccb423bd9b6104f65a176e49772f14c37c40144d5c6f35493"
+    },
+    {
+      "bytes": 7297,
+      "mtime_ns": 1793726682707326603,
+      "path": "data/interim/pesticide-evidence-20261104-01/_hse-notice-pilot-plan.json",
+      "sha256": "21d33c3ba4495214ddb785c15dc8c7e73a22d7668a12ec50285ceb18d5c9d371"
+    },
+    {
+      "bytes": 3928,
+      "mtime_ns": 1793727614057157230,
+      "path": "scripts/build_hse_notice_plan.py",
+      "sha256": "cbb85bceb3e22973a6f3069c2ae6b7876a72d3fde1da87390989361d826cdcdc"
+    },
+    {
+      "bytes": 71292,
+      "mtime_ns": 1793727422288682625,
+      "path": "data/processed/hse-register/hse-register-20261104-02/notice-discovery.jsonl",
+      "sha256": "978fb943885ab39f44a6fff85dea9e32f4dded09a9ce1e1dd9d16e872d587ab1"
+    },
+    {
+      "bytes": 83456,
+      "mtime_ns": 1793727362247397437,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-25800.asset",
+      "sha256": "3d0da490f3d64645227a12188f1861f3747b683d945617ee961cb1b421001357"
+    },
+    {
+      "bytes": 182495,
+      "mtime_ns": 1793727367768083401,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-52861.asset",
+      "sha256": "a6a108d5fdfdb247e79a0d48ea16fc9f7e27432d168989841d644b18cb5d8280"
+    },
+    {
+      "bytes": 293634,
+      "mtime_ns": 1793727373047990558,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-60274.asset",
+      "sha256": "8734fc9b2002d560faec5dbec0c3059364ca29d304725252e9dc493d4efd1107"
+    },
+    {
+      "bytes": 95744,
+      "mtime_ns": 1793727378266965858,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-43824.asset",
+      "sha256": "abe8328f91b31ae0313e8fa7fe002dc8cb3bd25f8e8e77216eeb30586f87b8d2"
+    },
+    {
+      "bytes": 188477,
+      "mtime_ns": 1793727383577287611,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-56581.asset",
+      "sha256": "282d54bed2656504b387b542fa39d19736942ef1d4d5ffa414d3aab55e0d1818"
+    },
+    {
+      "bytes": 172920,
+      "mtime_ns": 1793727389657747215,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57161.asset",
+      "sha256": "dc711c73bd3edfa5c5c66795b99f39ce845acea4db192a1b232fb0365a85cf8d"
+    },
+    {
+      "bytes": 152925,
+      "mtime_ns": 1793727394962870008,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-57270.asset",
+      "sha256": "cf6637970da0fc87bfbe920388f671ef450876f7a29969a42a3c4f3992c122fb"
+    },
+    {
+      "bytes": 84992,
+      "mtime_ns": 1793727400367867757,
+      "path": "data/raw/external/hse/hse-notice-pilot-20261104-01/notice-39129.asset",
+      "sha256": "f1d6d124ce7c53cd3913951931c5323a85057c3d999f5ef10491c899b42e6847"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "hse-public-pesticide-evidence"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 25
+}

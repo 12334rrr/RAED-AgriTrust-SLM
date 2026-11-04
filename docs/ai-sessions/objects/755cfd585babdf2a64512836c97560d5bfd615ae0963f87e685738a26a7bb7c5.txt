@@ -1,0 +1,27 @@
+{
+  "complete_registered_labels": 0,
+  "cost": 0,
+  "counts": {
+    "characters": 916124,
+    "cue_review_targets": 708,
+    "legacy_word_compound": 10,
+    "pages": 475,
+    "pdf": 74
+  },
+  "expert_reviewed": 0,
+  "formal_R1": 0,
+  "formal_R4": 0,
+  "limitations": [
+    "Exact source/PDF hashes and page extraction are not dose/crop/target/PHI alignment or current-use approval.",
+    "Word PDF coordinates/pagination are derived with this renderer; no claim of original Word page identity or validated digital signature.",
+    "Cues are unjudged text windows, not application doses, PHI, safety gold, independent QA or qualified knowledge. All named-person/contact data remains controlled local and excluded from any approved export."
+  ],
+  "quarantined_notice_links": 0,
+  "schema_version": "public-pesticide-notice-transcription-v1",
+  "signature_validated": 0,
+  "source_objects": 84,
+  "status": "transcription_candidates_frozen",
+  "teacher_calls": 0,
+  "transcribed_notice_links": 84,
+  "unique_original_sha256": 74
+}

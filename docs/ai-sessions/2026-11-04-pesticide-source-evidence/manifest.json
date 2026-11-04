@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-04-pesticide-source-evidence",
+  "created_at_utc": "2026-11-04T01:09:24.845808+00:00",
+  "git_head_before_archive": "38dd6057e72b356b2b7ed914c53fc5f28320d39f",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "README.md",
+      "archive_path": "docs/ai-sessions/objects/870842cd329f5894b62504df69b0874931e157dd786efa500d284e2fb4568490.txt",
+      "sha256": "870842cd329f5894b62504df69b0874931e157dd786efa500d284e2fb4568490",
+      "bytes": 21566
+    },
+    {
+      "original_path": "configs/acquisition/hse-authorisation-notices-20261104-01.json",
+      "archive_path": "docs/ai-sessions/objects/de0edd848d4e8daaf2c53598148a2d47cd07dd17a96ea69895ff7bb18d68eab4.txt",
+      "sha256": "de0edd848d4e8daaf2c53598148a2d47cd07dd17a96ea69895ff7bb18d68eab4",
+      "bytes": 78463
+    },
+    {
+      "original_path": "configs/acquisition/hse-authorisation-products-20261104-01.json",
+      "archive_path": "docs/ai-sessions/objects/b5cbca9cbb1114c3b64bd32d7dea5192fb3fb5d42c126b92a9981e8957f4ca93.txt",
+      "sha256": "b5cbca9cbb1114c3b64bd32d7dea5192fb3fb5d42c126b92a9981e8957f4ca93",
+      "bytes": 47548
+    },
+    {
+      "original_path": "configs/acquisition/hse-authorisation-products-20261104-02.json",
+      "archive_path": "docs/ai-sessions/objects/4a36ea943679345b0f26f1939b6732d6da035bc0c85f4ca65bdd7a33129b5c6c.txt",
+      "sha256": "4a36ea943679345b0f26f1939b6732d6da035bc0c85f4ca65bdd7a33129b5c6c",
+      "bytes": 65498
+    },
+    {
+      "original_path": "data/interim/pesticide-evidence-20261104-01/_final-source-checks.json",
+      "archive_path": "docs/ai-sessions/objects/0d8ebed2cfa5a366f6874775b441d648bd43b9b4a40a6c28b6fe6b77deb56aeb.txt",
+      "sha256": "0d8ebed2cfa5a366f6874775b441d648bd43b9b4a40a6c28b6fe6b77deb56aeb",
+      "bytes": 285
+    },
+    {
+      "original_path": "data/interim/pesticide-evidence-20261104-01/_precommit-checks.json",
+      "archive_path": "docs/ai-sessions/objects/9cfd093a5a99fcc8c67ce3c0434158ff052f1a5d5dc5a81190d13be8662650d3.txt",
+      "sha256": "9cfd093a5a99fcc8c67ce3c0434158ff052f1a5d5dc5a81190d13be8662650d3",
+      "bytes": 311
+    },
+    {
+      "original_path": "data/interim/pesticide-evidence-20261104-01/_status-wording-http.json",
+      "archive_path": "docs/ai-sessions/objects/f912a20e5ccba7b51fdbc465972d60e90750ee10f84b6ee2049cccc0a5c0a357.txt",
+      "sha256": "f912a20e5ccba7b51fdbc465972d60e90750ee10f84b6ee2049cccc0a5c0a357",
+      "bytes": 168
+    },
+    {
+      "original_path": "data/manifests/active-pesticide-evidence.json",
+      "archive_path": "docs/ai-sessions/objects/b8f464230526dfe8db0ca64deedbb4403fe7f47e041da3b50b509d06c15ff4f6.txt",
+      "sha256": "b8f464230526dfe8db0ca64deedbb4403fe7f47e041da3b50b509d06c15ff4f6",
+      "bytes": 1970
+    },
+    {
+      "original_path": "data/processed/hse-notice-audit/hse-notice-audit-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/313ff194a573793750117bab2ed2e94c906828a713e4100494f298f7d0adc8ac.txt",
+      "sha256": "313ff194a573793750117bab2ed2e94c906828a713e4100494f298f7d0adc8ac",
+      "bytes": 61861
+    },
+    {
+      "original_path": "data/processed/hse-notice-audit/hse-notice-audit-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/0e62281430dcb90433436f5019696858e0e320d10b96267d6f18a9d41fd16d52.txt",
+      "sha256": "0e62281430dcb90433436f5019696858e0e320d10b96267d6f18a9d41fd16d52",
+      "bytes": 677
+    },
+    {
+      "original_path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/72843e9622444577b5de3e8b239fc7cb2d904381c6062afc936a908b253acc4e.txt",
+      "sha256": "72843e9622444577b5de3e8b239fc7cb2d904381c6062afc936a908b253acc4e",
+      "bytes": 31275
+    },
+    {
+      "original_path": "data/processed/hse-notice-canonical/hse-notice-canonical-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/f80de3c0b12b74fbb4e58f0ef9172b5204141f4e3f0615d07a68970d57bb5a3e.txt",
+      "sha256": "f80de3c0b12b74fbb4e58f0ef9172b5204141f4e3f0615d07a68970d57bb5a3e",
+      "bytes": 546
+    },
+    {
+      "original_path": "data/processed/hse-notices/hse-notices-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/8965b19c4f250039070469a247aabd8b8b70104e891002d5d8041ca6ded18098.txt",
+      "sha256": "8965b19c4f250039070469a247aabd8b8b70104e891002d5d8041ca6ded18098",
+      "bytes": 30800
+    },
+    {
+      "original_path": "data/processed/hse-notices/hse-notices-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/755cfd585babdf2a64512836c97560d5bfd615ae0963f87e685738a26a7bb7c5.txt",
+      "sha256": "755cfd585babdf2a64512836c97560d5bfd615ae0963f87e685738a26a7bb7c5",
+      "bytes": 1029
+    },
+    {
+      "original_path": "data/processed/hse-register-audit/hse-register-audit-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/22c49b961ef6250bdf0aaca3db22ffd98e7ae7ebcde9b494e224781c7f1a252e.txt",
+      "sha256": "22c49b961ef6250bdf0aaca3db22ffd98e7ae7ebcde9b494e224781c7f1a252e",
+      "bytes": 30437
+    },
+    {
+      "original_path": "data/processed/hse-register-audit/hse-register-audit-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/6a2fbdacbaf468283f4032fe35b59f144064d5ab68c9acdde51b4e002972d667.txt",
+      "sha256": "6a2fbdacbaf468283f4032fe35b59f144064d5ab68c9acdde51b4e002972d667",
+      "bytes": 517
+    },
+    {
+      "original_path": "data/processed/hse-register/hse-register-20261104-02/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/0467c03169fda84ccb423bd9b6104f65a176e49772f14c37c40144d5c6f35493.txt",
+      "sha256": "0467c03169fda84ccb423bd9b6104f65a176e49772f14c37c40144d5c6f35493",
+      "bytes": 33173
+    },
+    {
+      "original_path": "data/processed/hse-register/hse-register-20261104-02/report.json",
+      "archive_path": "docs/ai-sessions/objects/b174a930ac3d21bee771e43aeb362471f6b5bd44c0b2890f105839c6a746a90f.txt",
+      "sha256": "b174a930ac3d21bee771e43aeb362471f6b5bd44c0b2890f105839c6a746a90f",
+      "bytes": 1164
+    },
+    {
+      "original_path": "data/processed/pesticide-source-review/pesticide-source-review-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/828540822580d19c6fbea4886128ddd30a09f85fc63219e725d5c97f51193f8d.txt",
+      "sha256": "828540822580d19c6fbea4886128ddd30a09f85fc63219e725d5c97f51193f8d",
+      "bytes": 1869
+    },
+    {
+      "original_path": "data/processed/pesticide-source-review/pesticide-source-review-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/4cd4e79569a002b0934a33da63a7cdcfc8f3ed097cf1621017ab4abdb5012221.txt",
+      "sha256": "4cd4e79569a002b0934a33da63a7cdcfc8f3ed097cf1621017ab4abdb5012221",
+      "bytes": 524
+    },
+    {
+      "original_path": "data/processed/pesticide-source-reviewed/pesticide-source-reviewed-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/9bd388f16b65adcfa9576afe4deef3536f3058561eb77dcb07b6b3d47369ef63.txt",
+      "sha256": "9bd388f16b65adcfa9576afe4deef3536f3058561eb77dcb07b6b3d47369ef63",
+      "bytes": 1267
+    },
+    {
+      "original_path": "docs/adr/0023-pesticide-source-evidence-and-qualification-status.md",
+      "archive_path": "docs/ai-sessions/objects/7c863797c2707dad02315d5c05c4045da8b8dcb0f7a8f82ce39102a062b502f9.txt",
+      "sha256": "7c863797c2707dad02315d5c05c4045da8b8dcb0f7a8f82ce39102a062b502f9",
+      "bytes": 2433
+    },
+    {
+      "original_path": "docs/ai-sessions/2026-11-04-hse-registration-recovery.md",
+      "archive_path": "docs/ai-sessions/objects/31b168540dedb34c6709dae556c854e50e22ef6ebe432f38355cee56a7eb5a04.txt",
+      "sha256": "31b168540dedb34c6709dae556c854e50e22ef6ebe432f38355cee56a7eb5a04",
+      "bytes": 892
+    },
+    {
+      "original_path": "docs/ai-sessions/2026-11-04-pesticide-source-evidence.md",
+      "archive_path": "docs/ai-sessions/objects/905620aeab0f163948c287c6593e790c784beea63a22bd5d2a5c8fb5d689bb24.txt",
+      "sha256": "905620aeab0f163948c287c6593e790c784beea63a22bd5d2a5c8fb5d689bb24",
+      "bytes": 8865
+    },
+    {
+      "original_path": "docs/compliance/dependencies.csv",
+      "archive_path": "docs/ai-sessions/objects/008f238f6e895356c36725011995617f3e23887f664c1a5c5290087a3aba7f50.txt",
+      "sha256": "008f238f6e895356c36725011995617f3e23887f664c1a5c5290087a3aba7f50",
+      "bytes": 9071
+    },
+    {
+      "original_path": "docs/research/pesticide-evidence-20261104-01/progress.md",
+      "archive_path": "docs/ai-sessions/objects/7e7d64835dadfd20604f8b86eb3b65934f10d4dc5bc44f45a41ccb24793be3fb.txt",
+      "sha256": "7e7d64835dadfd20604f8b86eb3b65934f10d4dc5bc44f45a41ccb24793be3fb",
+      "bytes": 8803
+    },
+    {
+      "original_path": "docs/research/pesticide-evidence-20261104-01/raw-registry-delta.json",
+      "archive_path": "docs/ai-sessions/objects/6928f16c45258993ea3071d6787f979208a8450f866601a2f95808a7851ba859.txt",
+      "sha256": "6928f16c45258993ea3071d6787f979208a8450f866601a2f95808a7851ba859",
+      "bytes": 80204
+    },
+    {
+      "original_path": "docs/research/pesticide-evidence-20261104-01/release_manifest.json",
+      "archive_path": "docs/ai-sessions/objects/8b9b6b8b07092810444e0075f1c74e9950e408d8b592c516268f6f2bdc70f32a.txt",
+      "sha256": "8b9b6b8b07092810444e0075f1c74e9950e408d8b592c516268f6f2bdc70f32a",
+      "bytes": 9267
+    },
+    {
+      "original_path": "docs/research/pesticide-evidence-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/6168c6e750ff14bdd9d612f9205e4a460d701c3cd2a1e4a5a0e1d9cf74191d44.txt",
+      "sha256": "6168c6e750ff14bdd9d612f9205e4a460d701c3cd2a1e4a5a0e1d9cf74191d44",
+      "bytes": 4740
+    },
+    {
+      "original_path": "scripts/audit_hse_register.py",
+      "archive_path": "docs/ai-sessions/objects/7127c442cfd3886585c8289650636225f3844a3c6bb8b75af4898455ea5a2a55.txt",
+      "sha256": "7127c442cfd3886585c8289650636225f3844a3c6bb8b75af4898455ea5a2a55",
+      "bytes": 5577
+    },
+    {
+      "original_path": "scripts/audit_pesticide_notice_bundle.py",
+      "archive_path": "docs/ai-sessions/objects/a809ceac407483026d94bdc589a5472d44c9208104460723f0f88faf28f07e3d.txt",
+      "sha256": "a809ceac407483026d94bdc589a5472d44c9208104460723f0f88faf28f07e3d",
+      "bytes": 5841
+    },
+    {
+      "original_path": "scripts/build_hse_acquisition_plan.py",
+      "archive_path": "docs/ai-sessions/objects/2b06f8617351c888416d35b26b12fa184ffc94aad607177b192c552c5a082c6a.txt",
+      "sha256": "2b06f8617351c888416d35b26b12fa184ffc94aad607177b192c552c5a082c6a",
+      "bytes": 4506
+    },
+    {
+      "original_path": "scripts/build_hse_evidence.py",
+      "archive_path": "docs/ai-sessions/objects/5f07820adac2cf169f1286e369e1738f61cb63f2fbabd16cec7b3d72ddb7b7c3.txt",
+      "sha256": "5f07820adac2cf169f1286e369e1738f61cb63f2fbabd16cec7b3d72ddb7b7c3",
+      "bytes": 7777
+    },
+    {
+      "original_path": "scripts/build_hse_notice_plan.py",
+      "archive_path": "docs/ai-sessions/objects/cbb85bceb3e22973a6f3069c2ae6b7876a72d3fde1da87390989361d826cdcdc.txt",
+      "sha256": "cbb85bceb3e22973a6f3069c2ae6b7876a72d3fde1da87390989361d826cdcdc",
+      "bytes": 3928
+    },
+    {
+      "original_path": "scripts/build_pesticide_source_review.py",
+      "archive_path": "docs/ai-sessions/objects/3fe40bc0aaaf77746d47c3b1658490c326250bb6ecf6e42fad648739507816f0.txt",
+      "sha256": "3fe40bc0aaaf77746d47c3b1658490c326250bb6ecf6e42fad648739507816f0",
+      "bytes": 3633
+    },
+    {
+      "original_path": "scripts/canonicalize_hse_notice_pages.py",
+      "archive_path": "docs/ai-sessions/objects/60a3e3e422a92834fef68440debe9587db5a7747145a4dbe3791f6fd4476402f.txt",
+      "sha256": "60a3e3e422a92834fef68440debe9587db5a7747145a4dbe3791f6fd4476402f",
+      "bytes": 4943
+    },
+    {
+      "original_path": "scripts/extract_hse_notices.py",
+      "archive_path": "docs/ai-sessions/objects/cb0afafa89cf973cfeaa7e61955af421b3f6e552644eb951cd57b1c9a866acd5.txt",
+      "sha256": "cb0afafa89cf973cfeaa7e61955af421b3f6e552644eb951cd57b1c9a866acd5",
+      "bytes": 10153
+    },
+    {
+      "original_path": "scripts/query_pesticide_sources.py",
+      "archive_path": "docs/ai-sessions/objects/bc5a4d01a1805a3029157e58f179434e1ee1ca9ecf0c6284c1007b9948a66ecd.txt",
+      "sha256": "bc5a4d01a1805a3029157e58f179434e1ee1ca9ecf0c6284c1007b9948a66ecd",
+      "bytes": 737
+    },
+    {
+      "original_path": "scripts/verify_pesticide_source_release.py",
+      "archive_path": "docs/ai-sessions/objects/add8c9a780dec8a73737c26167cc91ad6005173e22828c673d78841b14eb358b.txt",
+      "sha256": "add8c9a780dec8a73737c26167cc91ad6005173e22828c673d78841b14eb358b",
+      "bytes": 2988
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/server.py",
+      "archive_path": "docs/ai-sessions/objects/62b5d1a683ebd969aaeb508a3dc30761c7f025006aa94a4bc8b146b512ba01d9.txt",
+      "sha256": "62b5d1a683ebd969aaeb508a3dc30761c7f025006aa94a4bc8b146b512ba01d9",
+      "bytes": 13493
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/app.js",
+      "archive_path": "docs/ai-sessions/objects/9d44c1b291cd55c14a077f3522913df45eef9f1b0eae06e17ec75cbcc96bf5d7.txt",
+      "sha256": "9d44c1b291cd55c14a077f3522913df45eef9f1b0eae06e17ec75cbcc96bf5d7",
+      "bytes": 111592
+    },
+    {
+      "original_path": "src/raed_agritrust/hse_register.py",
+      "archive_path": "docs/ai-sessions/objects/2173470e57d9e1b90b136e4bfd319386d54fbded9b12cba5443d5b215c16313c.txt",
+      "sha256": "2173470e57d9e1b90b136e4bfd319386d54fbded9b12cba5443d5b215c16313c",
+      "bytes": 9195
+    },
+    {
+      "original_path": "src/raed_agritrust/pesticide_notice.py",
+      "archive_path": "docs/ai-sessions/objects/68b2e5c5187a32dfe130bddd919c81baa72b028ba20215764591674977019236.txt",
+      "sha256": "68b2e5c5187a32dfe130bddd919c81baa72b028ba20215764591674977019236",
+      "bytes": 1142
+    },
+    {
+      "original_path": "src/raed_agritrust/pesticide_sources.py",
+      "archive_path": "docs/ai-sessions/objects/fba8259ad74604aadfe6b747bae3328911e7e7e77c875e8fb1eff9d1ae35d9a6.txt",
+      "sha256": "fba8259ad74604aadfe6b747bae3328911e7e7e77c875e8fb1eff9d1ae35d9a6",
+      "bytes": 4738
+    },
+    {
+      "original_path": "tests/test_hse_canonical.py",
+      "archive_path": "docs/ai-sessions/objects/6ab6560fc3c05b59b58b1b6b10257142a1734314aa842f5dce28805461093dfb.txt",
+      "sha256": "6ab6560fc3c05b59b58b1b6b10257142a1734314aa842f5dce28805461093dfb",
+      "bytes": 2118
+    },
+    {
+      "original_path": "tests/test_hse_register.py",
+      "archive_path": "docs/ai-sessions/objects/0af79b12ed2cc146925abbc34039cf3e86fc2e15b5a14d820624acb53149da45.txt",
+      "sha256": "0af79b12ed2cc146925abbc34039cf3e86fc2e15b5a14d820624acb53149da45",
+      "bytes": 7194
+    },
+    {
+      "original_path": "tests/test_pesticide_notice.py",
+      "archive_path": "docs/ai-sessions/objects/66a0428b4a8b5714b06a6ac177c14e2821d10ff638fb6e3f54c359b606a24aef.txt",
+      "sha256": "66a0428b4a8b5714b06a6ac177c14e2821d10ff638fb6e3f54c359b606a24aef",
+      "bytes": 1348
+    }
+  ]
+}

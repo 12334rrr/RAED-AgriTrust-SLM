@@ -103,6 +103,10 @@ def handler_for(snapshot: Snapshot):
                     from .evaluation_candidates import current
                     try:result=current(snapshot.root)
                     except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('评测候选审计未就绪、版本变化或尚未通过。')
+                elif parsed.path == '/api/pesticide-evidence':
+                    from ..pesticide_sources import current
+                    try:result=current(snapshot.root,arg('product'),arg('notice'),int(arg('page','1')),arg('view'))
+                    except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('农药来源复核包未就绪、记录不在范围或版本已变化，请刷新。')
                 elif parsed.path == '/api/candidate-records':
                     from .candidates import records
                     try:result=records(snapshot.root,arg('scope','agri_candidate'),arg('q'),int(arg('after','0')),int(arg('limit','10')),arg('run'),arg('view'))

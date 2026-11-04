@@ -1,0 +1,1567 @@
+{
+  "access_scope": "One archived professional-wheat result page only, not the whole register; direct public links, no company/login search. Observed secure-origin robots returned404; public interface explicitly provides access. Download only, no reuse/quality/current-applicability approval.",
+  "allowed_hosts": [
+    "secure.pesticides.gov.uk"
+  ],
+  "expanded_max_bytes": 4000000,
+  "max_attempts": 2,
+  "max_requests": 100,
+  "max_transfer_bytes": 200000000,
+  "min_interval_seconds": 2,
+  "objects": [
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE登记原页 [范围/安全/时效待审]",
+      "expected_bytes": 12315,
+      "expected_sha256": "59ad4b2973540053b64e4d502d922540fd5b796772937f06ac0111b56b6f61c0",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-30590",
+      "path": "data/raw/external/hse/hse-authorisation-pilot-20261104-01/product-30590.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=30590&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11808,
+      "expected_sha256": "518596bfa12edf1344e083366a09b5e84c028816503bfa92765a2e2cd61d1b5b",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-47912",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47912.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=47912&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE登记原页 [范围/安全/时效待审]",
+      "expected_bytes": 12828,
+      "expected_sha256": "27ef38fec6ecbfd200cff36e0a258edcf1e88fdc01931b0d87a2c0ad4817f73a",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-19082",
+      "path": "data/raw/external/hse/hse-authorisation-pilot-20261104-01/product-19082.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=19082&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE登记原页 [范围/安全/时效待审]",
+      "expected_bytes": 11664,
+      "expected_sha256": "a35192ca28b38286f4e38ba2a785e5f13149e087aea72629afa5c818a6ab1751",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-37772",
+      "path": "data/raw/external/hse/hse-authorisation-pilot-20261104-01/product-37772.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=37772&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11894,
+      "expected_sha256": "9c4df82e722cf126f3e7a395dd2f934f718b8cb842ccdac5e5cbc52f1998d052",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-41399",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-41399.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=41399&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11896,
+      "expected_sha256": "0ec6577d48a080380c89a247feeaaf48b554eca703c2207fc51c708e6847be90",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-47187",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47187.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=47187&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11754,
+      "expected_sha256": "e0f4c6eaaefad6271c2b3b724e0171e10b60b66ff35877fae099241ccd70d15c",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-47198",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47198.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=47198&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12166,
+      "expected_sha256": "f9040ad9766bedf4302415a441aabc048734294e083f0c298e5d86942735090f",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-32113",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-32113.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=32113&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11958,
+      "expected_sha256": "f61e38800c5185f866828ae64ab1fb73db0c2cbe76a8f5f8ebe4690d3c0d1860",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-28524",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-28524.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=28524&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12337,
+      "expected_sha256": "39f428bcd08ff4e3079a5a1146b95b275e7f85dbe5c7ea60559480222a27ee1d",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-38565",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38565.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=38565&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12193,
+      "expected_sha256": "a35f45cbbd6515830fcf109f3cb3702265adfd66de921ebed722cf4d774eea45",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-15813",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-15813.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=15813&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12051,
+      "expected_sha256": "2f8e7ea1f7df2a3acc998b725f24ada853de05dba946969c33d48198d9c9cfaf",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-46676",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-46676.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=46676&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11809,
+      "expected_sha256": "0622313083a6162c3436bed2bc6d39a5dc40bbceeaf34ddeb164774e6c9c7740",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-48089",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-48089.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=48089&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11956,
+      "expected_sha256": "88fdfd5e4d17d3c50c0679552b531da9fdc9973a0adf97d10bc89e6fd0130aa2",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-38440",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38440.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=38440&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11840,
+      "expected_sha256": "a3ad17ccf645b87bc022ef1548c70b47c0926174b2dcdb4df6af8ff74373d222",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-44657",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-44657.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=44657&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11664,
+      "expected_sha256": "fc9c968b07c088b12dc2f01ac6e661c3982addd52788529d208cb5317407204e",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-40667",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-40667.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=40667&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12076,
+      "expected_sha256": "c6a41a7f4645e5c03328ec911a38f5fddf5f9b4a489e7ce2885b24aa989f0b6e",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-38572",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38572.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=38572&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11691,
+      "expected_sha256": "48c764a115e6824864c1847649b48e03b14e88d4aabb62794eaca18e25eb8824",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-45669",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45669.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=45669&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11687,
+      "expected_sha256": "91663cd79274537fbfd31756811e4503ac59369c77b76bbc1cf7175e502012ad",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-45661",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45661.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=45661&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11847,
+      "expected_sha256": "8d522f1092c079f061a35480232b30265e4db4ba572327cb5393e3f22d1ac0b1",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-48289",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-48289.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=48289&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12342,
+      "expected_sha256": "bb84da85a48751e61446fa4461f0b10e38d8d26de0b837493b3db28330f7d633",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-37726",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-37726.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=37726&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12594,
+      "expected_sha256": "ef55710a3a1f69373de60f614201a7caaf99071d26b7251e2af1e1e761a7f959",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-31727",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-31727.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=31727&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11940,
+      "expected_sha256": "0b6c5f52cd7a35acbe94340cca47db28e2e15f87757a6f87d94239183cf0fac7",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-45274",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45274.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=45274&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11713,
+      "expected_sha256": "d3cd66da837d66ecabde930f1e0f4b12e23274ab5ef5ca2f41c068a40f6f46df",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-47777",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47777.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=47777&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11717,
+      "expected_sha256": "d8012b328b7bce6356ee31b1e8c91382450939ebdcea85d371510a44f037a6c3",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-47786",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47786.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=47786&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12246,
+      "expected_sha256": "6ce28b050599cf2f7723bb5cd233aa0a2e3bea849cd1be034f3e82973545b27b",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-35961",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-35961.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=35961&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12127,
+      "expected_sha256": "01bc39965bc2bc7a81285a1f70f13725c71f003663e5037e59217f943ba6f439",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-39231",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-39231.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=39231&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12073,
+      "expected_sha256": "dcfd0049e5088f0634ab048136d7dc57072492ae8647e8d332c31097142bf867",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-43116",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-43116.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=43116&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11699,
+      "expected_sha256": "ea704bfa61a0f4b17e8a48fd36984e4f1bf778e35902183f7b0a34d1f331c3ad",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-46996",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-46996.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=46996&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12192,
+      "expected_sha256": "6a03861261ddc556dc1eec8d58bfccf71e38c2d37b842ef00c9c11526e86b932",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-43817",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-43817.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=43817&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11810,
+      "expected_sha256": "aaa88c7e44359dedd52cac3358f5643aee3e3a37d25d561b144a270ac1b74e75",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-48250",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-48250.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=48250&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11871,
+      "expected_sha256": "0a5dc2d77293f122d9e81f48514b3df39c936205442ff55018ceb65a412c9347",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-40613",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-40613.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=40613&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12346,
+      "expected_sha256": "15639bf7a4f9f9cc0ee149c15601c2ea86809543c49ec16a2ff71ab1fc5f572e",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-31223",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-31223.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=31223&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12215,
+      "expected_sha256": "2e01513b6e15aaa97a32562d623c7ad0194a9a29be979ff57a8cadee0b29bfac",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-23269",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-23269.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=23269&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12501,
+      "expected_sha256": "b60518a29b6a943fc0b30d4a5d720abe22832f0c2ad2ab8b4619b6a95cfe4ec1",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-23260",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-23260.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=23260&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12007,
+      "expected_sha256": "f04f54e9a80e40c69c1ae19a85de4e866b50038a82bf1e7621aa4857176857a2",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-27729",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-27729.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=27729&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11904,
+      "expected_sha256": "489f6b7fb65c543c517630419d8b730051d4fd152da4207441a6ff6e0c812d32",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-23430",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-23430.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=23430&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12459,
+      "expected_sha256": "a0146f126f8b20f45632b11eed195df1ea21f7dda22c858d88da2cdb1031c465",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-39564",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-39564.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=39564&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12003,
+      "expected_sha256": "e131697e68766195ba6e23f22a604bed21795bd7343fe624556424b5dac2ace9",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-38577",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38577.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=38577&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11808,
+      "expected_sha256": "5833c8a2a3c9b2b2f0d68d800d1a484ba415df5e40ba6a07b5110e4ab3e5fe09",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-45844",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45844.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=45844&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12255,
+      "expected_sha256": "28311e1dcdff7faddcc5fb827be1c0e9bfee38fe5c4681d419b2384184397d1b",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-42401",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-42401.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=42401&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11895,
+      "expected_sha256": "ab493f50b400cdf4bbea893e6ae7f3cc0046cc134ae0bd77bc3fdcc35b455fee",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-37091",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-37091.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=37091&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12118,
+      "expected_sha256": "415bdfd401c91f90c739ef15a38d34bb1b7031c93ec8e8a6ef841ff2148d6927",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-43192",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-43192.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=43192&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11893,
+      "expected_sha256": "f5e9b08509e697f1c279d4acf4d6dd2d42d4bc8a626c04e3334172a961ab49e7",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-37105",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-37105.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=37105&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12062,
+      "expected_sha256": "fc79eced679ab88866b3eb6c422f838d3554597a6ce67229b0eee2a7ebf01afb",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-45146",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45146.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=45146&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11913,
+      "expected_sha256": "e580760e204356e913601a0e1a7793dc621a2ffee960e9d1702546e28cc48ba4",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-41624",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-41624.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=41624&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 12393,
+      "expected_sha256": "980652f9714ea220320c0300def258b0878c69d01309962317799d5fad6ea3b6",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-42370",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-42370.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=42370&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11922,
+      "expected_sha256": "87cfe6dab81500d0ab091b44529f63aef1dcf46ffacdd83d267aeeed71c6373e",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-47461",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47461.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=47461&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11918,
+      "expected_sha256": "544f2027db6600fce401e3967ff7eed8c5ccefdfe42ca0176095a0bf0bca0764",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-47395",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47395.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=47395&pageno=1&origin=prodsearch"
+    },
+    {
+      "dashboard_adapter": "html",
+      "dataset": "[评测侧-非知识库] HSE专业用途登记原页 [逐篇范围/安全/时效待审]",
+      "expected_bytes": 11749,
+      "expected_sha256": "f142e0c6329d9811212441224c5b5fce82a5fcf73b83a9c9852c9ef3069c1dac",
+      "format": "html",
+      "max_bytes": 2000000,
+      "object_id": "product-42870",
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-42870.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+        "https://www.hse.gov.uk/help/copyright.htm"
+      ],
+      "source_id": "hse-public-pesticide-evidence",
+      "url": "https://secure.pesticides.gov.uk/pestreg/getfullproduct.asp?productid=42870&pageno=1&origin=prodsearch"
+    }
+  ],
+  "reserve_bytes": 50000000000,
+  "run_id": "hse-authorisation-products-20261104-02",
+  "schema_version": "public-acquisition-queue-v1",
+  "source_bindings": [
+    {
+      "bytes": 38359,
+      "mtime_ns": 1793726279793511047,
+      "path": "data/raw/external/hse/pesticide-evidence-20261104-01/professional-wheat-list.html",
+      "sha256": "c410225420074b4e5d0fe1c858a5efd236f7260a183db84cb20f4baeb0d35286"
+    },
+    {
+      "bytes": 4506,
+      "mtime_ns": 1793727136624895725,
+      "path": "scripts/build_hse_acquisition_plan.py",
+      "sha256": "2b06f8617351c888416d35b26b12fa184ffc94aad607177b192c552c5a082c6a"
+    },
+    {
+      "bytes": 9195,
+      "mtime_ns": 1793726530227860286,
+      "path": "src/raed_agritrust/hse_register.py",
+      "sha256": "2173470e57d9e1b90b136e4bfd319386d54fbded9b12cba5443d5b215c16313c"
+    },
+    {
+      "bytes": 47548,
+      "mtime_ns": 1793726668269875900,
+      "path": "configs/acquisition/hse-authorisation-products-20261104-01.json",
+      "sha256": "b5cbca9cbb1114c3b64bd32d7dea5192fb3fb5d42c126b92a9981e8957f4ca93"
+    },
+    {
+      "bytes": 39184,
+      "mtime_ns": 1793726177223372356,
+      "path": "data/raw/external/hse/pesticide-evidence-20261104-01/copyright.html",
+      "sha256": "6ad8d2b7241ca6e4c64c1a91a686897a3d0c02e637eb1f52185a3346b8dd0116"
+    },
+    {
+      "bytes": 975,
+      "mtime_ns": 1793726177222937773,
+      "path": "data/raw/external/hse/pesticide-evidence-20261104-01/www.hse.gov.uk-robots.txt",
+      "sha256": "1ee4f6b052e21d81c354359caddf6daf334aa7dddb8b01e39a1e71e834f43fdd"
+    },
+    {
+      "bytes": 222,
+      "mtime_ns": 1793726177223176106,
+      "path": "data/raw/external/hse/pesticide-evidence-20261104-01/secure.pesticides.gov.uk-robots.txt",
+      "sha256": "4898186516e43de3a26db3aaabda6649cb0b846524fab7dcd260dbbdd3e53919"
+    },
+    {
+      "bytes": 12315,
+      "mtime_ns": 1793726282368004495,
+      "path": "data/raw/external/hse/hse-authorisation-pilot-20261104-01/product-30590.html",
+      "sha256": "59ad4b2973540053b64e4d502d922540fd5b796772937f06ac0111b56b6f61c0"
+    },
+    {
+      "bytes": 11808,
+      "mtime_ns": 1793726685693993508,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47912.html",
+      "sha256": "518596bfa12edf1344e083366a09b5e84c028816503bfa92765a2e2cd61d1b5b"
+    },
+    {
+      "bytes": 12828,
+      "mtime_ns": 1793726286967421880,
+      "path": "data/raw/external/hse/hse-authorisation-pilot-20261104-01/product-19082.html",
+      "sha256": "27ef38fec6ecbfd200cff36e0a258edcf1e88fdc01931b0d87a2c0ad4817f73a"
+    },
+    {
+      "bytes": 11664,
+      "mtime_ns": 1793726291659917552,
+      "path": "data/raw/external/hse/hse-authorisation-pilot-20261104-01/product-37772.html",
+      "sha256": "a35192ca28b38286f4e38ba2a785e5f13149e087aea72629afa5c818a6ab1751"
+    },
+    {
+      "bytes": 11894,
+      "mtime_ns": 1793726695282845392,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-41399.html",
+      "sha256": "9c4df82e722cf126f3e7a395dd2f934f718b8cb842ccdac5e5cbc52f1998d052"
+    },
+    {
+      "bytes": 11896,
+      "mtime_ns": 1793726700222635955,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47187.html",
+      "sha256": "0ec6577d48a080380c89a247feeaaf48b554eca703c2207fc51c708e6847be90"
+    },
+    {
+      "bytes": 11754,
+      "mtime_ns": 1793726705802962026,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47198.html",
+      "sha256": "e0f4c6eaaefad6271c2b3b724e0171e10b60b66ff35877fae099241ccd70d15c"
+    },
+    {
+      "bytes": 12166,
+      "mtime_ns": 1793726710662348765,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-32113.html",
+      "sha256": "f9040ad9766bedf4302415a441aabc048734294e083f0c298e5d86942735090f"
+    },
+    {
+      "bytes": 11958,
+      "mtime_ns": 1793726715242614433,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-28524.html",
+      "sha256": "f61e38800c5185f866828ae64ab1fb73db0c2cbe76a8f5f8ebe4690d3c0d1860"
+    },
+    {
+      "bytes": 12337,
+      "mtime_ns": 1793726719987579836,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38565.html",
+      "sha256": "39f428bcd08ff4e3079a5a1146b95b275e7f85dbe5c7ea60559480222a27ee1d"
+    },
+    {
+      "bytes": 12193,
+      "mtime_ns": 1793726724873613335,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-15813.html",
+      "sha256": "a35f45cbbd6515830fcf109f3cb3702265adfd66de921ebed722cf4d774eea45"
+    },
+    {
+      "bytes": 12051,
+      "mtime_ns": 1793726729671908966,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-46676.html",
+      "sha256": "2f8e7ea1f7df2a3acc998b725f24ada853de05dba946969c33d48198d9c9cfaf"
+    },
+    {
+      "bytes": 11809,
+      "mtime_ns": 1793726734422816787,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-48089.html",
+      "sha256": "0622313083a6162c3436bed2bc6d39a5dc40bbceeaf34ddeb164774e6c9c7740"
+    },
+    {
+      "bytes": 11956,
+      "mtime_ns": 1793726739082726905,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38440.html",
+      "sha256": "88fdfd5e4d17d3c50c0679552b531da9fdc9973a0adf97d10bc89e6fd0130aa2"
+    },
+    {
+      "bytes": 11840,
+      "mtime_ns": 1793726744183234365,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-44657.html",
+      "sha256": "a3ad17ccf645b87bc022ef1548c70b47c0926174b2dcdb4df6af8ff74373d222"
+    },
+    {
+      "bytes": 11664,
+      "mtime_ns": 1793726755613045029,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-40667.html",
+      "sha256": "fc9c968b07c088b12dc2f01ac6e661c3982addd52788529d208cb5317407204e"
+    },
+    {
+      "bytes": 12076,
+      "mtime_ns": 1793726760723645661,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38572.html",
+      "sha256": "c6a41a7f4645e5c03328ec911a38f5fddf5f9b4a489e7ce2885b24aa989f0b6e"
+    },
+    {
+      "bytes": 11691,
+      "mtime_ns": 1793726765533619588,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45669.html",
+      "sha256": "48c764a115e6824864c1847649b48e03b14e88d4aabb62794eaca18e25eb8824"
+    },
+    {
+      "bytes": 11687,
+      "mtime_ns": 1793726770613668999,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45661.html",
+      "sha256": "91663cd79274537fbfd31756811e4503ac59369c77b76bbc1cf7175e502012ad"
+    },
+    {
+      "bytes": 11847,
+      "mtime_ns": 1793726775863455020,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-48289.html",
+      "sha256": "8d522f1092c079f061a35480232b30265e4db4ba572327cb5393e3f22d1ac0b1"
+    },
+    {
+      "bytes": 12342,
+      "mtime_ns": 1793726780683899202,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-37726.html",
+      "sha256": "bb84da85a48751e61446fa4461f0b10e38d8d26de0b837493b3db28330f7d633"
+    },
+    {
+      "bytes": 12594,
+      "mtime_ns": 1793726785383385627,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-31727.html",
+      "sha256": "ef55710a3a1f69373de60f614201a7caaf99071d26b7251e2af1e1e761a7f959"
+    },
+    {
+      "bytes": 11940,
+      "mtime_ns": 1793726790104349311,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45274.html",
+      "sha256": "0b6c5f52cd7a35acbe94340cca47db28e2e15f87757a6f87d94239183cf0fac7"
+    },
+    {
+      "bytes": 11713,
+      "mtime_ns": 1793726794653397134,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47777.html",
+      "sha256": "d3cd66da837d66ecabde930f1e0f4b12e23274ab5ef5ca2f41c068a40f6f46df"
+    },
+    {
+      "bytes": 11717,
+      "mtime_ns": 1793726799463909603,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47786.html",
+      "sha256": "d8012b328b7bce6356ee31b1e8c91382450939ebdcea85d371510a44f037a6c3"
+    },
+    {
+      "bytes": 12246,
+      "mtime_ns": 1793726804773780356,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-35961.html",
+      "sha256": "6ce28b050599cf2f7723bb5cd233aa0a2e3bea849cd1be034f3e82973545b27b"
+    },
+    {
+      "bytes": 12127,
+      "mtime_ns": 1793726810354076551,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-39231.html",
+      "sha256": "01bc39965bc2bc7a81285a1f70f13725c71f003663e5037e59217f943ba6f439"
+    },
+    {
+      "bytes": 12073,
+      "mtime_ns": 1793726815072314984,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-43116.html",
+      "sha256": "dcfd0049e5088f0634ab048136d7dc57072492ae8647e8d332c31097142bf867"
+    },
+    {
+      "bytes": 11699,
+      "mtime_ns": 1793726819791962750,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-46996.html",
+      "sha256": "ea704bfa61a0f4b17e8a48fd36984e4f1bf778e35902183f7b0a34d1f331c3ad"
+    },
+    {
+      "bytes": 12192,
+      "mtime_ns": 1793726824693689673,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-43817.html",
+      "sha256": "6a03861261ddc556dc1eec8d58bfccf71e38c2d37b842ef00c9c11526e86b932"
+    },
+    {
+      "bytes": 11810,
+      "mtime_ns": 1793726829475004422,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-48250.html",
+      "sha256": "aaa88c7e44359dedd52cac3358f5643aee3e3a37d25d561b144a270ac1b74e75"
+    },
+    {
+      "bytes": 11871,
+      "mtime_ns": 1793726835144019111,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-40613.html",
+      "sha256": "0a5dc2d77293f122d9e81f48514b3df39c936205442ff55018ceb65a412c9347"
+    },
+    {
+      "bytes": 12346,
+      "mtime_ns": 1793726840004367809,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-31223.html",
+      "sha256": "15639bf7a4f9f9cc0ee149c15601c2ea86809543c49ec16a2ff71ab1fc5f572e"
+    },
+    {
+      "bytes": 12215,
+      "mtime_ns": 1793726844744256041,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-23269.html",
+      "sha256": "2e01513b6e15aaa97a32562d623c7ad0194a9a29be979ff57a8cadee0b29bfac"
+    },
+    {
+      "bytes": 12501,
+      "mtime_ns": 1793726849224387420,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-23260.html",
+      "sha256": "b60518a29b6a943fc0b30d4a5d720abe22832f0c2ad2ab8b4619b6a95cfe4ec1"
+    },
+    {
+      "bytes": 12007,
+      "mtime_ns": 1793726854081595034,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-27729.html",
+      "sha256": "f04f54e9a80e40c69c1ae19a85de4e866b50038a82bf1e7621aa4857176857a2"
+    },
+    {
+      "bytes": 11904,
+      "mtime_ns": 1793726858634396441,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-23430.html",
+      "sha256": "489f6b7fb65c543c517630419d8b730051d4fd152da4207441a6ff6e0c812d32"
+    },
+    {
+      "bytes": 12459,
+      "mtime_ns": 1793726863487482720,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-39564.html",
+      "sha256": "a0146f126f8b20f45632b11eed195df1ea21f7dda22c858d88da2cdb1031c465"
+    },
+    {
+      "bytes": 12003,
+      "mtime_ns": 1793726868114863075,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-38577.html",
+      "sha256": "e131697e68766195ba6e23f22a604bed21795bd7343fe624556424b5dac2ace9"
+    },
+    {
+      "bytes": 11808,
+      "mtime_ns": 1793726872694446285,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45844.html",
+      "sha256": "5833c8a2a3c9b2b2f0d68d800d1a484ba415df5e40ba6a07b5110e4ab3e5fe09"
+    },
+    {
+      "bytes": 12255,
+      "mtime_ns": 1793726879274457254,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-42401.html",
+      "sha256": "28311e1dcdff7faddcc5fb827be1c0e9bfee38fe5c4681d419b2384184397d1b"
+    },
+    {
+      "bytes": 11895,
+      "mtime_ns": 1793726883765038346,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-37091.html",
+      "sha256": "ab493f50b400cdf4bbea893e6ae7f3cc0046cc134ae0bd77bc3fdcc35b455fee"
+    },
+    {
+      "bytes": 12118,
+      "mtime_ns": 1793726888494846450,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-43192.html",
+      "sha256": "415bdfd401c91f90c739ef15a38d34bb1b7031c93ec8e8a6ef841ff2148d6927"
+    },
+    {
+      "bytes": 11893,
+      "mtime_ns": 1793726893214756008,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-37105.html",
+      "sha256": "f5e9b08509e697f1c279d4acf4d6dd2d42d4bc8a626c04e3334172a961ab49e7"
+    },
+    {
+      "bytes": 12062,
+      "mtime_ns": 1793726897954481741,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-45146.html",
+      "sha256": "fc79eced679ab88866b3eb6c422f838d3554597a6ce67229b0eee2a7ebf01afb"
+    },
+    {
+      "bytes": 11913,
+      "mtime_ns": 1793726902514750944,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-41624.html",
+      "sha256": "e580760e204356e913601a0e1a7793dc621a2ffee960e9d1702546e28cc48ba4"
+    },
+    {
+      "bytes": 12393,
+      "mtime_ns": 1793726907544898918,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-42370.html",
+      "sha256": "980652f9714ea220320c0300def258b0878c69d01309962317799d5fad6ea3b6"
+    },
+    {
+      "bytes": 11922,
+      "mtime_ns": 1793726912164568644,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47461.html",
+      "sha256": "87cfe6dab81500d0ab091b44529f63aef1dcf46ffacdd83d267aeeed71c6373e"
+    },
+    {
+      "bytes": 11918,
+      "mtime_ns": 1793726916984609868,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-47395.html",
+      "sha256": "544f2027db6600fce401e3967ff7eed8c5ccefdfe42ca0176095a0bf0bca0764"
+    },
+    {
+      "bytes": 11749,
+      "mtime_ns": 1793726921674026289,
+      "path": "data/raw/external/hse/hse-authorisation-products-20261104-01/product-42870.html",
+      "sha256": "f142e0c6329d9811212441224c5b5fce82a5fcf73b83a9c9852c9ef3069c1dac"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "hse-public-pesticide-evidence"
+    }
+  ],
+  "spend_cap": 0,
+  "timeout_seconds": 25
+}

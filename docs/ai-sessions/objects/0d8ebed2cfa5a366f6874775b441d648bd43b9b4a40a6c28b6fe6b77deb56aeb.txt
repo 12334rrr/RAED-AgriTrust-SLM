@@ -1,0 +1,21 @@
+[
+  {
+    "check": "readiness",
+    "exit": 2,
+    "expected": 2,
+    "files": 210,
+    "new_raw": 145
+  },
+  {
+    "check": "integrity",
+    "exit": 0,
+    "expected": 0,
+    "files": 210,
+    "new_raw": 145
+  },
+  {
+    "check": "bad-binding",
+    "exit": 1,
+    "expected": 1
+  }
+]

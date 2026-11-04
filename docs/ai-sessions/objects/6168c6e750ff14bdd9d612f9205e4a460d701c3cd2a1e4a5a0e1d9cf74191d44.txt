@@ -1,0 +1,154 @@
+{
+  "schema_version": "pesticide-source-remediation-progress-v1",
+  "baseline_commit": "38dd6057e72b356b2b7ed914c53fc5f28320d39f",
+  "data_completed": false,
+  "scope": "source_candidate_processing_and_qualification_status_clarification",
+  "status_semantics": {
+    "confirmed_qualified": "records with completed qualification and release proof",
+    "zero_does_not_mean": "all unassessed candidates are rejected",
+    "R1_per_record_expert_review_required": false,
+    "engineering_gaps": [
+      "executable quality qualification",
+      "purpose-bound qualified ID export",
+      "formal full-index reconciliation",
+      "complete formal R1-R4 acceptance verifier"
+    ]
+  },
+  "R1": {
+    "status": "in_progress",
+    "engineering": 1011524,
+    "original_candidates": 802956,
+    "confirmed_qualified": 0,
+    "target": 1000000,
+    "assessment_complete": false
+  },
+  "R2": {
+    "status": "not_measured",
+    "dev_candidates": 24,
+    "test_candidates": 48,
+    "unjudged_relationships": 1080,
+    "expert_qrels": 0,
+    "hit_at_5": null,
+    "confidence_interval": null,
+    "target": 0.85
+  },
+  "R3": {
+    "status": "blocked_by_rights",
+    "real_formal": 0,
+    "target": 20000,
+    "grounding_rate": null,
+    "confidence_interval": null,
+    "grounding_target": 0.9,
+    "teacher_enabled": false
+  },
+  "R4": {
+    "status": "pending_expert_review",
+    "candidates": 460,
+    "dimensions": 4,
+    "pesticide_candidates": 0,
+    "formal": 0,
+    "target": 500,
+    "minimum_dimensions": 4,
+    "pesticide_target": 100,
+    "old_version_split_quarantined": 570,
+    "reserved_families": 765
+  },
+  "new_source_summary": {
+    "status": "ready",
+    "view_sha256": "bda59bd6c35620d464e2367c356e504668ca5f706d6e415f780cc9945dd71da4",
+    "scope": "pesticide_source_review_not_r4_gold",
+    "counts": {
+      "register_pages": 50,
+      "unique_mapp_numbers": 46,
+      "product_name_families": 39,
+      "register_fields": 960,
+      "notice_links": 84,
+      "unique_original_notices": 74,
+      "unique_content_pages": 428,
+      "unique_literal_cues": 640,
+      "source_review_targets": 1600,
+      "source_expert_reviewed": 0
+    },
+    "formal_R1": 0,
+    "formal_R4": 0,
+    "complete_approved_labels": 0,
+    "message": "原件与待审字段，含历史授权、修订和撤回；不是当前施药建议或R4金标。登记成分浓度不作田间剂量，来源字段复核不等于题目/安全验收。"
+  },
+  "new_source_formal_counts": {
+    "R1": 0,
+    "R3": 0,
+    "R4": 0
+  },
+  "tests": {
+    "full_regression": 866,
+    "result": "passed",
+    "new_cli_help": 10,
+    "node_syntax": "passed",
+    "GUI": "not_verified_mac_locked"
+  },
+  "source_verifier_checks": [
+    {
+      "actual_exit": 2,
+      "check": "source-readiness",
+      "expected_exit": 2
+    },
+    {
+      "actual_exit": 0,
+      "check": "source-integrity",
+      "expected_exit": 0
+    },
+    {
+      "actual_exit": 1,
+      "check": "source-bad-binding",
+      "expected_exit": 1
+    },
+    {
+      "actual_exit": 0,
+      "check": "new-cli-help",
+      "commands": 10
+    }
+  ],
+  "cost": {
+    "teacher_calls": 0,
+    "paid_calls": 0,
+    "new_spend": 0
+  },
+  "local_evidence_refs": [
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_full-tests.log",
+      "bytes": 154862,
+      "mtime_ns": 1793729094331501719,
+      "sha256": "57c851b840ab9176540c42c5c366dc899f1be0b2f43e4140977e7ee5c5facce4"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_http-proof.json",
+      "bytes": 8189,
+      "mtime_ns": 1793729261846038062,
+      "sha256": "ba73c1f71d65cbf7d62c6a21075f1b0dd3862cfff751dabe97deb81e59374aab"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_source-verification-checks.json",
+      "bytes": 345,
+      "mtime_ns": 1793729551167848594,
+      "sha256": "f564b6aa06d07f455596e68c52302c708862ef00164742935cab8ed49c6aef37"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_local-pesticide-inventory.json",
+      "bytes": 2000,
+      "mtime_ns": 1793727306793539756,
+      "sha256": "987e9078b5ca5d1099dc86533b2f357781800b7e2bdfa1b6433ef169726594f2"
+    },
+    {
+      "path": "data/interim/pesticide-evidence-20261104-01/_source-query-summary.json",
+      "bytes": 759,
+      "mtime_ns": 1793728935651613668,
+      "sha256": "e21375f98c5d4f195b6ef9b277a704cbfdb7f23dac355f8c5bb57b56eb529740"
+    }
+  ],
+  "limits": [
+    "Source audit is not full R1-R4 qualified acceptance.",
+    "No expert identities or domain reviews supplied.",
+    "428 content pages are not 428 labels or independent evaluation questions.",
+    "Only seven source pages visually sampled by AI; no all-page visual approval or digital signature validation."
+  ]
+}

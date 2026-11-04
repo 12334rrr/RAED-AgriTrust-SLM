@@ -486,6 +486,7 @@ function renderAcceptance() {
   });
   const head = panel('达标与校验', '当前视图：' + (state.acceptTab === 'r9' ? 'R1–R9 项目口径核算（readiness-report-v2）' : '工程校验、统计口径与复现信息'));
   head.box.prepend(tabBar);
+  head.box.append(make('p', 'chart-note', '“正式确认 0”表示尚无完成全部资格判定并放行的记录，不表示候选全部不合格。R1 的资格判定、合格 ID 导出和完整验收器仍待补齐，并非每条都要求专家手审；用途权利与质量证据须逐项满足。尚未评定、已隔离和已判不合格分别解释；R2 命中率未测时不是 0%。'));
   $('acceptance').replaceChildren(head.box);
   const annotation = make('p', 'chart-note', '正在读取当前评测候选审计…');
   head.box.append(annotation);
@@ -494,6 +495,18 @@ function renderAcceptance() {
     if (d.status !== 'ready') {annotation.textContent = d.message; return;}
     annotation.textContent = `当前冻结候选：R2 开发 ${num(d.R2.dev_queries)} 问、测试候选 ${num(d.R2.test_query_candidates)} 问、待标关系 ${num(d.R2.relationships)} 条，已复核 ${num(d.R2.reviewed_queries)} 问，Hit@5 与区间未测。R4 ${num(d.R4.candidates)} 题、${d.R4.dimensions} 维、农药 ${num(d.R4.pesticide_candidates)} 题（距100题缺 ${d.R4.pesticide_minimum_gap}），已复核 ${num(d.R4.expert_reviewed)}；旧版 ${num(d.R4.prior_split_quarantined)} 题因原文拆分不符待隔离。${num(d.reserved_families)} 个来源族持续排除训练。${d.message}`;
   }).catch(() => {if (annotation.isConnected) annotation.textContent = '当前评测候选审计不可读取或版本已变化；不沿用历史数量判定。';});
+  const pesticideSources = make('p', 'chart-note', '正在读取农药原件与字段复核状态…');
+  head.box.append(pesticideSources);
+  api('/api/pesticide-evidence').then(d => {
+    if (!pesticideSources.isConnected) return;
+    if (d.status !== 'ready') {pesticideSources.textContent = d.message; return;}
+    const c = d.counts;
+    pesticideSources.textContent = `农药来源待审：${num(c.register_pages)} 个登记原页、${num(c.register_fields)} 个字段；${num(c.notice_links)} 个公告链接对应 ${num(c.unique_original_notices)} 份不同原件、${num(c.unique_content_pages)} 个不同内容页。${num(c.source_review_targets)} 个来源复核目标，专家已审 ${num(c.source_expert_reviewed)}。${d.message} 原始文件页可搜索 HSE 查看原件。`;
+  }).catch(() => {if (pesticideSources.isConnected) pesticideSources.textContent = '农药原件复核包不可读取或版本已变化；不据旧数量判断完成。';});
+  head.box.append(button('查看 HSE 原始文件', () => {
+    state.source = ''; state.rawQuery = 'data/raw/external/hse/'; state.rawFilesPage = 1;
+    state.rawFile = null; state.rawOffset = 0; state.browseTab = 'raw'; location.hash = '#browse'; render();
+  }, 'button subtle'));
   if (state.acceptTab === 'r9') renderReadiness();
   else renderAudit();
 }
