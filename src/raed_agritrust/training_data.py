@@ -17,6 +17,8 @@ class TrainingData:
             manifest_ref=p['manifest']
         self.ref=manifest_ref;self.m=json.loads(self.frozen(manifest_ref).read_text());self.base=(self.root/manifest_ref['path']).parent
         if self.m.get('schema_version')not in ('source-bound-training-v1','typed-definition-training-v1'):raise ValueError('unknown local training contract')
+        extension=self.m.get('extension')
+        if extension is not None and (not isinstance(extension,dict)or extension.get('schema_version')!='paragraph-definition-scope-v1'):raise ValueError('unreleased or unknown training extension; definition candidates require scope refinement')
         self.outputs={r['path']:r for r in self.m['outputs']}
         for ref in self.outputs.values():self.frozen(ref)
         for path in [self.base/n for n in ROLES.values()]+[self.base/'report.json']+list((self.base/'index').glob('*')):

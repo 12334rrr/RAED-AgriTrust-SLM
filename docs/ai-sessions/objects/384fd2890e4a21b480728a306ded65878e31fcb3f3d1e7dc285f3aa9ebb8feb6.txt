@@ -1,0 +1,42 @@
+{
+  "additional_heldout_overlap": {
+    "jaccard_threshold": 0.6,
+    "normalized_containment_min_chars": 40,
+    "word_ngram": 5
+  },
+  "article_terms": {
+    "bytes": 4144,
+    "mtime_ns": 1793015094227574798,
+    "path": "data/manifests/article-open-license-terms-20261026-01/evidence.json",
+    "sha256": "a4a42a4f398377d7e77f342f2d165293c036fcb9ba20aeaddb0f7bf13c4b85eb"
+  },
+  "max_definition_chars": 400,
+  "min_definition_chars": 40,
+  "paragraph_delivery": {
+    "bytes": 18524,
+    "mtime_ns": 1793813200817463719,
+    "path": "docs/research/source-recovery-20261105-01/data-evidence.json",
+    "sha256": "477449825261804bc323f5ae2003eea517df7b98d2130cc0b4bb6e5bf953affe"
+  },
+  "paragraph_manifest": {
+    "bytes": 5757754,
+    "mtime_ns": 1793812087533685967,
+    "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+    "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+  },
+  "prior_paper_manifest": {
+    "bytes": 33791,
+    "mtime_ns": 1793772958066934786,
+    "path": "data/processed/source-bound-training/source-bound-training-20261104-02/manifest.json",
+    "sha256": "fa1bb360c19ed64953c38e96d777545d21c4ec1acf67afe428e68aa181d35c3c"
+  },
+  "retained_manifest": {
+    "bytes": 11001,
+    "mtime_ns": 1793788999828668320,
+    "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/manifest.json",
+    "sha256": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+  },
+  "schema_version": "paragraph-definition-training-v1",
+  "support_scope": "Definition as explicitly reported in the supplied original agricultural research, with full paragraph context; no unstated agronomic recommendation or general truth claim.",
+  "teacher_distillation": false
+}

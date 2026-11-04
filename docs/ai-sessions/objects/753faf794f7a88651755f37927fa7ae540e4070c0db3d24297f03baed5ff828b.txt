@@ -1,0 +1,58 @@
+{
+  "accepted_knowledge": 97,
+  "accepted_source_units": 77,
+  "additional_training_groups": 42,
+  "candidate_definition_decisions": {
+    "accepted_auto": 58,
+    "existing_or_duplicate_subject": 4,
+    "incomplete definition/citation": 5,
+    "no_explicit_definition_relation": 129305,
+    "unresolved numeric, uncertain or application claim": 79,
+    "unresolved_subject": 108,
+    "unsafe_or_application_definition": 1,
+    "unsupported source context": 2
+  },
+  "evidence_qa_train": 97,
+  "expert_verified": 0,
+  "extension_version": "paragraph-definition-scope-v1",
+  "formal_R1_R4_completion": false,
+  "heldout_definitions": 93,
+  "human_review_performed": false,
+  "languages": {
+    "en": 94,
+    "zh": 3
+  },
+  "messages_train": 97,
+  "model_training_performed": false,
+  "new_source_families": 41,
+  "notice": "完整AGROVOC定义与农业论文显式定义，可用于本机证据使用SFT和检索；原文逐字引用，不生成自由答案。不是专家事实认证、教师蒸馏或R1–R4正式验收。",
+  "prior_paper_qa_excluded": 23,
+  "reserved_families": 765,
+  "retained_training_groups": 55,
+  "role_status": {
+    "evidence_qa": "ready",
+    "knowledge": "ready",
+    "messages_train": "ready"
+  },
+  "schema_version": "source-bound-training-v1",
+  "scope_refinement": {
+    "excluded": 16,
+    "human_review_performed": false,
+    "input_training_candidates": 113,
+    "reasons": {
+      "human_health_or_psychological_source_scope": 1,
+      "subject_contains_finite_or_relative_clause": 2,
+      "subject_contains_predicate_adverb": 1,
+      "subject_not_a_standalone_term": 2,
+      "unexpanded_subject_acronym": 10,
+      "unresolved_subject_referent": 1
+    },
+    "version": "paragraph-definition-scope-v1"
+  },
+  "semantic_duplicate_recall": null,
+  "source_fact_accuracy": null,
+  "source_paragraphs_scanned": 129548,
+  "source_units_label": "来源族标识",
+  "status": "ready",
+  "teacher_distillation": 0
+}

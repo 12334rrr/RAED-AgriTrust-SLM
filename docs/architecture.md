@@ -133,3 +133,9 @@ dense 路径只有代码，没有实测结果：BGE-M3 权重 revision 未锁定
 `open_license_training`校验逐版本官方条款与本机用途；`paragraph_license_recovery`从原06版实际来源/许可隔离决定接续，保留所有旧记录及用途，逐篇重验886个来源和原XML数学/质量范围，再精确去重并重建导出/索引。原producer不修改，稳定旧全量审计仅在闭包哈希仍匹配时复用。新per-source训练依据与决定ID独立生成，不批量修改旧源台账或外发门禁。
 
 当前`active-paragraph-cpt.json`指向`pmc-paragraph-license-recovery-20261105-01`：129,548段/5,461篇，新增20,181段；5461来源URL/5454非空DOI，7篇缺DOI保持null。实际完整CPU4049批，末12；同一`ParagraphData`消费契约、现有页面/API及流式下载继续使用。R1–R4仍未通过，新增源文不计作教师R3，详见ADR-0030及当前训练指南。
+
+## 2026-11-05显式定义证据SFT
+
+`paragraph_definition_training`复核CPT真实全量审计与冻结闭包，扫描全部129,548段，以来源内显式定义关系和既有逐字引用三关生成训练格式；不是教师自由生成。新增内容回放原JATS/校验和/具体主许可/署名/定义与段落坐标，排除765个保留来源族、93个dev/test定义和原55/旧23重复主体/全文。
+
+第一阶段113条从未激活，`paragraph_definition_scope`独立隔离其中16条主语、缩写、指代或心理/临床主题问题。原55组逐条保留，最终新增42组/41来源URL/41DOI，当前97组（en94/zh3）、77来源族标识。原生产者与候选manifest均保留；通用`TrainingData`拒绝预发布及未知扩展协议，允许当前scope契约。当前活动指针经完整验证后原子切换，实际回滚和现有页面/下载/CPU加载通过。详见ADR-0031及`docs/data/paragraph-definitions.zh-CN.md`；不累计为百万R1或正式教师R3，领域/概念/数学语义与独立指标仍未验收。

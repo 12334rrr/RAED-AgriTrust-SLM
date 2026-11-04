@@ -1,6 +1,8 @@
-# 当前可用训练数据：55组完整定义
+# AGROVOC原批：55组完整定义
 
-直接打开[可用训练数据](http://127.0.0.1:8767/training-data)。当前活动 `agrovoc-definition-training-20261104-02`：**55组（中文3、英文52），36个来源作品族**。每组有知识正文、证据问答、训练messages三个视图，数量不相加。可检索“保护性农业”“livestock”“soil”，查看来源与三关，下载实际训练文件。浏览器下载与冻结导出已逐字节核对。
+当前默认发布已接续为97组，其中原批55组完整保留，另新增42组论文定义；见[当前使用指南](paragraph-definitions.zh-CN.md)。以下55组文件与显式manifest仍可独立复现，为原批历史说明。
+
+直接打开[可用训练数据](http://127.0.0.1:8767/training-data)。原发布 `agrovoc-definition-training-20261104-02`：**55组（中文3、英文52），36个来源作品族**。每组有知识正文、证据问答、训练messages三个视图，数量不相加。可检索“保护性农业”“livestock”“soil”，查看来源与三关，下载实际训练文件。原批浏览器下载与冻结导出已逐字节核对。
 
 数据在本机 `data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/`：
 
