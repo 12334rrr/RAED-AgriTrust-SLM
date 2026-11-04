@@ -20,6 +20,9 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/quality-data": ("quality-data.html", "text/html; charset=utf-8"),
           "/quality-data.js": ("quality-data.js", "text/javascript; charset=utf-8"),
           "/quality-data.css": ("quality-data.css", "text/css; charset=utf-8"),
+          "/training-data": ("training-data.html", "text/html; charset=utf-8"),
+          "/training-data.js": ("training-data.js", "text/javascript; charset=utf-8"),
+          "/training-data.css": ("training-data.css", "text/css; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
@@ -86,6 +89,21 @@ def handler_for(snapshot: Snapshot):
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                elif parsed.path in ('/api/training-data','/api/training-data-records','/api/training-data-record','/api/training-data-export'):
+                    from ..training_data import TrainingData
+                    training = None
+                    try:
+                        training = TrainingData(snapshot.root)
+                        if parsed.path == '/api/training-data': result = training.summary()
+                        elif parsed.path == '/api/training-data-records': result = training.page(arg('view'),arg('q'),int(arg('after','0')),int(arg('limit','10')))
+                        elif parsed.path == '/api/training-data-record': result = training.detail(arg('id'),arg('view'))
+                        else:
+                            self.send_bytes(training.export(arg('role','messages_train'),arg('view')).read_bytes(),'application/x-ndjson; charset=utf-8')
+                            return
+                    except (ValueError,OSError,KeyError,StopIteration):
+                        raise DashboardError('训练数据版本未通过核验或已变化，请刷新；不会使用未放行候选。')
+                    finally:
+                        if training is not None: training.close()
                 elif parsed.path in ('/api/quality-data', '/api/quality-data-records', '/api/quality-data-record'):
                     from ..quality_view import QualityView
                     quality = None

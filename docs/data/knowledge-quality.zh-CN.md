@@ -32,3 +32,7 @@ PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/v
 当前54条中文审查是AI诊断，非专家或获授权人工审核；其中药用/临床/非农用途、年代条件和数值范围问题已经逐条记录，不能改成真人署名。1,783条分层样本是诊断/后续校准样本，没有总体质量推断，质量区间仍为null。
 
 新的合法审核输入使用 `qualify_knowledge.py build --protocol ... --reviews ... --roster ... --run-id 新编号` 全量重算，核验后原子更新活动入口，不覆盖旧run。安全命中、高风险条件未解决或评测族不能靠普通质量accept绕过。R2评测原文需专门评测用途质量适配器，当前生产train族筛选不能拿来替代它。
+
+## 已落实的自动可用出口
+
+普通低风险、可确证的源文定义已按ADR0026形成首批23组本机可训练数据，另有独立用途清单和加载器：[打开训练数据](http://127.0.0.1:8767/training-data)、[直接使用指南](source-bound-training.zh-CN.md)。本页r1-quality-evidence-v1严格验收视图保留原结论；其0不再代表本机所有用途的可用数。新数据按确定规则和原始许可证明用途，不伪造人工审核/校准，也不修改旧冻结协议。

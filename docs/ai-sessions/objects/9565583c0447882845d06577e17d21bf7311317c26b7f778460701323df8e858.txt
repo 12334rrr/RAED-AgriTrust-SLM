@@ -1,0 +1,29 @@
+{
+  "accepted_knowledge": 23,
+  "accepted_source_articles": 20,
+  "declared_definitions": 24,
+  "evidence_qa_train": 23,
+  "expert_verified": 0,
+  "formal_R1_R4_completion": false,
+  "human_review_performed": false,
+  "input_reading_rows_scanned": 12262,
+  "language": "en",
+  "messages_train": 23,
+  "model_training_performed": false,
+  "notice": "可直接用于本机证据使用SFT和检索：确定规则抽取、逐篇许可复核；未进行专家审核、教师蒸馏或模型训练效果验收。",
+  "quality_scope": "Reported definition in supplied original agricultural research; no current-use or general truth claim.",
+  "quarantined_definitions": 1,
+  "role_status": {
+    "evidence_qa": "ready",
+    "knowledge": "ready",
+    "messages_train": "ready"
+  },
+  "schema_version": "source-bound-training-v1",
+  "selected_original_chunks": 23,
+  "semantic_duplicate_recall": null,
+  "source_errors": {},
+  "source_fact_accuracy": null,
+  "source_rights_audited": 21,
+  "status": "ready",
+  "teacher_distillation": 0
+}

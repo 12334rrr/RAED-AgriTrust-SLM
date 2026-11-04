@@ -1,0 +1,238 @@
+{
+  "baseline_git": "d73cff2",
+  "counts_not_additive": "23 groups, three consumption views",
+  "expected_exit": 0,
+  "formal_R1_R4_completion": false,
+  "local_artifacts": [
+    {
+      "bytes": 33791,
+      "mtime_ns": 1793772958066934786,
+      "path": "data/processed/source-bound-training/source-bound-training-20261104-02/manifest.json",
+      "sha256": "fa1bb360c19ed64953c38e96d777545d21c4ec1acf67afe428e68aa181d35c3c"
+    },
+    {
+      "bytes": 1029,
+      "mtime_ns": 1793772955860321499,
+      "path": "data/processed/source-bound-training/source-bound-training-20261104-02/report.json",
+      "sha256": "9565583c0447882845d06577e17d21bf7311317c26b7f778460701323df8e858"
+    },
+    {
+      "bytes": 317,
+      "mtime_ns": 1793772958628088961,
+      "path": "data/manifests/active-source-bound-training.json",
+      "sha256": "2e36a9142e8b949303dfae3c08c2b13cfed551285c5b9015224e54fd15bcf493"
+    },
+    {
+      "bytes": 1047,
+      "mtime_ns": 1793772372195122515,
+      "path": "data/interim/first-qualified-20261104-01/_license-evidence.json",
+      "sha256": "55e482abcf9819a689e150b74a918692bc3ba97301a09888ba5e55eccfc2eb62"
+    },
+    {
+      "bytes": 23129,
+      "mtime_ns": 1793773524113473762,
+      "path": "README.md",
+      "sha256": "62fd6d1638c1ed77ea0d2def334d39622f2300c4cd0850a758025b2f5c11d563"
+    },
+    {
+      "bytes": 4647,
+      "mtime_ns": 1793773524113919928,
+      "path": "docs/data/knowledge-quality.zh-CN.md",
+      "sha256": "698da68aac4ae6e7bb869c32aa2dd190c7c5fc3b520f0bc926bcabfba2551786"
+    },
+    {
+      "bytes": 4131,
+      "mtime_ns": 1793773524048368295,
+      "path": "docs/data/source-bound-training.zh-CN.md",
+      "sha256": "c5ecfec947b997be69bc202d8bbb3480966f8abf843b635544ba58bb0d0687be"
+    },
+    {
+      "bytes": 3428,
+      "mtime_ns": 1793773524047864547,
+      "path": "docs/adr/0026-usable-source-bound-training.md",
+      "sha256": "aa9fc4f77a8eb879b395b2d22de60911d418a99f35c7131cfe7d3b2c71311d01"
+    },
+    {
+      "bytes": 5711,
+      "mtime_ns": 1793772372197491260,
+      "path": "configs/data/source-bound-training-20261104-01.json",
+      "sha256": "b9c78a6977ae0dce4980651477dd24f774f29b96568202e772c846d96366333e"
+    },
+    {
+      "bytes": 1168,
+      "mtime_ns": 1793772539110553624,
+      "path": "scripts/release_source_bound_training.py",
+      "sha256": "c3f283da4689a95d0564901be14f77c9ca9061ebe065b473971b0cd8e7f87b87"
+    },
+    {
+      "bytes": 1087,
+      "mtime_ns": 1793772788530470610,
+      "path": "scripts/consume_source_bound_training.py",
+      "sha256": "66e07d7e26fda7aa8b72d121cf2c9d30a957ac3ac1e26198cff8ac33c2c17318"
+    },
+    {
+      "bytes": 22601,
+      "mtime_ns": 1793772954959284279,
+      "path": "src/raed_agritrust/source_bound_training.py",
+      "sha256": "f9b6012409d6cfa8e8271b9f659e10e720fb03a3dd23557def433580ca715d18"
+    },
+    {
+      "bytes": 5130,
+      "mtime_ns": 1793772788530136735,
+      "path": "src/raed_agritrust/training_data.py",
+      "sha256": "3b04c0829f072a658bb5e87dd1065a8e4b20c3fef47b16a4a5d2bd891baeb9ea"
+    },
+    {
+      "bytes": 17856,
+      "mtime_ns": 1793772866166699939,
+      "path": "src/raed_agritrust/dashboard/server.py",
+      "sha256": "fbd8ceef34cdb3c0ec518382e64c07160b9491b3a673b134b3c2811c9e74ad7b"
+    },
+    {
+      "bytes": 2192,
+      "mtime_ns": 1793772866169309099,
+      "path": "src/raed_agritrust/dashboard/static/library.html",
+      "sha256": "09c3fd53e909830675f6736a3f5017836dc37ebd266fd788ab56143b223df16c"
+    },
+    {
+      "bytes": 1344,
+      "mtime_ns": 1793772866167134271,
+      "path": "src/raed_agritrust/dashboard/static/training-data.html",
+      "sha256": "176e90f0fd1ee6a2414f7b6304abaea1c2d63850f57c69ff65167fb26be53796"
+    },
+    {
+      "bytes": 1619,
+      "mtime_ns": 1793773299112024251,
+      "path": "src/raed_agritrust/dashboard/static/training-data.css",
+      "sha256": "9ee34d642e1a39fc7cc9360d13489fe25d71e6dba8f43c7f384021c125f8d4cb"
+    },
+    {
+      "bytes": 2659,
+      "mtime_ns": 1793772866167626020,
+      "path": "src/raed_agritrust/dashboard/static/training-data.js",
+      "sha256": "665df3b284ae93d1ea0743e3464e01443bafa7cc07fcf4f0feb9789f8a8983cf"
+    },
+    {
+      "bytes": 4268,
+      "mtime_ns": 1793772666507963315,
+      "path": "tests/test_source_bound_training.py",
+      "sha256": "67a39908addb8ff0317ac08460c06977dc695020b69ec50afb04ad1fbbea380c"
+    },
+    {
+      "bytes": 4022,
+      "mtime_ns": 1793773044995751046,
+      "path": "tests/test_training_data.py",
+      "sha256": "3805c8ec590eabad48cfb4f94990ae577e09157c7ca8e209780c87b753f13ae5"
+    },
+    {
+      "bytes": 7177,
+      "mtime_ns": 1793773860827208951,
+      "path": "docs/ai-sessions/2026-11-04-first-usable-training-data.md",
+      "sha256": "104d4c9759560faab89045b00cfed41bb722d8c1d8566473a967cef7595cf63c"
+    },
+    {
+      "bytes": 21396,
+      "mtime_ns": 1793362631365273428,
+      "path": "src/raed_agritrust/auto_release/licensed_articles.py",
+      "sha256": "100e20627b5fd419f00c77e96824671ec3e57b6029a1b69e390337daa8bc7526"
+    },
+    {
+      "bytes": 11170,
+      "mtime_ns": 1791564074813477400,
+      "path": "src/raed_agritrust/auto_release/ledger_v2.py",
+      "sha256": "c1e2fd3973e890fcd679270ed81e2ab9106ece2e2eb531717375325e1df98ba7"
+    },
+    {
+      "bytes": 12686,
+      "mtime_ns": 1791598147483304900,
+      "path": "src/raed_agritrust/auto_release/index_v2.py",
+      "sha256": "4856bd25695ad651b2fa47c0cbd08670ce726046e40aeed5bc7985b859c43b27"
+    },
+    {
+      "bytes": 15638,
+      "mtime_ns": 1793678518085053014,
+      "path": "src/raed_agritrust/data_completion.py",
+      "sha256": "931e9b329963c470e6f37b7dfa02ef5686f8010d75e1a21b08908c12bdc89001"
+    },
+    {
+      "bytes": 7102,
+      "mtime_ns": 1791418286260551500,
+      "path": "src/raed_agritrust/data_pipeline/contract.py",
+      "sha256": "f34248f547ff9831583705197708c9b04487e4637733120388fe4bd7bd17bcca"
+    },
+    {
+      "bytes": 6676,
+      "mtime_ns": 1791394786195303800,
+      "path": "src/raed_agritrust/data_pipeline/store.py",
+      "sha256": "fdb052d83ebe014eed2fee8d1349083454851bab7ef7c08dfed8b1ece79711bd"
+    },
+    {
+      "bytes": 3911,
+      "mtime_ns": 1792847904646910186,
+      "path": "src/raed_agritrust/data_pipeline/jats.py",
+      "sha256": "e32e93e9a156a552a1901b6340521522d9d7c71499d201c5987cec0bddd16a7e"
+    },
+    {
+      "bytes": 33589,
+      "mtime_ns": 1792848145664069120,
+      "path": "src/raed_agritrust/data_pipeline/pipeline.py",
+      "sha256": "66971c91665a7b508f7847672cda09d7a612f7084440aa27ed08bad39bbdafca"
+    },
+    {
+      "bytes": 4063,
+      "mtime_ns": 1793723439603915926,
+      "path": "src/raed_agritrust/evaluation_reservations.py",
+      "sha256": "16d1c35c1e82cb8868e35a6466ce51666cf55e1a51279264053dc0780180321f"
+    },
+    {
+      "bytes": 25219,
+      "mtime_ns": 1793767658969918456,
+      "path": "src/raed_agritrust/knowledge_quality.py",
+      "sha256": "b1ab231ddd0e37cf35d212c28880dbbe1109e07ca4a26fab057342fa113c7c11"
+    },
+    {
+      "bytes": 21484,
+      "mtime_ns": 1793758391682561101,
+      "path": "src/raed_agritrust/reference_library.py",
+      "sha256": "7d44d6c5109091b89c8daab496b63c955050748f78060cc911d861afa35a86f2"
+    },
+    {
+      "bytes": 32899,
+      "mtime_ns": 1793686445843894282,
+      "path": "src/raed_agritrust/selection_view.py",
+      "sha256": "ecf0a926a5b1c18b217d830f09152e5a5bbe40c4196638d2469c91a7f979766f"
+    },
+    {
+      "bytes": 16117,
+      "mtime_ns": 1791217748276803800,
+      "path": "src/raed_agritrust/sources.py",
+      "sha256": "ad26a4ff92e9f6230f9ec518110115fd390fb95246bd1214249b3443939fc996"
+    },
+    {
+      "bytes": 9563,
+      "mtime_ns": 1793773952337821616,
+      "path": "docs/research/source-bound-training-20261104-01/report.json",
+      "sha256": "5e82c0975386198fbdfda1afb87df317aadf1a75e10a6c9407b8af56cf0d40d7"
+    },
+    {
+      "bytes": 6722,
+      "mtime_ns": 1793773697469325171,
+      "path": "docs/research/source-bound-training-20261104-01/progress.md",
+      "sha256": "555320a5d3c90f4e25a7c2a140bb437ef5907807e5061acc7978019480dada9b"
+    },
+    {
+      "bytes": 1120,
+      "mtime_ns": 1793773697439486702,
+      "path": "docs/research/source-bound-training-20261104-01/data-evidence.json",
+      "sha256": "2f26c4e7d19dc9c640d88bda0cb01e8634106a99bd61ed8d1841b4309036cdfd"
+    }
+  ],
+  "ready_roles": [
+    "knowledge",
+    "evidence_qa",
+    "messages_train"
+  ],
+  "schema_version": "source-bound-training-delivery-v1",
+  "scope": "Local automatic source-bound training only, not full topic acceptance",
+  "verify_command": "PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/release_source_bound_training.py --root . --manifest data/processed/source-bound-training/source-bound-training-20261104-02/manifest.json"
+}

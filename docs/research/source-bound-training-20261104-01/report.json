@@ -1,0 +1,278 @@
+{
+  "actual_frozen_rights_clause_audit": {
+    "AI_specific_or_conflicting_license_clauses": 0,
+    "checks": [
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc11628900.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12375851.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12409263.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12806860.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12806882.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12806920.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12807035.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12807276.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc12871568.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13513543.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13529940.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13564736.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13586006.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13586641.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13611007.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13613886.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13625210.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13638696.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13666723.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13667159.json",
+        "issues": []
+      },
+      {
+        "audit_path": "data/processed/source-bound-training/source-bound-training-20261104-02/rights-audit-pmc-pmc13671108.json",
+        "issues": []
+      }
+    ],
+    "scope": "Only the frozen 21 actual article permission statements, not a general future-source validator.",
+    "sources_checked": 21
+  },
+  "baseline_git": "d73cff2",
+  "consumer": {
+    "actual_batch_sizes": [
+      8,
+      8,
+      7
+    ],
+    "evidence_qa": 23,
+    "knowledge": 23,
+    "messages_train": 23,
+    "model_training_performed": false,
+    "status": "loaded",
+    "validated_rows": 23,
+    "view": "fa1bb360c19ed64953c38e96d777545d21c4ec1acf67afe428e68aa181d35c3c"
+  },
+  "current_release": {
+    "accepted_knowledge": 23,
+    "accepted_source_articles": 20,
+    "declared_definitions": 24,
+    "evidence_qa_train": 23,
+    "expert_verified": 0,
+    "formal_R1_R4_completion": false,
+    "human_review_performed": false,
+    "input_reading_rows_scanned": 12262,
+    "language": "en",
+    "messages_train": 23,
+    "model_training_performed": false,
+    "notice": "可直接用于本机证据使用SFT和检索：确定规则抽取、逐篇许可复核；未进行专家审核、教师蒸馏或模型训练效果验收。",
+    "quality_scope": "Reported definition in supplied original agricultural research; no current-use or general truth claim.",
+    "quarantined_definitions": 1,
+    "role_status": {
+      "evidence_qa": "ready",
+      "knowledge": "ready",
+      "messages_train": "ready"
+    },
+    "schema_version": "source-bound-training-v1",
+    "selected_original_chunks": 23,
+    "semantic_duplicate_recall": null,
+    "source_errors": {},
+    "source_fact_accuracy": null,
+    "source_rights_audited": 21,
+    "status": "ready",
+    "teacher_distillation": 0
+  },
+  "current_run": "source-bound-training-20261104-02",
+  "fix": "Restored existing ADR0006 automatic, source-bound consumption route instead of requiring human/calibration for every ordinary item; preserved strict prior qualification outputs.",
+  "formal_R1_R4_complete": false,
+  "gpu_runs": 0,
+  "gui": {
+    "actions": [
+      "load real counts and actual QA",
+      "query rhizosphere",
+      "view full source, rights, three filters and messages",
+      "download actual messages",
+      "reload final layout"
+    ],
+    "screenshot": {
+      "bytes": 87338,
+      "mtime_ns": 1793773452368871155,
+      "path": "data/interim/first-qualified-20261104-01/_training-data-root-final.png",
+      "sha256": "86d448d08186f72f96e37f9e1ea7584d3f2e6efadcd27a176b41b1b34cc5553f"
+    },
+    "status": "verified",
+    "tab_id": "3",
+    "url": "http://127.0.0.1:8767/training-data"
+  },
+  "http": {
+    "counts_not_additive": "23 groups in three consumption views, not 69 independent examples",
+    "exports": [
+      {
+        "bytes": 95130,
+        "path": "/Users/wangchunbo/Downloads/source-bound-training-20261104-02-knowledge.jsonl",
+        "role": "knowledge",
+        "rows": 23,
+        "sha256": "44a9ac863840d8bc245139956c38d7aa6dce49c66607bc88b26579591927800e"
+      },
+      {
+        "bytes": 128130,
+        "path": "/Users/wangchunbo/Downloads/source-bound-training-20261104-02-evidence-qa-train.jsonl",
+        "role": "evidence_qa",
+        "rows": 23,
+        "sha256": "a6d421202e798312f7bf96dea997e72ee3c20bdefcfe958bd968cffc10e8dc43"
+      },
+      {
+        "bytes": 64319,
+        "path": "/Users/wangchunbo/Downloads/source-bound-training-20261104-02-messages-train.jsonl",
+        "role": "messages_train",
+        "rows": 23,
+        "sha256": "a0bc83e09d8856f35d31b155a41e9c47b814312efbf50ec896fb27507fa4215d"
+      }
+    ],
+    "gui_download": {
+      "matches_canonical_messages": true,
+      "path": "/Users/wangchunbo/Downloads/messages-train.jsonl"
+    },
+    "http_checks": [
+      {
+        "bytes": 1040,
+        "path": "/api/training-data",
+        "seconds": 0.0124,
+        "status": 200
+      },
+      {
+        "bytes": 55876,
+        "path": "/api/training-data-records",
+        "seconds": 0.0048,
+        "status": 200
+      },
+      {
+        "bytes": 55257,
+        "path": "/api/training-data-records",
+        "seconds": 0.0046,
+        "status": 200
+      },
+      {
+        "bytes": 17379,
+        "path": "/api/training-data-records",
+        "seconds": 0.0045,
+        "status": 200
+      },
+      {
+        "bytes": 5959,
+        "path": "/api/training-data-records",
+        "seconds": 0.0044,
+        "status": 200
+      },
+      {
+        "bytes": 13125,
+        "path": "/api/training-data-record",
+        "seconds": 0.0043,
+        "status": 200
+      },
+      {
+        "negative": "stale_foreign_or_unsafe_role",
+        "path": "/api/training-data-records",
+        "status": 400
+      },
+      {
+        "negative": "stale_foreign_or_unsafe_role",
+        "path": "/api/training-data-record",
+        "status": 400
+      },
+      {
+        "negative": "stale_foreign_or_unsafe_role",
+        "path": "/api/training-data-export",
+        "status": 400
+      }
+    ],
+    "scope": "Actual data loading, UI and retrieval diagnostics; no model training or independent Hit@5 claim"
+  },
+  "independent_counts": {
+    "global_semantic_duplicate_recall": null,
+    "groups": 23,
+    "overlapping_definition_spans": [],
+    "source_articles": 20,
+    "split_counts": {
+      "train": 23
+    },
+    "unique_knowledge": 23,
+    "unique_original_context_chunks": 22,
+    "unique_questions": 23
+  },
+  "new_official_license_evidence_pages": 2,
+  "new_training_raw_downloads": 0,
+  "original_runs_preserved": [
+    "source-bound-training-20261104-01"
+  ],
+  "paid_calls": 0,
+  "runtime": {
+    "dashboard_pid": 37615,
+    "existing_compatibility_runtime": "mwparserfromhell 0.7.2",
+    "host": "127.0.0.1",
+    "new_dependencies": 0,
+    "port": 8767,
+    "python": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python"
+  },
+  "schema_version": "source-bound-training-delivery-report-v1",
+  "teacher_calls": 0,
+  "tests": {
+    "log": "data/interim/first-qualified-20261104-01/_tests.log",
+    "new": 10,
+    "passed": 904,
+    "seconds": 6.877,
+    "total": 904
+  }
+}
