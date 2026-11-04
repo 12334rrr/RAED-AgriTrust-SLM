@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 import tempfile
+import shutil
+from copy import deepcopy
 import unittest
 from raed_agritrust.source_bound_training import sample,VERSION
 from raed_agritrust.training_data import TrainingData
@@ -48,6 +50,27 @@ class TrainingConsumerTests(unittest.TestCase):
     def test_copied_manifest_cannot_authorize_an_unbound_role(self):
         other=self.root/'other';other.mkdir();(other/'manifest.json').write_bytes((self.out/'manifest.json').read_bytes());(other/'report.json').write_bytes((self.out/'report.json').read_bytes())
         with self.assertRaisesRegex(ValueError,'unbound'):TrainingData(self.root,binding(self.root,other/'manifest.json'))
+
+    def test_search_paginates_all_matches_beyond_the_retriever_cap(self):
+        knowledge=json.loads((self.out/'knowledge.jsonl').read_text());qa=json.loads((self.out/'evidence-qa-train.jsonl').read_text());message=json.loads((self.out/'messages-train.jsonl').read_text())
+        cs=[];qs=[];ms=[]
+        for i in range(80):
+            c,q,m=deepcopy(knowledge),deepcopy(qa),deepcopy(message)
+            c['chunk_id']=str(i);q['citation']['chunk_id']=str(i);q['sample_id']=str(i);q['row_sha256']=row_hash(q)
+            m['sample_id']=str(i);m['evidence_sample_id']=str(i);m['row_sha256']=row_hash(m)
+            cs.append(c);qs.append(q);ms.append(m)
+        for name,rows in [('knowledge.jsonl',cs),('evidence-qa-train.jsonl',qs),('messages-train.jsonl',ms)]:
+            (self.out/name).write_text(''.join(json.dumps(r)+'\n'for r in rows))
+        shutil.rmtree(self.out/'index')
+        build_sharded_index(self.out/'knowledge.jsonl',self.out/'index',corpus_sha256=binding(self.root,self.out/'knowledge.jsonl')['sha256'],n_shards=1,log=lambda _:None)
+        dump(self.out/'report.json',dict(accepted_knowledge=80,evidence_qa_train=80,messages_train=80));self.freeze()
+        v=TrainingData(self.root,self.ref);self.addCleanup(v.close)
+        found=[];after=0
+        while True:
+            page=v.page(v.view,'rhizosphere',after=after,limit=20);self.assertEqual(page['total'],80);found.extend(r['sample_id']for r in page['items'])
+            if page['next_cursor']is None:break
+            after=page['next_cursor']
+        self.assertEqual(len(found),80);self.assertEqual(len(set(found)),80)
 
 
 if __name__=='__main__':unittest.main()

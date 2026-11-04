@@ -1,0 +1,253 @@
+{
+  "as_of": "2026-11-04",
+  "citation_exclusions": [
+    "\\bcited in\\b",
+    "\\b(?:Pearson|Wiley|Springer|Elsevier|CABI|CAB International|IUFRO|EUROFISH|CIRAD|Rikolto|RUAF|MONRE|MAF|Ministry)\\b",
+    "\\bFAO\\s*(?:&|and)\\s*WHO\\b",
+    "版权|版权所有|保留所有权利|all rights reserved"
+  ],
+  "dev_fraction": 0.1,
+  "domain_roots": [
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_203",
+      "label": "agriculture",
+      "requested": "agriculture"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_211",
+      "label": "agronomy",
+      "requested": "agronomy"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_5976",
+      "label": "crop production",
+      "requested": "crop production"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_7156",
+      "label": "soil",
+      "requested": "soil"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_5956",
+      "label": "plant breeding",
+      "requested": "plant breeding"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_5993",
+      "label": "plants",
+      "requested": "plants"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_4397",
+      "label": "livestock",
+      "requested": "livestock"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_8532",
+      "label": "animal husbandry",
+      "requested": "animal husbandry"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_8673",
+      "label": "agricultural engineering",
+      "requested": "agricultural engineering"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_3055",
+      "label": "forestry",
+      "requested": "forestry"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_2934",
+      "label": "fisheries",
+      "requested": "fisheries"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_550",
+      "label": "aquaculture",
+      "requested": "aquaculture"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_3954",
+      "label": "irrigation",
+      "requested": "irrigation"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_8672",
+      "label": "agricultural economics",
+      "requested": "agricultural economics"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_37969",
+      "label": "food processing",
+      "requested": "food processing"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_1972",
+      "label": "crops",
+      "requested": "crops"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_25189",
+      "label": "plant physiology",
+      "requested": "plant physiology"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_5954",
+      "label": "plant anatomy",
+      "requested": "plant anatomy"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_92381",
+      "label": "agroecology",
+      "requested": "agroecology"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_49913",
+      "label": "agricultural practices",
+      "requested": "agricultural practices"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_3671",
+      "label": "horticulture",
+      "requested": "horticulture"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_8325",
+      "label": "water resources",
+      "requested": "water resources"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_330883",
+      "label": "soil properties",
+      "requested": "soil properties"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_7176",
+      "label": "soil management",
+      "requested": "soil management"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_7170",
+      "label": "soil fertility",
+      "requested": "soil fertility"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_7160",
+      "label": "soil biology",
+      "requested": "soil biology"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_7161",
+      "label": "soil chemistry",
+      "requested": "soil chemistry"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_16379",
+      "label": "plant nutrition",
+      "requested": "plant nutrition"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_5962",
+      "label": "plant diseases",
+      "requested": "plant diseases"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_10176",
+      "label": "crop yield",
+      "requested": "crop yield"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_3500",
+      "label": "harvesting",
+      "requested": "harvesting"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_8689",
+      "label": "agrometeorology",
+      "requested": "agrometeorology"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_2799",
+      "label": "farm management",
+      "requested": "farm management"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_2807",
+      "label": "farming systems",
+      "requested": "farming systems"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_8678",
+      "label": "agricultural products",
+      "requested": "agricultural products"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_36669",
+      "label": "agroecosystems",
+      "requested": "agroecosystems"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_2867",
+      "label": "fertilizers",
+      "requested": "fertilizers"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_437",
+      "label": "animal production",
+      "requested": "animal production"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_27925",
+      "label": "animal nutrition",
+      "requested": "animal nutrition"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_13434",
+      "label": "plant morphology",
+      "requested": "plant morphology"
+    },
+    {
+      "concept": "http://aims.fao.org/aos/agrovoc/c_49985",
+      "label": "plant genetics",
+      "requested": "plant genetics"
+    }
+  ],
+  "fact_accuracy": "not_measured",
+  "hardening_basis": "Prepublication counterexamples: third-party/joint sources, future citation year, incomplete labels, and DOI/handle/PDF publication aliases; no threshold or split seed tuning.",
+  "input_manifest": {
+    "bytes": 5523,
+    "mtime_ns": 1792856790509904101,
+    "path": "data/manifests/global-agrovoc-normalized-20261024-01/consumption.json",
+    "sha256": "957819697cc43e01bfa1c911c251b01103efc3b970da39e2bd840f262715d81d"
+  },
+  "known_incomplete_preferred_labels": [
+    "非充分灌",
+    "社区渔"
+  ],
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "max_definition_chars": 2000,
+  "min_definition_chars": 40,
+  "raw_max_expanded_bytes": 4294967296,
+  "raw_max_line_bytes": 2097152,
+  "required_nonempty_roles": [
+    "knowledge",
+    "evidence_qa",
+    "messages_train"
+  ],
+  "rights_evidence": {
+    "bytes": 1559,
+    "mtime_ns": 1793782975581101578,
+    "path": "data/interim/data-expansion-20261104-01/_rights-evidence.json",
+    "sha256": "687c54e3b59eb43daa68062378365ff756fbf87fee0234499736443ef4bf96ec"
+  },
+  "risk_policy": "Exclude pesticide application, human clinical, legal-advice and dosage signals; source definitions are not application recommendations",
+  "schema_version": "typed-definition-training-v1",
+  "source_policy": "Explicit FAO document DOI or FAO host in AGROVOC definition provenance only",
+  "split_seed": "agrovoc-definition-family-20261104-01",
+  "train_fraction": 0.8
+}

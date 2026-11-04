@@ -488,6 +488,14 @@ function renderAcceptance() {
   head.box.prepend(tabBar);
   head.box.append(make('p', 'chart-note', '“正式确认 0”表示尚无完成全部资格判定并放行的记录，不表示候选全部不合格。R1 的资格判定、合格 ID 导出和完整验收器仍待补齐，并非每条都要求专家手审；用途权利与质量证据须逐项满足。尚未评定、已隔离和已判不合格分别解释；R2 命中率未测时不是 0%。'));
   $('acceptance').replaceChildren(head.box);
+  const usableTraining = make('p', 'chart-note', '正在核验当前可使用训练出口…');
+  head.box.append(usableTraining);
+  api('/api/training-data').then(d => {
+    if (!usableTraining.isConnected) return;
+    if (d.status !== 'ready') throw Error('training release unavailable');
+    const link = make('a', '', '查看正文、问答、训练内容与下载'); link.href = '/training-data';
+    usableTraining.replaceChildren(document.createTextNode(`当前自动协议可用：${num(d.accepted_knowledge)} 条知识、${num(d.evidence_qa_train)} 条证据问答、${num(d.messages_train)} 条训练 messages，是同一批数据的三个视图，不相加；并非零条可用。课题验收和教师蒸馏仍独立统计。 `), link);
+  }).catch(() => {if (usableTraining.isConnected) usableTraining.textContent = '训练出口当前未通过完整性核验，不沿用旧可用数量。';});
   const annotation = make('p', 'chart-note', '正在读取当前评测候选审计…');
   head.box.append(annotation);
   api('/api/evaluation-candidates').then(d => {

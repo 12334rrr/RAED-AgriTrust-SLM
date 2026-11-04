@@ -1,0 +1,47 @@
+{
+  "accepted_by_split": {
+    "dev": 26,
+    "test": 10,
+    "train": 128
+  },
+  "accepted_knowledge": 128,
+  "accepted_source_units": 51,
+  "agricultural_domain_concepts": 1032,
+  "evidence_qa_train": 128,
+  "expert_verified": 0,
+  "formal_R1_R4_completion": false,
+  "human_review_performed": false,
+  "input_definition_rows": 14075,
+  "languages": {
+    "en": 103,
+    "zh": 25
+  },
+  "messages_train": 128,
+  "model_training_performed": false,
+  "notice": "中英文完整术语定义，可用于本机证据使用SFT和检索；逐条RDF关系、原件和许可已核对。不是农事施用建议；未进行专家事实复核、教师蒸馏或模型效果验收。",
+  "quarantine_reasons": {
+    "declared_chinese_not_supported": 17,
+    "declared_english_not_supported": 2,
+    "definition_length": 895,
+    "definition_without_terminal_sentence": 869,
+    "high_risk_or_advice_scope": 847,
+    "invalid_or_placeholder_text": 24,
+    "missing_or_ambiguous_preferred_label": 1,
+    "outside_frozen_agricultural_domain": 13405,
+    "third_party_or_unresolved_definition_source": 11182,
+    "unbalanced_definition": 33
+  },
+  "quarantined_definitions": 13911,
+  "role_status": {
+    "evidence_qa": "ready",
+    "knowledge": "ready",
+    "messages_train": "ready"
+  },
+  "schema_version": "typed-definition-training-v1",
+  "semantic_duplicate_recall": null,
+  "source_fact_accuracy": null,
+  "source_units_label": "来源作品族",
+  "split_basis": "Full en/zh RDF inventory grouped by concept, cited-work aliases and exact normalized full definition before quality/QA; fixed hash split.",
+  "status": "ready",
+  "teacher_distillation": 0
+}

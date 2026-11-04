@@ -5,6 +5,11 @@ async function api(path, params = {}) {
   const res = await fetch(path + '?' + new URLSearchParams(params), {cache:'no-store'});
   const data = await res.json(); if (!res.ok) throw new Error(data.error || '读取失败，请刷新。'); return data;
 }
+api('/api/training-data').then(d=>{
+  if(d.status!=='ready')throw Error('当前训练版本尚未就绪');
+  const a=make('a','查看和下载可用训练数据 →');a.href='/training-data';
+  $('trainingStatus').replaceChildren(document.createTextNode(`已整理可用训练 ${d.messages_train} 组：知识正文、证据问答和 messages 均已导出；按自动协议放行，课题正式验收另计。 `),a);
+}).catch(()=>{$('trainingStatus').textContent='可用训练版本需要重新核验，请查看训练数据页和发布说明。';});
 function sourceLink(url, label) {
   const a = make('a', label);
   try {const u = new URL(url); if (u.protocol !== 'https:') return make('span', label); a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer';} catch {return make('span', label);}

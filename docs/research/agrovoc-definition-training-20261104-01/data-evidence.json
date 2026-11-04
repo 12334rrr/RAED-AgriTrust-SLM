@@ -1,0 +1,300 @@
+{
+  "active_pointer": {
+    "bytes": 327,
+    "mtime_ns": 1793789197383765278,
+    "path": "data/manifests/active-source-bound-training.json",
+    "sha256": "f5b68870fdd814ad18eff3986912551d54e0bfb034956885a064066ffcc7ddf5"
+  },
+  "actual_consumer": {
+    "actual_batch_sizes": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      7
+    ],
+    "en_search_count": 6,
+    "knowledge": 55,
+    "languages": {
+      "en": 52,
+      "zh": 3
+    },
+    "model_training_performed": false,
+    "qa": 55,
+    "status": "loaded",
+    "view": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47",
+    "zh_search_count": 2
+  },
+  "baseline_commit": "8f966e4",
+  "counts": {
+    "accepted_by_split": {
+      "dev": 83,
+      "test": 10,
+      "train": 55
+    },
+    "accepted_knowledge": 55,
+    "accepted_source_units": 36,
+    "agricultural_domain_concepts": 1032,
+    "evidence_qa_train": 55,
+    "expert_verified": 0,
+    "formal_R1_R4_completion": false,
+    "human_review_performed": false,
+    "input_definition_rows": 14075,
+    "languages": {
+      "en": 52,
+      "zh": 3
+    },
+    "messages_train": 55,
+    "model_training_performed": false,
+    "notice": "中英文完整术语定义，可用于本机证据使用SFT和检索；逐条RDF关系、原件和许可已核对。不是农事施用建议；未进行专家事实复核、教师蒸馏或模型效果验收。",
+    "quarantine_reasons": {
+      "declared_chinese_not_supported": 17,
+      "declared_english_not_supported": 2,
+      "definition_length": 895,
+      "definition_without_terminal_sentence": 869,
+      "future_citation_year_unresolved": 3,
+      "high_risk_or_advice_scope": 847,
+      "incomplete_preferred_label": 2,
+      "instruction_in_source": 1,
+      "invalid_or_placeholder_text": 24,
+      "missing_or_ambiguous_preferred_label": 1,
+      "outside_frozen_agricultural_domain": 13405,
+      "third_party_or_joint_source_rights_unresolved": 589,
+      "third_party_or_unresolved_definition_source": 11182,
+      "unbalanced_definition": 33
+    },
+    "quarantined_definitions": 13927,
+    "role_status": {
+      "evidence_qa": "ready",
+      "knowledge": "ready",
+      "messages_train": "ready"
+    },
+    "schema_version": "typed-definition-training-v1",
+    "semantic_duplicate_recall": null,
+    "source_fact_accuracy": null,
+    "source_units_label": "来源作品族",
+    "split_basis": "Full en/zh RDF inventory grouped by concept, cited-work aliases and exact normalized full definition before quality/QA; fixed hash split.",
+    "status": "ready",
+    "teacher_distillation": 0
+  },
+  "dashboard_pid": 46872,
+  "external_teacher_calls": 0,
+  "http": {
+    "actual_download_bytes": {
+      "evidence_qa": 192129,
+      "knowledge": 182284,
+      "messages_train": 113907
+    },
+    "knowledge": 55,
+    "language": {
+      "en": 52,
+      "zh": 3
+    },
+    "query_count": 2,
+    "source_license": "CC-BY-3.0-IGO",
+    "stale_view_rejected": true,
+    "status": "passed"
+  },
+  "limitations": [
+    "Not formal R1–R4 completion or expert review",
+    "Local source-bound quotation training, not teacher distillation",
+    "Semantic duplicate recall and source fact accuracy unmeasured",
+    "Local dev/test not released as full-project independent evaluation; same rhizosphere concept appears in prior PMC training"
+  ],
+  "local_validation_files": [
+    "data/interim/data-expansion-20261104-01/_all-tests-final.log",
+    "data/interim/data-expansion-20261104-01/_usable-training-final.png",
+    "data/interim/data-expansion-20261104-01/_actual-consumer-cli.json"
+  ],
+  "model_training_performed": false,
+  "new_dependencies": 0,
+  "no_new_training_raw_download": true,
+  "previous_release_verification": {
+    "actual_index_members": 23,
+    "actual_three_filter_replay": "passed",
+    "evidence_qa_train": 23,
+    "formal_R1_R4_completion": false,
+    "human_review_performed": false,
+    "knowledge": 23,
+    "messages_train": 23,
+    "notice": "可直接用于本机证据使用SFT和检索：确定规则抽取、逐篇许可复核；未进行专家审核、教师蒸馏或模型训练效果验收。",
+    "scope": "source-bound-training-v1",
+    "status": "ready",
+    "teacher_distillation": 0
+  },
+  "prior_cli": {
+    "actual_batch_sizes": [
+      8,
+      8,
+      7
+    ],
+    "evidence_qa": 23,
+    "knowledge": 23,
+    "messages_train": 23,
+    "model_training_performed": false,
+    "status": "loaded",
+    "validated_rows": 23,
+    "view": "fa1bb360c19ed64953c38e96d777545d21c4ec1acf67afe428e68aa181d35c3c"
+  },
+  "public_license_sources": {
+    "as_of": "2026-11-04",
+    "copyright_license": "CC-BY-3.0-IGO",
+    "external_teacher_released": false,
+    "human_review_performed": false,
+    "model_redistribution_released": false,
+    "owner_language_scope": [
+      "en",
+      "fr",
+      "es",
+      "ar",
+      "ru",
+      "zh"
+    ],
+    "pages": [
+      {
+        "bytes": 29361,
+        "mtime_ns": 1793777654878334494,
+        "path": "data/interim/data-expansion-20261104-01/_agrovoc-access.html",
+        "sha256": "d2ee8223883b54ddfd528df94644cebf24d4477b454d7853b5a1857b0a867c3e",
+        "url": "https://aims.fao.org/standards/agrovoc/access-agrovoc"
+      },
+      {
+        "bytes": 41971,
+        "mtime_ns": 1793779326766343861,
+        "path": "data/interim/data-expansion-20261104-01/_license-0.html",
+        "sha256": "93ddf7e4b9e665bedbb185db6f888126ceadb1f4661917ee8f868aef8e48786a",
+        "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+      },
+      {
+        "bytes": 65345,
+        "mtime_ns": 1793779331251668067,
+        "path": "data/interim/data-expansion-20261104-01/_license-1.html",
+        "sha256": "ae65d545e70e4bc78a94562abd33c89c630a3cf76b5c15169e2c2b578a47adc8",
+        "url": "https://www.fao.org/contact-us/terms/en/"
+      }
+    ],
+    "released_languages": [
+      "en",
+      "zh"
+    ],
+    "released_purposes": [
+      "download",
+      "index",
+      "local_train"
+    ],
+    "schema_version": "agrovoc-definition-rights-v1",
+    "third_party_definition_policy": "only explicit FAO publication identifier in definition hasSource; preserve exact citation; unrecognized sources quarantine",
+    "valid_until": "2027-01-26"
+  },
+  "regression": {
+    "log": {
+      "bytes": 162717,
+      "mtime_ns": 1793789359294804005,
+      "path": "data/interim/data-expansion-20261104-01/_all-tests-final.log",
+      "sha256": "dcb540ddbd3f56003276636d7c716bc67eafb5f9c8da00c7458711bf6b04446f"
+    },
+    "seconds": 6.534,
+    "status": "passed",
+    "tests": 915
+  },
+  "release": {
+    "bytes": 11001,
+    "mtime_ns": 1793788999828668320,
+    "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/manifest.json",
+    "sha256": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+  },
+  "schema_version": "agrovoc-training-delivery-evidence-v1",
+  "strict_readiness": {
+    "exit_code": 2,
+    "manifest": {
+      "bytes": 387165,
+      "mtime_ns": 1793789590343799170,
+      "path": "data/processed/data-readiness/data-readiness-20261104-03/manifest.json",
+      "sha256": "017fd234752c6f19b5640b74d1fa2ed5c641d483352635b6ee707c38240d0774"
+    },
+    "result": {
+      "R1": {
+        "actual_ids_and_exports": "passed",
+        "actual_index_members": 0,
+        "candidate_scanned": 802956,
+        "missing": [
+          "semantic quality/review evidence or qualifying corpus volume"
+        ],
+        "qualified": 0,
+        "schema_version": "r1-quality-evidence-v1",
+        "status": "in_progress",
+        "target": 1000000
+      },
+      "R2": {
+        "confidence_interval": null,
+        "dev_queries": 24,
+        "formal_queries": 0,
+        "hit_at_5": null,
+        "relationships": 1080,
+        "reviewed_queries": 0,
+        "status": "not_measured",
+        "target_hit_at_5": 0.85,
+        "test_query_candidates": 48
+      },
+      "R3": {
+        "confidence_interval": null,
+        "formal_samples": 0,
+        "generation_dataset": null,
+        "grounding_rate": null,
+        "grounding_target": 0.9,
+        "missing": [
+          "qualified train/distill/egress source release and approved teacher execution",
+          "real generation receipts, semantic three-filter evidence and independent dual review"
+        ],
+        "sample_target": 20000,
+        "status": "blocked_by_rights"
+      },
+      "R4": {
+        "candidates": 460,
+        "dimension_target": 4,
+        "dimensions": 4,
+        "expert_reviewed": 0,
+        "formal": 0,
+        "pesticide_candidates": 0,
+        "pesticide_minimum_gap": 100,
+        "pesticide_target": 100,
+        "prior_split_quarantined": 570,
+        "status": "pending_expert_review",
+        "target": 500
+      },
+      "engineering_remaining": [
+        "R1 substantive quality evidence/calibration and semantic duplicate recall; qualify sufficient real IDs",
+        "R2 qualified evaluation-source adapter, expert qrels export and measured Hit@5/CI",
+        "R3 formal generation/filter/review acceptance adapter beyond the mechanical contract",
+        "R4 qualified reviewed-item/source/safety-coverage acceptance adapter"
+      ],
+      "formal_data_completion": false,
+      "integrity": "passed",
+      "limitation": "Current frozen readiness only. R1 actual subset verifier is implemented; R2/R4 are candidate audit contracts and R3 has no formal generation dataset. This command cannot grant full R1–R4 acceptance, even if editable counters change.",
+      "schema_version": "current-data-readiness-v1",
+      "status": "in_progress",
+      "usable_reference": {
+        "purpose": "local_reference_reading_and_retrieval",
+        "records": 12262
+      }
+    }
+  },
+  "verification": {
+    "accepted_by_split": {
+      "dev": 83,
+      "test": 10,
+      "train": 55
+    },
+    "actual_index_members": 55,
+    "actual_three_filter_replay": "passed",
+    "formal_R1_R4_completion": false,
+    "human_review_performed": false,
+    "inventory_rows": 14075,
+    "knowledge": 55,
+    "original_rdf_lines_replayed": 68029,
+    "scope": "typed-definition-training-v1",
+    "status": "ready"
+  }
+}

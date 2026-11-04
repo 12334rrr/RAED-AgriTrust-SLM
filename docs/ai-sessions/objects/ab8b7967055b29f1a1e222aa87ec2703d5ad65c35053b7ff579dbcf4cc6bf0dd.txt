@@ -1,0 +1,90 @@
+{
+  "dependencies": [
+    {
+      "bytes": 27128,
+      "mtime_ns": 1793788970179906224,
+      "path": "src/raed_agritrust/typed_definition_training.py",
+      "sha256": "75472ad3ad3aa7a7c334f27c63afd61686f63743dc861379df2baad7f76f8e12"
+    },
+    {
+      "bytes": 5386,
+      "mtime_ns": 1793788560871344004,
+      "path": "src/raed_agritrust/training_data.py",
+      "sha256": "02a6c7c556045cef62d079a01a27fc4349eee7cd1bcda362abda149a93f9d223"
+    },
+    {
+      "bytes": 801,
+      "mtime_ns": 1793788560871800086,
+      "path": "scripts/release_typed_definitions.py",
+      "sha256": "cd05fd80647f41bacaa14a29bd35c64d86b64e35ac1ebbe7a889a1bc47573ddd"
+    },
+    {
+      "bytes": 1355,
+      "mtime_ns": 1793789431395887095,
+      "path": "scripts/consume_source_bound_training.py",
+      "sha256": "a566d87d09cb4b095385f3fba658f7f69a0e67da1d2a1e06ba455f2954567cb7"
+    },
+    {
+      "bytes": 7558,
+      "mtime_ns": 1793788829374354181,
+      "path": "configs/data/agrovoc-definitions-20261104-02.json",
+      "sha256": "78e733f34879ef5088f0b31b346454934e18f50f81222e9e774041c6acd6f210"
+    },
+    {
+      "bytes": 5080,
+      "mtime_ns": 1793789431396508589,
+      "path": "docs/data/agrovoc-training.zh-CN.md",
+      "sha256": "b98e0fd8b2edbc5b7a7918bcb16400a2109f63b78d65600c76a477d7270d24a7"
+    },
+    {
+      "bytes": 1344,
+      "mtime_ns": 1793789179057441901,
+      "path": "src/raed_agritrust/dashboard/static/training-data.html",
+      "sha256": "f5c33e2f03f0366ea9b0d91fb9f99f1ec7e172b53e8d681f22a4240bff6803af"
+    },
+    {
+      "bytes": 1619,
+      "mtime_ns": 1793773299112024251,
+      "path": "src/raed_agritrust/dashboard/static/training-data.css",
+      "sha256": "9ee34d642e1a39fc7cc9360d13489fe25d71e6dba8f43c7f384021c125f8d4cb"
+    },
+    {
+      "bytes": 2775,
+      "mtime_ns": 1793788560918924730,
+      "path": "src/raed_agritrust/dashboard/static/training-data.js",
+      "sha256": "435dc768f5482cae28847a03437846c030463ca4fb702f181283d204b44a15fe"
+    },
+    {
+      "bytes": 2283,
+      "mtime_ns": 1793789178995786713,
+      "path": "src/raed_agritrust/dashboard/static/library.html",
+      "sha256": "406bcbae94c56dab100ccde6d0156fb959a351353f2a90d0840c42597c9171aa"
+    },
+    {
+      "bytes": 6484,
+      "mtime_ns": 1793789178999095141,
+      "path": "src/raed_agritrust/dashboard/static/library.js",
+      "sha256": "af7a51e4b71291ed7a5b2904074a68714541b5beefa0e61136f4b16133672c4c"
+    },
+    {
+      "bytes": 112498,
+      "mtime_ns": 1793789179000320005,
+      "path": "src/raed_agritrust/dashboard/static/app.js",
+      "sha256": "3e71557b37d79124a7d5ab299a7bad486e9fbf5733b89f32198a58631abdc8bb"
+    }
+  ],
+  "evidence": {
+    "bytes": 10127,
+    "mtime_ns": 1793789726442764653,
+    "path": "docs/research/agrovoc-definition-training-20261104-01/data-evidence.json",
+    "sha256": "3548e598102e3b447f38dd7e2b5a127ccf96929ef48f8921f5eb72abe0352538"
+  },
+  "purpose": "Code/config/guide/view bindings; corpus and RDF proofs remain local",
+  "release": {
+    "bytes": 11001,
+    "mtime_ns": 1793788999828668320,
+    "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-02/manifest.json",
+    "sha256": "1a171313dd42b52da82b56cfd32fde116be27adf7f5b43393ae7e070bd2e7b47"
+  },
+  "schema_version": "agrovoc-training-delivery-v1"
+}

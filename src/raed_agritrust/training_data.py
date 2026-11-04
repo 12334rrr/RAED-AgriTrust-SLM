@@ -16,7 +16,7 @@ class TrainingData:
             if p.get('schema_version')!='active-source-bound-training-v1':raise ValueError('unknown active training release')
             manifest_ref=p['manifest']
         self.ref=manifest_ref;self.m=json.loads(self.frozen(manifest_ref).read_text());self.base=(self.root/manifest_ref['path']).parent
-        if self.m.get('schema_version')!='source-bound-training-v1':raise ValueError('unknown local training contract')
+        if self.m.get('schema_version')not in ('source-bound-training-v1','typed-definition-training-v1'):raise ValueError('unknown local training contract')
         self.outputs={r['path']:r for r in self.m['outputs']}
         for ref in self.outputs.values():self.frozen(ref)
         for path in [self.base/n for n in ROLES.values()]+[self.base/'report.json']+list((self.base/'index').glob('*')):
@@ -34,6 +34,9 @@ class TrainingData:
                     if [m.get('role')for m in row.get('messages',[])]!=['system','user','assistant']or not all(m.get('content','').strip()for m in row['messages']):raise ValueError('invalid actual training messages')
         if (self.report['accepted_knowledge'],self.report['evidence_qa_train'],self.report['messages_train'])!=(len(self.knowledge),len(self.qas),len(self.messages)):raise ValueError('training report count differs from actual rows')
         self.index=ShardedBM25Index(self.base/'index')
+        # This bounded release viewer paginates every match, rather than the
+        # production retriever's top-64-per-shard candidate pool.
+        self.index.candidate_cap=max(self.index.candidate_cap,len(self.knowledge))
 
     def frozen(self,ref):
         path=verify(self.root,ref);st=path.stat()
@@ -59,7 +62,7 @@ class TrainingData:
         if not isinstance(q,str)or len(q)>120 or type(after)is not int or after<0 or type(limit)is not int or not 1<=limit<=20:raise ValueError('invalid training page')
         items=self.qas
         if q:
-            ranked=self.index.search(q,top_k=min(64,len(self.knowledge)));order={h.chunk_id:i for i,h in enumerate(ranked)}
+            ranked=self.index.search(q,top_k=len(self.knowledge));order={h.chunk_id:i for i,h in enumerate(ranked)}
             items=sorted((r for r in items if r['citation']['chunk_id']in order),key=lambda r:order[r['citation']['chunk_id']])
         return dict(view=self.view,items=items[after:after+limit],total=len(items),next_cursor=after+limit if len(items)>after+limit else None)
 

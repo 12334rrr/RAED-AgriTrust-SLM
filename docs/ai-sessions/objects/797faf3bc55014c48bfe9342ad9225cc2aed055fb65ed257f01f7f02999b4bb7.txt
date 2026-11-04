@@ -1,0 +1,268 @@
+{
+  "config": {
+    "bytes": 6996,
+    "mtime_ns": 1793782975581530702,
+    "path": "configs/data/agrovoc-definitions-20261104-01.json",
+    "sha256": "bac01d880d3420c71de7d03394e32ebd6c12434901d70f73b457017c9b0c8426"
+  },
+  "inputs": [
+    {
+      "bytes": 5523,
+      "mtime_ns": 1792856790509904101,
+      "path": "data/manifests/global-agrovoc-normalized-20261024-01/consumption.json",
+      "sha256": "957819697cc43e01bfa1c911c251b01103efc3b970da39e2bd840f262715d81d"
+    },
+    {
+      "bytes": 1559,
+      "mtime_ns": 1793782975581101578,
+      "path": "data/interim/data-expansion-20261104-01/_rights-evidence.json",
+      "sha256": "687c54e3b59eb43daa68062378365ff756fbf87fee0234499736443ef4bf96ec"
+    },
+    {
+      "bytes": 29361,
+      "mtime_ns": 1793777654878334494,
+      "path": "data/interim/data-expansion-20261104-01/_agrovoc-access.html",
+      "sha256": "d2ee8223883b54ddfd528df94644cebf24d4477b454d7853b5a1857b0a867c3e",
+      "url": "https://aims.fao.org/standards/agrovoc/access-agrovoc"
+    },
+    {
+      "bytes": 41971,
+      "mtime_ns": 1793779326766343861,
+      "path": "data/interim/data-expansion-20261104-01/_license-0.html",
+      "sha256": "93ddf7e4b9e665bedbb185db6f888126ceadb1f4661917ee8f868aef8e48786a",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+    },
+    {
+      "bytes": 65345,
+      "mtime_ns": 1793779331251668067,
+      "path": "data/interim/data-expansion-20261104-01/_license-1.html",
+      "sha256": "ae65d545e70e4bc78a94562abd33c89c630a3cf76b5c15169e2c2b578a47adc8",
+      "url": "https://www.fao.org/contact-us/terms/en/"
+    },
+    {
+      "bytes": 2863841280,
+      "mtime_ns": 1792856763611763244,
+      "path": "data/processed/vocabulary/global-agrovoc-normalized-20261024-01/graph.sqlite",
+      "sha256": "83057aa7d023fac502e45810bd3f1d6c1545e0c5fa90c9f35b8ee8e0384d6c8b"
+    },
+    {
+      "bytes": 74107876,
+      "mtime_ns": 1792856269194096808,
+      "path": "data/raw/external/agrovoc/global-agrovoc-20261024-01/agrovoc_core.nt.zip",
+      "sha256": "bcb2bf1332fa8f344cc28996eb8be41205f5d7b1c3dc9b50ae24a53a08f815be"
+    },
+    {
+      "bytes": 362,
+      "mtime_ns": 1793724778094091845,
+      "path": "data/manifests/active-evaluation-reservations.json",
+      "sha256": "bc55dfe37c8310a504cea7a4205010d75825f9ccdadd7d017795d94f08bfffc2"
+    },
+    {
+      "bytes": 60656,
+      "mtime_ns": 1793724778093048178,
+      "path": "data/processed/evaluation-reservations/evaluation-reservations-20261104-02/manifest.json",
+      "sha256": "1286e1d334f260071a34c67c7913585a2b65aa95c733b1dd1a92ba11ed8d1124"
+    },
+    {
+      "bytes": 30406,
+      "mtime_ns": 1793432625959380896,
+      "path": "data/eval/r4-evalset-20261031-01/manifest.json",
+      "sha256": "0c3169d112c6e64800a90d7d62638cc56bba69e64abc18b4aa176bc27d52068f"
+    },
+    {
+      "bytes": 1361356,
+      "mtime_ns": 1793432625942011742,
+      "path": "data/eval/r4-evalset-20261031-01/items.jsonl",
+      "sha256": "dbe40b84d4ba2c368cb83a91f5b8a1e7fed8b42dd1856012c6ebc825f6ee26dc"
+    },
+    {
+      "bytes": 29740,
+      "mtime_ns": 1793722396180205759,
+      "path": "data/eval/r4-test-source-candidates-20261104-01/manifest.json",
+      "sha256": "eda35b1a03cb6766404568d1652ce76251cefeb5e6ab0e88dec69f1403a5a926"
+    },
+    {
+      "bytes": 1161496,
+      "mtime_ns": 1793722396165471503,
+      "path": "data/eval/r4-test-source-candidates-20261104-01/items.jsonl",
+      "sha256": "5dda694049a6480026d3bf2952df050151738ded8e03cf5908be5d767bde849d"
+    },
+    {
+      "bytes": 25911,
+      "mtime_ns": 1793724334304637698,
+      "path": "data/eval/r4-test-source-candidates-20261104-02/manifest.json",
+      "sha256": "d0744d1a9adbbf123ab3bec268f3a6035643bcb2a4e2c5093316239bd852eb8d"
+    },
+    {
+      "bytes": 1031039,
+      "mtime_ns": 1793724334287679483,
+      "path": "data/eval/r4-test-source-candidates-20261104-02/items.jsonl",
+      "sha256": "ea826ec58912a49ad76d67c04aa95005af7b4d765be1178242aafa17fd82a003"
+    },
+    {
+      "bytes": 26271,
+      "mtime_ns": 1793724570964158710,
+      "path": "data/eval/r4-test-source-candidates-20261104-03/manifest.json",
+      "sha256": "3de32a7edf834bb58db773156cfef7aae01965082e37797427f80d04fddf28d4"
+    },
+    {
+      "bytes": 1023933,
+      "mtime_ns": 1793724570947953662,
+      "path": "data/eval/r4-test-source-candidates-20261104-03/items.jsonl",
+      "sha256": "6bfce74fb1d4764fb3a31e4f646b230925b357b7c108b8bf9358fab2f4530fc9"
+    },
+    {
+      "bytes": 6996,
+      "mtime_ns": 1793782975581530702,
+      "path": "configs/data/agrovoc-definitions-20261104-01.json",
+      "sha256": "bac01d880d3420c71de7d03394e32ebd6c12434901d70f73b457017c9b0c8426"
+    },
+    {
+      "bytes": 26106,
+      "mtime_ns": 1793788621733064127,
+      "path": "src/raed_agritrust/typed_definition_training.py",
+      "sha256": "f08acff301fc3c2ee4f2b0ae5ff49fe7ac8cbc672cf041b53f1ef7fdb13b545e"
+    },
+    {
+      "bytes": 8951,
+      "mtime_ns": 1792858012358386064,
+      "path": "src/raed_agritrust/vocabulary_assets.py",
+      "sha256": "bd812706368e124969fc8b395075f70217f75ffc3058db5e43874b1c8d560470"
+    },
+    {
+      "bytes": 25219,
+      "mtime_ns": 1793767658969918456,
+      "path": "src/raed_agritrust/knowledge_quality.py",
+      "sha256": "b1ab231ddd0e37cf35d212c28880dbbe1109e07ca4a26fab057342fa113c7c11"
+    },
+    {
+      "bytes": 12686,
+      "mtime_ns": 1791598147483304900,
+      "path": "src/raed_agritrust/auto_release/index_v2.py",
+      "sha256": "4856bd25695ad651b2fa47c0cbd08670ce726046e40aeed5bc7985b859c43b27"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 13422210,
+      "mtime_ns": 1793788631266982269,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/eligibility.jsonl",
+      "sha256": "10956a8bb0328221a35e2b86d9cd754ceb97f8927f8d55a1e472933d45f22cff"
+    },
+    {
+      "bytes": 90631,
+      "mtime_ns": 1793788631273537874,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/evidence-qa-dev.jsonl",
+      "sha256": "3f407db8225f41772181dd6a1f366c94a6adb1170b25d40976eecf294dd19ae5"
+    },
+    {
+      "bytes": 35397,
+      "mtime_ns": 1793788631274319080,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/evidence-qa-test.jsonl",
+      "sha256": "73b46e23429ca784159ea5dbf2654f4d9a5d323e8adb68b0ebb52d7e7e2d450a"
+    },
+    {
+      "bytes": 438280,
+      "mtime_ns": 1793788631271315422,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/evidence-qa-train.jsonl",
+      "sha256": "b8b70ee935acc58f749223780d49b7dbd69bdb30faaa35389eabde92b61f72f9"
+    },
+    {
+      "bytes": 481,
+      "mtime_ns": 1793788631295348181,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/index/manifest.json",
+      "sha256": "6ddc1eca1c78a36e2b5f5f207b7620d04fb01e4f3f9dd2d33b84e44d0251fa73"
+    },
+    {
+      "bytes": 319488,
+      "mtime_ns": 1793788631288755493,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/index/shard-000.sqlite",
+      "sha256": "f8edb59625cdf3937d7cd882b7f92dc86df2553d0c876907756c1ecd376ed199"
+    },
+    {
+      "bytes": 286720,
+      "mtime_ns": 1793788631294902390,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/index/shard-001.sqlite",
+      "sha256": "63129eb5b66c24d8727301a07891e312077750544beb7bee24edb9ed22f82f27"
+    },
+    {
+      "bytes": 9729740,
+      "mtime_ns": 1793788631040586144,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/input-definitions.jsonl",
+      "sha256": "45ffd8da9382aec7c8e796d20beb7f07261c0bb63f2447d95e3c56d02e07e88a"
+    },
+    {
+      "bytes": 86693,
+      "mtime_ns": 1793788631273064250,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/knowledge-dev.jsonl",
+      "sha256": "6aea03c5b483f784e67ef6cef80c248fa3ed05e4a6aa28a68febec0078e701e3"
+    },
+    {
+      "bytes": 33546,
+      "mtime_ns": 1793788631274068914,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/knowledge-test.jsonl",
+      "sha256": "52cbe80029ea5de444beaa35852c55830fba2e8664ba5f683c2dc612fcc05df5"
+    },
+    {
+      "bytes": 417065,
+      "mtime_ns": 1793788631269386387,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/knowledge.jsonl",
+      "sha256": "4abaebfc42a0c6c42ca2d1a9e13edbcd3fa3fd2f710eeb31f28bc59f2b3629f7"
+    },
+    {
+      "bytes": 54634,
+      "mtime_ns": 1793788631273811873,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/messages-dev.jsonl",
+      "sha256": "fcb6990e36b7a01672c3faf12a0944990831123f3bf476ac3381b74f81037934"
+    },
+    {
+      "bytes": 21408,
+      "mtime_ns": 1793788631274478079,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/messages-test.jsonl",
+      "sha256": "ff829d4fc300fa6e858ee4f41a10f62dab76a4c51fd5f9f733d382635ee55dd5"
+    },
+    {
+      "bytes": 251743,
+      "mtime_ns": 1793788631272582210,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/messages-train.jsonl",
+      "sha256": "27f4005652292702013b313000803da926d5cc0483a4155fab04c7d7dcad1aa5"
+    },
+    {
+      "bytes": 23565026,
+      "mtime_ns": 1793788631212044066,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/raw-proofs.jsonl",
+      "sha256": "0ac9f154e91a5f88d8dd30481ef8eddad5bb4ad8a576050469913341eda0dc13"
+    },
+    {
+      "bytes": 1648,
+      "mtime_ns": 1793788631297038300,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/report.json",
+      "sha256": "dcddc1103a40f2013d06f99da4303f62d7468f6028652721a1a1378192ab1544"
+    },
+    {
+      "bytes": 979,
+      "mtime_ns": 1793788631279072398,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/rights-report.json",
+      "sha256": "d71aa39322ef194dece1f526a2977f2a40fd0270cb1f7120fefa3b46640a8825"
+    },
+    {
+      "bytes": 11277182,
+      "mtime_ns": 1793788631074580746,
+      "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/split-plan.json",
+      "sha256": "32a229ee12de79e84ff3b5f28da7374a0cf3c62338905020c21b008b4cf511ba"
+    }
+  ],
+  "report": {
+    "bytes": 1648,
+    "mtime_ns": 1793788631297038300,
+    "path": "data/processed/typed-definition-training/agrovoc-definition-training-20261104-01/report.json",
+    "sha256": "dcddc1103a40f2013d06f99da4303f62d7468f6028652721a1a1378192ab1544"
+  },
+  "required_nonempty_roles": [
+    "knowledge",
+    "evidence_qa",
+    "messages_train"
+  ],
+  "run_id": "agrovoc-definition-training-20261104-01",
+  "schema_version": "typed-definition-training-v1"
+}

@@ -4,7 +4,7 @@
 
 当前已实现候选处理、审核证据与本地参考资料发布；正式R1–R4数据验收、学生训练和课题验收尚未完成。
 
-**首批可训练数据已交付**：[可用训练数据](http://127.0.0.1:8767/training-data)，23组英文证据SFT数据、20篇论文，知识/问答/messages三种视图均非空且可加载、下载，实际CPU批次8/8/7。逐篇复核许可、完整原句、用途、拆分和三关；无需新增人工审核。自动用途放行不冒称专家审核或真实教师R3；见[使用指南](docs/data/source-bound-training.zh-CN.md)与[处理报告](docs/research/source-bound-training-20261104-01/progress.md)。
+**当前可训练数据已扩展**：[可用训练数据](http://127.0.0.1:8767/training-data)，已发布55组完整AGROVOC定义（中文3/英文52），知识/问答/messages均可查看、下载和完整CPU加载；68,029个原始RDF行和实际55条索引已回放。先合并来源作品与跨语种版本再拆分，dev83/test10保持隔离，13,927条有逐条隔离原因。上一版23组论文训练数据继续保留且可显式消费；不将独立发布包重复相加为正式R1或R3。见[当前使用指南](docs/data/agrovoc-training.zh-CN.md)与[本轮报告](docs/research/agrovoc-definition-training-20261104-01/progress.md)。
 
 **现在可直接使用**：[本地农业资料库](http://127.0.0.1:8767/library)，已发布12,262条正文、364篇资料（中文47/英文12,215），打开即能阅读、搜索、查看上下文和来源、下载JSONL。当前范围为本机文献阅读与检索，已自动核对许可用途、原文及阅读规则；不冒称正式R1或专家验收。见[使用说明](docs/data/reference-library.zh-CN.md)与[本轮处理报告](docs/research/quality-qualification-20261104-01/progress.md)。
 
