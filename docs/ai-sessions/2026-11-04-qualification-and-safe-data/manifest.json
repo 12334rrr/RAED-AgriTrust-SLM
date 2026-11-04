@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-04-qualification-and-safe-data",
+  "created_at_utc": "2026-11-04T05:05:55.523244+00:00",
+  "git_head_before_archive": "659e2e148c0bc1a81a51a4ecafb47b48e627ba1e",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/50b35b4adc8d5f1265ec3f48294d13ef78ef5e3071b88cbe414f75ab8077efc4.txt",
+      "sha256": "50b35b4adc8d5f1265ec3f48294d13ef78ef5e3071b88cbe414f75ab8077efc4",
+      "bytes": 104800
+    },
+    {
+      "original_path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/report.json",
+      "archive_path": "docs/ai-sessions/objects/c84e7d4602b731b3b2f12a268939fe2a5ccd22fa63f13bce9cc97570f41a9408.txt",
+      "sha256": "c84e7d4602b731b3b2f12a268939fe2a5ccd22fa63f13bce9cc97570f41a9408",
+      "bytes": 1625
+    },
+    {
+      "original_path": "data/processed/reference-library/local-reference-safety-20261104-02/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/3b861068750d0ea018381b5a4d1641a92d1cebc40481f54d8bbc18b6f5a0d1fa.txt",
+      "sha256": "3b861068750d0ea018381b5a4d1641a92d1cebc40481f54d8bbc18b6f5a0d1fa",
+      "bytes": 276238
+    },
+    {
+      "original_path": "data/processed/reference-library/local-reference-safety-20261104-02/report.json",
+      "archive_path": "docs/ai-sessions/objects/8c2ebe86725259c18da76e20c854bf3ac470ddc59298fa919a7f5c6699a2ef80.txt",
+      "sha256": "8c2ebe86725259c18da76e20c854bf3ac470ddc59298fa919a7f5c6699a2ef80",
+      "bytes": 731
+    },
+    {
+      "original_path": "data/processed/data-readiness/data-readiness-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/e1a5d47671dd54621c8b118787781c77758038d3442636cfc62a39b8f1bbfaf0.txt",
+      "sha256": "e1a5d47671dd54621c8b118787781c77758038d3442636cfc62a39b8f1bbfaf0",
+      "bytes": 387165
+    },
+    {
+      "original_path": "data/processed/data-readiness/data-readiness-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/c6dc4ce0c3efd4ff96c284dd179c86176743a1c15b53106318ed0ef1b4a8a36e.txt",
+      "sha256": "c6dc4ce0c3efd4ff96c284dd179c86176743a1c15b53106318ed0ef1b4a8a36e",
+      "bytes": 2236
+    },
+    {
+      "original_path": "data/processed/quality-review/r1-zh-screen-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/ab36c19b6a566c393ec633ae8b1ed7a63f4ee1dd7dcd9e55eec9fcb6d386b2bc.txt",
+      "sha256": "ab36c19b6a566c393ec633ae8b1ed7a63f4ee1dd7dcd9e55eec9fcb6d386b2bc",
+      "bytes": 272
+    },
+    {
+      "original_path": "README.md",
+      "archive_path": "docs/ai-sessions/objects/a9f00ff0ede735adb97e70c3db72243463ebc5a8cadbbdb76304ffebb210c461.txt",
+      "sha256": "a9f00ff0ede735adb97e70c3db72243463ebc5a8cadbbdb76304ffebb210c461",
+      "bytes": 22493
+    },
+    {
+      "original_path": "data/manifests/active-knowledge-quality.json",
+      "archive_path": "docs/ai-sessions/objects/f3fc359fa8c68a3cbad789d01ecdcea8f10ad00724684d5b6ab0d87a7e0a6b94.txt",
+      "sha256": "f3fc359fa8c68a3cbad789d01ecdcea8f10ad00724684d5b6ab0d87a7e0a6b94",
+      "bytes": 310
+    },
+    {
+      "original_path": "data/manifests/active-reference-library.json",
+      "archive_path": "docs/ai-sessions/objects/3936ac3f46258360afa1a21472057034b198f9729cc6422fc7aa25236516184d.txt",
+      "sha256": "3936ac3f46258360afa1a21472057034b198f9729cc6422fc7aa25236516184d",
+      "bytes": 317
+    },
+    {
+      "original_path": "configs/data/r1-quality-evidence-20261104-01.json",
+      "archive_path": "docs/ai-sessions/objects/8a4df372d0fb26e3bca0d79324a34e97672994200b001094ff3b8df27c33deb8.txt",
+      "sha256": "8a4df372d0fb26e3bca0d79324a34e97672994200b001094ff3b8df27c33deb8",
+      "bytes": 1276
+    },
+    {
+      "original_path": "src/raed_agritrust/knowledge_quality.py",
+      "archive_path": "docs/ai-sessions/objects/b1ab231ddd0e37cf35d212c28880dbbe1109e07ca4a26fab057342fa113c7c11.txt",
+      "sha256": "b1ab231ddd0e37cf35d212c28880dbbe1109e07ca4a26fab057342fa113c7c11",
+      "bytes": 25219
+    },
+    {
+      "original_path": "src/raed_agritrust/quality_view.py",
+      "archive_path": "docs/ai-sessions/objects/f69b51ab6df5ebf1b8b6600aca4d3e48013dec8fa43fd56648603a017ef3d645.txt",
+      "sha256": "f69b51ab6df5ebf1b8b6600aca4d3e48013dec8fa43fd56648603a017ef3d645",
+      "bytes": 6157
+    },
+    {
+      "original_path": "src/raed_agritrust/reference_safety.py",
+      "archive_path": "docs/ai-sessions/objects/9590eb00e583a5ccb9d1a64d33ddc8873629901e562a96ee1c8ace8f47e3dd27.txt",
+      "sha256": "9590eb00e583a5ccb9d1a64d33ddc8873629901e562a96ee1c8ace8f47e3dd27",
+      "bytes": 7196
+    },
+    {
+      "original_path": "src/raed_agritrust/data_readiness.py",
+      "archive_path": "docs/ai-sessions/objects/abc0f9c1cb56f8f141be2cbed9df312769ab6f0b31bf49c7d091dfec75724ab3.txt",
+      "sha256": "abc0f9c1cb56f8f141be2cbed9df312769ab6f0b31bf49c7d091dfec75724ab3",
+      "bytes": 5327
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/server.py",
+      "archive_path": "docs/ai-sessions/objects/e68d34440f8edd5f264926059abc6cd3149649997a760c088e060502d1bee150.txt",
+      "sha256": "e68d34440f8edd5f264926059abc6cd3149649997a760c088e060502d1bee150",
+      "bytes": 16375
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/index.html",
+      "archive_path": "docs/ai-sessions/objects/733270011e3659cae59befb96c3ca7ba912c2bb33d912151e33ededb9d123a78.txt",
+      "sha256": "733270011e3659cae59befb96c3ca7ba912c2bb33d912151e33ededb9d123a78",
+      "bytes": 6091
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/library.html",
+      "archive_path": "docs/ai-sessions/objects/6a00a63bf84e5aaeb354b035665d4d0acfbff170a7d8b09c59c40d50ad2b8e7f.txt",
+      "sha256": "6a00a63bf84e5aaeb354b035665d4d0acfbff170a7d8b09c59c40d50ad2b8e7f",
+      "bytes": 2145
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/quality-data.html",
+      "archive_path": "docs/ai-sessions/objects/91c5f6dff3ba31242918c6f831d30a22a998b6e4d4e28468155bb50fa63207f9.txt",
+      "sha256": "91c5f6dff3ba31242918c6f831d30a22a998b6e4d4e28468155bb50fa63207f9",
+      "bytes": 1408
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/quality-data.js",
+      "archive_path": "docs/ai-sessions/objects/c86e90dea29bb88a7894e5d57d8f85c6fea9f788ea82c4accf9a321e6a3a91f9.txt",
+      "sha256": "c86e90dea29bb88a7894e5d57d8f85c6fea9f788ea82c4accf9a321e6a3a91f9",
+      "bytes": 3016
+    },
+    {
+      "original_path": "src/raed_agritrust/dashboard/static/quality-data.css",
+      "archive_path": "docs/ai-sessions/objects/7ddac9c33fed8cd35f3177b8ebca73a2f74a5e10b56891387648a71483a57c94.txt",
+      "sha256": "7ddac9c33fed8cd35f3177b8ebca73a2f74a5e10b56891387648a71483a57c94",
+      "bytes": 1263
+    },
+    {
+      "original_path": "docs/adr/0025-row-qualification-and-expanded-safety.md",
+      "archive_path": "docs/ai-sessions/objects/cb9d60a4765e343f0eb856718109232f6da981aa09b2afa5093f4422382fe94a.txt",
+      "sha256": "cb9d60a4765e343f0eb856718109232f6da981aa09b2afa5093f4422382fe94a",
+      "bytes": 2628
+    },
+    {
+      "original_path": "docs/data/knowledge-quality.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/d26cc405b6650699300a5f019d00e243d8be60102ab08744ef40d6ffceb530a6.txt",
+      "sha256": "d26cc405b6650699300a5f019d00e243d8be60102ab08744ef40d6ffceb530a6",
+      "bytes": 4132
+    },
+    {
+      "original_path": "docs/data/reference-library.zh-CN.md",
+      "archive_path": "docs/ai-sessions/objects/1c7db13d36a68a3dbec75d70382b4a18abdc290b4e2200cf43c27200c3fab716.txt",
+      "sha256": "1c7db13d36a68a3dbec75d70382b4a18abdc290b4e2200cf43c27200c3fab716",
+      "bytes": 4121
+    },
+    {
+      "original_path": "scripts/qualify_knowledge.py",
+      "archive_path": "docs/ai-sessions/objects/59e343e3234e4a4b1edf07a2e8ccbfe789a367d617cbe2361b971fbeea5252f7.txt",
+      "sha256": "59e343e3234e4a4b1edf07a2e8ccbfe789a367d617cbe2361b971fbeea5252f7",
+      "bytes": 962
+    },
+    {
+      "original_path": "scripts/curate_reference_safety.py",
+      "archive_path": "docs/ai-sessions/objects/84ca6c959d217d3bf6a1088630d2e4fb39c53d74db12caed0b600fd3a52dd83d.txt",
+      "sha256": "84ca6c959d217d3bf6a1088630d2e4fb39c53d74db12caed0b600fd3a52dd83d",
+      "bytes": 1085
+    },
+    {
+      "original_path": "scripts/browse_knowledge_quality.py",
+      "archive_path": "docs/ai-sessions/objects/61bf54f3779f0dc9cfb6182a7f689c44c1f24cfb21845776d6f65846ae04f230.txt",
+      "sha256": "61bf54f3779f0dc9cfb6182a7f689c44c1f24cfb21845776d6f65846ae04f230",
+      "bytes": 975
+    },
+    {
+      "original_path": "scripts/verify_data_readiness.py",
+      "archive_path": "docs/ai-sessions/objects/0143d0dd8bce298927faca7185aac396c550cb5de96486326c1fc188707d3abb.txt",
+      "sha256": "0143d0dd8bce298927faca7185aac396c550cb5de96486326c1fc188707d3abb",
+      "bytes": 856
+    },
+    {
+      "original_path": "tests/test_knowledge_quality.py",
+      "archive_path": "docs/ai-sessions/objects/ec304126911fc82938d14f165bc637d0975528badfab7082112755cc0d1c622f.txt",
+      "sha256": "ec304126911fc82938d14f165bc637d0975528badfab7082112755cc0d1c622f",
+      "bytes": 7205
+    },
+    {
+      "original_path": "tests/test_quality_view.py",
+      "archive_path": "docs/ai-sessions/objects/69f56ede9516cff94b21e5becf43d8677af7e02300087b1cf12b3cfe2348ebfd.txt",
+      "sha256": "69f56ede9516cff94b21e5becf43d8677af7e02300087b1cf12b3cfe2348ebfd",
+      "bytes": 5625
+    },
+    {
+      "original_path": "tests/test_qualification_export.py",
+      "archive_path": "docs/ai-sessions/objects/7043628e0246720595b3689b6ba5f8ae46d8f731856134e0165532b16ef778cb.txt",
+      "sha256": "7043628e0246720595b3689b6ba5f8ae46d8f731856134e0165532b16ef778cb",
+      "bytes": 6310
+    },
+    {
+      "original_path": "tests/test_reference_safety.py",
+      "archive_path": "docs/ai-sessions/objects/175806847834e81e2990f336b73756578301fbc1b3b5e6c41a011d1a024b851f.txt",
+      "sha256": "175806847834e81e2990f336b73756578301fbc1b3b5e6c41a011d1a024b851f",
+      "bytes": 2149
+    },
+    {
+      "original_path": "tests/test_data_readiness.py",
+      "archive_path": "docs/ai-sessions/objects/5b48bf33bbbf7167d5f0134a2a3d062784f0e93381a7fb5871b912a99877a00d.txt",
+      "sha256": "5b48bf33bbbf7167d5f0134a2a3d062784f0e93381a7fb5871b912a99877a00d",
+      "bytes": 1335
+    },
+    {
+      "original_path": "docs/research/quality-qualification-20261104-01/progress.md",
+      "archive_path": "docs/ai-sessions/objects/9d99372879287a12d376995009bcef329a950e9e31303beb489d968fe1d34c6e.txt",
+      "sha256": "9d99372879287a12d376995009bcef329a950e9e31303beb489d968fe1d34c6e",
+      "bytes": 7060
+    },
+    {
+      "original_path": "docs/research/quality-qualification-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/562f3ec60e16cdad7e84c7961eac0f801981885a77935bcaf7725a4817fa1977.txt",
+      "sha256": "562f3ec60e16cdad7e84c7961eac0f801981885a77935bcaf7725a4817fa1977",
+      "bytes": 10768
+    },
+    {
+      "original_path": "docs/research/quality-qualification-20261104-01/data-evidence.json",
+      "archive_path": "docs/ai-sessions/objects/6eccc9be7a99699974bbd28e9e11b31b969d0eccd3bed3ce22bf792ebe2e8724.txt",
+      "sha256": "6eccc9be7a99699974bbd28e9e11b31b969d0eccd3bed3ce22bf792ebe2e8724",
+      "bytes": 1854
+    },
+    {
+      "original_path": "docs/research/quality-qualification-20261104-01/release_manifest.json",
+      "archive_path": "docs/ai-sessions/objects/62e9a22cac370f09e1831f1e5218d47d980e746fb1deee132adea75bf864478c.txt",
+      "sha256": "62e9a22cac370f09e1831f1e5218d47d980e746fb1deee132adea75bf864478c",
+      "bytes": 8444
+    },
+    {
+      "original_path": "docs/ai-sessions/2026-11-04-qualification-and-safe-data.md",
+      "archive_path": "docs/ai-sessions/objects/55294dd911e88997c5b15b31809f4bb751bf157caa578e2f881828204f14c8bd.txt",
+      "sha256": "55294dd911e88997c5b15b31809f4bb751bf157caa578e2f881828204f14c8bd",
+      "bytes": 7373
+    }
+  ]
+}

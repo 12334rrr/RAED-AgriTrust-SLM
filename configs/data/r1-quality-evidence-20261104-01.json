@@ -1,0 +1,14 @@
+{
+  "schema_version": "r1-quality-evidence-v1",
+  "as_of": "2026-11-04",
+  "criteria": ["agricultural_relevance", "independent_comprehension", "faithful_source", "conditions_and_roles", "timeliness", "information_density", "safety_applicability", "semantic_duplicates"],
+  "sample_per_stratum": 20,
+  "index_shards": 48,
+  "calibration_min_examples": 20,
+  "calibration_max_error_rate": 0.05,
+  "sampling": "bottom SHA256(protocol-version,chunk-id) within cohort/script/expanded-safety strata; no extrapolated qualified count",
+  "null_policy": "Crop, region, stage and applicability may be legitimately null with a substantive reviewed reason; a mention is not an applicability assertion.",
+  "low_risk_review": "No mandatory agricultural expert per low-risk R1 record. Authorized data-quality review or independently validated automatic assessment must bind all substantive criteria and exact evidence; uncalibrated AI screening remains pending.",
+  "safety_policy": "Match simplified/traditional and clinical/chemical signals in original text coordinates; quarantine unresolved risk, never infer pesticide doses or PHI.",
+  "formal_count_policy": "Count actual qualified IDs and actual exported rows, never candidates, a saved status string or an edited report counter."
+}

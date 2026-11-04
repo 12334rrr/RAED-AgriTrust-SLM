@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-04-quality-run-01-prerepair",
+  "created_at_utc": "2026-11-04T04:47:38.940978+00:00",
+  "git_head_before_archive": "659e2e148c0bc1a81a51a4ecafb47b48e627ba1e",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "src/raed_agritrust/knowledge_quality.py",
+      "archive_path": "docs/ai-sessions/objects/7885da447589629b1b231b185c42b828a7e16283dd972fa476d3a7c70c859381.txt",
+      "sha256": "7885da447589629b1b231b185c42b828a7e16283dd972fa476d3a7c70c859381",
+      "bytes": 24219
+    },
+    {
+      "original_path": "src/raed_agritrust/reference_safety.py",
+      "archive_path": "docs/ai-sessions/objects/888e99349c444b20373e84e239582d3a5333c5f6dcd65beaf8bc199c9fd3b422.txt",
+      "sha256": "888e99349c444b20373e84e239582d3a5333c5f6dcd65beaf8bc199c9fd3b422",
+      "bytes": 7196
+    },
+    {
+      "original_path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/e3cae785dfe7215640a3f1a09f82d9543161bab7da9be62c687542f9bbaf7772.txt",
+      "sha256": "e3cae785dfe7215640a3f1a09f82d9543161bab7da9be62c687542f9bbaf7772",
+      "bytes": 104800
+    },
+    {
+      "original_path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/f54dd2a83ecb330ce31a13505bf37adb55941da9af12fbff83886c1b670670ef.txt",
+      "sha256": "f54dd2a83ecb330ce31a13505bf37adb55941da9af12fbff83886c1b670670ef",
+      "bytes": 1625
+    },
+    {
+      "original_path": "data/processed/reference-library/local-reference-safety-20261104-01/manifest.json",
+      "archive_path": "docs/ai-sessions/objects/8744cb6e5ce2b9cadde074c473be9675f986168e25e127d6693591e3b18123c6.txt",
+      "sha256": "8744cb6e5ce2b9cadde074c473be9675f986168e25e127d6693591e3b18123c6",
+      "bytes": 276238
+    },
+    {
+      "original_path": "data/processed/reference-library/local-reference-safety-20261104-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/6172f7d3c3f475eeb6f2506b52fd7b2ec6337ec0a2e6cd03ef229580f82b9d57.txt",
+      "sha256": "6172f7d3c3f475eeb6f2506b52fd7b2ec6337ec0a2e6cd03ef229580f82b9d57",
+      "bytes": 731
+    }
+  ]
+}

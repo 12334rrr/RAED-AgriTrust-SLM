@@ -1,0 +1,334 @@
+{
+  "active_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "as_of": "2026-11-04",
+  "baseline_git": "659e2e1",
+  "dashboard": {
+    "host": "127.0.0.1",
+    "pid": 29504,
+    "port": 8767
+  },
+  "formal_data_complete": false,
+  "git_visibility_check": "gh CLI unavailable; configured private SSH remote unchanged, actual push verification pending",
+  "gpu_runs": 0,
+  "gui_validation": "unavailable: browser.user control interface; no GUI success claimed",
+  "http_validation": {
+    "checks": [
+      {
+        "bytes": 1957,
+        "path": "/api/quality-data",
+        "seconds": 20.7059,
+        "status": 200
+      },
+      {
+        "bytes": 68875,
+        "path": "/api/quality-data-records",
+        "seconds": 11.7704,
+        "status": 200
+      },
+      {
+        "bytes": 10925,
+        "path": "/api/quality-data-record",
+        "seconds": 8.3264,
+        "status": 200
+      },
+      {
+        "bytes": 77970,
+        "path": "/api/quality-data-records",
+        "seconds": 13.7059,
+        "status": 200
+      },
+      {
+        "bytes": 1945,
+        "path": "/api/quality-data",
+        "seconds": 8.7657,
+        "status": 200
+      },
+      {
+        "bytes": 362,
+        "path": "/api/quality-data-records",
+        "seconds": 7.7261,
+        "status": 200
+      },
+      {
+        "bytes": 1956,
+        "path": "/api/quality-data",
+        "seconds": 9.2128,
+        "status": 200
+      },
+      {
+        "negative": "foreign_or_stale",
+        "path": "/api/quality-data-records",
+        "status": 400
+      },
+      {
+        "negative": "foreign_or_stale",
+        "path": "/api/quality-data-record",
+        "status": 400
+      },
+      {
+        "bytes": 765,
+        "path": "/api/library",
+        "seconds": 0.1277,
+        "status": 200
+      }
+    ],
+    "formal_R1": 0,
+    "gui_status": "not_verified_browser_control_unavailable",
+    "latency_scope": "Local engineering requests; not independent retrieval evaluation",
+    "library_export": {
+      "bytes": 86192662,
+      "path": "/Users/wangchunbo/Downloads/local-reference-safety-20261104-02.jsonl",
+      "rows": 12262,
+      "sha256": "d7387bc37c16b5784e2654508c617282fcfb5a064aa5b0143af8fef1dbd0cbf8"
+    },
+    "quality_available": 701367,
+    "train_source_permission_only": 16713
+  },
+  "new_raw_downloads": 0,
+  "original_candidates": 802956,
+  "paid_api_calls": 0,
+  "preoptimization_http_validation": {
+    "checks": [
+      {
+        "bytes": 1957,
+        "path": "/api/quality-data",
+        "seconds": 14.3725,
+        "status": 200
+      },
+      {
+        "bytes": 68875,
+        "path": "/api/quality-data-records",
+        "seconds": 13.9837,
+        "status": 200
+      },
+      {
+        "bytes": 10925,
+        "path": "/api/quality-data-record",
+        "seconds": 13.9467,
+        "status": 200
+      },
+      {
+        "bytes": 77970,
+        "path": "/api/quality-data-records",
+        "seconds": 22.9291,
+        "status": 200
+      },
+      {
+        "bytes": 1945,
+        "path": "/api/quality-data",
+        "seconds": 8.8004,
+        "status": 200
+      },
+      {
+        "bytes": 362,
+        "path": "/api/quality-data-records",
+        "seconds": 8.9217,
+        "status": 200
+      },
+      {
+        "bytes": 1956,
+        "path": "/api/quality-data",
+        "seconds": 9.2633,
+        "status": 200
+      },
+      {
+        "negative": "foreign_or_stale",
+        "path": "/api/quality-data-records",
+        "status": 400
+      },
+      {
+        "negative": "foreign_or_stale",
+        "path": "/api/quality-data-record",
+        "status": 400
+      },
+      {
+        "bytes": 765,
+        "path": "/api/library",
+        "seconds": 0.002,
+        "status": 200
+      }
+    ],
+    "formal_R1": 0,
+    "gui_status": "not_verified_browser_control_unavailable",
+    "latency_scope": "Local engineering requests; not independent retrieval evaluation",
+    "library_export": {
+      "bytes": 86192662,
+      "path": "/Users/wangchunbo/Downloads/local-reference-safety-20261104-02.jsonl",
+      "rows": 12262,
+      "sha256": "d7387bc37c16b5784e2654508c617282fcfb5a064aa5b0143af8fef1dbd0cbf8"
+    },
+    "quality_available": 701367,
+    "train_source_permission_only": 16713
+  },
+  "purpose_by_qualification_status": {
+    "distill": {
+      "pending_semantic_validation": 16713,
+      "quarantine": 1985
+    },
+    "external_teacher": {
+      "pending_semantic_validation": 16713,
+      "quarantine": 1985
+    },
+    "index": {
+      "pending_semantic_validation": 701367,
+      "quarantine": 101589
+    },
+    "redistribute": {
+      "pending_semantic_validation": 16713,
+      "quarantine": 1985
+    },
+    "train": {
+      "pending_semantic_validation": 16713,
+      "quarantine": 1985
+    }
+  },
+  "qualification": {
+    "confidence_interval": null,
+    "counts": {
+      "pending_semantic_validation": 701367,
+      "quarantine": 101589,
+      "scanned": 802956
+    },
+    "formal_R1": 0,
+    "limitation": "Qualification is computed from source gates and version-bound substantive review, not candidate count. Uncalibrated AI screening is not accepted for acceptance. No expert-per-row requirement for ordinary low-risk R1; safety and other tasks have their own gates. Source permission counts are not row qualification or new train/distill/egress grants.",
+    "quality_population_estimate": null,
+    "reasons": {
+      "insufficient_standalone_information": 24,
+      "language_review_pending": 4684,
+      "not_production_index_family": 81335,
+      "safety_or_sensitive_scope_requires_review": 18003,
+      "semantic_quality_not_reviewed": 802902,
+      "semantic_review_uncalibrated": 54
+    },
+    "review_rows": 54,
+    "run_id": "r1-quality-evidence-20261104-02",
+    "sample_rows": 1783,
+    "schema_version": "r1-quality-evidence-v1",
+    "snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "source_decisions": 17464,
+    "source_permission_counts_by_chunk": {
+      "distill:source_blocked_or_unresolved": 784258,
+      "distill:source_permitted": 18698,
+      "download:source_permitted": 802956,
+      "external_teacher:source_blocked_or_unresolved": 784258,
+      "external_teacher:source_permitted": 18698,
+      "index:source_permitted": 802956,
+      "redistribute:source_blocked_or_unresolved": 784258,
+      "redistribute:source_permitted": 18698,
+      "train:source_blocked_or_unresolved": 784258,
+      "train:source_permitted": 18698
+    },
+    "status": "in_progress"
+  },
+  "readiness": {
+    "R1": {
+      "actual_ids_and_exports": "passed",
+      "actual_index_members": 0,
+      "candidate_scanned": 802956,
+      "missing": [
+        "semantic quality/review evidence or qualifying corpus volume"
+      ],
+      "qualified": 0,
+      "schema_version": "r1-quality-evidence-v1",
+      "status": "in_progress",
+      "target": 1000000
+    },
+    "R2": {
+      "confidence_interval": null,
+      "dev_queries": 24,
+      "formal_queries": 0,
+      "hit_at_5": null,
+      "relationships": 1080,
+      "reviewed_queries": 0,
+      "status": "not_measured",
+      "target_hit_at_5": 0.85,
+      "test_query_candidates": 48
+    },
+    "R3": {
+      "confidence_interval": null,
+      "formal_samples": 0,
+      "generation_dataset": null,
+      "grounding_rate": null,
+      "grounding_target": 0.9,
+      "missing": [
+        "qualified train/distill/egress source release and approved teacher execution",
+        "real generation receipts, semantic three-filter evidence and independent dual review"
+      ],
+      "sample_target": 20000,
+      "status": "blocked_by_rights"
+    },
+    "R4": {
+      "candidates": 460,
+      "dimension_target": 4,
+      "dimensions": 4,
+      "expert_reviewed": 0,
+      "formal": 0,
+      "pesticide_candidates": 0,
+      "pesticide_minimum_gap": 100,
+      "pesticide_target": 100,
+      "prior_split_quarantined": 570,
+      "status": "pending_expert_review",
+      "target": 500
+    },
+    "engineering_remaining": [
+      "R1 substantive quality evidence/calibration and semantic duplicate recall; qualify sufficient real IDs",
+      "R2 qualified evaluation-source adapter, expert qrels export and measured Hit@5/CI",
+      "R3 formal generation/filter/review acceptance adapter beyond the mechanical contract",
+      "R4 qualified reviewed-item/source/safety-coverage acceptance adapter"
+    ],
+    "formal_data_completion": false,
+    "integrity": "passed",
+    "limitation": "Current frozen readiness only. R1 actual subset verifier is implemented; R2/R4 are candidate audit contracts and R3 has no formal generation dataset. This command cannot grant full R1–R4 acceptance, even if editable counters change.",
+    "schema_version": "current-data-readiness-v1",
+    "status": "in_progress",
+    "usable_reference": {
+      "purpose": "local_reference_reading_and_retrieval",
+      "records": 12262
+    }
+  },
+  "reading_release": {
+    "by_language": {
+      "en": 12215,
+      "zh": 47
+    },
+    "documents": 364,
+    "excluded": 14,
+    "exclusion_reasons": {
+      "expanded_safety_scope": 26
+    },
+    "formal_R1": 0,
+    "human_review_performed": false,
+    "input_reference_records": 12276,
+    "notice": "可用于本机原文阅读、引文查找和检索实验；已额外隔离繁体风险词与临床/化学操作字面信号，风险召回及事实准确率未测。训练、蒸馏、外发、再分发及正式R1–R4验收未放行。",
+    "records": 12262,
+    "run_id": "local-reference-safety-20261104-02",
+    "schema_version": "local-reference-library-v1",
+    "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+    "status": "ready_for_local_reference"
+  },
+  "revision_history": {
+    "first_producers_archived": "docs/ai-sessions/2026-11-04-quality-run-01-prerepair/manifest.json",
+    "first_runs": "r1-quality-evidence-20261104-01 and local-reference-safety-20261104-01",
+    "repair": "Actual calibration source/text/gold/version/time/scope bindings strengthened and file streams closed; reran under new IDs; old outputs preserved."
+  },
+  "root_check": {
+    "existing_ignored_tool_state": [
+      ".cache",
+      ".workbuddy"
+    ],
+    "unexpected": []
+  },
+  "schema_version": "quality-qualification-progress-v1",
+  "source_notes": "No new provider, network source, permission or expert identity invented. AI 54-row diagnostic census is uncalibrated and never acceptance evidence.",
+  "teacher_generations": 0,
+  "tests": {
+    "after_optimization_targeted_tests": 3,
+    "environment": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "final_log": "data/interim/r1-qualified-20261104-01/_tests-final-02.log",
+    "new_tests": 18,
+    "passed": 894,
+    "runtime": "existing mwparserfromhell 0.7.2 compatibility path",
+    "seconds": 6.864,
+    "total": 894
+  }
+}

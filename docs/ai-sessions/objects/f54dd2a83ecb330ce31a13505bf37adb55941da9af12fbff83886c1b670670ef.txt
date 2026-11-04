@@ -1,0 +1,38 @@
+{
+  "confidence_interval": null,
+  "counts": {
+    "pending_semantic_validation": 701367,
+    "quarantine": 101589,
+    "scanned": 802956
+  },
+  "formal_R1": 0,
+  "limitation": "Qualification is computed from source gates and version-bound substantive review, not candidate count. Uncalibrated AI screening is not accepted for acceptance. No expert-per-row requirement for ordinary low-risk R1; safety and other tasks have their own gates. Source permission counts are not row qualification or new train/distill/egress grants.",
+  "quality_population_estimate": null,
+  "reasons": {
+    "insufficient_standalone_information": 24,
+    "language_review_pending": 4684,
+    "not_production_index_family": 81335,
+    "safety_or_sensitive_scope_requires_review": 18003,
+    "semantic_quality_not_reviewed": 802902,
+    "semantic_review_uncalibrated": 54
+  },
+  "review_rows": 54,
+  "run_id": "r1-quality-evidence-20261104-01",
+  "sample_rows": 1783,
+  "schema_version": "r1-quality-evidence-v1",
+  "snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "source_decisions": 17464,
+  "source_permission_counts_by_chunk": {
+    "distill:source_blocked_or_unresolved": 784258,
+    "distill:source_permitted": 18698,
+    "download:source_permitted": 802956,
+    "external_teacher:source_blocked_or_unresolved": 784258,
+    "external_teacher:source_permitted": 18698,
+    "index:source_permitted": 802956,
+    "redistribute:source_blocked_or_unresolved": 784258,
+    "redistribute:source_permitted": 18698,
+    "train:source_blocked_or_unresolved": 784258,
+    "train:source_permitted": 18698
+  },
+  "status": "in_progress"
+}

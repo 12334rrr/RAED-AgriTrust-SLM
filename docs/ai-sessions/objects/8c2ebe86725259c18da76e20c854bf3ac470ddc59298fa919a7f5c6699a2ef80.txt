@@ -1,0 +1,20 @@
+{
+  "by_language": {
+    "en": 12215,
+    "zh": 47
+  },
+  "documents": 364,
+  "excluded": 14,
+  "exclusion_reasons": {
+    "expanded_safety_scope": 26
+  },
+  "formal_R1": 0,
+  "human_review_performed": false,
+  "input_reference_records": 12276,
+  "notice": "可用于本机原文阅读、引文查找和检索实验；已额外隔离繁体风险词与临床/化学操作字面信号，风险召回及事实准确率未测。训练、蒸馏、外发、再分发及正式R1–R4验收未放行。",
+  "records": 12262,
+  "run_id": "local-reference-safety-20261104-02",
+  "schema_version": "local-reference-library-v1",
+  "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+  "status": "ready_for_local_reference"
+}

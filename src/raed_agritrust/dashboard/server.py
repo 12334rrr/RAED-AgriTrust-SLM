@@ -17,6 +17,9 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/library": ("library.html", "text/html; charset=utf-8"),
           "/library.js": ("library.js", "text/javascript; charset=utf-8"),
           "/library.css": ("library.css", "text/css; charset=utf-8"),
+          "/quality-data": ("quality-data.html", "text/html; charset=utf-8"),
+          "/quality-data.js": ("quality-data.js", "text/javascript; charset=utf-8"),
+          "/quality-data.css": ("quality-data.css", "text/css; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
@@ -83,6 +86,21 @@ def handler_for(snapshot: Snapshot):
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                elif parsed.path in ('/api/quality-data', '/api/quality-data-records', '/api/quality-data-record'):
+                    from ..quality_view import QualityView
+                    quality = None
+                    try:
+                        quality = QualityView(snapshot.root, arg('purpose', 'index'), arg('scope', 'machine_screened'))
+                        if parsed.path == '/api/quality-data':
+                            result = quality.summary()
+                        elif parsed.path == '/api/quality-data-record':
+                            result = quality.detail(arg('id'), arg('view'))
+                        else:
+                            result = quality.page(arg('view'), arg('q'), int(arg('after', '0')), int(arg('limit', '10')))
+                    except (ValueError, OSError, KeyError, StopIteration):
+                        raise DashboardError('资格数据或版本不可用，请刷新；不会退回未筛查语料。')
+                    finally:
+                        if quality is not None: quality.close()
                 elif parsed.path in ('/api/library', '/api/library-records', '/api/library-record', '/api/library-export'):
                     from ..reference_library import Library
                     lib = None
