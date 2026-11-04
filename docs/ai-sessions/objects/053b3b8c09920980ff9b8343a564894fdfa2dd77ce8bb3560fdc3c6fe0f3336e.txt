@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "access_method": "Restore the exact root-relative file and all declared frozen inputs from controlled migration; never substitute this reference for the original release manifest.",
+      "binding": {
+        "bytes": 5528132,
+        "mtime_ns": 1793804522912594255,
+        "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/manifest.json",
+        "sha256": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83"
+      },
+      "reason": "Original release manifest exceeds the session recorder 2 MB limit; retain exact bytes/mtime/SHA without archiving its body.",
+      "storage": "controlled local project data tree",
+      "verification_command": "PYTHONPATH=src python scripts/refine_paragraph_cpt.py verify --manifest data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/manifest.json"
+    }
+  ],
+  "no_raw_or_training_payload_in_git": true,
+  "schema_version": "controlled-local-external-artifacts-v1"
+}

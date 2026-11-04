@@ -1,0 +1,54 @@
+{
+  "basis": "Actual full-corpus metadata-only prefix inspection; automatic bounded scope subtraction, not factual review",
+  "expert_reviewed": false,
+  "hardening_note": "Full retained-prefix review identified 19 additional authorship/data-availability/ethical-compliance declarations; subtract those administrative paragraphs without editing source wording.",
+  "human_review_performed": false,
+  "paragraph_exclusions": [
+    {
+      "pattern": "^The authors declare\\b",
+      "reason": "publication_administrative_declaration"
+    },
+    {
+      "pattern": "^(?:The authors (?:thank|acknowledge)|All authors\\b|Author contributions|Competing interests|No conflict of interest)",
+      "reason": "publication_authorship_or_acknowledgment"
+    },
+    {
+      "pattern": "^(?:This (?:work|study|research) was (?:funded|supported)|Funding:)",
+      "reason": "publication_funding_declaration"
+    },
+    {
+      "pattern": "^(?:Data (?:are|is) available (?:at|in|upon|on request)|The data(?:sets?)?[\\s\\S]{0,40}(?:study|article)[\\s\\S]{0,40}(?:available|repository))",
+      "reason": "publication_data_availability_declaration"
+    }
+  ],
+  "schema_version": "paragraph-cpt-scope-refinement-v1",
+  "scope": "Specific industrial, human-health and high-risk operation topics plus publication declarations are quarantined. No blanket Neolithic restriction; crop domestication and agricultural history stay eligible under source rules.",
+  "source_verification": {
+    "bytes": 1422,
+    "mtime_ns": 1793801966426941393,
+    "path": "data/interim/source-quality-expansion-20261104-01/_primary-01-verification.json",
+    "sha256": "ec345322aecc5d5cd0fa3724a3c3b278c625bcd3dede6fc76895150bce6a7c8c"
+  },
+  "title_exclusions": [
+    {
+      "pattern": "\\b(?:pozzolan\\w*|cementitious|wallboards?|cement|concrete|geotechnical|foundation pits?|pile foundations?|road construction|seismic|earthquake)\\b",
+      "reason": "industrial_or_geotechnical_topic"
+    },
+    {
+      "pattern": "\\bcervical dislocation\\b|\\beuthanasi\\w*\\b",
+      "reason": "high_risk_animal_operation_scope"
+    },
+    {
+      "pattern": "\\bhealthy worker\\b|\\boccupational cohort\\b|\\bhealth, diet and weaning\\b|\\bmitochondrial dna analysis of (?:eneolithic )?trypillians\\b|\\b(?:cooking|healthy subjects)\\b.{0,160}\\bglyc(?:a|e)mic\\b|\\bglyc(?:a|e)mic\\b.{0,160}\\b(?:cooking|healthy subjects)\\b",
+      "reason": "human_dietary_or_occupational_study"
+    },
+    {
+      "pattern": "\\b(?:in vitro health.related bioactivit\\w*|potential health risk)\\b",
+      "reason": "human_health_bioactivity_or_exposure_scope"
+    },
+    {
+      "pattern": "\\bcoal mine spoils\\b",
+      "reason": "nonagricultural_mine_revegetation_scope"
+    }
+  ]
+}

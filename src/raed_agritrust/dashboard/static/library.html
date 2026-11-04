@@ -6,11 +6,12 @@
 <main>
   <section class="intro"><p class="eyebrow">从原文开始 · 数据保存在本机</p><h1>找到资料，读到原文。</h1><p>已经整理的农业正文，支持中英文检索、上下文阅读与本地导出。</p><div id="summary" role="status">正在连接已发布资料…</div></section>
   <p id="trainingStatus" class="scope" role="status">正在核对可用训练数据…</p>
+  <p id="corpusStatus" class="scope" role="status">正在核对正文训练出口…</p>
   <form id="searchForm"><label class="query">搜索资料<input id="query" type="search" maxlength="120" placeholder="例如：育种、作物、wheat、soil"></label><label>语言<select id="language"><option value="">全部语言</option><option value="zh">中文</option><option value="en">English</option></select></label><button id="searchButton" type="submit">搜索</button></form>
   <div class="tools"><div id="examples"><button type="button" data-query="育种">育种</button><button type="button" data-query="作物">作物</button><button type="button" data-query="wheat">Wheat</button><button type="button" data-query="soil">Soil</button></div><button id="export" type="button" disabled>下载全部正文 JSONL</button></div>
   <p id="scope" class="scope">正在核对本地发布版本…</p><div id="resultInfo" role="status"></div>
   <section id="results" aria-label="资料正文列表" aria-live="polite"></section><nav id="pages" aria-label="结果分页"></nav>
-  <footer>阅读资格：来源与原文、许可用途及阅读规则已自动核对。事实准确率与课题R1–R4验收另行评定。</footer>
+  <footer>阅读资格：来源与原文、许可用途及阅读规则已自动核对。事实准确率与课题R1–R4验收另行评定。旧JATS规范化文本的数学上下标尚待专项校准，定量数值须核对原件。</footer>
 </main>
 <dialog id="detail"><div class="dialog-top"><h2 id="detailTitle">资料详情</h2><button id="close" type="button" aria-label="关闭资料">关闭 ×</button></div><div id="detailBody"></div></dialog>
 <script type="module" src="/library.js"></script>

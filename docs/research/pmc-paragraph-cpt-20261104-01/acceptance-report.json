@@ -1,0 +1,66 @@
+{
+  "R1": {
+    "actual_ids_and_exports": "passed",
+    "actual_index_members": 0,
+    "candidate_scanned": 802956,
+    "missing": [
+      "semantic quality/review evidence or qualifying corpus volume"
+    ],
+    "qualified": 0,
+    "schema_version": "r1-quality-evidence-v1",
+    "status": "in_progress",
+    "target": 1000000
+  },
+  "R2": {
+    "confidence_interval": null,
+    "dev_queries": 24,
+    "formal_queries": 0,
+    "hit_at_5": null,
+    "relationships": 1080,
+    "reviewed_queries": 0,
+    "status": "not_measured",
+    "target_hit_at_5": 0.85,
+    "test_query_candidates": 48
+  },
+  "R3": {
+    "confidence_interval": null,
+    "formal_samples": 0,
+    "generation_dataset": null,
+    "grounding_rate": null,
+    "grounding_target": 0.9,
+    "missing": [
+      "qualified train/distill/egress source release and approved teacher execution",
+      "real generation receipts, semantic three-filter evidence and independent dual review"
+    ],
+    "sample_target": 20000,
+    "status": "blocked_by_rights"
+  },
+  "R4": {
+    "candidates": 460,
+    "dimension_target": 4,
+    "dimensions": 4,
+    "expert_reviewed": 0,
+    "formal": 0,
+    "pesticide_candidates": 0,
+    "pesticide_minimum_gap": 100,
+    "pesticide_target": 100,
+    "prior_split_quarantined": 570,
+    "status": "pending_expert_review",
+    "target": 500
+  },
+  "engineering_remaining": [
+    "R1 substantive quality evidence/calibration and semantic duplicate recall; qualify sufficient real IDs",
+    "R2 qualified evaluation-source adapter, expert qrels export and measured Hit@5/CI",
+    "R3 formal generation/filter/review acceptance adapter beyond the mechanical contract",
+    "R4 qualified reviewed-item/source/safety-coverage acceptance adapter"
+  ],
+  "formal_data_completion": false,
+  "integrity": "passed",
+  "limitation": "Current frozen readiness only. R1 actual subset verifier is implemented; R2/R4 are candidate audit contracts and R3 has no formal generation dataset. This command cannot grant full R1–R4 acceptance, even if editable counters change.",
+  "schema_version": "current-data-readiness-v1",
+  "status": "in_progress",
+  "usable_reference": {
+    "purpose": "local_reference_reading_and_retrieval",
+    "records": 12262
+  }
+}

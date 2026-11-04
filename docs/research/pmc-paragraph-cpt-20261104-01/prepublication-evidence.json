@@ -1,0 +1,57 @@
+{
+  "formal_data_complete": false,
+  "metadata_prefix_counts": {
+    "author_or_interest": 94,
+    "data_availability": 2,
+    "funding": 33
+  },
+  "model_training_performed": false,
+  "primary_01": {
+    "command": "PYTHONPATH=src python scripts/release_paragraph_cpt.py verify --manifest data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-01/manifest.json",
+    "process_exit_code": 0,
+    "producer": {
+      "bytes": 26330,
+      "mtime_ns": 1793795114883404555,
+      "path": "src/raed_agritrust/paragraph_cpt.py",
+      "sha256": "b411b97b74e453c0500134b332620c35e473ca462a4d26e0af2e5e29caad1b5f"
+    },
+    "result": {
+      "actual_index_members": 112711,
+      "cpt_train": 112711,
+      "formal_R1_R4_completion": false,
+      "human_review_performed": false,
+      "knowledge": 112711,
+      "original_paragraph_scope": "whole original JATS body paragraphs only",
+      "source_parents_replayed": 17455,
+      "status": "ready"
+    },
+    "schema_version": "paragraph-source-verification-receipt-v1",
+    "scope": "Recorded actual successful full original-source replay; frozen hashes must remain unchanged; no expert or task acceptance claim",
+    "source_manifest": {
+      "bytes": 5519236,
+      "mtime_ns": 1793797521826962687,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-01/manifest.json",
+      "sha256": "4deb7f65823c17bf873a8609bbb92da2954e032bd90f9e1e1fdfcb476a86011e"
+    },
+    "verification_log": {
+      "bytes": 1044,
+      "mtime_ns": 1793800053012343026,
+      "path": "data/interim/source-quality-expansion-20261104-01/_verify.log",
+      "sha256": "4975352eea650a13f5cd394df63a4f5bceabcb4ab9f18e00c4e94239a782039c"
+    }
+  },
+  "primary_02": {
+    "bytes": 5499897,
+    "mtime_ns": 1793801093604768877,
+    "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-02/manifest.json",
+    "sha256": "e7b96b123adb00e4d199f64c15983252a6c5cf9d78dce0c48ea4ab8a5f601bc2"
+  },
+  "topic_diff": {
+    "new_canonical_documents": 0,
+    "new_canonical_records": 0,
+    "removed_documents": 17,
+    "removed_records": 313,
+    "source_01_records": 112711,
+    "source_02_records": 112398
+  }
+}

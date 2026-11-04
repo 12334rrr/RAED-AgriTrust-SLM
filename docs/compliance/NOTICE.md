@@ -25,3 +25,5 @@ World Bank公开JSON来源可选调用既有`/usr/bin/curl` 8.7.1，逐计划固
 
 
 本地AGROVOC完整定义训练出口 `agrovoc-definition-training-20261104-02` 使用FAO六语种thesaurus许可中的en/zh范围（CC BY 3.0 IGO），只放行逐条低风险、明确FAO出处的完整定义；纯词项、第三方/联合出处和其他未知用途未放行。每条训练内容保留FAO与原始出处、许可链接、改动及不背书说明。没有FAO标志、没有公开发布数据或模型；精确许可快照、哈希和用途范围见本轮rights-report与[使用说明](../data/agrovoc-training.zh-CN.md)。
+
+本地PMC完整段落训练出口 `pmc-paragraph-cpt-20261104-06` 仅包含逐篇原始JATS主许可、官方元数据校验和与原件SHA一致的CC BY 4.0叙述文本；本机train/index用途独立判定，不把旧index权限扩散为训练/外部教师/再分发许可。每条导出保留原作者、版权、来源、许可与抽取说明。表格/媒体及未解决的数学表示等范围单列隔离，不猜写指数或单位，不用本出口冒称事实/专家/R1–R4验收。数据及原件只留本机，详见[正文使用说明](../data/paragraph-cpt.zh-CN.md)。

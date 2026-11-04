@@ -1,0 +1,39 @@
+{
+  "consumer": {
+    "actual_training_rows": 112350,
+    "batch_size": 32,
+    "cpu_batches": 3511,
+    "knowledge": 112350,
+    "last_batch_size": 30,
+    "model_training_performed": false,
+    "seconds": 8.398,
+    "status": "loaded",
+    "view": "7c581bd500b33cc29014029a78d98164f5c978a983579f8c7c1ac0812a311bf1"
+  },
+  "issue": "Actual original JATS numeric superscript is flattened into adjacent decimal digits by frozen normalized-text parser; equality with normalized parent does not prove mathematical fidelity.",
+  "release": {
+    "bytes": 5527408,
+    "mtime_ns": 1793802510217441586,
+    "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-05/manifest.json",
+    "sha256": "7c581bd500b33cc29014029a78d98164f5c978a983579f8c7c1ac0812a311bf1"
+  },
+  "resolution": "Withdraw new paragraph outlet, conservatively quarantine unvalidated rich math and numeric-base superscripts; leave original articles and existing evidence QA untouched.",
+  "retracted_active_pointer": {
+    "bytes": 299,
+    "mtime_ns": 1793803509305751185,
+    "path": "data/interim/source-quality-expansion-20261104-01/_pre-math-active-pointer.json",
+    "sha256": "3831d4e27e2d37a8d86fe01b4fae8791ac604118f3ce40d633e457cc0424e3da"
+  },
+  "verification": {
+    "accepted_source_parents_replayed": 4576,
+    "actual_index_members": 112350,
+    "cpt_train": 112350,
+    "declarations_quarantined": 361,
+    "documents": 4576,
+    "formal_R1_R4_completion": false,
+    "human_review_performed": false,
+    "knowledge": 112350,
+    "scope": "paragraph-cpt-scope-refinement-v1",
+    "status": "ready"
+  }
+}

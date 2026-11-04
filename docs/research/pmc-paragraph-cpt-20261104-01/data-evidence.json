@@ -1,0 +1,340 @@
+{
+  "activation": {
+    "active_manifest": {
+      "bytes": 5528132,
+      "mtime_ns": 1793804522912594255,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/manifest.json",
+      "sha256": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83"
+    },
+    "default_loader_verified": true,
+    "model_training_performed": false,
+    "prior_05_retracted": true,
+    "verification": {
+      "bytes": 1079,
+      "mtime_ns": 1793805186495884249,
+      "path": "data/interim/source-quality-expansion-20261104-01/_refine-verify-06.log",
+      "sha256": "9571eeeded570c80c35b5405c03b228c9329ef1b21ea672668310a5d163be78a"
+    },
+    "verified_knowledge": 109367
+  },
+  "active_pointer": {
+    "bytes": 299,
+    "mtime_ns": 1793805403032055807,
+    "path": "data/manifests/active-paragraph-cpt.json",
+    "sha256": "4f808c2ca113bd7f1b32d524223bf024fdf8011a18b9c62b2115f934dd26d913"
+  },
+  "actual_active_consumer": {
+    "actual_training_rows": 109367,
+    "batch_size": 32,
+    "cpu_batches": 3418,
+    "knowledge": 109367,
+    "last_batch_size": 23,
+    "model_training_performed": false,
+    "seconds": 6.313,
+    "status": "loaded",
+    "view": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83"
+  },
+  "actual_consumer": {
+    "actual_training_rows": 109367,
+    "batch_size": 32,
+    "cpu_batches": 3418,
+    "knowledge": 109367,
+    "last_batch_size": 23,
+    "model_training_performed": false,
+    "seconds": 6.82,
+    "status": "loaded",
+    "view": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83"
+  },
+  "all_refinement_quarantined": 3344,
+  "baseline_commit": "23fb2de",
+  "browser_download": {
+    "bytes": 288511314,
+    "matches_published_cpt": true,
+    "path": "/Users/wangchunbo/Downloads/cpt-train.jsonl",
+    "sha256": "951da8b8e1e9a9177548b52d0695b2c8f5f077c274ec4ed8023270e70085e14f"
+  },
+  "checkpoint_after": {
+    "integrity": "ok",
+    "original_process_terminal": true,
+    "parents": 15085,
+    "rows": 94170,
+    "unique_ids": 94170
+  },
+  "checkpoint_before": {
+    "command": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/release_paragraph_cpt.py build --config configs/data/pmc-paragraph-cpt-20261104-01.json --run-id pmc-paragraph-cpt-20261104-01",
+    "confirmed_pid": 51401,
+    "parents": 15085,
+    "reason": "controlled real-job checkpoint/resume validation",
+    "rows": 94170
+  },
+  "dashboard_pid": 59887,
+  "external_messages_sent": 0,
+  "goal_status": "active",
+  "gpu_runs": 0,
+  "gui_screenshot": {
+    "bytes": 82406,
+    "mtime_ns": 1793805664307227912,
+    "path": "data/interim/source-quality-expansion-20261104-01/_text-training-final.png",
+    "sha256": "53a84e8bc6455b81ddfbcc0b30f3b209f8a59aca14c7dbf7818f5835dcb59452"
+  },
+  "http": {
+    "actual_streamed_exports": {
+      "cpt_train": {
+        "bytes": 288511314,
+        "seconds": 0.119,
+        "sha256": "951da8b8e1e9a9177548b52d0695b2c8f5f077c274ec4ed8023270e70085e14f"
+      },
+      "knowledge": {
+        "bytes": 495732122,
+        "seconds": 0.188,
+        "sha256": "df11cc54b6e47f1ebe67f8d027bda2af576dc21add213422c8eaef43a42f5c4d"
+      }
+    },
+    "confirmed_exponent_loss_cid": "bcfa09e851c9d0bd60b9bc3d6c1471d28b9bdf61f30ab4bc3b533797ceac927b",
+    "confirmed_exponent_loss_row_rejected": true,
+    "dashboard_pid": 59887,
+    "documents": 4576,
+    "evidence_qa_preserved": 55,
+    "knowledge": 109367,
+    "stale_view_rejected": true,
+    "status": "passed",
+    "view": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83",
+    "wheat_matches": 11521
+  },
+  "legacy_math_scope_remaining": "Known numeric/rich-math filtering applies to this paragraph training release; old reference/candidate math representation propagation remains unfinished.",
+  "limitations": [
+    "Formal R1-R4 not complete",
+    "Source fact accuracy and semantic duplicate recall unmeasured",
+    "Known math-markup classes quarantined; math semantic recall unmeasured",
+    "Legacy reading/candidate math views still need propagation",
+    "No real domain experts, 48GB acceptance hardware, verified taskbook or R7 clarification supplied"
+  ],
+  "model_training_performed": false,
+  "new_dependencies": 0,
+  "original_markup": {
+    "quarantined_candidates": 2987,
+    "reasons": {
+      "numeric_base_superscript_flattening": 1278,
+      "numeric_unicode_superscript_flattening": 16,
+      "unvalidated_rich_math_flattening": 1716
+    },
+    "scope": "Potential semantic loss in existing normalized view, not an assertion of incorrect source mathematics.",
+    "source_documents_scanned": 4587,
+    "source_paragraphs_scanned": 112711,
+    "version": "jats-paragraph-math-scope-v1"
+  },
+  "outputs": [
+    {
+      "bytes": 560373760,
+      "mtime_ns": 1793804468365368825,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/corpus.sqlite",
+      "sha256": "2f13487f372f582762ed7977f94a58b70cb43ed04e311455e0b66502da565e51"
+    },
+    {
+      "bytes": 288511314,
+      "mtime_ns": 1793804480580289621,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/cpt-train.jsonl",
+      "sha256": "951da8b8e1e9a9177548b52d0695b2c8f5f077c274ec4ed8023270e70085e14f"
+    },
+    {
+      "bytes": 69793645,
+      "mtime_ns": 1793804474670893425,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/eligibility.jsonl",
+      "sha256": "0e645af2e86f15aee1eb9c34def100f7f3bf03c8223f3eee03249fb2ffc69172"
+    },
+    {
+      "bytes": 1532,
+      "mtime_ns": 1793804513339885843,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/manifest.json",
+      "sha256": "3e6075a8775263c6b20d6999504c207fde72880ebac8cfc6617149ba1d8a9be6"
+    },
+    {
+      "bytes": 60456960,
+      "mtime_ns": 1793804484508750299,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-000.sqlite",
+      "sha256": "81147b7c353445abcd9aaca6a62c4b091d4d9ca3527d0266f7e3861878881d8f"
+    },
+    {
+      "bytes": 61059072,
+      "mtime_ns": 1793804486450281969,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-001.sqlite",
+      "sha256": "ee89b1fa3050a03c1eb9f5f4950c790b58d1f88aeaf8508afd8eea7a8b715547"
+    },
+    {
+      "bytes": 59707392,
+      "mtime_ns": 1793804488353257413,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-002.sqlite",
+      "sha256": "85d832992d0618774d2842b0ba9c859b70e83d1b89f6c751da0f2372ef291a52"
+    },
+    {
+      "bytes": 59904000,
+      "mtime_ns": 1793804490256606439,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-003.sqlite",
+      "sha256": "8d7afebefdd922eda969fdd9807f2d9309c0152c82a2fe93dfbcb55950286e04"
+    },
+    {
+      "bytes": 60338176,
+      "mtime_ns": 1793804492167916703,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-004.sqlite",
+      "sha256": "a21f5788260c9bdacc19035b1c1dfb2ab4807f073cd09ee8ebeaa153f74de875"
+    },
+    {
+      "bytes": 59842560,
+      "mtime_ns": 1793804494069988981,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-005.sqlite",
+      "sha256": "7dbee7cf1ee6a7e6e609aeac4536fc85399b321df8b9fa192b7aed50467f963c"
+    },
+    {
+      "bytes": 59424768,
+      "mtime_ns": 1793804495953458751,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-006.sqlite",
+      "sha256": "3eca79756b1292c7bbb9156195f093165dc7caa4437c9595bde4eb73c018f550"
+    },
+    {
+      "bytes": 61198336,
+      "mtime_ns": 1793804497898698664,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-007.sqlite",
+      "sha256": "d60160db09e5112eb0d70cbe14bc95ba3f0d59129f261e8ad921b46f78e99428"
+    },
+    {
+      "bytes": 59858944,
+      "mtime_ns": 1793804499793645246,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-008.sqlite",
+      "sha256": "b867d5aa329bd78ee78a3a7793e9b643c10957656d02ec8982d91e4be1731c0b"
+    },
+    {
+      "bytes": 61145088,
+      "mtime_ns": 1793804501742155737,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-009.sqlite",
+      "sha256": "09d4b8e9d7fcb9e96239b3bada32671df86526a7f148399dfd9a8be10906060f"
+    },
+    {
+      "bytes": 61050880,
+      "mtime_ns": 1793804503663142192,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-010.sqlite",
+      "sha256": "d4a4464a5851120a02236006d67cc13606e6796b9c1b0578b2464c02e4a162cd"
+    },
+    {
+      "bytes": 60882944,
+      "mtime_ns": 1793804505588526764,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-011.sqlite",
+      "sha256": "f48c4275485b34567c0c18861d4569112284b4d03d3bd4a2e62c029ba5611bbf"
+    },
+    {
+      "bytes": 62029824,
+      "mtime_ns": 1793804507553816143,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-012.sqlite",
+      "sha256": "b94ef386dd5aa907792949918b20921f752669f0297e114e53c07a9ce0dc877c"
+    },
+    {
+      "bytes": 60620800,
+      "mtime_ns": 1793804509475398014,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-013.sqlite",
+      "sha256": "40118359bdaa16a7d2fb41b6f880a0ca607a6b68e84f9236b68b6286352e046a"
+    },
+    {
+      "bytes": 61120512,
+      "mtime_ns": 1793804511397786341,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-014.sqlite",
+      "sha256": "c68404056e33a2db05697f807df7805aa2332ac97e758bbaf4d96b7490efee88"
+    },
+    {
+      "bytes": 59301888,
+      "mtime_ns": 1793804513310878101,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/index/shard-015.sqlite",
+      "sha256": "412ad5ac9a51937ef46f08a7deee1a77addc7771b2a58a9be1dfb25751b9e4de"
+    },
+    {
+      "bytes": 438,
+      "mtime_ns": 1793804513357949895,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/markup-report.json",
+      "sha256": "158517b4d785a4515bec741ee99300808f5a729e6cde44829f385fef21adc67f"
+    },
+    {
+      "bytes": 1641175,
+      "mtime_ns": 1793804513357783645,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/markup-review.jsonl",
+      "sha256": "09b12345e03cdeeb0bce3144f3743708d9c56ee9e1318f59c6cbaf0b29ae0dc2"
+    },
+    {
+      "bytes": 495732122,
+      "mtime_ns": 1793804473942731341,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/records.jsonl",
+      "sha256": "df11cc54b6e47f1ebe67f8d027bda2af576dc21add213422c8eaef43a42f5c4d"
+    },
+    {
+      "bytes": 1363807,
+      "mtime_ns": 1793804513348385620,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/refinement-excluded.jsonl",
+      "sha256": "3c614c0a9e64b4fd38742e9f9532bfe8f4cebcd8eed99182835e3ce3213afd79"
+    },
+    {
+      "bytes": 3609,
+      "mtime_ns": 1793804513431056395,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/report.json",
+      "sha256": "97372af6bbeacf81b001f5ce12ab890b57c4c2f9c5d47dab015e1db05122a804"
+    },
+    {
+      "bytes": 19555667,
+      "mtime_ns": 1793804474877700362,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/rights.jsonl",
+      "sha256": "527ba8c2e1dc0c86c354941f5871e86eb0f73ec4833e01bfcbe3152800d5d36e"
+    },
+    {
+      "bytes": 989,
+      "mtime_ns": 1793804513431141020,
+      "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/source-verification.json",
+      "sha256": "557bde9ae169ed5730a16de82ef2b34f475ee723963138e0c97a24becadf9498"
+    }
+  ],
+  "regression": {
+    "log": {
+      "bytes": 167329,
+      "mtime_ns": 1793804700269860978,
+      "path": "data/interim/source-quality-expansion-20261104-01/_all-tests-math-final.log",
+      "sha256": "f6fa2865a5e12bdda1d9563fa033b16addd0721f48a5da04607ad750250b1dcd"
+    },
+    "seconds": 7.977,
+    "status": "passed",
+    "tests": 937
+  },
+  "release": {
+    "bytes": 5528132,
+    "mtime_ns": 1793804522912594255,
+    "path": "data/processed/paragraph-cpt/pmc-paragraph-cpt-20261104-06/manifest.json",
+    "sha256": "27bf54cc70b7e04402a85bef49b85f93bc3089d0d6b89ebe7236394aa109be83"
+  },
+  "runtime": {
+    "new_dependencies": 0,
+    "platform": "Darwin",
+    "python": "3.13.9 | packaged by conda-forge | (main, Oct 22 2025, 23:38:18) [Clang 19.1.7 ]",
+    "sqlite": "3.54.1",
+    "zlib": "1.3.1"
+  },
+  "schema_version": "paragraph-cpt-delivery-evidence-v1",
+  "strict_acceptance": {
+    "exit_code": 2,
+    "formal_data_completion": false,
+    "manifest": {
+      "bytes": 387165,
+      "mtime_ns": 1793803264544478211,
+      "path": "data/processed/data-readiness/data-readiness-20261104-04/manifest.json",
+      "sha256": "754a5718ba700f34233641e04e8d0224cd5566eb788c1705410c09b59f197672"
+    },
+    "status": "in_progress"
+  },
+  "teacher_calls": 0,
+  "verification_field_note": "Legacy CLI field declarations_quarantined counts all refined exclusions; exact categories are in report.refinement.reasons.",
+  "verification_raw": {
+    "accepted_source_parents_replayed": 4576,
+    "actual_index_members": 109367,
+    "cpt_train": 109367,
+    "declarations_quarantined": 3344,
+    "documents": 4576,
+    "formal_R1_R4_completion": false,
+    "human_review_performed": false,
+    "knowledge": 109367,
+    "scope": "paragraph-cpt-scope-refinement-v1",
+    "status": "ready"
+  }
+}

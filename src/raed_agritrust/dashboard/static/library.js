@@ -10,6 +10,11 @@ api('/api/training-data').then(d=>{
   const a=make('a','查看和下载可用训练数据 →');a.href='/training-data';
   $('trainingStatus').replaceChildren(document.createTextNode(`已整理可用训练 ${d.messages_train} 组：知识正文、证据问答和 messages 均已导出；按自动协议放行，课题正式验收另计。 `),a);
 }).catch(()=>{$('trainingStatus').textContent='可用训练版本需要重新核验，请查看训练数据页和发布说明。';});
+api('/api/text-training').then(d=>{
+  if(d.status!=='ready')throw Error('正文训练版本尚未发布');
+  const a=make('a','查看和下载可训练正文 →');a.href='/text-training';
+  $('corpusStatus').replaceChildren(document.createTextNode(`正文训练出口：${d.cpt_train.toLocaleString()} 个完整原始段落，来自 ${d.documents.toLocaleString()} 篇论文。规则放行本机训练与检索，独立于证据问答和正式蒸馏统计。 `),a);
+}).catch(()=>{$('corpusStatus').textContent='正文训练出口尚未发布或需要重新核验。';});
 function sourceLink(url, label) {
   const a = make('a', label);
   try {const u = new URL(url); if (u.protocol !== 'https:') return make('span', label); a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer';} catch {return make('span', label);}

@@ -496,6 +496,14 @@ function renderAcceptance() {
     const link = make('a', '', '查看正文、问答、训练内容与下载'); link.href = '/training-data';
     usableTraining.replaceChildren(document.createTextNode(`当前自动协议可用：${num(d.accepted_knowledge)} 条知识、${num(d.evidence_qa_train)} 条证据问答、${num(d.messages_train)} 条训练 messages，是同一批数据的三个视图，不相加；并非零条可用。课题验收和教师蒸馏仍独立统计。 `), link);
   }).catch(() => {if (usableTraining.isConnected) usableTraining.textContent = '训练出口当前未通过完整性核验，不沿用旧可用数量。';});
+  const usableText = make('p', 'chart-note', '正在核验完整正文训练出口…');
+  head.box.append(usableText);
+  api('/api/text-training').then(d => {
+    if (!usableText.isConnected) return;
+    if (d.status !== 'ready') throw Error('text release unavailable');
+    const link = make('a', '', '查看完整段落、来源和训练下载'); link.href = '/text-training';
+    usableText.replaceChildren(document.createTextNode(`本机可训练正文：${num(d.cpt_train)} 段、${num(d.documents)} 篇论文。知识与训练导出是同一批记录，不相加；与旧字符窗口也不累加为R1，不计作教师蒸馏。 `), link);
+  }).catch(() => {if (usableText.isConnected) usableText.textContent = '完整正文训练出口尚未发布或需要重新核验。';});
   const annotation = make('p', 'chart-note', '正在读取当前评测候选审计…');
   head.box.append(annotation);
   api('/api/evaluation-candidates').then(d => {

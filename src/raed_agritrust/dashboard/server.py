@@ -23,6 +23,8 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/training-data": ("training-data.html", "text/html; charset=utf-8"),
           "/training-data.js": ("training-data.js", "text/javascript; charset=utf-8"),
           "/training-data.css": ("training-data.css", "text/css; charset=utf-8"),
+          "/text-training": ("text-training.html", "text/html; charset=utf-8"),
+          "/text-training.js": ("text-training.js", "text/javascript; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
@@ -53,6 +55,20 @@ def handler_for(snapshot: Snapshot):
 
         def send_json(self, value, status=200):
             self.send_bytes(json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8"), "application/json; charset=utf-8", status)
+
+        def send_file(self, path, content_type):
+            # Large training exports stream from disk; never read_bytes().
+            with path.open('rb') as source:
+                self.send_response(200)
+                self.send_header('Content-Type', content_type)
+                self.send_header('Content-Length', str(path.stat().st_size))
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.send_header('Referrer-Policy', 'no-referrer')
+                self.end_headers()
+                try:
+                    while block := source.read(1024*1024): self.wfile.write(block)
+                except (BrokenPipeError,ConnectionResetError): pass
 
         def do_GET(self):
             allowed = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
@@ -89,6 +105,21 @@ def handler_for(snapshot: Snapshot):
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                elif parsed.path in ('/api/text-training','/api/text-training-records','/api/text-training-record','/api/text-training-export'):
+                    from ..paragraph_data import ParagraphData
+                    paragraphs = None
+                    try:
+                        paragraphs = ParagraphData(snapshot.root)
+                        if parsed.path == '/api/text-training': result = paragraphs.summary()
+                        elif parsed.path == '/api/text-training-records': result = paragraphs.page(arg('view'),arg('q'),int(arg('after','0')),int(arg('limit','10')))
+                        elif parsed.path == '/api/text-training-record': result = paragraphs.detail(arg('id'),arg('view'))
+                        else:
+                            self.send_file(paragraphs.export(arg('role','cpt_train'),arg('view')),'application/x-ndjson; charset=utf-8')
+                            return
+                    except (ValueError,OSError,KeyError,StopIteration):
+                        raise DashboardError('正文训练出口未发布或完整性校验失败，请刷新；不会使用未放行候选。')
+                    finally:
+                        if paragraphs is not None: paragraphs.close()
                 elif parsed.path in ('/api/training-data','/api/training-data-records','/api/training-data-record','/api/training-data-export'):
                     from ..training_data import TrainingData
                     training = None

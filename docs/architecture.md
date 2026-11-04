@@ -115,3 +115,9 @@ dense 路径只有代码，没有实测结果：BGE-M3 权重 revision 未锁定
 `consultation_queries`先冻结诚实标注的构造问题；`retrieval_annotation_scope`将实际dev/test原文、源角色/标题/原文掩码与成员哈希绑定，在N/DF计算前限制范围。该空间没有正式质量依据，不能当正式evaluation_index。`retrieval_annotation_pool`分离检索追踪与盲审包，`retrieval_annotation_reviews`保留null、实际身份/版本/跨度及分歧，当前不导出正式R2资格。`r4_construction`仅排除有限字面构造缺陷，真正原文绑定由独立审计复算；所有语义、农业适用与专家金标仍待审。
 
 `evaluation_reservations`保留历次冻结R4来源族并集，蒸馏审计及教师试点在provider前检查；当前门禁未开启，也未生成。看板`/api/evaluation-candidates`与达标页面展示当前冻结候选审计，与历史发布运行/正式指标分开。详见ADR-0022和`docs/data/consultation-annotation.zh-CN.md`。
+
+## 2026-11-04实际正文训练出口
+
+`paragraph_cpt`复用当前冻结选择、来源族排除和JATS/主许可回放，以完整body段落替代重叠窗口；按父文档事务检查点恢复。`paragraph_cpt_refinement`隔离具体主题和出版声明，`paragraph_markup_scope`从真实原XML识别数字底数上标/Unicode数字上标及富数学表示风险。`paragraph_data`逐行校验并分批消费，`/text-training`提供实际正文/定位/用途和流式下载。
+
+当前独立活动入口 `active-paragraph-cpt.json` 指向109,367段、4,576篇的06版本。它是模型无关text出口，不是指令问答或教师R3；55组证据问答和旧23组继续保留。CPU完整加载及原件/索引/下载已实测，没有执行模型训练、专家事实校准或48GB验收。新段落不与旧字符窗口重复相加；旧阅读库的数学表示传播修复仍待后续接续。复现与边界见`docs/data/paragraph-cpt.zh-CN.md`。
