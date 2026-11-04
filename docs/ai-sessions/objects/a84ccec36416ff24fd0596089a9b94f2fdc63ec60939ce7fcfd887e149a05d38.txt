@@ -1,0 +1,47 @@
+{
+  "schema_version": "qualification-zero-explanation-v1",
+  "baseline_git": "838ba2c",
+  "active_manifest": {
+    "bytes": 104800,
+    "mtime_ns": 1793768036314310558,
+    "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/manifest.json",
+    "sha256": "50b35b4adc8d5f1265ec3f48294d13ef78ef5e3071b88cbe414f75ab8077efc4"
+  },
+  "actual_database_status_counts": [
+    {
+      "status": "pending_semantic_validation",
+      "rows": 701367,
+      "rows_with_review_reference": 47
+    },
+    {
+      "status": "quarantine",
+      "rows": 101589,
+      "rows_with_review_reference": 7
+    }
+  ],
+  "review_methods": {
+    "model_assisted_uncalibrated": 54
+  },
+  "authorized_quality_roster_entries": 0,
+  "qualified_count": 0,
+  "reason": "No candidate has a qualifying substantive quality review: 802902 have no semantic review; 54 are uncalibrated AI diagnostics. Target volume does not zero a nonempty qualified subset.",
+  "scope": "Read-only cause diagnosis; candidate database size/mtime matched, not a new full database SHA or full corpus acceptance replay.",
+  "bound_report": {
+    "bytes": 1625,
+    "mtime_ns": 1793768023103227679,
+    "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/report.json",
+    "sha256": "c84e7d4602b731b3b2f12a268939fe2a5ccd22fa63f13bce9cc97570f41a9408"
+  },
+  "bound_reviews": {
+    "bytes": 422017,
+    "mtime_ns": 1793766317873918570,
+    "path": "data/processed/quality-review/r1-zh-screen-20261104-01/reviews-ai-screen.jsonl",
+    "sha256": "433bf7a165645464471610522b7a404ae1ebf0035bd71747c178079a55725f52"
+  },
+  "bound_roster": {
+    "bytes": 3,
+    "mtime_ns": 1793766317874028862,
+    "path": "data/processed/quality-review/r1-zh-screen-20261104-01/roster.json",
+    "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  }
+}
