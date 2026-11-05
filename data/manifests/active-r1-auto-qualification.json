@@ -1,0 +1,24 @@
+{
+  "manifest": {
+    "bytes": 12321,
+    "mtime_ns": 1793888133301823165,
+    "path": "data/processed/r1-auto-qualification/r1-auto-qualification-20261105-02/manifest.json",
+    "sha256": "2a163b3ee8ef04fa655ddb6b6628ada80c34559fe712988290d2b72a2f8cc256"
+  },
+  "schema_version": "active-r1-auto-qualification-v1",
+  "verified": {
+    "actual_index_members": 682513,
+    "excluded": 120443,
+    "expert_qualified": 0,
+    "formal_R1_acceptance": false,
+    "full_scan": true,
+    "gap": 317487,
+    "human_review_performed": false,
+    "internal_protocol_qualified": 0,
+    "qualified_by_task_spec": 682513,
+    "scanned": 802956,
+    "status": "ready",
+    "strict_readiness_gate": "unchanged",
+    "target": 1000000
+  }
+}

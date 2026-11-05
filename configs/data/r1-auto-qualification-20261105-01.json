@@ -1,0 +1,98 @@
+{
+  "as_of": "2026-11-05",
+  "expert_verified": false,
+  "formal_R1_acceptance": false,
+  "foundation_manifest": {
+    "bytes": 10191,
+    "mtime_ns": 1793856571595197202,
+    "path": "data/processed/data-foundation/data-foundation-20261105-01/manifest.json",
+    "sha256": "0b79ce299f25e7ee9225444bdfb9188bf3d0cd423b3370e7400f06d4b37f788a"
+  },
+  "human_review_performed": false,
+  "index_shards": 16,
+  "lexical_relations": {
+    "bytes": 1697926,
+    "mtime_ns": 1793347704877847525,
+    "path": "data/quarantine/near-duplicates/global-selected-lexical-20261030-01/relations.jsonl",
+    "sha256": "f7fb0951254e2e43579eee18103da1be01deae3f062a3d3f583fce41b34e67fd"
+  },
+  "min_text_chars": 30,
+  "note": "Task-book R1: permission-eligible, de-duplicated, machine-verified chunk quality with complete provenance. Strict r1-quality-evidence-v1 per-row semantic review remains unfulfilled; no frozen release is edited.",
+  "pointers": {
+    "active-consolidated-index.json": {
+      "bytes": 487,
+      "mtime_ns": 1793701373954667655,
+      "path": "data/manifests/active-consolidated-index.json",
+      "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+    },
+    "active-evaluation-reservations.json": {
+      "bytes": 362,
+      "mtime_ns": 1793724778094091845,
+      "path": "data/manifests/active-evaluation-reservations.json",
+      "sha256": "bc55dfe37c8310a504cea7a4205010d75825f9ccdadd7d017795d94f08bfffc2"
+    },
+    "active-evidence-roles.json": {
+      "bytes": 368,
+      "mtime_ns": 1793704021105901770,
+      "path": "data/manifests/active-evidence-roles.json",
+      "sha256": "a1d11570e500088527b8d8cc72777b784dc2657affa0abcb7ceb36846ede9171"
+    },
+    "active-source-integrity.json": {
+      "bytes": 374,
+      "mtime_ns": 1793718599917555022,
+      "path": "data/manifests/active-source-integrity.json",
+      "sha256": "ee048f226cb242e731d658391194f4413c6ac85fafc193df99167f0171e001ab"
+    },
+    "active-title-review.json": {
+      "bytes": 360,
+      "mtime_ns": 1793708756811411034,
+      "path": "data/manifests/active-title-review.json",
+      "sha256": "cdac05b45ad6cbf34afd1110a63672bd88af8f7985e52d19e959ce6c9ba02486"
+    },
+    "active-topic-scope.json": {
+      "bytes": 749,
+      "mtime_ns": 1793855785432154754,
+      "path": "data/manifests/active-topic-scope.json",
+      "sha256": "a4d6771acca1d4b4b68bf1fbff6a9072c62434a061b1d093c0dead9aa3dfbbc1"
+    }
+  },
+  "qualification_manifest": {
+    "bytes": 104800,
+    "mtime_ns": 1793768036314310558,
+    "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/manifest.json",
+    "sha256": "50b35b4adc8d5f1265ec3f48294d13ef78ef5e3071b88cbe414f75ab8077efc4"
+  },
+  "quality_protocol": {
+    "bytes": 1276,
+    "mtime_ns": 1793765987423314794,
+    "path": "configs/data/r1-quality-evidence-20261104-01.json",
+    "sha256": "8a4df372d0fb26e3bca0d79324a34e97672994200b001094ff3b8df27c33deb8"
+  },
+  "readiness_report": {
+    "bytes": 2236,
+    "mtime_ns": 1793810435392997309,
+    "path": "data/processed/data-readiness/data-readiness-20261105-02/report.json",
+    "sha256": "22b157f96234eb4f80ea00f0d44515e1d11b7f7dd0a492eb1678a3771a32bda4"
+  },
+  "reservations_manifest": {
+    "bytes": 60656,
+    "mtime_ns": 1793724778093048178,
+    "path": "data/processed/evaluation-reservations/evaluation-reservations-20261104-02/manifest.json",
+    "sha256": "1286e1d334f260071a34c67c7913585a2b65aa95c733b1dd1a92ba11ed8d1124"
+  },
+  "rights_decisions": {
+    "bytes": 24370795,
+    "mtime_ns": 1793680328876005049,
+    "path": "data/processed/rights-review/rights-review-20261103-02/source-purpose-decisions.jsonl",
+    "sha256": "a3e5850bcba0f4b1200ca9ca615ec8e77dec7f9c31b801af6a60200bdccb6ebc"
+  },
+  "schema_version": "r1-auto-qualification-v1",
+  "target": 1000000,
+  "teacher_gate": "RAED_TEACHER_ENABLED unchanged; no external data egress",
+  "topic_manifest": {
+    "bytes": 26090,
+    "mtime_ns": 1793855502166834126,
+    "path": "data/processed/topic-scope/topic-scope-20261105-03/manifest.json",
+    "sha256": "7b9b94f8e0d6045c90c11dfbe3c4c9f588634200003993485ba93b8f4541c551"
+  }
+}

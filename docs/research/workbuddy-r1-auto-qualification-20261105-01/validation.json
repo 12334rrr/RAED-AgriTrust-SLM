@@ -1,0 +1,102 @@
+{
+  "schema_version": "r1-auto-qualification-validation-v1",
+  "session": "2026-11-05-r1-auto-qualification",
+  "run_id": "r1-auto-qualification-20261105-02",
+  "baseline_head": "a78522c",
+  "remote": "git@github.com:12334rrr/RAED-AgriTrust-SLM.git (private, SSH)",
+  "manifest": "data/processed/r1-auto-qualification/r1-auto-qualification-20261105-02/manifest.json",
+  "active_pointer": "data/manifests/active-r1-auto-qualification.json",
+  "view": "64384488eb11db88cdffb1c5536e2a5da4a7a7d8dfe6c52c4b0273b983937f9d",
+  "decision": {
+    "scanned": 802956,
+    "qualified_by_task_spec": 682513,
+    "excluded": 120443,
+    "target": 1000000,
+    "gap": 317487,
+    "actual_index_members": 682513,
+    "internal_protocol_qualified": 0,
+    "expert_qualified": 0,
+    "human_review_performed": false,
+    "formal_R1_acceptance": false
+  },
+  "rule_failures": {
+    "production_index_family": 81335,
+    "metadata_complete": 18698,
+    "safety_scope": 18003,
+    "language_disposition": 4684,
+    "minimum_information": 24
+  },
+  "isolation_propagation": {
+    "evaluation_reserved_family": 3134,
+    "lexical_duplicate_linked": 2278,
+    "topic_scope_quarantine": 162
+  },
+  "build": {
+    "exit": 0,
+    "started": "2026-11-05T21:56:38+0800",
+    "finished": "2026-11-05T22:15:33+0800",
+    "frozen_outputs": 23,
+    "total_bytes": 13240586223,
+    "index_shards": 16,
+    "log": "data/interim/r1-auto-qualification-20261105-01/_build_full_02.log"
+  },
+  "verify_activate": {
+    "exit": 0,
+    "duration_minutes": 14.7,
+    "full_scan_replayed": 802956,
+    "index_members_equal_qualified_ids": true,
+    "streaming_export_replay": "passed",
+    "log": "data/interim/r1-auto-qualification-20261105-01/_verify_activate2.log"
+  },
+  "consumer": {
+    "pages": {"index": 200, "r1-qualification": 200, "r1-qualification.js": 200},
+    "api_summary": "200 scanned=802956 qualified=682513 gap=317487",
+    "api_records_qualified_total": 682513,
+    "api_records_excluded_total": 120443,
+    "api_detail": "200 with 11 rule flags",
+    "api_report": "200 with 11 rule names",
+    "stale_view_rejected": 400,
+    "invalid_role_rejected": 400,
+    "http_export": {"status": 200, "bytes": 940737535, "sha256_prefix": "31e24603ca3e7a50c1d4"},
+    "cli_export": {"exit": 0, "bytes": 940737535, "sha256": "31e24603ca3e7a50c1d418f5e1a81a2f4ed1b48e1282bec005df77ff66e281ce", "download_verified": true},
+    "bounded_batch_load": {"exit": 0, "actual_rows": 682513, "cpu_batches": 10665, "last_batch_size": 17, "seconds": 2.591, "model_training_performed": false},
+    "log": "data/interim/r1-auto-qualification-20261105-01/_consumer2.log"
+  },
+  "fail_closed_and_rollback": {
+    "defect_found": "tampering with active pointer manifest.sha256 was accepted by CLI and HTTP because frozen producer active() returned only a path",
+    "fix": "new versioned r1_active_guard.py (checked_ref/open_qualification); CLI and dashboard route through it; frozen producer source untouched",
+    "before": {"cli": "OK n=802956", "http": "200 scanned=802956"},
+    "during_tamper": {"cli": "REJECTED frozen evidence changed", "http": 400, "api_records": 400},
+    "after_restore": {"pointer_bytes_identical": true, "cli": "OK n=802956", "http": "200 scanned=802956"},
+    "log": "data/interim/r1-auto-qualification-20261105-01/_rollback_final.log"
+  },
+  "strict_readiness_gate": {
+    "command": "scripts/verify_data_readiness.py --manifest data/processed/data-readiness/data-readiness-20261105-02/manifest.json",
+    "exit": 2,
+    "integrity": "passed",
+    "formal_data_completion": false,
+    "R1_qualified": 0,
+    "R2_hit_at_5": null,
+    "R3_formal_samples": 0,
+    "R4_formal": 0,
+    "note": "expected gate; no counters or booleans were edited"
+  },
+  "regression": {
+    "command": "PYTHONPATH=data/interim/corpus-wiki-remediation-20261028-01/_runtime:src python -m unittest discover -s tests -v",
+    "tests": 1021,
+    "exit": 0,
+    "failures_errors": 0,
+    "git_diff_check_exit": 0,
+    "log": "data/interim/r1-auto-qualification-20261105-01/_unittest_final.log"
+  },
+  "governance": {
+    "new_external_downloads": 0,
+    "new_registered_raw_files": 0,
+    "teacher_gate": "RAED_TEACHER_ENABLED=false unchanged",
+    "ark_or_deepseek_calls": 0,
+    "paid_or_external_egress": false,
+    "frozen_history_overwritten": false,
+    "expert_review_invented": false
+  },
+  "conclusion": "Task-spec machine-verifiable R1 qualification layer delivered and consumable; formal R1-R4 acceptance still incomplete and data completion is NOT declared."
+}

@@ -27,6 +27,8 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/text-training.js": ("text-training.js", "text/javascript; charset=utf-8"),
           "/data-foundation": ("data-foundation.html", "text/html; charset=utf-8"),
           "/data-foundation.js": ("data-foundation.js", "text/javascript; charset=utf-8"),
+          "/r1-qualification": ("r1-qualification.html", "text/html; charset=utf-8"),
+          "/r1-qualification.js": ("r1-qualification.js", "text/javascript; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
@@ -170,6 +172,41 @@ def handler_for(snapshot: Snapshot):
                         raise DashboardError('资料库版本已变化或尚未发布，请刷新；不会退回未核验原始材料。')
                     finally:
                         if lib is not None: lib.close()
+                elif parsed.path in ('/api/r1-auto-qualification',
+                                     '/api/r1-auto-qualification-records',
+                                     '/api/r1-auto-qualification-record',
+                                     '/api/r1-auto-qualification-report',
+                                     '/api/r1-auto-qualification-export'):
+                    from ..r1_auto_qualification import REPORTS as R1_REPORTS
+                    from ..r1_active_guard import open_qualification
+                    qv = None
+                    try:
+                        qv = open_qualification(snapshot.root)
+                        if parsed.path == '/api/r1-auto-qualification':
+                            result = qv.summary()
+                        elif parsed.path == '/api/r1-auto-qualification-report':
+                            name = arg('name', 'report.json')
+                            if name not in R1_REPORTS:
+                                raise ValueError('unknown R1 qualification report')
+                            result = dict(view=qv.view, name=name,
+                                          content=json.loads((qv.base / name).read_text(encoding='utf-8')))
+                        elif parsed.path == '/api/r1-auto-qualification-record':
+                            if arg('view') != qv.view: raise ValueError('R1 qualification view changed')
+                            result = qv.detail(arg('id'))
+                        elif parsed.path == '/api/r1-auto-qualification-records':
+                            if arg('view') != qv.view: raise ValueError('R1 qualification view changed')
+                            result = qv.query(arg('state'), arg('cid'),
+                                              int(arg('limit', '10')), int(arg('after', '0')))
+                        else:
+                            if arg('view') != qv.view: raise ValueError('R1 qualification view changed')
+                            self.send_file(qv.export(arg('role', 'qualified_ids')),
+                                           'application/x-ndjson; charset=utf-8')
+                            return
+                    except (ValueError, OSError, KeyError, StopIteration,
+                            sqlite3.DatabaseError, json.JSONDecodeError):
+                        raise DashboardError('R1 自动资格版本未发布或完整性校验失败，请刷新；不退回未核验候选计数。')
+                    finally:
+                        if qv is not None: qv.close()
                 elif parsed.path in ('/api/data-foundation', '/api/data-foundation-records',
                                      '/api/data-foundation-record', '/api/data-foundation-report',
                                      '/api/data-foundation-export'):
