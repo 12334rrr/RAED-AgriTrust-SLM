@@ -6,6 +6,8 @@
 
 WorkBuddy接续入口：[完整数据基础处理提示词](prompts/WORKBUDDY_DATA_FOUNDATION_HANDOFF.zh-CN.md)（含2026-11-05基线、全量任务与验收边界），可复制[简短启动指令](prompts/WORKBUDDY_DATA_FOUNDATION_HANDOFF.START.zh-CN.txt)让其完整读取并执行。
 
+**2026-11-05 全库存逐用途交付已发布**：[逐用途数据基础](http://127.0.0.1:8767/data-foundation)把冻结的 **802,956 条**资格记录逐条落盘为四种非空终态（accepted_auto 699,072 / metadata_only 75,922 / quarantine 25,876 / duplicate_linked 2,086），并对六项用途分别判定；`download=yes` 777,080、`index=yes` 701,158，train/distill/redistribute/external_teacher 在行级一律保持 unknown。可查询 SQLite、五种 JSONL 流式下载、8 份审计/追溯报告、统一交付索引及有界批加载（12,547 个 batch / 802,956 行实测）。主题掩码 162 个成员全部传播到资格行；765 个评测保留族隔离 3,134 行。**正式 R1–R4 仍未完成**：全部记录 formal_R1_qualified=false、专家审核 0、教师蒸馏 0；dev/test 无放行数据，R2/R3 指标未测。见[数据卡与复现命令](docs/data/data-foundation.zh-CN.md)。
+
 **当前证据SFT已增加到97组**：完整扫描129,548段现有正文，逐篇回放原件、准确许可和定义引用，从58条新增候选中再隔离16条，实际新增42组；原55组逐条保留，当前英文94/中文3。97组完整CPU加载、物理索引词频/文档频率、浏览器下载和真实回滚通过，962项回归通过；不是教师蒸馏或正式R1–R4验收。见[当前使用说明](docs/data/paragraph-definitions.zh-CN.md)与[交付证据](docs/research/paragraph-definitions-20261105-01/progress.md)。
 
 **直接取用已加工数据**：[交付首页](http://127.0.0.1:8767/library)集中展示129,548段正文训练、97组证据SFT与11,408条阅读资料，每批可直接查看、下载并核对发布版本；用途分别统计，不相加。“正式合格0”不表示这三批数据不可使用。见[文件位置、加载命令及范围](docs/data/usable-data.zh-CN.md)。

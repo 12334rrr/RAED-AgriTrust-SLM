@@ -1,0 +1,249 @@
+{
+  "config": {
+    "bytes": 2240,
+    "mtime_ns": 1793856338211935149,
+    "path": "configs/data/data-foundation-20261105-01.json",
+    "sha256": "dac13307d5c1131e3fab81b6662a8f0a5157cbe75857bd9751ca367397ee1f39"
+  },
+  "formal_R1_granted": false,
+  "inputs": [
+    {
+      "bytes": 104800,
+      "mtime_ns": 1793768036314310558,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/manifest.json",
+      "sha256": "50b35b4adc8d5f1265ec3f48294d13ef78ef5e3071b88cbe414f75ab8077efc4"
+    },
+    {
+      "bytes": 24370795,
+      "mtime_ns": 1793680328876005049,
+      "path": "data/processed/rights-review/rights-review-20261103-02/source-purpose-decisions.jsonl",
+      "sha256": "a3e5850bcba0f4b1200ca9ca615ec8e77dec7f9c31b801af6a60200bdccb6ebc"
+    },
+    {
+      "bytes": 453277697,
+      "mtime_ns": 1793347711267341425,
+      "path": "data/quarantine/near-duplicates/global-selected-lexical-20261030-01/cluster-members.jsonl",
+      "sha256": "cd4314ad1ae65a22f8430dd307684263ddccb45088be92209c82cec871c6a821"
+    },
+    {
+      "bytes": 1697926,
+      "mtime_ns": 1793347704877847525,
+      "path": "data/quarantine/near-duplicates/global-selected-lexical-20261030-01/relations.jsonl",
+      "sha256": "f7fb0951254e2e43579eee18103da1be01deae3f062a3d3f583fce41b34e67fd"
+    },
+    {
+      "bytes": 26090,
+      "mtime_ns": 1793855502166834126,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/manifest.json",
+      "sha256": "7b9b94f8e0d6045c90c11dfbe3c4c9f588634200003993485ba93b8f4541c551"
+    },
+    {
+      "bytes": 60656,
+      "mtime_ns": 1793724778093048178,
+      "path": "data/processed/evaluation-reservations/evaluation-reservations-20261104-02/manifest.json",
+      "sha256": "1286e1d334f260071a34c67c7913585a2b65aa95c733b1dd1a92ba11ed8d1124"
+    },
+    {
+      "bytes": 2236,
+      "mtime_ns": 1793810435392997309,
+      "path": "data/processed/data-readiness/data-readiness-20261105-02/report.json",
+      "sha256": "22b157f96234eb4f80ea00f0d44515e1d11b7f7dd0a492eb1678a3771a32bda4"
+    },
+    {
+      "bytes": 1314260,
+      "mtime_ns": 1793768022557929883,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/language-issues.jsonl",
+      "sha256": "42977fc1f3a4347a82625bc7508f9697af08f974c5ac9472a73709ace95f29fe"
+    },
+    {
+      "bytes": 1046237184,
+      "mtime_ns": 1793768022558806215,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/qualification.sqlite",
+      "sha256": "a22b78352126e2f81473d11dda10c38b0757ec538bcea2ee14af8d3cbbce41fd"
+    },
+    {
+      "bytes": 0,
+      "mtime_ns": 1793767678409775692,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/qualified-corpus.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "mtime_ns": 1793767678409852151,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/qualified-ids.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1625,
+      "mtime_ns": 1793768023103227679,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/report.json",
+      "sha256": "c84e7d4602b731b3b2f12a268939fe2a5ccd22fa63f13bce9cc97570f41a9408"
+    },
+    {
+      "bytes": 11173407,
+      "mtime_ns": 1793768023102974804,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/review-sample.jsonl",
+      "sha256": "cc5c8ada3a46e22b5d8d15b9d87637e16754180619e43a38feca2e35e2617a1f"
+    },
+    {
+      "bytes": 5881286,
+      "mtime_ns": 1793768022557825800,
+      "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/safety-findings.jsonl",
+      "sha256": "c40516a5f13cf116d655dd40fea022aa3545eca7c098771dc14db16e2e6c1205"
+    },
+    {
+      "bytes": 87732,
+      "mtime_ns": 1793855500858387225,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/candidate-flagged.jsonl",
+      "sha256": "e9cc5940d4c1fb5aa4c647603533fb5b52aa8583755627ef08461753dd631bc2"
+    },
+    {
+      "bytes": 86016,
+      "mtime_ns": 1793855500857797192,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/candidate-flags.sqlite",
+      "sha256": "2214dccfbdc269fb2b7e3b25438d54dbe41dc30266bcd90c0c32dbe77e8c18ba"
+    },
+    {
+      "bytes": 161358105,
+      "mtime_ns": 1793855490655177250,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/cpt-decisions.jsonl",
+      "sha256": "0a3f467aa900aa0d1420d2b9e8ef97cd9aab33e1ec847e8165e4740c8f4c6eef"
+    },
+    {
+      "bytes": 231935,
+      "mtime_ns": 1793855490657640089,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/flagged.jsonl",
+      "sha256": "70437bc5e35b37e2c91c59690082e5eb2420f23aa3972266ff0baaf45c5ce79d"
+    },
+    {
+      "bytes": 131072,
+      "mtime_ns": 1793855490659277648,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/flags.sqlite",
+      "sha256": "65fa28ad477dc725c968f43210114fe90ab9da9bffb8c91b006b5863f04399fa"
+    },
+    {
+      "bytes": 1084,
+      "mtime_ns": 1793855490934489554,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/propagation.json",
+      "sha256": "53fd38fec6808627831bded914da53180bf22a9fcd5e1b858a7346eea0ab6c62"
+    },
+    {
+      "bytes": 2921,
+      "mtime_ns": 1793855500859754872,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/report.json",
+      "sha256": "2c3c0bf0fab74ebdb7dab2023388584fe426f4f56564542cf2dadc21482f86e1"
+    },
+    {
+      "bytes": 159541,
+      "mtime_ns": 1793855490655195041,
+      "path": "data/processed/topic-scope/topic-scope-20261105-03/retained-ambiguity.jsonl",
+      "sha256": "b2a7c62f44e4c9e4cad652e168a2b6a2d4309a24db97b3b30b1b816c42c4ba20"
+    },
+    {
+      "bytes": 2240,
+      "mtime_ns": 1793856338211935149,
+      "path": "configs/data/data-foundation-20261105-01.json",
+      "sha256": "dac13307d5c1131e3fab81b6662a8f0a5157cbe75857bd9751ca367397ee1f39"
+    },
+    {
+      "bytes": 33645,
+      "mtime_ns": 1793856319677566485,
+      "path": "src/raed_agritrust/data_foundation.py",
+      "sha256": "9096b4b9d3d1793c0ad72aa9a7df049abc872de5cf9eee3e6362833874d77e3d"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 140513472,
+      "mtime_ns": 1793856551704064524,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/accepted-ids.jsonl",
+      "sha256": "5d148fff2887da229bfd15eccc46fd386ea49f1d7bd98b7f71bd693827f15c4c"
+    },
+    {
+      "bytes": 2342,
+      "mtime_ns": 1793856567614254303,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/data-inventory.json",
+      "sha256": "f17107b342c699ef8fb2a1bb7fad610242319a33a8658f679749fbd53f7328a8"
+    },
+    {
+      "bytes": 4868,
+      "mtime_ns": 1793856569370522390,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/delivery-index.json",
+      "sha256": "43844e53c324ff05adea35d0b71f45e4c0822752b1985db76751f36386b77f38"
+    },
+    {
+      "bytes": 425544,
+      "mtime_ns": 1793856551704211568,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/duplicate-linked-ids.jsonl",
+      "sha256": "e2b81aac36a07717eee19ef4332fecfb1581cbb2c6e3c64a4de97545da39cb83"
+    },
+    {
+      "bytes": 2279,
+      "mtime_ns": 1793856567645185520,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/evaluation-foundation.json",
+      "sha256": "a3a2d857b7f30582b788fa5a71f09297fb90cbb1a70bda055aec517e09af4c6f"
+    },
+    {
+      "bytes": 15260322,
+      "mtime_ns": 1793856551704185734,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/metadata-only-ids.jsonl",
+      "sha256": "bc21402fe79ff1d2783768861692855109162b6651648a2c517a895c9a558ad1"
+    },
+    {
+      "bytes": 1278853153,
+      "mtime_ns": 1793856551465892709,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/purpose-qualification.jsonl",
+      "sha256": "8d40b8b4091d8d00fce9aee91e49c79316e6e457be9d206e41aa982da4b8cfe3"
+    },
+    {
+      "bytes": 3466555392,
+      "mtime_ns": 1793856551480695329,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/purpose-qualification.sqlite",
+      "sha256": "04b21b986daeb1eeaa7073f6f299e52c4d67cae06f6a83c4f09a390b533d24ac"
+    },
+    {
+      "bytes": 1429,
+      "mtime_ns": 1793856567638056588,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/quality-revision.json",
+      "sha256": "f7a83e5e7203420daa2369bb869d1fe51994aebcf61d22731219e76856c762b7"
+    },
+    {
+      "bytes": 5123448,
+      "mtime_ns": 1793856551704171900,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/quarantine-ids.jsonl",
+      "sha256": "1da4640d0d40c1275945aeb7bc94f6a43af719d9bd4ad5cbaba158682a11facb"
+    },
+    {
+      "bytes": 1291,
+      "mtime_ns": 1793856567645261521,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/report.json",
+      "sha256": "cfa09e832270eb5982c9ef61ecd59575f38c09ed079b54d9d993d5946c9281b3"
+    },
+    {
+      "bytes": 1066,
+      "mtime_ns": 1793856567621847699,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/rights-report.json",
+      "sha256": "5c117814e3aa8f53fe36586725cbf415e46d55ad6473235997b0b44e7ef4352e"
+    },
+    {
+      "bytes": 1064,
+      "mtime_ns": 1793856567644934433,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/split-leakage.json",
+      "sha256": "6af23119c4f87273befefcbe078667f7f711b9ab4f3682928a5d9f2152ed9f20"
+    },
+    {
+      "bytes": 5569,
+      "mtime_ns": 1793856567637616916,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/traceability.json",
+      "sha256": "886a294538219ef70a586dfac0d351b04a0c9747c5c4b95ee713f39197f466c6"
+    }
+  ],
+  "report": {
+    "bytes": 1291,
+    "mtime_ns": 1793856567645261521,
+    "path": "data/processed/data-foundation/data-foundation-20261105-01/report.json",
+    "sha256": "cfa09e832270eb5982c9ef61ecd59575f38c09ed079b54d9d993d5946c9281b3"
+  },
+  "run_id": "data-foundation-20261105-01",
+  "schema_version": "data-foundation-delivery-v1"
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": "agri-topic-scope-v1",
+  "as_of": "2026-11-05",
+  "scope": "Original-evidence-backed topic/subject-scope remediation of the released local paragraph CPT corpus and the shared candidate view. Structural subject rules with explicit counterexamples; not domain-expert review, not agronomic truth certification, not R1-R4 acceptance.",
+  "source_manifest": {
+    "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+    "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751",
+    "bytes": 5757754,
+    "mtime_ns": 1793812087533685967
+  },
+  "probe_evidence": {
+    "path": "data/interim/topic-quality-20261105-01/_probe.json",
+    "sha256": "826afaf5eebcb8c30d4e9c8a9974efd7b6d0701352388493ce116d92b4fad3cb",
+    "bytes": 141416,
+    "mtime_ns": 1793817605097887702
+  },
+  "review": {
+    "diagnostic_origin": "model_assisted_uncalibrated",
+    "decision_method": "structured_rule_checked+exact_span_checked+official_source_checked",
+    "human_review_performed": false,
+    "expert_verified": false,
+    "false_delete_and_false_negative_rates": "not_measured",
+    "semantic_recall": "not_measured",
+    "uncovered_sources": "Sources without a clinical-term probe hit are not certified as topic-correct; only the declared rule surface is checked."
+  },
+  "title_allowlist": [
+    {
+      "id": "medicinal_plant_to_biomass_crop",
+      "pattern": "medicinal plant.{0,80}biomass crop",
+      "reason": "Medicinal-plant metabolic pathway transfer into a biomass crop is plant/crop biotechnology, not a clinical study.",
+      "evidence": "PMC4907697.1.xml; 27 CPT paragraphs retained"
+    },
+    {
+      "id": "herbal_medicine_cultivation_material",
+      "pattern": "Chinese herbal medicine growth",
+      "reason": "Wheat-bran/laterite superabsorbent composite for growing medicinal plants is a cultivation-material study, not a clinical study.",
+      "evidence": "PMC5990732.1.xml; 11 CPT paragraphs retained"
+    }
+  ],
+  "title_exclusions": [
+    {
+      "id": "human_mental_health_subject",
+      "pattern": "(?:psychological identification.{0,120}mental health|mental health.{0,120}(?:migrated agricultural population|farmworkers|rural population))",
+      "reason": "human_mental_health_research_subject_not_agronomic_advice",
+      "evidence": "PMC6174060.1.xml; title states the dependent variable is the mental health of a migrated agricultural population; the SFT pre-release already isolated its question."
+    },
+    {
+      "id": "farmworker_occupational_mental_health",
+      "pattern": "stress,? depression.{0,120}occupational injury.{0,120}farmworkers",
+      "reason": "occupational_health_and_mental_health_research_subject",
+      "evidence": "Body probe group 27: 7 clinical-term paragraphs; whole article quarantined because the study subject is worker stress/depression and injury, not crop or soil practice."
+    },
+    {
+      "id": "public_health_kap_survey",
+      "pattern": "knowledge,? attitudes,? and practices.{0,120}(?:avian )?influenza",
+      "reason": "human_public_health_kap_survey_subject",
+      "evidence": "Body probe group 5; KAP survey among farmers' market workers, not agronomic guidance."
+    },
+    {
+      "id": "human_malaria_epidemiology",
+      "pattern": "(?:epidemic|endemic) malaria transmission|malaria transmission.{0,120}fish farming",
+      "reason": "human_epidemiology_research_subject",
+      "evidence": "Body probe group 6; malaria case surveillance and patient treatment timing, not aquaculture practice."
+    },
+    {
+      "id": "human_diarrhoeal_disease_survey",
+      "pattern": "diarrhoeal diseases among adult population|diarrhoeal disease.{0,120}agricultural community",
+      "reason": "human_epidemiology_research_subject",
+      "evidence": "Body probe group 50; diarrhoeal disease prevalence and self-medication survey, not crop or livestock practice."
+    },
+    {
+      "id": "crop_gene_symbol_not_crop_research",
+      "pattern": "LUC7L3/CROP|hepatitis b virus.{0,120}basal core promoter",
+      "reason": "nonagricultural_gene_symbol_crop_and_hepatitis_virology_subject",
+      "evidence": "Body probe group 10; CROP is the LUC7L3 gene/protein name, not the word crop as a plant. Source title and body concern HBV replication."
+    },
+    {
+      "id": "human_disease_burden_study",
+      "pattern": "(?:additional )?burden of diseases associated with cadmium exposure",
+      "reason": "human_disease_burden_research_subject",
+      "evidence": "Body probe group 7; DALY/renal-impairment burden estimation in an exposed human population. Soil/rice cadmium context is background, not the study subject. Re-processing requires domain review isolating any agronomic measurement paragraphs."
+    },
+    {
+      "id": "biomedical_obese_animal_model",
+      "pattern": "diet-induced obese rats.{0,160}(?:lard oil|soybean oil)|hepatic endoplasmic reticulum stress.{0,120}inflammation",
+      "reason": "biomedical_animal_model_research_subject",
+      "evidence": "Body probe group 3; rodent metabolic/ER-stress model with obese-patient background citation, not crop or livestock production."
+    }
+  ],
+  "paragraph_retain_rules": [
+    {
+      "id": "institutional_affiliation_only",
+      "pattern": "National Institute of Mental Health",
+      "reason": "ImageJ software authorship affiliation; not a mental-health research subject",
+      "evidence": "Body probe group 9 (Genetic Variability in Phosphorus Responses of Rice Root Phenotypes)"
+    },
+    {
+      "id": "original_wording_ambiguous_unmodified",
+      "pattern": "SRL-treated patients",
+      "reason": "Ambiguous original wording in a maize drip-fertigation field trial; source text preserved verbatim, not rewritten to plants/treatments",
+      "evidence": "Body probe group 1; PMC original paragraph"
+    },
+    {
+      "id": "research_ethics_statement",
+      "pattern": "(?:IRB|Institutional Review Board|Ethical Review Committee|human subjects protocol|research involving human subjects)",
+      "reason": "Ethics/consent statement inside an agricultural survey or consumer-panel study; not a clinical research subject"
+    },
+    {
+      "id": "background_clinical_mention",
+      "pattern": "(?:patients|patient|mental health|human subjects|psychiatric)",
+      "reason": "Clinical term appears as background citation, application motivation, institutional name, affected population in a soil-pathogen context, or survey ethics; research subject remains an agricultural crop, soil, livestock or farming system. Retained with an explicit ambiguity marker."
+    }
+  ],
+  "clinical_probe_terms": [
+    "patients",
+    "patient",
+    "mental health",
+    "human subjects",
+    "psychiatric"
+  ],
+  "notes": [
+    "Allowlist is evaluated before exclusion rules; a title matching an allowlist is never quarantined by a title rule.",
+    "Paragraph retain rules never delete rows. They record an ambiguity marker and the exact matched surface string.",
+    "No numeric, unit, isotope, superscript or original wording is rewritten.",
+    "Only the declared rule surface is measured; false-delete, false-negative and semantic-recall rates remain not_measured.",
+    "Quarantined members are bound by ID and source_family in the immutable manifest; a later subset change cannot silently revive them."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "workbuddy-data-foundation-validation-v1",
+  "session": "2026-11-05-data-foundation-delivery",
+  "environment": {
+    "python": "3.13.9",
+    "interpreter": "/opt/anaconda3/envs/raed-agritrust-migration/bin/python",
+    "working_directory": "/Users/wangchunbo/Code/RAED-AgriTrust-SLM",
+    "remote": "git@github.com:12334rrr/RAED-AgriTrust-SLM.git",
+    "teacher_gate": "RAED_TEACHER_ENABLED unchanged; no .env edit, no Ark/DeepSeek call, no payment, no egress"
+  },
+  "checks": [
+    {"name": "topic-scope full verify+activate", "command": "scripts/release_topic_scope.py verify --manifest data/processed/topic-scope/topic-scope-20261105-03/manifest.json --activate", "exit": 0, "result": {"scanned": 129548, "quarantined": 151, "retained_counterexamples": 38, "retained_with_ambiguity": 60, "candidate_rows_probed": 1051981, "quarantined_candidate_members": 162, "propagation": {"definition_sft": "no_member_overlap", "reference_library": "no_member_overlap"}}},
+    {"name": "paragraph-cpt topic remediation verify+activate", "command": "scripts/release_paragraph_topic_scope.py verify --manifest data/processed/paragraph-cpt/paragraph-topic-remediation-20261105-02/manifest.json --activate", "exit": 0, "result": {"knowledge": 129397, "cpt_train": 129397, "documents": 5453, "quarantined": 151, "actual_index_members": 129397, "full_source_replay": "frozen source bindings + full row-level replay"}},
+    {"name": "CPT consumer", "command": "scripts/consume_paragraph_cpt.py --batch-size 64", "exit": 0, "result": {"knowledge": 129397, "actual_training_rows": 129397, "cpu_batches": 2022, "last_batch_size": 53, "seconds": 7.615}},
+    {"name": "data foundation full build", "command": "scripts/data_foundation.py build --root . --config configs/data/data-foundation-20261105-01.json --run-id data-foundation-20261105-01", "exit": 0, "seconds": 90, "outputs": 15},
+    {"name": "data foundation full replay verify + atomic activation", "command": "scripts/data_foundation.py verify --manifest data/processed/data-foundation/data-foundation-20261105-01/manifest.json --activate", "exit": 0, "result": {"scanned": 802956, "by_terminal_state": {"accepted_auto": 699072, "quarantine": 25876, "metadata_only": 75922, "duplicate_linked": 2086}, "by_purpose_yes": {"download": 777080, "index": 701158}, "distinct_chunk_ids": 802956, "topic_mask_reached_qualification_rows": 162, "formal_R1_qualified": 0, "formal_R1_R4_completion": false}},
+    {"name": "foundation full bounded batch load", "command": "scripts/data_foundation.py batches --batch-size 64", "exit": 0, "result": {"population": 802956, "actual_rows": 802956, "cpu_batches": 12547, "last_batch_size": 12, "seconds": 3.971, "model_training_performed": false}},
+    {"name": "foundation download byte+SHA verification", "command": "scripts/data_foundation.py export --role accepted_ids --out <interim>/accepted-ids-downloaded.jsonl", "exit": 0, "result": {"bytes": 140513472, "sha256": "5d148fff2887da229bfd15eccc46fd386ea49f1d7bd98b7f71bd693827f15c4c", "download_verified": true}},
+    {"name": "foundation query contract", "exit": 0, "result": {"accepted_auto+index": 699072, "quarantine+train": 0, "duplicate_linked": 2086, "metadata_only+dev": 38274, "external_teacher_yes": 0, "tampered_manifest": "rejected", "bad_page": "rejected", "bad_purpose": "rejected"}},
+    {"name": "rollback / fail-closed / recovery", "exit": 0, "result": {"before": "HTTP 200 802956", "tampered_pointer_cli": "ValueError frozen evidence changed", "tampered_pointer_http": "HTTP 400 fail closed", "after_atomic_restore": "HTTP 200 802956", "pointer_bytes_restored_exactly": true}},
+    {"name": "full unittest regression", "command": "PYTHONPATH=data/interim/corpus-wiki-remediation-20261028-01/_runtime:src python -m unittest discover -s tests -v", "exit": 0, "result": {"ran": 991, "status": "OK", "failures": 0, "errors": 0}},
+    {"name": "git diff --check", "exit": 0, "result": "no whitespace errors"},
+    {"name": "strict readiness audit", "command": "scripts/verify_data_readiness.py --manifest data/processed/data-readiness/data-readiness-20261105-02/manifest.json", "exit": 2, "result": {"integrity": "passed", "formal_data_completion": false, "R1_qualified": 0, "R2_hit_at_5": null, "R3_formal_samples": 0, "R4_formal": 0, "note": "exit 2 is the expected gate, not a failure; no counter or boolean was edited"}},
+    {"name": "HTTP end-to-end after service restart", "exit": 0, "result": {"pages": {"/": 200, "/data-foundation": 200, "/data-foundation.js": 200}, "foundation_api": {"summary": 200, "records": 200, "stale_view": 400, "report": 200, "export": "200 + SHA match"}, "candidate_mask": {"engineering": 1011524, "agri_candidate": 802794, "math_safe_candidate": 778757, "topic_scope_review": 162, "masked_id_context_default": 400, "masked_id_context_review": 200}}},
+    {"name": "cross-split member check", "exit": 0, "result": {"potential_cross_split_member_ids": 36, "present_in_802956_release": 0, "accepted_auto": 0, "semantic_duplicate_recall": "not_measured"}}
+  ],
+  "formal_status": {
+    "R1": "in_progress; qualified 0 / target 1000000",
+    "R2": "not_measured; hit_at_5 null; expert qrels 0",
+    "R3": "blocked_by_rights; formal samples 0; grounding null",
+    "R4": "pending_expert_review; formal 0; pesticide candidates 0",
+    "formal_data_completion": false
+  },
+  "limitations": [
+    "No real domain expert, no pesticide dual review, no 48GB GPU, no approved paid/external teacher execution",
+    "False delete / false negative / semantic duplicate recall / agricultural fact accuracy / math semantics / language gold: not_measured",
+    "dev and test splits have zero accepted_auto rows in this release",
+    "No model tokenizer or packing is locked; character limits are not token limits"
+  ]
+}

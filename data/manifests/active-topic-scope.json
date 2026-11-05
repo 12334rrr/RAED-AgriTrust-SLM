@@ -1,0 +1,25 @@
+{
+  "manifest": {
+    "bytes": 26090,
+    "mtime_ns": 1793855502166834126,
+    "path": "data/processed/topic-scope/topic-scope-20261105-03/manifest.json",
+    "sha256": "7b9b94f8e0d6045c90c11dfbe3c4c9f588634200003993485ba93b8f4541c551"
+  },
+  "schema_version": "active-topic-scope-v1",
+  "verified": {
+    "candidate_rows_probed": 1051981,
+    "expert_verified": 0,
+    "formal_R1_R4_completion": false,
+    "human_review_performed": false,
+    "propagation": {
+      "definition_sft": "no_member_overlap",
+      "reference_library": "no_member_overlap"
+    },
+    "quarantined": 151,
+    "quarantined_candidate_members": 162,
+    "retained_counterexamples": 38,
+    "retained_with_ambiguity": 60,
+    "scanned": 129548,
+    "status": "ready"
+  }
+}

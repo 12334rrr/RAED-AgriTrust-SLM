@@ -1,7 +1,8 @@
-import json,unittest
+import json,sqlite3,unittest
 from unittest.mock import patch
 from raed_agritrust.dashboard import candidates
 from raed_agritrust.data_completion import binding,dump
+from raed_agritrust.topic_scope import VERSION as TOPIC_SCOPE_VERSION
 from tests import test_source_integrity as integrity_fixtures
 
 
@@ -10,6 +11,15 @@ class CandidateBrowserTests(unittest.TestCase):
         helper=integrity_fixtures.SourceIntegrityTests();self.addCleanup(helper.doCleanups);f,m,base,dest,rr,tr,ir,original,qa=helper.fixture()
         pointers=f.root/'data/manifests';pointers.mkdir(parents=True,exist_ok=True)
         for name,ref in [('active-evidence-roles.json',rr),('active-title-review.json',tr),('active-source-integrity.json',ir)]:dump(pointers/name,dict(manifest=ref))
+        # The live browser is fail-closed: a frozen topic-scope release must
+        # exist before any candidate (including review/engineering) is served.
+        topic_dir=f.root/'topic-scope-fixture';topic_dir.mkdir(parents=True,exist_ok=True)
+        flags=topic_dir/'candidate-flags.sqlite'
+        with sqlite3.connect(flags) as db:
+            db.execute('CREATE TABLE flags(cid TEXT,pkey TEXT,row_sha TEXT,origin INTEGER,cohort TEXT,source_path TEXT,reason TEXT)')
+        dump(topic_dir/'manifest.json',dict(schema_version=TOPIC_SCOPE_VERSION,formal_R1_granted=False,
+                                            outputs=[binding(f.root,flags)]))
+        dump(pointers/'active-topic-scope.json',dict(manifest=binding(f.root,topic_dir/'manifest.json')))
         mock=patch.object(candidates,'_active',return_value=(dict(run_id=m['output_id']),m,base));mock.start();self.addCleanup(mock.stop)
         return f,m,dest,original,qa
 

@@ -25,6 +25,8 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/training-data.css": ("training-data.css", "text/css; charset=utf-8"),
           "/text-training": ("text-training.html", "text/html; charset=utf-8"),
           "/text-training.js": ("text-training.js", "text/javascript; charset=utf-8"),
+          "/data-foundation": ("data-foundation.html", "text/html; charset=utf-8"),
+          "/data-foundation.js": ("data-foundation.js", "text/javascript; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
@@ -168,6 +170,36 @@ def handler_for(snapshot: Snapshot):
                         raise DashboardError('资料库版本已变化或尚未发布，请刷新；不会退回未核验原始材料。')
                     finally:
                         if lib is not None: lib.close()
+                elif parsed.path in ('/api/data-foundation', '/api/data-foundation-records',
+                                     '/api/data-foundation-record', '/api/data-foundation-report',
+                                     '/api/data-foundation-export'):
+                    from ..data_foundation import Foundation, REPORTS
+                    f = None
+                    try:
+                        f = Foundation(snapshot.root)
+                        if parsed.path == '/api/data-foundation':
+                            result = f.summary()
+                        elif parsed.path == '/api/data-foundation-report':
+                            name = arg('name', 'report.json')
+                            if name not in REPORTS:
+                                raise ValueError('unknown foundation report')
+                            result = dict(view=f.view, name=name,
+                                          content=json.loads((f.base / name).read_text(encoding='utf-8')))
+                        elif parsed.path == '/api/data-foundation-record':
+                            if arg('view') != f.view: raise ValueError('foundation view changed')
+                            result = f.detail(arg('id'))
+                        elif parsed.path == '/api/data-foundation-records':
+                            if arg('view') != f.view: raise ValueError('foundation view changed')
+                            result = f.query(arg('state'), arg('family'), arg('split'), arg('cid'),
+                                             arg('purpose'), int(arg('limit', '10')), int(arg('after', '0')))
+                        else:
+                            if arg('view') != f.view: raise ValueError('foundation view changed')
+                            self.send_file(f.export(arg('role', 'members')), 'application/x-ndjson; charset=utf-8')
+                            return
+                    except (ValueError, OSError, KeyError, StopIteration, sqlite3.DatabaseError, json.JSONDecodeError):
+                        raise DashboardError('统一逐用途交付版本未发布或完整性校验失败，请刷新；不会退回未核验候选。')
+                    finally:
+                        if f is not None: f.close()
                 elif parsed.path == '/api/acquisition':
                     from .acquisition import status
                     result = status(snapshot.root)

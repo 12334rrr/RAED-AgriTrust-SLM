@@ -1,0 +1,50 @@
+{
+  "expert_verified": false,
+  "formal_R1_granted": false,
+  "human_review_performed": false,
+  "lexical_clusters": {
+    "bytes": 453277697,
+    "mtime_ns": 1793347711267341425,
+    "path": "data/quarantine/near-duplicates/global-selected-lexical-20261030-01/cluster-members.jsonl",
+    "sha256": "cd4314ad1ae65a22f8430dd307684263ddccb45088be92209c82cec871c6a821"
+  },
+  "lexical_relations": {
+    "bytes": 1697926,
+    "mtime_ns": 1793347704877847525,
+    "path": "data/quarantine/near-duplicates/global-selected-lexical-20261030-01/relations.jsonl",
+    "sha256": "f7fb0951254e2e43579eee18103da1be01deae3f062a3d3f583fce41b34e67fd"
+  },
+  "note": "Full-corpus per-purpose engineering delivery. Bindings are exact bytes/mtime/SHA-256 of frozen inputs; unverified or unknown purposes stay unknown.",
+  "qualification_manifest": {
+    "bytes": 104800,
+    "mtime_ns": 1793768036314310558,
+    "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/manifest.json",
+    "sha256": "50b35b4adc8d5f1265ec3f48294d13ef78ef5e3071b88cbe414f75ab8077efc4"
+  },
+  "readiness_report": {
+    "bytes": 2236,
+    "mtime_ns": 1793810435392997309,
+    "path": "data/processed/data-readiness/data-readiness-20261105-02/report.json",
+    "sha256": "22b157f96234eb4f80ea00f0d44515e1d11b7f7dd0a492eb1678a3771a32bda4"
+  },
+  "reservations_manifest": {
+    "bytes": 60656,
+    "mtime_ns": 1793724778093048178,
+    "path": "data/processed/evaluation-reservations/evaluation-reservations-20261104-02/manifest.json",
+    "sha256": "1286e1d334f260071a34c67c7913585a2b65aa95c733b1dd1a92ba11ed8d1124"
+  },
+  "rights_decisions": {
+    "bytes": 24370795,
+    "mtime_ns": 1793680328876005049,
+    "path": "data/processed/rights-review/rights-review-20261103-02/source-purpose-decisions.jsonl",
+    "sha256": "a3e5850bcba0f4b1200ca9ca615ec8e77dec7f9c31b801af6a60200bdccb6ebc"
+  },
+  "schema_version": "data-foundation-delivery-v1",
+  "teacher_gate": "RAED_TEACHER_ENABLED unchanged; no external data egress",
+  "topic_manifest": {
+    "bytes": 26090,
+    "mtime_ns": 1793855502166834126,
+    "path": "data/processed/topic-scope/topic-scope-20261105-03/manifest.json",
+    "sha256": "7b9b94f8e0d6045c90c11dfbe3c4c9f588634200003993485ba93b8f4541c551"
+  }
+}

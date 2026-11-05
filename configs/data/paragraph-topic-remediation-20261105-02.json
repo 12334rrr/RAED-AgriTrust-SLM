@@ -1,0 +1,23 @@
+{
+  "schema_version": "agri-paragraph-topic-remediation-v1",
+  "as_of": "2026-11-05",
+  "scope": "Immutable topic-remediated local paragraph CPT release; only ID-bound subject-scope quarantined members removed.",
+  "source_manifest": {
+    "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+    "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751",
+    "bytes": 5757754,
+    "mtime_ns": 1793812087533685967
+  },
+  "topic_manifest": {
+    "path": "data/processed/topic-scope/topic-scope-20261105-03/manifest.json",
+    "sha256": "7b9b94f8e0d6045c90c11dfbe3c4c9f588634200003993485ba93b8f4541c551",
+    "bytes": 26090,
+    "mtime_ns": 1793855502166834126
+  },
+  "base_config": {
+    "path": "configs/data/pmc-paragraph-cpt-20261104-01.json",
+    "sha256": "c0932c59d85c374bb677feb09ef09f4beb55712d1de065ee3adf35aefa393c84",
+    "bytes": 34731,
+    "mtime_ns": 1793790641824942866
+  }
+}
