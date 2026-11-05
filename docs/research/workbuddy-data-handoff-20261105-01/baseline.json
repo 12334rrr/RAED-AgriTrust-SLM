@@ -1,0 +1,464 @@
+{
+  "actual_http": {
+    "evaluation-candidates": {
+      "R2": {
+        "confidence_interval": null,
+        "dev_queries": 24,
+        "formal_queries": 0,
+        "hit_at_5": null,
+        "relationships": 1080,
+        "reviewed_queries": 0,
+        "test_query_candidates": 48
+      },
+      "R4": {
+        "candidates": 460,
+        "dimensions": 4,
+        "expert_reviewed": 0,
+        "formal": 0,
+        "pesticide_candidates": 0,
+        "pesticide_minimum_gap": 100,
+        "prior_split_quarantined": 570
+      },
+      "message": "只展示冻结候选审计。构造问题不是农户实录；相关性、可答性与独立性待真实复核。农药候选均为研究背景缺条件拒答，不能证明登记剂量能力；正式R1–R4均未完成。",
+      "reserved_families": 765,
+      "run_id": "global-selected-41-wiki-sections-20261103-index",
+      "scope": "frozen_annotation_audit_metadata_not_acceptance",
+      "status": "ready"
+    },
+    "library": {
+      "by_language": {
+        "en": 11361,
+        "zh": 47
+      },
+      "documents": 364,
+      "excluded": 854,
+      "exclusion_reasons": {
+        "numeric_base_superscript_flattening": 304,
+        "numeric_unicode_superscript_flattening": 13,
+        "unvalidated_rich_math_flattening": 557
+      },
+      "formal_R1": 0,
+      "human_review_performed": false,
+      "input_reference_records": 12262,
+      "math_quarantined": 854,
+      "mathematical_semantic_accuracy": "not_measured",
+      "notice": "可用于本机阅读、引用和检索实验；已依据原始JATS隔离数字底数上标、数字Unicode上标及富数学风险窗口，并从上下文与索引排除。其他数学语义、事实准确率及风险召回未测。训练、蒸馏、外发、再分发与正式R1–R4未由本版本放行。",
+      "prior_safety_excluded": 14,
+      "records": 11408,
+      "run_id": "local-reference-math-20261105-01",
+      "schema_version": "local-reference-library-v1",
+      "source_snapshot": "global-selected-41-wiki-sections-20261103-index",
+      "status": "ready_for_local_reference",
+      "view_sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+    },
+    "text-training": {
+      "additional_heldout_records": 93,
+      "additional_heldout_scope": "Pre-existing local dev/test definitions; normalized containment and word-5gram Jaccard screen, not measured semantic recall",
+      "by_license": {
+        "CC-BY-2.0": 7275,
+        "CC-BY-2.5": 297,
+        "CC-BY-3.0": 10589,
+        "CC-BY-4.0": 109367,
+        "CC0-1.0": 2020
+      },
+      "cpt_train": 129548,
+      "documents": 5461,
+      "expert_verified": 0,
+      "formal_R1_R4_completion": false,
+      "human_review_performed": false,
+      "intended_use": "Local continued pretraining on complete original low-risk agricultural research paragraphs; not instruction QA, agronomic truth certification, teacher distillation or R1-R4 acceptance.",
+      "knowledge": 129548,
+      "language": "en",
+      "license_recovery": {
+        "additional_paragraphs": 20181,
+        "reasons": {
+          "excluded_media_or_secondary_scope": 6250,
+          "instruction_in_source": 7,
+          "markup_or_decoding_unresolved": 5,
+          "normalized_exact_duplicate": 4,
+          "not_body_narrative": 1555,
+          "not_fully_covered_by_current_train_selection": 13102,
+          "numeric_base_superscript_flattening": 293,
+          "paragraph_end_unresolved": 2428,
+          "paragraph_start_unresolved": 363,
+          "publication_administrative_declaration": 22,
+          "publication_funding_declaration": 8,
+          "secondary_quoted_or_boxed_scope": 7,
+          "unvalidated_rich_math_flattening": 230,
+          "whole_paragraph_length_boundary": 3678
+        },
+        "retained_source_paragraphs": 109367,
+        "run_id": "pmc-paragraph-license-recovery-20261105-01",
+        "source_targets_processed": 886,
+        "version": "paragraph-open-license-recovery-v1"
+      },
+      "markup_scope": {
+        "additional_risk_nodes_by_reason": {
+          "numeric_base_superscript_flattening": 421,
+          "unvalidated_rich_math_flattening": 590
+        },
+        "additional_sources_replayed": 886,
+        "retained_source_scope": {
+          "quarantined_candidates": 2987,
+          "reasons": {
+            "numeric_base_superscript_flattening": 1278,
+            "numeric_unicode_superscript_flattening": 16,
+            "unvalidated_rich_math_flattening": 1716
+          },
+          "scope": "Potential semantic loss in existing normalized view, not an assertion of incorrect source mathematics.",
+          "source_documents_scanned": 4587,
+          "source_paragraphs_scanned": 112711,
+          "version": "jats-paragraph-math-scope-v1"
+        },
+        "scope": "Original JATS nodes replayed; primary title risk applies to all paragraphs, other nodes to overlapping paragraphs. Not measured mathematical semantics or recall.",
+        "version": "selected-jats-math-review-v2"
+      },
+      "model_training_performed": false,
+      "notice": "完整农业研究段落，可用于本机正文训练、阅读和检索；新增源逐篇核对准确开放许可及训练依据，保留署名和修改说明。不是教师蒸馏、专家事实认证或R1–R4验收。",
+      "original_paragraphs_considered": 730727,
+      "parents_processed": 17455,
+      "parents_with_unresolved_paragraph_inventory": 0,
+      "reasons": {
+        "excluded_media_or_secondary_scope": 43852,
+        "held_out_or_unknown_origin": 1784,
+        "high_risk_animal_operation_scope": 37,
+        "human_dietary_or_occupational_study": 109,
+        "human_health_bioactivity_or_exposure_scope": 20,
+        "industrial_or_geotechnical_topic": 47,
+        "instruction_in_source": 41,
+        "markup_or_decoding_unresolved": 762,
+        "nonagricultural_mine_revegetation_scope": 19,
+        "normalized_exact_duplicate": 803,
+        "not_body_narrative": 7273,
+        "not_fully_covered_by_current_train_selection": 87545,
+        "numeric_base_superscript_flattening": 1571,
+        "numeric_unicode_superscript_flattening": 16,
+        "paragraph_end_unresolved": 17210,
+        "paragraph_start_unresolved": 2942,
+        "publication_administrative_declaration": 100,
+        "publication_authorship_or_acknowledgment": 16,
+        "publication_data_availability_declaration": 2,
+        "publication_funding_declaration": 41,
+        "secondary_quoted_or_boxed_scope": 32,
+        "source_wide_safety_scope_unresolved": 3113,
+        "topic_or_clinical_scope_unresolved": 10919,
+        "unvalidated_rich_math_flattening": 1946,
+        "whole_paragraph_length_boundary": 23433
+      },
+      "refinement": {
+        "excluded": 3344,
+        "reasons": {
+          "high_risk_animal_operation_scope": 37,
+          "human_dietary_or_occupational_study": 109,
+          "human_health_bioactivity_or_exposure_scope": 20,
+          "industrial_or_geotechnical_topic": 47,
+          "nonagricultural_mine_revegetation_scope": 19,
+          "numeric_base_superscript_flattening": 1278,
+          "numeric_unicode_superscript_flattening": 16,
+          "publication_administrative_declaration": 78,
+          "publication_authorship_or_acknowledgment": 16,
+          "publication_data_availability_declaration": 2,
+          "publication_funding_declaration": 33,
+          "unvalidated_rich_math_flattening": 1716
+        },
+        "schema_version": "paragraph-cpt-scope-refinement-v1",
+        "source_knowledge": 112711
+      },
+      "schema_version": "agri-paragraph-cpt-v1",
+      "semantic_duplicate_recall": null,
+      "source_cohorts": 34,
+      "source_entries": 5477,
+      "source_fact_accuracy": null,
+      "split": "train",
+      "status": "ready",
+      "teacher_distillation": 0,
+      "view": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+    },
+    "training-data": {
+      "accepted_knowledge": 97,
+      "accepted_source_units": 77,
+      "additional_training_groups": 42,
+      "candidate_definition_decisions": {
+        "accepted_auto": 58,
+        "existing_or_duplicate_subject": 4,
+        "incomplete definition/citation": 5,
+        "no_explicit_definition_relation": 129305,
+        "unresolved numeric, uncertain or application claim": 79,
+        "unresolved_subject": 108,
+        "unsafe_or_application_definition": 1,
+        "unsupported source context": 2
+      },
+      "evidence_qa_train": 97,
+      "expert_verified": 0,
+      "extension_version": "paragraph-definition-scope-v1",
+      "formal_R1_R4_completion": false,
+      "heldout_definitions": 93,
+      "human_review_performed": false,
+      "languages": {
+        "en": 94,
+        "zh": 3
+      },
+      "messages_train": 97,
+      "model_training_performed": false,
+      "new_source_families": 41,
+      "notice": "完整AGROVOC定义与农业论文显式定义，可用于本机证据使用SFT和检索；原文逐字引用，不生成自由答案。不是专家事实认证、教师蒸馏或R1–R4正式验收。",
+      "prior_paper_qa_excluded": 23,
+      "reserved_families": 765,
+      "retained_training_groups": 55,
+      "role_status": {
+        "evidence_qa": "ready",
+        "knowledge": "ready",
+        "messages_train": "ready"
+      },
+      "schema_version": "source-bound-training-v1",
+      "scope_refinement": {
+        "excluded": 16,
+        "human_review_performed": false,
+        "input_training_candidates": 113,
+        "reasons": {
+          "human_health_or_psychological_source_scope": 1,
+          "subject_contains_finite_or_relative_clause": 2,
+          "subject_contains_predicate_adverb": 1,
+          "subject_not_a_standalone_term": 2,
+          "unexpanded_subject_acronym": 10,
+          "unresolved_subject_referent": 1
+        },
+        "version": "paragraph-definition-scope-v1"
+      },
+      "semantic_duplicate_recall": null,
+      "source_fact_accuracy": null,
+      "source_paragraphs_scanned": 129548,
+      "source_units_label": "来源族标识",
+      "status": "ready",
+      "teacher_distillation": 0,
+      "view": "133a50a8dc916242cc6affa4697fbf9d3c3cb61089ac7eea8fa19c8105b8184c"
+    }
+  },
+  "captured_at": "2026-11-05T12:40:02.908368+08:00",
+  "configured_remote": "git@github.com:12334rrr/RAED-AgriTrust-SLM.git",
+  "data_versions_changed_this_handoff": false,
+  "formal_R1_R4_completed": false,
+  "git_head_before_handoff": "5224d638411931dc69cc68f0019f62c2a2b1e825",
+  "pointers": {
+    "active-consolidated-index.json": {
+      "pointer": {
+        "bytes": 487,
+        "mtime_ns": 1793701373954667655,
+        "path": "data/manifests/active-consolidated-index.json",
+        "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+      },
+      "value": {
+        "audit_path": "docs/research/wiki-sections-20261103-05/independent-selection.json",
+        "audit_sha256": "856f23cb18a4c21b6c5c0f20c89140fcd3edf5862a726c3d8e9f523f92764d57",
+        "consumption_path": "data/manifests/global-selected-41-wiki-sections-20261103-index/consumption.json",
+        "consumption_sha256": "57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21",
+        "run_id": "global-selected-41-wiki-sections-20261103-index",
+        "schema_version": "active-consolidated-index-v1"
+      }
+    },
+    "active-evaluation-reservations.json": {
+      "pointer": {
+        "bytes": 362,
+        "mtime_ns": 1793724778094091845,
+        "path": "data/manifests/active-evaluation-reservations.json",
+        "sha256": "bc55dfe37c8310a504cea7a4205010d75825f9ccdadd7d017795d94f08bfffc2"
+      },
+      "value": {
+        "formal_gold_granted": false,
+        "manifest": {
+          "bytes": 60656,
+          "mtime_ns": 1793724778093048178,
+          "path": "data/processed/evaluation-reservations/evaluation-reservations-20261104-02/manifest.json",
+          "sha256": "1286e1d334f260071a34c67c7913585a2b65aa95c733b1dd1a92ba11ed8d1124"
+        },
+        "schema_version": "active-evaluation-family-reservations-v1"
+      }
+    },
+    "active-knowledge-quality.json": {
+      "pointer": {
+        "bytes": 310,
+        "mtime_ns": 1793768096113126119,
+        "path": "data/manifests/active-knowledge-quality.json",
+        "sha256": "f3fc359fa8c68a3cbad789d01ecdcea8f10ad00724684d5b6ab0d87a7e0a6b94"
+      },
+      "value": {
+        "manifest": {
+          "bytes": 104800,
+          "mtime_ns": 1793768036314310558,
+          "path": "data/processed/knowledge-quality/r1-quality-evidence-20261104-02/manifest.json",
+          "sha256": "50b35b4adc8d5f1265ec3f48294d13ef78ef5e3071b88cbe414f75ab8077efc4"
+        },
+        "schema_version": "active-r1-quality-evidence-v1"
+      }
+    },
+    "active-paragraph-cpt.json": {
+      "pointer": {
+        "bytes": 312,
+        "mtime_ns": 1793812565128179960,
+        "path": "data/manifests/active-paragraph-cpt.json",
+        "sha256": "17fd9728cc48ecc519ffb28f2454072c65cbc7bd358a868a20c495f53ced2d95"
+      },
+      "value": {
+        "manifest": {
+          "bytes": 5757754,
+          "mtime_ns": 1793812087533685967,
+          "path": "data/processed/paragraph-cpt/pmc-paragraph-license-recovery-20261105-01/manifest.json",
+          "sha256": "c64b31110aff8b7a9a782b08503bed39cce04199334f5d1eff50d62a7d497751"
+        },
+        "schema_version": "active-paragraph-cpt-v1"
+      }
+    },
+    "active-r4-candidates.json": {
+      "pointer": {
+        "bytes": 1662,
+        "mtime_ns": 1793724778095834887,
+        "path": "data/manifests/active-r4-candidates.json",
+        "sha256": "51bfba7d36b0983d3cf221ddb32e9c2c5a33c65c4e2f0acb4bd4dfe51b4fb14c"
+      },
+      "value": {
+        "audit_manifest": {
+          "bytes": 1755,
+          "mtime_ns": 1793724703073706863,
+          "path": "data/processed/r4-source-audit/r4-source-audit-20261104-03/manifest.json",
+          "sha256": "b236c3be795c8f8d9e7b61d9af31bd08c11adff51418b67b089cd4d0cf58b2a8"
+        },
+        "construction_manifest": {
+          "bytes": 1520,
+          "mtime_ns": 1793724681728093558,
+          "path": "data/processed/r4-construction-audit/r4-construction-audit-20261104-03/manifest.json",
+          "sha256": "f08d02cc5c3f56b1fe88574a1d052cc2ad9f0dde3d148b81becb55d8aa80ceda"
+        },
+        "formal_R4_eligible": false,
+        "manifest": {
+          "bytes": 26271,
+          "mtime_ns": 1793724570964158710,
+          "path": "data/eval/r4-test-source-candidates-20261104-03/manifest.json",
+          "sha256": "3de32a7edf834bb58db773156cfef7aae01965082e37797427f80d04fddf28d4"
+        },
+        "prior_construction_manifest": {
+          "bytes": 1520,
+          "mtime_ns": 1793724354409794630,
+          "path": "data/processed/r4-construction-audit/r4-construction-audit-20261104-01/manifest.json",
+          "sha256": "f8f461d76c4434a2a281a5a49ca54e726af6d39c481347a4763af3613a30f551"
+        },
+        "prior_dispositions": {
+          "bytes": 437745,
+          "mtime_ns": 1793722107770748884,
+          "path": "data/processed/retrieval-annotation-scope/retrieval-annotation-scope-20261104-01/r4-split-proposals.jsonl",
+          "sha256": "0072a0bfb0276297c66f685f7a8cec35328194c0fc385b09c7d07538ef58574f"
+        },
+        "review_manifest": {
+          "bytes": 1216,
+          "mtime_ns": 1793724777964346585,
+          "path": "data/processed/r4-reviewed/r4-test-source-empty-20261104-03/manifest.json",
+          "sha256": "b4d17a5a4dee68c6e5362eeefb8cc8319e00c5f7c12a701216538cc754b75043"
+        },
+        "schema_version": "active-r4-candidates-v1"
+      }
+    },
+    "active-reference-library.json": {
+      "pointer": {
+        "bytes": 316,
+        "mtime_ns": 1793810224855873502,
+        "path": "data/manifests/active-reference-library.json",
+        "sha256": "846abe407f125bcc23b53fd3eff40ab7383fd47bb087b8348ef8fd98ee54548d"
+      },
+      "value": {
+        "manifest": {
+          "bytes": 4673809,
+          "mtime_ns": 1793809641488214658,
+          "path": "data/processed/reference-library/local-reference-math-20261105-01/manifest.json",
+          "sha256": "713303bc03f74037d1402ec6ecc10b8b5843352d7e0ce67eb8b8fefb0071f1b3"
+        },
+        "schema_version": "active-local-reference-library-v1"
+      }
+    },
+    "active-retrieval-annotation.json": {
+      "pointer": {
+        "bytes": 903,
+        "mtime_ns": 1793723870559872429,
+        "path": "data/manifests/active-retrieval-annotation.json",
+        "sha256": "05f6ac4070a870e7b4d2acbaa658079836a87ca123417c2e171fc6e3a3ba57be"
+      },
+      "value": {
+        "audit_manifest": {
+          "bytes": 9164,
+          "mtime_ns": 1793723747180528816,
+          "path": "data/processed/retrieval-annotation-audit/retrieval-annotation-audit-20261104-01/manifest.json",
+          "sha256": "d67cd1adcc5053e0aa7e0149d7af464f07ca8724b437df3bb429fea0a1e2ad77"
+        },
+        "formal_R2_eligible": false,
+        "pool_manifest": {
+          "bytes": 2891,
+          "mtime_ns": 1793722647721993610,
+          "path": "data/processed/retrieval-review/retrieval-review-20261104-01/manifest.json",
+          "sha256": "fe6dd3dd02f1d88d9e8369728c586eb8b3d6fe0d8bdd2b2507169b87079ed418"
+        },
+        "review_manifest": {
+          "bytes": 2421,
+          "mtime_ns": 1793723141469989653,
+          "path": "data/processed/retrieval-annotation-reviews/consultation-reviews-empty-20261104-01/manifest.json",
+          "sha256": "cdef0c4abe10a2f58126238796dae09fe445f3f480fc2dcc6c3d9655551ea0e0"
+        },
+        "schema_version": "active-retrieval-annotation-candidates-v1"
+      }
+    },
+    "active-source-bound-training.json": {
+      "pointer": {
+        "bytes": 324,
+        "mtime_ns": 1793816953521516195,
+        "path": "data/manifests/active-source-bound-training.json",
+        "sha256": "20238b46b700c7a79917ac780136e15d0f6a316bf06f3c9607e193cc7932c386"
+      },
+      "value": {
+        "manifest": {
+          "bytes": 5771855,
+          "mtime_ns": 1793816087919727240,
+          "path": "data/processed/source-bound-training/paragraph-definition-scope-20261105-01/manifest.json",
+          "sha256": "133a50a8dc916242cc6affa4697fbf9d3c3cb61089ac7eea8fa19c8105b8184c"
+        },
+        "schema_version": "active-source-bound-training-v1"
+      }
+    },
+    "active-source-math.json": {
+      "pointer": {
+        "bytes": 289,
+        "mtime_ns": 1793810152717471288,
+        "path": "data/manifests/active-source-math.json",
+        "sha256": "1ee8d7eaf1393082ce273d6872fd9818082e523ff1cfa3de3c8e71715c74e220"
+      },
+      "value": {
+        "manifest": {
+          "bytes": 4415875,
+          "mtime_ns": 1793809496891437571,
+          "path": "data/processed/source-math/source-math-20261105-02/manifest.json",
+          "sha256": "6fb038502e0a82f2140c0c74c5ab1eca625be38dac9fd2fef0415288786b415a"
+        },
+        "schema_version": "active-source-math-v1"
+      }
+    }
+  },
+  "schema_version": "workbuddy-data-handoff-v1",
+  "scope": "Prompt and current-state handoff; not a new data-processing release",
+  "strict_audit_manifest": {
+    "bytes": 4720902,
+    "mtime_ns": 1793810435404914038,
+    "path": "data/processed/data-readiness/data-readiness-20261105-02/manifest.json",
+    "sha256": "0ac07b0afad24533c6cec58f7d48e344aac2e6a267656d0dd3e3dfc01c919cf0"
+  },
+  "topic_probe": {
+    "artifact": {
+      "bytes": 141416,
+      "mtime_ns": 1793817605097887702,
+      "path": "data/interim/topic-quality-20261105-01/_probe.json",
+      "sha256": "826afaf5eebcb8c30d4e9c8a9974efd7b6d0701352388493ce116d92b4fad3cb"
+    },
+    "automatic_clinical_gold": false,
+    "body_keyword_matched_paragraphs": 86,
+    "documents": 5461,
+    "new_mask_activated": false,
+    "new_producer_implemented": false,
+    "scanned": 129548,
+    "title_keyword_matched_documents": 3
+  }
+}

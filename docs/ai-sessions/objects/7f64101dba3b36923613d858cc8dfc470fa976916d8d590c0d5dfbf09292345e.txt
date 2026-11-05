@@ -1,0 +1,44 @@
+{
+  "cli_entrypoints": [
+    {
+      "help_exit_code": 0,
+      "script": "scripts/consume_paragraph_cpt.py"
+    },
+    {
+      "help_exit_code": 0,
+      "script": "scripts/consume_source_bound_training.py"
+    },
+    {
+      "help_exit_code": 0,
+      "script": "scripts/recover_paragraph_licenses.py"
+    },
+    {
+      "help_exit_code": 0,
+      "script": "scripts/refine_paragraph_definitions.py"
+    },
+    {
+      "help_exit_code": 0,
+      "script": "scripts/release_source_math.py"
+    },
+    {
+      "help_exit_code": 0,
+      "script": "scripts/verify_data_readiness.py"
+    }
+  ],
+  "credential_review": "passed",
+  "data_pipeline_rebuilt": false,
+  "fences": "balanced",
+  "lines": 352,
+  "prompt": {
+    "bytes": 34945,
+    "mtime_ns": 1793853533051791939,
+    "path": "prompts/WORKBUDDY_DATA_FOUNDATION_HANDOFF.zh-CN.md",
+    "sha256": "271b1ede085dc1b5a804fac428d8995ad9344bc3a9234e146d05b2704474fc2b"
+  },
+  "required_existing_files": 22,
+  "root_whitelist": "passed",
+  "sections": 17,
+  "software_unit_tests": "not rerun for documentation-only handoff; latest data baseline has 962 passing tests",
+  "status": "passed",
+  "student_training_performed": false
+}
