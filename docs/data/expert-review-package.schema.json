@@ -1,0 +1,290 @@
+{
+  "$defs": {
+    "criteria": {
+      "items": {
+        "enum": [
+          "agricultural_relevance",
+          "independent_comprehension",
+          "faithful_source",
+          "conditions_and_roles",
+          "timeliness",
+          "information_density",
+          "safety_applicability",
+          "semantic_duplicates"
+        ]
+      },
+      "type": "array"
+    },
+    "criterion_decisions": {
+      "items": {
+        "enum": [
+          "pass",
+          "fail",
+          "needs_clarification",
+          "not_applicable"
+        ]
+      },
+      "type": "array"
+    },
+    "dose_fields": {
+      "items": {
+        "enum": [
+          "formulation",
+          "concentration",
+          "crop",
+          "target",
+          "dose_unit",
+          "usage",
+          "pre_harvest_interval",
+          "region",
+          "date"
+        ]
+      },
+      "type": "array"
+    },
+    "invariants": {
+      "expert_verified": false,
+      "formal_R1_acceptance": false,
+      "formal_R1_qualified": 0,
+      "human_review_performed": false,
+      "item_sha256": "SHA-256 bound digest of every machine-side field"
+    },
+    "review_decisions": {
+      "items": {
+        "enum": [
+          "accept",
+          "revise",
+          "quarantine",
+          "unanswerable"
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One uniformly formatted fragment in the local-only agricultural expert review package. Not a qualified record.",
+  "properties": {
+    "agricultural_context": {
+      "type": "object"
+    },
+    "boundary_repair": {
+      "type": "object"
+    },
+    "char_end": {
+      "type": "integer"
+    },
+    "char_start": {
+      "type": "integer"
+    },
+    "chunk_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "chunker_version": {
+      "type": "string"
+    },
+    "cohort": {
+      "type": "string"
+    },
+    "content_completeness": {
+      "type": "string"
+    },
+    "doc_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "doc_version": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "evidence_level": {
+      "type": "string"
+    },
+    "expert_review": {
+      "description": "Every value in this block is null until a real, accountable domain expert fills it in.",
+      "properties": {
+        "criteria": {
+          "additionalProperties": false,
+          "required": [
+            "agricultural_relevance",
+            "independent_comprehension",
+            "faithful_source",
+            "conditions_and_roles",
+            "timeliness",
+            "information_density",
+            "safety_applicability",
+            "semantic_duplicates"
+          ],
+          "type": "object"
+        },
+        "dose_fields": {
+          "additionalProperties": false,
+          "required": [
+            "formulation",
+            "concentration",
+            "crop",
+            "target",
+            "dose_unit",
+            "usage",
+            "pre_harvest_interval",
+            "region",
+            "date"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "item_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "license_scope": {
+      "type": "string"
+    },
+    "machine_screening": {
+      "properties": {
+        "purposes": {
+          "additionalProperties": false,
+          "required": [
+            "download",
+            "index",
+            "train",
+            "distill",
+            "redistribute",
+            "external_teacher"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ordinal": {
+      "type": "integer"
+    },
+    "oversize": {
+      "type": "boolean"
+    },
+    "position": {
+      "type": "object"
+    },
+    "provenance_verification": {
+      "type": "object"
+    },
+    "quality_decision_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "review_item_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "review_status": {
+      "const": "pending_expert_review",
+      "type": "string"
+    },
+    "rights_decision_ref": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "expert-review-package-v1",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "source_attribution": {
+      "type": "object"
+    },
+    "source_family": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "split": {
+      "type": "string"
+    },
+    "split_group_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "status_flags": {
+      "type": "object"
+    },
+    "text": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "text_char_length": {
+      "type": "integer"
+    },
+    "text_sha256": {
+      "type": "string"
+    },
+    "title_path": {
+      "type": "array"
+    },
+    "upstream_locator": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "agricultural_context",
+    "boundary_repair",
+    "char_end",
+    "char_start",
+    "chunk_id",
+    "chunker_version",
+    "cohort",
+    "content_completeness",
+    "doc_id",
+    "doc_version",
+    "evidence_level",
+    "expert_review",
+    "item_sha256",
+    "license",
+    "license_scope",
+    "machine_screening",
+    "ordinal",
+    "oversize",
+    "position",
+    "provenance_verification",
+    "quality_decision_ref",
+    "record_id",
+    "review_item_id",
+    "review_status",
+    "rights_decision_ref",
+    "schema_version",
+    "snapshot_id",
+    "source_attribution",
+    "source_family",
+    "source_hash",
+    "source_id",
+    "split",
+    "split_group_id",
+    "status_flags",
+    "text",
+    "text_char_length",
+    "text_sha256",
+    "title_path",
+    "upstream_locator"
+  ],
+  "title": "expert-review-item-v1",
+  "type": "object"
+}

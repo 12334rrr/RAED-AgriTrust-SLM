@@ -29,6 +29,8 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/data-foundation.js": ("data-foundation.js", "text/javascript; charset=utf-8"),
           "/r1-qualification": ("r1-qualification.html", "text/html; charset=utf-8"),
           "/r1-qualification.js": ("r1-qualification.js", "text/javascript; charset=utf-8"),
+          "/expert-review": ("expert-review.html", "text/html; charset=utf-8"),
+          "/expert-review.js": ("expert-review.js", "text/javascript; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
@@ -237,6 +239,49 @@ def handler_for(snapshot: Snapshot):
                         raise DashboardError('统一逐用途交付版本未发布或完整性校验失败，请刷新；不会退回未核验候选。')
                     finally:
                         if f is not None: f.close()
+                elif parsed.path in ('/api/expert-review', '/api/expert-review-records',
+                                     '/api/expert-review-record', '/api/expert-review-report',
+                                     '/api/expert-review-export', '/api/expert-review-batch'):
+                    from .. import expert_review_package as erp
+                    v = None
+                    try:
+                        v = erp.Package(snapshot.root)
+                        if parsed.path == '/api/expert-review':
+                            result = v.summary()
+                        elif parsed.path == '/api/expert-review-report':
+                            name = arg('name', 'report.json')
+                            if name not in erp.REPORTS:
+                                raise ValueError('unknown expert review report')
+                            result = dict(view=v.view, name=name,
+                                          content=json.loads((v.base / name).read_text(encoding='utf-8')))
+                        elif parsed.path == '/api/expert-review-record':
+                            if arg('view') != v.view: raise ValueError('review package view changed')
+                            result = v.detail(int(arg('ordinal', '0')))
+                        elif parsed.path == '/api/expert-review-records':
+                            if arg('view') != v.view: raise ValueError('review package view changed')
+                            result = v.query(arg('cohort'), arg('r1_state'), arg('language'),
+                                             int(arg('limit', '10')), int(arg('after', '0')))
+                        elif parsed.path == '/api/expert-review-export':
+                            if arg('view') != v.view: raise ValueError('review package view changed')
+                            self.send_file(v.export(arg('role', 'review_items')),
+                                           'application/x-ndjson; charset=utf-8')
+                            return
+                        else:
+                            if arg('view') != v.view: raise ValueError('review package view changed')
+                            offset = int(arg('offset', '0'))
+                            limit = int(arg('limit', '500'))
+                            if not 0 <= offset or not 1 <= limit <= 2000:
+                                raise ValueError('invalid review batch window')
+                            body = b''.join(
+                                (json.dumps(item, ensure_ascii=False, sort_keys=True) + '\n').encode('utf-8')
+                                for item in v.review_batch(offset, limit))
+                            self.send_bytes(body, 'application/x-ndjson; charset=utf-8')
+                            return
+                    except (ValueError, OSError, KeyError, StopIteration,
+                            sqlite3.DatabaseError, json.JSONDecodeError):
+                        raise DashboardError('送审包版本未发布或完整性校验失败，请刷新；不退回未核验候选。')
+                    finally:
+                        if v is not None: v.close()
                 elif parsed.path == '/api/acquisition':
                     from .acquisition import status
                     result = status(snapshot.root)

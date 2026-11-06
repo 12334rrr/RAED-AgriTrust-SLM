@@ -1,0 +1,76 @@
+{
+  "as_of": "2026-11-06",
+  "consolidated_pointer": {
+    "bytes": 487,
+    "mtime_ns": 1793701373954667655,
+    "path": "data/manifests/active-consolidated-index.json",
+    "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+  },
+  "expected_members": 1011524,
+  "foundation_database": {
+    "bytes": 3466555392,
+    "mtime_ns": 1793856551480695329,
+    "path": "data/processed/data-foundation/data-foundation-20261105-01/purpose-qualification.sqlite",
+    "sha256": "04b21b986daeb1eeaa7073f6f299e52c4d67cae06f6a83c4f09a390b533d24ac"
+  },
+  "foundation_manifest": {
+    "bytes": 10191,
+    "mtime_ns": 1793856571595197202,
+    "path": "data/processed/data-foundation/data-foundation-20261105-01/manifest.json",
+    "sha256": "0b79ce299f25e7ee9225444bdfb9188bf3d0cd423b3370e7400f06d4b37f788a"
+  },
+  "index_shards": 16,
+  "note": "Complete uniformly formatted review package over every real frozen selected fragment. No expert exists in this session: all expert fields stay null. Formal R1-R4 acceptance, strict readiness gate and teacher gate are unchanged; no data leaves this host.",
+  "pointers": {
+    "active-consolidated-index.json": {
+      "bytes": 487,
+      "mtime_ns": 1793701373954667655,
+      "path": "data/manifests/active-consolidated-index.json",
+      "sha256": "ae8d7f0187b12767657b33de2d454c0e166e1fe56226001dfdb38e5c945bd048"
+    },
+    "active-data-foundation.json": {
+      "bytes": 786,
+      "mtime_ns": 1793857734047532960,
+      "path": "data/manifests/active-data-foundation.json",
+      "sha256": "f8ddd2b608539b6d29d951cf8b575d858824072de9e5a0ffe983dbe1383e929e"
+    },
+    "active-r1-auto-qualification.json": {
+      "bytes": 725,
+      "mtime_ns": 1793889448560562672,
+      "path": "data/manifests/active-r1-auto-qualification.json",
+      "sha256": "feca5f4126b7269cfc9164dc569e5e0dc4119ec0fe599c754cb7ad5b7f02d656"
+    }
+  },
+  "quality_protocol": {
+    "bytes": 1276,
+    "mtime_ns": 1793765987423314794,
+    "path": "configs/data/r1-quality-evidence-20261104-01.json",
+    "sha256": "8a4df372d0fb26e3bca0d79324a34e97672994200b001094ff3b8df27c33deb8"
+  },
+  "r1_database": {
+    "bytes": 935923712,
+    "mtime_ns": 1793887859928889488,
+    "path": "data/processed/r1-auto-qualification/r1-auto-qualification-20261105-02/qualification.sqlite",
+    "sha256": "5781fbe6419ef71d7bd0db3ae279335d7aabf8263481e9b5b85a24fc012f2fcd"
+  },
+  "r1_manifest": {
+    "bytes": 12321,
+    "mtime_ns": 1793888133301823165,
+    "path": "data/processed/r1-auto-qualification/r1-auto-qualification-20261105-02/manifest.json",
+    "sha256": "2a163b3ee8ef04fa655ddb6b6628ada80c34559fe712988290d2b72a2f8cc256"
+  },
+  "schema_version": "expert-review-package-v1",
+  "selection_consumption": {
+    "bytes": 233012,
+    "mtime_ns": 1793686900621925909,
+    "path": "data/manifests/global-selected-41-wiki-sections-20261103-index/consumption.json",
+    "sha256": "57afe05c291a55a6a808d201bb67f8df77e0e9b14b691dc777e78a2ef16a2b21"
+  },
+  "selection_database": {
+    "bytes": 845524992,
+    "mtime_ns": 1793686863606455199,
+    "path": "data/processed/acquisition-release/global-selected-41-wiki-sections-20261103-index/selection.sqlite",
+    "sha256": "d9afa7994d3e3a9d4757a0321243bc89033c4cfd61bfb294bc31e8e8892dc8c7"
+  },
+  "target": 1000000
+}
