@@ -71,6 +71,8 @@
 
 **农业五项元数据为 null 是如实保留，不是遗漏。** 冻结父文档从未记录 `crop / region / growth_stage / validity / applicable_conditions`，`field_states` 逐项写明 `not_recorded_in_frozen_parent_metadata`。本版**没有**用规则或模型去抽取、猜测、填充；这些值留给专家在 `expert_review` 里补录。冻结协议原文也允许「null 是合法的缺失值，但须有实质审查理由」。
 
+⚠️ **语言标签未经独立核验**：`agricultural_context.language` 继承自冻结父文档，不得当作语言金标。全量抽查可见第 1 条标为 `en` 但原文实为法语、最后一条为英文；`report.json` 的分布（en 802,551 / zh 208,973）也只是继承值统计。本版**没有**运行语言分类器或改写标签，评审区专设 `language_verified` 由专家填写。同理，`license=null` 不得推断为「无许可」或「已授权」。
+
 `item_sha256` 绑定除 `expert_review` 之外的全部机器侧字段。专家回填时用它防篡改：机器侧字段一律不得改动，只填 `expert_review` 区块。
 
 ## 4. 专家怎么评审
