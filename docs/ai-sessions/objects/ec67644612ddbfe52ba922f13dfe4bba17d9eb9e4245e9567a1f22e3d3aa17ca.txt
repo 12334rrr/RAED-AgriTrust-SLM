@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "r": {
+      "bytes": 935923712,
+      "mtime_ns": 1793887859928889488,
+      "path": "data/processed/r1-auto-qualification/r1-auto-qualification-20261105-02/qualification.sqlite",
+      "sha256": "5781fbe6419ef71d7bd0db3ae279335d7aabf8263481e9b5b85a24fc012f2fcd"
+    },
+    "f": {
+      "bytes": 3466555392,
+      "mtime_ns": 1793856551480695329,
+      "path": "data/processed/data-foundation/data-foundation-20261105-01/purpose-qualification.sqlite",
+      "sha256": "04b21b986daeb1eeaa7073f6f299e52c4d67cae06f6a83c4f09a390b533d24ac"
+    },
+    "m": {
+      "bytes": 8556544,
+      "mtime_ns": 1793809487290661832,
+      "path": "data/processed/source-math/source-math-20261105-02/flags.sqlite",
+      "sha256": "3e50bf0d086183708815aad9c6ddeca4e2ee8c8d25d2de5c6473e1cf3763fd0a"
+    },
+    "p": {
+      "bytes": 771674112,
+      "mtime_ns": 1793932665051655093,
+      "path": "data/processed/expert-review-package/expert-review-package-20261106-02/review-items.sqlite",
+      "sha256": "841e6fc5db4e40b4aabe35a7320c49c760c386a2c89f034cfbd35e3c1625c0d7"
+    }
+  },
+  "counts": {
+    "await_semantic_review": 661771,
+    "repair_before_review": 20742
+  },
+  "inherited_language": {
+    "('await_semantic_review', 'en')": 660198,
+    "('await_semantic_review', 'zh')": 1573,
+    "('repair_before_review', 'en')": 20695,
+    "('repair_before_review', 'zh')": 47
+  },
+  "queue_sha256": "abc22e1b8baeec1ac17c9f5b27e0f8eecba03c2106bd5caf98d6fe8afebf2f8a",
+  "bytes": 138903834,
+  "formal_grants": 0
+}

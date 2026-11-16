@@ -4,7 +4,9 @@
 
 当前已实现候选处理、审核证据与本地参考资料发布；正式R1–R4数据验收、学生训练和课题验收尚未完成。
 
-WorkBuddy接续入口：[完整数据基础处理提示词](prompts/WORKBUDDY_DATA_FOUNDATION_HANDOFF.zh-CN.md)（含2026-11-05基线、全量任务与验收边界），可复制[简短启动指令](prompts/WORKBUDDY_DATA_FOUNDATION_HANDOFF.START.zh-CN.txt)让其完整读取并执行。
+**当前数据准备入口（2026-11-16 盘点）**：[逐来源实物与许可](docs/research/2026-11-16-data-source-inventory.md) · [活动版本与 R1–R4 实数](docs/research/2026-11-16-data-readiness.md) · [操作顺序和本机待办队列](docs/research/2026-11-16-data-preparation-plan.md) · [无农业专家时的数据准备执行提示词](prompts/DATA_PREPARATION_EVIDENCE_REVIEW.zh-CN.md)。已将 682,513 条机器入选记录分为 661,771 条常规语义待审和 20,742 条优先返查，正式放行数未增加。
+
+11 月 5 日 WorkBuddy 交接留档：[当时的完整提示词](prompts/WORKBUDDY_DATA_FOUNDATION_HANDOFF.zh-CN.md)与[启动指令](prompts/WORKBUDDY_DATA_FOUNDATION_HANDOFF.START.zh-CN.txt)。
 
 **2026-11-06 农业专家送审包已发布**：[专家送审包](http://127.0.0.1:8767/expert-review)把冻结选中视图中**全部 1,011,524 条真实去重片段**（≥100 万目标 +11,524）整理成固定 39 键的统一格式，每行含原文、字符坐标、父文档逐字校验、来源/许可/溯源链、机器侧筛查证据和一片**完全空白的专家评审区**（8 维语义审查 + 农药剂量 9 项 + 5 项农业元数据补录位）。内部三层审查此前排除的 208,568 条也一并纳入送审、由专家判断，但明确不计入合格。提供按序号切批分发、评审回填格式与 fail-closed 导入器（真实可问责名册为空时全部拒绝）、16 分片物理索引、查询/下载/有界批加载。**这是送审材料不是合格数据**：`human_review_performed=false`、正式合格 0、严格就绪审计仍退出码 2、教师门禁与外发未动、无新增下载。见[送审使用说明与字段规范](docs/data/expert-review-package.zh-CN.md)。
 
