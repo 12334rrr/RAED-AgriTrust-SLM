@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-17-continuous-data-preparation",
+  "created_at_utc": "2026-11-17T04:46:04.842646+00:00",
+  "git_head_before_archive": "90c6df223af89e822fb03fd7a93dc1ca614f3dbb",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "docs/ai-sessions/2026-11-17-continuous-data-preparation.md",
+      "archive_path": "docs/ai-sessions/objects/61c86d9c1cc1007cf34c931b54c1179a61191def6c6a77c02962b56e76029cfe.txt",
+      "sha256": "61c86d9c1cc1007cf34c931b54c1179a61191def6c6a77c02962b56e76029cfe",
+      "bytes": 6151
+    },
+    {
+      "original_path": "docs/research/data-continuation-20261117-01/progress.md",
+      "archive_path": "docs/ai-sessions/objects/fba7f1b7fa49de74358e2a6a5a03505f6d4bdc6c5c18b684fd0c0a8b9a5f2d8f.txt",
+      "sha256": "fba7f1b7fa49de74358e2a6a5a03505f6d4bdc6c5c18b684fd0c0a8b9a5f2d8f",
+      "bytes": 5627
+    },
+    {
+      "original_path": "scripts/run_codex_data_preparation.py",
+      "archive_path": "docs/ai-sessions/objects/db397df5d6c66881e2c4c19f3b64c4a42e67adc6b0cfa14901727ecf91a21c0a.txt",
+      "sha256": "db397df5d6c66881e2c4c19f3b64c4a42e67adc6b0cfa14901727ecf91a21c0a",
+      "bytes": 16848
+    },
+    {
+      "original_path": "scripts/supervise_codex_preparation.py",
+      "archive_path": "docs/ai-sessions/objects/e85c2ab360bd50aa1acb8d98b5487e3b9c485872c3de8173759fa322ded53f63.txt",
+      "sha256": "e85c2ab360bd50aa1acb8d98b5487e3b9c485872c3de8173759fa322ded53f63",
+      "bytes": 3187
+    },
+    {
+      "original_path": "scripts/continue_pmc_data.py",
+      "archive_path": "docs/ai-sessions/objects/9467cecfb73f02a096d757203e4a812249dd8636b9919be161025237edb633be.txt",
+      "sha256": "9467cecfb73f02a096d757203e4a812249dd8636b9919be161025237edb633be",
+      "bytes": 2365
+    },
+    {
+      "original_path": "scripts/consume_pmc_continuation.py",
+      "archive_path": "docs/ai-sessions/objects/b9d2d05cc40f71465e01651743f74fcd7572891fb04c55d8c03380653b24a910.txt",
+      "sha256": "b9d2d05cc40f71465e01651743f74fcd7572891fb04c55d8c03380653b24a910",
+      "bytes": 3382
+    },
+    {
+      "original_path": "scripts/structure_pesticide_tables.py",
+      "archive_path": "docs/ai-sessions/objects/09481fb80f2b437f288c83cab7fd2494559f3b8b8f469c55c2a7d3c87cd8f617.txt",
+      "sha256": "09481fb80f2b437f288c83cab7fd2494559f3b8b8f469c55c2a7d3c87cd8f617",
+      "bytes": 5091
+    },
+    {
+      "original_path": "scripts/publish_codex_preparation.py",
+      "archive_path": "docs/ai-sessions/objects/43bde2d6917532fe60ee23fd03ab428149ff70905e1cf30cf78a0a7964cd4ce7.txt",
+      "sha256": "43bde2d6917532fe60ee23fd03ab428149ff70905e1cf30cf78a0a7964cd4ce7",
+      "bytes": 3626
+    },
+    {
+      "original_path": "data/processed/codex-preparation-snapshots/codex-preparation-20261117-01-s002/verification.json",
+      "archive_path": "docs/ai-sessions/objects/64a2a2599458313ab0c19a3328efb10e8cf490081ec7c9c818ea741f2195df67.txt",
+      "sha256": "64a2a2599458313ab0c19a3328efb10e8cf490081ec7c9c818ea741f2195df67",
+      "bytes": 198
+    },
+    {
+      "original_path": "data/processed/pesticide-tables/pesticide-tables-20261117-02/report.json",
+      "archive_path": "docs/ai-sessions/objects/b8b89c574f75a1f74899e7b327d88e4b3af3285430f067610e1c89538c2a13c3.txt",
+      "sha256": "b8b89c574f75a1f74899e7b327d88e4b3af3285430f067610e1c89538c2a13c3",
+      "bytes": 265
+    }
+  ]
+}

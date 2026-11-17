@@ -54,3 +54,7 @@ Thumbs.db
 
 /data/cache/
 /data/backups/
+
+# Live raw-registry writer state; only its atomically published JSON is archived.
+/data/manifests/dashboard-raw-extensions.json.partial
+/data/manifests/dashboard-raw-extensions.lock

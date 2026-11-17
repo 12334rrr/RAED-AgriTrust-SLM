@@ -1,0 +1,1143 @@
+{
+  "approved_article_sources": 827,
+  "at": "2026-11-17T09:19:30+00:00",
+  "base_run": "pmc-data-continuation-20261117-01-w002-normalized",
+  "baseline_corpora": [
+    {
+      "path": "data/processed/acquisition-release/global-agris-calibration-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 10,
+      "rows_without_family": 0,
+      "sha256": "f1ca75705b418286d09f346e2ae4bd078d451f36d205efbe4c63c198ac787c06"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-current-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 39403,
+      "rows_without_family": 0,
+      "sha256": "2afaacaff303f9ab49ee6d754b1dab95c7c950cbff6c3f045e79eabca8dcae39"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wave01-20261024-index/knowledge_corpus.jsonl",
+      "rows": 111,
+      "rows_without_family": 0,
+      "sha256": "514a8b8c1f89003f51ba9cbd0f8feae24b3bff9909c9887411cbfe1915a1ec72"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-09-licensed-v2c-index/knowledge_corpus.jsonl",
+      "rows": 15046,
+      "rows_without_family": 0,
+      "sha256": "9705e98c8641a0c0ae7a3e8febf504b0f0a4f5dff9c2b1ad9af79789d4904a14"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 10598,
+      "rows_without_family": 0,
+      "sha256": "16b7d706d1c8255cfe9d49c93dea9fd6814ea8ba958beabd9968870ee93bc962"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 357,
+      "rows_without_family": 0,
+      "sha256": "6ee2cd2978732a24940fb0cc63c772923a5ffe0d3fe3f80941e1268c75548ccd"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 1836,
+      "rows_without_family": 0,
+      "sha256": "739f67f2e218594298b9f17151e40bf4d869add099a5ff087179138c11ca1942"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-20261024-01-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 17556,
+      "rows_without_family": 0,
+      "sha256": "228381965633261c92bb14aed85da314d14278d04e1fc4dbde3e7bde69bcf080"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-full-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 279025,
+      "rows_without_family": 0,
+      "sha256": "bc2e5d7e4caf09d213adeac712b5bf9d7184f1ae699143e227c467ab36515b5f"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-legacy-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 226012,
+      "rows_without_family": 0,
+      "sha256": "1b8fe48913636b36356db11fe4add2515eda670c472ba4c484929f908e2c4801"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16052,
+      "rows_without_family": 0,
+      "sha256": "279f9d0654e658788ba29bd6af7eea1ff8e40ab6562cbcd38a4f1b50f1c3d2ad"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14045,
+      "rows_without_family": 0,
+      "sha256": "a3ce3adbab94c6b3b11be38f0e47b9011bd2be20c3e08a16ca84d463bf598720"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-agris-access-boundary-20261028-index/knowledge_corpus.jsonl",
+      "rows": 13254,
+      "rows_without_family": 0,
+      "sha256": "f3119aa943079f3089a3e533315b08f4499accd8035f01b8a779c5d939884a42"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-broad-20261024-12-body-v2-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14929,
+      "rows_without_family": 0,
+      "sha256": "a8902b13a564ce53d61b16b77bf6c32cd3ca8fdbac02145d634b011cf975db77"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 13235,
+      "rows_without_family": 0,
+      "sha256": "004a43b8db4cef2ae01a4f1c543838fa1ec4126fc38416df27ccc7faeac72878"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-03-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14162,
+      "rows_without_family": 0,
+      "sha256": "5b3415934e79d29ed65a0649c1a5aaa05d3ae55e95d74c21150c7c83145d720f"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-04-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15026,
+      "rows_without_family": 0,
+      "sha256": "f98e7ec0dcebb7a59fab30d48c9393176a01910d447c9ea5a9321c7273491a07"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-south-priority-20261027-02-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16120,
+      "rows_without_family": 0,
+      "sha256": "84fd041e4eab936e206bffe4a5c03a5439316a2004792680bb107d5ca694217e"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-05-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15352,
+      "rows_without_family": 0,
+      "sha256": "6be573f670a156b0900903274931511a5e704d700a4354c9e38ffb6389d68351"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-06-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15592,
+      "rows_without_family": 0,
+      "sha256": "8379ffe4d642d4e21565f6e25469f32095c00886f08e6b0755ab725ad1f0e232"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-07-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15851,
+      "rows_without_family": 0,
+      "sha256": "d3b282d6f2ecc1c5ecb60795cfdc74a653956cf92ac533230f75aaf3ad15f17c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-08-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 3647,
+      "rows_without_family": 0,
+      "sha256": "68425b13899469eccd11b375ee3ae8b40c89dbf1b5df4374519d64068fd7205c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-09-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 17814,
+      "rows_without_family": 0,
+      "sha256": "9da26e120fbb2a1e219ab576518c7a6f9d019d3a977d44b0fa0ceef9296b5427"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-10-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 11198,
+      "rows_without_family": 0,
+      "sha256": "ab480cf727b2ae076f60ccdb59705ab44ba81a5f85d725f677fb5ecedc547c39"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-11-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 15520,
+      "rows_without_family": 0,
+      "sha256": "811d46513ae426f45b6c5d09817df798df90c408963cbb10edda1ea700b31bfe"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-12-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16673,
+      "rows_without_family": 0,
+      "sha256": "9a6b069dd51f5d4125a5b8cbff1aef58a511ecd1a46ed8e049aa7de432a9f5ee"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-13-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16556,
+      "rows_without_family": 0,
+      "sha256": "5a6e2e775fbacfa3d652d57cbf5547ae35102715633a1be5ce0cbab357383bdc"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-14-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 9259,
+      "rows_without_family": 0,
+      "sha256": "0317bbe590d45065b8bb313da649758b9f2576f392e223ceaece83ecd3091f69"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-15-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 18408,
+      "rows_without_family": 0,
+      "sha256": "617875e1e7a7c66d21e61fb7d7a1e6f3e321e8013aa6b13dfb46e06337305390"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-16-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 14360,
+      "rows_without_family": 0,
+      "sha256": "ba6c559be2534872ce722192797d56550edbe9a1ac30ad9d35e87517a7c6e6e8"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-17-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16718,
+      "rows_without_family": 0,
+      "sha256": "a656d27e515bccf02fa90943b177ccc2628551fdf91d59d7bb0a946910e0ebd1"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-18-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16574,
+      "rows_without_family": 0,
+      "sha256": "a076f739f11288a1a27bfc7dbedfb8ff239e380539096939a268029c3bc76fec"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation-20261027-19-licensed-v2-index/knowledge_corpus.jsonl",
+      "rows": 16840,
+      "rows_without_family": 0,
+      "sha256": "7f4db19837dc39a5b6bb3a7dcbcbda163b8640f5c6f06651582250f51f3dd41a"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation20-licensed-20261030-index/knowledge_corpus.jsonl",
+      "rows": 18525,
+      "rows_without_family": 0,
+      "sha256": "586216e7fb7c66b4133bd49e52e18d16675352610eae71a12642a152c2aaa911"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation21-licensed-20261030-index/knowledge_corpus.jsonl",
+      "rows": 17736,
+      "rows_without_family": 0,
+      "sha256": "5b8d79659cb855c86cd17a72bfb6f0458a7f11936c7808afe6b8bd4a17757cd0"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation22-licensed-recovery-20261030-index/knowledge_corpus.jsonl",
+      "rows": 15667,
+      "rows_without_family": 0,
+      "sha256": "54ef6e043db5083a8057c3c721cb1791e485833c7e77be9728be498303cc5d8c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation23-licensed-20261030-index/knowledge_corpus.jsonl",
+      "rows": 16710,
+      "rows_without_family": 0,
+      "sha256": "0bcd099541f208fe6cbbe0eb746126dd833a5e5fc23ffe0c95fc50c8118abac9"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation24-scope-20261030-index/knowledge_corpus.jsonl",
+      "rows": 15256,
+      "rows_without_family": 0,
+      "sha256": "a5f2bf5516c08eb023f0a282953ce4fd1856e40fe29352ee27c1e44a05d6025e"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-wiki-selected-prose-v3-20261030-index/knowledge_corpus.jsonl",
+      "rows": 11488,
+      "rows_without_family": 0,
+      "sha256": "8d59e7cc7206d185fe61ef45a6be6432141d6479c33a19bd38314986ea92268c"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation25-scope-20261030-index/knowledge_corpus.jsonl",
+      "rows": 15833,
+      "rows_without_family": 0,
+      "sha256": "7fef9f9daa599ec2f19fcf4b6f752456e3c6abc147ccf7fc2df929e8a3556d28"
+    },
+    {
+      "path": "data/processed/acquisition-release/global-pmc-continuation26-scope-20261031-index/knowledge_corpus.jsonl",
+      "rows": 14158,
+      "rows_without_family": 0,
+      "sha256": "16b12265edfa59f36c8bc96c4ab617b7681626e378193d17bbff47e88a9ee119"
+    },
+    {
+      "path": "data/processed/acquisition-release/pmc-data-continuation-20261117-01-w001-licensed-index/knowledge_corpus.jsonl",
+      "rows": 16117,
+      "rows_without_family": 0,
+      "sha256": "2c93e9e4f39c6e6893f17169826de7bcd7ffcf60b9a12982c7f8d42d9191e8ab"
+    }
+  ],
+  "by_license": {
+    "CC-BY-3.0": 155,
+    "CC-BY-4.0": 16659,
+    "CC0-1.0": 98
+  },
+  "config_sha256": "92c7e47b15dc119fa619c0c52469212ce3df5fec295866d86bc3b77c6d4ef1cd",
+  "corpus_sha256": "973861f9b14d602f80b183539d7794fe7257eea717587a3bd4fad7d0419abb3a",
+  "cross_snapshot_metrics": {
+    "baseline_snapshots": 36,
+    "exact_duplicate_records": 0,
+    "exact_passage_hashes": 7,
+    "matched_records": 17,
+    "near_duplicate_recall": "not_measured",
+    "translation_recall": "not_measured"
+  },
+  "distillation_generated": 0,
+  "expert_calibration": "not_measured",
+  "formal_R1": 0,
+  "formal_R3": 0,
+  "formal_R4": 0,
+  "index_eligible_chunks": 16912,
+  "index_quarantined_chunks": 13296,
+  "indexed_id_coverage": 1.0,
+  "input_database_sha256": "7dc7044164214b347749c81b3f50215033682b8b1e638f96b4b5d03f79e4a0b8",
+  "ledger_sha256": "9d90a1ead927414911956e850e2978e001d01c33aba3c5dcb7f77de3b65e1da3",
+  "loader_smoke_hits": [
+    {
+      "chunk_id": "874c8bd6de290b5d5f875cacca6d965d203282a705179742389e3785d64de238",
+      "score": 16.413903951713273
+    },
+    {
+      "chunk_id": "8b645d7289d5ce0e84b5d9429bca1f9110b41dd244959cdd45d91cd61808e228",
+      "score": 15.86152728165003
+    },
+    {
+      "chunk_id": "7fde82dbe0f059a3fd1768ff04da2cc267ab85ba997e2e6686e1e8b2ded28890",
+      "score": 14.992561166335221
+    },
+    {
+      "chunk_id": "b6e24d186b927cdb6923103c64bebe1b1900f9371f6ba0b33e039508fb568379",
+      "score": 14.6567387666021
+    },
+    {
+      "chunk_id": "b211883335c88931976de3b453197a142ad62d93a111b3eaa66ed96c385fd9f1",
+      "score": 14.405399396406459
+    }
+  ],
+  "near_duplicate_recall": "not_measured",
+  "nested_jats_scope": {
+    "counts": {
+      "excluded_flattened_blocks": 1248,
+      "parent_checks": 703
+    },
+    "module_sha256": "14e99dde5f352288f9ba0355bacef07d5f89ae5a12ec062a07322a89ece066d6",
+    "protocol_version": "jats-nested-media-scope-v1",
+    "source_bindings_path": "data/interim/pmc-data-continuation-20261117-01-w002-licensed-index/_nested-scope-source-bindings.json",
+    "source_bindings_sha256": "4cc7bb2948dc6c0ea10369179842b65f3e2bac9560bbbd4526ac76e7b083c62e",
+    "unique_source_files": 703
+  },
+  "newly_indexed_vs_prior": 253,
+  "output_id": "pmc-data-continuation-20261117-01-w002-licensed-index",
+  "plan_sha256": "13cd1c637e76988ccc313a6a361a0602abd54501389bc6da4e5221183f701945",
+  "prior_corpus_sha256": "c16823b57b91bc3ec199f0ce4fa87b5ecfb288756760d01a1e03ac497c9d8e67",
+  "quarantine_reason_counts": {
+    "application_or_pesticide_conditions_not_approved": 2463,
+    "benchmark_or_eval_origin_excluded": 72,
+    "exact_text_in_other_frozen_corpus": 2,
+    "media_table_or_caption_scope_excluded": 4478,
+    "nested_media_block_scope_excluded": 2681,
+    "policy_v2_purpose_not_explicitly_eligible:index": 4746,
+    "quality_v2_too_short": 2,
+    "status_not_approved:pmc-pmc6330358": 10,
+    "status_not_approved:pmc-pmc6330389": 49,
+    "status_not_approved:pmc-pmc6330407": 17,
+    "status_not_approved:pmc-pmc6330412": 41,
+    "status_not_approved:pmc-pmc6330456": 40,
+    "status_not_approved:pmc-pmc6330461": 47,
+    "status_not_approved:pmc-pmc6331041": 43,
+    "status_not_approved:pmc-pmc6332533": 34,
+    "status_not_approved:pmc-pmc6332538": 58,
+    "status_not_approved:pmc-pmc6332543": 30,
+    "status_not_approved:pmc-pmc6332545": 53,
+    "status_not_approved:pmc-pmc6332572": 43,
+    "status_not_approved:pmc-pmc6332575": 46,
+    "status_not_approved:pmc-pmc6333428": 10,
+    "status_not_approved:pmc-pmc6334352": 11,
+    "status_not_approved:pmc-pmc6334439": 29,
+    "status_not_approved:pmc-pmc6335227": 34,
+    "status_not_approved:pmc-pmc6335696": 63,
+    "status_not_approved:pmc-pmc6335714": 41,
+    "status_not_approved:pmc-pmc6335730": 1,
+    "status_not_approved:pmc-pmc6336079": 34,
+    "status_not_approved:pmc-pmc6336081": 29,
+    "status_not_approved:pmc-pmc6337437": 7,
+    "status_not_approved:pmc-pmc6337768": 39,
+    "status_not_approved:pmc-pmc6337798": 13,
+    "status_not_approved:pmc-pmc6337837": 31,
+    "status_not_approved:pmc-pmc6339272": 35,
+    "status_not_approved:pmc-pmc6339300": 29,
+    "status_not_approved:pmc-pmc6339304": 103,
+    "status_not_approved:pmc-pmc6339320": 38,
+    "status_not_approved:pmc-pmc6339371": 34,
+    "status_not_approved:pmc-pmc6339389": 19,
+    "status_not_approved:pmc-pmc6339435": 45,
+    "status_not_approved:pmc-pmc6339692": 37,
+    "status_not_approved:pmc-pmc6339744": 10,
+    "status_not_approved:pmc-pmc6341525": 36,
+    "status_not_approved:pmc-pmc6341647": 21,
+    "status_not_approved:pmc-pmc6341727": 39,
+    "status_not_approved:pmc-pmc6341755": 35,
+    "status_not_approved:pmc-pmc6342830": 13,
+    "status_not_approved:pmc-pmc6343043": 36,
+    "status_not_approved:pmc-pmc6343244": 35,
+    "status_not_approved:pmc-pmc6343269": 36,
+    "status_not_approved:pmc-pmc6343338": 61,
+    "status_not_approved:pmc-pmc6343365": 45,
+    "status_not_approved:pmc-pmc6344437": 13,
+    "status_not_approved:pmc-pmc6344603": 18,
+    "status_not_approved:pmc-pmc6345009": 44,
+    "status_not_approved:pmc-pmc6345047": 8,
+    "status_not_approved:pmc-pmc6346537": 30,
+    "status_not_approved:pmc-pmc6346547": 34,
+    "status_not_approved:pmc-pmc6347779": 67,
+    "status_not_approved:pmc-pmc6348389": 1,
+    "status_not_approved:pmc-pmc6348626": 46,
+    "status_not_approved:pmc-pmc6348655": 43,
+    "status_not_approved:pmc-pmc6348682": 42,
+    "status_not_approved:pmc-pmc6348686": 80,
+    "status_not_approved:pmc-pmc6349569": 11,
+    "status_not_approved:pmc-pmc6349818": 1,
+    "status_not_approved:pmc-pmc6350319": 36,
+    "status_not_approved:pmc-pmc6350333": 30,
+    "status_not_approved:pmc-pmc6350573": 12,
+    "status_not_approved:pmc-pmc6352321": 21,
+    "status_not_approved:pmc-pmc6352800": 24,
+    "status_not_approved:pmc-pmc6354369": 28,
+    "status_not_approved:pmc-pmc6354408": 47,
+    "status_not_approved:pmc-pmc6355956": 8,
+    "status_not_approved:pmc-pmc6355990": 37,
+    "status_not_approved:pmc-pmc6355995": 10,
+    "status_not_approved:pmc-pmc6356042": 12,
+    "status_not_approved:pmc-pmc6356080": 53,
+    "status_not_approved:pmc-pmc6357374": 22,
+    "status_not_approved:pmc-pmc6357469": 39,
+    "status_not_approved:pmc-pmc6357470": 39,
+    "status_not_approved:pmc-pmc6357496": 31,
+    "status_not_approved:pmc-pmc6359761": 41,
+    "status_not_approved:pmc-pmc6359794": 52,
+    "status_not_approved:pmc-pmc6359815": 24,
+    "status_not_approved:pmc-pmc6359822": 12,
+    "status_not_approved:pmc-pmc6360736": 42,
+    "status_not_approved:pmc-pmc6360786": 42,
+    "status_not_approved:pmc-pmc6361215": 3,
+    "status_not_approved:pmc-pmc6361459": 2,
+    "status_not_approved:pmc-pmc6362326": 22,
+    "status_not_approved:pmc-pmc6362333": 22,
+    "status_not_approved:pmc-pmc6362583": 18,
+    "status_not_approved:pmc-pmc6362861": 8,
+    "status_not_approved:pmc-pmc6364391": 16,
+    "status_not_approved:pmc-pmc6364414": 32,
+    "status_not_approved:pmc-pmc6364415": 26,
+    "status_not_approved:pmc-pmc6364419": 44,
+    "status_not_approved:pmc-pmc6364438": 21,
+    "status_not_approved:pmc-pmc6364445": 51,
+    "status_not_approved:pmc-pmc6366078": 30,
+    "status_not_approved:pmc-pmc6366084": 95,
+    "status_not_approved:pmc-pmc6366115": 38,
+    "status_not_approved:pmc-pmc6367761": 28,
+    "status_not_approved:pmc-pmc6367763": 34,
+    "status_not_approved:pmc-pmc6367775": 43,
+    "status_not_approved:pmc-pmc6367802": 33,
+    "status_not_approved:pmc-pmc6367808": 38,
+    "status_not_approved:pmc-pmc6367817": 41,
+    "status_not_approved:pmc-pmc6368951": 17,
+    "status_not_approved:pmc-pmc6369404": 12,
+    "status_not_approved:pmc-pmc6371441": 42,
+    "status_not_approved:pmc-pmc6371475": 31,
+    "status_not_approved:pmc-pmc6371510": 42,
+    "status_not_approved:pmc-pmc6371534": 43,
+    "status_not_approved:pmc-pmc6371560": 20,
+    "status_not_approved:pmc-pmc6371581": 26,
+    "status_not_approved:pmc-pmc6373059": 27,
+    "status_not_approved:pmc-pmc6373115": 41,
+    "status_not_approved:pmc-pmc6373129": 31,
+    "status_not_approved:pmc-pmc6373143": 36,
+    "status_not_approved:pmc-pmc6374822": 9,
+    "status_not_approved:pmc-pmc6376702": 59,
+    "status_not_approved:pmc-pmc6376761": 42,
+    "status_not_approved:pmc-pmc6376787": 33,
+    "status_not_approved:pmc-pmc6377724": 35,
+    "status_not_approved:pmc-pmc6377754": 33,
+    "status_not_approved:pmc-pmc6377783": 42,
+    "status_not_approved:pmc-pmc6377786": 30,
+    "status_not_approved:pmc-pmc6378562": 18,
+    "status_not_approved:pmc-pmc6378566": 21,
+    "status_not_approved:pmc-pmc6378726": 46,
+    "status_not_approved:pmc-pmc6378752": 39,
+    "status_not_approved:pmc-pmc6378780": 7,
+    "status_not_approved:pmc-pmc6379249": 9,
+    "status_not_approved:pmc-pmc6379854": 6,
+    "status_not_approved:pmc-pmc6379984": 55,
+    "status_not_approved:pmc-pmc6380006": 42,
+    "status_not_approved:pmc-pmc6380033": 35,
+    "status_not_approved:pmc-pmc6381279": 43,
+    "status_not_approved:pmc-pmc6381281": 51,
+    "status_not_approved:pmc-pmc6381666": 44,
+    "status_not_approved:pmc-pmc6381670": 83,
+    "status_not_approved:pmc-pmc6381677": 24,
+    "status_not_approved:pmc-pmc6381699": 46,
+    "status_not_approved:pmc-pmc6381782": 11,
+    "status_not_approved:pmc-pmc6383130": 10,
+    "status_not_approved:pmc-pmc6383216": 17,
+    "status_not_approved:pmc-pmc6383263": 23,
+    "status_not_approved:pmc-pmc6383288": 63,
+    "status_not_approved:pmc-pmc6383927": 2,
+    "status_not_approved:pmc-pmc6385395": 35,
+    "status_not_approved:pmc-pmc6385461": 58,
+    "status_not_approved:pmc-pmc6386444": 2
+  },
+  "release_module_sha256": "100e20627b5fd419f00c77e96824671ec3e57b6029a1b69e390337daa8bc7526",
+  "removed_vs_prior": 12615,
+  "retained_vs_prior": 16659,
+  "rights_quarantined_objects": [
+    {
+      "object_id": "PMC6330358.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6330389.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6330407.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6330412.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6330456.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6330461.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6330495.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6331041.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6332533.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6332538.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6332543.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6332545.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6332572.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6332575.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6333428.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6334352.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6334439.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6335227.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6335696.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6335714.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6335730.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6336079.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6336081.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6337437.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6337768.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6337798.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6337837.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339272.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339300.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339304.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339320.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339371.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339389.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339435.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339445.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339692.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6339744.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6341525.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6341647.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6341727.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6341755.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6342830.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6343043.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6343244.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6343269.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6343338.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6343365.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6344437.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6344603.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6345009.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6345047.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6346537.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6346547.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6347779.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6348389.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6348626.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6348655.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6348682.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6348686.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6349569.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6349818.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6350319.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6350333.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6350355.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6350573.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6352321.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6352800.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6354369.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6354408.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6355956.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6355990.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6355995.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6356042.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6356080.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6357374.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6357469.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6357470.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6357476.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6357496.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6358869.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6359761.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6359794.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6359815.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6359822.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6360736.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6360786.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6361215.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6361459.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6362326.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6362333.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6362583.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6362861.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6364391.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6364414.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6364415.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6364419.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6364438.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6364445.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6364450.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6366078.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6366084.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6366115.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6367761.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6367763.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6367775.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6367802.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6367808.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6367817.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6368751.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6368951.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6369404.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6371429.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6371441.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6371445.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6371461.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6371475.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6371510.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6371534.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6371560.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6371581.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6373059.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6373115.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6373129.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6373143.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6374822.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6375699.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6376702.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6376761.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6376787.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6377724.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6377754.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6377783.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6377786.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6378562.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6378566.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6378726.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6378752.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6378780.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6379249.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6379333.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6379854.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6379984.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6380006.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6380033.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6380046.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6380062.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6381279.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6381281.1.xml",
+      "reason": "multiple or secondary permission scopes require separate review"
+    },
+    {
+      "object_id": "PMC6381636.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6381650.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6381666.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6381670.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6381677.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6381699.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6381782.2.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6383130.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6383216.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6383263.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6383288.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6383927.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    },
+    {
+      "object_id": "PMC6385395.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6385461.1.xml",
+      "reason": "data-only, mixed scope or restrictive statement requires separate review"
+    },
+    {
+      "object_id": "PMC6386444.1.xml",
+      "reason": "article type is not ordinary research/review evidence"
+    }
+  ],
+  "schema_version": "acquisition-index-release-v2",
+  "scope": "Narrative research text only; no tables/media, unsafe application advice or teacher/training grant",
+  "status": "partial_ready",
+  "supersedes": [
+    "pmc-data-continuation-20261117-01-w002-index"
+  ],
+  "terms_evidence_sha256": "a4a42a4f398377d7e77f342f2d165293c036fcb9ba20aeaddb0f7bf13c4b85eb",
+  "train": 0
+}

@@ -1,0 +1,235 @@
+{
+  "at": "2026-11-17T09:33:11.193181+00:00",
+  "items": {
+    "data/processed/codex-preparation/codex-preparation-20261117-01/status.json": {
+      "sha256": "9618c1d85938d6dc6b495aff8e58be5225bc5c1f56a3ba04249167c4651982ce",
+      "bytes": 350,
+      "value": {
+        "at": "2026-11-17T09:32:08.358213+00:00",
+        "counts": {
+          "model_supported_uncalibrated": 123,
+          "pending": 79843,
+          "quarantine": 93
+        },
+        "deepseek_calls": 0,
+        "formal_R3_qualified": 0,
+        "last_packet": "194acfe3eead8be9bf4a7fbc",
+        "pid": 82966,
+        "status": "running",
+        "target": 20000,
+        "version": "codex-evidence-preparation-v1"
+      }
+    },
+    "data/interim/codex-preparation-20261117-01-supervisor/_status.json": {
+      "sha256": "6397f4349693663e2e4f6fce27624b7d17cedc4b581b6fd283f958f3bacedb65",
+      "bytes": 176,
+      "value": {
+        "at": "2026-11-17T09:19:25.870721+00:00",
+        "attempt": 0,
+        "child_pid": 82966,
+        "pid": 82961,
+        "run_id": "codex-preparation-20261117-01",
+        "status": "worker_started"
+      }
+    },
+    "data/processed/codex-pesticide-preparation/codex-pesticide-20261117-01/status.json": {
+      "sha256": "27c29d75782b1953bbcd6769bbbdf2876fc19a2e37fe94382d75489f8750d285",
+      "bytes": 169,
+      "value": {
+        "completed": 56,
+        "counts": {
+          "model_reviewed_uncalibrated": 24,
+          "quarantine": 32
+        },
+        "formal_R4_qualified": 0,
+        "status": "running",
+        "target": 164
+      }
+    },
+    "data/processed/codex-pesticide-quote-repair/codex-pesticide-quotes-20261117-01/status.json": {
+      "sha256": "5060718cda3f2cc3480e123196b424a0bbf37a29dc23e7d03fa10d319412f35f",
+      "bytes": 151,
+      "value": {
+        "completed": 31,
+        "counts": {
+          "model_reviewed_uncalibrated": 26,
+          "quarantine": 5
+        },
+        "formal_R4_qualified": 0,
+        "status": "running"
+      }
+    },
+    "data/interim/codex-pesticide-20261117-01-supervisor/_status.json": {
+      "sha256": "d9f3bb64b1014fcd00d6368df1b40de95653665febfcb1611d4576243633cc39",
+      "bytes": 115,
+      "value": {
+        "at": "2026-11-17T09:32:25.027184+00:00",
+        "child_pid": 92153,
+        "pid": 89561,
+        "status": "worker_started"
+      }
+    },
+    "data/interim/codex-data-publication-20261117-01/_status.json": {
+      "sha256": "c1962b0b2f7caaac867cbfabdfba8a4b8699d60f630101c73e686df6c49d0d27",
+      "bytes": 131,
+      "value": {
+        "latest_published_pesticide_processed": 87,
+        "latest_published_r3": 73,
+        "pid": 91674,
+        "status": "watching_live_workers"
+      }
+    },
+    "data/interim/pmc-data-continuation-20261117-01/_status.json": {
+      "sha256": "bfdc3599917ed2b47d90ab86bd2345f5a14443359e1edae4e87b903823742667",
+      "bytes": 983,
+      "value": {
+        "at": "2026-11-17T09:16:43+00:00",
+        "attempted_before_wave": 2000,
+        "child_pid": 81205,
+        "completed": [
+          "pmc-data-continuation-20261117-01-w001",
+          "pmc-data-continuation-20261117-01-w002"
+        ],
+        "inputs": [
+          {
+            "bytes": 1670286,
+            "mtime_ns": 1794889623259496346,
+            "path": "data/interim/data-continuation-20261117-01/_pmc-remaining.json",
+            "sha256": "ff9e54e63e161c5a4d7efd62d4186e081f35f00de37ae3e4e7784fc7ae824692"
+          },
+          {
+            "bytes": 38075384,
+            "mtime_ns": 1792857550549858018,
+            "path": "data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+            "sha256": "13b5fee1bdafaefd601cf7d559bc18cabe0b02a580d0d45b9dffda144ee38609"
+          },
+          {
+            "bytes": 2365,
+            "mtime_ns": 1794889623265621745,
+            "path": "scripts/continue_pmc_data.py",
+            "sha256": "9467cecfb73f02a096d757203e4a812249dd8636b9919be161025237edb633be"
+          }
+        ],
+        "status": "running",
+        "total_ids": 144865,
+        "wave": 3
+      }
+    },
+    "data/interim/pmc-data-license-20261117-01/_status.json": {
+      "sha256": "6dcb1aa36cbc8a97edca1ee870a2b50650c60bbdba185fe7ef7eeb893e55e28a",
+      "bytes": 1002,
+      "value": {
+        "at": "2026-11-17T09:33:08+00:00",
+        "completed": [
+          {
+            "index_candidates": 16117,
+            "manifest": {
+              "bytes": 49148,
+              "mtime_ns": 1794897041788503080,
+              "path": "data/manifests/pmc-data-continuation-20261117-01-w001-licensed-index/consumption.json",
+              "sha256": "f584b0dc35923de6d9e96d54763d48468bcb4f1fe29d1c6a9d7d45baf710bf42"
+            },
+            "output": "pmc-data-continuation-20261117-01-w001-licensed-index",
+            "wave": 1
+          },
+          {
+            "index_candidates": 16912,
+            "manifest": {
+              "bytes": 44344,
+              "mtime_ns": 1794907177943192102,
+              "path": "data/manifests/pmc-data-continuation-20261117-01-w002-licensed-index/consumption.json",
+              "sha256": "2c5775eaef867b45cd5f00ad723e5a241281459a4f235d907fa124484906b609"
+            },
+            "output": "pmc-data-continuation-20261117-01-w002-licensed-index",
+            "wave": 2
+          }
+        ],
+        "status": "waiting_for_live_acquisition",
+        "waiting_for": "pmc-data-continuation-20261117-01-w003"
+      }
+    },
+    "data/processed/pmc-continuation-screen/pmc-data-screen-20261117-01-w001/report.json": {
+      "sha256": "450e1173487698ae07e73de829ce8717a95cd79336d990a5500a54fc74761253",
+      "bytes": 395,
+      "value": {
+        "counts": {
+          "machine_screened_pending_semantics": 13342,
+          "quarantine": 2775
+        },
+        "formal_R1_qualified": 0,
+        "parents": 600,
+        "reasons": {
+          "heldout_or_nonproduction": 1605,
+          "safety_requires_review": 419,
+          "source_math_requires_review": 910
+        },
+        "scope": "new-source screening only; current active corpus not switched; semantic and near-duplicate recall unmeasured"
+      }
+    },
+    "data/processed/pmc-continuation-screen/pmc-data-screen-20261117-01-w002/report.json": {
+      "sha256": "fe7aabd7400afa5cd2f4e507219b016a2fcbe2b2d5bd24a3b1e1ec6c513e8a06",
+      "bytes": 434,
+      "value": {
+        "counts": {
+          "machine_screened_pending_semantics": 14272,
+          "quarantine": 2640
+        },
+        "formal_R1_qualified": 0,
+        "parents": 645,
+        "reasons": {
+          "heldout_or_nonproduction": 1456,
+          "safety_requires_review": 350,
+          "source_math_requires_review": 956,
+          "title_scope_requires_review": 18
+        },
+        "scope": "new-source screening only; current active corpus not switched; semantic and near-duplicate recall unmeasured"
+      }
+    },
+    "data/processed/codex-preparation-snapshots/codex-preparation-20261117-01-s004/verification.json": {
+      "sha256": "e62445a04363b8b0f063f7503e2943da13bea54a2bce601d4322449dfc3b58e6",
+      "bytes": 199,
+      "value": {
+        "batches": 4,
+        "counts": {
+          "model_supported_uncalibrated": 105,
+          "quarantine": 87
+        },
+        "formal_R3_qualified": 0,
+        "last_batch": 9,
+        "loaded": 105,
+        "model_receipts_verified": true
+      }
+    },
+    "data/eval/codex-pesticide-snapshots/codex-pesticide-20261117-01-s001/report.json": {
+      "sha256": "b426f1f4f3116102030516c23bb4c32788726bf879e3dc30243267ad234214bb",
+      "bytes": 431,
+      "value": {
+        "all_rows_loaded": true,
+        "candidates": 50,
+        "decisions": {
+          "answer": 50
+        },
+        "dimensions": {
+          "condition_timeliness": 50,
+          "numeric_unit": 50
+        },
+        "families": 9,
+        "formal_R4_qualified": 0,
+        "limitation": "historical UK document interpretation; no current prescribing or independent gold calibration",
+        "model_receipts_verified": true,
+        "quarantine": 6,
+        "repair_processed": 31,
+        "source_processed": 56
+      }
+    }
+  },
+  "processes": [
+    " 5100 05:06:08 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/continue_pmc_data.py --search data/interim/data-continuation-20261117-01/_pmc-remaining.json --run-id pmc-data-continuation-20261117-01 --versions data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json",
+    " 6308 04:55:15 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/consume_pmc_continuation.py --acquisition-run pmc-data-continuation-20261117-01 --run-id pmc-data-license-20261117-01",
+    "80110    23:34 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/screen_pmc_continuation.py --acquisition-run pmc-data-continuation-20261117-01 --license-run pmc-data-license-20261117-01 --run-id pmc-data-screen-20261117-01",
+    "82961    13:46 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/supervise_codex_preparation.py --run-id codex-preparation-20261117-01 --target 20000 --worker-script run_codex_data_preparation_v2.py --model gpt-6.1-sol",
+    "88699    05:18 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/repair_codex_pesticide_quotes.py --run-id codex-pesticide-quotes-20261117-01 --source-run codex-pesticide-20261117-01",
+    "89561    04:17 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/supervise_codex_pesticide.py --run-id codex-pesticide-20261117-01",
+    "91674    01:23 /opt/anaconda3/envs/raed-agritrust-migration/bin/python -u scripts/publish_continuing_data.py --run-id codex-data-publication-20261117-01"
+  ]
+}
