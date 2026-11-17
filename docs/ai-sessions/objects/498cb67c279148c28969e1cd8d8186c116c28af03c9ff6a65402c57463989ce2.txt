@@ -1,0 +1,549 @@
+.............inventory files=1
+inventory complete {'primary': 1}
+stage normalize
+stage dedup
+stage split
+stage chunk
+stage validate
+stage export
+stage report
+....................................../Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:162: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-49jikouq/data/quarantine/full-unification/syn-base/candidate_chunks.jsonl' mode='r' encoding='utf-8'>
+  for line in blocked.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:306: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-49jikouq/data/quarantine/full-unification/syn-base/ordinary_qa_candidates.jsonl' mode='r' encoding='utf-8'>
+  for line in ordinary_path.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-49jikouq/data/processed/auto-release/auto-e2e/corpus/chunks.jsonl' mode='r' encoding='utf-8'>
+  for line in corpus_path.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:162: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-csdgygji/data/quarantine/full-unification/syn-base/candidate_chunks.jsonl' mode='r' encoding='utf-8'>
+  for line in blocked.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:306: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-csdgygji/data/quarantine/full-unification/syn-base/ordinary_qa_candidates.jsonl' mode='r' encoding='utf-8'>
+  for line in ordinary_path.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-csdgygji/data/processed/auto-release/auto-e2e-empty/corpus/chunks.jsonl' mode='r' encoding='utf-8'>
+  for line in corpus_path.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:162: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-7mzw0fpn/data/quarantine/full-unification/syn-base/candidate_chunks.jsonl' mode='r' encoding='utf-8'>
+  for line in blocked.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:306: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-7mzw0fpn/data/quarantine/full-unification/syn-base/ordinary_qa_candidates.jsonl' mode='r' encoding='utf-8'>
+  for line in ordinary_path.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/passes.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/auto-rel-e2e-7mzw0fpn/data/processed/auto-release/auto-e2e-b/corpus/chunks.jsonl' mode='r' encoding='utf-8'>
+  for line in corpus_path.open("r", encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................[index] shard 1/48: 0 docs, 0 terms, 0s
+[index] shard 2/48: 0 docs, 0 terms, 0s
+[index] shard 3/48: 0 docs, 0 terms, 0s
+[index] shard 4/48: 0 docs, 0 terms, 0s
+[index] shard 5/48: 0 docs, 0 terms, 0s
+[index] shard 6/48: 0 docs, 0 terms, 0s
+[index] shard 7/48: 0 docs, 0 terms, 0s
+[index] shard 8/48: 0 docs, 0 terms, 0s
+[index] shard 9/48: 0 docs, 0 terms, 0s
+[index] shard 10/48: 0 docs, 0 terms, 0s
+[index] shard 11/48: 0 docs, 0 terms, 0s
+[index] shard 12/48: 0 docs, 0 terms, 0s
+[index] shard 13/48: 0 docs, 0 terms, 0s
+[index] shard 14/48: 0 docs, 0 terms, 0s
+[index] shard 15/48: 0 docs, 0 terms, 0s
+[index] shard 16/48: 0 docs, 0 terms, 0s
+[index] shard 17/48: 0 docs, 0 terms, 0s
+[index] shard 18/48: 0 docs, 0 terms, 0s
+[index] shard 19/48: 0 docs, 0 terms, 0s
+[index] shard 20/48: 0 docs, 0 terms, 0s
+[index] shard 21/48: 0 docs, 0 terms, 0s
+[index] shard 22/48: 0 docs, 0 terms, 0s
+[index] shard 23/48: 0 docs, 0 terms, 0s
+[index] shard 24/48: 0 docs, 0 terms, 0s
+[index] shard 25/48: 0 docs, 0 terms, 0s
+[index] shard 26/48: 0 docs, 0 terms, 0s
+[index] shard 27/48: 0 docs, 0 terms, 0s
+[index] shard 28/48: 0 docs, 0 terms, 0s
+[index] shard 29/48: 0 docs, 0 terms, 0s
+[index] shard 30/48: 0 docs, 0 terms, 0s
+[index] shard 31/48: 0 docs, 0 terms, 0s
+[index] shard 32/48: 0 docs, 0 terms, 0s
+[index] shard 33/48: 0 docs, 0 terms, 0s
+[index] shard 34/48: 0 docs, 0 terms, 0s
+[index] shard 35/48: 0 docs, 0 terms, 0s
+[index] shard 36/48: 0 docs, 0 terms, 0s
+[index] shard 37/48: 0 docs, 0 terms, 0s
+[index] shard 38/48: 0 docs, 0 terms, 0s
+[index] shard 39/48: 0 docs, 0 terms, 0s
+[index] shard 40/48: 0 docs, 0 terms, 0s
+[index] shard 41/48: 0 docs, 0 terms, 0s
+[index] shard 42/48: 1 docs, 84 terms, 0s
+[index] shard 43/48: 0 docs, 0 terms, 0s
+[index] shard 44/48: 0 docs, 0 terms, 0s
+[index] shard 45/48: 0 docs, 0 terms, 0s
+[index] shard 46/48: 0 docs, 0 terms, 0s
+[index] shard 47/48: 0 docs, 0 terms, 0s
+[index] shard 48/48: 0 docs, 0 terms, 0s
+[index] shard 1/48: 0 docs, 0 terms, 0s
+[index] shard 2/48: 0 docs, 0 terms, 0s
+[index] shard 3/48: 0 docs, 0 terms, 0s
+[index] shard 4/48: 0 docs, 0 terms, 0s
+[index] shard 5/48: 0 docs, 0 terms, 0s
+[index] shard 6/48: 0 docs, 0 terms, 0s
+[index] shard 7/48: 0 docs, 0 terms, 0s
+[index] shard 8/48: 0 docs, 0 terms, 0s
+[index] shard 9/48: 0 docs, 0 terms, 0s
+[index] shard 10/48: 0 docs, 0 terms, 0s
+[index] shard 11/48: 0 docs, 0 terms, 0s
+[index] shard 12/48: 0 docs, 0 terms, 0s
+[index] shard 13/48: 0 docs, 0 terms, 0s
+[index] shard 14/48: 0 docs, 0 terms, 0s
+[index] shard 15/48: 0 docs, 0 terms, 0s
+[index] shard 16/48: 0 docs, 0 terms, 0s
+[index] shard 17/48: 0 docs, 0 terms, 0s
+[index] shard 18/48: 0 docs, 0 terms, 0s
+[index] shard 19/48: 0 docs, 0 terms, 0s
+[index] shard 20/48: 0 docs, 0 terms, 0s
+[index] shard 21/48: 0 docs, 0 terms, 0s
+[index] shard 22/48: 0 docs, 0 terms, 0s
+[index] shard 23/48: 0 docs, 0 terms, 0s
+[index] shard 24/48: 0 docs, 0 terms, 0s
+[index] shard 25/48: 0 docs, 0 terms, 0s
+[index] shard 26/48: 0 docs, 0 terms, 0s
+[index] shard 27/48: 0 docs, 0 terms, 0s
+[index] shard 28/48: 0 docs, 0 terms, 0s
+[index] shard 29/48: 0 docs, 0 terms, 0s
+[index] shard 30/48: 0 docs, 0 terms, 0s
+[index] shard 31/48: 0 docs, 0 terms, 0s
+[index] shard 32/48: 0 docs, 0 terms, 0s
+[index] shard 33/48: 0 docs, 0 terms, 0s
+[index] shard 34/48: 0 docs, 0 terms, 0s
+[index] shard 35/48: 0 docs, 0 terms, 0s
+[index] shard 36/48: 0 docs, 0 terms, 0s
+[index] shard 37/48: 0 docs, 0 terms, 0s
+[index] shard 38/48: 0 docs, 0 terms, 0s
+[index] shard 39/48: 0 docs, 0 terms, 0s
+[index] shard 40/48: 0 docs, 0 terms, 0s
+[index] shard 41/48: 0 docs, 0 terms, 0s
+[index] shard 42/48: 1 docs, 84 terms, 0s
+[index] shard 43/48: 0 docs, 0 terms, 0s
+[index] shard 44/48: 0 docs, 0 terms, 0s
+[index] shard 45/48: 0 docs, 0 terms, 0s
+[index] shard 46/48: 0 docs, 0 terms, 0s
+[index] shard 47/48: 0 docs, 0 terms, 0s
+[index] shard 48/48: 0 docs, 0 terms, 0s
+selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+..../Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10be57a60>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f100>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10be57f10>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f2e0>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f4c0>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102c8b0>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102c220>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/auto_release/index_v2.py:205: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f5b0>
+  db.executemany("INSERT INTO docs VALUES(?,?,?,?,?)", docs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........................................................................................../opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10be57f10>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10699c310>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f2e0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102d6c0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102d8a0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102da80>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102c220>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102d7b0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102db70>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102dc60>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102dd50>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102df30>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102de40>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e110>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102d990>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102c8b0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e200>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e020>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e2f0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e3e0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e4d0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e5c0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e6b0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e980>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102ea70>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102eb60>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102ec50>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102ee30>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102ef20>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f1f0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f6a0>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:128: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f790>
+  path = os.fspath(arg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............................................................................................................................................................................................................................[index] shard 1/2: 0 docs, 0 terms, 0s
+[index] shard 2/2: 1 docs, 3 terms, 0s
+[index] shard 1/2: 0 docs, 0 terms, 0s
+[index] shard 2/2: 1 docs, 3 terms, 0s
+[index] shard 1/2: 0 docs, 0 terms, 0s
+[index] shard 2/2: 1 docs, 3 terms, 0s
+[index] shard 1/2: 0 docs, 0 terms, 0s
+[index] shard 2/2: 1 docs, 3 terms, 0s
+[index] shard 1/2: 0 docs, 0 terms, 0s
+[index] shard 2/2: 1 docs, 3 terms, 0s
+[index] shard 1/2: 0 docs, 0 terms, 0s
+[index] shard 2/2: 1 docs, 3 terms, 0s
+[index] shard 1/2: 0 docs, 0 terms, 0s
+[index] shard 2/2: 1 docs, 3 terms, 0s
+selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+..selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+....selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:353: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10699c310>
+  items = sorted(dct.items())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:353: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10be57f10>
+  items = sorted(dct.items())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:353: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f880>
+  items = sorted(dct.items())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:353: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ab0310>
+  items = sorted(dct.items())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+................................................................................................{"object": "a", "http": 429, "transferred": 0, "error": "HTTP 429"}
+{"object": "b", "http": 200, "transferred": 77, "error": null}
+...{"object": "a", "http": 200, "transferred": 77, "error": "ValueError: upstream SHA256 mismatch"}
+............................................................................................................inventory files=1
+inventory complete {'primary': 1}
+...................................................[index] shard 1/2: 2 docs, 19 terms, 0s
+[index] shard 2/2: 1 docs, 13 terms, 0s
+checking stable full source audit and all frozen dependencies
+..[index] shard 1/2: 2 docs, 19 terms, 0s
+[index] shard 2/2: 0 docs, 0 terms, 0s
+[index] shard 1/2: 2 docs, 19 terms, 0s
+[index] shard 2/2: 1 docs, 13 terms, 0s
+[index] shard 1/2: 2 docs, 19 terms, 0s
+[index] shard 2/2: 1 docs, 13 terms, 0s
+checking stable full source audit and all frozen dependencies
+..................................[index] shard 1/2: 2 docs, 19 terms, 0s
+[index] shard 2/2: 0 docs, 0 terms, 0s
+[index] shard 1/2: 2 docs, 19 terms, 0s
+[index] shard 2/2: 1 docs, 13 terms, 0s
+{"start": "2020-01-01", "end": "2020-01-01", "response": "_search-174024b9c2eae08e88b4c0b9a23de2a09a1716624870064c605383f60d92e39e.json", "status": "complete", "count": 2, "response_sha256": "0cc2b2453e170c8910eeedef06adef15ceab4d1fda6272ba85f8d5e2c0ab65b5"}
+{"start": "2020-01-02", "end": "2020-01-02", "response": "_search-16f1cdbc1bc6774fae9377d362832fceeaf10cc46f2ba339f4cb362a23dfa4e3.json", "status": "complete", "count": 2, "response_sha256": "00575969839762cd72cde6b8d4c078820a35f82c5b622d73ca455413905ab1f8"}
+{"start": "2020-01-01", "end": "2020-01-01", "response": "_search-174024b9c2eae08e88b4c0b9a23de2a09a1716624870064c605383f60d92e39e.json", "status": "complete", "count": 2, "response_sha256": "0cc2b2453e170c8910eeedef06adef15ceab4d1fda6272ba85f8d5e2c0ab65b5"}
+{"start": "2020-01-02", "end": "2020-01-02", "response": "_search-16f1cdbc1bc6774fae9377d362832fceeaf10cc46f2ba339f4cb362a23dfa4e3.json", "status": "complete", "count": 2, "response_sha256": "00575969839762cd72cde6b8d4c078820a35f82c5b622d73ca455413905ab1f8"}
+................................................/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/qualification/packages.py:72: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/qual-e2e-e3fscbcn/quarantine/syn-base/review_package.jsonl' mode='r' encoding='utf-8'>
+  for line in (baseline_dir / "review_package.jsonl").open(encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/qualification/packages.py:99: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/qual-e2e-e3fscbcn/quarantine/syn-base/ordinary_qa_candidates.jsonl' mode='r' encoding='utf-8'>
+  for line in (baseline_dir / "ordinary_qa_candidates.jsonl").open(encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/qualification/packages.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/p6/nlk5hcns49904xqy39mgmchm0000gn/T/qual-e2e-e3fscbcn/quarantine/syn-base/r4_candidates.jsonl' mode='r' encoding='utf-8'>
+  for line in (baseline_dir / "r4_candidates.jsonl").open(encoding="utf-8"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....................................................................................selection input left 4
+selection input right 5
+selection input heldout 7
+selected physical rows left 1
+selected physical rows right 2
+selected physical rows heldout 4
+.selection input left 4
+selection input right 5
+selection input heldout 7
+selected physical rows left 1
+selected physical rows right 2
+selected physical rows heldout 4
+.selection input left 4
+selection input right 5
+selection input heldout 7
+selected physical rows left 1
+selected physical rows right 2
+selected physical rows heldout 4
+....................selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+selection input left 4
+selection input right 5
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selection input longs 7
+selected physical rows left 1
+selected physical rows right 2
+selected physical rows longs 4
+/Users/wangchunbo/Code/RAED-AgriTrust-SLM/src/raed_agritrust/near_duplicate_audit.py:37: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e6b0>
+  return {tuple(values[i:i+width]) for i in range(len(values)-width+1)}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+selection input left 4
+selection input right 5
+selection input longs 7
+selected physical rows left 1
+selected physical rows right 2
+selected physical rows longs 2
+independent text-key graph left 4
+independent text-key graph right 5
+independent text-key graph longs 7
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 1
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+selection input left 4
+selection input right 5
+selection input extra 6
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+selection input left 4
+selection input right 5
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+selection input left 4
+selection input right 5
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 1
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+selection input left 4
+selection input right 5
+...............selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+.....selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+......selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+...................................................................selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+..selection input left 4
+selection input right 5
+selected physical rows left 1
+selected physical rows right 2
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106c57c40>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106c57b50>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102fa60>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f2e0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e110>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................../opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106c57b50>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102da80>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102ff10>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102d6c0>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102f2e0>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102e110>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102c8b0>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102fa60>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102fd30>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102fc40>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/anaconda3/envs/raed-agritrust-migration/lib/python3.13/json/encoder.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11102fe20>
+  return _iterencode(o, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................................................../Users/wangchunbo/Code/RAED-AgriTrust-SLM/data/interim/corpus-wiki-remediation-20261028-01/_runtime/mwparserfromhell/wikicode.py:117: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x111426b60>
+  @staticmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..{"object": "one", "http": 403, "transferred": 19, "error": "HTTP 403"}
+...............{"object": "one", "http": 403, "transferred": 6, "error": "HTTP 403"}
+.......
+----------------------------------------------------------------------
+Ran 1061 tests in 6.231s
+
+OK

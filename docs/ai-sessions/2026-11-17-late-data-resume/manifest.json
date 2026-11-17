@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-17-late-data-resume",
+  "created_at_utc": "2026-11-17T15:25:55.694523+00:00",
+  "git_head_before_archive": "14a7d398db0bda29895b6be55ab5f2bc59233e6d",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "docs/ai-sessions/2026-11-17-late-data-resume.md",
+      "archive_path": "docs/ai-sessions/objects/dc46a035c46522a955d68d43ef38792667fe5a24527ad732f6161d00ded61bed.txt",
+      "sha256": "dc46a035c46522a955d68d43ef38792667fe5a24527ad732f6161d00ded61bed",
+      "bytes": 2277
+    },
+    {
+      "original_path": "docs/research/data-continuation-20261117-01/late-resume.md",
+      "archive_path": "docs/ai-sessions/objects/7f2c4be97fbd153cc96ea60c7e8dce483ef3c22696c0d3e77904216f69d2a66b.txt",
+      "sha256": "7f2c4be97fbd153cc96ea60c7e8dce483ef3c22696c0d3e77904216f69d2a66b",
+      "bytes": 4404
+    },
+    {
+      "original_path": "scripts/run_codex_retrieval_review.py",
+      "archive_path": "docs/ai-sessions/objects/7ac0da7ef43d84bd004da385b9aac8fd6ff4e94d093ccfb308d3a7d3fecc7f1b.txt",
+      "sha256": "7ac0da7ef43d84bd004da385b9aac8fd6ff4e94d093ccfb308d3a7d3fecc7f1b",
+      "bytes": 9275
+    },
+    {
+      "original_path": "scripts/publish_codex_retrieval_review.py",
+      "archive_path": "docs/ai-sessions/objects/7ed639516b242dbf2cfb64029f5f13602fd5814a404ba5ccb492e2c5355746a6.txt",
+      "sha256": "7ed639516b242dbf2cfb64029f5f13602fd5814a404ba5ccb492e2c5355746a6",
+      "bytes": 3739
+    },
+    {
+      "original_path": "scripts/start_data_preparation_workers.py",
+      "archive_path": "docs/ai-sessions/objects/af1a30d66f07a62860fe2893e2b82d4dc1f4d07e728c99db525753e27c13ae06.txt",
+      "sha256": "af1a30d66f07a62860fe2893e2b82d4dc1f4d07e728c99db525753e27c13ae06",
+      "bytes": 4382
+    },
+    {
+      "original_path": "src/raed_agritrust/model_qrels.py",
+      "archive_path": "docs/ai-sessions/objects/5a4844b04d82899946fdfcc39beebaca5bf2078ce6f5561c6bf31935313920b7.txt",
+      "sha256": "5a4844b04d82899946fdfcc39beebaca5bf2078ce6f5561c6bf31935313920b7",
+      "bytes": 1126
+    },
+    {
+      "original_path": "tests/test_model_qrels.py",
+      "archive_path": "docs/ai-sessions/objects/67a827f62e530e8fd7d9d9ad28222410c98b4ca85a062c05a15b2431721c8fba.txt",
+      "sha256": "67a827f62e530e8fd7d9d9ad28222410c98b4ca85a062c05a15b2431721c8fba",
+      "bytes": 1379
+    },
+    {
+      "original_path": "data/interim/data-continuation-20261117-01/_tests-retrieval.log",
+      "archive_path": "docs/ai-sessions/objects/498cb67c279148c28969e1cd8d8186c116c28af03c9ff6a65402c57463989ce2.txt",
+      "sha256": "498cb67c279148c28969e1cd8d8186c116c28af03c9ff6a65402c57463989ce2",
+      "bytes": 34729
+    },
+    {
+      "original_path": "data/interim/data-continuation-20261117-01/_detached-launch-report.json",
+      "archive_path": "docs/ai-sessions/objects/38535e42c971286d7d1da2dcabe54903379791de1e51531ae40e9a5045c5f046.txt",
+      "sha256": "38535e42c971286d7d1da2dcabe54903379791de1e51531ae40e9a5045c5f046",
+      "bytes": 832
+    },
+    {
+      "original_path": "data/processed/codex-retrieval-snapshots/codex-retrieval-20261117-01-s001/report.json",
+      "archive_path": "docs/ai-sessions/objects/5d710380666060dc3dee68c7524430aec0ad36e8a527d753eeb8356ce4f70613.txt",
+      "sha256": "5d710380666060dc3dee68c7524430aec0ad36e8a527d753eeb8356ce4f70613",
+      "bytes": 455
+    },
+    {
+      "original_path": "data/eval/codex-pesticide-snapshots/codex-pesticide-20261117-01-proof100/report.json",
+      "archive_path": "docs/ai-sessions/objects/2401fa52711b0d6c5f894e244e963540ff55209535dff5d5ffde0e3442d86412.txt",
+      "sha256": "2401fa52711b0d6c5f894e244e963540ff55209535dff5d5ffde0e3442d86412",
+      "bytes": 438
+    },
+    {
+      "original_path": "data/processed/codex-preparation-snapshots/codex-preparation-20261117-01-s005/verification.json",
+      "archive_path": "docs/ai-sessions/objects/45d8b8da61ba49ff1778656275b488580f1b7a991b2750db44b4f3ec38f5cb84.txt",
+      "sha256": "45d8b8da61ba49ff1778656275b488580f1b7a991b2750db44b4f3ec38f5cb84",
+      "bytes": 201
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 **当前数据准备入口（2026-11-16 盘点）**：[逐来源实物与许可](docs/research/2026-11-16-data-source-inventory.md) · [活动版本与 R1–R4 实数](docs/research/2026-11-16-data-readiness.md) · [操作顺序和本机待办队列](docs/research/2026-11-16-data-preparation-plan.md) · [无农业专家时的数据准备执行提示词](prompts/DATA_PREPARATION_EVIDENCE_REVIEW.zh-CN.md)。已将 682,513 条机器入选记录分为 661,771 条常规语义待审和 20,742 条优先返查，正式放行数未增加。
 
-**2026-11-17 持续任务**：[恢复修复与最新交付](docs/research/data-continuation-20261117-01/recovery.md) · [进程、状态文件与可用快照](docs/research/data-continuation-20261117-01/progress.md)。Codex订阅批处理及恢复监督、PMC剩余144,865个ID接续与逐篇许可消费已启动；80,059段正文进入Codex队列。整体数据准备仍在执行。
+**2026-11-17 持续任务**：[23时接续、100条农药候选与检索盲标注](docs/research/data-continuation-20261117-01/late-resume.md) · [恢复修复与最新交付](docs/research/data-continuation-20261117-01/recovery.md) · [进程、状态文件与可用快照](docs/research/data-continuation-20261117-01/progress.md)。Codex订阅批处理及恢复监督、PMC剩余144,865个ID接续与逐篇许可消费已启动；80,059段正文进入Codex队列。整体数据准备仍在执行。
 
 **2026-11-17 数据执行**：[实际交付与复现](docs/research/data-execution-20261117-01/progress.md)。已加工661,771条待复核原文和20,742条返查记录；200篇教师试运行导出149条中文证据问答候选，51条隔离，计费保守上界0.983元。正式数据指标仍待完成。
 
