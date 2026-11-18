@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "session_id": "2026-11-18-preparation-leakage-and-outside-pool",
+  "created_at_utc": "2026-11-18T04:52:40.305668+00:00",
+  "git_head_before_archive": "927ad6ca44bfd9c6b130e92f9d4832c5b6c8dc89",
+  "capture_scope": "explicitly supplied reviewed visible records; not automatic full chat capture",
+  "artifacts": [
+    {
+      "original_path": "docs/ai-sessions/2026-11-18-preparation-leakage-and-outside-pool.md",
+      "archive_path": "docs/ai-sessions/objects/a42649a91a71566cda6c45b1f943826d58610b71ded71e4d291e69582b72d6f9.txt",
+      "sha256": "a42649a91a71566cda6c45b1f943826d58610b71ded71e4d291e69582b72d6f9",
+      "bytes": 3461
+    },
+    {
+      "original_path": "scripts/audit_preparation_leakage.py",
+      "archive_path": "docs/ai-sessions/objects/7f2010df54be7588475a9f70f7cf8c30f426e3124415118a2f3b8a03a209a005.txt",
+      "sha256": "7f2010df54be7588475a9f70f7cf8c30f426e3124415118a2f3b8a03a209a005",
+      "bytes": 15640
+    },
+    {
+      "original_path": "scripts/build_retrieval_outside_pool.py",
+      "archive_path": "docs/ai-sessions/objects/07ca23fef2298d6dc198f29a63d8a1b7b0f1eea36a86e8c82193a6df1b3c5742.txt",
+      "sha256": "07ca23fef2298d6dc198f29a63d8a1b7b0f1eea36a86e8c82193a6df1b3c5742",
+      "bytes": 10002
+    },
+    {
+      "original_path": "scripts/run_codex_outside_pool_review.py",
+      "archive_path": "docs/ai-sessions/objects/437e9e23a0bf94043a55e4ba60b8f15e8a0f02981911bf75cf873bc0213dfc37.txt",
+      "sha256": "437e9e23a0bf94043a55e4ba60b8f15e8a0f02981911bf75cf873bc0213dfc37",
+      "bytes": 5411
+    },
+    {
+      "original_path": "scripts/publish_preparation_split_exclusions.py",
+      "archive_path": "docs/ai-sessions/objects/241734586d3b75dcb9fc7b283ea62f5b5f8fba0c4b7ddf34830aee83519bbe5c.txt",
+      "sha256": "241734586d3b75dcb9fc7b283ea62f5b5f8fba0c4b7ddf34830aee83519bbe5c",
+      "bytes": 4511
+    },
+    {
+      "original_path": "scripts/track_preparation_audits.py",
+      "archive_path": "docs/ai-sessions/objects/c42c30269ade2f1dfb61e503e33f12aec74250a8e058337515944ad8669c8cd1.txt",
+      "sha256": "c42c30269ade2f1dfb61e503e33f12aec74250a8e058337515944ad8669c8cd1",
+      "bytes": 4927
+    },
+    {
+      "original_path": "tests/test_preparation_leakage.py",
+      "archive_path": "docs/ai-sessions/objects/8313ef576f44693484c2f0f7b8069b4e06ea744842c58fef6c5d6becb74dc71c.txt",
+      "sha256": "8313ef576f44693484c2f0f7b8069b4e06ea744842c58fef6c5d6becb74dc71c",
+      "bytes": 3817
+    },
+    {
+      "original_path": "data/interim/preparation-leakage-20261118-02/_tests-final.log",
+      "archive_path": "docs/ai-sessions/objects/0ebefc3a995b6e55a93d5af1b2dd8056def94373996397299586709db7e7eb54.txt",
+      "sha256": "0ebefc3a995b6e55a93d5af1b2dd8056def94373996397299586709db7e7eb54",
+      "bytes": 34741
+    },
+    {
+      "original_path": "data/processed/retrieval-outside-pool/outside-pool-20261118-01/report.json",
+      "archive_path": "docs/ai-sessions/objects/8417bd3f5510842d1fec5fd187342d112a71522cd5eb08423c76f9fee7e97427.txt",
+      "sha256": "8417bd3f5510842d1fec5fd187342d112a71522cd5eb08423c76f9fee7e97427",
+      "bytes": 3727
+    }
+  ]
+}
