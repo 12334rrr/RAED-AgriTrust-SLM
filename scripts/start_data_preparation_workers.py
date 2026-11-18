@@ -15,6 +15,9 @@ from raed_agritrust.data_completion import dump
 
 # Existing run IDs intentionally resume their frozen inputs and successful calls.
 JOBS=[
+ ('knowledge','data/processed/codex-knowledge-review/codex-knowledge-20261118-01/worker.lock',
+  'data/processed/codex-knowledge-review/codex-knowledge-20261118-01/status.json','source_queue_processed',
+  ['scripts/run_codex_knowledge_review.py','--run-id','codex-knowledge-20261118-01']),
  ('pmc','data/interim/pmc-data-continuation-20261117-01/_controller.lock',
   'data/interim/pmc-data-continuation-20261117-01/_status.json','frozen_remaining_discovery_processed',
   ['scripts/continue_pmc_data.py','--search','data/interim/data-continuation-20261117-01/_pmc-remaining.json','--run-id','pmc-data-continuation-20261117-01','--versions','data/interim/global-pmc-inventory-selection-20261024-01/_selected-versions.json']),

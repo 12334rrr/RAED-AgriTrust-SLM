@@ -1,0 +1,258 @@
+{
+  "at": "2026-11-18T02:19:15.962135+00:00",
+  "formal_project_acceptance": false,
+  "full_data_preparation_complete": false,
+  "next_required_products": [
+    "existing_inventory",
+    "r1_semantics",
+    "global_dedup_split",
+    "r1_release",
+    "r2_completion",
+    "r2_release",
+    "r3_release",
+    "r4_general",
+    "r4_release",
+    "final_bundle"
+  ],
+  "stages": [
+    {
+      "dependencies": [],
+      "details": {
+        "live_lease": true,
+        "name": "pmc",
+        "status": "running",
+        "terminal": false
+      },
+      "id": "source_acquisition",
+      "kind": "worker",
+      "state": "running",
+      "title": "接续原件、失败恢复与看板登记",
+      "updated_at": "2026-11-18T02:04:22.886751+00:00"
+    },
+    {
+      "dependencies": [
+        "source_acquisition"
+      ],
+      "details": {
+        "live_lease": true,
+        "name": "license",
+        "status": null,
+        "terminal": false
+      },
+      "id": "source_permissions",
+      "kind": "worker",
+      "state": "running",
+      "title": "逐版本、逐文件、逐用途许可",
+      "updated_at": "2026-11-18T02:04:22.887103+00:00"
+    },
+    {
+      "dependencies": [
+        "source_permissions"
+      ],
+      "details": {
+        "live_lease": true,
+        "name": "screen",
+        "status": null,
+        "terminal": false
+      },
+      "id": "source_screening",
+      "kind": "worker",
+      "state": "running",
+      "title": "原件回放、结构、数学与安全筛查",
+      "updated_at": "2026-11-18T02:04:22.887451+00:00"
+    },
+    {
+      "dependencies": [],
+      "details": {},
+      "id": "existing_inventory",
+      "kind": "product",
+      "state": "pending",
+      "title": "接续全部现有原件及两个R1待处理队列",
+      "updated_at": "2026-11-18T02:04:22.707901+00:00"
+    },
+    {
+      "dependencies": [
+        "existing_inventory",
+        "source_screening"
+      ],
+      "details": {
+        "live_lease": true,
+        "name": "knowledge",
+        "status": "running",
+        "terminal": false
+      },
+      "id": "r1_semantics",
+      "kind": "product",
+      "state": "running",
+      "title": "逐条证据语义审核、条件和风险分层",
+      "updated_at": "2026-11-18T02:06:36.214758+00:00"
+    },
+    {
+      "dependencies": [
+        "r1_semantics"
+      ],
+      "details": {},
+      "id": "global_dedup_split",
+      "kind": "product",
+      "state": "pending",
+      "title": "来源族、精确/近重复与跨集泄漏闭包",
+      "updated_at": "2026-11-18T02:04:22.707907+00:00"
+    },
+    {
+      "dependencies": [
+        "global_dedup_split"
+      ],
+      "details": {},
+      "id": "r1_release",
+      "kind": "product",
+      "state": "pending",
+      "title": "百万知识片段、实际索引与成员对账",
+      "updated_at": "2026-11-18T02:04:22.707910+00:00"
+    },
+    {
+      "dependencies": [],
+      "details": {
+        "live_lease": false,
+        "name": "retrieval",
+        "status": "source_queue_processed",
+        "terminal": true
+      },
+      "id": "r2_model_review",
+      "kind": "worker",
+      "state": "worker_batch_finished",
+      "title": "盲序模型相关性与分歧隔离",
+      "updated_at": "2026-11-18T02:04:22.888736+00:00"
+    },
+    {
+      "dependencies": [
+        "r2_model_review"
+      ],
+      "details": {},
+      "id": "r2_completion",
+      "kind": "product",
+      "state": "pending",
+      "title": "补缺证/池外证据、可答性、问题独立性与全池标签",
+      "updated_at": "2026-11-18T02:04:22.707915+00:00"
+    },
+    {
+      "dependencies": [
+        "r2_completion",
+        "global_dedup_split"
+      ],
+      "details": {},
+      "id": "r2_release",
+      "kind": "product",
+      "state": "pending",
+      "title": "冻结检索数据与独立评测证据索引",
+      "updated_at": "2026-11-18T02:04:22.707918+00:00"
+    },
+    {
+      "dependencies": [],
+      "details": {
+        "live_lease": true,
+        "name": "codex",
+        "status": "running",
+        "terminal": false
+      },
+      "id": "r3_generation",
+      "kind": "worker",
+      "state": "running",
+      "title": "证据问答持续生成与三重过滤",
+      "updated_at": "2026-11-18T02:04:22.887785+00:00"
+    },
+    {
+      "dependencies": [
+        "r3_generation",
+        "global_dedup_split"
+      ],
+      "details": {},
+      "id": "r3_release",
+      "kind": "product",
+      "state": "pending",
+      "title": "两万条去重问答、逐主张证据与加载",
+      "updated_at": "2026-11-18T02:04:22.707923+00:00"
+    },
+    {
+      "dependencies": [],
+      "details": {
+        "live_lease": false,
+        "name": "pesticide",
+        "status": "source_queue_processed",
+        "terminal": true
+      },
+      "id": "r4_pesticide",
+      "kind": "worker",
+      "state": "worker_batch_finished",
+      "title": "农药原始行、脚注与历史/现行范围核对",
+      "updated_at": "2026-11-18T02:04:22.888107+00:00"
+    },
+    {
+      "dependencies": [
+        "r4_pesticide"
+      ],
+      "details": {
+        "live_lease": false,
+        "name": "repair",
+        "status": "source_queue_processed",
+        "terminal": true
+      },
+      "id": "r4_pesticide_repair",
+      "kind": "worker",
+      "state": "worker_batch_finished",
+      "title": "返查错误解析、隔离分歧",
+      "updated_at": "2026-11-18T02:04:22.888444+00:00"
+    },
+    {
+      "dependencies": [],
+      "details": {},
+      "id": "r4_general",
+      "kind": "product",
+      "state": "pending",
+      "title": "普通题实质审核、独立场景、四维与缺证题",
+      "updated_at": "2026-11-18T02:04:22.707930+00:00"
+    },
+    {
+      "dependencies": [
+        "r4_general",
+        "r4_pesticide_repair",
+        "global_dedup_split"
+      ],
+      "details": {},
+      "id": "r4_release",
+      "kind": "product",
+      "state": "pending",
+      "title": "至少500题且至少100农药题的独立数据包",
+      "updated_at": "2026-11-18T02:04:22.707933+00:00"
+    },
+    {
+      "dependencies": [],
+      "details": {
+        "live_lease": true,
+        "name": "publisher",
+        "status": "watching_live_workers",
+        "terminal": false
+      },
+      "id": "snapshot_publication",
+      "kind": "worker",
+      "state": "running",
+      "title": "持续发布经回执与原件核验的不可变快照",
+      "updated_at": "2026-11-18T02:04:22.889016+00:00"
+    },
+    {
+      "dependencies": [
+        "r1_release",
+        "r2_release",
+        "r3_release",
+        "r4_release"
+      ],
+      "details": {},
+      "id": "final_bundle",
+      "kind": "product",
+      "state": "pending",
+      "title": "所有数据产品、数据卡、权限、拆分及完整消费验证",
+      "updated_at": "2026-11-18T02:04:22.707938+00:00"
+    }
+  ],
+  "status": "in_progress",
+  "version": "continuous-data-preparation-v1"
+}
