@@ -19,3 +19,15 @@ R1新增实际运行器`run_codex_knowledge_review.py`消费已冻结661,771条�
 完成标准是全部产品的真实资格、数量、拆分、证据、物理索引和加载验证：R1百万去重片段、R2完整咨询检索数据、R3至少两万三关问答、R4至少500独立题/四维/其中100农药，以及数据卡和可重放总包。模型辅助研发审核可持续执行，正式金标和未测指标单列；不要求真人专家逐条签字来启动工程，也不伪造专家校准或正式课题验收。当前上述目标尚未全部达到，总控和聊天目标均保持未完成。
 
 后续执行者先读总控`next_required_products`及对应证据文件，优先补`global_dedup_split`、R4普通题实质审核、R2未覆盖证据/标注与统一发布；R1语义模型与R3已在真实工作队列运行。新增或替换冻结代码必须新版本/新run，不能为接续直接改旧输入哈希或删除失败原始记录。Codex订阅优先；DeepSeek备用累计50元含已有0.982346元保守上界，继续用同一总预算，不按阶段重新开50元。
+
+## 2026-11-22 可按用途加载的候选快照
+
+本地统一清单位于 `data/processed/unified-data-preparation/unified-candidates-20261122-02/manifest.json`。其中每个 `products` 项给出文件路径、字节数、原件版本依据与 SHA。可逐项流式加载 `products.<R编号>.data.path`，同时查对应报告与完整组件清单。R1 索引目录与原文在同一版本下。R2 的 `model-qrels.jsonl` 关联 `evidence.jsonl` 与 `query-coverage.jsonl`，分歧、外部处理限制、拆分隔离见 `pair-dispositions.jsonl`。R3 的消息和依据用于实验审阅。R4 的 test 题保留任务标签、候选参考答案与出处。
+
+统一快照当前包含 87 条 R1 文献原文与物理索引、423 条 R2 模型判定、1,319 条 R3 研究问答、220 条 R4 候选。R2 对应 72 道冻结问题，直接支持回答的证据仅覆盖其中一道。R4 包含 143 条历史英国公告解读题和 77 条普通证据题，覆盖四维。R1 来源为已过本地原件与用途规则的 CC BY 4.0 正文。R1、R3 使用的拆分审计覆盖到 PMC 第六波。前九波扩展审计和随后更新 R1 的发布器已实际启动。
+
+下面的命令逐个重算文件绑定、重新加载四类产物，核对物理索引、来源族拆分以及规范化问题。候选数量和正式 R1–R4 指标独立记录。当前正式 Hit@5 和接地率为未测，历史公告只能在对应公告的地区与时期下解读。
+
+```bash
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/publish_unified_candidate_data.py verify --snapshot unified-candidates-20261122-02
+```

@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-22T09:18:42+00:00",
+  "checks": {
+    "all_products_loaded": true,
+    "counts": {
+      "r1": 87,
+      "r2": 423,
+      "r3": 1319,
+      "r4": 220
+    },
+    "dimensions": [
+      "condition_timeliness",
+      "evidence_citation",
+      "fact_entity",
+      "numeric_unit"
+    ],
+    "exact_question_cross_split_conflicts": 0,
+    "formal_grounding_rate": null,
+    "formal_hit_at_5": null,
+    "formal_qualified": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0,
+      "r4": 0
+    },
+    "independent_semantic_calibration": false,
+    "pesticide_candidates": 143,
+    "retrieval_questions": 72,
+    "source_families": 1483,
+    "source_family_cross_split_conflicts": 0
+  },
+  "limitations": [
+    "R1 quantity below the original minimum of 1,000,000 validated knowledge pieces.",
+    "R2 model judgments require independent relevance and answerability calibration.",
+    "R3 quantity below 20,000 calibrated evidence QA and independent grounding measurement is pending.",
+    "R4 quantity and formal gold requirements need completion. Historical UK notices retain their original dates.",
+    "Cross-language semantic duplication and source waves beyond the sealed evidence audits remain pending."
+  ],
+  "preparation_complete": false,
+  "purpose": "Local research candidate review, source lookup and held-out annotation support.",
+  "version": "raed-unified-research-data-candidates-v1"
+}
