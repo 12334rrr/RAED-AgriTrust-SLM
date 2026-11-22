@@ -1,0 +1,25 @@
+{
+  "all_rows_loaded": true,
+  "at": "2026-11-22T09:08:07+00:00",
+  "dimensions": {
+    "condition_timeliness": 154,
+    "evidence_citation": 13,
+    "fact_entity": 13,
+    "numeric_unit": 156
+  },
+  "excluded": {
+    "quarantine_cross_split_component": 3
+  },
+  "expert_gold_verified": false,
+  "formal_R4_qualified": 0,
+  "model_candidates": 193,
+  "ordinary_source_inputs_processed": 96,
+  "ordinary_source_inputs_total": 732,
+  "products": {
+    "historical_pesticide": 143,
+    "ordinary": 50
+  },
+  "scope": "Historical UK notice interpretation and ordinary research-evidence evaluation candidates. Split checks cover only the frozen evidence scope, and paraphrase recall is unmeasured.",
+  "source_families": 77,
+  "version": "r4-model-candidate-bundle-v1"
+}

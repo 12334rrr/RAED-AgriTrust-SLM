@@ -1,0 +1,22 @@
+{
+  "all_rows_loaded": true,
+  "at": "2026-11-22T09:07:27+00:00",
+  "decisions": {
+    "abstain": 116,
+    "answer": 967,
+    "clarify": 12
+  },
+  "formal_R3_qualified": 0,
+  "grounding_rate": null,
+  "input_rows": 1108,
+  "literal_claims": 1790,
+  "quarantine_reasons": {
+    "consistency:frozen_boundary_doi": 2,
+    "consistency:frozen_boundary_family": 2,
+    "format_safety:sensitive_or_high_risk_signal": 11
+  },
+  "quarantined": 13,
+  "research_candidates": 1095,
+  "scope": "Research-only receipt-verified model candidates. Checked existing audit boundaries and exact normalized questions for the frozen sources. Context similarity outside the audit and independent semantic grounding calibration remain pending.",
+  "version": "r3-boundary-checked-research-candidates-v1"
+}

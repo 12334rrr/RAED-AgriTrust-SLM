@@ -1,0 +1,27 @@
+{
+  "all_pairs": 1944,
+  "all_rows_loaded": true,
+  "at": "2026-11-22T09:03:47+00:00",
+  "dispositions": {
+    "external_processing_excluded": 1514,
+    "invalid_model_evidence": 1,
+    "model_agreement": 423,
+    "model_disagreement": 2,
+    "quarantine_split_conflict": 4
+  },
+  "formal_R2_queries": 0,
+  "hit_at_5": null,
+  "model_qrel_grades": {
+    "0": 365,
+    "1": 57,
+    "2": 1
+  },
+  "model_qrels": 423,
+  "model_receipts_verified": true,
+  "original_evidence_records": 395,
+  "queries": 72,
+  "queries_with_direct_support": 1,
+  "queries_with_partial_or_direct_support": 21,
+  "scope": "Local model review and source evidence. Grade 0 excludes unavailable, disputed and split-conflicting pairs. Independent labels and query answerability remain pending.",
+  "version": "r2-merged-model-review-bundle-v1"
+}
