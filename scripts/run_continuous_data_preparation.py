@@ -92,8 +92,24 @@ def release_jobs(stages):
     previous_knowledge = stages['r1_release']['details'].get('summary', {}).get('model_positive_input', 0)
     previous_qa = stages['r3_release']['details'].get('summary', {}).get('input_rows', 0)
     audit_ref = stages['global_dedup_split']['details'].get('frozen_scope_manifest')
-    # Aggregate a batch before repeatedly rereading the frozen source audit and receipts.
     audited = stages['global_dedup_split']['details'].get('through_wave', 0)
+    inventoried = stages['existing_inventory']['details'].get('summary', {}).get('through_pmc_wave', 0)
+    if audit_ref and audited > inventoried:
+        tag = Path(audit_ref['path']).parent.name
+        out = PROCESSED / 'r1-source-inventory' / tag
+        lock = PIPELINE / f'_r1-inventory-{tag}.lock'
+        older_running = any(path != lock and live_lease(path) is True
+                            for path in PIPELINE.glob('_r1-inventory-*.lock'))
+        if not older_running:
+            yield Job('r1-inventory', ['build_r1_source_inventory.py', '--audit-run', tag,
+                                       '--pipeline-run', PIPELINE_RUN], lock, out / 'manifest.json')
+    retrieval_ref = stages['r2_release']['details'].get('manifest')
+    if retrieval_ref:
+        snapshot = Path(retrieval_ref['path']).parent.name
+        out = PROCESSED / 'r2-source-gaps' / snapshot
+        yield Job('r2-source-gap', ['build_r2_source_gap_queue.py', '--snapshot', snapshot],
+                  out / 'worker.lock', out / 'manifest.json')
+    # Aggregate a batch before repeatedly rereading the frozen source audit and receipts.
     prior_audited = stages['r1_release']['details'].get('summary', {}).get('audited_through_wave', 0)
     knowledge_terminal = knowledge.get('status') == 'source_queue_processed'
     if audit_ref and knowledge_count and (audited > prior_audited or (

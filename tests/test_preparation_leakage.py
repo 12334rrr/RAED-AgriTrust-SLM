@@ -9,6 +9,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from audit_preparation_leakage import SCHEMA, disposition, compare_bands
+from build_r1_source_inventory import SCHEMA as INVENTORY_SCHEMA, deduplicate
 from publish_preparation_split_exclusions import export
 from raed_agritrust.near_duplicate_audit import band_value, shingles, signature, tokens
 
@@ -73,3 +74,33 @@ class PreparationLeakageTests(unittest.TestCase):
             self.assertEqual((report['audited'], report['excluded']), (3, 2))
             rows = list(map(json.loads, (out / 'exclusions.jsonl').read_text().splitlines()))
             self.assertEqual({row['item_id'] for row in rows}, {'1', '2'})
+
+
+class SourceInventoryTests(unittest.TestCase):
+    def test_exact_and_lexical_dedup_keep_only_direct_links_and_hold_condition_conflicts(self):
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.executescript(INVENTORY_SCHEMA)
+        db.executescript("""
+            ATTACH ':memory:' AS frozen;
+            CREATE TABLE frozen.observations(n INTEGER PRIMARY KEY,exact TEXT);
+            CREATE TABLE frozen.edges(left_n INTEGER,right_n INTEGER,conditional_difference INTEGER);
+        """)
+        exact_keys = ('a', 'a', 'b', 'c', 'd', 'e')
+        for ordinal, key in enumerate(exact_keys, 1):
+            db.execute('INSERT INTO frozen.observations VALUES(?,?)', (ordinal, key))
+            db.execute("""INSERT INTO items VALUES (?, 'baseline', ?, 'source', 'pmc', 'CC-BY-4.0',
+                       'en', ?, 0, 10, 'checksum', 'semantic_review_pending', 'local', NULL)""",
+                       (ordinal, f'id-{ordinal}', key))
+        db.executemany('INSERT INTO frozen.edges VALUES(?,?,?)', [(2, 3, 0), (3, 4, 0), (5, 6, 1)])
+
+        deduplicate(db)
+
+        self.assertEqual(db.execute('SELECT disposition,linked_chunk FROM items ORDER BY ordinal').fetchall(), [
+            ('semantic_review_pending', None),
+            ('exact_duplicate', 'id-1'),
+            ('lexical_duplicate', 'id-1'),
+            ('semantic_review_pending', None),
+            ('condition_conflict_review', None),
+            ('condition_conflict_review', None),
+        ])

@@ -45,3 +45,26 @@ PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/p
 ```bash
 PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/publish_unified_candidate_data.py verify --snapshot unified-candidates-66052b73528dd72983fa
 ```
+
+## R1 来源容量、重复与审核路径
+
+每次冻结拆分审计向前推进，统一入口生成一份对应的 R1 来源台账。台账接续存量语义审核、返查和本轮 PMC 机器筛查结果。每条候选都保留分组、拆分审计结论、来源文件字节范围与该行 SHA-256。重复记录保留直接关联，已有数值或条件差异的近似文本进入独立复查。来源在冻结审计中缺失或身份存疑时会隔离。
+
+```bash
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/build_r1_source_inventory.py --audit-run preparation-leakage-20261122-01 --pipeline-run data-preparation-pipeline-20261118-03
+```
+
+产物 `data/processed/r1-source-inventory/preparation-leakage-20261122-01/` 含版本清单、容量报告和可查询的 `inventory.sqlite`。按 `items.disposition` 和 `items.route` 筛选。`items.origin` 关联 `sources.origin`，再用 `offset` 和 `size` 读取原行，核对 `line_sha`。论文的主许可回放是独立审核步骤，台账不授予模型处理权、训练权或再发布权。候选容量按本次冻结范围计算，正式 R1 数量仍由质量和资格核验决定。
+
+前九波和存量共 807,739 个输入记录，保留 785,092 个待语义审核的候选。控制器自动发布了第 11 波的新台账 `data/processed/r1-source-inventory/preparation-leakage-pmc-w011/`，其中 822,125 条输入中保留 799,473 条，距百万候选还差 200,527 条。另记录 784 条拆分冲突、63 条精确或近似重复、1,090 条数值或条件差异复查和 20,715 条原有返查。
+
+## R2 检索来源缺口
+
+留出证据扩展的 282 对已完成。整合三个池并逐条回放结果后保留 702 条模型一致判定，其中 2 条可直接支持问题，79 条提供部分支持。待补证据按 72 道冻结问题独立记录，形成 70 条有来源要求的工作项，其中 16 条需补充适用地区和版本的农药登记或标签依据。工作清单的证据要求不写入检索索引。
+
+```bash
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/build_r2_source_gap_queue.py --snapshot retrieval-pmc-expansion-20261122-01
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/publish_unified_candidate_data.py verify --snapshot unified-candidates-34cdb466f0bff2f43046
+```
+
+来源清单位于 `data/processed/r2-source-gaps/retrieval-pmc-expansion-20261122-01/acquisition-queue.jsonl`，聚合报告给出 dev/test 缺口与范围。当前可加载快照含 163 条 R1 原文、702 条 R2 模型判定、1,383 条 R3 证据问答及 220 道 R4 候选。
