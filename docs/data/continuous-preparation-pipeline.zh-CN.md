@@ -2,13 +2,13 @@
 
 用户2026-11-18明确要求：建立一条完成全部数据基础准备的流水线，作为持续目标推进，不以一次汇报、一个试点或后台批次退出作为终点。聊天持续目标已实际创建，状态active；未设置自行推断的token预算。范围只含数据基础，不含学生训练、部署、论文或GPU实验。
 
-唯一总控制入口：
+统一启动与断点恢复入口：
 
 ```bash
-PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/run_data_preparation_pipeline.py --run-id data-preparation-pipeline-20261118-03
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/run_continuous_data_preparation.py
 ```
 
-当前已由独立后台会话启动；运行时OS租约拒绝重复总控制器。`data/interim/data-preparation-pipeline-20261118-03/_status.json`给出总状态、18个阶段、依赖与未完成产品；`_pipeline.sqlite`持久保存阶段及变化事件；`_controller.log`留存错误。`start_data_preparation_workers.py`是幂等子任务启动器，不能作为整个目标完成标准。
+统一入口由独立后台会话运行。系统租约拒绝重复入口，接续原有阶段 SQLite 和健康工作者。项目重启后用同一条命令恢复。查看 `data/interim/data-preparation-pipeline-20261118-03/_supervisor-status.json` 可见受管工作者、恢复和发布情况。 `_status.json` 给出 18 个阶段的依赖与未完成产品，`_pipeline.sqlite` 持久保存阶段和变化事件。
 
 总控制器每30秒检查/接续现有工作者，不停止当前已运行任务。任务分两类：来源获取、逐篇许可、原件/数学初筛、R1模型审核、R2盲审、问答、农药、返查和快照发布实际有对应运行命令；全库去重拆分、来源补齐、独立评测补全、统一索引和最终产品仍有未完成工程/数据环节，保存在同一阶段图中，持续目标执行者需要继续实现和运行，不能因有总控就宣称整条流水线已全部交付。控制器目前负责已实现工作者的统一接续和全目标状态，不能自行编写未实现的算法。
 
@@ -30,4 +30,18 @@ R1新增实际运行器`run_codex_knowledge_review.py`消费已冻结661,771条�
 
 ```bash
 PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/publish_unified_candidate_data.py verify --snapshot unified-candidates-20261122-02
+```
+
+## 2026-11-23 统一调度与新批次
+
+统一入口监督原件获取、许可、筛查和模型任务，接管新增的留出检索证据、去重审计、R3 边界发布和整包更新。任务失败采用持久化退避，健康工作者沿用原进程。R1 每累计新增一个 100 条审核批次或跨到更新的全库拆分审计时发布，R3 每累计新增一个 250 条审核批次时回放回执再做边界核对。已停止的模型队列在有增量时另发布末批。四个组件的清单哈希共同确定整包版本。
+
+前九波全局审计共检查 1,164,859 次来源观测，隔离 3,188 次冲突。第二个 R1 快照含 100 条可加载原文。新的 R2 留出检索池从第 1–9 波专用来源构建 dev/test 两个物理索引，共 13,270 段原文。72 道冻结问题各检索 4 对不同来源族候选，原件主许可核对后 282 对进入两次独立提示的盲审。候选检索池位于 `data/processed/retrieval-outside-pool/retrieval-pmc-expansion-20261122-01`，回执位于 `data/processed/codex-retrieval-review/retrieval-pmc-expansion-20261122-01`。盲审跑完后自动重放回执，合并原有两个池的判定并刷新 R2。
+
+第 12–14 波均留下全失败且无数据传输的网络回执，造成顺序许可消费停在第 12 波。补跑继续使用原波号、搜索清单和版本，旧元数据队列数据库、统计和退出回执保存于 `data/interim/pmc-recover-empty-20261123-01`。恢复后按原目录登记实际下载的数据，由现有许可与筛查工作者接续。
+
+当前整包实测加载 100 条研究原文、423 条旧池 R2 模型判定、1,383 条证据问答和 220 条评测候选。R4 有 143 条历史英国公告题，覆盖四维。用以下命令逐项回放。
+
+```bash
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/publish_unified_candidate_data.py verify --snapshot unified-candidates-66052b73528dd72983fa
 ```
