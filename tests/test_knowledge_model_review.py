@@ -1,4 +1,7 @@
 from copy import deepcopy
+from hashlib import sha256
+from io import BytesIO
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -7,6 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import run_codex_data_preparation as baseline
 saved=(baseline.GEN,baseline.CHECK)
 import run_codex_knowledge_review as reviewer
+import run_r1_pmc_source_review as expanded
 baseline.GEN,baseline.CHECK=saved
 
 
@@ -36,6 +40,35 @@ class KnowledgeEvidenceTests(unittest.TestCase):
         for key,value in (('role','metadata'),('scope',''),('claims',[])):
             item=self.item();item[key]=value
             with self.subTest(key=key):self.assertEqual(reviewer.validate(item,self.text),'incomplete_scope_or_claims')
+
+
+class ExpandedAdmissionTests(unittest.TestCase):
+    def test_source_replay_rejects_modified_bytes_and_changed_membership(self):
+        record = dict(chunk_id='stable-chunk', text='Reported result in the study.',
+                      text_sha256=expanded.text_hash('Reported result in the study.'))
+        raw = json.dumps(dict(record=record)).encode()
+        checksum = sha256(raw).hexdigest()
+        stream = BytesIO(b'head' + raw)
+        self.assertEqual(expanded.source_row(stream, 'stable-chunk', 4, len(raw), checksum)['record'], record)
+        with self.assertRaisesRegex(ValueError, 'identity changed'):
+            expanded.source_row(stream, 'other-chunk', 4, len(raw), checksum)
+        with self.assertRaisesRegex(ValueError, 'row changed'):
+            expanded.source_row(BytesIO(b'head' + raw[:-1] + b'!'), 'stable-chunk', 4, len(raw), checksum)
+
+    def test_admission_excludes_heldout_and_requires_same_index_permission(self):
+        record = dict(split='train', source_family='original', license='CC-BY-4.0',
+                      source_id='pmc-source', upstream_locator={'type': 'jats_xml'},
+                      rights_decision_ref='license-decision')
+        row = dict(record=record, state='machine_screened_pending_semantics', reasons=[],
+                   source_span_verified=True, source_math_checked=True, permission={
+                       'purposes': {'index': {'eligible': True}}, 'decision_ref': 'license-decision'})
+        self.assertTrue(expanded.verify_screen(row, set()))
+        self.assertFalse(expanded.verify_screen(row, {'original'}))
+        wrong = deepcopy(row)
+        wrong['permission']['decision_ref'] = 'different-source-license'
+        self.assertFalse(expanded.verify_screen(wrong, set()))
+        record['split'] = 'test'
+        self.assertFalse(expanded.verify_screen(row, set()))
 
 
 if __name__=='__main__':unittest.main()

@@ -40,6 +40,8 @@ def active_jobs():
     r4_worker = PROCESSED / 'r4-general-model-review' / R4_RUN
     r4_release = ROOT / 'data/eval/r4-model-candidate-bundles' / R4_FINAL
     pmc_recovery = 'pmc-recover-empty-20261123-01'
+    r1_new = PROCESSED / 'codex-knowledge-review/r1-pmc-review-w001-w011'
+    r4_new = 'r4-pmc-followup-w010-w011'
     return (
         Job('controller', ['run_data_preparation_pipeline.py', '--run-id', PIPELINE_RUN],
             PIPELINE / '_controller.lock'),
@@ -56,6 +58,11 @@ def active_jobs():
         Job('pmc-recovery', ['recover_empty_pmc_waves.py', '--run-id', pmc_recovery,
                              '--waves', '12', '13', '14'],
             INTERIM / pmc_recovery / '_controller.lock', INTERIM / pmc_recovery / '_manifest.json'),
+        Job('r1-new-pmc-review', ['run_r1_pmc_source_review.py', '--inventory',
+            'preparation-leakage-pmc-w011', '--first', '1', '--last', '11'],
+            r1_new / 'worker.lock', r1_new / 'manifest.json'),
+        Job('r4-followup', ['publish_r4_pmc_followup_v2.py'], INTERIM / r4_new / '_controller.lock',
+            ROOT / 'data/eval/r4-model-candidate-bundles' / r4_new / 'manifest.json'),
     )
 
 
@@ -121,6 +128,24 @@ def release_jobs(stages):
         out = PROCESSED / 'r1-reviewed-reference' / tag
         yield Job('r1-publication', ['publish_r1_reviewed_reference.py', '--snapshot', tag, '--audit-run', audit],
                   out / 'worker.lock', out / 'manifest.json')
+    elif inventoried >= 11:
+        report = stages['r1_release']['details'].get('summary', {})
+        reference = stages['r1_release']['details'].get('manifest')
+        expanded = read_worker_status(
+            PROCESSED / 'codex-knowledge-review/r1-pmc-review-w001-w011/status.json')
+        new_count = expanded.get('counts', {}).get('model_supported_pending_global_audit', 0)
+        first_release = report.get('expanded_model_positive_input', 0) == 0
+        counted = report.get('expanded_model_positive_input', 0)
+        batch = (new_count + 49) // 50
+        if (reference and new_count and (first_release or batch > (counted + 49) // 50
+                or expanded.get('status') == 'source_queue_processed' and new_count > counted)):
+            baseline = report.get('baseline_snapshot') or Path(reference['path']).parent.name
+            inventory = Path(stages['existing_inventory']['details']['manifest']['path']).parent.name
+            terminal = expanded.get('status') == 'source_queue_processed'
+            tag = 'r1-reviewed-combined-' + digest([baseline, inventory, batch, terminal])[:20]
+            out = PROCESSED / 'r1-reviewed-reference' / tag
+            yield Job('r1-combined-publication', ['publish_r1_pmc_combined.py', '--snapshot', tag,
+                      '--baseline', baseline, '--inventory', inventory], out / 'worker.lock', out / 'manifest.json')
     qa_terminal = qa.get('status') in ('source_exhausted', 'candidate_target_reached')
     if qa_count > previous_qa and (qa_count // 250 > previous_qa // 250 or qa_terminal):
         batch = f'final-{qa_count}' if qa_terminal else str(qa_count // 250)

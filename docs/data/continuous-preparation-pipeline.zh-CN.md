@@ -68,3 +68,16 @@ PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/p
 ```
 
 来源清单位于 `data/processed/r2-source-gaps/retrieval-pmc-expansion-20261122-01/acquisition-queue.jsonl`，聚合报告给出 dev/test 缺口与范围。当前可加载快照含 163 条 R1 原文、702 条 R2 模型判定、1,383 条 R3 证据问答及 220 道 R4 候选。
+
+## 新来源模型复核与评测扩充
+
+新的 R1 来源复核重放第 1–11 波全部适用的 PMC CC BY 4.0 原文。逐篇校对官方元数据、版本、主要许可节点、署名与段落原文，重新核对研究正文范围、数学风险与安全边界。已有 5,561 篇原件的 137,273 个片段通过准入。SQLite 只保存原文位置、原件许可核验依据和模型结果，发送每批前按字节复查源行与原件，模型请求沿用订阅。审核结果与已有原文合并时逐条重放回执，再重新建立并验证物理索引。历史队列及核验指标独立留档。
+
+```bash
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/run_r1_pmc_source_review.py --inventory preparation-leakage-pmc-w011 --first 1 --last 11
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/publish_r4_pmc_followup_v2.py
+```
+
+对应任务均受统一入口监管。原 R4 批次审核完 732 段留出证据，发布 462 道候选。扩充池新增第 10–11 波 160 段来源证据，涉及 40 个来源族，四个维度各 40 段。阶段发布 `r4-followup-verified-20261123-01` 合并第 84 段审核进度时已有的模型结果，应用第 11 波审计边界并按问题去重，得到 512 道候选，其中 143 道是历史英国农药公告题。其余来源审完后自动合并终态。
+
+阶段数据包 `unified-candidates-0a21aca0b45960c84e41` 全量加载验证通过。其中 R1 原文 314 条，R2 模型判定 702 条，R3 问答 1,692 条，R4 候选 512 道。R1 新队列首批的 6 条通过双轮核对并完成物理索引。R3 本次重放 1,708 条模型支持记录，另隔离 16 条，保留 2,783 个可定位引用。正式 Hit@5、接地率和独立语义校准仍待验证。
