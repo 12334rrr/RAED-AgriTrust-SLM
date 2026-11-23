@@ -81,3 +81,16 @@ PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/p
 对应任务均受统一入口监管。原 R4 批次审核完 732 段留出证据，发布 462 道候选。扩充池新增第 10–11 波 160 段来源证据，涉及 40 个来源族，四个维度各 40 段。阶段发布 `r4-followup-verified-20261123-01` 合并第 84 段审核进度时已有的模型结果，应用第 11 波审计边界并按问题去重，得到 512 道候选，其中 143 道是历史英国农药公告题。其余来源审完后自动合并终态。
 
 阶段数据包 `unified-candidates-0a21aca0b45960c84e41` 全量加载验证通过。其中 R1 原文 314 条，R2 模型判定 702 条，R3 问答 1,692 条，R4 候选 512 道。R1 新队列首批的 6 条通过双轮核对并完成物理索引。R3 本次重放 1,708 条模型支持记录，另隔离 16 条，保留 2,783 个可定位引用。正式 Hit@5、接地率和独立语义校准仍待验证。
+
+## R2 官方程序原文与专题盲审
+
+独立的 HSE 程序源快照 `data/processed/r2-procedure-evidence/r2-hse-procedures-20261123-01` 含 11 个官方页面的 38 段原文、两个物理索引与 21 个题目证据配对，涉及全部 16 道农药安全缺证题。阅读与研究只在 GB／北爱尔兰适用程序、真实产品和时间均需另核的范围下使用。冻结页保留原件 SHA、发布者、OGL v3.0、页面字节范围和显示文字坐标。程序候选的相关性和可答性均待核。 [HSE 标签说明](https://www.hse.gov.uk/pesticides/using-pesticides/general/understanding-the-product-label.htm) · [HSE 许可说明](https://www.hse.gov.uk/help/copyright.htm)
+
+```bash
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/acquire_r2_hse_procedures.py --publish
+PYTHONPATH=src /opt/anaconda3/envs/raed-agritrust-migration/bin/python scripts/run_r2_focused_pmc_review.py
+```
+
+专题 PMC 扩充针对 54 道普通缺证题，从前 11 波审计来源中复查作物和关键主题，得到 50 道题的 165 个新配对。其中 163 对通过模型处理门禁，沿用 Codex 盲审。来源侧索引只载原文，配对和试验查询单独保留。此阶段用于补足标注池，正式 Hit@5 仍需独立评测。
+
+R4 扩充的 160 段来源已全部审核。终态共 545 道候选，其中 402 道一般研究题、143 道历史英国农药公告题，仍由四个维度覆盖。统一快照 `unified-candidates-cecc4f987795793b9c9b` 已通过实测加载。

@@ -42,6 +42,8 @@ def active_jobs():
     pmc_recovery = 'pmc-recover-empty-20261123-01'
     r1_new = PROCESSED / 'codex-knowledge-review/r1-pmc-review-w001-w011'
     r4_new = 'r4-pmc-followup-w010-w011'
+    r2_focused = 'r2-focused-pmc-w011-20261123-01'
+    r2_hse = 'r2-hse-procedures-20261123-01'
     return (
         Job('controller', ['run_data_preparation_pipeline.py', '--run-id', PIPELINE_RUN],
             PIPELINE / '_controller.lock'),
@@ -63,6 +65,11 @@ def active_jobs():
             r1_new / 'worker.lock', r1_new / 'manifest.json'),
         Job('r4-followup', ['publish_r4_pmc_followup_v2.py'], INTERIM / r4_new / '_controller.lock',
             ROOT / 'data/eval/r4-model-candidate-bundles' / r4_new / 'manifest.json'),
+        Job('r2-focused-review', ['run_r2_focused_pmc_review.py'], INTERIM / r2_focused / '_controller.lock',
+            PROCESSED / 'r2-model-review-bundles' / r2_focused / 'manifest.json'),
+        Job('r2-authority-procedures', ['acquire_r2_hse_procedures.py', '--publish'],
+            INTERIM / r2_hse / '_authority-controller.lock',
+            PROCESSED / 'r2-procedure-evidence' / r2_hse / 'manifest.json'),
     )
 
 
