@@ -41,6 +41,7 @@ def active_jobs():
     r4_release = ROOT / 'data/eval/r4-model-candidate-bundles' / R4_FINAL
     pmc_recovery = 'pmc-recover-empty-20261123-01'
     r1_new = PROCESSED / 'codex-knowledge-review/r1-pmc-review-w001-w011'
+    r1_later = PROCESSED / 'codex-knowledge-review/r1-pmc-review-w012-w016'
     r4_new = 'r4-pmc-followup-w010-w011'
     r2_focused = 'r2-focused-pmc-w011-20261123-01'
     r2_hse = 'r2-hse-procedures-20261123-01'
@@ -48,7 +49,7 @@ def active_jobs():
     return (
         Job('r3-parallel', ['run_r3_parallel_preparation.py'],
             INTERIM / (R3_QUEUE + '-supervisor') / '_controller.lock',
-            INTERIM / (R3_QUEUE + '-supervisor') / '_parallel-terminal.json'),
+            INTERIM / (R3_QUEUE + '-supervisor') / '_parallel-verified-terminal.json'),
         Job('pmc-disk-gap-recovery', ['recover_pmc_disk_gaps.py'],
             INTERIM / 'pmc-data-continuation-20261117-01' / '_controller.lock',
             INTERIM / pmc_disk_recovery / '_manifest.json'),
@@ -70,6 +71,9 @@ def active_jobs():
         Job('r1-new-pmc-review', ['run_r1_pmc_source_review.py', '--inventory',
             'preparation-leakage-pmc-w011', '--first', '1', '--last', '11'],
             r1_new / 'worker.lock', r1_new / 'manifest.json'),
+        Job('r1-later-pmc-review', ['run_r1_pmc_source_review.py', '--inventory',
+            'preparation-leakage-pmc-w016', '--first', '12', '--last', '16'],
+            r1_later / 'worker.lock', r1_later / 'manifest.json'),
         Job('r4-followup', ['publish_r4_pmc_followup_v2.py'], INTERIM / r4_new / '_controller.lock',
             ROOT / 'data/eval/r4-model-candidate-bundles' / r4_new / 'manifest.json'),
         Job('r2-focused-review', ['run_r2_focused_pmc_review.py'], INTERIM / r2_focused / '_controller.lock',
@@ -267,7 +271,12 @@ def main():
                 if audit_job:
                     jobs.append(audit_job)
                 job = snapshot_job(by_stage)
-                if job:
+                # A newly published R1 baseline can temporarily replace the expanded reference.
+                # Wait for its merged replacement before sealing a unified snapshot.
+                r1_summary = by_stage['r1_release']['details'].get('summary', {})
+                r1_merge_pending = (not r1_summary.get('baseline_snapshot') and any(
+                    scheduled.name == 'r1-combined-publication' for scheduled in jobs))
+                if job and not r1_merge_pending:
                     jobs.append(job)
             states = {job.name: supervise(job, work, pending, history) for job in jobs}
             atomic_json(history_path, history)

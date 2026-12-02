@@ -20,6 +20,8 @@ ROOT = producer.ROOT
 RUN = 'codex-preparation-20261117-01'
 OUT = ROOT / 'data/processed/codex-preparation' / RUN
 SUPERVISION = ROOT / 'data/interim' / (RUN + '-supervisor')
+PIPELINE_STATUS = ROOT / 'data/interim/data-preparation-pipeline-20261118-03/_status.json'
+RELEASES = ROOT / 'data/processed/r3-boundary-checked-candidates'
 MODEL = 'gpt-6.1-sol'
 PROXY = 'http://127.0.0.1:7890'
 TARGET = 20_000
@@ -122,6 +124,41 @@ def commit_packet(db, packet, response):
         db.execute('DELETE FROM r3_parallel_members WHERE packet=?', (packet,))
 
 
+def verified_target_release(supported):
+    """Return the sealed publication that proves the research-candidate count."""
+    if supported < TARGET or not PIPELINE_STATUS.is_file():
+        return None
+    state = json.loads(PIPELINE_STATUS.read_text())
+    release = next((row for row in state['stages'] if row['id'] == 'r3_release'), None)
+    details = release['details'] if release else {}
+    summary = details.get('summary', {})
+    ref = details.get('manifest')
+    if not ref or summary.get('research_candidates', 0) < TARGET:
+        return None
+    path = (ROOT / ref['path']).resolve()
+    if path.parent.parent != RELEASES.resolve() or path.name != 'manifest.json':
+        raise ValueError('invalid R3 release manifest location')
+    verify_binding(ROOT, ref)
+    outputs = json.loads(path.read_text())['outputs']
+    expected = {str((path.parent / name).relative_to(ROOT)) for name in
+                ('report.json', 'messages.jsonl', 'quarantine.jsonl')}
+    if len(outputs) != len(expected) or {output['path'] for output in outputs} != expected:
+        raise ValueError('R3 release does not bind the report, candidates, and quarantine')
+    for output in outputs:
+        verify_binding(ROOT, output)
+    report = json.loads(path.with_name('report.json').read_text())
+    if report != summary or report.get('all_rows_loaded') is not True:
+        raise ValueError('R3 release count lacks a verified reload')
+    candidates = report['research_candidates']
+    with path.with_name('messages.jsonl').open('rb') as rows:
+        observed = sum(1 for _ in rows)
+    if observed != candidates or report['input_rows'] != candidates + report['quarantined']:
+        raise ValueError('R3 release count differs from its sealed data')
+    if report['input_rows'] > supported:
+        raise ValueError('R3 release contains more inputs than this queue has supported')
+    return ref
+
+
 def run(db):
     db.executescript(SCHEMA)
     reconcile(db)
@@ -129,8 +166,10 @@ def run(db):
     with ThreadPoolExecutor(max_workers=LANES) as pool:
         while True:
             count = db.execute('SELECT count(*) FROM jobs WHERE state=?', (SUPPORTED,)).fetchone()[0]
-            if count >= TARGET:
-                producer.checkpoint(OUT, db, 'candidate_target_reached', target=TARGET)
+            release = verified_target_release(count)
+            if release is not None:
+                producer.checkpoint(OUT, db, 'candidate_target_reached', target=TARGET,
+                                    verified_candidate_release=release)
                 break
             if not db.execute("SELECT 1 FROM jobs WHERE state='pending' LIMIT 1").fetchone():
                 producer.checkpoint(OUT, db, 'source_exhausted', target=TARGET)
@@ -164,7 +203,7 @@ def run(db):
                 archive_failed_attempts(OUT / 'receipts')
                 producer.checkpoint(OUT, db, 'retry_wait', target=TARGET, packets=failures)
     producer.export(OUT, db)
-    atomic_json(SUPERVISION / '_parallel-terminal.json', dict(
+    atomic_json(SUPERVISION / '_parallel-verified-terminal.json', dict(
         status=binding(ROOT, OUT / 'status.json'),
         export=binding(ROOT, OUT / 'export-manifest.json')))
 
@@ -174,8 +213,9 @@ def main():
           closing(sqlite3.connect(OUT / 'jobs.sqlite', timeout=30)) as db):
         for ref in json.loads((OUT / 'inputs.json').read_text())['inputs']:
             verify_binding(ROOT, ref)
-        atomic_json(SUPERVISION / '_parallel-input.json', dict(
+        atomic_json(SUPERVISION / '_parallel-verified-input.json', dict(
             run=RUN, model=MODEL, lanes=LANES, batch_size=PACKET_SIZE, target=TARGET,
+            target_basis='reloaded_boundary_checked_research_candidates',
             implementation=binding(ROOT, Path(__file__)), original=binding(ROOT, OUT / 'inputs.json')))
         run(db)
 

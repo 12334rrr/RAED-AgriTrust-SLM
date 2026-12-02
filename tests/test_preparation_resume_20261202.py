@@ -40,6 +40,44 @@ class ParallelPreparationTests(unittest.TestCase):
         self.assertEqual(self.db.execute('SELECT state,count(*) FROM jobs GROUP BY state').fetchall(),
                          [(qa.SUPPORTED, 1), ('pending', 2), ('quarantine', 47)])
 
+    def test_raw_model_count_cannot_stop_before_verified_release_target(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            releases = root / 'releases'
+            out = releases / 'fixture'
+            out.mkdir(parents=True)
+            state = root / 'status.json'
+            manifest = out / 'manifest.json'
+            report = out / 'report.json'
+            messages = out / 'messages.jsonl'
+            quarantine = out / 'quarantine.jsonl'
+            quarantine.write_text('{}\n')
+            with (patch.object(qa, 'ROOT', root), patch.object(qa, 'RELEASES', releases),
+                  patch.object(qa, 'PIPELINE_STATUS', state), patch.object(qa, 'TARGET', 2)):
+                self.assertIsNone(qa.verified_target_release(2))
+
+                def publish(count, rows):
+                    summary = dict(research_candidates=count, input_rows=count + 1,
+                                   quarantined=1, all_rows_loaded=True)
+                    report.write_text(json.dumps(summary))
+                    messages.write_text('{}\n' * rows)
+                    manifest.write_text(json.dumps({'outputs': [qa.binding(root, p) for p in
+                                                                (report, messages, quarantine)]}))
+                    ref = qa.binding(root, manifest)
+                    state.write_text(json.dumps({'stages': [dict(id='r3_release',
+                                                               details=dict(manifest=ref, summary=summary))]}))
+                    return ref
+
+                publish(1, 1)
+                self.assertIsNone(qa.verified_target_release(2))
+                publish(2, 1)
+                with self.assertRaisesRegex(ValueError, 'count differs'):
+                    qa.verified_target_release(3)
+                expected = publish(2, 2)
+                self.assertEqual(qa.verified_target_release(3), expected)
+                with self.assertRaisesRegex(ValueError, 'more inputs'):
+                    qa.verified_target_release(2)
+
 
 class DiskGapTests(unittest.TestCase):
     def test_only_untransferred_disk_blocks_are_requeued(self):
