@@ -27,6 +27,7 @@ R4_RUN = 'r4-general-20261118-01'
 R4_FINAL = 'r4-model-candidates-20261118-02'
 AUDIT = 'preparation-leakage-20261122-01'
 R3_QUEUE = 'codex-preparation-20261117-01'
+AGRIS_REPLAY = 'agris-replay-20261203-01'
 R1_PMC_QUEUES = (
     ('r1-new-pmc-review', 'preparation-leakage-pmc-w011', 1, 11),
     ('r1-later-pmc-review', 'preparation-leakage-pmc-w016', 12, 16),
@@ -53,6 +54,7 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
     r2_focused = 'r2-focused-pmc-w011-20261123-01'
     r2_hse = 'r2-hse-procedures-20261123-01'
     pmc_disk_recovery = 'pmc-recover-disk-gaps-20261202-01'
+    agris = PROCESSED / 'r1-agris-source-replay' / AGRIS_REPLAY
     return (
         Job('r3-parallel', ['run_r3_parallel_preparation.py'],
             INTERIM / (R3_QUEUE + '-supervisor') / '_controller.lock',
@@ -62,6 +64,8 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
             INTERIM / pmc_disk_recovery / '_manifest.json'),
         Job('controller', ['run_data_preparation_pipeline.py', '--run-id', PIPELINE_RUN],
             PIPELINE / '_controller.lock'),
+        Job('r1-agris-replay', ['replay_r1_agris_sources.py', '--inventory', 'preparation-leakage-pmc-w016',
+                               '--run-id', AGRIS_REPLAY], agris / 'worker.lock', agris / 'manifest.json'),
         Job('retrieval', ['run_retrieval_pmc_expansion.py', '--run-id', R2_RUN,
                           '--audit-run', AUDIT, '--pipeline-run', PIPELINE_RUN],
             INTERIM / R2_RUN / '_controller.lock',
@@ -194,6 +198,16 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
         if not older_running:
             yield Job('r1-inventory', ['build_r1_source_inventory.py', '--audit-run', tag,
                                        '--pipeline-run', PIPELINE_RUN], lock, out / 'manifest.json')
+    replay = PROCESSED / 'r1-agris-source-replay' / AGRIS_REPLAY / 'manifest.json'
+    inventory_ref = stages['existing_inventory']['details'].get('manifest')
+    if audit_ref and inventory_ref and replay.is_file():
+        audit = Path(audit_ref['path']).parent.name
+        if audit == Path(inventory_ref['path']).parent.name:
+            tag = 'agris-doi-' + audit
+            out = PROCESSED / 'r1-agris-doi-routing' / tag
+            yield Job('r1-agris-doi-routing', ['reconcile_agris_doi_discovery.py', '--replay', AGRIS_REPLAY,
+                                               '--audit', audit, '--run-id', tag],
+                      out / 'worker.lock', out / 'manifest.json')
     retrieval_ref = stages['r2_release']['details'].get('manifest')
     if retrieval_ref:
         snapshot = Path(retrieval_ref['path']).parent.name

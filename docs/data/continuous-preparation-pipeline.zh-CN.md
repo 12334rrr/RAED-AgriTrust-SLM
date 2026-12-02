@@ -118,3 +118,9 @@ R3 达到 20,000 条模型支持记录后，工作者继续处理，直到已发
 `scripts/publish_r1_pmc_multiqueue.py` 按最新可用审计台账对照原文、来源许可和训练侧拆分，对每条通过复核的记录回放生成与独立提示的复核回执。逐队列核对应处理量，跨队列按原 ID 与规范化原文去重。发布前重新读取 JSONL，实测 BM25 索引成员并完成检索探针。登记时复查当前基线、审计版本和各队列的核对范围，避免较早作业结束后覆盖较新的发布包。
 
 自动发布的 `r1-pmc-multiqueue-46c07196d0124ad75df9` 收录 466 条原文，包括基线的 401 条、第 1–11 波的 59 条与第 12–16 波的首批 6 条。统一包 `unified-candidates-515327f2e34b471a8325` 经复跑验证，四类产品全部可加载，2,327 个来源族中未出现跨拆分的同族或规范化问题冲突。后续批次仍由统一入口接续。R1 百万片段和正式的独立质量核验仍在进行。
+
+## AGRIS 原始 XML 核对与全文发现
+
+从第 16 波冻结台账选取全部 289,066 条 AGRIS 基线成员，按 `xml:id`、资源序号和 Unicode 字符跨度直接重放 588 个 XML 包，核对包版本、受限记录条款、保留族、摘要实质内容和已有逐用途许可。276,648 条通过已有本地研究元数据索引范围的约束，其中 79 条继承中文语言标签。12,418 条隔离，包括个体许可例外或未解事项、上下文不足及已有拆分和条件冲突。独立语义准确率待校准。训练、蒸馏、外部教师和再分发权限继续按 unknown 处理。 [FAO ODS 说明](https://www.fao.org/agris/agris-ods) · [FAO 下载页](https://www.fao.org/agris/download) · [FAO 使用政策](https://agris.fao.org/use_policy/en)
+
+可按精确索引加载 `data/processed/r1-agris-source-replay/agris-replay-20261203-01/replay.sqlite`，用 `records.offset/size/line_sha` 定位冻结证据行，用 `package/xml_id/xml_ordinal` 回查 XML。记录分批入账，原件逐包在事务中核验，重启沿用已提交处理。 `reconcile_agris_doi_discovery.py` 在相同范围核对 103,042 个 DOI，其中 266 个已观察到本地 PMC 候选，102,776 个进入公开全文元数据发现清单，现阶段查找清单不授予全文用途。此分流随新盘点与拆分审计联动重建。
