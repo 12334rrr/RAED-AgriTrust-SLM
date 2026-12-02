@@ -8,9 +8,61 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import run_continuous_data_preparation as supervisor
+from publish_r1_pmc_multiqueue import queue_ranges
+from raed_agritrust.data_completion import binding
 
 
 class ContinuousSupervisorTests(unittest.TestCase):
+    def test_new_pmc_queue_triggers_merge_and_preserves_earlier_queue(self):
+        first, second = (supervisor.pmc_review_dir(*row[2:]).name for row in supervisor.R1_PMC_QUEUES)
+        summary = dict(baseline_snapshot='baseline-run', inventory_snapshot='inventory-run', audited_through_wave=16,
+                       queue_model_positive_inputs={first: 59})
+        stages = {
+            'r1_release': {'details': {'manifest': {'path': 'references/frozen-run/manifest.json'}, 'summary': summary}},
+            'existing_inventory': {'details': {'manifest': {'path': 'inventory/inventory-run/manifest.json'},
+                                               'summary': {'through_pmc_wave': 16}}},
+        }
+        counts = {first: 71, second: 0}
+
+        def status(path):
+            return {'counts': {'model_supported_pending_global_audit': counts[path.parent.name]}}
+
+        with patch.object(supervisor, 'read_worker_status', side_effect=status):
+            self.assertIsNone(supervisor.r1_merge_job(stages))
+            counts[second] = 6
+            job = supervisor.r1_merge_job(stages)
+            self.assertEqual(job.command[-4:], ['--queue', first, '--queue', second])
+            self.assertEqual(job.output.name, '_published.json')
+            summary['queue_model_positive_inputs'][second] = 6
+            self.assertIsNone(supervisor.r1_merge_job(stages))
+
+    def test_merge_refuses_overlapping_or_unaudited_pmc_queues(self):
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            queue_ranges(['r1-pmc-review-w001-w011', 'r1-pmc-review-w011-w016'], 16)
+        with self.assertRaisesRegex(ValueError, 'frozen audit'):
+            queue_ranges(['r1-pmc-review-w012-w017'], 16)
+
+    def test_review_intervals_remain_disjoint_after_new_audits_and_restart(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            processed, pipeline = root / 'processed', root / 'pipeline'
+            pipeline.mkdir()
+
+            def inventory(wave):
+                path = processed / 'r1-source-inventory' / f'preparation-leakage-pmc-w{wave:03d}' / 'manifest.json'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('{}')
+                return {'details': {'manifest': binding(root, path), 'summary': {'through_pmc_wave': wave}}}
+
+            with patch.multiple(supervisor, ROOT=root, PROCESSED=processed, PIPELINE=pipeline):
+                first = supervisor.r1_review_cohorts(inventory(24))
+                self.assertEqual(first[-1][2:], (17, 24))
+                self.assertEqual(supervisor.r1_review_cohorts(inventory(20)), first)
+                second = supervisor.r1_review_cohorts(inventory(36))
+                self.assertEqual(second[:-1], first)
+                self.assertEqual(second[-1][2:], (25, 36))
+                self.assertEqual(supervisor.r1_review_cohorts(inventory(36)), second)
+
     def test_reuses_running_worker_found_after_supervisor_restart(self):
         job = supervisor.active_jobs()[1]
         with patch.object(supervisor, 'live_lease', return_value=True), \

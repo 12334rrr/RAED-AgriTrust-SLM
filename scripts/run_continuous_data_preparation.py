@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 from raed_agritrust.acquisition import lease
 from raed_agritrust.dashboard.acquisition import live_lease
+from raed_agritrust.data_completion import verify_binding
 from raed_agritrust.data_pipeline.contract import digest
 from raed_agritrust.data_pipeline.inventory import atomic_json, now
 
@@ -26,6 +27,10 @@ R4_RUN = 'r4-general-20261118-01'
 R4_FINAL = 'r4-model-candidates-20261118-02'
 AUDIT = 'preparation-leakage-20261122-01'
 R3_QUEUE = 'codex-preparation-20261117-01'
+R1_PMC_QUEUES = (
+    ('r1-new-pmc-review', 'preparation-leakage-pmc-w011', 1, 11),
+    ('r1-later-pmc-review', 'preparation-leakage-pmc-w016', 12, 16),
+)
 
 
 @dataclass
@@ -36,12 +41,14 @@ class Job:
     output: Path | None = None
 
 
-def active_jobs():
+def pmc_review_dir(first, last):
+    return PROCESSED / 'codex-knowledge-review' / f'r1-pmc-review-w{first:03d}-w{last:03d}'
+
+
+def active_jobs(cohorts=R1_PMC_QUEUES):
     r4_worker = PROCESSED / 'r4-general-model-review' / R4_RUN
     r4_release = ROOT / 'data/eval/r4-model-candidate-bundles' / R4_FINAL
     pmc_recovery = 'pmc-recover-empty-20261123-01'
-    r1_new = PROCESSED / 'codex-knowledge-review/r1-pmc-review-w001-w011'
-    r1_later = PROCESSED / 'codex-knowledge-review/r1-pmc-review-w012-w016'
     r4_new = 'r4-pmc-followup-w010-w011'
     r2_focused = 'r2-focused-pmc-w011-20261123-01'
     r2_hse = 'r2-hse-procedures-20261123-01'
@@ -68,12 +75,10 @@ def active_jobs():
         Job('pmc-recovery', ['recover_empty_pmc_waves.py', '--run-id', pmc_recovery,
                              '--waves', '12', '13', '14'],
             INTERIM / pmc_recovery / '_controller.lock', INTERIM / pmc_recovery / '_manifest.json'),
-        Job('r1-new-pmc-review', ['run_r1_pmc_source_review.py', '--inventory',
-            'preparation-leakage-pmc-w011', '--first', '1', '--last', '11'],
-            r1_new / 'worker.lock', r1_new / 'manifest.json'),
-        Job('r1-later-pmc-review', ['run_r1_pmc_source_review.py', '--inventory',
-            'preparation-leakage-pmc-w016', '--first', '12', '--last', '16'],
-            r1_later / 'worker.lock', r1_later / 'manifest.json'),
+        *(Job(name, ['run_r1_pmc_source_review.py', '--inventory', inventory,
+                     '--first', str(first), '--last', str(last)],
+              pmc_review_dir(first, last) / 'worker.lock', pmc_review_dir(first, last) / 'manifest.json')
+          for name, inventory, first, last in cohorts),
         Job('r4-followup', ['publish_r4_pmc_followup_v2.py'], INTERIM / r4_new / '_controller.lock',
             ROOT / 'data/eval/r4-model-candidate-bundles' / r4_new / 'manifest.json'),
         Job('r2-focused-review', ['run_r2_focused_pmc_review.py'], INTERIM / r2_focused / '_controller.lock',
@@ -108,7 +113,68 @@ def read_worker_status(path):
         return {}
 
 
-def release_jobs(stages):
+def r1_review_cohorts(inventory_stage):
+    """Assign each new audited wave once, including across runs and restarts."""
+    path = PIPELINE / '_r1-pmc-review-cohorts.json'
+    additions = [tuple(row) for row in json.loads(path.read_text())] if path.is_file() else []
+    last = R1_PMC_QUEUES[-1][-1]
+    for name, snapshot, first, end in additions:
+        if (first != last + 1 or not first <= end <= 145 or snapshot != f'preparation-leakage-pmc-w{end:03d}'
+                or name != f'r1-pmc-review-{first:03d}-{end:03d}'):
+            raise ValueError('invalid persisted PMC review wave assignment')
+        last = end
+    details = inventory_stage['details']
+    through_wave = details.get('summary', {}).get('through_pmc_wave', 0)
+    if through_wave > last:
+        snapshot = f'preparation-leakage-pmc-w{through_wave:03d}'
+        ref = details['manifest']
+        expected = PROCESSED / 'r1-source-inventory' / snapshot / 'manifest.json'
+        if through_wave > 145 or ROOT / ref['path'] != expected:
+            raise ValueError('new PMC review waves require the matching audited inventory')
+        verify_binding(ROOT, ref)
+        first = last + 1
+        additions.append((f'r1-pmc-review-{first:03d}-{through_wave:03d}', snapshot, first, through_wave))
+        atomic_json(path, additions)
+    return (*R1_PMC_QUEUES, *additions)
+
+
+def r1_merge_job(stages, cohorts=R1_PMC_QUEUES):
+    release = stages['r1_release']['details']
+    inventory = stages['existing_inventory']['details']
+    reference, inventory_ref = release.get('manifest'), inventory.get('manifest')
+    report = release.get('summary', {})
+    through_wave = inventory.get('summary', {}).get('through_pmc_wave', 0)
+    if not reference or not inventory_ref or through_wave < report.get('audited_through_wave', 0):
+        return None
+    baseline = report.get('baseline_snapshot') or Path(reference['path']).parent.name
+    tag = Path(inventory_ref['path']).parent.name
+    previous_counts = report.get('queue_model_positive_inputs', {})
+    batches = {}
+    needed = tag != report.get('inventory_snapshot')
+    for _, _, first, last in cohorts:
+        if last > through_wave:
+            continue
+        path = pmc_review_dir(first, last)
+        status = read_worker_status(path / 'status.json')
+        count = status.get('counts', {}).get('model_supported_pending_global_audit', 0)
+        if not count:
+            continue
+        terminal = status.get('status') == 'source_queue_processed'
+        past = previous_counts.get(path.name, 0)
+        batch = (count + 49) // 50
+        batches[path.name] = f'final-{count}' if terminal else str(batch)
+        needed |= count > past and (batch > (past + 49) // 50 or terminal)
+    if not batches or not needed:
+        return None
+    snapshot = 'r1-pmc-multiqueue-' + digest([baseline, tag, batches])[:20]
+    out = PROCESSED / 'r1-reviewed-reference' / snapshot
+    command = ['publish_r1_pmc_multiqueue.py', '--snapshot', snapshot, '--baseline', baseline, '--inventory', tag]
+    for name in batches:
+        command.extend(['--queue', name])
+    return Job('r1-combined-publication', command, out / 'worker.lock', out / '_published.json')
+
+
+def release_jobs(stages, cohorts=R1_PMC_QUEUES):
     knowledge = read_worker_status(
         PROCESSED / 'codex-knowledge-review/codex-knowledge-20261118-01/status.json')
     qa = read_worker_status(PROCESSED / 'codex-preparation' / R3_QUEUE / 'status.json')
@@ -146,24 +212,10 @@ def release_jobs(stages):
         out = PROCESSED / 'r1-reviewed-reference' / tag
         yield Job('r1-publication', ['publish_r1_reviewed_reference.py', '--snapshot', tag, '--audit-run', audit],
                   out / 'worker.lock', out / 'manifest.json')
-    elif inventoried >= 11:
-        report = stages['r1_release']['details'].get('summary', {})
-        reference = stages['r1_release']['details'].get('manifest')
-        expanded = read_worker_status(
-            PROCESSED / 'codex-knowledge-review/r1-pmc-review-w001-w011/status.json')
-        new_count = expanded.get('counts', {}).get('model_supported_pending_global_audit', 0)
-        first_release = report.get('expanded_model_positive_input', 0) == 0
-        counted = report.get('expanded_model_positive_input', 0)
-        batch = (new_count + 49) // 50
-        if (reference and new_count and (first_release or batch > (counted + 49) // 50
-                or expanded.get('status') == 'source_queue_processed' and new_count > counted)):
-            baseline = report.get('baseline_snapshot') or Path(reference['path']).parent.name
-            inventory = Path(stages['existing_inventory']['details']['manifest']['path']).parent.name
-            terminal = expanded.get('status') == 'source_queue_processed'
-            tag = 'r1-reviewed-combined-' + digest([baseline, inventory, batch, terminal])[:20]
-            out = PROCESSED / 'r1-reviewed-reference' / tag
-            yield Job('r1-combined-publication', ['publish_r1_pmc_combined.py', '--snapshot', tag,
-                      '--baseline', baseline, '--inventory', inventory], out / 'worker.lock', out / 'manifest.json')
+    else:
+        combined = r1_merge_job(stages, cohorts)
+        if combined:
+            yield combined
     qa_terminal = qa.get('status') in ('source_exhausted', 'candidate_target_reached')
     if qa_count > previous_qa and (qa_count // 250 > previous_qa // 250 or qa_terminal):
         batch = f'final-{qa_count}' if qa_terminal else str(qa_count // 250)
@@ -257,7 +309,6 @@ def main():
     with lease(work / '_whole-pipeline.lock'):
         history = json.loads(history_path.read_text()) if history_path.is_file() else {}
         while True:
-            jobs = list(active_jobs())
             stages = None
             if (PIPELINE / '_status.json').is_file():
                 stages = json.loads((PIPELINE / '_status.json').read_text())
@@ -266,18 +317,22 @@ def main():
                                 full_data_preparation_complete=True, next_required_products=[]))
                     break
                 by_stage = {row['id']: row for row in stages['stages']}
-                jobs.extend(release_jobs(by_stage))
+                cohorts = r1_review_cohorts(by_stage['existing_inventory'])
+                jobs = [*active_jobs(cohorts), *release_jobs(by_stage, cohorts)]
                 audit_job = next_split_audit(by_stage['global_dedup_split'])
                 if audit_job:
                     jobs.append(audit_job)
                 job = snapshot_job(by_stage)
-                # A newly published R1 baseline can temporarily replace the expanded reference.
-                # Wait for its merged replacement before sealing a unified snapshot.
+                # Do not seal an intermediate baseline while its audited PMC rows are being merged.
                 r1_summary = by_stage['r1_release']['details'].get('summary', {})
-                r1_merge_pending = (not r1_summary.get('baseline_snapshot') and any(
-                    scheduled.name == 'r1-combined-publication' for scheduled in jobs))
+                r1_merge_pending = any(scheduled.name == 'r1-combined-publication' for scheduled in jobs)
+                inventory_wave = by_stage['existing_inventory']['details'].get('summary', {}).get('through_pmc_wave', 0)
+                r1_merge_pending |= not r1_summary.get('baseline_snapshot') and 11 <= inventory_wave < r1_summary.get(
+                    'audited_through_wave', 0)
                 if job and not r1_merge_pending:
                     jobs.append(job)
+            else:
+                jobs = list(active_jobs())
             states = {job.name: supervise(job, work, pending, history) for job in jobs}
             atomic_json(history_path, history)
             atomic_json(work / '_supervisor-status.json', dict(at=now(), workers=states,
