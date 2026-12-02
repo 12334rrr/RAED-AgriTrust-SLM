@@ -44,7 +44,14 @@ def active_jobs():
     r4_new = 'r4-pmc-followup-w010-w011'
     r2_focused = 'r2-focused-pmc-w011-20261123-01'
     r2_hse = 'r2-hse-procedures-20261123-01'
+    pmc_disk_recovery = 'pmc-recover-disk-gaps-20261202-01'
     return (
+        Job('r3-parallel', ['run_r3_parallel_preparation.py'],
+            INTERIM / (R3_QUEUE + '-supervisor') / '_controller.lock',
+            INTERIM / (R3_QUEUE + '-supervisor') / '_parallel-terminal.json'),
+        Job('pmc-disk-gap-recovery', ['recover_pmc_disk_gaps.py'],
+            INTERIM / 'pmc-data-continuation-20261117-01' / '_controller.lock',
+            INTERIM / pmc_disk_recovery / '_manifest.json'),
         Job('controller', ['run_data_preparation_pipeline.py', '--run-id', PIPELINE_RUN],
             PIPELINE / '_controller.lock'),
         Job('retrieval', ['run_retrieval_pmc_expansion.py', '--run-id', R2_RUN,
