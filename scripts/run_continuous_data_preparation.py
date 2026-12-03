@@ -31,6 +31,8 @@ AGRIS_REPLAY = 'agris-replay-20261203-01'
 AGRIS_PMC = 'agris-pmc-discovery-20261203-01'
 AGRIS_SERIES = 'agris-pmc-series-20261203-01'
 AGRIS_PILOTS = ('agris-pmc-originals-20261203-p01', 'agris-pmc-originals-20261203-p02')
+AGRIS_RECOVERY = 'agris-pmc-recovery-20261203'
+AGRIS_UNLISTED = 'agris-pmc-unlisted-20261203-01'
 R1_PMC_QUEUES = (
     ('r1-new-pmc-review', 'preparation-leakage-pmc-w011', 1, 11),
     ('r1-later-pmc-review', 'preparation-leakage-pmc-w016', 12, 16),
@@ -135,6 +137,25 @@ def agris_split_job(audit_ref, names):
     for name in names:
         command.extend(['--batch', name])
     return Job('r1-agris-pmc-split', command, lock, work / '_manifest.json')
+
+
+def agris_recovery_job(series_batches):
+    first = AGRIS_SERIES + '-w001'
+    if first not in series_batches:
+        return None
+    groups = [(AGRIS_RECOVERY + '-01', [*AGRIS_PILOTS, first])]
+    groups.extend((AGRIS_RECOVERY + '-' + batch.rsplit('-', 1)[1], [batch])
+                  for batch in series_batches if batch != first)
+    for name, batches in groups:
+        work = INTERIM / name
+        manifest = work / '_recovery-manifest.json'
+        if manifest.is_file() or not all((INTERIM / batch / '_manifest.json').is_file() for batch in batches):
+            continue
+        command = ['run_agris_pmc_recovery.py', '--run-id', name]
+        for batch in batches:
+            command.extend(['--batch', batch])
+        return Job('r1-agris-pmc-recovery', command, work / '_controller.lock', manifest)
+    return None
 
 
 def agris_review_job(audit):
@@ -243,6 +264,19 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
         yield Job('r1-agris-pmc-discovery', ['locate_agris_pmc_originals.py', '--routing', routing.name,
                                            '--run-id', AGRIS_PMC], discovery / 'worker.lock', discovery / 'manifest.json')
     if (discovery / 'manifest.json').is_file():
+        refresh = discovery.parent / AGRIS_UNLISTED
+        yield Job('r1-agris-pmc-refresh', ['refresh_agris_pmc_inventory.py', '--day', '2026-12-02',
+                                         '--run-id', AGRIS_UNLISTED], refresh / 'worker.lock', refresh / 'manifest.json')
+        if (refresh / 'manifest.json').is_file():
+            count = read_worker_status(refresh / 'report.json')['counts'].get(
+                'official_version_awaiting_article_permission_check', 0)
+            for number in range(1, (count + 23) // 24 + 1):
+                batch = INTERIM / f'{AGRIS_UNLISTED}-w{number:03d}'
+                if not (batch / '_manifest.json').is_file():
+                    yield Job('r1-agris-pmc-current-versions', ['run_agris_pmc_originals.py', '--discovery',
+                              AGRIS_UNLISTED, '--run-id', batch.name, '--batch', str(number)],
+                              batch / '_controller.lock', batch / '_manifest.json')
+                    break
         for number, name in enumerate(AGRIS_PILOTS, start=1):
             batch = INTERIM / name
             yield Job(f'r1-agris-pmc-pilot-{number}', ['run_agris_pmc_originals.py', '--discovery', AGRIS_PMC,
@@ -263,7 +297,13 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
     audited = stages['global_dedup_split']['details'].get('through_wave', 0)
     inventoried = stages['existing_inventory']['details'].get('summary', {}).get('through_pmc_wave', 0)
     agris_names = [name for name in AGRIS_PILOTS if (INTERIM / name / '_manifest.json').is_file()]
-    agris_names.extend(p.parent.name for p in sorted(INTERIM.glob(AGRIS_SERIES + '-w[0-9][0-9][0-9]/_manifest.json')))
+    series_batches = [p.parent.name for p in sorted(INTERIM.glob(AGRIS_SERIES + '-w[0-9][0-9][0-9]/_manifest.json'))]
+    recovery = agris_recovery_job(series_batches)
+    if recovery:
+        yield recovery
+    agris_names.extend(series_batches)
+    agris_names.extend(p.parent.name for p in sorted(INTERIM.glob(AGRIS_RECOVERY + '-*/_manifest.json')))
+    agris_names.extend(p.parent.name for p in sorted(INTERIM.glob(AGRIS_UNLISTED + '-w[0-9][0-9][0-9]/_manifest.json')))
     agris_audit = agris_split_job(audit_ref, agris_names)
     if agris_audit:
         yield agris_audit
