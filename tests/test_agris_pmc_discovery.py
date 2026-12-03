@@ -1,16 +1,35 @@
 import gzip
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import locate_agris_pmc_originals as discovery
+import run_agris_pmc_series as series
 from run_agris_pmc_recovery import fetch_head
 
 
 class AgrisPmcDiscoveryTests(unittest.TestCase):
+    def test_disk_blocked_attempt_moves_to_a_new_wave_and_preserves_old_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            status = root / 'wave-metadata' / '_status.json'
+            status.parent.mkdir()
+            blocked = {'state': 'blocked_by_resource', 'error': series.DISK_ERROR}
+            status.write_text(json.dumps({'objects': [blocked]}))
+            with patch.object(series, 'INTERIM', root), patch.object(series, 'ROOT', root):
+                attempt, prior = series.wave_attempt('wave')
+                self.assertEqual(attempt.name, 'wave-r001')
+                self.assertEqual([ref['path'] for ref in prior], ['wave-metadata/_status.json'])
+                self.assertEqual(json.loads(status.read_text())['objects'], [blocked])
+                finished = root / 'wave' / '_manifest.json'
+                finished.parent.mkdir()
+                finished.write_text('{}')
+                self.assertEqual(series.wave_attempt('wave'), (finished.parent, []))
+
     def test_metadata_refresh_requires_whole_object_tag_at_exact_url(self):
         url = 'https://pmc-oa-opendata.s3.amazonaws.com/metadata/PMC1.1.json'
         opener = MagicMock()

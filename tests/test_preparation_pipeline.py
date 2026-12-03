@@ -1,7 +1,13 @@
+import json
+import sys
 import tempfile
 from pathlib import Path
 import unittest
+from raed_agritrust.acquisition import lease
 from raed_agritrust.preparation_pipeline import PipelineState,TASKS,worker_state
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from run_continuous_data_preparation import Job, supervise
 
 
 class ContinuousPipelineTests(unittest.TestCase):
@@ -27,6 +33,23 @@ class ContinuousPipelineTests(unittest.TestCase):
         self.assertEqual(worker_state(True,False,'retry_wait'),'waiting_quota')
         self.assertEqual(worker_state(False,False,'running'),'not_running')
         self.assertEqual(worker_state(False,True,'source_queue_processed'),'worker_batch_finished')
+
+    def test_live_report_uses_only_status_from_current_lease(self):
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            lock, report = work / 'worker.lock', work / 'status.json'
+            job = Job('acquisition', ['worker.py'], lock, observation=report)
+            sample = {'at': '2000-01-01T00:00:00+00:00', 'status': 'waiting_for_disk',
+                      'wave': 25, 'free_bytes': 123, 'error_details': 'internal diagnostics'}
+            with lease(lock):
+                report.write_text(json.dumps(sample))
+                self.assertEqual(supervise(job, work, {}, {})['status'], 'running')
+                sample['at'] = json.loads(lock.read_text())['started_at']
+                report.write_text(json.dumps(sample))
+                state = supervise(job, work, {}, {})
+            self.assertEqual(state['status'], 'waiting_for_disk')
+            self.assertEqual(state['wave'], 25)
+            self.assertFalse('error_details' in state)
 
 
 if __name__=='__main__':unittest.main()

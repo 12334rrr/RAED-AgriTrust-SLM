@@ -1,6 +1,7 @@
 """Single resumable entry point for the preparation controller and product workers."""
 import argparse
 from dataclasses import dataclass
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -45,6 +46,7 @@ class Job:
     command: list[str]
     lock: Path
     output: Path | None = None
+    observation: Path | None = None
 
 
 def pmc_review_dir(first, last):
@@ -63,10 +65,12 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
     return (
         Job('r3-parallel', ['run_r3_parallel_preparation.py'],
             INTERIM / (R3_QUEUE + '-supervisor') / '_controller.lock',
-            INTERIM / (R3_QUEUE + '-supervisor') / '_parallel-verified-terminal.json'),
+            INTERIM / (R3_QUEUE + '-supervisor') / '_parallel-verified-terminal.json',
+            PROCESSED / 'codex-preparation' / R3_QUEUE / 'status.json'),
         Job('pmc-disk-gap-recovery', ['recover_pmc_disk_gaps.py'],
             INTERIM / 'pmc-data-continuation-20261117-01' / '_controller.lock',
-            INTERIM / pmc_disk_recovery / '_manifest.json'),
+            INTERIM / pmc_disk_recovery / '_manifest.json',
+            INTERIM / pmc_disk_recovery / '_status.json'),
         Job('controller', ['run_data_preparation_pipeline.py', '--run-id', PIPELINE_RUN],
             PIPELINE / '_controller.lock'),
         Job('r1-agris-replay', ['replay_r1_agris_sources.py', '--inventory', 'preparation-leakage-pmc-w016',
@@ -140,11 +144,13 @@ def agris_split_job(audit_ref, names):
 
 
 def agris_recovery_job(series_batches):
-    first = AGRIS_SERIES + '-w001'
-    if first not in series_batches:
+    first_wave = AGRIS_SERIES + '-w001'
+    first = next((batch for batch in series_batches if batch == first_wave or batch.startswith(first_wave + '-r')),
+                 None)
+    if first is None:
         return None
     groups = [(AGRIS_RECOVERY + '-01', [*AGRIS_PILOTS, first])]
-    groups.extend((AGRIS_RECOVERY + '-' + batch.rsplit('-', 1)[1], [batch])
+    groups.extend((AGRIS_RECOVERY + '-' + batch.removeprefix(AGRIS_SERIES + '-'), [batch])
                   for batch in series_batches if batch != first)
     for name, batches in groups:
         work = INTERIM / name
@@ -285,7 +291,7 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
         if all((INTERIM / name / '_manifest.json').is_file() for name in AGRIS_PILOTS):
             series = INTERIM / AGRIS_SERIES
             yield Job('r1-agris-pmc-series', ['run_agris_pmc_series.py'],
-                      series / '_controller.lock', series / '_manifest.json')
+                      series / '_controller.lock', series / '_manifest.json', series / '_status.json')
     knowledge = read_worker_status(
         PROCESSED / 'codex-knowledge-review/codex-knowledge-20261118-01/status.json')
     qa = read_worker_status(PROCESSED / 'codex-preparation' / R3_QUEUE / 'status.json')
@@ -297,7 +303,8 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
     audited = stages['global_dedup_split']['details'].get('through_wave', 0)
     inventoried = stages['existing_inventory']['details'].get('summary', {}).get('through_pmc_wave', 0)
     agris_names = [name for name in AGRIS_PILOTS if (INTERIM / name / '_manifest.json').is_file()]
-    series_batches = [p.parent.name for p in sorted(INTERIM.glob(AGRIS_SERIES + '-w[0-9][0-9][0-9]/_manifest.json'))]
+    series_batches = [p.parent.name for p in sorted(INTERIM.glob(AGRIS_SERIES + '-w*/_manifest.json'))
+                      if re.fullmatch(re.escape(AGRIS_SERIES) + r'-w\d{3}(?:-r\d{3,})?', p.parent.name)]
     recovery = agris_recovery_job(series_batches)
     if recovery:
         yield recovery
@@ -405,6 +412,24 @@ def next_split_audit(stage):
                INTERIM / tag / '_release-controller.lock', output)
 
 
+def observe_live_worker(job):
+    if job.observation is None:
+        return {}
+    sample = read_worker_status(job.observation)
+    owner = read_worker_status(job.lock)
+    try:
+        if datetime.fromisoformat(sample['at']) < datetime.fromisoformat(owner['started_at']):
+            return {}
+    except (KeyError, TypeError, ValueError):
+        return {}
+    state = sample.get('status')
+    if state not in ('waiting_for_disk', 'retry_wait'):
+        return {}
+    details = {key: sample[key] for key in ('wave', 'batch', 'free_bytes', 'frozen_reserve_bytes',
+                                            'counts', 'target') if key in sample}
+    return dict(status=state, observed_at=sample['at'], **details)
+
+
 def supervise(job, work, pending, history):
     key = digest(job.command)
     prior = history.setdefault(key, {})
@@ -413,9 +438,11 @@ def supervise(job, work, pending, history):
         if child.poll() is not None:
             pending.pop(job.name)
             history[started_key]['exit_code'] = child.returncode
-    running = live_lease(job.lock) is True or job.name in pending
-    if running:
-        return {'status': 'running', 'output': str(job.output.relative_to(ROOT)) if job.output else None}
+    leased = live_lease(job.lock) is True
+    if leased or job.name in pending:
+        observed = observe_live_worker(job) if leased else {}
+        return {'status': 'running', 'output': str(job.output.relative_to(ROOT)) if job.output else None,
+                **observed}
     if job.output and job.output.is_file():
         return {'status': 'published', 'output': str(job.output.relative_to(ROOT))}
     attempts = prior.get('attempts', 0)

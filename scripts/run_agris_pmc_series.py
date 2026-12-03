@@ -1,4 +1,5 @@
 """Resume the AGRIS-to-PMC acquisition series after its original 24-item batches."""
+from itertools import count
 import json
 from pathlib import Path
 import shutil
@@ -17,6 +18,7 @@ SERIES = 'agris-pmc-series-20261203-01'
 PILOTS = ('agris-pmc-originals-20261203-p01', 'agris-pmc-originals-20261203-p02')
 BATCH_SIZE = 120
 DISK_RESERVE = 80 * 2**30
+DISK_ERROR = 'ResourceLimit: disk reserve boundary'
 ROOT, INTERIM = discovery.ROOT, discovery.INTERIM
 
 
@@ -49,9 +51,33 @@ def freeze_series(work):
     original.acquire_pmc.frozen(path, dict(selected_versions={pid: versions[pid] for pid in remaining},
                                           original_discovery=version_ref, excluded_pilot_members=previous))
     filtered = binding(ROOT, path)
-    original.acquire_pmc.frozen(work / '_inputs.json', dict(inputs=[*refs, filtered],
+    inputs = work / '_inputs.json'
+    if inputs.is_file():
+        original_launcher = discovery.read(inputs)['inputs'][0]
+        if original_launcher['path'] != refs[0]['path']:
+            raise ValueError('the frozen series was created by a different launcher')
+        refs[0] = original_launcher
+    original.acquire_pmc.frozen(inputs, dict(inputs=[*refs, filtered],
                                 batch_size=BATCH_SIZE, candidates=len(remaining), pilots=list(PILOTS)))
     return filtered, decisions, len(remaining)
+
+
+def wave_attempt(base):
+    prior = []
+    for attempt in count():
+        name = base if attempt == 0 else f'{base}-r{attempt:03d}'
+        work = INTERIM / name
+        if (work / '_manifest.json').is_file():
+            return work, prior
+        blocked = []
+        for phase in ('metadata', 'fulltext'):
+            status = INTERIM / f'{name}-{phase}' / '_status.json'
+            if status.is_file() and any(item['state'] == 'blocked_by_resource' and item.get('error') == DISK_ERROR
+                                        for item in discovery.read(status)['objects']):
+                blocked.append(binding(ROOT, status))
+        if not blocked:
+            return work, prior
+        prior.extend(blocked)
 
 
 def main():
@@ -65,17 +91,22 @@ def main():
         original.SIZE = BATCH_SIZE
         completed = []
         for batch, start in enumerate(range(0, total, BATCH_SIZE), start=1):
-            name = f'{SERIES}-w{batch:03d}'
-            wave = INTERIM / name
+            wave, prior = wave_attempt(f'{SERIES}-w{batch:03d}')
             final = wave / '_manifest.json'
             if not final.is_file():
                 while (free := shutil.disk_usage(ROOT).free) <= DISK_RESERVE:
-                    publish_progress(work, 'waiting_for_disk', batch=batch, free_bytes=free, completed=completed)
+                    publish_progress(work, 'waiting_for_disk', batch=batch, free_bytes=free,
+                                     frozen_reserve_bytes=DISK_RESERVE, completed=completed)
                     time.sleep(30)
-                publish_progress(work, 'processing', batch=batch, run_id=name, completed=completed)
+                publish_progress(work, 'processing', batch=batch, run_id=wave.name, completed=completed)
                 with lease(wave / '_controller.lock'):
                     if not final.is_file():
-                        original.run(wave, versions, decisions, batch, name)
+                        if prior:
+                            for ref in prior:
+                                verify_binding(ROOT, ref)
+                            original.acquire_pmc.frozen(wave / '_prior-disk-attempts.json',
+                                                        dict(batch=batch, inputs=[versions, *prior]))
+                        original.run(wave, versions, decisions, batch, wave.name)
             report = discovery.read(final)
             for ref in report['inputs'] + report['outputs']:
                 verify_binding(ROOT, ref)
@@ -84,7 +115,8 @@ def main():
             completed.append(binding(ROOT, final))
             publish_progress(work, 'batch_published', batch=batch, completed=completed)
         atomic_json(work / '_manifest.json', dict(at=now(), selected=total,
-                    inputs=[binding(ROOT, work / '_inputs.json')], outputs=completed))
+                    inputs=[binding(ROOT, work / '_inputs.json'), binding(ROOT, Path(__file__))],
+                    outputs=completed))
 
 
 if __name__ == '__main__':
