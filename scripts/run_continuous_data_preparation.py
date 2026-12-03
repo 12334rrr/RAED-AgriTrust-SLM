@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 from raed_agritrust.acquisition import lease
 from raed_agritrust.dashboard.acquisition import live_lease
-from raed_agritrust.data_completion import verify_binding
+from raed_agritrust.data_completion import binding, verify_binding
 from raed_agritrust.data_pipeline.contract import digest
 from raed_agritrust.data_pipeline.inventory import atomic_json, now
 
@@ -96,11 +96,13 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
     )
 
 
-def snapshot_job(stages):
+def snapshot_job(stages, agris_reference=None):
     components = {}
     identities = []
     for kind in ('r1', 'r2', 'r3', 'r4'):
         ref = stages[f'{kind}_release']['details'].get('manifest')
+        if kind == 'r1' and agris_reference:
+            ref = binding(ROOT, agris_reference)
         if not ref:
             return None
         components[kind] = Path(ref['path']).parent.name
@@ -133,6 +135,44 @@ def agris_split_job(audit_ref, names):
     for name in names:
         command.extend(['--batch', name])
     return Job('r1-agris-pmc-split', command, lock, work / '_manifest.json')
+
+
+def agris_review_job(audit):
+    source = read_worker_status(audit / '_inputs.json')
+    for batch in source.get('batches', []):
+        screen = PROCESSED / 'pmc-continuation-screen' / (batch + '-screen') / 'manifest.json'
+        out = PROCESSED / 'codex-knowledge-review' / (batch + '-review')
+        if (out / 'manifest.json').is_file() or not screen.is_file():
+            continue
+        frozen = read_worker_status(out / 'preparation-inputs.json')
+        return Job('r1-agris-pmc-review', ['run_r1_agris_pmc_review.py', '--batch', batch,
+                                          '--audit', frozen.get('audit', audit.name)],
+                   out / 'worker.lock', out / 'manifest.json')
+    return None
+
+
+def agris_reference_job(stages, audit):
+    base = stages['r1_release']['details'].get('manifest')
+    if not base or not (audit / '_manifest.json').is_file():
+        return None
+    batches = {}
+    for batch in read_worker_status(audit / '_inputs.json').get('batches', []):
+        out = PROCESSED / 'codex-knowledge-review' / (batch + '-review')
+        status = read_worker_status(out / 'status.json')
+        positives = status.get('counts', {}).get('model_supported_pending_global_audit', 0)
+        if positives:
+            batches[batch] = (('complete', positives) if status['status'] == 'source_queue_processed'
+                              else ('in_progress', (positives - 1) // 50))
+    if not batches:
+        return None
+    digest_inputs = [base['sha256'], binding(ROOT, audit / '_manifest.json')['sha256'], list(batches.items())]
+    tag = 'r1-agris-reviewed-' + digest(digest_inputs)[:20]
+    out = PROCESSED / 'r1-reviewed-reference' / tag
+    command = ['publish_r1_agris_reference.py', '--snapshot', tag, '--base', Path(base['path']).parent.name,
+               '--audit', audit.name]
+    for batch in batches:
+        command.extend(['--batch', batch])
+    return Job('r1-agris-pmc-reference', command, out / 'worker.lock', out / 'manifest.json')
 
 
 def r1_review_cohorts(inventory_stage):
@@ -227,6 +267,13 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
     agris_audit = agris_split_job(audit_ref, agris_names)
     if agris_audit:
         yield agris_audit
+        if agris_audit.output.is_file():
+            review_job = agris_review_job(agris_audit.output.parent)
+            if review_job:
+                yield review_job
+            reference_job = agris_reference_job(stages, agris_audit.output.parent)
+            if reference_job:
+                yield reference_job
     if audit_ref and audited > inventoried:
         tag = Path(audit_ref['path']).parent.name
         out = PROCESSED / 'r1-source-inventory' / tag
@@ -374,7 +421,12 @@ def main():
                 audit_job = next_split_audit(by_stage['global_dedup_split'])
                 if audit_job:
                     jobs.append(audit_job)
-                job = snapshot_job(by_stage)
+                agris_reference = next((job.output for job in jobs if job.name == 'r1-agris-pmc-reference'), None)
+                active_bundle = by_stage['final_bundle']['details'].get('manifest')
+                active_products = read_worker_status(ROOT / active_bundle['path']).get('products', {}) if active_bundle else {}
+                active_agris = active_products.get('r1', {}).get('snapshot', '').startswith('r1-agris-reviewed-')
+                agris_pending = (not agris_reference.is_file()) if agris_reference else active_agris
+                job = None if agris_pending else snapshot_job(by_stage, agris_reference)
                 # Do not seal an intermediate baseline while its audited PMC rows are being merged.
                 r1_summary = by_stage['r1_release']['details'].get('summary', {})
                 r1_merge_pending = any(scheduled.name == 'r1-combined-publication' for scheduled in jobs)

@@ -1,4 +1,5 @@
 """Regression coverage for the cross-product split closure."""
+import io
 import json
 import sqlite3
 import sys
@@ -12,6 +13,8 @@ from audit_preparation_leakage import SCHEMA, disposition, compare_bands
 from build_r1_source_inventory import SCHEMA as INVENTORY_SCHEMA, deduplicate
 from extend_agris_pmc_split_audit import compare_added
 from publish_preparation_split_exclusions import export
+from run_r1_agris_pmc_review import reviewed_scope
+from raed_agritrust.data_pipeline.contract import text_hash
 from raed_agritrust.near_duplicate_audit import band_value, shingles, signature, tokens
 
 
@@ -78,6 +81,19 @@ class PreparationLeakageTests(unittest.TestCase):
         self.assertEqual(self.db.execute('SELECT left_n,right_n FROM edges ORDER BY left_n,right_n').fetchall(),
                          [(1, 2), (1, 3), (2, 3)])
         self.assertEqual(disposition(self.db), {'quarantine_cross_split_component': 3})
+
+    def test_agris_review_scope_excludes_repeat_text_and_keeps_byte_coordinates(self):
+        self.insert(1, 'existing', 'train', text_hash('Repeated observation'))
+        self.insert(2, 'new', 'train', text_hash('Repeated observation'))
+        self.insert(3, 'new', 'train', text_hash('Independent observation'))
+        self.db.execute("UPDATE observations SET origin='batch-candidates' WHERE n>1")
+        disposition(self.db)
+        rows = [dict(record=dict(chunk_id=str(i), source_family='new', split='train', text=body))
+                for i, body in ((2, 'Repeated observation'), (3, 'Independent observation'))]
+        lines = [(json.dumps(row) + '\n').encode() for row in rows]
+        admitted, summary = list(reviewed_scope(self.db, 'batch', io.BytesIO(b''.join(lines))))
+        self.assertEqual(admitted[:4], ('3', 'batch-candidates', len(lines[0]), len(lines[1])))
+        self.assertEqual(summary, {'exact_duplicate': 1, 'pending_original_admission': 1})
 
     def test_export_requires_all_audit_members_and_retains_conflicts(self):
         self.insert(1, 'old', 'train', 'associated')
