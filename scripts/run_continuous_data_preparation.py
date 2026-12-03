@@ -28,6 +28,7 @@ R4_FINAL = 'r4-model-candidates-20261118-02'
 AUDIT = 'preparation-leakage-20261122-01'
 R3_QUEUE = 'codex-preparation-20261117-01'
 AGRIS_REPLAY = 'agris-replay-20261203-01'
+AGRIS_PMC = 'agris-pmc-discovery-20261203-01'
 R1_PMC_QUEUES = (
     ('r1-new-pmc-review', 'preparation-leakage-pmc-w011', 1, 11),
     ('r1-later-pmc-review', 'preparation-leakage-pmc-w016', 12, 16),
@@ -179,6 +180,16 @@ def r1_merge_job(stages, cohorts=R1_PMC_QUEUES):
 
 
 def release_jobs(stages, cohorts=R1_PMC_QUEUES):
+    routing = PROCESSED / 'r1-agris-doi-routing' / 'agris-doi-preparation-leakage-pmc-w016'
+    discovery = PROCESSED / 'r1-agris-pmc-discovery' / AGRIS_PMC
+    if (routing / 'manifest.json').is_file():
+        yield Job('r1-agris-pmc-discovery', ['locate_agris_pmc_originals.py', '--routing', routing.name,
+                                           '--run-id', AGRIS_PMC], discovery / 'worker.lock', discovery / 'manifest.json')
+    if (discovery / 'manifest.json').is_file():
+        batch = INTERIM / 'agris-pmc-originals-20261203-p01'
+        yield Job('r1-agris-pmc-first-batch', ['run_agris_pmc_originals.py', '--discovery', AGRIS_PMC,
+                                             '--run-id', batch.name, '--batch', '1'],
+                  batch / '_controller.lock', batch / '_manifest.json')
     knowledge = read_worker_status(
         PROCESSED / 'codex-knowledge-review/codex-knowledge-20261118-01/status.json')
     qa = read_worker_status(PROCESSED / 'codex-preparation' / R3_QUEUE / 'status.json')

@@ -124,3 +124,7 @@ R3 达到 20,000 条模型支持记录后，工作者继续处理，直到已发
 从第 16 波冻结台账选取全部 289,066 条 AGRIS 基线成员，按 `xml:id`、资源序号和 Unicode 字符跨度直接重放 588 个 XML 包，核对包版本、受限记录条款、保留族、摘要实质内容和已有逐用途许可。276,648 条通过已有本地研究元数据索引范围的约束，其中 79 条继承中文语言标签。12,418 条隔离，包括个体许可例外或未解事项、上下文不足及已有拆分和条件冲突。独立语义准确率待校准。训练、蒸馏、外部教师和再分发权限继续按 unknown 处理。 [FAO ODS 说明](https://www.fao.org/agris/agris-ods) · [FAO 下载页](https://www.fao.org/agris/download) · [FAO 使用政策](https://agris.fao.org/use_policy/en)
 
 可按精确索引加载 `data/processed/r1-agris-source-replay/agris-replay-20261203-01/replay.sqlite`，用 `records.offset/size/line_sha` 定位冻结证据行，用 `package/xml_id/xml_ordinal` 回查 XML。记录分批入账，原件逐包在事务中核验，重启沿用已提交处理。 `reconcile_agris_doi_discovery.py` 在相同范围核对 103,042 个 DOI，其中 266 个已观察到本地 PMC 候选，102,776 个进入公开全文元数据发现清单，现阶段查找清单不授予全文用途。此分流随新盘点与拆分审计联动重建。
+
+`scripts/locate_agris_pmc_originals.py` 下载并登记公开的 PMC 标识符表，在本机匹配 DOI 和按校验和固定的 S3 元数据版本。102,776 个 DOI 中，2,486 个新增版本进入逐篇许可核对，1,745 个已归档或在原 PMC 队列，430 个需更新版本证据，98,115 个在此次 PMC 标识符快照中未找到。查找过程未将 DOI 清单发送到查询接口。 [官方 PMC 标识符表](https://pmc.ncbi.nlm.nih.gov/tools/ftp/) · [官方 S3 取件与版本说明](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/)
+
+统一入口为新来源安排 `scripts/run_agris_pmc_originals.py` 的独立批次。首批由固定哈希顺序选择 24 个 PMCID，全部元数据的 DOI 与发现结果一致。取得并验证 14 篇 XML，12 篇通过逐篇许可和正文范围规则，发布 291 条可加载的本地研究索引候选，另有 190 条隔离。首批一篇未取得的原件保留传输失败证据。该索引仍待进入统一拆分审计和语义质量复核。
