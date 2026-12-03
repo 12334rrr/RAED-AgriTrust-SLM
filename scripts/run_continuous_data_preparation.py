@@ -29,6 +29,8 @@ AUDIT = 'preparation-leakage-20261122-01'
 R3_QUEUE = 'codex-preparation-20261117-01'
 AGRIS_REPLAY = 'agris-replay-20261203-01'
 AGRIS_PMC = 'agris-pmc-discovery-20261203-01'
+AGRIS_SERIES = 'agris-pmc-series-20261203-01'
+AGRIS_PILOTS = ('agris-pmc-originals-20261203-p01', 'agris-pmc-originals-20261203-p02')
 R1_PMC_QUEUES = (
     ('r1-new-pmc-review', 'preparation-leakage-pmc-w011', 1, 11),
     ('r1-later-pmc-review', 'preparation-leakage-pmc-w016', 12, 16),
@@ -118,6 +120,21 @@ def read_worker_status(path):
         return {}
 
 
+def agris_split_job(audit_ref, names):
+    if not audit_ref or not names:
+        return None
+    run_id = 'agris-pmc-split-' + digest([audit_ref['sha256'], names])[:20]
+    work = INTERIM / run_id
+    lock = work / '_worker.lock'
+    if any(other != lock and live_lease(other) is True
+           for other in INTERIM.glob('agris-pmc-split-*/_worker.lock')):
+        return None
+    command = ['extend_agris_pmc_split_audit.py', '--audit', Path(audit_ref['path']).parent.name, '--run-id', run_id]
+    for name in names:
+        command.extend(['--batch', name])
+    return Job('r1-agris-pmc-split', command, lock, work / '_manifest.json')
+
+
 def r1_review_cohorts(inventory_stage):
     """Assign each new audited wave once, including across runs and restarts."""
     path = PIPELINE / '_r1-pmc-review-cohorts.json'
@@ -186,10 +203,15 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
         yield Job('r1-agris-pmc-discovery', ['locate_agris_pmc_originals.py', '--routing', routing.name,
                                            '--run-id', AGRIS_PMC], discovery / 'worker.lock', discovery / 'manifest.json')
     if (discovery / 'manifest.json').is_file():
-        batch = INTERIM / 'agris-pmc-originals-20261203-p01'
-        yield Job('r1-agris-pmc-first-batch', ['run_agris_pmc_originals.py', '--discovery', AGRIS_PMC,
-                                             '--run-id', batch.name, '--batch', '1'],
-                  batch / '_controller.lock', batch / '_manifest.json')
+        for number, name in enumerate(AGRIS_PILOTS, start=1):
+            batch = INTERIM / name
+            yield Job(f'r1-agris-pmc-pilot-{number}', ['run_agris_pmc_originals.py', '--discovery', AGRIS_PMC,
+                                                     '--run-id', name, '--batch', str(number)],
+                      batch / '_controller.lock', batch / '_manifest.json')
+        if all((INTERIM / name / '_manifest.json').is_file() for name in AGRIS_PILOTS):
+            series = INTERIM / AGRIS_SERIES
+            yield Job('r1-agris-pmc-series', ['run_agris_pmc_series.py'],
+                      series / '_controller.lock', series / '_manifest.json')
     knowledge = read_worker_status(
         PROCESSED / 'codex-knowledge-review/codex-knowledge-20261118-01/status.json')
     qa = read_worker_status(PROCESSED / 'codex-preparation' / R3_QUEUE / 'status.json')
@@ -200,6 +222,11 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
     audit_ref = stages['global_dedup_split']['details'].get('frozen_scope_manifest')
     audited = stages['global_dedup_split']['details'].get('through_wave', 0)
     inventoried = stages['existing_inventory']['details'].get('summary', {}).get('through_pmc_wave', 0)
+    agris_names = [name for name in AGRIS_PILOTS if (INTERIM / name / '_manifest.json').is_file()]
+    agris_names.extend(p.parent.name for p in sorted(INTERIM.glob(AGRIS_SERIES + '-w[0-9][0-9][0-9]/_manifest.json')))
+    agris_audit = agris_split_job(audit_ref, agris_names)
+    if agris_audit:
+        yield agris_audit
     if audit_ref and audited > inventoried:
         tag = Path(audit_ref['path']).parent.name
         out = PROCESSED / 'r1-source-inventory' / tag

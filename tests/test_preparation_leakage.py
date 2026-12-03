@@ -10,6 +10,7 @@ import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from audit_preparation_leakage import SCHEMA, disposition, compare_bands
 from build_r1_source_inventory import SCHEMA as INVENTORY_SCHEMA, deduplicate
+from extend_agris_pmc_split_audit import compare_added
 from publish_preparation_split_exclusions import export
 from raed_agritrust.near_duplicate_audit import band_value, shingles, signature, tokens
 
@@ -60,6 +61,23 @@ class PreparationLeakageTests(unittest.TestCase):
             compare_bands(self.db, lambda *args, **kwargs: None)
         self.assertEqual(self.db.execute('SELECT left_n,right_n FROM edges').fetchall(), [(1, 2)])
         self.assertEqual(disposition(self.db), {'quarantine_cross_split_component': 2})
+
+    def test_added_lexical_edges_preserve_old_edges_and_reclose_old_families(self):
+        text = 'A field crop study reported soil and root properties across the treatment plots'
+        values = tokens(text)
+        fingerprint = signature(shingles(values, 3))
+        for number, split in ((1, 'train'), (2, 'train'), (3, 'test')):
+            self.insert(number, str(number), split, str(number))
+            self.db.execute('UPDATE observations SET signature=?,token_data=?,protected=? WHERE n=?',
+                            (fingerprint.to_bytes(8, 'big'), zlib.compress(json.dumps(values).encode()), 'same', number))
+            self.db.executemany('INSERT INTO bands VALUES(?,?,?)',
+                                ((band, band_value(fingerprint, band), number) for band in range(4)))
+        self.db.execute('INSERT INTO edges VALUES(1,2,0,1,1,0)')
+        for _ in range(2):
+            compare_added(self.db, 2)
+        self.assertEqual(self.db.execute('SELECT left_n,right_n FROM edges ORDER BY left_n,right_n').fetchall(),
+                         [(1, 2), (1, 3), (2, 3)])
+        self.assertEqual(disposition(self.db), {'quarantine_cross_split_component': 3})
 
     def test_export_requires_all_audit_members_and_retains_conflicts(self):
         self.insert(1, 'old', 'train', 'associated')
