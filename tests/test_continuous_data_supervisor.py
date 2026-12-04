@@ -66,6 +66,7 @@ class ContinuousSupervisorTests(unittest.TestCase):
     def test_reuses_running_worker_found_after_supervisor_restart(self):
         job = supervisor.active_jobs()[1]
         with patch.object(supervisor, 'live_lease', return_value=True), \
+                patch.object(supervisor, 'read_worker_status', return_value={}), \
                 patch.object(supervisor.subprocess, 'Popen') as start:
             result = supervisor.supervise(job, supervisor.PIPELINE, {}, {})
         self.assertEqual(result['status'], 'running')

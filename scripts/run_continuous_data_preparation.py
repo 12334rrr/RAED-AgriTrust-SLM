@@ -24,6 +24,7 @@ INTERIM = ROOT / 'data/interim'
 PIPELINE = INTERIM / PIPELINE_RUN
 PROCESSED = ROOT / 'data/processed'
 R2_RUN = 'retrieval-pmc-expansion-20261122-01'
+R2_FOCUSED = 'r2-focused-pmc-w011-20261123-01'
 R4_RUN = 'r4-general-20261118-01'
 R4_FINAL = 'r4-model-candidates-20261118-02'
 AUDIT = 'preparation-leakage-20261122-01'
@@ -58,7 +59,6 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
     r4_release = ROOT / 'data/eval/r4-model-candidate-bundles' / R4_FINAL
     pmc_recovery = 'pmc-recover-empty-20261123-01'
     r4_new = 'r4-pmc-followup-w010-w011'
-    r2_focused = 'r2-focused-pmc-w011-20261123-01'
     r2_hse = 'r2-hse-procedures-20261123-01'
     pmc_disk_recovery = 'pmc-recover-disk-gaps-20261202-01'
     agris = PROCESSED / 'r1-agris-source-replay' / AGRIS_REPLAY
@@ -94,8 +94,8 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
           for name, inventory, first, last in cohorts),
         Job('r4-followup', ['publish_r4_pmc_followup_v2.py'], INTERIM / r4_new / '_controller.lock',
             ROOT / 'data/eval/r4-model-candidate-bundles' / r4_new / 'manifest.json'),
-        Job('r2-focused-review', ['run_r2_focused_pmc_review.py'], INTERIM / r2_focused / '_controller.lock',
-            PROCESSED / 'r2-model-review-bundles' / r2_focused / 'manifest.json'),
+        Job('r2-focused-review', ['run_r2_focused_pmc_review.py'], INTERIM / R2_FOCUSED / '_controller.lock',
+            PROCESSED / 'r2-model-review-bundles' / R2_FOCUSED / 'manifest.json'),
         Job('r2-authority-procedures', ['acquire_r2_hse_procedures.py', '--publish'],
             INTERIM / r2_hse / '_authority-controller.lock',
             PROCESSED / 'r2-procedure-evidence' / r2_hse / 'manifest.json'),
@@ -126,6 +126,25 @@ def read_worker_status(path):
         return json.loads(path.read_text())
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
+
+
+def later_r2_job(parent, gaps, audit_ref, audited):
+    if not audit_ref or not (gaps / 'manifest.json').is_file():
+        return None
+    if parent != R2_FOCUSED and not re.fullmatch(r'r2-preparation-leakage-pmc-w\d{3}', parent):
+        return None
+    through = read_worker_status(PROCESSED / 'retrieval-outside-pool' / parent / 'report.json').get('through_wave')
+    if through is None or audited <= through:
+        return None
+    audit = Path(audit_ref['path']).parent.name
+    name = 'r2-' + audit
+    work = INTERIM / name
+    lock = work / '_controller.lock'
+    if any(other != lock and live_lease(other) is True
+           for other in INTERIM.glob('r2-preparation-leakage-pmc-w*/_controller.lock')):
+        return None
+    return Job('r2-later-pmc-review', ['run_r2_later_pmc_review.py', '--run-id', name, '--audit-run', audit,
+               '--previous', parent, '--pipeline-run', PIPELINE_RUN], lock, work / '_registered.json')
 
 
 def agris_split_job(audit_ref, names):
@@ -346,6 +365,9 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
         out = PROCESSED / 'r2-source-gaps' / snapshot
         yield Job('r2-source-gap', ['build_r2_source_gap_queue.py', '--snapshot', snapshot],
                   out / 'worker.lock', out / 'manifest.json')
+        followup = later_r2_job(snapshot, out, audit_ref, audited)
+        if followup:
+            yield followup
     # Aggregate a batch before repeatedly rereading the frozen source audit and receipts.
     prior_audited = stages['r1_release']['details'].get('summary', {}).get('audited_through_wave', 0)
     knowledge_terminal = knowledge.get('status') == 'source_queue_processed'
