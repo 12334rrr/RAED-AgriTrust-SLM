@@ -27,6 +27,7 @@ R2_RUN = 'retrieval-pmc-expansion-20261122-01'
 R2_FOCUSED = 'r2-focused-pmc-w011-20261123-01'
 R4_RUN = 'r4-general-20261118-01'
 R4_FINAL = 'r4-model-candidates-20261118-02'
+R4_FOLLOWUP = 'r4-pmc-followup-w010-w011'
 AUDIT = 'preparation-leakage-20261122-01'
 R3_QUEUE = 'codex-preparation-20261117-01'
 AGRIS_REPLAY = 'agris-replay-20261203-01'
@@ -58,7 +59,6 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
     r4_worker = PROCESSED / 'r4-general-model-review' / R4_RUN
     r4_release = ROOT / 'data/eval/r4-model-candidate-bundles' / R4_FINAL
     pmc_recovery = 'pmc-recover-empty-20261123-01'
-    r4_new = 'r4-pmc-followup-w010-w011'
     r2_hse = 'r2-hse-procedures-20261123-01'
     pmc_disk_recovery = 'pmc-recover-disk-gaps-20261202-01'
     agris = PROCESSED / 'r1-agris-source-replay' / AGRIS_REPLAY
@@ -92,8 +92,8 @@ def active_jobs(cohorts=R1_PMC_QUEUES):
                      '--first', str(first), '--last', str(last)],
               pmc_review_dir(first, last) / 'worker.lock', pmc_review_dir(first, last) / 'manifest.json')
           for name, inventory, first, last in cohorts),
-        Job('r4-followup', ['publish_r4_pmc_followup_v2.py'], INTERIM / r4_new / '_controller.lock',
-            ROOT / 'data/eval/r4-model-candidate-bundles' / r4_new / 'manifest.json'),
+        Job('r4-followup', ['publish_r4_pmc_followup_v2.py'], INTERIM / R4_FOLLOWUP / '_controller.lock',
+            ROOT / 'data/eval/r4-model-candidate-bundles' / R4_FOLLOWUP / 'manifest.json'),
         Job('r2-focused-review', ['run_r2_focused_pmc_review.py'], INTERIM / R2_FOCUSED / '_controller.lock',
             PROCESSED / 'r2-model-review-bundles' / R2_FOCUSED / 'manifest.json'),
         Job('r2-authority-procedures', ['acquire_r2_hse_procedures.py', '--publish'],
@@ -368,6 +368,15 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
         followup = later_r2_job(snapshot, out, audit_ref, audited)
         if followup:
             yield followup
+    r4_details = stages['r4_release']['details']
+    r4_ref = r4_details.get('manifest')
+    if audit_ref and audited > r4_details.get('summary', {}).get('through_wave', 11) and r4_ref:
+        current = Path(r4_ref['path']).parent.name
+        if current == R4_FOLLOWUP or current.startswith('r4-split-preparation-leakage-pmc-'):
+            audit = Path(audit_ref['path']).parent.name
+            output = ROOT / 'data/eval/r4-model-candidate-bundles' / ('r4-split-' + audit)
+            yield Job('r4-latest-split', ['revalidate_r4_split_release.py', '--audit', audit, '--pipeline-run',
+                      PIPELINE_RUN], output / 'worker.lock', output / '_registered.json')
     # Aggregate a batch before repeatedly rereading the frozen source audit and receipts.
     prior_audited = stages['r1_release']['details'].get('summary', {}).get('audited_through_wave', 0)
     knowledge_terminal = knowledge.get('status') == 'source_queue_processed'
@@ -428,9 +437,10 @@ def next_split_audit(stage):
     if not source_parameters:
         return None
     output = PROCESSED / 'preparation-split-exclusions' / tag / 'manifest.json'
+    extra = ['--parent-audit', frozen_base.parent.name] if last_wave else []
     return Job('split-audit', ['run_preparation_audit_release.py', '--audit-run', tag,
                                '--last-wave', str(target_wave), '--pesticide-snapshot',
-                               source_parameters['pesticide_snapshot'], '--pipeline-run', PIPELINE_RUN],
+                               source_parameters['pesticide_snapshot'], '--pipeline-run', PIPELINE_RUN, *extra],
                INTERIM / tag / '_release-controller.lock', output)
 
 

@@ -10,6 +10,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from audit_preparation_leakage import SCHEMA, disposition, compare_bands
+from advance_preparation_leakage import added_sources
 from build_r1_source_inventory import SCHEMA as INVENTORY_SCHEMA, deduplicate
 from extend_agris_pmc_split_audit import compare_added
 from publish_preparation_split_exclusions import export
@@ -64,6 +65,17 @@ class PreparationLeakageTests(unittest.TestCase):
             compare_bands(self.db, lambda *args, **kwargs: None)
         self.assertEqual(self.db.execute('SELECT left_n,right_n FROM edges').fetchall(), [(1, 2)])
         self.assertEqual(disposition(self.db), {'quarantine_cross_split_component': 2})
+
+    def test_incremental_audit_requires_exact_prior_sources_and_reservations(self):
+        old_sources = [dict(origin='baseline', file={'sha256': 'a'})]
+        prior = dict(sources=old_sources, last_wave=24, reserved=['heldout'], pesticide_snapshot='hse')
+        new_sources = [dict(origin=f'pmc-025-{kind}', file={}) for kind in ('candidates', 'quarantine')]
+        new = dict(prior, sources=old_sources + new_sources, last_wave=25)
+        self.assertEqual(added_sources(prior, new), new_sources)
+        with self.assertRaisesRegex(ValueError, 'exact subset'):
+            added_sources(prior, dict(new, reserved=[]))
+        with self.assertRaisesRegex(ValueError, 'exact subset'):
+            added_sources(prior, dict(new, sources=[dict(origin='baseline', file={'sha256': 'b'}), *new_sources]))
 
     def test_added_lexical_edges_preserve_old_edges_and_reclose_old_families(self):
         text = 'A field crop study reported soil and root properties across the treatment plots'

@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import time
+import advance_preparation_leakage as advance
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
@@ -22,8 +23,11 @@ def main():
     parser.add_argument('--last-wave', required=True, type=int)
     parser.add_argument('--pesticide-snapshot', required=True)
     parser.add_argument('--pipeline-run', required=True)
+    parser.add_argument('--parent-audit')
     args = parser.parse_args()
     names = (args.audit_run, args.pesticide_snapshot, args.pipeline_run)
+    if args.parent_audit:
+        names += (args.parent_audit,)
     if not all(re.fullmatch('[a-z0-9-]{3,90}', name) for name in names) or not 1 <= args.last_wave <= 145:
         parser.error('invalid audit parameters')
     audit = ROOT / 'data/interim' / args.audit_run
@@ -34,9 +38,30 @@ def main():
         while live_lease(audit / '_worker.lock') is True:
             time.sleep(30)
         if not (audit / '_manifest.json').is_file():
-            command = [sys.executable, str(ROOT / 'scripts/audit_preparation_leakage.py'),
+            method, extra = 'audit_preparation_leakage.py', []
+            if args.parent_audit:
+                parent = ROOT / 'data/interim' / args.parent_audit
+                with lease(audit / '_worker.lock'):
+                    current = advance.audit.freeze_inputs(audit / '_inputs.json', args.last_wave,
+                                                          args.pesticide_snapshot)
+                    previous = advance.read(parent / '_inputs.json')
+                    programs = {str(Path(advance.audit.__file__).relative_to(ROOT)),
+                                'src/raed_agritrust/near_duplicate_audit.py'}
+                    def algorithm(scope):
+                        return {ref['path']: ref for ref in scope['inputs'] if ref['path'] in programs}
+                    try:
+                        if algorithm(previous) != algorithm(current) or len(algorithm(current)) != len(programs):
+                            raise ValueError('parent audit used a different implementation')
+                        advance.added_sources(previous, current)
+                    except ValueError:
+                        # A changed source or reservation requires a full replay.
+                        if (audit / '_advance-inputs.json').is_file():
+                            raise
+                    else:
+                        method, extra = 'advance_preparation_leakage.py', ['--parent', args.parent_audit]
+            command = [sys.executable, str(ROOT / 'scripts' / method),
                        '--run-id', args.audit_run, '--last-wave', str(args.last_wave),
-                       '--pesticide-snapshot', args.pesticide_snapshot]
+                       '--pesticide-snapshot', args.pesticide_snapshot, *extra]
             subprocess.run(command, cwd=ROOT, check=True)
         frozen = json.loads((audit / '_inputs.json').read_text())
         if (frozen['last_wave'], frozen['pesticide_snapshot']) != (args.last_wave, args.pesticide_snapshot):
