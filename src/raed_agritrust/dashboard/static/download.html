@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriTrust · 数据下载中心</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/download.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23236b56'/%3E%3Cpath d='M18 42c0-20 12-25 30-25 0 20-10 29-26 27m-5 6 21-23' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到数据集列表</a>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">⌁</span><span>AgriTrust<small>农业数据观测台</small></span></a>
+  <div class="sidebar-label">DATA WORKSPACE</div>
+  <nav id="navigation" aria-label="数据看板导航"></nav>
+  <div class="sidebar-bottom"><span class="live-dot"></span>仅在本机运行<small>下载只读、逐字节校验<br>不上传任何数据</small><div class="sidebar-run" id="sideRun">正在连接…</div></div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+    <div class="breadcrumb"><button class="icon-button menu-toggle" id="menuToggle" aria-label="展开导航">☰</button><span>RAED-AgriTrust-SLM</span><span class="slash">/</span><strong>数据下载中心</strong></div>
+    <div class="top-actions"><a class="button subtle" href="/library">可用资料库</a><a class="button subtle" href="/">全部数据与审计</a><span class="connection"><span class="live-dot"></span><span id="connectionText">连接中</span></span></div>
+  </header>
+  <main id="main">
+    <section class="page-heading">
+      <div><div class="eyebrow">DOWNLOAD CENTER · LOCAL ONLY</div><h1>数据下载中心</h1><p id="pageDescription">先查看每个数据集的名称、大小与说明，再浏览样例或下载。所有文件都来自当前已冻结、逐字节校验的本机发布版本。</p></div>
+      <div class="snapshot-pill"><span class="live-dot"></span><span id="snapshotName">正在读取版本…</span></div>
+    </section>
+
+    <section class="batch-bar" aria-label="批量下载">
+      <div class="batch-info"><strong id="catalogCount">正在核对数据集…</strong><span id="catalogTotal"></span></div>
+      <button id="downloadAll" class="button" disabled>下载全部数据集</button>
+    </section>
+    <p class="notice" id="notice">正在读取可下载数据集清单…</p>
+    <p class="scope">下列数据用途各不相同，数量不相加。正式 R1–R4 验收与专家审核仍为 0；“可下载”指本机按用途规则已发布的数据，不等于课题达标。下载前请核对每项的用途说明。</p>
+
+    <section id="catalog" class="dc-grid" aria-label="可下载数据集" aria-live="polite"></section>
+  </main>
+</div>
+
+<dialog id="sampleDialog" class="dc-dialog">
+  <div class="dialog-top"><h2 id="sampleTitle">样例数据</h2><button id="sampleClose" type="button" aria-label="关闭样例">关闭 ×</button></div>
+  <div id="sampleMeta" class="sample-meta"></div>
+  <div id="sampleBody" class="sample-body"></div>
+  <nav id="samplePages" class="sample-pages" aria-label="样例分页"></nav>
+</dialog>
+<script type="module" src="/download.js"></script>
+</body></html>

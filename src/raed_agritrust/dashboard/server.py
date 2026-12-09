@@ -36,6 +36,9 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
           "/qualification": ("qualification.html", "text/html; charset=utf-8"),
           "/acquisition.js": ("acquisition.js", "text/javascript; charset=utf-8"),
+          "/download": ("download.html", "text/html; charset=utf-8"),
+          "/download.js": ("download.js", "text/javascript; charset=utf-8"),
+          "/download.css": ("download.css", "text/css; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
 
 
@@ -76,6 +79,22 @@ def handler_for(snapshot: Snapshot):
                     while block := source.read(1024*1024): self.wfile.write(block)
                 except (BrokenPipeError,ConnectionResetError): pass
 
+        def send_download(self, path, filename, limit=0):
+            """Stream a frozen export as an attachment. limit<=0 means full file; never loads it whole."""
+            from ..dashboard.download_center import iter_lines
+            self.send_response(200)
+            self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+            self.send_header("Content-Disposition", 'attachment; filename="' + filename + '"')
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.end_headers()
+            try:
+                for block in iter_lines(path, limit):
+                    self.wfile.write(block)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
         def do_GET(self):
             allowed = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
             if self.headers.get("Host", "") not in allowed:
@@ -111,6 +130,25 @@ def handler_for(snapshot: Snapshot):
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                elif parsed.path == "/api/download-catalog":
+                    from .download_center import catalog
+                    result = catalog(snapshot.root)
+                elif parsed.path == "/api/download-sample":
+                    from .download_center import sample
+                    result = sample(snapshot.root, arg('dataset'),
+                                    int(arg('after', '0')), int(arg('limit', '10')))
+                elif parsed.path in ('/api/download-file', '/api/download-limited'):
+                    from .download_center import export_path
+                    dataset = arg('dataset')
+                    path, name, count = export_path(snapshot.root, dataset)
+                    if parsed.path == '/api/download-file':
+                        self.send_download(path, name, 0)
+                    else:
+                        limit = int(arg('limit', '10'))
+                        if not 1 <= limit <= 2_000_000:
+                            raise DashboardError('单次下载数量须在 1–2,000,000 之间。')
+                        self.send_download(path, name, limit)
+                    return
                 elif parsed.path in ('/api/text-training','/api/text-training-records','/api/text-training-record','/api/text-training-export'):
                     from ..paragraph_data import ParagraphData
                     paragraphs = None

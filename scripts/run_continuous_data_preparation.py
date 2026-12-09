@@ -30,6 +30,7 @@ R4_FINAL = 'r4-model-candidates-20261118-02'
 R4_FOLLOWUP = 'r4-pmc-followup-w010-w011'
 AUDIT = 'preparation-leakage-20261122-01'
 R3_QUEUE = 'codex-preparation-20261117-01'
+R3_DIAGNOSTIC = 'r3-auto13-w025-diagnostic'
 AGRIS_REPLAY = 'agris-replay-20261203-01'
 AGRIS_PMC = 'agris-pmc-discovery-20261203-01'
 AGRIS_SERIES = 'agris-pmc-series-20261203-01'
@@ -400,6 +401,21 @@ def release_jobs(stages, cohorts=R1_PMC_QUEUES):
         out = PROCESSED / 'r3-boundary-checked-candidates' / tag
         yield Job('r3-publication', [Path(__file__).name, '--seal-r3', tag],
                   PIPELINE / f'_{tag}.lock', out / 'manifest.json')
+    diagnostic_snapshot = 'r3-reviewed-auto-13'
+    diagnostic_audit = 'preparation-leakage-pmc-w025'
+    diagnostic_r4 = 'r4-split-' + diagnostic_audit
+    if all(path.is_file() for path in (
+            PROCESSED / 'r3-boundary-checked-candidates' / diagnostic_snapshot / 'manifest.json',
+            INTERIM / diagnostic_audit / '_manifest.json',
+            ROOT / 'data/eval/r4-model-candidate-bundles' / diagnostic_r4 / 'manifest.json')):
+        out = PROCESSED / 'r3-grounding-diagnostic' / R3_DIAGNOSTIC
+        yield Job('r3-grounding-diagnostic', ['run_r3_grounding_spotcheck.py', '--run-id', R3_DIAGNOSTIC,
+                  '--snapshot', diagnostic_snapshot, '--audit', diagnostic_audit, '--r4', diagnostic_r4],
+                  out / 'worker.lock', out / 'manifest.json', out / 'status.json')
+        if (out / 'manifest.json').is_file():
+            repair = PROCESSED / 'r3-grounding-repair' / R3_DIAGNOSTIC
+            yield Job('r3-grounding-repair', ['build_r3_grounding_repair_queue.py', '--diagnostic', R3_DIAGNOSTIC],
+                      repair / 'worker.lock', repair / 'manifest.json')
 
 
 def seal_r3(tag):

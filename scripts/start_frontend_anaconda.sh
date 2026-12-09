@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# RAED-AgriTrust-SLM 前端数据展示一键启动脚本（要求已安装 Anaconda）。
+#
+# 用法：
+#   bash scripts/start_frontend_anaconda.sh                 # 默认 8767 端口，重启并打开浏览器
+#   bash scripts/start_frontend_anaconda.sh --port 8790     # 指定端口
+#   bash scripts/start_frontend_anaconda.sh --no-open       # 不自动打开浏览器
+#   bash scripts/start_frontend_anaconda.sh --stop          # 只停止本脚本启动的 8767 服务
+#   bash scripts/start_frontend_anaconda.sh --foreground    # 前台运行（Ctrl+C 停止）
+#
+# 说明：只读、仅监听 127.0.0.1；不上传任何数据。所有数据来自已冻结、逐字节校验的本机发布版本。
+set -euo pipefail
+
+PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+PROJECT_NAME="raed-agritrust-migration"
+PORT=8767
+DO_OPEN=1
+STOP_ONLY=0
+FOREGROUND=0
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --port) PORT="$2"; shift 2 ;;
+    --no-open) DO_OPEN=0; shift ;;
+    --stop) STOP_ONLY=1; shift ;;
+    --foreground) FOREGROUND=1; shift ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    *) echo "未知参数：$1（用 --help 查看用法）" >&2; exit 2 ;;
+  esac
+done
+
+echo "==> 项目目录：$PROJECT_ROOT"
+echo "==> 端口：$PORT"
+
+# 1) 要求 Anaconda：优先 conda 命令，其次常见安装路径。
+CONDA=""
+if command -v conda >/dev/null 2>&1; then
+  CONDA="$(command -v conda)"
+elif [ -x /opt/anaconda3/bin/conda ]; then
+  CONDA=/opt/anaconda3/bin/conda
+elif [ -x "$HOME/anaconda3/bin/conda" ]; then
+  CONDA="$HOME/anaconda3/bin/conda"
+elif [ -x "$HOME/miniconda3/bin/conda" ]; then
+  CONDA="$HOME/miniconda3/bin/conda"
+fi
+if [ -z "$CONDA" ]; then
+  echo "错误：未检测到 Anaconda/Miniconda。请先安装 Anaconda 后重试。" >&2
+  exit 1
+fi
+echo "==> Anaconda：$($CONDA --version)"
+
+# 2) 定位项目环境解释器；缺失时明确报错，不静默改用其它 Python。
+CONDA_BASE="$($CONDA info --base 2>/dev/null)"
+ENV_DIR="$($CONDA env list --json | "$CONDA_BASE/bin/python" -c \
+  'import json,sys; d=json.load(sys.stdin)["envs"]; print(next((e for e in d if e.rstrip("/").endswith("/raed-agritrust-migration")), ""))' 2>/dev/null || true)"
+ENV_PY=""
+if [ -n "$ENV_DIR" ] && [ -x "$ENV_DIR/bin/python" ]; then ENV_PY="$ENV_DIR/bin/python"; fi
+if [ -z "$ENV_PY" ] || [ ! -x "$ENV_PY" ]; then
+  if [ -x /opt/anaconda3/envs/$PROJECT_NAME/bin/python ]; then
+    ENV_PY=/opt/anaconda3/envs/$PROJECT_NAME/bin/python
+  else
+    echo "错误：未找到 conda 环境 '$PROJECT_NAME'。请先创建该环境并装好项目依赖。" >&2
+    exit 1
+  fi
+fi
+echo "==> Python：$ENV_PY ($($ENV_PY --version 2>&1))"
+
+# 3) 停止本脚本在该端口启动的旧服务（按命令行精确匹配，避免误停其它服务）。
+stop_port() {
+  local pids
+  pids="$(lsof -nP -tiTCP:"$PORT" -sTCP:LISTEN 2>/dev/null || true)"
+  if [ -z "$pids" ]; then echo "==> 端口 $PORT 无监听进程"; return 0; fi
+  for pid in $pids; do
+    local cmd
+    cmd="$(ps -p "$pid" -o command= 2>/dev/null || true)"
+    case "$cmd" in
+      *raed_agritrust.dashboard*) echo "==> 停止旧前端 PID=$pid"; kill "$pid" 2>/dev/null || true ;;
+      *) echo "==> 端口 ${PORT} 被非本项目进程占用（PID=${pid}），不停止：${cmd}" >&2 ;;
+    esac
+  done
+  sleep 1
+}
+stop_port
+if [ "$STOP_ONLY" -eq 1 ]; then echo "==> 已停止，退出。"; exit 0; fi
+
+# 4) 启动前端。
+export PYTHONPATH="$PROJECT_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONIOENCODING=utf-8
+LOG="$PROJECT_ROOT/data/interim/data-preparation-pipeline-20261118-03/_frontend-$PORT.log"
+mkdir -p "$(dirname "$LOG")"
+URL="http://127.0.0.1:$PORT/"
+
+cd "$PROJECT_ROOT"
+if [ "$FOREGROUND" -eq 1 ]; then
+  echo "==> 前台启动：${URL}（Ctrl+C 停止）"
+  exec "$ENV_PY" -u -m raed_agritrust.dashboard --root "$PROJECT_ROOT" \
+    --run-id rebuild-20261020-01-full --port "$PORT"
+fi
+
+nohup "$ENV_PY" -u -m raed_agritrust.dashboard --root "$PROJECT_ROOT" \
+  --run-id rebuild-20261020-01-full --port "$PORT" >"$LOG" 2>&1 &
+PID=$!
+echo "==> 已在后台启动 PID=${PID}，日志：$LOG"
+
+# 5) 等待监听就绪（最多 30 秒）。
+ok=0
+for _ in $(seq 1 30); do
+  if curl -fsS -o /dev/null --max-time 2 -H "Host: 127.0.0.1:$PORT" "$URL" 2>/dev/null; then ok=1; break; fi
+  sleep 1
+done
+if [ "$ok" -ne 1 ]; then
+  echo "错误：前端未能在 $PORT 端口就绪，请查看日志：$LOG" >&2
+  tail -20 "$LOG" >&2 || true
+  exit 1
+fi
+echo "==> 已就绪：$URL"
+grep -m1 -o '"app": "[^"]*"' <(curl -fsS -H "Host: 127.0.0.1:$PORT" "http://127.0.0.1:$PORT/api/info") >/dev/null 2>&1 || true
+
+# 6) 打开浏览器（macOS/Linux 自动；可选关闭）。
+if [ "$DO_OPEN" -eq 1 ]; then
+  if command -v open >/dev/null 2>&1; then open "$URL"
+  elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$URL"
+  fi
+  echo "==> 已请求浏览器打开：$URL"
+fi
+echo "==> 数据下载中心：${URL}（页面内“数据下载中心”入口）"
