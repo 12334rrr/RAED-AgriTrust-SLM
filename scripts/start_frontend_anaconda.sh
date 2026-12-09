@@ -3,6 +3,7 @@
 #
 # 用法：
 #   bash scripts/start_frontend_anaconda.sh                 # 默认 8767 端口，重启并打开浏览器
+#   bash scripts/start_frontend_anaconda.sh --download      # 启动后直接打开数据下载中心
 #   bash scripts/start_frontend_anaconda.sh --port 8790     # 指定端口
 #   bash scripts/start_frontend_anaconda.sh --no-open       # 不自动打开浏览器
 #   bash scripts/start_frontend_anaconda.sh --stop          # 只停止本脚本启动的 8767 服务
@@ -17,10 +18,12 @@ PORT=8767
 DO_OPEN=1
 STOP_ONLY=0
 FOREGROUND=0
+OPEN_DOWNLOAD=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --port) PORT="$2"; shift 2 ;;
+    --download) OPEN_DOWNLOAD=1; shift ;;
     --no-open) DO_OPEN=0; shift ;;
     --stop) STOP_ONLY=1; shift ;;
     --foreground) FOREGROUND=1; shift ;;
@@ -89,10 +92,12 @@ export PYTHONIOENCODING=utf-8
 LOG="$PROJECT_ROOT/data/interim/data-preparation-pipeline-20261118-03/_frontend-$PORT.log"
 mkdir -p "$(dirname "$LOG")"
 URL="http://127.0.0.1:$PORT/"
+OPEN_URL="$URL"
+if [ "$OPEN_DOWNLOAD" -eq 1 ]; then OPEN_URL="${URL}download"; fi
 
 cd "$PROJECT_ROOT"
 if [ "$FOREGROUND" -eq 1 ]; then
-  echo "==> 前台启动：${URL}（Ctrl+C 停止）"
+  echo "==> 前台启动：${OPEN_URL}（Ctrl+C 停止）"
   exec "$ENV_PY" -u -m raed_agritrust.dashboard --root "$PROJECT_ROOT" \
     --run-id rebuild-20261020-01-full --port "$PORT"
 fi
@@ -118,9 +123,13 @@ grep -m1 -o '"app": "[^"]*"' <(curl -fsS -H "Host: 127.0.0.1:$PORT" "http://127.
 
 # 6) 打开浏览器（macOS/Linux 自动；可选关闭）。
 if [ "$DO_OPEN" -eq 1 ]; then
-  if command -v open >/dev/null 2>&1; then open "$URL"
-  elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$URL"
+  if command -v open >/dev/null 2>&1; then open "$OPEN_URL"
+  elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$OPEN_URL"
   fi
-  echo "==> 已请求浏览器打开：$URL"
+  echo "==> 已请求浏览器打开：$OPEN_URL"
 fi
-echo "==> 数据下载中心：${URL}（页面内“数据下载中心”入口）"
+if [ "$OPEN_DOWNLOAD" -eq 1 ]; then
+  echo "==> 数据下载中心：${URL}download"
+else
+  echo "==> 数据下载中心：${URL}（页面内“数据下载中心”入口）"
+fi

@@ -2,11 +2,17 @@
 
 本机只读看板的下载中心：`http://127.0.0.1:8767/download`。首页顶栏“全部数据与审计”进入后，点击侧栏“数据下载中心”，或从 `http://127.0.0.1:8767/` 顶栏直接进入。
 
+第一次使用请先看[快速上手与仓库文件地图](../guides/quickstart-data-download.zh-CN.md)；本文保留完整接口和安全边界。
+
 ## 启动（要求已安装 Anaconda）
 
 在一台安装了 Anaconda 的机器上，从项目根目录执行：
 
 ```bash
+# 推荐：启动后直接打开下载中心
+bash scripts/start_frontend_anaconda.sh --download
+
+# 或者启动后打开看板首页，再点顶栏“数据下载中心”
 bash scripts/start_frontend_anaconda.sh
 ```
 
@@ -16,6 +22,7 @@ bash scripts/start_frontend_anaconda.sh
 
 ```bash
 bash scripts/start_frontend_anaconda.sh --port 8790      # 指定端口
+bash scripts/start_frontend_anaconda.sh --download       # 启动后直接打开下载中心
 bash scripts/start_frontend_anaconda.sh --no-open        # 不自动打开浏览器
 bash scripts/start_frontend_anaconda.sh --foreground     # 前台运行，Ctrl+C 停止
 bash scripts/start_frontend_anaconda.sh --stop           # 只停止 8767 上的本项目服务

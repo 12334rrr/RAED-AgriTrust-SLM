@@ -7,6 +7,8 @@
 
 ## 本机快速开始（macOS / Linux）
 
+只想启动并下载数据的人请先读[快速上手：启动仓库并下载数据](quickstart-data-download.zh-CN.md)；本节保留历史通用命令。
+
 ```bash
 conda activate raed-agritrust-migration
 bash scripts/start_data_dashboard.sh
