@@ -4,14 +4,15 @@
 
 当前已实现候选处理、审核证据与本地参考资料发布；正式R1–R4数据验收、学生训练和课题验收尚未完成。
 
-## 新用户快速上手：下载数据
+## 新用户快速上手：从原始源下载数据
 
-1. 已安装 Anaconda/Miniconda，并已在本机恢复项目数据（单独克隆仓库不会自动带来 `data/`）。
+1. 已安装 Anaconda/Miniconda。单独克隆仓库后看板无数据是正常状态。
 2. 在项目根目录执行：`bash scripts/start_frontend_anaconda.sh --download`
-3. 浏览器自动打开 <http://127.0.0.1:8767/download>；先看每张卡片的名称、大小、说明，再点“浏览样例”“下载全部”“下载所选数量”或顶部“一键下载全部数据集”。
-4. 只看文件放在哪里、每个脚本做什么，请读[仓库文件地图与快速上手](docs/guides/quickstart-data-download.zh-CN.md)；接口、字段和安全边界见[数据下载中心说明](docs/data/download-center.zh-CN.md)。
+3. 浏览器自动打开 <http://127.0.0.1:8767/download>；先看每个原始来源的名称、大小、对象数和说明，再点“流水线下载”。该动作调用 `scripts/run_public_acquisition.py`，从已登记的公开原始来源流式下载到 `data/raw/pipeline-download/`，不是从看板数据库导出。
+4. 任务卡片显示保存路径、大小、进度、速度、取消与重试；失败或取消后重试可续传。页面底部只保留冻结发布视图的样例浏览。
+5. 文件放在哪里、每个脚本做什么，请读[仓库文件地图与快速上手](docs/guides/quickstart-data-download.zh-CN.md)；接口、字段和安全边界见[原始数据采集下载说明](docs/data/download-center.zh-CN.md)。
 
-下载的数据是本机经绑定校验的冻结发布视图，用途不同、数量不相加；正式 R1–R4 合格数仍为 0。服务只监听 `127.0.0.1`，不上传数据。
+首次下载只是取得原始资产；整理、审核和正式放行仍按项目流水线执行。用途不同、数量不相加；正式 R1–R4 合格数仍为 0。服务只监听 `127.0.0.1`，不上传数据。
 
 **持续目标与统一流水线（2026-11-18）**：[控制入口、18阶段和真实完成标准](docs/data/continuous-preparation-pipeline.zh-CN.md)。总控制器已运行，R1新增302,963条已逐篇核准模型处理范围的正文进入语义审核；全量数据准备目标保持active。
 
@@ -66,7 +67,7 @@ Python 3.11–3.13；本机已配置的环境为 `raed-agritrust-migration`。
 conda env create -f infra/environments/macos-reproduction-minimal.yml
 conda activate raed-agritrust-migration
 
-# 推荐：一键启动并直接打开数据下载中心
+# 推荐：一键启动并直接打开原始数据采集下载页
 bash scripts/start_frontend_anaconda.sh --download
 
 # 通用看板入口（已激活环境时使用；脚本默认端口 8765，这里显式指定 8767）

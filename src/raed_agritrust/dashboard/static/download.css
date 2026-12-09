@@ -42,7 +42,32 @@
 .sample-pages{display:flex;justify-content:space-between;gap:10px;padding:12px 22px;border-top:1px solid var(--line);background:#fff;position:sticky;bottom:0}
 .sample-pages button{background:var(--green);color:#fff;border-radius:8px;padding:9px 16px;font-size:12px}
 
+.object-input{width:100%;margin:4px 0 8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;background:#fff;color:#24362b}
+.object-ids{max-height:150px;overflow:auto}
+.pipeline-controls{display:block}
+.jobs-section,.published-section{margin-top:30px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.section-heading h2{font-size:19px;color:var(--green)}
+.jobs{display:grid;gap:12px}
+.job-card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff;box-shadow:0 4px 18px rgba(30,70,45,.05)}
+.job-card.job-running{border-color:#a9cbb8}
+.job-card.job-completed{border-color:#9bbf9f}
+.job-card.job-failed{border-color:#d7a5a0}
+.job-card.job-cancelled{opacity:.78}
+.job-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.job-status{font-size:11px;padding:5px 9px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.job-status.failed{background:#f8e6e2;color:#9c3c34}
+.job-status.cancelled,.job-status.cancelling{background:#f4f0e5;color:#7a6531}
+.progress-track{height:9px;border-radius:999px;background:#e6ede8;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#2f7b5d,#79b28f);transition:width .4s ease}
+.job-stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0;color:#617267;font-size:11px}
+.job-targets{display:grid;gap:7px}
+.job-target{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fdfefd}
+.job-target summary{font-size:11px;color:#385246;cursor:pointer}
+.job-target .mono{font-size:10px;color:#718179;word-break:break-all;margin:8px 0 0}
+.job-actions{display:flex;gap:8px;margin-top:12px}
 @media(max-width:760px){
   .dc-grid{grid-template-columns:1fr}
   .batch-bar{padding:14px 16px}
+  .section-heading{align-items:flex-start;flex-direction:column}
 }

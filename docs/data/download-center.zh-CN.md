@@ -1,73 +1,85 @@
-# 数据下载中心
+# 原始数据采集下载中心
 
-本机只读看板的下载中心：`http://127.0.0.1:8767/download`。首页顶栏“全部数据与审计”进入后，点击侧栏“数据下载中心”，或从 `http://127.0.0.1:8767/` 顶栏直接进入。
+本机看板的采集下载页：`http://127.0.0.1:8767/download`。首页顶栏“原始数据采集”可直接进入。
 
 第一次使用请先看[快速上手与仓库文件地图](../guides/quickstart-data-download.zh-CN.md)；本文保留完整接口和安全边界。
 
 ## 启动（要求已安装 Anaconda）
 
-在一台安装了 Anaconda 的机器上，从项目根目录执行：
-
 ```bash
-# 推荐：启动后直接打开下载中心
 bash scripts/start_frontend_anaconda.sh --download
-
-# 或者启动后打开看板首页，再点顶栏“数据下载中心”
-bash scripts/start_frontend_anaconda.sh
+bash scripts/start_frontend_anaconda.sh --port 8790 --no-open
+bash scripts/start_frontend_anaconda.sh --foreground
+bash scripts/start_frontend_anaconda.sh --stop
 ```
 
-脚本会依次：检测 Anaconda 与项目 conda 环境 `raed-agritrust-migration` → 停止本脚本在该端口启动的旧服务 → 启动只读看板 → 等待端口就绪 → 打开浏览器。默认端口 `8767`，只监听 `127.0.0.1`，不上传任何数据。
+脚本检测 conda 环境 `raed-agritrust-migration`、停止本脚本在该端口启动的旧服务、启动看板、等待端口就绪并打开浏览器。默认端口 `8767`，只监听 `127.0.0.1`。
 
-可选参数：
+## 核心语义：下载数据 = 调用采集流水线
 
-```bash
-bash scripts/start_frontend_anaconda.sh --port 8790      # 指定端口
-bash scripts/start_frontend_anaconda.sh --download       # 启动后直接打开下载中心
-bash scripts/start_frontend_anaconda.sh --no-open        # 不自动打开浏览器
-bash scripts/start_frontend_anaconda.sh --foreground     # 前台运行，Ctrl+C 停止
-bash scripts/start_frontend_anaconda.sh --stop           # 只停止 8767 上的本项目服务
-```
+页面上的“流水线下载”不会从看板数据库导出数据。它会：
 
-也可以不依赖脚本直接运行：
+1. 从 `configs/acquisition/*.json` 中读取已提交、零费用、允许下载的公开来源计划；
+2. 在 `data/interim/pipeline-download-ui/plans/` 生成确定性队列计划；
+3. 启动 `scripts/run_public_acquisition.py`；
+4. 由 `raed_agritrust.acquisition.Queue` 从原始 HTTPS 来源流式写入 replay 路径 `data/raw/pipeline-download/<来源>/<对象>.<后缀>`（原计划路径保留在 `dashboard_original_path`）；
+5. 支持 `.part` 断点续传、字节预算、哈希/大小/格式校验，并把通过校验的原件登记到原始数据视图；
+6. 将保存路径、大小、进度、速度、日志、取消与重试状态返回给页面。
 
-```bash
-RAED_PYTHON=/opt/anaconda3/envs/raed-agritrust-migration/bin/python \
-  bash scripts/start_data_dashboard.sh --port 8767
-```
+用户在页面上只能选择来源 ID 和对象 ID，不能传入 URL、本地路径或任意命令。
 
 ## 页面功能
 
-1. **先看大小，再下载**：每张数据集卡片先显示名称、真实字节数、记录数、用途说明和发布版本限制；大小来自冻结文件的实际字节数，不估算。
-2. **浏览样例（每页 10 条）**：点“浏览样例”打开弹窗，按每条 JSON 展示，上一页/下一页分页，每页固定 10 条。样例是浏览用途，不代表独立评测命中。
-3. **下载全部**：对单个数据集点“下载全部”，流式写出该数据集的完整冻结导出文件。
-4. **下载指定数量**：在卡片内输入 1 到该数据集记录数之间的数量，点“下载所选数量”，得到该文件的前 N 行 NDJSON；上限 200 万行。
-5. **一键下载全部数据集**：顶部按钮会先汇总总量并请求确认，再依次触发每个数据集的全量下载；浏览器可能连续弹出多个下载。
+1. **先看来源，再下载**：每张原始来源卡片显示名称、预计大小、对象数、说明、来源配置和对象 ID。
+2. **全部或单个对象**：对象 ID 留空则下载整批；填写 `object_id` 则只下载该原件。
+3. **任务状态**：启动后显示保存路径、目标大小、已传输字节、百分比、速度、耗时、任务 ID。
+4. **取消与续传**：进行中的任务可取消；失败或取消后可“重试 / 续传”，复用 `.part` 分片。
+5. **脚本输出**：任务卡片可展开采集脚本最近输出，便于判断源站错误、预算或校验失败原因。
+6. **样例浏览**：页面底部保留六类冻结发布视图的样例浏览，每页 10 条；只用于理解发布内容，不用于原始资产下载。
 
-## 可下载数据集（以页面实时清单为准）
+## 可下载来源（以页面实时清单为准）
 
-| 数据集 ID | 内容 | 用途 |
+来源清单来自 `configs/acquisition/*.json` 中 `schema_version=public-acquisition-queue-v1`、`spend_cap=0` 且对象 `rights.download=yes` 的计划。仓库当前包含 HSE 公开授权公告、HSE 专业用途登记原页等批次；真实对象数、字节数和对象 ID 以 `/api/pipeline-download/sources` 返回为准。
+
+下载只表示取得原始资产。用途、时效、安全、专家金标准仍需按项目规则复核；正式 R1–R4 验收不会因下载完成而自动放行。
+
+## 接口
+
+| 方法 | 路径 | 用途 |
 |---|---|---|
-| `library` | 本地农业资料库正文 | 本机阅读、引用、检索 |
-| `text_training` | 完整农业正文训练段落 | 本机继续预训练 |
-| `evidence_qa` | 定义证据问答 SFT | 本机证据使用 SFT |
-| `r1_qualification` | R1 任务书口径资格原文 | 机器规则资格（非正式合格） |
-| `data_foundation` | 逐用途数据交付成员 | 逐用途本机交付 |
-| `expert_review` | 农业专家送审包 | 专家送审（未评审） |
+| GET | `/api/pipeline-download/sources` | 来源清单、预计大小、对象 ID、保存根说明 |
+| POST | `/api/pipeline-download/start` | 启动任务，body: `{"source_id":"...","object_id":null}` |
+| GET | `/api/pipeline-download/status?job=<id>` | 查询单任务：状态、路径、大小、进度、速度、日志 |
+| GET | `/api/pipeline-download/jobs` | 查询全部内存任务 |
+| POST | `/api/pipeline-download/cancel` | body: `{"job_id":"..."}` |
+| POST | `/api/pipeline-download/retry` | body: `{"job_id":"..."}` |
 
-各项用途不同、数量不相加。正式 R1–R4 验收与专家审核仍为 0；`human_review_performed=false`。下载“可用数据”不等同于课题达标。
+旧接口 `/api/download-catalog`、`/api/download-sample`、`/api/download-file`、`/api/download-limited` 仅为冻结发布视图的兼容/样例能力；前端不再把“下载数据”指向这些导出接口。
 
-## 只读与安全边界
+## 安全边界
 
-- 服务只监听 `127.0.0.1`，校验 Host 与 Origin，CSP 限制脚本/样式来源；只提供 `GET`，`POST` 一律拒绝。
-- 每个数据集都经活动指针 + 全部输出文件的 SHA-256/字节/mtime 绑定校验；任一视图不可用只降级该数据集为 `unavailable`，不返回未核验候选。
-- 文件下载按 NDJSON 行流式写出，不整文件读入内存；非法分页/数量参数被拒绝。
+- 服务只监听 `127.0.0.1`，校验 Host 与 Origin，CSP 限制脚本/样式来源。
+- 除采集流水线 POST 外，其余 POST 仍拒绝；下载请求只能传来源 ID/对象 ID，不能传 URL、路径或命令。
+- 采集计划必须已提交在仓库中，且满足 schema、零费用和下载许可字段；对象 ID 必须在计划内。
+- 采集目标必须位于 `data/raw/pipeline-download/...`；原计划路径只作为溯源字段保留。HTTPS 主机白名单、重定向复核、字节预算、格式/哈希/大小校验均由采集队列执行。
+- 看板重启后内存任务状态清空，但 `data/raw` 文件和 `.part` 分片保留；重新提交同一对象可续传。
 - 访问日志不记录数据集正文或查询/记录 ID。
+
+## 命令行入口
+
+```bash
+PYTHONPATH=src python scripts/download_pipeline_source.py --list
+PYTHONPATH=src python scripts/download_pipeline_source.py --source hse-authorisation-notices-20261104-01 --dry-run
+PYTHONPATH=src python scripts/download_pipeline_source.py --source hse-authorisation-notices-20261104-01 --object notice-25800-20142948
+```
 
 ## 复现与验证
 
-- 单元测试：`PYTHONPATH=src python -m unittest tests.test_download_center -v`
-- 接口核对：`curl -H 'Host: 127.0.0.1:8767' http://127.0.0.1:8767/api/download-catalog`
-- 后端模块：`src/raed_agritrust/dashboard/download_center.py`
-- 路由：`src/raed_agritrust/dashboard/server.py`（`/api/download-catalog`、`/api/download-sample`、`/api/download-file`、`/api/download-limited`）
+- 采集下载契约：`PYTHONPATH=src python -m unittest tests.test_pipeline_download -v`
+- 冻结样例契约：`PYTHONPATH=src python -m unittest tests.test_download_center -v`
+- 来源清单：`curl -H 'Host: 127.0.0.1:8767' http://127.0.0.1:8767/api/pipeline-download/sources`
+- 任务清单：`curl -H 'Host: 127.0.0.1:8767' http://127.0.0.1:8767/api/pipeline-download/jobs`
+- 后端模块：`src/raed_agritrust/dashboard/pipeline_download.py`
+- 采集队列：`src/raed_agritrust/acquisition.py`、`scripts/run_public_acquisition.py`
 - 前端：`src/raed_agritrust/dashboard/static/download.{html,js,css}`
 - 启动脚本：`scripts/start_frontend_anaconda.sh`

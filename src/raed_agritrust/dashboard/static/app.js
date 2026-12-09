@@ -1196,6 +1196,36 @@ function render() {
   if (acceptOn) renderAcceptance();
 }
 
+function renderOnboarding(snapshot) {
+  const box = $('onboarding');
+  if (!box) return;
+  const counts = snapshot.summary?.counts || {};
+  const chunks = Number(counts.formal_index_chunks || 0);
+  const candidates = Number(counts.candidate_unique_chunks || 0);
+  const rawFiles = (snapshot.input?.sources || []).reduce((sum, item) => sum + Number(item.files || 0), 0);
+  const hasData = chunks > 0 || candidates > 0 || rawFiles > 0;
+  box.hidden = false; box.replaceChildren();
+  const head = make('div', 'onboarding-head');
+  head.append(make('span', 'eyebrow', 'FIRST RUN GUIDE'), make('h2', '', hasData ? '系统已经可以浏览，按需继续采集' : '首次打开没有数据是正常状态'),
+    make('p', '', hasData ? '当前已看到本机已完成快照；如果你换了电脑或刚克隆仓库，请先用采集流水线取得原始资产，再运行整理脚本。' : '看板只展示本机已完成视图。新仓库默认没有原始资产，请先按下面四步使用整个系统。'));
+  if (!hasData) head.append(make('span', 'onboarding-badge', '当前未发现已发布片段或原始文件'));
+  box.append(head);
+  const steps = make('ol', 'onboarding-steps');
+  const data = [
+    ['1', '下载原始资产', '进入原始数据采集下载页，选择已登记来源；可下载全部对象，也可填写单个 object_id。', '打开采集下载', () => {location.href = '/download';}],
+    ['2', '观察传输状态', '下载任务会显示保存路径、文件大小、进度、速度、取消与重试；中断后重试可续传。', '查看任务队列', () => {location.href = '/download#jobsTitle';}],
+    ['3', '运行整理流水线', '回到命令行按 docs/data/continuous-preparation-pipeline.zh-CN.md 处理 data/raw 中的原件；下载不等于合格数据。', '查看流水线说明', () => {window.open('/library', '_blank');}],
+    ['4', '刷新并复核', '整理后重启或刷新看板，检查资料库、资格、逐用途交付与验收页；未放行项仍按规则隔离。', '查看达标口径', () => {location.hash = 'acceptance';}]
+  ];
+  for (const [number, title, description, label, action] of data) {
+    const item = make('li', 'onboarding-step');
+    item.append(make('span', 'onboarding-number', number), make('strong', '', title), make('p', '', description), button(label, action));
+    steps.append(item);
+  }
+  box.append(steps);
+  box.append(make('p', 'onboarding-note', '说明：页面不会从看板数据库导出“原始数据”。原始文件由项目采集脚本从公开来源直接流式下载到 data/raw/。'));
+}
+
 async function pollStatus() {
   try {
     const previous = state.index?.status;
@@ -1255,6 +1285,7 @@ async function start() {
     const snapshot = state.snapshot;
     $('connectionText').textContent = '本机已连接'; $('sideRun').textContent = '图表快照 · ' + snapshot.run_id; $('snapshotName').textContent = '图表快照 · ' + snapshot.run_id;
     $('notice').replaceChildren(make('span', 'notice-tag', '数据范围'), make('span', '', '当前统一语料展示已建索引的真实片段；图表与快照浏览保留各处理阶段。候选、可检索工程数据与正式验收分别计数。'));
+    renderOnboarding(snapshot);
     $('snapshotFooter').textContent = `快照完成于 ${formatTime(snapshot.run.finished_at)}（北京时间） · 图表使用已审核汇总 · 页面仅加载汇总和当前页`;
     for (const source of Object.keys(snapshot.summary.per_source)) {const option = make('option', '', source); option.value = source; $('sourceFilter').append(option);}
     state.charts = buildCharts(snapshot);

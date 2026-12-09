@@ -9,6 +9,7 @@ import zlib
 from urllib.parse import parse_qs, urlsplit
 
 from .data import DashboardError, Snapshot
+from .pipeline_download import PipelineDownloadError, PipelineDownloadManager
 from .qualification import QualificationView
 from .release import ReleaseView
 
@@ -45,8 +46,33 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
 def handler_for(snapshot: Snapshot):
     qualification = QualificationView(snapshot.root)
     release = ReleaseView(snapshot.root)
+    pipeline_jobs = PipelineDownloadManager(snapshot.root)
     class Handler(BaseHTTPRequestHandler):
         server_version = "AgriTrustLocal/1"
+
+        def authorized(self):
+            allowed = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
+            if self.headers.get("Host", "") not in allowed:
+                self.send_json({"error": "仅支持本机访问。"}, 403)
+                return False
+            origin = self.headers.get("Origin")
+            if origin and origin not in {"http://" + host for host in allowed}:
+                self.send_json({"error": "不接受其他站点读取本地数据。"}, 403)
+                return False
+            return True
+
+        def read_json_body(self):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                raise DashboardError("请求长度无效。")
+            if length <= 0 or length > 4096:
+                raise DashboardError("请求体过大或为空。")
+            raw = self.rfile.read(length)
+            value = json.loads(raw.decode("utf-8"))
+            if not isinstance(value, dict):
+                raise DashboardError("请求必须是 JSON 对象。")
+            return value
 
         def send_bytes(self, body: bytes, content_type: str, status=200):
             self.send_response(status)
@@ -96,13 +122,7 @@ def handler_for(snapshot: Snapshot):
                 pass
 
         def do_GET(self):
-            allowed = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
-            if self.headers.get("Host", "") not in allowed:
-                self.send_json({"error": "仅支持本机访问。"}, 403)
-                return
-            origin = self.headers.get("Origin")
-            if origin and origin not in {"http://" + host for host in allowed}:
-                self.send_json({"error": "不接受其他站点读取本地数据。"}, 403)
+            if not self.authorized():
                 return
             parsed = urlsplit(self.path)
             if parsed.path == '/acquisition':
@@ -130,6 +150,12 @@ def handler_for(snapshot: Snapshot):
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                elif parsed.path == "/api/pipeline-download/sources":
+                    result = pipeline_jobs.sources()
+                elif parsed.path == "/api/pipeline-download/status":
+                    result = pipeline_jobs.status(arg("job"))
+                elif parsed.path == "/api/pipeline-download/jobs":
+                    result = {"jobs": pipeline_jobs.jobs()}
                 elif parsed.path == "/api/download-catalog":
                     from .download_center import catalog
                     result = catalog(snapshot.root)
@@ -430,6 +456,8 @@ def handler_for(snapshot: Snapshot):
                     self.send_json({"error": "没有这个接口。"}, 404)
                     return
                 self.send_json(result)
+            except PipelineDownloadError as error:
+                self.send_json({"error": str(error)}, 400)
             except (DashboardError, ValueError) as error:
                 self.send_json({"error": str(error) if isinstance(error, DashboardError) else "参数不是有效整数。"}, 400)
             except sqlite3.OperationalError:
@@ -438,7 +466,34 @@ def handler_for(snapshot: Snapshot):
                 self.send_json({"error": "本地数据不可读取，请核对完成快照。"}, 503)
 
         def do_POST(self):
-            self.send_json({"error": "看板只提供只读浏览。"}, 405)
+            if not self.authorized():
+                return
+            parsed = urlsplit(self.path)
+            if not parsed.path.startswith("/api/pipeline-download/"):
+                self.send_json({"error": "看板只提供只读浏览；下载请走采集流水线接口。"}, 405)
+                return
+            try:
+                body = self.read_json_body()
+                if parsed.path == "/api/pipeline-download/start":
+                    source_id = str(body.get("source_id", ""))
+                    object_id = body.get("object_id") or None
+                    if object_id is not None:
+                        object_id = str(object_id)
+                    result = pipeline_jobs.start(source_id, object_id)
+                elif parsed.path == "/api/pipeline-download/cancel":
+                    result = pipeline_jobs.cancel(str(body.get("job_id", "")))
+                elif parsed.path == "/api/pipeline-download/retry":
+                    result = pipeline_jobs.retry(str(body.get("job_id", "")))
+                else:
+                    self.send_json({"error": "没有这个采集接口。"}, 404)
+                    return
+                self.send_json(result)
+            except PipelineDownloadError as error:
+                self.send_json({"error": str(error)}, 400)
+            except (DashboardError, ValueError) as error:
+                self.send_json({"error": str(error)}, 400)
+            except OSError:
+                self.send_json({"error": "本机采集服务暂时不可用。"}, 503)
 
         def log_message(self, format, *args):
             # Record neither dataset text nor query/record IDs in access logs.
