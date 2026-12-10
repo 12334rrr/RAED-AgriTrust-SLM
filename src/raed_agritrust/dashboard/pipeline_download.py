@@ -212,7 +212,8 @@ def build_restore_plan(root: Path) -> tuple[Path, dict]:
             if old:
                 if old["expected_sha256"] != obj["expected_sha256"]:
                     raise PipelineDownloadError("同一路径存在冲突的冻结版本。")
-                continue
+                if not obj["dashboard_preview"] or old["dashboard_preview"]:
+                    continue
             targets[path] = {**obj, "dashboard_object_id": obj["object_id"],
                              "allowed_hosts": source.plan["allowed_hosts"],
                              "expanded_max_bytes": source.plan["expanded_max_bytes"]}
@@ -416,7 +417,7 @@ class PipelineDownloadManager:
 
     def _active_job(self, source_id: str, object_id: str | None) -> dict | None:
         for job in self._jobs.values():
-            if job["source_id"] == source_id and job.get("object_id") == object_id and job["status"] in _ACTIVE:
+            if job["source_id"] == source_id and job.get("object_id", "") == (object_id or "") and job["status"] in _ACTIVE:
                 return job
         return None
 

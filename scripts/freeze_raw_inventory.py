@@ -57,9 +57,9 @@ def fingerprint(path):
 def family(rel):
     parts = rel.split("/")[2:]
     lead = parts[0]
-    if lead == "external":
+    if lead == "external" and len(parts) > 1:
         return parts[1].split("-2026")[0]
-    if lead == "pipeline-download":
+    if lead == "pipeline-download" and len(parts) > 1:
         return "hse" if parts[1].startswith("hse-") else parts[1]
     for prefix, name in (("AgMMU", "agmmu"), ("AgriEval", "agrieval"),
                          ("YanPioneer-", "agrieval"), ("The_Crop", "the-crop"),

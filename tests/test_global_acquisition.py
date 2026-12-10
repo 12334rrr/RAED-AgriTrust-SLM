@@ -2,13 +2,14 @@
 import bz2
 from io import BytesIO
 import json
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 import urllib.error
 
-from raed_agritrust.acquisition import Queue, SCHEMA, retry_after, validate_asset, lease
+from raed_agritrust.acquisition import Queue, ResourceLimit, SCHEMA, retry_after, validate_asset, lease
 from raed_agritrust.data_pipeline.contract import digest
 
 
@@ -54,6 +55,48 @@ class DownloaderTests(unittest.TestCase):
         self.assertFalse((self.root/'data/raw/a.xml.bz2.part').exists())
         manifest = json.loads((self.root/'data/manifests/dashboard-raw-extensions.json').read_text())
         self.assertEqual(manifest['files'][0]['adapter'], 'file_asset')
+
+    def test_content_length_above_fixed_size_never_writes(self):
+        with self.assertRaisesRegex(ValueError, "upstream byte count mismatch"):
+            self.download(Response(self.body + b"x", **{"Content-Length": str(len(self.body) + 1)}))
+        self.assertFalse((self.root / self.spec["path"]).exists())
+        self.assertFalse((self.root / (self.spec["path"] + ".part")).exists())
+
+    def test_disk_reserve_refuses_before_network(self):
+        self.plan["reserve_bytes"] = shutil.disk_usage(self.root).free + 1
+        opener = unittest.mock.Mock()
+        with self.assertRaisesRegex(ResourceLimit, "disk reserve boundary"):
+            self.queue.download(self.spec, opener, 8192)
+        opener.open.assert_not_called()
+        self.assertFalse((self.root / self.spec["path"]).exists())
+
+    def test_source_forbidden_remains_unpublished(self):
+        refused = urllib.error.HTTPError(self.spec["url"], 403, "Forbidden", {}, None)
+        with patch("urllib.request.build_opener") as build:
+            build.return_value.open.side_effect = refused
+            result = self.queue.run()
+        self.assertEqual(result["objects"][0]["state"], "blocked_access")
+        self.assertEqual(result["verified_objects"], 0)
+        self.assertFalse((self.root / self.spec["path"]).exists())
+
+    def test_dashboard_redownloads_corrupt_target_after_cached_success(self):
+        self.plan["dashboard_snapshot"] = True
+        self.spec["dashboard_version"] = "frozen"
+        target = self.root / self.spec["path"]
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b"x" * len(self.body))
+        db = self.queue.connect()
+        db.execute("UPDATE object SET state='downloaded_verified',bytes=?,sha256=?",
+                   (len(self.body), self.spec["expected_sha256"]))
+        db.commit()
+        db.close()
+        db = self.queue.connect()
+        self.assertEqual(db.execute("SELECT state FROM object").fetchone()[0], "retry_wait")
+        db.close()
+        result, _ = self.download(Response(self.body))
+        self.assertEqual(target.read_bytes(), self.body)
+        self.assertEqual(result["sha256"], self.spec["expected_sha256"])
+        self.assertTrue(list((self.root / "data/interim/pipeline-download-ui/quarantine").rglob(target.name)))
 
     def test_complete_owned_partial_validates_without_range_416(self):
         part=self.root/(self.spec['path']+'.part');part.parent.mkdir(parents=True)

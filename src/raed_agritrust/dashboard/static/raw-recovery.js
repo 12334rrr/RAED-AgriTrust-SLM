@@ -3,6 +3,7 @@ const number = value => Number(value ?? 0).toLocaleString('zh-CN');
 const bytes = value => `${number(value)} B`;
 const state = {source: '', query: '', offset: 0, limit: 50, total: 0};
 const active = new Set(['starting', 'running', 'cancelling', 'queued']);
+const failedTargets = new Set();
 const names = {
   starting: '准备中', running: '下载中', cancelling: '正在取消', completed: '全部成功',
   partial: '部分成功', failed: '下载失败', cancelled: '已取消', interrupted: '已中断',
@@ -139,6 +140,11 @@ async function loadSources() {
   $('coverageTable').replaceChildren(table(['来源族', '基线', '哈希校验候选', '待补', '排除'],
     Object.entries(plan.families ?? {}).map(([key, group]) => [key, number(group.baseline_files),
       number(group.configured_files), number(group.blocked), number(group.excluded)])));
+  const unavailable = Object.entries(plan.known_unavailable ?? {});
+  if (unavailable.length) {
+    $('coverageTable').append(element('h3', '已实测版本不可用'),
+      table(['冻结路径', '结果'], unavailable));
+  }
   const rows = catalog.items.map(source => {
     const options = element('div');
     const select = element('select');
@@ -162,9 +168,11 @@ async function loadSources() {
       element('p', source.entries.join(' · ') || source.hosts.join(' · ')),
       element('p', source.objects[0]?.path.replace(/\/[^/]+$/, '/') || ''));
     return [details, source.name, source.run_id, number(source.object_count),
-      (source.bytes_is_exact ? '' : '上限 ') + bytes(source.bytes), options];
+      (source.bytes_is_exact ? '' : '上限 ') + bytes(source.bytes),
+      `通过 ${number(source.verified)} / 待下载 ${number(source.missing)} / 最近失败 ${number(source.objects.filter(o => failedTargets.has(o.path)).length)}`,
+      options];
   });
-  $('sources').replaceChildren(table(['来源 / 入口 / 目录', '范围', '版本', '对象', '大小', '操作'], rows));
+  $('sources').replaceChildren(table(['来源 / 入口 / 目录', '范围', '版本', '对象', '大小', '本机状态', '操作'], rows));
 }
 
 const seen = new Map();
@@ -176,6 +184,7 @@ async function loadJobs() {
     const data = await download('jobs');
     let refresh = false;
     const jobs = [];
+    failedTargets.clear();
     for (const job of data.jobs.slice().reverse()) {
       const details = element('details');
       details.open = data.jobs.length < 5 || active.has(job.status);
@@ -192,6 +201,10 @@ async function loadJobs() {
         details.append(button('重试', async () => { await download('retry', {job_id: job.job_id}); }));
       }
       const targets = job.targets ?? [];
+      for (const target of targets) {
+        if (target.error) failedTargets.add(target.relative_path);
+        if (target.state === 'verified') failedTargets.delete(target.relative_path);
+      }
       if (targets.length) {
         details.append(table(['对象及落盘位置', '当前字节', '状态', 'SHA-256 / 原因'], targets.slice(0, 25).map(target => [
           target.state === 'verified'
@@ -208,7 +221,7 @@ async function loadJobs() {
     $('jobs').replaceChildren(...jobs);
     if (refresh) {
       await download('refresh', {});
-      await loadInventory();
+      await Promise.all([loadInventory(), loadSources()]);
     }
   } finally {
     loadingJobs = false;
@@ -221,7 +234,7 @@ $('query').onkeydown = event => { if (event.key === 'Enter') $('search').click()
 $('prev').onclick = () => { state.offset = Math.max(0, state.offset - state.limit); loadFiles().catch(showError); };
 $('next').onclick = () => { state.offset += state.limit; loadFiles().catch(showError); };
 $('refresh').onclick = async () => {
-  try { await download('refresh', {}); await loadInventory(); } catch (error) { showError(error); }
+  try { await download('refresh', {}); await Promise.all([loadInventory(), loadSources()]); } catch (error) { showError(error); }
 };
 Promise.all([loadInventory(), loadSources(), loadJobs()]).catch(showError);
 setInterval(() => loadJobs().catch(showError), 2000);

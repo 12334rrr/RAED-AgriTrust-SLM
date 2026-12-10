@@ -133,6 +133,15 @@ class PipelineDownloadContract(unittest.TestCase):
         self.assertEqual(report["failed"], 1)
         self.assertTrue(any("SHA256" in error for error in report["items"][0]["errors"]))
 
+    def test_entire_source_and_restore_job_use_same_key_on_repeat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manager = pd.PipelineDownloadManager(Path(tmp))
+            for source_id in ("restore-all", "test-source"):
+                job = {"source_id": source_id, "object_id": "", "status": "running"}
+                manager._jobs[source_id] = job
+                self.assertIs(manager._active_job(source_id, None), job)
+                self.assertIsNone(manager._active_job(source_id, "specific-object"))
+
     def test_public_job_exposes_browser_compatible_job_id(self):
         manager = pd.PipelineDownloadManager(ROOT)
         public = manager._public({"id": "abc123", "status": "completed", "log": []})

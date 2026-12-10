@@ -333,6 +333,8 @@ class Queue:
             if "html" in r.headers.get("Content-Type", "").lower() and spec["format"] not in ("html", "text"):
                 raise ValueError("HTML response instead of requested asset")
             length = int(r.headers["Content-Length"]) if r.headers.get("Content-Length") else None
+            if expected is not None and length is not None and offset + length != expected:
+                raise ValueError("upstream byte count mismatch")
             if length is not None and length > maximum:
                 raise ResourceLimit("Content-Length exceeds byte budget")
             atomic_json(meta_path, {"spec_sha256": owner, "etag": r.headers.get("ETag"),
@@ -342,6 +344,8 @@ class Queue:
                 while block := r.read(1024 * 1024):
                     count += len(block)
                     self.metrics['bytes'] = count
+                    if expected is not None and offset + count > expected:
+                        raise ValueError("upstream byte count mismatch")
                     if count > maximum or offset + count > spec["max_bytes"]:
                         raise ValueError("stream exceeded byte budget")
                     f.write(block)

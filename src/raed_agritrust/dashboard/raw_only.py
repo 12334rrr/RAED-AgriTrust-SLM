@@ -6,6 +6,7 @@ from collections import Counter
 import html
 import json
 import os
+import subprocess
 from pathlib import Path
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
@@ -40,8 +41,14 @@ class RawIndex:
         self._lock = RLock()
         self._historical = {}
         manifest = self.root / "data/manifests/dashboard-raw-extensions.json"
-        if manifest.is_file() and any(self.raw.iterdir()):
-            self._historical = {entry["path"]: entry for entry in json.loads(manifest.read_text())["files"]}
+        if any(self.raw.iterdir()):
+            try:
+                payload = manifest.read_bytes() if manifest.is_file() else subprocess.check_output(
+                    ["git", "show", "HEAD:data/manifests/dashboard-raw-extensions.json"],
+                    cwd=self.root, stderr=subprocess.DEVNULL, timeout=10)
+                self._historical = {entry["path"]: entry for entry in json.loads(payload)["files"]}
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                pass
         self.refresh()
 
     def refresh(self):
@@ -80,7 +87,7 @@ class RawIndex:
                     item = {"path": path.relative_to(self.raw).as_posix(), "bytes": info.st_size,
                             "mtime_ns": info.st_mtime_ns, "source_id": source_id,
                             "version": entry.get("version") or version, "upstream": entry.get("upstream"),
-                            "format": "".join(path.suffixes[-2:]).lower() or "无扩展名",
+                            "format": self._format(path),
                             "status": "verified" if receipt else "historical" if frozen else "unverified"}
                     files.append(item)
                     if receipt and receipt.get("display"):
@@ -95,6 +102,13 @@ class RawIndex:
             self.total_bytes = sum(item["bytes"] for item in files)
             self.groups = dict(sorted(groups.items(), key=lambda kv: kv[1]["bytes"], reverse=True))
             self.formats = formats.most_common()
+            self.file_states = {f"data/raw/{item['path']}": item["status"] for item in files}
+
+    @staticmethod
+    def _format(path: Path) -> str:
+        if path.suffix.lower() in {".gz", ".bz2", ".xz"}:
+            return "".join(path.suffixes[-2:]).lower()
+        return path.suffix.lower() or "无扩展名"
 
     @staticmethod
     def _fallback_family(path: Path) -> str:
@@ -350,6 +364,11 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                     result = index.preview(self.arg(query, "path"))
                 elif parsed.path == "/api/pipeline-download/sources":
                     result = jobs.sources()
+                    file_states = index.file_states
+                    for source in result["items"]:
+                        source["verified"] = sum(file_states.get(obj["path"]) == "verified"
+                                                 for obj in source["objects"])
+                        source["missing"] = sum(obj["path"] not in file_states for obj in source["objects"])
                 elif parsed.path == "/api/raw/restore":
                     result = restore_summary(index.root)
                 elif parsed.path == "/api/pipeline-download/status":
