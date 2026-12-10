@@ -1,6 +1,6 @@
 # 原始数据采集下载中心
 
-本机看板的采集下载页：`http://127.0.0.1:8767/download`。首页顶栏“原始数据采集”可直接进入。
+本机原始数据观测台的采集下载区：<http://127.0.0.1:8767/#download>。首页滚动到“从原始 HTTPS 源下载”即可进入。
 
 第一次使用请先看[快速上手与仓库文件地图](../guides/quickstart-data-download.zh-CN.md)；本文保留完整接口和安全边界。
 
@@ -35,7 +35,7 @@ bash scripts/start_frontend_anaconda.sh --stop
 3. **任务状态**：启动后显示保存路径、目标大小、已传输字节、百分比、速度、耗时、任务 ID。
 4. **取消与续传**：进行中的任务可取消；失败或取消后可“重试 / 续传”，复用 `.part` 分片。
 5. **脚本输出**：任务卡片可展开采集脚本最近输出，便于判断源站错误、预算或校验失败原因。
-6. **样例浏览**：页面底部保留六类冻结发布视图的样例浏览，每页 10 条；只用于理解发布内容，不用于原始资产下载。
+6. **原始文件浏览**：页面提供来源分布、路径筛选、分页和文本原文预览，所有内容只读来自 `data/raw`。
 
 ## 可下载来源（以页面实时清单为准）
 
@@ -54,7 +54,7 @@ bash scripts/start_frontend_anaconda.sh --stop
 | POST | `/api/pipeline-download/cancel` | body: `{"job_id":"..."}` |
 | POST | `/api/pipeline-download/retry` | body: `{"job_id":"..."}` |
 
-旧接口 `/api/download-catalog`、`/api/download-sample`、`/api/download-file`、`/api/download-limited` 仅为冻结发布视图的兼容/样例能力；前端不再把“下载数据”指向这些导出接口。
+原始数据观测台不再暴露 `/api/summary`、`/api/download-catalog`、`/api/download-sample`、`/api/download-file` 等加工数据接口；“下载数据”只指向采集流水线，原始文件通过 `/api/raw/*` 只读浏览。
 
 ## 安全边界
 
@@ -71,15 +71,21 @@ bash scripts/start_frontend_anaconda.sh --stop
 PYTHONPATH=src python scripts/download_pipeline_source.py --list
 PYTHONPATH=src python scripts/download_pipeline_source.py --source hse-authorisation-notices-20261104-01 --dry-run
 PYTHONPATH=src python scripts/download_pipeline_source.py --source hse-authorisation-notices-20261104-01 --object notice-25800-20142948
+PYTHONPATH=src python scripts/download_pipeline_source.py \
+  --source hse-authorisation-notices-20261104-01 \
+  --object notice-25800-20142948 --verify-only --report /tmp/raed-verify.json
 ```
+
+真实下载后脚本自动校验每个目标文件的字节数、SHA-256 和格式；任一对象失败即返回非零退出码。`--verify-only` 不发网络请求，只复核当前落盘原件。
 
 ## 复现与验证
 
 - 采集下载契约：`PYTHONPATH=src python -m unittest tests.test_pipeline_download -v`
-- 冻结样例契约：`PYTHONPATH=src python -m unittest tests.test_download_center -v`
+- 落盘校验：`PYTHONPATH=src python scripts/download_pipeline_source.py --source <来源> --verify-only`
 - 来源清单：`curl -H 'Host: 127.0.0.1:8767' http://127.0.0.1:8767/api/pipeline-download/sources`
 - 任务清单：`curl -H 'Host: 127.0.0.1:8767' http://127.0.0.1:8767/api/pipeline-download/jobs`
+- 原始文件清单：`curl -H 'Host: 127.0.0.1:8767' http://127.0.0.1:8767/api/raw/files?limit=10`
 - 后端模块：`src/raed_agritrust/dashboard/pipeline_download.py`
 - 采集队列：`src/raed_agritrust/acquisition.py`、`scripts/run_public_acquisition.py`
-- 前端：`src/raed_agritrust/dashboard/static/download.{html,js,css}`
+- 前端：`src/raed_agritrust/dashboard/raw_only.py`
 - 启动脚本：`scripts/start_frontend_anaconda.sh`

@@ -1,4 +1,6 @@
+import hashlib
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -65,6 +67,64 @@ class PipelineDownloadContract(unittest.TestCase):
         with self.assertRaises(Exception):
             pd.build_plan(ROOT, "../configs/acquisition/hse-authorisation-notices-20261104-01")
 
+
+    def _verification_root(self, body: bytes):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        config_dir = root / "configs" / "acquisition"
+        config_dir.mkdir(parents=True)
+        spec = {
+            "object_id": "object-1",
+            "source_id": "source-1",
+            "dataset": "测试原件",
+            "path": "data/raw/external/test/object-1.txt",
+            "url": "https://example.invalid/object-1.txt",
+            "rights": {"download": "yes"},
+            "format": "text",
+            "max_bytes": 1024,
+            "expected_bytes": len(body),
+            "expected_sha256": hashlib.sha256(body).hexdigest(),
+        }
+        config = {
+            "schema_version": pd.SCHEMA,
+            "spend_cap": 0,
+            "run_id": "test-verification-run",
+            "allowed_hosts": ["example.invalid"],
+            "expanded_max_bytes": 4096,
+            "sources": [{"source_id": "source-1"}],
+            "objects": [spec],
+        }
+        (config_dir / "test-source-01.json").write_text(json.dumps(config), encoding="utf-8")
+        _, plan = pd.build_plan(root, "test-source-01")
+        target = root / plan["objects"][0]["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+        return root, plan, target
+
+    def test_verify_plan_accepts_matching_raw_file(self):
+        body = b"hello raw world\n"
+        root, plan, _ = self._verification_root(body)
+        report = pd.verify_plan(root, plan)
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["verified"], 1)
+        self.assertEqual(report["failed"], 0)
+        self.assertEqual(report["actual_bytes"], len(body))
+        self.assertEqual(report["items"][0]["sha256"], hashlib.sha256(body).hexdigest())
+
+    def test_verify_plan_rejects_corrupted_raw_file(self):
+        root, plan, target = self._verification_root(b"hello raw world\n")
+        target.write_bytes(b"hello raw worlX\n")
+        report = pd.verify_plan(root, plan)
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["failed"], 1)
+        self.assertTrue(any("SHA256" in error for error in report["items"][0]["errors"]))
+
+    def test_public_job_exposes_browser_compatible_job_id(self):
+        manager = pd.PipelineDownloadManager(ROOT)
+        public = manager._public({"id": "abc123", "status": "completed", "log": []})
+        self.assertEqual(public["id"], "abc123")
+        self.assertEqual(public["job_id"], "abc123")
 
     def test_transient_error_then_success_is_not_reported(self):
         lines = [

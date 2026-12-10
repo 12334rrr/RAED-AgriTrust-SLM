@@ -8,9 +8,10 @@
 
 1. 已安装 Anaconda/Miniconda。单独克隆仓库后看板无数据是正常状态。
 2. 在项目根目录执行：`bash scripts/start_frontend_anaconda.sh --download`
-3. 浏览器自动打开 <http://127.0.0.1:8767/download>；先看每个原始来源的名称、大小、对象数和说明，再点“流水线下载”。该动作调用 `scripts/run_public_acquisition.py`，从已登记的公开原始来源流式下载到 `data/raw/pipeline-download/`，不是从看板数据库导出。
-4. 任务卡片显示保存路径、大小、进度、速度、取消与重试；失败或取消后重试可续传。页面底部只保留冻结发布视图的样例浏览。
-5. 文件放在哪里、每个脚本做什么，请读[仓库文件地图与快速上手](docs/guides/quickstart-data-download.zh-CN.md)；接口、字段和安全边界见[原始数据采集下载说明](docs/data/download-center.zh-CN.md)。
+3. 浏览器自动打开 <http://127.0.0.1:8767/#download>；先看每个原始来源的 ID、对象数和主机，再点“下载全部”。该动作调用 `scripts/run_public_acquisition.py`，从已登记的公开原始来源流式下载到 `data/raw/pipeline-download/`，不是从看板数据库导出。
+4. 任务结果显示保存路径、大小、进度、速度、取消与重试；失败或取消后重试可续传。页面还提供 `data/raw` 原始文件浏览与文本预览。
+5. 不打开浏览器时可直接运行 `python scripts/download_pipeline_source.py --source <来源>`；脚本下载后自动校验字节数、SHA-256 与格式，任一对象失败即返回非零退出码。
+6. 文件放在哪里、每个脚本做什么，请读[仓库文件地图与快速上手](docs/guides/quickstart-data-download.zh-CN.md)；接口、字段和安全边界见[原始数据采集下载说明](docs/data/download-center.zh-CN.md)。
 
 首次下载只是取得原始资产；整理、审核和正式放行仍按项目流水线执行。用途不同、数量不相加；正式 R1–R4 合格数仍为 0。服务只监听 `127.0.0.1`，不上传数据。
 

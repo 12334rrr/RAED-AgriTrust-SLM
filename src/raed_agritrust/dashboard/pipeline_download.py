@@ -210,6 +210,74 @@ def progress(root, plan: dict) -> dict:
             "percent": percent, "targets": targets}
 
 
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_plan(root, plan: dict) -> dict:
+    """Verify downloaded raw files against the committed acquisition plan.
+
+    This is intentionally independent of the queue's in-memory status: the bytes on
+    disk are authoritative. It performs no network request and never repairs or
+    overwrites a file. A non-empty errors list means the download is not accepted.
+    """
+    state = progress(root, plan)
+    specs = {str(obj.get("object_id", "")): obj for obj in plan.get("objects", [])}
+    expanded = int(plan.get("expanded_max_bytes") or 0)
+    items = []
+    for target in state["targets"]:
+        object_id = target["object_id"]
+        spec = specs.get(object_id, {})
+        path = Path(target["path"])
+        item = {
+            "object_id": object_id,
+            "path": target["relative_path"],
+            "absolute_path": target["path"],
+            "dataset": target.get("dataset", ""),
+            "expected_bytes": target["expected_size"],
+            "format": str(spec.get("format", "")),
+            "errors": [],
+        }
+        part = path.with_name(path.name + ".part")
+        if part.is_file():
+            item["part_bytes"] = part.stat().st_size
+        if not path.is_file():
+            item["errors"].append("目标文件不存在")
+            item["ok"] = False
+            items.append(item)
+            continue
+        size = path.stat().st_size
+        item["actual_bytes"] = size
+        item["sha256"] = _file_sha256(path)
+        if item["expected_bytes"] is not None and size != item["expected_bytes"]:
+            item["errors"].append(f"字节数不符：期望 {item['expected_bytes']}，实际 {size}")
+        if size == 0:
+            item["errors"].append("目标文件为空")
+        try:
+            from ..acquisition import validate_asset
+            validate_asset(path, spec, expanded or int(spec.get("max_bytes") or 0))
+        except Exception as exc:  # noqa: BLE001 - fail closed with a readable reason
+            item["errors"].append(f"{type(exc).__name__}: {exc}")
+        item["ok"] = not item["errors"]
+        items.append(item)
+    verified = [item for item in items if item["ok"]]
+    return {
+        "schema": "pipeline-download-verification-v1",
+        "run_id": str(plan.get("run_id", "")),
+        "ok": len(verified) == len(items) and bool(items),
+        "objects": len(items),
+        "verified": len(verified),
+        "failed": len(items) - len(verified),
+        "expected_bytes": sum(item["expected_bytes"] or 0 for item in items),
+        "actual_bytes": sum(item.get("actual_bytes", 0) for item in items),
+        "items": items,
+    }
+
+
 def queue_failure(log_lines: list[str]) -> str:
     """run_public_acquisition.py can exit 0 with partial_ready; inspect its JSON report."""
     errors = []
@@ -389,6 +457,8 @@ class PipelineDownloadManager:
     def _public(self, job: dict) -> dict:
         result = {k: v for k, v in job.items() if not k.startswith("_") and k not in {"proc", "plan", "log"}}
         result["log"] = list(job.get("log", []))
+        # The browser uses job_id; keep the legacy id for existing API clients.
+        result["job_id"] = result.get("id", "")
         return result
 
     def status(self, job_id: str) -> dict:

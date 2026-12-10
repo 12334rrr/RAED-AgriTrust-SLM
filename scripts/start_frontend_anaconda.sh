@@ -3,13 +3,13 @@
 #
 # 用法：
 #   bash scripts/start_frontend_anaconda.sh                 # 默认 8767 端口，重启并打开浏览器
-#   bash scripts/start_frontend_anaconda.sh --download      # 启动后直接打开数据下载中心
+#   bash scripts/start_frontend_anaconda.sh --download      # 启动后直接定位到原始数据采集区
 #   bash scripts/start_frontend_anaconda.sh --port 8790     # 指定端口
 #   bash scripts/start_frontend_anaconda.sh --no-open       # 不自动打开浏览器
 #   bash scripts/start_frontend_anaconda.sh --stop          # 只停止本脚本启动的 8767 服务
 #   bash scripts/start_frontend_anaconda.sh --foreground    # 前台运行（Ctrl+C 停止）
 #
-# 说明：只读、仅监听 127.0.0.1；不上传任何数据。所有数据来自已冻结、逐字节校验的本机发布版本。
+# 说明：原始数据只读浏览、仅监听 127.0.0.1；不上传任何数据。下载由已登记的采集流水线从原始 HTTPS 源执行。
 set -euo pipefail
 
 PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -93,7 +93,7 @@ LOG="$PROJECT_ROOT/data/interim/data-preparation-pipeline-20261118-03/_frontend-
 mkdir -p "$(dirname "$LOG")"
 URL="http://127.0.0.1:$PORT/"
 OPEN_URL="$URL"
-if [ "$OPEN_DOWNLOAD" -eq 1 ]; then OPEN_URL="${URL}download"; fi
+if [ "$OPEN_DOWNLOAD" -eq 1 ]; then OPEN_URL="${URL}#download"; fi
 
 cd "$PROJECT_ROOT"
 if [ "$FOREGROUND" -eq 1 ]; then
@@ -129,7 +129,7 @@ if [ "$DO_OPEN" -eq 1 ]; then
   echo "==> 已请求浏览器打开：$OPEN_URL"
 fi
 if [ "$OPEN_DOWNLOAD" -eq 1 ]; then
-  echo "==> 数据下载中心：${URL}download"
+  echo "==> 原始数据采集区：${URL}#download"
 else
-  echo "==> 数据下载中心：${URL}（页面内“数据下载中心”入口）"
+  echo "==> 原始数据观测台：${URL}（页面内“从原始 HTTPS 源下载”区域）"
 fi
