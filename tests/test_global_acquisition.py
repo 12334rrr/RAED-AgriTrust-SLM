@@ -88,6 +88,48 @@ class DownloaderTests(unittest.TestCase):
         self.assertEqual(rows['b']['state'],'downloaded_verified')
         self.assertEqual(result['requests'],2)
 
+    def test_verified_but_deleted_file_is_reset_for_redownload(self):
+        db=self.queue.connect()
+        db.execute("UPDATE object SET state='downloaded_verified',bytes=?,sha256=? WHERE id='a'",
+                   (len(self.body),self.spec['expected_sha256']))
+        db.commit();db.close()
+        db=self.queue.connect()
+        row=db.execute("SELECT state,attempts,bytes,sha256 FROM object WHERE id='a'").fetchone()
+        self.assertEqual(row['state'],'retry_wait')
+        self.assertEqual(row['attempts'],0)
+        self.assertIsNone(row['bytes'])
+        db.close()
+
+    def test_transient_tls_timeout_is_retried_in_same_run(self):
+        import types
+        opener=unittest.mock.Mock()
+        opener.open.side_effect=[urllib.error.URLError('_ssl.c:1015: The handshake operation timed out'),
+                                 Response(self.body)]
+        clock=types.SimpleNamespace(now=__import__('time').time())
+        def fake_sleep(seconds):
+            clock.now += max(0.0, seconds) + 1
+        fake_time=types.SimpleNamespace(time=lambda: clock.now, sleep=fake_sleep,
+                                        monotonic=__import__('time').monotonic)
+        with patch('urllib.request.build_opener',return_value=opener), \
+             patch('raed_agritrust.acquisition.time',fake_time):
+            result=self.queue.run()
+        rows={r['id']:r for r in result['objects']}
+        self.assertEqual(rows['a']['state'],'downloaded_verified')
+        self.assertEqual(result['status'],'snapshot_complete')
+        self.assertEqual(opener.open.call_count,2)
+
+    def test_long_server_backoff_is_not_waited_in_same_run(self):
+        opener=unittest.mock.Mock()
+        opener.open.side_effect=urllib.error.HTTPError(self.spec['url'],429,'limited',
+                                                       {'Retry-After':'86400'},None)
+        with patch('urllib.request.build_opener',return_value=opener), \
+             patch('raed_agritrust.acquisition.time.sleep') as sleep:
+            result=self.queue.run()
+        rows={r['id']:r for r in result['objects']}
+        self.assertEqual(rows['a']['state'],'retry_wait')
+        self.assertGreater(rows['a']['next_retry'],__import__('time').time()+86000)
+        self.assertFalse(any(c.args and c.args[0] > 60 for c in sleep.call_args_list))
+
     def test_md5_mismatch_refuses_publication(self):
         self.spec['expected_md5']='0'*32
         with self.assertRaisesRegex(ValueError,'MD5'):

@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -63,6 +64,24 @@ class PipelineDownloadContract(unittest.TestCase):
             pd.build_plan(ROOT, source["id"], "not-an-object")
         with self.assertRaises(Exception):
             pd.build_plan(ROOT, "../configs/acquisition/hse-authorisation-notices-20261104-01")
+
+
+    def test_transient_error_then_success_is_not_reported(self):
+        lines = [
+            json.dumps({"object": "a", "error": "TLS handshake timed out"}),
+            json.dumps({"object": "a", "transferred": 100}),
+            json.dumps({"schema_version": "public-acquisition-queue-v1", "status": "snapshot_complete"}),
+        ]
+        self.assertEqual(pd.queue_failure(lines), "")
+
+    def test_last_error_per_object_is_reported(self):
+        lines = [
+            json.dumps({"object": "a", "error": "transient"}),
+            json.dumps({"object": "a", "transferred": 100}),
+            json.dumps({"object": "b", "error": "SHA256 mismatch"}),
+        ]
+        self.assertIn("b: SHA256 mismatch", pd.queue_failure(lines))
+        self.assertNotIn("transient", pd.queue_failure(lines))
 
 
 if __name__ == "__main__":

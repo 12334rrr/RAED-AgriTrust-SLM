@@ -214,6 +214,9 @@ def queue_failure(log_lines: list[str]) -> str:
     """run_public_acquisition.py can exit 0 with partial_ready; inspect its JSON report."""
     errors = []
     status = None
+    # A transient failure followed by a successful retry is normal. Only the LAST
+    # outcome per object is authoritative; earlier errors are progress history.
+    last_by_object = {}
     for line in log_lines:
         try:
             payload = json.loads(line)
@@ -223,8 +226,11 @@ def queue_failure(log_lines: list[str]) -> str:
             continue
         if payload.get("schema_version") == SCHEMA and "status" in payload:
             status = str(payload.get("status"))
-        if "object" in payload and payload.get("error"):
-            errors.append(f"{payload.get('object')}: {payload.get('error')}")
+        if "object" in payload:
+            last_by_object[str(payload.get("object"))] = payload
+    for object_id, payload in last_by_object.items():
+        if payload.get("error"):
+            errors.append(f"{object_id}: {payload.get('error')}")
     if errors:
         return " | ".join(errors[-3:])[:500]
     if status and status != "snapshot_complete":
@@ -358,9 +364,23 @@ class PipelineDownloadManager:
             if job["cancel_requested"]:
                 job["status"] = "cancelled"
                 job["error"] = "已取消；未完成的 .part 文件保留，重试可续传。" + tail
-            elif returncode == 0 and not queue_error:
-                job["status"] = "completed"
-                job["error"] = ""
+            elif returncode == 0:
+                targets = job.get("targets", [])
+                unverified = [t for t in targets if t.get("state") != "verified-or-cached"]
+                # Disk state is authoritative: a benign snapshot status (written
+                # before the final flush) or a transient error that later succeeded
+                # must not turn a fully verified download into a false failure.
+                if not targets:
+                    ok = not queue_error
+                else:
+                    ok = not unverified
+                if ok:
+                    job["status"] = "completed"
+                    job["error"] = ""
+                else:
+                    detail = f"{len(unverified)} 个对象未落盘" if unverified else queue_error
+                    job["status"] = "failed"
+                    job["error"] = (detail or tail)[:500]
             else:
                 job["status"] = "failed"
                 job["error"] = (queue_error or tail or f"采集进程退出码 {returncode}")[:500]

@@ -203,6 +203,18 @@ class Queue:
                        (spec["object_id"], spec["source_id"], json.dumps(spec), state))
         # Leased worker may have died during a download. Its .part is owned by spec hash.
         db.execute("UPDATE object SET state='retry_wait' WHERE state='downloading'")
+        # The raw file is the source of truth. If a verified asset was removed from disk
+        # (manual cleanup, disk repair), reset its queue row so a fresh run re-downloads it
+        # instead of reporting a false-complete snapshot.
+        for row in db.execute("SELECT id,spec FROM object WHERE state='downloaded_verified'").fetchall():
+            spec = json.loads(row["spec"])
+            try:
+                target = raw_path(self.root, spec["path"])
+            except ValueError:
+                continue
+            if not target.is_file():
+                db.execute("UPDATE object SET state='retry_wait',attempts=0,bytes=NULL,sha256=NULL,error=NULL WHERE id=?",
+                           (row["id"],))
         # Compatibility repair for early queue-v1 registration contention.
         # Attempt logs stay immutable; only the recoverable object state moves.
         db.execute("""UPDATE object SET state='retry_wait' WHERE state='blocked_by_resource'
@@ -340,6 +352,7 @@ class Queue:
             transferred = db.execute('SELECT COALESCE(SUM(bytes),0) FROM attempt').fetchone()[0]
             requests = db.execute('SELECT COUNT(*) FROM attempt WHERE http IS NOT NULL').fetchone()[0]
             status = "partial_ready"
+            wait_ticks = 0
             try:
                 while requests < self.plan["max_requests"]:
                     row = db.execute("""SELECT o.* FROM object o JOIN source s ON s.id=o.source_id
@@ -347,7 +360,30 @@ class Queue:
                       AND s.blocked=0 AND s.next_retry<=? AND o.attempts<? ORDER BY o.rowid LIMIT 1""",
                       (time.time(), time.time(), self.plan["max_attempts"])).fetchone()
                     if row is None:
-                        break
+                        # A worker may have no immediately ready object because a transient
+                        # transport error (TLS handshake timeout, connection reset) put it in
+                        # a short retry_wait. Wait for that deadline instead of ending the run,
+                        # so one UI download can self-heal. Long server backoffs (429/503 with
+                        # Retry-After) are deliberately left for a later run.
+                        if requests >= self.plan["max_requests"]:
+                            break
+                        transient = ("timed out", "handshake", "connection reset",
+                                     "connection refused", "temporary failure", "remote disconnected")
+                        wait_row = db.execute("""SELECT MIN(o.next_retry) AS next_at FROM object o
+                          JOIN source s ON s.id=o.source_id
+                          WHERE o.state='retry_wait' AND o.next_retry>?
+                          AND o.attempts<? AND s.blocked=0 AND s.next_retry<=?
+                          AND (""" + " OR ".join("LOWER(COALESCE(o.error,'')) LIKE ?" for _ in transient) + ")",
+                          (time.time(), self.plan["max_attempts"], time.time(),
+                           *[f"%{token}%" for token in transient])).fetchone()
+                        wait_at = wait_row["next_at"] if wait_row else None
+                        if wait_at is None or wait_at - time.time() > self.plan.get("retry_wait_ceiling_seconds", 180):
+                            break
+                        if wait_ticks >= self.plan.get("retry_wait_ticks", 4):
+                            break
+                        wait_ticks += 1
+                        time.sleep(max(0.0, min(wait_at - time.time(), 30.0)))
+                        continue
                     if transferred >= self.plan["max_transfer_bytes"]:
                         status = "blocked_by_resource"
                         break
