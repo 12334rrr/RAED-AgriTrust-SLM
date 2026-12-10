@@ -194,7 +194,7 @@ def apply_mask(view, manifest_ref, review=False):
     for name in POINTERS:
         ref = next(r for r in m['inputs'] if r['path'] == 'data/manifests/'+name); verify_binding(view.root, ref)
     ref = next(r for r in m['outputs'] if r['path'].endswith('/flags.sqlite')); verify_binding(view.root, ref)
-    view.db.execute('ATTACH DATABASE ? AS mathdb', (verify(view.root, ref).as_uri()+'?mode=ro',))
+    view.db.execute('ATTACH DATABASE ? AS mathdb', (str(verify(view.root, ref)),))
     if view.db.execute('SELECT count(*) FROM mathdb.flags f WHERE NOT EXISTS(SELECT 1 FROM selected s WHERE s.cid=f.cid AND s.pkey=f.pkey AND s.row_sha=f.row_sha)').fetchone()[0]:
         raise ValueError('foreign math flagged members')
     view.db.execute('PRAGMA query_only=OFF')

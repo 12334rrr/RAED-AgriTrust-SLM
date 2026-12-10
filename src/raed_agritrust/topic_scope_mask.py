@@ -37,7 +37,7 @@ def apply_candidate_mask(view, manifest_ref, review=False):
     if ref is None:
         raise ValueError('frozen topic candidate-flag database missing')
     dbpath = verify_ref(root, ref)
-    view.db.execute('ATTACH DATABASE ? AS topicscopedb', (dbpath.as_uri() + '?mode=ro',))
+    view.db.execute('ATTACH DATABASE ? AS topicscopedb', (str(dbpath),))
     attached = {row[1] for row in view.db.execute('PRAGMA database_list')}
     source_table = 'frozen.selected' if 'frozen' in attached else 'main.selected'
     if view.db.execute('SELECT count(*) FROM topicscopedb.flags f WHERE NOT EXISTS('

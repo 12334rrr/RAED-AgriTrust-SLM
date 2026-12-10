@@ -18,7 +18,7 @@ class TopicView(RoleView):
         super().__init__(root,manifest,base,role_ref,'original_evidence')
         self.source_role_n=self.n
         try:
-            self.db.execute('ATTACH DATABASE ? AS topicdb',(topic_path.as_uri()+'?mode=ro',))
+            self.db.execute('ATTACH DATABASE ? AS topicdb',(str(topic_path),))
             if self.db.execute('SELECT count(*) FROM selected s LEFT JOIN topicdb.topics t ON t.pkey=s.pkey WHERE t.pkey IS NULL').fetchone()[0]:raise ValueError('title review coverage incomplete')
             self.db.execute('PRAGMA query_only=OFF')
             self.db.execute('CREATE TEMP VIEW original_selected AS SELECT s.* FROM frozen.selected s JOIN rolesdb.roles r ON r.pkey=s.pkey WHERE r.r1_candidate=1')

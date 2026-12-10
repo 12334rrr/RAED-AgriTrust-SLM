@@ -97,9 +97,9 @@ class RoleView(View):
         connection=None
         try:
             original=self.db
-            connection=sqlite3.connect(':memory:')
-            connection.execute('ATTACH DATABASE ? AS frozen',((self.base/'selection.sqlite').as_uri()+'?mode=ro',))
-            connection.execute('ATTACH DATABASE ? AS rolesdb',(path.as_uri()+'?mode=ro',))
+            connection=sqlite3.connect(':memory:', uri=True)
+            connection.execute('ATTACH DATABASE ? AS frozen',(str(self.base/'selection.sqlite'),))
+            connection.execute('ATTACH DATABASE ? AS rolesdb',(str(path),))
             if connection.execute('SELECT count(*) FROM frozen.metadata m LEFT JOIN rolesdb.roles r ON r.pkey=m.pkey WHERE r.pkey IS NULL').fetchone()[0]:raise ValueError('role membership incomplete')
             condition={'original_evidence':'r.r1_candidate=1', 'ordinary_qa':"r.role='ordinary_qa'",'web_discovery':"r.role='web_discovery'",'other_review':"r.role NOT IN ('original_evidence','ordinary_qa','web_discovery')"}[scope]
             connection.execute('CREATE TEMP VIEW selected AS SELECT s.* FROM frozen.selected s JOIN rolesdb.roles r ON r.pkey=s.pkey WHERE '+condition)

@@ -125,7 +125,7 @@ class MaskOrderingTests(unittest.TestCase):
 
             v = FakeView()
             # The real helper verifies bindings; here we exercise the SQL stage directly.
-            v.db.execute('ATTACH DATABASE ? AS topicscopedb', (flags.as_uri() + '?mode=ro',))
+            v.db.execute('ATTACH DATABASE ? AS topicscopedb', (str(flags),))
             self.assertEqual(v.db.execute('SELECT count(*) FROM topicscopedb.flags f WHERE NOT EXISTS('
                                           'SELECT 1 FROM main.selected s WHERE s.cid=f.cid AND s.pkey=f.pkey AND s.row_sha=f.row_sha)').fetchone()[0], 0)
             sql = v.db.execute("SELECT sql FROM sqlite_temp_master WHERE type='view' AND name='selected'").fetchone()[0]

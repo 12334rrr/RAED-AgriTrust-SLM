@@ -8,6 +8,10 @@ from unittest.mock import patch
 from raed_agritrust import r1_auto_qualification as q
 
 ROOT = Path(__file__).resolve().parents[1]
+REQUIRES_PROCESSED = unittest.skipUnless(
+    (ROOT / 'data/processed').is_dir(),
+    'local processed releases are not checked into the repository',
+)
 PURPOSES = ('download', 'index', 'train', 'distill', 'redistribute', 'external_teacher')
 TEXT = ('Maize yield responded to split nitrogen application under rainfed conditions. '
         'The trial used four replicates and measured grain moisture at harvest.')
@@ -113,6 +117,7 @@ class RuleTests(unittest.TestCase):
         d = decide(None, None, rights={'test-source': {'index': dict(eligible=False)}})
         self.assertIn('rights_ledger_disagrees:index', d['reasons'])
 
+    @REQUIRES_PROCESSED
     def test_no_row_claims_expert_or_internal_protocol_qualification(self):
         d = decide(None, None)
         self.assertNotIn('expert_verified', d)
@@ -125,6 +130,7 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(rules['internal_protocol_qualified'], 0)
         self.assertEqual(rules['semantic_recall'], 'not_measured')
 
+    @REQUIRES_PROCESSED
     def test_strict_readiness_gate_is_untouched(self):
         report = json.loads((ROOT / 'data/processed/data-readiness'
                             / 'data-readiness-20261105-02' / 'report.json').read_text())
@@ -141,6 +147,7 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(cfg['target'], 1000000)
         self.assertFalse(cfg['formal_R1_acceptance'])
 
+    @REQUIRES_PROCESSED
     def test_partial_scan_is_never_activatable(self):
         report = json.loads((ROOT / 'data/processed/r1-auto-qualification'
                             / 'r1-auto-qualification-smoke-20261105-02'
@@ -181,6 +188,7 @@ class StructuralGuardTests(unittest.TestCase):
         evidence = dict(license=row.get('license'), chunker_version=row.get('chunker_version'))
         self.assertEqual(evidence, dict(license=None, chunker_version=None))
 
+    @REQUIRES_PROCESSED
     def test_exact_duplicate_rule_is_listed_once(self):
         rules = json.loads((ROOT / 'data/processed/r1-auto-qualification'
                             / 'r1-auto-qualification-smoke-20261105-03'

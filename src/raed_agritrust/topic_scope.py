@@ -175,7 +175,7 @@ def apply_candidate_mask(view, manifest_ref, review=False):
         raise ValueError('topic mask not bound to the topic scope release')
     ref = next(r for r in m['outputs'] if r['path'].endswith('/' + CANDIDATE_DB))
     dbpath = verify(root, ref)
-    view.db.execute('ATTACH DATABASE ? AS topicscopedb', (dbpath.as_uri() + '?mode=ro',))
+    view.db.execute('ATTACH DATABASE ? AS topicscopedb', (str(dbpath),))
     attached = {row[1] for row in view.db.execute('PRAGMA database_list')}
     source_table = 'frozen.selected' if 'frozen' in attached else 'main.selected'
     if view.db.execute('SELECT count(*) FROM topicscopedb.flags f WHERE NOT EXISTS('

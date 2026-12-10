@@ -39,7 +39,7 @@ class QualityView:
                 raise ValueError('quality evidence snapshot differs')
             dbref = next(r for r in self.manifest['outputs'] if r['path'].endswith('/qualification.sqlite'))
             db = self.view.db
-            db.execute('ATTACH DATABASE ? AS qualitydb', (frozen(self.root, dbref).as_uri()+'?mode=ro',))
+            db.execute('ATTACH DATABASE ? AS qualitydb', (str(frozen(self.root, dbref)),))
             # Preserve the exact existing filtered source expression. Membership
             # is changed before scoring, so N/DF/length and contexts use this set.
             sql = db.execute("SELECT sql FROM sqlite_temp_master WHERE name='selected'").fetchone()[0]

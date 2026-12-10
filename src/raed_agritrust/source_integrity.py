@@ -34,7 +34,7 @@ class IntegrityView(TopicView):
         super().__init__(root,manifest,base,role_ref,topic_ref)
         self.title_scope_n=self.n
         try:
-            self.db.execute('ATTACH DATABASE ? AS integritydb',(path.as_uri()+'?mode=ro',))
+            self.db.execute('ATTACH DATABASE ? AS integritydb',(str(path),))
             invalid=self.db.execute('''SELECT count(*) FROM integritydb.flags f WHERE NOT EXISTS(SELECT 1 FROM frozen.selected s JOIN rolesdb.roles r ON r.pkey=s.pkey WHERE s.cid=f.cid AND r.r1_candidate=1 AND s.pkey=f.pkey AND s.row_sha=f.row_sha)''').fetchone()[0]
             if invalid:raise ValueError('integrity flags contain foreign or changed selected rows')
             self.db.execute('PRAGMA query_only=OFF');self.db.execute('CREATE TEMP VIEW title_selected AS SELECT s.* FROM original_selected s JOIN topicdb.topics t ON t.pkey=s.pkey WHERE t.blocked=0');self.db.execute('DROP VIEW selected')

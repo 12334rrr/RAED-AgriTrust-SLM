@@ -15,6 +15,10 @@ from raed_agritrust import r1_active_guard as guard
 from raed_agritrust.data_completion import binding, dump
 
 ROOT = Path(__file__).resolve().parents[1]
+REQUIRES_PROCESSED = unittest.skipUnless(
+    (ROOT / 'data/processed/r1-auto-qualification').is_dir(),
+    'local processed R1 release is not checked into the repository',
+)
 
 
 class GuardTests(unittest.TestCase):
@@ -93,6 +97,7 @@ class GuardTests(unittest.TestCase):
             self.assertEqual(args[0], root.resolve())
             self.assertEqual(args[1], ref)
 
+    @REQUIRES_PROCESSED
     def test_real_project_pointer_passes_and_frozen_producer_is_untouched(self):
         from raed_agritrust.data_pipeline.contract import file_hash
         ref = guard.checked_ref(ROOT)
