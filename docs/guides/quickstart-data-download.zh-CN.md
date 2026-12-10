@@ -1,143 +1,39 @@
 # 快速上手：启动仓库并从原始源下载数据
 
-这份文档面向第一次接手本仓库的人。照下面四步做即可在本机打开原始数据观测台、用脚本或页面启动采集流水线下载原始资产，并查看进度、保存位置和校验状态。
+## 克隆并启动
 
-> **先说边界**：首次克隆仓库后看板没有数据是正常状态。真实数据默认只在本机 `data/` 下。页面中的“下载数据”会调用项目自己的采集脚本，从已登记的公开原始来源流式下载到 `data/raw/`，不是从看板数据库导出。下载完成也不等于 R1–R4 正式达标；当前正式合格数仍为 0。
-
-## 一、最快启动（推荐）
-
-前置条件：已安装 Anaconda/Miniconda。环境不存在时先执行一次：
+用已有访问权限的 SSH 账户执行以下命令。首次需要安装 Anaconda/Miniconda 并创建项目环境。Python 支持 3.11–3.13。仓库读取权限与原件获取、展示和再分发权限分别判断。
 
 ```bash
+git clone --branch codex/raw-dashboard-recovery git@github.com:12334rrr/RAED-AgriTrust-SLM.git
+cd RAED-AgriTrust-SLM
 conda env create -f infra/environments/macos-reproduction-minimal.yml
+bash scripts/start_frontend_anaconda.sh --defense
 ```
 
-之后每次使用：
+已有 `raed-agritrust-migration` 环境时，直接执行最后一行。使用 `--download` 打开下载区，`--port 8790` 可另选端口。`--no-open` 只启动服务，`--foreground` 在前台运行，`--stop` 停止指定端口的项目服务。看板只监听本机，可离线打开。初次启动的空库存无需准备加工库、旧队列、`.env` 或模型。
+
+## 答辩操作
+
+1. 从 [答辩总览](http://127.0.0.1:8767/defense) 查看研究目标、R1–R7 与物理盘点。
+2. 进入[下载区](http://127.0.0.1:8767/#download)，在 PMC、FAOSTAT 或 HSE 对应批次点击“下载演示样例”。也可选明确对象或整批。
+3. 查看任务 ID、字节、落盘相对路径、校验和失败原因。运行中可取消。中断后用“重试”复用匹配的 `.part`。
+4. 完成后来源图表和文件列表自动刷新。点击 PMC 元数据或 HSE 样例可查看原文。FAOSTAT ZIP 提供路径和校验元数据。HSE 历史登记仅用于来源核验。
+5. “恢复全部原始数据”先展示版本、候选字节与缺口。启动后执行已配置部分。当前全量验收仍有阻塞，详见[覆盖报告](../data/raw-recovery-20261210.zh-CN.md)。
+
+## 命令行复核
 
 ```bash
-cd /path/to/RAED-AgriTrust-SLM
-bash scripts/start_frontend_anaconda.sh --download
+conda activate raed-agritrust-migration
+python scripts/download_pipeline_source.py --list
+python scripts/download_pipeline_source.py --source pmc-metadata-20261024 --object PMC12806879.1.metadata
+python scripts/download_pipeline_source.py --source pmc-metadata-20261024 --object PMC12806879.1.metadata --verify-only
+python scripts/download_pipeline_source.py --source restore-all --dry-run
 ```
 
-脚本会定位 `raed-agritrust-migration` 环境、停止本脚本在 8767 端口启动的旧服务、启动原始数据观测台，并直接定位到页面内的采集下载区。服务只监听 `127.0.0.1`，不会上传数据。
+原件按登记路径写到 `data/raw`，既有 replay 记录保留原 replay 目录。任务、校验条件和分片归属留在 `data/interim`。重开页面会重扫磁盘，本机手动移除原件后库存会相应减少。接口、权限和恢复证据位置见[下载中心](../data/download-center.zh-CN.md)。
 
-手动访问：<http://127.0.0.1:8767/>（采集下载区在页面底部；可直接打开 <http://127.0.0.1:8767/#download>）
-
-## 二、首次使用怎么上手
-
-原始数据观测台只展示 `data/raw`，按四步操作：
-
-1. 打开首页，先看“原始数据来源分布”和“原始文件浏览”；
-2. 滚动到“从原始 HTTPS 源下载”，选择已登记来源并点击“下载全部”；
-3. 查看任务卡片中的保存路径、大小、进度和速度；也可用命令行脚本下载并自动校验；
-4. 下载完成后刷新页面，新文件会出现在原始文件浏览和预览中。
-
-看板只负责原始文件展示与采集入口；它不会代替整理脚本，也不会把下载量写成合格量。
-
-## 三、页面下载：原始数据采集区做什么
-
-“从原始 HTTPS 源下载”区域列出已登记来源 ID、对象数和主机，每行提供“下载全部”：
-
-| 想做什么 | 在页面上怎么做 |
-|---|---|
-| 下载该来源全部原始对象 | 点击对应来源行的“下载全部” |
-| 只下载一个原始对象 | 使用命令行脚本的 `--object` 参数 |
-| 查看保存路径与结果 | 任务完成后在“原文预览”区域查看任务报告，包含目标路径和校验结果 |
-| 查看原始文件 | 返回“原始文件浏览”，按来源前缀筛选或按路径搜索 |
-| 中断后继续 | 用命令行脚本重跑同一对象，`.part` 分片会被复用；页面中可查询任务状态 |
-
-任务状态包括：启动中、下载中、完成、失败、取消中、已取消。页面会轮询任务状态，显示已传输字节、预计总字节、百分比、速度和脚本输出。
-
-保存位置不是看板数据库，而是看板生成的 replay 路径 `data/raw/pipeline-download/<来源>/<对象>.<后缀>`；原计划路径保留在 `dashboard_original_path` 字段中，避免克隆副本与旧冻结 mtime 冲突。采集脚本会做 HTTPS 主机白名单、字节预算、格式/哈希/大小校验，并把通过校验的原始资产登记到 dashboard 原始数据视图。
-
-## 四、命令行直接下载
-
-不打开浏览器也可以直接调用同一个采集脚本：
-
-```bash
-# 列出所有已登记来源
-PYTHONPATH=src python scripts/download_pipeline_source.py --list
-
-# 预览计划（不发网络请求）
-PYTHONPATH=src python scripts/download_pipeline_source.py \
-  --source hse-authorisation-notices-20261104-01 --dry-run
-
-# 下载全部对象
-PYTHONPATH=src python scripts/download_pipeline_source.py \
-  --source hse-authorisation-notices-20261104-01
-
-# 只下载一个对象
-PYTHONPATH=src python scripts/download_pipeline_source.py \
-  --source hse-authorisation-notices-20261104-01 \
-  --object notice-25800-20142948
-
-# 不下载，只校验当前落盘原件，并写出机器可读报告
-PYTHONPATH=src python scripts/download_pipeline_source.py \
-  --source hse-authorisation-notices-20261104-01 \
-  --object notice-25800-20142948 \
-  --verify-only --report /tmp/raed-verify.json
-```
-
-脚本只接受 `configs/acquisition/` 中已提交的计划 ID 和对象 ID，不接受用户传入 URL 或路径。底层执行的是 `scripts/run_public_acquisition.py --plan ... --root ...`。每次真实下载结束后会立刻校验每个目标文件的字节数、SHA-256 和格式，任一文件不符即以非零退出码结束；`--report` 可保存 JSON 证据。
-
-## 五、接口说明（本机 GET/POST）
-
-```bash
-# 查看可下载来源
-curl -fsS 'http://127.0.0.1:8767/api/pipeline-download/sources'
-
-# 启动下载
-curl -fsS -X POST 'http://127.0.0.1:8767/api/pipeline-download/start' \
-  -H 'Content-Type: application/json' \
-  -d '{"source_id":"hse-authorisation-notices-20261104-01","object_id":null}'
-
-# 查询单个任务状态和进度
-curl -fsS 'http://127.0.0.1:8767/api/pipeline-download/status?job=<任务ID>'
-
-# 查询全部任务
-curl -fsS 'http://127.0.0.1:8767/api/pipeline-download/jobs'
-
-# 取消与重试
-curl -fsS -X POST 'http://127.0.0.1:8767/api/pipeline-download/cancel' \
-  -H 'Content-Type: application/json' -d '{"job_id":"<任务ID>"}'
-curl -fsS -X POST 'http://127.0.0.1:8767/api/pipeline-download/retry' \
-  -H 'Content-Type: application/json' -d '{"job_id":"<任务ID>"}'
-```
-
-接口只接受本机 Host/Origin。看板重启后内存中的任务状态会清空，但已写入的 `data/raw` 文件和 `.part` 分片仍在，重新下载同一对象可继续。
-
-## 六、原始文件只读接口
-
-原始数据观测台不提供加工数据导出，公开这些本机只读接口：
-
-```bash
-curl -fsS 'http://127.0.0.1:8767/api/info'
-curl -fsS 'http://127.0.0.1:8767/api/raw/overview'
-curl -fsS 'http://127.0.0.1:8767/api/raw/files?limit=10'
-curl -fsS 'http://127.0.0.1:8767/api/raw/preview?path=<相对路径>'
-```
-
-`preview` 仅允许 `data/raw` 内的文本类文件，最大预览 64KB；路径越界会被拒绝。
-
-## 七、启动脚本怎么选
-
-| 命令 | 适用场景 |
-|---|---|
-| `bash scripts/start_frontend_anaconda.sh --download` | **新用户首选**；启动后定位到原始数据采集区 |
-| `bash scripts/start_frontend_anaconda.sh` | 启动后打开原始数据观测台首页 |
-| `bash scripts/start_frontend_anaconda.sh --port 8790 --no-open` | 端口冲突或不需要自动打开浏览器 |
-| `bash scripts/start_frontend_anaconda.sh --foreground` | 前台运行，Ctrl+C 停止 |
-| `bash scripts/start_frontend_anaconda.sh --stop` | 只停止本脚本启动的 8767 服务 |
-
-常见问题：
-
-- **提示找不到 conda 环境**：先创建环境，不要用系统 Python 绕过检查。
-- **端口被占用**：用 `--port 8790`，或先 `--stop`；占用方不是本项目时脚本不会误杀。
-- **采集任务失败**：展开任务日志看具体原因；常见为源站不可达、字节预算、磁盘预留或哈希不匹配，不要绕过校验。
-- **取消后想继续**：点“重试 / 续传”，不要手工删除 `.part`。
-- **看板仍无数据**：确认下载任务完成且校验通过；刷新页面后新文件会出现在原始文件浏览中。
-
-## 八、仓库文件地图
+## 仓库文件地图
 
 | 路径 | 这是什么 / 什么时候看 |
 |---|---|

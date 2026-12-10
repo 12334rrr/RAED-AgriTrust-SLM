@@ -1,0 +1,102 @@
+{
+  "schema": "raw-recovery-sample-results-v1",
+  "baseline": "raw-physical-20261210",
+  "tested_code_commit": "f8f77b4",
+  "baseline_files": 164458,
+  "acceptance": "blocked",
+  "browser": "Chrome Headless",
+  "comparisons": {
+    "isolated_with_queue": {
+      "full_comparison": {
+        "matched": 3,
+        "missing": 164455,
+        "extra": 0,
+        "changed": 0
+      },
+      "items": [
+        {
+          "path": "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC12806879.1.json",
+          "source": "pmc-metadata-20261024",
+          "format": "json",
+          "baseline_sha256": "ac7e3c66fc440deb2b197875e58d9ee151fe710dcb358bff5c4a09e50902f5c6",
+          "actual_sha256": "ac7e3c66fc440deb2b197875e58d9ee151fe710dcb358bff5c4a09e50902f5c6",
+          "bytes": 741,
+          "status": "matched",
+          "job_id": "483836ec92bd",
+          "elapsed_ms": 6163,
+          "preview_chars": 741
+        },
+        {
+          "path": "data/raw/external/faostat/global-faostat-20261024-01/AF.zip",
+          "source": "faostat-20261024",
+          "format": "zip",
+          "baseline_sha256": "03214dbf97e1094222c816d22050ad835a44328a90d39e3dd026943108a3af51",
+          "actual_sha256": "03214dbf97e1094222c816d22050ad835a44328a90d39e3dd026943108a3af51",
+          "bytes": 33190,
+          "status": "matched",
+          "job_id": "78e0ee1c3986",
+          "elapsed_ms": 3611,
+          "preview_chars": null
+        },
+        {
+          "path": "data/raw/pipeline-download/hse-authorisation-products-20261104-02/product-30590.html",
+          "source": "hse-authorisation-products-20261104-02",
+          "format": "html",
+          "baseline_sha256": "59ad4b2973540053b64e4d502d922540fd5b796772937f06ac0111b56b6f61c0",
+          "actual_sha256": "59ad4b2973540053b64e4d502d922540fd5b796772937f06ac0111b56b6f61c0",
+          "bytes": 12315,
+          "status": "matched",
+          "job_id": "2b1b3787585c",
+          "elapsed_ms": 6408,
+          "preview_chars": 12315
+        }
+      ]
+    },
+    "private_ssh_fresh_no_queue": {
+      "full_comparison": {
+        "matched": 3,
+        "missing": 164455,
+        "extra": 0,
+        "changed": 0
+      },
+      "items": [
+        {
+          "path": "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC12806879.1.json",
+          "source": "pmc-metadata-20261024",
+          "format": "json",
+          "baseline_sha256": "ac7e3c66fc440deb2b197875e58d9ee151fe710dcb358bff5c4a09e50902f5c6",
+          "actual_sha256": "ac7e3c66fc440deb2b197875e58d9ee151fe710dcb358bff5c4a09e50902f5c6",
+          "bytes": 741,
+          "status": "matched",
+          "job_id": "85861987c59b",
+          "elapsed_ms": 4148,
+          "preview_chars": 741
+        },
+        {
+          "path": "data/raw/external/faostat/global-faostat-20261024-01/AF.zip",
+          "source": "faostat-20261024",
+          "format": "zip",
+          "baseline_sha256": "03214dbf97e1094222c816d22050ad835a44328a90d39e3dd026943108a3af51",
+          "actual_sha256": "03214dbf97e1094222c816d22050ad835a44328a90d39e3dd026943108a3af51",
+          "bytes": 33190,
+          "status": "matched",
+          "job_id": "c39774af65c8",
+          "elapsed_ms": 5955,
+          "preview_chars": null
+        },
+        {
+          "path": "data/raw/pipeline-download/hse-authorisation-products-20261104-02/product-30590.html",
+          "source": "hse-authorisation-products-20261104-02",
+          "format": "html",
+          "baseline_sha256": "59ad4b2973540053b64e4d502d922540fd5b796772937f06ac0111b56b6f61c0",
+          "actual_sha256": "59ad4b2973540053b64e4d502d922540fd5b796772937f06ac0111b56b6f61c0",
+          "bytes": 12315,
+          "status": "matched",
+          "job_id": "98a6683602d2",
+          "elapsed_ms": 8031,
+          "preview_chars": 12315
+        }
+      ]
+    }
+  }
+}

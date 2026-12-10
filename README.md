@@ -6,15 +6,15 @@
 
 ## 新用户快速上手：从原始源下载数据
 
-1. 已安装 Anaconda/Miniconda。单独克隆仓库后没有 `data/` 也能启动：看板会自动创建空的 `data/raw`。
-2. 在项目根目录执行：`bash scripts/start_frontend_anaconda.sh --download`
-3. 浏览器自动打开 <http://127.0.0.1:8767/#download>；先看每个原始来源的 ID、对象数和主机，再点“下载全部”。该动作调用 `scripts/run_public_acquisition.py`，从已登记的公开原始来源流式下载到 `data/raw/pipeline-download/`，不是从看板数据库导出。
-4. 任务结果显示保存路径、大小、进度、速度、取消与重试；失败或取消后重试可续传。页面还提供 `data/raw` 原始文件浏览与文本预览。
-5. 不打开浏览器时可直接运行 `python scripts/download_pipeline_source.py --source <来源>`；脚本下载后自动校验字节数、SHA-256 与格式，任一对象失败即返回非零退出码。
-6. 开题答辩演示执行 `bash scripts/start_frontend_anaconda.sh --defense`，直接打开 <http://127.0.0.1:8767/defense>：静态展示 R1–R5 目标与状态、历史盘点规模、18 阶段流水线，并嵌入本机实时原始文件统计；不依赖已删除的加工数据。
-7. 文件放在哪里、每个脚本做什么，请读[仓库文件地图与快速上手](docs/guides/quickstart-data-download.zh-CN.md)；接口、字段和安全边界见[原始数据采集下载说明](docs/data/download-center.zh-CN.md)。
+用有权限的账户从私有 SSH 远程克隆项目。安装 Anaconda/Miniconda，并按[快速上手](docs/guides/quickstart-data-download.zh-CN.md)创建 Python 3.11–3.13 的项目环境。进入仓库后执行：
 
-首次下载只是取得原始资产；整理、审核和正式放行仍按项目流水线执行。用途不同、数量不相加；正式 R1–R4 合格数仍为 0。服务只监听 `127.0.0.1`，不上传数据。
+```bash
+bash scripts/start_frontend_anaconda.sh --defense
+```
+
+答辩页展示 R1–R7、历史快照和本机统计。进入“下载区”，可选 PMC 元数据、FAOSTAT 归档或 HSE 历史登记原页作为小型样例。也可选单个对象或登记批次。下载完成时，页面自动更新来源图表和文件列表；获准文本支持原文预览。首次启动本机库存为零。直接打开下载区可用 `--download`。
+
+“恢复全部原始数据”先显示冻结版本、磁盘估计和缺口，再按历史相对路径执行已配置部分。2026-12-10 物理基线 164,458 个文件，已配置 2,553 个哈希校验候选，另有 161,905 个待补。查看[覆盖口径、隔离复现与已知阻塞](docs/data/raw-recovery-20261210.zh-CN.md)和[下载中心接口](docs/data/download-center.zh-CN.md)。正式 R1–R4 仍未验收。
 
 **持续目标与统一流水线（2026-11-18）**：[控制入口、18阶段和真实完成标准](docs/data/continuous-preparation-pipeline.zh-CN.md)。总控制器已运行，R1新增302,963条已逐篇核准模型处理范围的正文进入语义审核；全量数据准备目标保持active。
 
