@@ -1,6 +1,6 @@
 # 原始数据采集下载中心
 
-本机原始数据观测台的采集下载区：<http://127.0.0.1:8767/#download>。首页滚动到“从原始 HTTPS 源下载”即可进入。
+本机原始数据观测台的采集下载区：<http://127.0.0.1:8767/#download>。首页滚动到“从原始 HTTPS 源下载”即可进入。开题答辩总览页：<http://127.0.0.1:8767/defense>（用 `scripts/start_frontend_anaconda.sh --defense` 直接打开）。
 
 第一次使用请先看[快速上手与仓库文件地图](../guides/quickstart-data-download.zh-CN.md)；本文保留完整接口和安全边界。
 

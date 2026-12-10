@@ -4,6 +4,7 @@
 # 用法：
 #   bash scripts/start_frontend_anaconda.sh                 # 默认 8767 端口，重启并打开浏览器
 #   bash scripts/start_frontend_anaconda.sh --download      # 启动后直接定位到原始数据采集区
+#   bash scripts/start_frontend_anaconda.sh --defense       # 启动后直接打开开题答辩总览页
 #   bash scripts/start_frontend_anaconda.sh --port 8790     # 指定端口
 #   bash scripts/start_frontend_anaconda.sh --no-open       # 不自动打开浏览器
 #   bash scripts/start_frontend_anaconda.sh --stop          # 只停止本脚本启动的 8767 服务
@@ -19,11 +20,13 @@ DO_OPEN=1
 STOP_ONLY=0
 FOREGROUND=0
 OPEN_DOWNLOAD=0
+OPEN_DEFENSE=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --port) PORT="$2"; shift 2 ;;
     --download) OPEN_DOWNLOAD=1; shift ;;
+    --defense) OPEN_DEFENSE=1; shift ;;
     --no-open) DO_OPEN=0; shift ;;
     --stop) STOP_ONLY=1; shift ;;
     --foreground) FOREGROUND=1; shift ;;
@@ -94,6 +97,7 @@ mkdir -p "$(dirname "$LOG")"
 URL="http://127.0.0.1:$PORT/"
 OPEN_URL="$URL"
 if [ "$OPEN_DOWNLOAD" -eq 1 ]; then OPEN_URL="${URL}#download"; fi
+if [ "$OPEN_DEFENSE" -eq 1 ]; then OPEN_URL="${URL}defense"; fi
 
 cd "$PROJECT_ROOT"
 if [ "$FOREGROUND" -eq 1 ]; then
@@ -128,7 +132,9 @@ if [ "$DO_OPEN" -eq 1 ]; then
   fi
   echo "==> 已请求浏览器打开：$OPEN_URL"
 fi
-if [ "$OPEN_DOWNLOAD" -eq 1 ]; then
+if [ "$OPEN_DEFENSE" -eq 1 ]; then
+  echo "==> 开题答辩总览：${URL}defense"
+elif [ "$OPEN_DOWNLOAD" -eq 1 ]; then
   echo "==> 原始数据采集区：${URL}#download"
 else
   echo "==> 原始数据观测台：${URL}（页面内“从原始 HTTPS 源下载”区域）"

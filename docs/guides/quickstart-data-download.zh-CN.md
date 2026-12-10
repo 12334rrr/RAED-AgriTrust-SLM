@@ -165,6 +165,7 @@ cd /path/to/RAED-AgriTrust-SLM
 
 bash -n scripts/start_frontend_anaconda.sh
 PYTHONPATH=src python -m unittest tests.test_pipeline_download -v
+PYTHONPATH=src python -m unittest tests.test_raw_only -v
 PYTHONPATH=src python scripts/download_pipeline_source.py --list
 PYTHONPATH=src python scripts/download_pipeline_source.py \
   --source hse-authorisation-products-20261104-01 \
@@ -172,3 +173,18 @@ PYTHONPATH=src python scripts/download_pipeline_source.py \
 ```
 
 页面能打开、来源清单非空、脚本下载返回码为 0 且报告中每个对象的 `ok=true`，即认为采集下载链路可用。`verify-all` 属于仓库证据校验，需在完整检出环境中单独运行。
+
+## 十、开题答辩演示入口
+
+```bash
+bash scripts/start_frontend_anaconda.sh --defense
+```
+
+脚本启动后直接打开 <http://127.0.0.1:8767/defense>。该页是静态研究与系统总览，包含：
+
+- R1–R5 任务书目标、历史盘点口径与当前状态（明确“历史盘点 ≠ 正式合格”）；
+- 全量统一的规模数据、18 阶段流水线与技术路线；
+- 本机实时原始文件数、字节数、顶层来源数和可下载对象数；
+- 原始数据浏览、原始源下载、脚本校验的现场演示顺序。
+
+页面只读取仓库已提交文档和 `data/raw` 实时统计，不依赖已删除的加工数据。干净克隆后没有 `data/` 也能启动：看板会自动创建空的 `data/raw`，再点击下载区即可现场演示从原始源下载。答辩时建议按“总览页 → 原始数据页 → 下载一个对象 → 展示校验报告”的顺序操作。
