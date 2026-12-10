@@ -2343,6 +2343,25 @@
       "expected_sha256": "ae4e6abf920ad72cf645c2625f4c0701984c17eaed0859a8e65a152b91ba95ac",
       "max_bytes": 11580,
       "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "dataset": "英国OGL v3许可证据[政策元数据:不计农业知识]",
+      "format": "html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-ogl-official-policy",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "object_id": "350775656d48ed2b75c653ce",
+      "path": "data/raw/external/govuk/global-govuk-policy-evidence-20261027-01/ogl-v3.html",
+      "max_bytes": 10450,
+      "expected_bytes": 10450,
+      "expected_sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5"
     }
   ],
   "allowed_hosts": [
@@ -2350,9 +2369,9 @@
     "www.gov.uk",
     "www.nationalarchives.gov.uk"
   ],
-  "max_requests": 244,
+  "max_requests": 246,
   "max_attempts": 2,
-  "max_transfer_bytes": 5891650,
+  "max_transfer_bytes": 5912550,
   "min_interval_seconds": 2,
   "timeout_seconds": 35,
   "expanded_max_bytes": 536870912,

@@ -1,0 +1,383 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "hf-frozen-20261211",
+  "spend_cap": 0,
+  "allowed_hosts": [
+    "huggingface.co",
+    "us.aws.cdn.hf.co",
+    "cas-bridge.xethub.hf.co",
+    "cdn-lfs.huggingface.co"
+  ],
+  "sources": [
+    {
+      "source_id": "agmmu-agmmu-v1",
+      "official_entry_url": "https://huggingface.co/datasets/AgMMU/AgMMU_v1",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked"
+    },
+    {
+      "source_id": "ai4agr-crop-benchmark",
+      "official_entry_url": "https://huggingface.co/datasets/AI4Agr/CROP-benchmark",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked"
+    },
+    {
+      "source_id": "ai4agr-crop-dataset",
+      "official_entry_url": "https://huggingface.co/datasets/AI4Agr/CROP-dataset",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked"
+    },
+    {
+      "source_id": "raiyankhaan-krishokchat",
+      "official_entry_url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "3349d9c64e17e289eb36a2ce",
+      "format": "file",
+      "path": "data/raw/hf/agmmu_README.md",
+      "url": "https://huggingface.co/datasets/AgMMU/AgMMU_v1/resolve/5ed358c0ec9649cec604661142e340596c6fcf97/README.md",
+      "source_id": "agmmu-agmmu-v1",
+      "expected_bytes": 3736,
+      "max_bytes": 3736,
+      "expected_sha256": "9e44fdd117f027320f5ef2659a1282f8958233e12f17383bab71f07bfc2f80b3",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc",
+      "upstream_release": "5ed358c0ec9649cec604661142e340596c6fcf97"
+    },
+    {
+      "object_id": "3c2a9596c1ab3dcf3aa4edf7",
+      "format": "json",
+      "path": "data/raw/hf/agmmu_e_filtered_hf1.json",
+      "url": "https://huggingface.co/datasets/AgMMU/AgMMU_v1/resolve/5ed358c0ec9649cec604661142e340596c6fcf97/agmmu_e_filtered_hf1.json",
+      "source_id": "agmmu-agmmu-v1",
+      "expected_bytes": 594738,
+      "max_bytes": 594738,
+      "expected_sha256": "541d1024e8cc24edde4154bab573eb7cc89f3a514c65c8306ca53d1673b2ce46",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc",
+      "upstream_release": "5ed358c0ec9649cec604661142e340596c6fcf97"
+    },
+    {
+      "object_id": "c17a45bc84130bf6a30d2423",
+      "format": "json",
+      "path": "data/raw/hf/crop_benchmark.json",
+      "url": "https://huggingface.co/datasets/AI4Agr/CROP-benchmark/resolve/1b569e9fec64fc7ad868e6e383fa9846b00ce69d/test/benchmark.json",
+      "source_id": "ai4agr-crop-benchmark",
+      "expected_bytes": 4578477,
+      "max_bytes": 4578477,
+      "expected_sha256": "6e54ce43a29de40eb0cf8ca983b61d81c84bda6344b9d100a0fdc8e8fdb91327",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-nc-4.0",
+      "upstream_release": "1b569e9fec64fc7ad868e6e383fa9846b00ce69d"
+    },
+    {
+      "object_id": "5cb1f1d02b7b4b790df32f8c",
+      "format": "file",
+      "path": "data/raw/hf/crop_benchmark_README.md",
+      "url": "https://huggingface.co/datasets/AI4Agr/CROP-benchmark/resolve/1b569e9fec64fc7ad868e6e383fa9846b00ce69d/README.md",
+      "source_id": "ai4agr-crop-benchmark",
+      "expected_bytes": 1797,
+      "max_bytes": 1797,
+      "expected_sha256": "6e720a37d42c8452b92bba6627b8ab92ac361684efac666228552fef5e502840",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-nc-4.0",
+      "upstream_release": "1b569e9fec64fc7ad868e6e383fa9846b00ce69d"
+    },
+    {
+      "object_id": "9fd734b07675daf669864b17",
+      "format": "file",
+      "path": "data/raw/hf/crop_dataset_README.md",
+      "url": "https://huggingface.co/datasets/AI4Agr/CROP-dataset/resolve/b2eae31f0462d6bd617928cc1b255a09fc957f64/README.md",
+      "source_id": "ai4agr-crop-dataset",
+      "expected_bytes": 5160,
+      "max_bytes": 5160,
+      "expected_sha256": "e0796636c5d4b9681fa44a1c32b328ca58e24f9c09d6496031340705285ba473",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-nc-4.0",
+      "upstream_release": "b2eae31f0462d6bd617928cc1b255a09fc957f64"
+    },
+    {
+      "object_id": "7c61c78c01f714d081e9c753",
+      "format": "file",
+      "path": "data/raw/hf/krishok_DATASHEET.md",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/DATASHEET.md",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 12673,
+      "max_bytes": 12673,
+      "expected_sha256": "fbde8d30672a54d0b9d5580ffed3a81c490c6fc88643857494af53167738cfc9",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "cbae90ff6bb06e6a30e0aa17",
+      "format": "file",
+      "path": "data/raw/hf/krishok_DATA_LICENSE",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/DATA_LICENSE",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 18653,
+      "max_bytes": 18653,
+      "expected_sha256": "1234f8eaba93ce4aac71a026a0632871a99eacefb27c69bd2f6c8a3af3da2698",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "b72583a3562476c7c8c17b74",
+      "format": "file",
+      "path": "data/raw/hf/krishok_README.md",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/README.md",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 16133,
+      "max_bytes": 16133,
+      "expected_sha256": "6b553d372dcc87fac65a26583fabd992e1fb9be2784e53597cfcd6da732c84b4",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "973811610954806ee12e4a5f",
+      "format": "file",
+      "path": "data/raw/hf/krishok_eval_350.jsonl",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/farmer_benchmark/eval_350.jsonl",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 1967686,
+      "max_bytes": 1967686,
+      "expected_sha256": "0ac33d4fcd8ee500b7124aeb5466b531ed1ed06a65b2de3ddfd23e8218d13a25",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "3cc87aa4e2f9a887745410d4",
+      "format": "file",
+      "path": "data/raw/hf/krishok_full_1000.jsonl",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/farmer_benchmark/full_1000.jsonl",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 5648266,
+      "max_bytes": 5648266,
+      "expected_sha256": "e2adc30d69aed9dee1d1b3f5f0ebf7584861b1df9c687b1b32812b6215a7b7aa",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "b0871cf81841f9c1babc3598",
+      "format": "json",
+      "path": "data/raw/hf/krishok_gq_schema.json",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/general_qa/schema.json",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 3549,
+      "max_bytes": 3549,
+      "expected_sha256": "eeb1a245b5e4b292f2d806405eb6689f5045311cd072eb1cabd15bdbf9d24c13",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "3317869a568a505f0cbe96f4",
+      "format": "file",
+      "path": "data/raw/hf/krishok_officer_verified_69.jsonl",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/farmer_benchmark/officer_verified_69.jsonl",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 750714,
+      "max_bytes": 750714,
+      "expected_sha256": "24dcd87ff18f7bcaf794c4c436684f11238333d46a1c32365dce1c9a9dc27be8",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "4c8ca5d25341606b98a6407d",
+      "format": "json",
+      "path": "data/raw/hf/krishok_slots.json",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/safety_qa/slots.json",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 1870,
+      "max_bytes": 1870,
+      "expected_sha256": "f00faa765059c11d905d7bb763b868af345c58a7d114abde2d338107a12a6b53",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "b85418423dd4550c7ae28477",
+      "format": "file",
+      "path": "data/raw/hf/krishok_t3_refusal.jsonl",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/safety_qa/t3_refusal.jsonl",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 3636107,
+      "max_bytes": 3636107,
+      "expected_sha256": "27acdb644c9e379436439b80be62c25bf0c942db2a7657e0df1035248f6c0bb9",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "c156f6aedbb2594021648735",
+      "format": "file",
+      "path": "data/raw/hf/krishok_t4_requery.jsonl",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/safety_qa/t4_requery.jsonl",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 15854076,
+      "max_bytes": 15854076,
+      "expected_sha256": "a578023429cf3cc48a5954fc2a8438e8f3c48dad5a13631e40a384e07db0c2fa",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    },
+    {
+      "object_id": "a76e27aa154103e5db97b06a",
+      "format": "json",
+      "path": "data/raw/hf/krishok_taxonomy.json",
+      "url": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat/resolve/34f531033e6c09b92d2f95904347b5e8de888ac1/safety_qa/taxonomy.json",
+      "source_id": "raiyankhaan-krishokchat",
+      "expected_bytes": 7136,
+      "max_bytes": 7136,
+      "expected_sha256": "a2b9040c7faa84504582344ad6cbced29236ad6568fa3ec1437cf4a9d23194b8",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "Hugging Face 公开固定版本 [原件：后续用途待审]",
+      "license_name": "cc-by-4.0",
+      "upstream_release": "34f531033e6c09b92d2f95904347b5e8de888ac1"
+    }
+  ],
+  "min_interval_seconds": 1,
+  "timeout_seconds": 40,
+  "max_attempts": 2,
+  "max_requests": 32,
+  "max_transfer_bytes": 66201542,
+  "reserve_bytes": 268435456,
+  "expanded_max_bytes": 33554432,
+  "scope": "官方 HTTPS 下载路径，内容按 2026-12-10 冻结基线的长度和 SHA-256 校验。"
+}

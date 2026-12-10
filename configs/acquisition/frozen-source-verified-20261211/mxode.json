@@ -1,0 +1,47 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "mxode-afaf-frozen-20261211",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "source_id": "mxode-afaf-d56cf92",
+      "official_entry_url": "https://huggingface.co/datasets/Mxode/Chinese-QA-Agriculture_Forestry_Animal_Husbandry_Fishery",
+      "status": "eligible_for_download",
+      "review_method": "official_public_lfs_oid_checked"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "mxode-parquet",
+      "source_id": "mxode-afaf-d56cf92",
+      "path": "data/raw/external/mxode-chinese-qa-afaf.parquet",
+      "url": "https://huggingface.co/datasets/Mxode/Chinese-QA-Agriculture_Forestry_Animal_Husbandry_Fishery/resolve/d56cf92733cab91615669c7febf8d7f8b86c54b2/Chinese-QA-AFAF-train-v2.parquet",
+      "format": "parquet",
+      "max_bytes": 172426479,
+      "expected_bytes": 172426479,
+      "expected_sha256": "676f0f3e44ae029476ff2b9055f6151d2a2b945b7908cbbbc21357fa4389061d",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "license_name": "CC BY-SA 4.0",
+      "dataset": "Mxode 农业问答初始 Parquet [原件：后续用途待审]",
+      "dashboard_version": "d56cf92733cab91615669c7febf8d7f8b86c54b2"
+    }
+  ],
+  "allowed_hosts": [
+    "huggingface.co",
+    "us.aws.cdn.hf.co"
+  ],
+  "max_requests": 2,
+  "max_attempts": 2,
+  "max_transfer_bytes": 344852958,
+  "expanded_max_bytes": 172426479,
+  "min_interval_seconds": 1,
+  "timeout_seconds": 120,
+  "reserve_bytes": 268435456
+}

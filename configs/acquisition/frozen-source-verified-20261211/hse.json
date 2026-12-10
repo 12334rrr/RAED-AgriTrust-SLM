@@ -1,0 +1,124 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "hse-frozen-20261211",
+  "spend_cap": 0,
+  "allowed_hosts": [
+    "www.hse.gov.uk",
+    "www.nationalarchives.gov.uk",
+    "nationalarchives.gov.uk",
+    "secure.pesticides.gov.uk"
+  ],
+  "sources": [
+    {
+      "source_id": "hse",
+      "official_entry_url": "https://www.hse.gov.uk/help/copyright.htm",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "7a5b574ac429f4e8577e4386",
+      "format": "html",
+      "path": "data/raw/external/hse/r2-hse-procedures-20261123-01/agriculture.html",
+      "url": "https://www.hse.gov.uk/agriculture/topics/pesticides.htm",
+      "source_id": "hse",
+      "expected_bytes": 42631,
+      "max_bytes": 42631,
+      "expected_sha256": "d9755bc1fd196ffb98bcab21f7741610575b837da0153bdb64005dada6612ba3",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "HSE 公共程序与许可证据"
+    },
+    {
+      "object_id": "3b79de1f212528f7323d380d",
+      "format": "html",
+      "path": "data/raw/external/hse/r2-hse-procedures-20261123-01/licence.html",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "source_id": "hse",
+      "expected_bytes": 10450,
+      "max_bytes": 10450,
+      "expected_sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "HSE 公共程序与许可证据"
+    },
+    {
+      "object_id": "35d1f15ad5cd2dc773409fcf",
+      "format": "file",
+      "path": "data/raw/external/hse/pesticide-evidence-20261104-01/www.hse.gov.uk-robots.txt",
+      "url": "https://www.hse.gov.uk/robots.txt",
+      "source_id": "hse",
+      "expected_bytes": 975,
+      "max_bytes": 975,
+      "expected_sha256": "1ee4f6b052e21d81c354359caddf6daf334aa7dddb8b01e39a1e71e834f43fdd",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "HSE 公共程序与许可证据"
+    },
+    {
+      "format": "html",
+      "url": "https://secure.pesticides.gov.uk/approvaldocs/",
+      "source_id": "hse",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "HSE 公共程序与许可证据",
+      "object_id": "e20a4fe4217ab0516fb5fb98",
+      "path": "data/raw/external/hse/pesticide-evidence-20261104-01/approval-index.html",
+      "max_bytes": 7768,
+      "expected_bytes": 7768,
+      "expected_sha256": "578a566855341b7506a98813ce0f32d37c1a876e570ad35b3d0d476731b34adb"
+    },
+    {
+      "format": "html",
+      "url": "https://secure.pesticides.gov.uk/approvaldocs/PublicDocSearch.aspx",
+      "source_id": "hse",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "dataset": "HSE 公共程序与许可证据",
+      "object_id": "c3f781900f5974e1ee8182c6",
+      "path": "data/raw/external/hse/pesticide-evidence-20261104-01/public-doc-search.html",
+      "max_bytes": 8959,
+      "expected_bytes": 8959,
+      "expected_sha256": "293b39d37a4b11b021d4565fc303dda76ebd3a11dbfd0d8a05bcd3e5054e49d2"
+    }
+  ],
+  "min_interval_seconds": 2,
+  "timeout_seconds": 40,
+  "max_attempts": 2,
+  "max_requests": 10,
+  "max_transfer_bytes": 141566,
+  "reserve_bytes": 268435456,
+  "expanded_max_bytes": 33554432,
+  "scope": "官方 HTTPS 下载路径，内容按 2026-12-10 冻结基线的长度和 SHA-256 校验。"
+}

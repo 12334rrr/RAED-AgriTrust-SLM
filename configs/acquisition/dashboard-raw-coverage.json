@@ -159,14 +159,14 @@
       "baseline_bytes": 7388648204,
       "provenance_mapped": 10154,
       "queue_mapped": 2954,
-      "blocked": 10031,
+      "blocked": 10030,
       "needs_authorized_version_recipe": 7200,
       "needs_fixed_version_or_sha256": 2953,
       "excluded": 5,
       "excluded_bytes": 938863,
       "excluded_partial": 5,
-      "configured_files": 123,
-      "configured_bytes": 2946709
+      "configured_files": 124,
+      "configured_bytes": 2957159
     },
     "hf": {
       "disk_entries": 17,
@@ -175,8 +175,10 @@
       "baseline_bytes": 33102806,
       "provenance_mapped": 0,
       "queue_mapped": 0,
-      "blocked": 17,
-      "needs_object_provenance": 17
+      "blocked": 1,
+      "needs_object_provenance": 17,
+      "configured_files": 16,
+      "configured_bytes": 33100771
     },
     "hse": {
       "disk_entries": 342,
@@ -185,9 +187,9 @@
       "baseline_bytes": 30672235,
       "provenance_mapped": 328,
       "queue_mapped": 317,
-      "configured_files": 317,
-      "configured_bytes": 29951140,
-      "blocked": 24,
+      "configured_files": 322,
+      "configured_bytes": 30021923,
+      "blocked": 19,
       "needs_authorized_version_recipe": 11,
       "needs_object_provenance": 13,
       "excluded": 1,
@@ -225,8 +227,10 @@
       "baseline_bytes": 172426479,
       "provenance_mapped": 0,
       "queue_mapped": 0,
-      "blocked": 1,
-      "needs_object_provenance": 1
+      "blocked": 0,
+      "needs_object_provenance": 1,
+      "configured_files": 1,
+      "configured_bytes": 172426479
     },
     "openstd": {
       "disk_entries": 1,
@@ -346,11 +350,11 @@
   "baseline_bytes": 98428037574,
   "provenance_mapped": 106097,
   "queue_mapped": 7901,
-  "blocked": 161621,
+  "blocked": 161598,
   "needs_object_provenance": 58361,
   "needs_authorized_version_recipe": 98196,
-  "configured_files": 2837,
-  "configured_bytes": 63073483200,
+  "configured_files": 2860,
+  "configured_bytes": 63279091683,
   "excluded": 564,
   "excluded_bytes": 1147755402,
   "excluded_partial": 564,
