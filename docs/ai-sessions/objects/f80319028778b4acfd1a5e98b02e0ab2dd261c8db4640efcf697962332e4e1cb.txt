@@ -1,0 +1,136 @@
+{
+  "schema": "dashboard-display-verification-v1",
+  "api": {
+    "files": 164448,
+    "bytes": 98331568582,
+    "preview_api_success": 5200,
+    "distinct_pmcids": 5200,
+    "families": {
+      "wikipedia": 22,
+      "agris_ods": 1243,
+      "worldbank": 3488,
+      "pmc": 113049,
+      "govuk": 10154,
+      "cgspace": 8973,
+      "faostat": 70,
+      "ilri": 14126,
+      "discovered": 10967,
+      "worldbank-documents": 377,
+      "mxode-chinese-qa-afaf.parquet": 1,
+      "agrovoc": 1,
+      "agmmu": 17,
+      "figshare": 1407,
+      "hf": 17,
+      "hse": 341,
+      "agrieval": 18,
+      "cropdp-kg": 8,
+      "the-crop": 131,
+      "peqqs-15631486": 5,
+      "standards": 2,
+      "agribench": 3,
+      "lived": 9,
+      "compliance": 5,
+      "chinapesticide": 1,
+      "openstd": 1,
+      "usda-agdata": 2,
+      "pmc-discovery": 10
+    },
+    "types": {
+      "json": 78834,
+      "xml": 54600,
+      "web": 25876,
+      "document": 2654,
+      "text": 1385,
+      "other": 704,
+      "code": 131,
+      "archive": 123,
+      "table": 96,
+      "image": 45
+    },
+    "seconds": 10.61
+  },
+  "browser": {
+    "checked_types": [
+      "JSON / JSONL",
+      "XML / RDF",
+      "网页",
+      "文档",
+      "文本与许可",
+      "其他",
+      "代码与配置",
+      "归档",
+      "表格",
+      "图片"
+    ],
+    "types_opened": 10,
+    "mobile_width": 390,
+    "mobile_horizontal_overflow": false,
+    "desktop_width": 1440,
+    "previewable": 5200,
+    "errors": [],
+    "downloads": [
+      {
+        "source": "pmc-metadata-20261024",
+        "id": "26918a056fca",
+        "path": "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC12806879.1.json",
+        "sha256": "ac7e3c66fc440deb2b197875e58d9ee151fe710dcb358bff5c4a09e50902f5c6"
+      },
+      {
+        "source": "faostat-20261024",
+        "id": "f8adf79f82d8",
+        "path": "data/raw/external/faostat/global-faostat-20261024-01/AF.zip",
+        "sha256": "03214dbf97e1094222c816d22050ad835a44328a90d39e3dd026943108a3af51"
+      },
+      {
+        "source": "hse-authorisation-products-20261104-02",
+        "id": "db8d05718601",
+        "path": "data/raw/pipeline-download/hse-authorisation-products-20261104-02/product-30590.html",
+        "sha256": "59ad4b2973540053b64e4d502d922540fd5b796772937f06ac0111b56b6f61c0"
+      },
+      {
+        "source": "cgspace-frozen-demo",
+        "id": "9c17995cc03b",
+        "path": "data/raw/external/cgspace/global-cgspace-docs-20261025-041-public-remainder/assets/cdbb572c-3d4a-4705-b8e2-47bb857c7dc9.txt",
+        "sha256": "1b1ad322f8bcd1e163226513a0f715b0ee5ee5177c95af4d1e52d58f74769a59"
+      },
+      {
+        "source": "govuk-frozen-demo",
+        "id": "d78aeeb1f8dc",
+        "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60.csv",
+        "sha256": "771b0e7a1fc674be03f320306707bf2795ddad523d2f7cfb490857dceb00ddd6"
+      }
+    ]
+  },
+  "source_checks": {
+    "families": {
+      "reachable": 20,
+      "timeout": 1,
+      "network_error": 5,
+      "http_error": 2
+    },
+    "objects": {
+      "reachable": 14,
+      "http_error": 3
+    },
+    "discovered_hosts": {
+      "network_error": 38,
+      "reachable": 17,
+      "timeout": 3,
+      "redirect_scope": 1,
+      "http_error": 2
+    },
+    "frozen_get_samples": {
+      "different": 4,
+      "matched": 3,
+      "unavailable": 3,
+      "http_error": 1
+    }
+  },
+  "regression": {
+    "focused_passed": 39,
+    "full_run": 1128,
+    "skipped": 18,
+    "failures": 0,
+    "errors": 0
+  }
+}

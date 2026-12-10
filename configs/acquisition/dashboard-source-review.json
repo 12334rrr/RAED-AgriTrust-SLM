@@ -1,0 +1,590 @@
+{
+  "schema": "dashboard-source-review-v1",
+  "checked_at": "2026-12-10T13:50:52+00:00",
+  "scope": "head_public_entry_or_registered_object",
+  "families": {
+    "agmmu": {
+      "name": "AgMMU",
+      "entry": "https://github.com/AgMMU/AgMMU",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "agribench": {
+      "name": "AgriBench",
+      "entry": "https://github.com/YanPioneer/AgriEval",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "agrieval": {
+      "name": "AgriEval",
+      "entry": "https://huggingface.co/datasets/PaperHarvester/AgriEval",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "agris_ods": {
+      "name": "FAO AGRIS ODS",
+      "entry": "https://www.fao.org/agris/download",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "agrovoc": {
+      "name": "FAO AGROVOC",
+      "entry": "https://www.fao.org/agrovoc/index.php/access",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "cgspace": {
+      "name": "CGIAR CGSpace",
+      "entry": "https://cgspace.cgiar.org/server/api",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "chinapesticide": {
+      "name": "中国农药信息",
+      "entry": "https://www.icama.org.cn/",
+      "state": "timeout"
+    },
+    "compliance": {
+      "name": "Creative Commons 许可凭据",
+      "entry": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "cropdp-kg": {
+      "name": "CropDP-KG",
+      "entry": "https://github.com/dadadaray/CropDP-KG/tree/CropDP-KG-originData",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "discovered": {
+      "name": "发现网页与农技入口",
+      "entry": "https://www.natesc.org.cn/",
+      "state": "network_error"
+    },
+    "faostat": {
+      "name": "FAOSTAT",
+      "entry": "https://www.fao.org/faostat/en/",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "figshare": {
+      "name": "Figshare",
+      "entry": "https://api.figshare.com/v2/oai?verb=ListSets",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "govuk": {
+      "name": "GOV.UK",
+      "entry": "https://www.gov.uk/environment/food-and-farming",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hf": {
+      "name": "Hugging Face 数据集",
+      "entry": "https://huggingface.co/datasets/RaiyanKhaan/KrishokChat",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hse": {
+      "name": "HSE 历史农药登记",
+      "entry": "https://secure.pesticides.gov.uk/pestreg/ProdSearch.asp",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "ilri": {
+      "name": "ILRI",
+      "entry": "https://www.ilri.org/rights-and-permissions",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "lived": {
+      "name": "LIVED",
+      "entry": "https://github.com/llmlivestock/LIVED",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "mxode-chinese-qa-afaf.parquet": {
+      "name": "Mxode 农业问答",
+      "entry": "https://huggingface.co/datasets/Mxode/Chinese-QA-Agriculture_Forestry_Animal_Husbandry_Fishery",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "openstd": {
+      "name": "国家标准公开目录",
+      "entry": "https://openstd.samr.gov.cn/",
+      "state": "network_error"
+    },
+    "peqqs-15631486": {
+      "name": "PEQQS",
+      "entry": "https://zenodo.org/records/15631486",
+      "state": "http_error",
+      "http": 403,
+      "method": "GET"
+    },
+    "pmc": {
+      "name": "PubMed Central",
+      "entry": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+      "state": "reachable",
+      "http": 200,
+      "method": "GET"
+    },
+    "pmc-discovery": {
+      "name": "PMC / Europe PMC 检索回执",
+      "entry": "https://www.ebi.ac.uk/EuropePMC/webservices/rest/search?query=agriculture&pageSize=1&format=json",
+      "state": "http_error",
+      "http": 404,
+      "method": "GET"
+    },
+    "standards": {
+      "name": "农业标准与安全证据",
+      "entry": "https://www.moa.gov.cn/",
+      "state": "network_error"
+    },
+    "the-crop": {
+      "name": "The Crop",
+      "entry": "https://github.com/RenqiChen/The_Crop",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "usda-agdata": {
+      "name": "USDA Ag Data Commons",
+      "entry": "https://www.nal.usda.gov/services/agdatacommons",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "wikipedia": {
+      "name": "Wikimedia 导出",
+      "entry": "https://dumps.wikimedia.org/",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "worldbank": {
+      "name": "世界银行指标",
+      "entry": "https://api.worldbank.org/v2/source/57?format=json",
+      "state": "network_error"
+    },
+    "worldbank-documents": {
+      "name": "世界银行文档",
+      "entry": "https://documents.worldbank.org/en/publication/documents-reports/api",
+      "state": "network_error"
+    }
+  },
+  "discovered_hosts": {
+    "nync.jiangxi.gov.cn": {
+      "state": "network_error"
+    },
+    "ipm.ucanr.edu": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "nyncj.wuhan.gov.cn": {
+      "state": "network_error"
+    },
+    "www.ricedata.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "www.epa.gov": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "nynct.henan.gov.cn": {
+      "state": "network_error"
+    },
+    "nync.ln.gov.cn": {
+      "state": "network_error"
+    },
+    "nmt.nmg.gov.cn": {
+      "state": "network_error"
+    },
+    "fgs.moa.gov.cn": {
+      "state": "network_error"
+    },
+    "stb.mae.edu.cn": {
+      "state": "timeout"
+    },
+    "www.aqsc.agri.cn": {
+      "state": "network_error"
+    },
+    "www.agritech.org.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "sitem.herts.ac.uk": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "nynct.nx.gov.cn": {
+      "state": "network_error"
+    },
+    "www.caas.cn": {
+      "state": "network_error"
+    },
+    "gd.eppo.int": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "nynct.hlj.gov.cn": {
+      "state": "network_error"
+    },
+    "www.moa.gov.cn": {
+      "state": "network_error"
+    },
+    "dara.gd.gov.cn": {
+      "state": "network_error"
+    },
+    "nynct.shaanxi.gov.cn": {
+      "state": "network_error"
+    },
+    "nynct.guizhou.gov.cn": {
+      "state": "network_error"
+    },
+    "nynct.zj.gov.cn": {
+      "state": "network_error"
+    },
+    "nyt.hubei.gov.cn": {
+      "state": "network_error"
+    },
+    "nync.hebei.gov.cn": {
+      "state": "network_error"
+    },
+    "www.hnagri.org.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "www.zaas.ac.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "nynct.shanxi.gov.cn": {
+      "state": "network_error"
+    },
+    "nync.shandong.gov.cn": {
+      "state": "network_error"
+    },
+    "agri.hunan.gov.cn": {
+      "state": "network_error"
+    },
+    "sj.qq.com": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "nynct.fujian.gov.cn": {
+      "state": "network_error"
+    },
+    "www.jaas.ac.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "www.canr.msu.edu": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "www.agri.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "12316.agri.cn": {
+      "state": "network_error"
+    },
+    "nync.tj.gov.cn": {
+      "state": "network_error"
+    },
+    "policy.mofcom.gov.cn": {
+      "state": "network_error"
+    },
+    "agri.jl.gov.cn": {
+      "state": "network_error"
+    },
+    "www.gdaas.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "pubag.nal.usda.gov": {
+      "state": "redirect_scope"
+    },
+    "www.natesc.org.cn": {
+      "state": "network_error"
+    },
+    "nynct.sc.gov.cn": {
+      "state": "network_error"
+    },
+    "tljq.gov.cn": {
+      "state": "network_error"
+    },
+    "amr.sz.gov.cn": {
+      "state": "network_error"
+    },
+    "nyncw.sh.gov.cn": {
+      "state": "network_error"
+    },
+    "kjs.moa.gov.cn": {
+      "state": "network_error"
+    },
+    "nynct.xinjiang.gov.cn": {
+      "state": "network_error"
+    },
+    "www.saas.ac.cn": {
+      "state": "timeout"
+    },
+    "www.agricoop.cn": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "nyncw.cq.gov.cn": {
+      "state": "network_error"
+    },
+    "njhs.moa.gov.cn": {
+      "state": "network_error"
+    },
+    "www.plantwise.org": {
+      "state": "network_error"
+    },
+    "nyncj.beijing.gov.cn": {
+      "state": "network_error"
+    },
+    "nynct.jiangsu.gov.cn": {
+      "state": "network_error"
+    },
+    "openknowledge.fao.org": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "agrilifeextension.tamu.edu": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "www.chinariceinfo.com": {
+      "state": "timeout"
+    },
+    "nynct.qinghai.gov.cn": {
+      "state": "network_error"
+    },
+    "ohioline.osu.edu": {
+      "state": "http_error",
+      "http": 403,
+      "method": "HEAD"
+    },
+    "extension.usu.edu": {
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "sppt.cfsa.net.cn_8086": {
+      "state": "http_error",
+      "http": 403,
+      "method": "HEAD"
+    }
+  },
+  "objects": {
+    "hse-authorisation-notices-20261104-01": {
+      "family": "hse",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hse-authorisation-products-20261104-01": {
+      "family": "hse",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hse-authorisation-products-20261104-02": {
+      "family": "hse",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hse-original-notices": {
+      "family": "hse",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hse-original-products-01": {
+      "family": "hse",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hse-original-products-02": {
+      "family": "hse",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "pmc-inventory-20261023": {
+      "family": "pmc",
+      "state": "http_error",
+      "http": 404,
+      "method": "HEAD"
+    },
+    "agris-ods-historical": {
+      "family": "agris_ods",
+      "state": "http_error",
+      "http": 405,
+      "method": "HEAD"
+    },
+    "agris-ods-20261026": {
+      "family": "agris_ods",
+      "state": "http_error",
+      "http": 405,
+      "method": "HEAD"
+    },
+    "wikimedia-20261001": {
+      "family": "wikipedia",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "faostat-20261024": {
+      "family": "faostat",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "agrovoc-20261007": {
+      "family": "agrovoc",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "pmc-metadata-20261024": {
+      "family": "pmc",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "govuk-public-assets": {
+      "family": "govuk",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "cgspace-public-item": {
+      "family": "cgspace",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hf-crop-benchmark": {
+      "family": "hf",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    },
+    "hf-agmmu": {
+      "family": "agmmu",
+      "state": "reachable",
+      "http": 200,
+      "method": "HEAD"
+    }
+  },
+  "frozen_get_samples": {
+    "agris_ods": {
+      "method": "GET",
+      "state": "different",
+      "bytes": 2379,
+      "actual_bytes": 3520,
+      "http": 200
+    },
+    "cgspace": {
+      "method": "GET",
+      "state": "matched",
+      "bytes": 3857,
+      "actual_bytes": 3857,
+      "http": 200
+    },
+    "faostat": {
+      "method": "GET",
+      "state": "unavailable",
+      "bytes": 107107
+    },
+    "figshare": {
+      "method": "GET",
+      "state": "different",
+      "bytes": 3944,
+      "actual_bytes": 3976,
+      "http": 200
+    },
+    "govuk": {
+      "method": "GET",
+      "state": "matched",
+      "bytes": 884,
+      "actual_bytes": 884,
+      "http": 200
+    },
+    "hse": {
+      "method": "GET",
+      "state": "matched",
+      "bytes": 11664,
+      "actual_bytes": 11664,
+      "http": 200
+    },
+    "ilri": {
+      "method": "GET",
+      "state": "different",
+      "bytes": 2027,
+      "actual_bytes": 2141,
+      "http": 200
+    },
+    "pmc": {
+      "method": "GET",
+      "state": "http_error",
+      "bytes": 2566,
+      "http": 404
+    },
+    "usda-agdata": {
+      "method": "GET",
+      "state": "different",
+      "bytes": 44104,
+      "actual_bytes": 43554,
+      "http": 200
+    },
+    "worldbank": {
+      "method": "GET",
+      "state": "unavailable",
+      "bytes": 230
+    },
+    "worldbank-documents": {
+      "method": "GET",
+      "state": "unavailable",
+      "bytes": 243
+    }
+  }
+}

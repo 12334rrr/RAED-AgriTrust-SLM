@@ -502,7 +502,6 @@ class PipelineDownloadManager:
         except (ValueError, OSError):
             # Files may move between stat calls while the worker atomically promotes a part.
             return
-            return
         queue_path = self.root / "data/interim" / job["plan"]["run_id"] / "_status.json"
         try:
             rows = {row["id"]: row for row in json.loads(queue_path.read_text())["objects"]}
@@ -577,15 +576,25 @@ class PipelineDownloadManager:
         with self._lock:
             job = self._jobs.get(job_id)
             if job is None:
-                raise PipelineDownloadError("下载任务不存在或看板已重启。")
+                raise PipelineDownloadError("下载任务不存在。")
+            # The worker samples live disk progress. After a restart, sample a
+            # persisted job once so polling does not repeatedly stat every target.
+            if "targets" in job:
+                return self._public(job)
         self._refresh(job_id)
         with self._lock:
             return self._public(job)
 
-    def jobs(self) -> list[dict]:
+    def jobs(self, target_limit: int | None = None) -> list[dict]:
         with self._lock:
             ids = list(self._jobs)
-        return [self.status(job_id) for job_id in ids]
+        result = [self.status(job_id) for job_id in ids]
+        if target_limit is not None:
+            for job in result:
+                targets = job.get("targets", [])
+                job["target_count"] = len(targets)
+                job["targets"] = targets[:target_limit]
+        return result
 
     def cancel(self, job_id: str) -> dict:
         with self._lock:
@@ -615,6 +624,8 @@ class PipelineDownloadManager:
                 if self.status(job_id)["status"] in _TERMINAL:
                     break
                 time.sleep(0.1)
+            else:
+                raise PipelineDownloadError("原任务仍在取消，请等待结束后重试。")
         return self.start(source_id, object_id)
 
 

@@ -14,7 +14,9 @@ bash scripts/start_frontend_anaconda.sh --defense
 
 答辩页展示 R1–R7、历史快照和本机统计。进入“下载区”，可选 PMC 元数据、FAOSTAT 归档或 HSE 历史登记原页作为小型样例。也可选单个对象或登记批次。下载完成时，页面自动更新来源图表和文件列表；获准文本支持原文预览。首次启动本机库存为零。直接打开下载区可用 `--download`。
 
-“恢复全部原始数据”先显示冻结版本、磁盘估计和缺口，再按历史相对路径执行已配置部分。2026-12-10 物理基线 164,458 个文件，已配置 2,553 个哈希校验候选，另有 161,905 个待补。查看[覆盖口径、隔离复现与已知阻塞](docs/data/raw-recovery-20261210.zh-CN.md)和[下载中心接口](docs/data/download-center.zh-CN.md)。正式 R1–R4 仍未验收。
+“恢复全部原始数据”先显示冻结版本、磁盘估计和缺口，再按历史相对路径执行已配置部分。2026-12-10 物理基线 164,458 个文件，已配置 2,555 个哈希校验候选，另有 161,903 个待补。查看[覆盖口径、隔离复现与已知阻塞](docs/data/raw-recovery-20261210.zh-CN.md)和[下载中心接口](docs/data/download-center.zh-CN.md)。正式 R1–R4 仍未验收。
+
+本机库存现可按来源族和文件类型筛选。具备同一冻结库存时，可运行 `python scripts/build_dashboard_raw_display.py` 发布 5,200 条逐件校验的 PMC 公共元数据字段。原件和本机预览登记存于本机。首次私有 Git 检出仍从空库存开始。 [全来源与系统复核](docs/data/raw-display-review-20261210.zh-CN.md)
 
 **持续目标与统一流水线（2026-11-18）**：[控制入口、18阶段和真实完成标准](docs/data/continuous-preparation-pipeline.zh-CN.md)。总控制器已运行，R1新增302,963条已逐篇核准模型处理范围的正文进入语义审核；全量数据准备目标保持active。
 
@@ -76,9 +78,7 @@ bash scripts/start_frontend_anaconda.sh --download
 bash scripts/start_data_dashboard.sh --port 8767
 ```
 
-主界面已整合当前统一语料、正文检索/JSON详情及获取进度。本机现有服务可直接进入[统一数据观测台](http://127.0.0.1:8767/)，旧获取页会转入同一界面。
-
-打开 [本地看板](http://127.0.0.1:8767)或[可用资料库](http://127.0.0.1:8767/library)。上述命令显式使用8767；脚本原默认8765。默认读取 `rebuild-20261020-01-full`；可用 `--run-id RUN_ID --port 8766` 切换。Windows 启动方式见[看板指南](docs/data/dashboard.zh-CN.md)。
+当前启动入口打开[本地原始数据观测台](http://127.0.0.1:8767/)，使用 `--defense` 进入答辩页。下文带日期的研究视图链接保留原有验收记录。旧加工库页面需要历史工作面及匹配的加工快照，在当前原始数据服务中访问会返回 404。
 
 ```bash
 # 查询本机已发布的原文资料

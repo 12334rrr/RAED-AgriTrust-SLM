@@ -1,4 +1,7 @@
+import hashlib
 import http.client
+import json
+import os
 import tempfile
 import threading
 import unittest
@@ -18,6 +21,47 @@ class RawOnlyTests(unittest.TestCase):
             self.assertTrue((root / "data" / "raw").is_dir())
             self.assertEqual(index.files, [])
             self.assertEqual(index.total_bytes, 0)
+
+    def test_catalogue_separates_frozen_preview_and_restricted_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "data/raw/external/pmc/example/PMC123.1.json"
+            path = root / rel
+            path.parent.mkdir(parents=True)
+            body = json.dumps({"pmcid": "PMC123", "version": 1, "license_code": "CC BY",
+                               "is_retracted": False, "is_pmc_openaccess": True,
+                               "title": "Outside the allowed fields"}).encode()
+            path.write_bytes(body)
+            info = path.stat()
+            metadata = {"path": rel, "bytes": len(body), "mtime_ns": info.st_mtime_ns,
+                        "sha256": hashlib.sha256(body).hexdigest(), "source_id": "pmc-oa-s3-metadata"}
+            manifest = root / "data/manifests"
+            manifest.mkdir()
+            (manifest / "dashboard-raw-extensions.json").write_text(json.dumps({"files": [metadata]}))
+            (manifest / "dashboard-raw-display.json").write_text(json.dumps({
+                "schema": "dashboard-raw-display-v1",
+                "entries": {rel: {**metadata, "kind": "pmc-fields"}},
+            }))
+            bench = root / "data/raw/AgMMU-local/example.png"
+            bench.parent.mkdir()
+            bench.write_bytes(b"example fixture")
+            (path.parent / "example.xml.rebuild-download-partial").write_bytes(b"unfinished")
+            index = RawIndex(root)
+            self.assertEqual(len(index.files), 2)
+            self.assertEqual(index.groups["pmc"]["previewable"], 1)
+            self.assertEqual(index.page("", "", 0, 10, family="agmmu", kind="image")["total"], 1)
+            bench_rel = str(bench.resolve().relative_to(index.raw))
+            self.assertEqual(index.detail(bench_rel)["scope"], "评测侧")
+            with self.assertRaises(ValueError):
+                index.preview(bench_rel)
+            text_rel = str(path.resolve().relative_to(index.raw))
+            preview = index.preview(text_rel)
+            self.assertEqual(preview["fields"]["pmcid"], "PMC123")
+            self.assertNotIn("title", preview["fields"])
+            path.write_bytes(body.replace(b"PMC123", b"PMC456"))
+            os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
+            with self.assertRaisesRegex(ValueError, "原件内容已变化"):
+                index.preview(text_rel)
 
     def test_raw_and_defense_pages_are_served(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -42,6 +86,9 @@ class RawOnlyTests(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertIn("原始数据观测台", body)
                 self.assertIn('/defense', body)
+                self.assertIn('/assets/raw-console.css', body)
+                self.assertEqual(get('/assets/raw-console.css')[0], 200)
+                self.assertEqual(get('/api/pipeline-download/jobs?target_limit=201')[0], 400)
 
                 status, body = get("/defense")
                 self.assertEqual(status, 200)

@@ -3,18 +3,21 @@ from __future__ import annotations
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from collections import Counter
+import hashlib
 import html
 import json
 import os
 import subprocess
 from pathlib import Path
+import stat
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
 
 from .pipeline_download import (PipelineDownloadError, PipelineDownloadManager, catalog,
                                 coverage, restore_summary)
 from .registration import raw_path, runtime_receipts
-from ..data_pipeline.contract import file_hash
+from .raw_display import (DISPLAY_MANIFEST, DISPLAY_SCHEMA, excluded_name, file_type,
+                          historical_entries, pmc_fields, scope_label, source_family)
 
 _TEXT_SUFFIXES = {
     ".txt", ".json", ".jsonl", ".ndjson", ".html", ".htm", ".shtml", ".xml",
@@ -40,19 +43,18 @@ class RawIndex:
         self.raw.mkdir(parents=True, exist_ok=True)
         self._lock = RLock()
         self._historical = {}
-        manifest = self.root / "data/manifests/dashboard-raw-extensions.json"
-        if any(self.raw.iterdir()):
-            try:
-                payload = manifest.read_bytes() if manifest.is_file() else subprocess.check_output(
-                    ["git", "show", "HEAD:data/manifests/dashboard-raw-extensions.json"],
-                    cwd=self.root, stderr=subprocess.DEVNULL, timeout=10)
-                self._historical = {entry["path"]: entry for entry in json.loads(payload)["files"]}
-            except (OSError, ValueError, KeyError, subprocess.SubprocessError):
-                pass
+        self._history_pending = True
         self.refresh()
 
     def refresh(self):
         with self._lock:
+            if self._history_pending and any(self.raw.iterdir()):
+                try:
+                    self._historical = historical_entries(self.root)
+                except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                    pass
+                self._history_pending = False
+            approved = self._load_display()
             planned = {obj["path"]: (source["family"], source["run_id"])
                        for source in catalog(self.root)["items"] for obj in source["objects"]}
             receipts = {}
@@ -62,16 +64,16 @@ class RawIndex:
                     receipts[entry["path"], entry["mtime_ns"], entry["bytes"]] = entry
                 except (OSError, ValueError, KeyError):
                     continue
-            files, entries, formats, groups = [], {}, Counter(), {}
+            files, entries, formats, types, groups = [], {}, Counter(), Counter(), {}
             for folder, _dirs, names in os.walk(self.raw):
                 for name in names:
-                    if name.endswith((".part", ".tmp", ".lock")) or name in {".DS_Store", "Thumbs.db", "desktop.ini"}:
+                    if excluded_name(name):
                         continue
                     path = Path(folder) / name
-                    if path.is_symlink() or not path.is_file():
-                        continue
                     try:
-                        info = path.stat()
+                        info = path.lstat()
+                        if not stat.S_ISREG(info.st_mode):
+                            continue
                     except OSError:
                         continue
                     rel = path.relative_to(self.root).as_posix()
@@ -82,26 +84,42 @@ class RawIndex:
                         receipt = None
                     frozen = historical.get("mtime_ns") == info.st_mtime_ns and historical.get("bytes") == info.st_size
                     entry = receipt or historical
-                    group, version = planned.get(rel, (self._fallback_family(path.relative_to(self.raw)), None))
-                    source_id = entry.get("source_id") or group
-                    item = {"path": path.relative_to(self.raw).as_posix(), "bytes": info.st_size,
-                            "mtime_ns": info.st_mtime_ns, "source_id": source_id,
+                    relative = path.relative_to(self.raw)
+                    family, version = planned.get(rel, (source_family(relative), None))
+                    source_id = entry.get("source_id") or family
+                    review = approved.get(rel, {})
+                    pinned_preview = (frozen and old_pin and review.get("sha256") == old_pin
+                                      and review.get("bytes") == info.st_size
+                                      and review.get("mtime_ns") == info.st_mtime_ns
+                                      and historical.get("source_id") == "pmc-oa-s3-metadata"
+                                      and review.get("kind") == "pmc-fields")
+                    permit = review if pinned_preview else receipt if receipt and receipt.get("display") else None
+                    dataset = entry.get("dataset", "")
+                    item = {"path": relative.as_posix(), "bytes": info.st_size,
+                            "mtime_ns": info.st_mtime_ns, "source_id": source_id, "family": family,
                             "version": entry.get("version") or version, "upstream": entry.get("upstream"),
-                            "format": self._format(path),
-                            "status": "verified" if receipt else "historical" if frozen else "unverified"}
+                            "format": self._format(path), "type": file_type(path), "previewable": permit is not None,
+                            "dataset": dataset, "scope": scope_label(family, dataset),
+                            "sha256": receipt["sha256"] if receipt else old_pin if frozen else None,
+                            "status": "verified" if receipt or pinned_preview else "historical" if frozen else "unverified"}
                     files.append(item)
-                    if receipt and receipt.get("display"):
-                        entries[item["path"]] = receipt
-                    stat = groups.setdefault(source_id, {"name": source_id, "files": 0, "bytes": 0, "verified": 0})
-                    stat["files"] += 1
-                    stat["bytes"] += info.st_size
-                    stat["verified"] += receipt is not None
+                    if permit:
+                        entries[item["path"]] = permit
+                    group = groups.setdefault(family, {"name": family, "files": 0, "bytes": 0,
+                                                       "verified": 0, "previewable": 0})
+                    group["files"] += 1
+                    group["bytes"] += info.st_size
+                    group["verified"] += item["status"] == "verified"
+                    group["previewable"] += item["previewable"]
                     formats[item["format"]] += 1
+                    types[item["type"]] += 1
             self._preview = entries
             self.files = sorted(files, key=lambda entry: entry["path"])
             self.total_bytes = sum(item["bytes"] for item in files)
             self.groups = dict(sorted(groups.items(), key=lambda kv: kv[1]["bytes"], reverse=True))
             self.formats = formats.most_common()
+            self.types = types.most_common()
+            self.by_path = {item["path"]: item for item in files}
             self.file_states = {f"data/raw/{item['path']}": item["status"] for item in files}
 
     @staticmethod
@@ -110,14 +128,17 @@ class RawIndex:
             return "".join(path.suffixes[-2:]).lower()
         return path.suffix.lower() or "无扩展名"
 
-    @staticmethod
-    def _fallback_family(path: Path) -> str:
-        parts = path.parts
-        if len(parts) > 1 and parts[0] in {"external", "pipeline-download"}:
-            return parts[1]
-        return parts[0] if len(parts) > 1 else "__ROOT__"
+    def _load_display(self):
+        try:
+            data = json.loads((self.root / DISPLAY_MANIFEST).read_text())
+            if data.get("schema") == DISPLAY_SCHEMA and isinstance(data.get("entries"), dict):
+                return data["entries"]
+        except (OSError, ValueError):
+            pass
+        return {}
 
-    def page(self, prefix: str, query: str, offset: int, limit: int, source: str = "") -> dict:
+    def page(self, prefix: str, query: str, offset: int, limit: int, source: str = "", *, family: str = "", kind: str = "",
+             preview_only: bool = False) -> dict:
         prefix = prefix.strip("/")
         needle = query.strip().lower()
         items = self.files
@@ -126,54 +147,61 @@ class RawIndex:
         elif prefix:
             base = prefix.rstrip("/") + "/"
             items = [item for item in items if item["path"].startswith(base)]
-        if source:
-            items = [item for item in items if item["source_id"] == source]
-        if needle:
-            items = [item for item in items if needle in item["path"].lower()]
+        if source or family or kind or needle or preview_only:
+            items = [item for item in items
+                     if (not source or item["source_id"] == source)
+                     and (not family or item["family"] == family)
+                     and (not kind or item["type"] == kind)
+                     and (not preview_only or item["previewable"])
+                     and (not needle or needle in item["path"].lower()
+                          or needle in item["dataset"].lower() or needle in item["source_id"].lower())]
         total = len(items)
         selected = items[offset:offset + limit]
         return {"total": total, "offset": offset, "limit": limit, "items": selected}
 
+    def detail(self, rel: str) -> dict:
+        item = self.by_path.get(rel)
+        if not item:
+            raise FileNotFoundError("文件未列入当前本机目录。")
+        info = raw_path(self.root, "data/raw/" + rel).stat()
+        if (info.st_size, info.st_mtime_ns) != (item["bytes"], item["mtime_ns"]):
+            raise ValueError("文件已更改，请刷新库存。")
+        return item
+
     def preview(self, rel: str) -> dict:
-        path = raw_path(self.root, "data/raw/" + rel)
-        stat = path.stat()
         entry = self._preview.get(rel)
         if not entry:
-            raise ValueError("此对象尚无获准的本机原文预览，文件表可查看元数据。")
-        if (entry["bytes"], entry["mtime_ns"]) != (stat.st_size, stat.st_mtime_ns):
-            raise ValueError("原件与本机冻结登记不一致。")
-        if stat.st_size > _MAX_PREVIEW_FILE:
-            raise ValueError("文件过大，仅支持浏览 4MB 以内的文本原文。")
+            raise ValueError("此对象保留文件元数据；原文预览暂无授权。")
+        path = raw_path(self.root, "data/raw/" + rel)
         if path.suffix.lower() not in _TEXT_SUFFIXES:
-            raise ValueError("该文件不是可预览的文本格式。")
+            raise ValueError("该文件保留元数据和原件位置。")
         with path.open("rb") as handle:
-            body = handle.read(_PREVIEW_BYTES)
-        if file_hash(path) != entry["sha256"] or path.stat().st_mtime_ns != stat.st_mtime_ns:
+            before = os.fstat(handle.fileno())
+            if (entry["bytes"], entry["mtime_ns"]) != (before.st_size, before.st_mtime_ns):
+                raise ValueError("原件与本机冻结登记不一致。")
+            if before.st_size > _MAX_PREVIEW_FILE:
+                raise ValueError("该文本超过 4 MiB，保留元数据。")
+            body = handle.read(_MAX_PREVIEW_FILE + 1)
+            after = os.fstat(handle.fileno())
+        if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+            raise ValueError("读取时原件已变化。")
+        if hashlib.sha256(body).hexdigest() != entry["sha256"]:
             raise ValueError("原件内容已变化。")
-        return {"path": rel, "bytes": stat.st_size,
-                "truncated": len(body) == _PREVIEW_BYTES or stat.st_size > _PREVIEW_BYTES,
-                "text": body.decode("utf-8", errors="replace")}
+        if entry.get("kind") == "pmc-fields":
+            fields = pmc_fields(body, path)
+            return {"path": rel, "bytes": before.st_size, "fields": fields, "truncated": False,
+                    "text": json.dumps(fields, indent=2), "mode": "fields"}
+        return {"path": rel, "bytes": before.st_size, "truncated": len(body) > _PREVIEW_BYTES,
+                "text": body[:_PREVIEW_BYTES].decode("utf-8", errors="replace"), "mode": "text"}
 
 
 DEFENSE_PAGE = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>开题答辩总览 · RAED-AgriTrust-SLM</title>
-<style>
-:root{--bg:#f5f7f6;--card:#fff;--ink:#17241f;--muted:#65756e;--line:#dce4df;--green:#236b56;--soft:#eaf2ee;--warn:#8a5a00;--warnbg:#fff7e6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-header{background:var(--green);color:#fff;padding:22px 32px}header h1{margin:0;font-size:22px;font-weight:600}header p{margin:4px 0 0;opacity:.88}header nav{margin-top:10px;display:flex;gap:16px}header nav a{color:#fff;text-decoration:none;font-size:13px;opacity:.85;border-bottom:1px solid transparent}header nav a:hover{opacity:1;border-color:#fff}
-main{max-width:1180px;margin:0 auto;padding:24px 32px 64px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.card,.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.card b{display:block;font-size:24px;font-weight:600;color:var(--green)}.card span{color:var(--muted)}
-.sec{margin-bottom:18px}h2{margin:0 0 12px;font-size:16px;font-weight:600}h3{margin:18px 0 8px;font-size:14px;color:var(--green)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500;white-space:nowrap}
-.note{background:var(--warnbg);border:1px solid #f0dcae;color:var(--warn);border-radius:10px;padding:12px 14px;margin-bottom:18px}
-code{background:var(--soft);border-radius:4px;padding:1px 5px;color:var(--green)}pre{white-space:pre-wrap;word-break:break-word;background:#f7faf8;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px}
-.tag{display:inline-block;background:var(--soft);color:var(--green);border-radius:999px;padding:2px 9px;font-size:12px;margin-right:6px}
-ul,ol{padding-left:22px;margin:8px 0}a{color:var(--green)}.muted{color:var(--muted)}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:18px}header{padding:18px}}
-</style></head><body>
-<header><h1>开题答辩 · 研究与系统总览</h1><p>RAED-AgriTrust-SLM：可追溯农业知识库与可信咨询小模型的数据基础</p><nav><a href="/">原始数据</a><a href="/defense">答辩总览</a></nav></header>
-<main>
+<link rel="stylesheet" href="/assets/raw-console.css"></head><body>
+<header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="主导航"><a href="/defense" aria-current="page">答辩总览</a><a href="/">原始数据</a><a href="/#download">下载区</a></nav></div></header>
+<main class="frame">
+<div class="hero"><div><h1>开题答辩 · 研究与系统总览</h1><p>可追溯农业知识库与可信咨询小模型</p></div><a class="button" href="/#download">进入演示</a></div>
 <div class="note"><b>口径说明：</b>本页的“历史盘点”数字来自仓库已提交文档，是当前本机加工数据清理前的记录；现场可用数据以 <code>/api/info</code> 和 <code>data/raw</code> 实测为准。正式 R1–R4 验收均未完成，不能把历史机器口径当作合格结论。</div>
 <div class="cards">
 <div class="card"><span>本机原始文件</span><b>__FILE_COUNT__</b></div>
@@ -181,14 +209,14 @@ ul,ol{padding-left:22px;margin:8px 0}a{color:var(--green)}.muted{color:var(--mut
 <div class="card"><span>来源组</span><b>__GROUP_COUNT__</b></div>
 <div class="card"><span>可下载采集对象</span><b>__OBJECT_COUNT__</b></div>
 </div>
-<section class="sec"><h2>1. 研究目标与当前状态</h2>
+<section class="panel"><h2>1. 研究目标与当前状态</h2>
 <table><tr><th>编号</th><th>任务书目标</th><th>当前状态</th></tr>__REQUIREMENTS__</table></section>
-<section class="sec"><h2>2. 数据基础：历史盘点规模</h2>
+<section class="panel"><h2>2. 数据基础：历史盘点规模</h2>
 <p>2026-12-10 物理基线 __BASELINE__。文件数包含原始取得的页面、元数据、归档、展开成员和本地证据附件。</p>
 <p>2026-12-04 冻结候选快照 <code>unified-candidates-57d39633c8caa4e7755b</code>，12 月 7 日复核。R1 1,992 条、R2 1,046 条、R3 3,730 条、R4 545 道，含 143 道历史农药题。均为候选快照计数。</p>
 <p>2026-11-03 的 1,011,524 条为 41 批工程片段快照。2026-11-05 的 802,956 条资格行中，682,513 条通过当时的机器规则，正式资格仍需实质审核。</p>
 </section>
-<section class="sec"><h2>3. 技术路线</h2>
+<section class="panel"><h2>3. 技术路线</h2>
 <ol>
 <li><b>官方/公开来源优先采集</b>：AGRIS ODS、PMC、ILRI/CGSPACE、World Bank、GOV.UK、FAOSTAT、Wikipedia、HSE 等；保留许可、版本与哈希链路。</li>
 <li><b>18 阶段统一流水线</b>：清洗、资格、用途隔离、去重、切块、索引、送审、评测导出，每轮保留 run_id 与 manifest，fail-closed 可追溯。</li>
@@ -197,7 +225,7 @@ ul,ol{padding-left:22px;margin:8px 0}a{color:var(--green)}.muted{color:var(--mut
 </ol>
 <p class="muted">详细流程见 <a href="https://github.com/12334rrr/RAED-AgriTrust-SLM/blob/main/docs/data/continuous-preparation-pipeline.zh-CN.md">continuous-preparation-pipeline.zh-CN.md</a> 与 <code>docs/research/2026-10-05-rag-research.md</code>。</p>
 </section>
-<section class="sec"><h2>4. 现场演示</h2>
+<section class="panel"><h2>4. 现场演示</h2>
 <ol><li><a href="/#download">前往下载区</a>，选择小型样例。</li>
 <li>查看校验状态、相对路径与 SHA-256。</li>
 <li>点击落盘原件，核对来源、统计更新与原文。历史登记页仅供来源核验，现行农药建议需另核有效登记。</li></ol>
@@ -251,33 +279,48 @@ def defense_page(index: RawIndex, jobs: PipelineDownloadManager) -> bytes:
 
 
 PAGE = """<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原始数据观测台 · RAED-AgriTrust-SLM</title>
-<style>
-:root{--bg:#f5f7f6;--card:#fff;--ink:#17241f;--muted:#65756e;--line:#dce4df;--green:#236b56;--soft:#eaf2ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-header{background:var(--green);color:#fff;padding:22px 32px}header h1{margin:0;font-size:22px;font-weight:600}header p{margin:4px 0 0;opacity:.85}header nav{margin-top:10px;display:flex;gap:16px}header nav a{color:#fff;text-decoration:none;font-size:13px;opacity:.85;border-bottom:1px solid transparent;padding-bottom:2px}header nav a:hover{opacity:1;border-color:#fff}
-main{max-width:1240px;margin:0 auto;padding:24px 32px 64px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.card b{display:block;font-size:24px;font-weight:600;color:var(--green)}.card span{color:var(--muted)}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}h2{margin:0 0 12px;font-size:16px;font-weight:600}
-table{width:100%;border-collapse:collapse}th,td{overflow-wrap:anywhere;padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500}
-.bar{height:6px;border-radius:4px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
-button,select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}button{cursor:pointer;background:var(--green);color:#fff;border-color:var(--green)}
-button.ghost{background:#fff;color:var(--green)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.muted{color:var(--muted)}
-pre{white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;background:#f7faf8;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px}
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.row{cursor:pointer}.row:hover{background:var(--soft)}
-.pill{display:inline-block;background:var(--soft);color:var(--green);border-radius:999px;padding:2px 8px;font-size:12px}
-@media(max-width:900px){.cards,.grid{grid-template-columns:1fr}main{padding:18px}header{padding:18px}}
-</style></head><body>
-<header><h1>原始数据观测台</h1><p>查看本机原件与校验状态，从登记来源获取冻结版本。</p><nav><a href="/">原始数据</a><a href="/defense">开题答辩总览</a></nav></header>
-<main>
-<div class="cards"><div class="card"><span>原始文件</span><b id="fileCount">—</b></div><div class="card"><span>原始总字节</span><b id="totalBytes">—</b></div><div class="card"><span>来源组</span><b id="groupCount">—</b></div></div>
-<section><h2>原始数据来源分布</h2><div id="groups">正在读取…</div><details><summary>格式分布</summary><div id="formats"></div></details></section>
-<section><h2>原始文件浏览</h2><div class="toolbar"><select id="prefix"><option value="">全部文件</option></select><input id="query" placeholder="按路径搜索" size="28"><button id="search">搜索</button><button class="ghost" id="prev">上一页</button><span id="pageInfo" class="muted"></span><button class="ghost" id="next">下一页</button></div><div id="files">正在读取…</div></section>
-<section><h2>原文预览 <span id="previewPath" class="pill">未选择</span></h2><pre id="preview">点击上表中的文本文件进行预览。</pre></section>
-<section id="download"><h2>从原始 HTTPS 源下载</h2><p class="muted">这里调用项目自身的采集流水线；不经过看板数据库，不导出加工数据。命令行可用 <code>scripts/download_pipeline_source.py</code> 下载并自动校验。</p><div class="toolbar"><button id="restore">恢复全部原始数据</button><button class="ghost" id="refresh">刷新本机库存</button></div>
-<p id="coverage"></p><details><summary>冻结基线与来源缺口</summary><div id="coverageTable"></div></details>
-<div id="sources">正在读取…</div><h3>下载任务</h3><div id="jobs" aria-live="polite"></div></section>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原始数据观测台 · RAED-AgriTrust</title><link rel="stylesheet" href="/assets/raw-console.css"></head>
+<body>
+<header class="topbar"><div class="frame">
+<a class="brand" href="/">RAED AgriTrust</a>
+<nav aria-label="主导航"><a href="/" aria-current="page">数据目录</a><a href="/#download">下载区</a><a href="/defense">答辩总览</a></nav>
+</div></header>
+<main class="frame">
+<div class="hero">
+<div><h1>原始数据观测台</h1><p>按来源和类型查找本机原件，核对版本、权限和下载状态。</p></div>
+<div class="actions"><button class="ghost" id="refresh">刷新库存</button><a class="button" href="#download">获取原件</a></div>
+</div>
+<div class="cards" aria-label="本机库存">
+<button class="card card-action" id="showPreview"><span>可查看内容</span><b id="previewCount">—</b></button>
+<div class="card"><span>全部文件</span><b id="fileCount">—</b></div>
+<div class="card"><span>来源族 / 文件类型</span><b id="groupCount">—</b></div>
+<div class="card"><span>库存容量</span><b id="totalBytes">—</b></div>
+</div>
+<div class="catalogue">
+<aside class="panel facets" aria-label="目录筛选">
+<div class="section-heading"><h2>来源族</h2><button id="resetFilters" class="link">清除筛选</button></div>
+<div id="groups" class="facet-list">正在读取…</div>
+<h3>文件类型</h3><div id="formats" class="facet-list"></div>
+</aside>
+<section class="panel" id="library">
+<div class="section-heading"><h2>本机文件</h2><span id="selectedFilters" class="muted"></span></div>
+<form class="toolbar" id="searchForm"><input id="query" type="search" aria-label="搜索路径或来源" placeholder="搜索路径、来源或数据集"><button class="ghost" type="submit">搜索</button>
+<label class="check"><input id="previewOnly" type="checkbox">只看可预览</label></form>
+<div id="inventoryMessage" role="status" class="subtle"></div>
+<div id="details" class="details" hidden><div class="section-heading"><h3 id="previewPath"></h3><button class="link" id="closePreview">关闭</button></div><dl class="meta" id="fileMeta"></dl><pre id="preview" hidden></pre></div>
+<div id="files">正在读取…</div>
+<div class="toolbar pager"><button class="ghost" id="prev">上一页</button><span id="pageInfo" class="muted" aria-live="polite"></span><button class="ghost" id="next">下一页</button></div>
+</section>
+</div>
+<section class="panel" id="download">
+<div class="section-heading"><h2>下载与恢复</h2><button id="restore">恢复全部原始数据</button></div>
+<p id="coverage" class="muted"></p>
+<details><summary>来源检查与恢复缺口</summary><div id="coverageTable"></div></details>
+<div id="sources">正在读取…</div>
+<h3>下载任务</h3><div id="jobMessage" class="subtle" role="status"></div><div id="jobs"></div>
+</section>
 </main>
 <script src="/assets/raw-recovery.js" defer></script></body></html>"""
 
@@ -306,7 +349,7 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("Content-Security-Policy",
                              "default-src 'self'; script-src 'self'; "
-                             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                             "style-src 'self'; img-src 'self' data:; "
                              "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
             self.end_headers()
             try:
@@ -317,9 +360,9 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
         def send_json(self, value, status: int = 200):
             self.send_bytes(_json_bytes(value), "application/json; charset=utf-8", status)
 
-        def arg(self, query: dict, name: str, default: str = "") -> str:
+        def arg(self, query: dict, name: str, default: str = "", *, bound: int = 300) -> str:
             values = query.get(name, [default])
-            if len(values) != 1 or len(values[0]) > 300:
+            if len(values) != 1 or len(values[0]) > bound:
                 raise ValueError("参数不合法。")
             return values[0]
 
@@ -335,9 +378,10 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                 index.refresh()
                 self.send_bytes(defense_page(index, jobs), "text/html; charset=utf-8")
                 return
-            if parsed.path == "/assets/raw-recovery.js":
-                asset = Path(__file__).parent / "static/raw-recovery.js"
-                self.send_bytes(asset.read_bytes(), "text/javascript; charset=utf-8")
+            assets = {"/assets/raw-recovery.js": "text/javascript", "/assets/raw-console.css": "text/css"}
+            if parsed.path in assets:
+                asset = Path(__file__).parent / "static" / Path(parsed.path).name
+                self.send_bytes(asset.read_bytes(), assets[parsed.path] + "; charset=utf-8")
                 return
             if not parsed.path.startswith("/api/"):
                 self.send_json({"error": "没有这个页面。"}, 404)
@@ -351,7 +395,8 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                               "groups": len(index.groups)}
                 elif parsed.path == "/api/raw/overview":
                     result = {"schema": "raw-overview-v1", "files": len(index.files),
-                              "bytes": index.total_bytes, "groups": index.groups, "formats": index.formats}
+                              "bytes": index.total_bytes, "groups": index.groups, "formats": index.formats,
+                              "types": index.types, "previewable": len(index._preview)}
                 elif parsed.path == "/api/raw/files":
                     prefix = self.arg(query, "prefix")
                     text = self.arg(query, "q")
@@ -359,9 +404,16 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                     limit = int(self.arg(query, "limit", str(_PAGE)))
                     if offset < 0 or not 1 <= limit <= _MAX_PAGE:
                         raise ValueError("分页参数超出范围。")
-                    result = index.page(prefix, text, offset, limit, self.arg(query, "source"))
+                    result = index.page(prefix, text, offset, limit, self.arg(query, "source"),
+                                        family=self.arg(query, "family"), kind=self.arg(query, "type"),
+                                        preview_only=self.arg(query, "preview") == "yes")
                 elif parsed.path == "/api/raw/preview":
-                    result = index.preview(self.arg(query, "path"))
+                    result = index.preview(self.arg(query, "path", bound=4096))
+                elif parsed.path == "/api/raw/detail":
+                    result = index.detail(self.arg(query, "path", bound=4096))
+                elif parsed.path == "/api/raw/source-review":
+                    report = index.root / "configs/acquisition/dashboard-source-review.json"
+                    result = json.loads(report.read_text()) if report.is_file() else {}
                 elif parsed.path == "/api/pipeline-download/sources":
                     result = jobs.sources()
                     file_states = index.file_states
@@ -374,7 +426,11 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                 elif parsed.path == "/api/pipeline-download/status":
                     result = jobs.status(self.arg(query, "job"))
                 elif parsed.path == "/api/pipeline-download/jobs":
-                    result = {"jobs": jobs.jobs()}
+                    amount = self.arg(query, "target_limit")
+                    target_limit = int(amount) if amount else None
+                    if target_limit is not None and not 0 <= target_limit <= 200:
+                        raise ValueError("对象预览数超出范围。")
+                    result = {"jobs": jobs.jobs(target_limit=target_limit)}
                 else:
                     self.send_json({"error": "没有这个接口。"}, 404)
                     return
@@ -401,6 +457,9 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                 if not 1 <= length <= 4096:
                     raise ValueError("请求体为空或过大。")
                 body = json.loads(self.rfile.read(length).decode("utf-8"))
+                if parsed.path in {"/api/pipeline-download/cancel", "/api/pipeline-download/retry"}:
+                    if not isinstance(body, dict) or set(body) != {"job_id"} or not isinstance(body["job_id"], str):
+                        raise ValueError("只接受任务 ID。")
                 if not isinstance(body, dict):
                     raise ValueError("请求必须是 JSON 对象。")
                 if parsed.path == "/api/pipeline-download/refresh":

@@ -1,7 +1,15 @@
 const $ = id => document.getElementById(id);
 const number = value => Number(value ?? 0).toLocaleString('zh-CN');
 const bytes = value => `${number(value)} B`;
-const state = {source: '', query: '', offset: 0, limit: 50, total: 0};
+const state = {family: '', type: '', query: '', preview: false, offset: 0, limit: 50};
+const kinds = {json: 'JSON / JSONL', xml: 'XML / RDF', web: '网页', table: '表格',
+  document: '文档', image: '图片', archive: '归档', text: '文本与许可', code: '代码与配置', other: '其他'};
+const sourceNames = {};
+const bytesShort = value => value >= 2 ** 30
+  ? `${(value / 2 ** 30).toFixed(2)} GiB` : value >= 2 ** 20
+    ? `${(value / 2 ** 20).toFixed(1)} MiB` : bytes(value);
+let overview, fileRequest = 0, detailRequest = 0;
+
 const active = new Set(['starting', 'running', 'cancelling', 'queued']);
 const failedTargets = new Set();
 const names = {
@@ -24,7 +32,7 @@ function button(label, action) {
   node.onclick = async () => {
     node.disabled = true;
     try { await action(); } catch (error) { $('jobs').textContent = error.message; }
-    finally { node.disabled = false; }
+    finally { if (node.isConnected) node.disabled = false; }
   };
   return node;
 }
@@ -42,7 +50,10 @@ function table(headers, rows) {
       else cell.textContent = item ?? '—';
     }
   }
-  return node;
+  const wrap = element('div');
+  wrap.className = 'table-wrap';
+  wrap.append(node);
+  return wrap;
 }
 
 async function api(path, body) {
@@ -57,89 +68,153 @@ async function api(path, body) {
 
 const download = (verb, body) => api('/api/pipeline-download/' + verb, body);
 
-function selectSource(source) {
-  state.source = source;
-  $('prefix').value = source;
-  state.offset = 0;
-  loadFiles().catch(showError);
+function showError(error) {
+  $('jobMessage').textContent = error.message;
 }
 
-function showError(error) {
-  $('jobs').textContent = error.message;
+function showInventoryError(error) {
+  $('inventoryMessage').textContent = error.message;
+}
+
+function facet(label, count, key, value, hint) {
+  const node = button('', () => updateFilters({[key]: state[key] === value ? '' : value}));
+  node.className = 'facet';
+  node.setAttribute('aria-pressed', String(state[key] === value));
+  const name = element('span', label);
+  const quantity = element('span', number(count));
+  quantity.className = 'subtle';
+  if (hint) node.title = hint;
+  node.append(name, quantity);
+  return node;
+}
+
+function renderFacets() {
+  if (!overview) return;
+  const groups = Object.values(overview.groups);
+  $('groups').replaceChildren(...groups.map(group => facet(sourceNames[group.name] ?? group.name,
+    group.files, 'family', group.name, bytes(group.bytes))));
+  if (!groups.length) $('groups').textContent = '库存为空';
+  $('formats').replaceChildren(...overview.types.map(([kind, count]) =>
+    facet(kinds[kind] ?? kind, count, 'type', kind)));
+  $('selectedFilters').textContent = [
+    sourceNames[state.family] ?? state.family, kinds[state.type], state.preview ? '可查看内容' : ''
+  ].filter(Boolean).join(' / ');
+}
+
+function updateFilters(change) {
+  Object.assign(state, change, {offset: 0});
+  $('query').value = state.query;
+  $('previewOnly').checked = state.preview;
+  renderFacets();
+  return loadFiles();
 }
 
 async function loadInventory() {
-  const overview = await api('/api/raw/overview');
-  const groups = Object.values(overview.groups);
+  overview = await api('/api/raw/overview');
   $('fileCount').textContent = number(overview.files);
-  $('totalBytes').textContent = bytes(overview.bytes);
-  $('groupCount').textContent = number(groups.length);
-  const select = $('prefix');
-  select.replaceChildren(new Option('全部来源', ''));
-  for (const group of groups) select.add(new Option(`${group.name} (${number(group.files)})`, group.name));
-  select.value = state.source;
-  if (!select.value) state.source = '';
-  const rows = groups.map(group => {
-    const bar = element('meter');
-    bar.min = 0;
-    bar.max = overview.bytes;
-    bar.value = group.bytes;
-    const share = element('div', `${(100 * group.bytes / (overview.bytes || 1)).toFixed(2)}%`);
-    share.append(bar);
-    return [button(group.name, () => selectSource(group.name)), number(group.files), bytes(group.bytes),
-      number(group.verified), number(group.files - group.verified), share];
-  });
-  $('groups').replaceChildren(rows.length ? table(['来源', '文件', '字节', '本机校验', '待核验或历史登记', `占全部 ${bytes(overview.bytes)}`], rows)
-    : element('p', '本机库存为空。可在下载区获取已登记的来源样例。'));
-  $('formats').replaceChildren(table(['格式', `文件数 / ${number(overview.files)}`],
-    overview.formats.map(([format, count]) => [format, number(count)])));
+  $('totalBytes').textContent = bytesShort(overview.bytes);
+  $('totalBytes').title = bytes(overview.bytes);
+  $('groupCount').textContent = `${number(Object.keys(overview.groups).length)} / ${number(overview.types.length)}`;
+  $('previewCount').textContent = number(overview.previewable);
+  renderFacets();
   await loadFiles();
 }
 
+function pill(label, warn = false) {
+  const node = element('span', label);
+  node.className = warn ? 'pill warn' : 'pill';
+  return node;
+}
+
 async function loadFiles() {
-  const parameters = new URLSearchParams({source: state.source, q: state.query, offset: state.offset, limit: state.limit});
+  const request = ++fileRequest;
+  const parameters = new URLSearchParams({family: state.family, type: state.type, q: state.query,
+    preview: state.preview ? 'yes' : '', offset: state.offset, limit: state.limit});
   const result = await api('/api/raw/files?' + parameters);
-  state.total = result.total;
+  if (request !== fileRequest) return;
+  if (state.offset && state.offset >= result.total) {
+    state.offset = Math.max(0, Math.floor((result.total - 1) / state.limit) * state.limit);
+    return loadFiles();
+  }
+  $('inventoryMessage').textContent = '';
   $('pageInfo').textContent = `${result.total ? state.offset + 1 : 0}–${Math.min(state.offset + state.limit, result.total)} / ${number(result.total)}`;
   $('prev').disabled = state.offset === 0;
   $('next').disabled = state.offset + state.limit >= result.total;
-  const rows = result.items.map(file => [
-    button(file.path, () => preview(file.path)), file.source_id, file.version, file.format, bytes(file.bytes),
-    names[file.status], file.upstream
-  ]);
-  $('files').replaceChildren(rows.length ? table(['data/raw 相对路径', '来源 ID', '版本', '格式', '字节', '状态', '上游'], rows)
-    : element('p', '没有符合条件的本机文件。'));
+  const rows = result.items.map(file => {
+    const location = element('div');
+    const name = button(file.path.split('/').at(-1), () => preview(file.path));
+    name.className = 'link';
+    const directory = element('div', file.path.split('/').slice(0, -1).join('/'));
+    directory.className = 'subtle';
+    location.append(name, directory);
+    const scope = element('div');
+    scope.append(pill(file.previewable ? '可查看内容' : '文件元数据'));
+    if (file.scope) scope.append(element('div', file.scope));
+    return [location, sourceNames[file.family] ?? file.family, kinds[file.type] ?? file.type,
+      bytesShort(file.bytes), scope];
+  });
+  const tableNode = rows.length ? table(['文件', '来源族', '类型', '大小', '展示范围'], rows)
+    : element('p', overview?.files ? '没有符合筛选条件的文件。' : '本机库存为空，可在下载区获取样例。');
+  tableNode.classList.add('file-table');
+  $('files').replaceChildren(tableNode);
 }
 
 async function preview(path) {
+  const request = ++detailRequest;
+  $('details').hidden = false;
   $('previewPath').textContent = path;
+  $('fileMeta').replaceChildren();
+  $('preview').hidden = true;
+  $('details').scrollIntoView({block: 'nearest'});
   try {
-    const data = await api('/api/raw/preview?path=' + encodeURIComponent(path));
-    $('preview').textContent = data.text + (data.truncated ? '\n\n[… 前 64 KiB …]' : '');
+    const item = await api('/api/raw/detail?path=' + encodeURIComponent(path));
+    if (request !== detailRequest) return;
+    const fields = [['来源', sourceNames[item.family] ?? item.family], ['来源 ID', item.source_id],
+      ['类型', kinds[item.type]], ['实际字节', bytes(item.bytes)], ['版本', item.version],
+      ['校验', names[item.status]], ['展示范围', item.previewable ? '可查看内容' : '文件元数据'],
+      ['用途标记', item.scope], ['上游入口', item.upstream], ['SHA-256', item.sha256]];
+    $('fileMeta').replaceChildren(...fields.filter(([, value]) => value)
+      .flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
+    if (item.previewable) {
+      const data = await api('/api/raw/preview?path=' + encodeURIComponent(path));
+      if (request !== detailRequest) return;
+      $('preview').hidden = false;
+      $('preview').textContent = data.text + (data.truncated ? '\n\n[… 前 64 KiB …]' : '');
+    }
   } catch (error) {
+    if (request !== detailRequest) return;
+    $('preview').hidden = false;
     $('preview').textContent = error.message;
   }
-  $('preview').scrollIntoView({block: 'nearest'});
 }
 
 async function start(source, object) {
   const data = await download('start', object ? {source_id: source, object_id: object} : {source_id: source});
-  $('jobs').prepend(element('p', `任务 ${data.job_id} 已提交。`));
+  $('jobMessage').textContent = `任务 ${data.job_id} 已提交。`;
   await loadJobs();
 }
 
 async function loadSources() {
-  const plan = await api('/api/raw/restore');
-  const catalog = await download('sources');
+  const [plan, catalog, review] = await Promise.all([
+    api('/api/raw/restore'), download('sources'), api('/api/raw/source-review')
+  ]);
+  const checked = review.families ?? {};
+  for (const [key, entry] of Object.entries(checked)) sourceNames[key] = entry.name;
+  renderFacets();
+  await loadFiles();
   $('coverage').textContent = `${plan.baseline_id ?? '无冻结基线'} · ${number(plan.baseline_files)} 个基线文件 · ${number(plan.configured_files)} 个已配置哈希校验候选 · ${number(plan.blocked)} 个待补 · 候选落盘 ${bytes(plan.configured_bytes)}，当前余量 ${bytes(plan.free_bytes)}`;
   $('restore').disabled = !plan.configured_files;
   $('restore').onclick = async () => {
     if (!confirm(`${$('coverage').textContent}\n启动已配置部分？待补文件会保留在全量验收缺口中。`)) return;
     try { await start('restore-all'); } catch (error) { showError(error); }
   };
-  $('coverageTable').replaceChildren(table(['来源族', '基线', '哈希校验候选', '待补', '排除'],
-    Object.entries(plan.families ?? {}).map(([key, group]) => [key, number(group.baseline_files),
-      number(group.configured_files), number(group.blocked), number(group.excluded)])));
+  const checks = {reachable: '入口可访问', http_error: 'HTTP 错误', timeout: '超时',
+    network_error: '连接失败', redirect_scope: '跳转需复核'};
+  $('coverageTable').replaceChildren(table(['来源族', '上游入口检查', '本机', '基线', '候选', '待补'],
+    Object.entries(plan.families ?? {}).map(([key, group]) => [
+      sourceNames[key] ?? key, checked[key] ? [checks[checked[key].state], checked[key].http].filter(Boolean).join(' · ') : '待检查',
+      number(overview?.groups[key]?.files), number(group.baseline_files), number(group.configured_files), number(group.blocked)
+    ])));
   const unavailable = Object.entries(plan.known_unavailable ?? {});
   if (unavailable.length) {
     $('coverageTable').append(element('h3', '已实测版本不可用'),
@@ -177,17 +252,24 @@ async function loadSources() {
 
 const seen = new Map();
 let loadingJobs = false;
+let jobSignature;
 async function loadJobs() {
   if (loadingJobs) return;
   loadingJobs = true;
   try {
-    const data = await download('jobs');
+    const data = await download('jobs?target_limit=25');
+    const signature = JSON.stringify(data.jobs.map(job => [job.job_id, job.status, job.transferred_bytes, job.error,
+      job.targets?.map(target => [target.state, target.size, target.error])]));
+    if (signature === jobSignature) return;
+    jobSignature = signature;
+    const opened = new Map([...$('jobs').querySelectorAll('details')].map(row => [row.dataset.job, row.open]));
     let refresh = false;
     const jobs = [];
     failedTargets.clear();
     for (const job of data.jobs.slice().reverse()) {
       const details = element('details');
-      details.open = data.jobs.length < 5 || active.has(job.status);
+      details.dataset.job = job.job_id;
+      details.open = opened.get(job.job_id) ?? (data.jobs.length < 5 || active.has(job.status));
       details.append(element('summary',
         `${job.source_id} · ${job.job_id} · ${names[job.status] ?? job.status}`));
       const bar = element('progress');
@@ -212,13 +294,13 @@ async function loadJobs() {
             : target.relative_path,
           bytes(target.size), names[target.state] ?? target.state, target.error || target.sha256
         ])));
-        if (targets.length > 25) details.append(element('p', `显示前 25 / ${number(targets.length)} 项，完整状态见任务接口。`));
+        if (job.target_count > targets.length) details.append(element('p', `显示前 ${number(targets.length)} / ${number(job.target_count)} 项，完整状态见任务接口。`));
       }
       if (!active.has(job.status) && seen.get(job.job_id) !== job.status) refresh = true;
       seen.set(job.job_id, job.status);
       jobs.push(details);
     }
-    $('jobs').replaceChildren(...jobs);
+    $('jobs').replaceChildren(...(jobs.length ? jobs : [element('p', '尚未提交下载任务。')]));
     if (refresh) {
       await download('refresh', {});
       await Promise.all([loadInventory(), loadSources()]);
@@ -228,13 +310,32 @@ async function loadJobs() {
   }
 }
 
-$('prefix').onchange = event => selectSource(event.target.value);
-$('search').onclick = () => { state.query = $('query').value; state.offset = 0; loadFiles().catch(showError); };
-$('query').onkeydown = event => { if (event.key === 'Enter') $('search').click(); };
-$('prev').onclick = () => { state.offset = Math.max(0, state.offset - state.limit); loadFiles().catch(showError); };
-$('next').onclick = () => { state.offset += state.limit; loadFiles().catch(showError); };
-$('refresh').onclick = async () => {
-  try { await download('refresh', {}); await Promise.all([loadInventory(), loadSources()]); } catch (error) { showError(error); }
+$('searchForm').onsubmit = event => {
+  event.preventDefault();
+  updateFilters({query: $('query').value}).catch(showInventoryError);
 };
-Promise.all([loadInventory(), loadSources(), loadJobs()]).catch(showError);
-setInterval(() => loadJobs().catch(showError), 2000);
+$('showPreview').onclick = () => {
+  updateFilters({family: '', type: '', query: '', preview: true}).catch(showInventoryError);
+  $('library').scrollIntoView({block: 'start'});
+};
+$('previewOnly').onchange = event => updateFilters({preview: event.target.checked}).catch(showInventoryError);
+$('resetFilters').onclick = () => updateFilters({family: '', type: '', query: '', preview: false}).catch(showInventoryError);
+$('prev').onclick = () => { state.offset = Math.max(0, state.offset - state.limit); loadFiles().catch(showInventoryError); };
+$('next').onclick = () => { state.offset += state.limit; loadFiles().catch(showInventoryError); };
+$('closePreview').onclick = () => { detailRequest++; $('details').hidden = true; };
+$('refresh').onclick = async () => {
+  $('refresh').disabled = true;
+  try {
+    await download('refresh', {});
+    await Promise.all([loadInventory(), loadSources()]);
+  } catch (error) {
+    showInventoryError(error);
+  } finally {
+    $('refresh').disabled = false;
+  }
+};
+loadInventory().then(loadSources).catch(showInventoryError);
+loadJobs().catch(showError);
+setInterval(() => {
+  if (!document.hidden) loadJobs().catch(showError);
+}, 2300);

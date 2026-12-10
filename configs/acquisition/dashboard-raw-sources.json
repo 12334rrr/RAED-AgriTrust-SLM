@@ -7993,6 +7993,34 @@
       "preview": [
         "PMC12806879.1.metadata"
       ]
+    },
+    "cgspace-frozen-demo": {
+      "plan": "global-expansion-20261024/cgspace-window041-public-remainder.json",
+      "family": "cgspace",
+      "include": [
+        "cdbb572c-3d4a-4705-b8e2-47bb857c7dc9"
+      ],
+      "demo": "cdbb572c-3d4a-4705-b8e2-47bb857c7dc9",
+      "pins": {
+        "cdbb572c-3d4a-4705-b8e2-47bb857c7dc9": {
+          "expected_bytes": 3857,
+          "expected_sha256": "1b1ad322f8bcd1e163226513a0f715b0ee5ee5177c95af4d1e52d58f74769a59"
+        }
+      }
+    },
+    "govuk-frozen-demo": {
+      "plan": "global-expansion-20261024/uk-guidance-assets-20261028.json",
+      "family": "govuk",
+      "include": [
+        "a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60"
+      ],
+      "demo": "a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60",
+      "pins": {
+        "a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60": {
+          "expected_bytes": 884,
+          "expected_sha256": "771b0e7a1fc674be03f320306707bf2795ddad523d2f7cfb490857dceb00ddd6"
+        }
+      }
     }
   }
 }

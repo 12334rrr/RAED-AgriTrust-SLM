@@ -21,6 +21,10 @@ bash scripts/start_frontend_anaconda.sh --defense
 4. 完成后来源图表和文件列表自动刷新。点击 PMC 元数据或 HSE 样例可查看原文。FAOSTAT ZIP 提供路径和校验元数据。HSE 历史登记仅用于来源核验。
 5. “恢复全部原始数据”先展示版本、候选字节与缺口。启动后执行已配置部分。当前全量验收仍有阻塞，详见[覆盖报告](../data/raw-recovery-20261210.zh-CN.md)。
 
+## 发布本机预览
+
+持有已冻结的同一原始库存时，在项目根目录运行 `python scripts/build_dashboard_raw_display.py`。工具依本机文件和历史登记逐件回放 SHA-256、mtime、PMC ID、许可与撤稿状态。通过的公开元数据字段可从“可查看内容”数字卡或“只看可预览”进入。其他类型可查文件元数据和权限状态。缺少冻结原件的电脑仍可打开看板，并从下载区获取样例。 [本轮验证](../data/raw-display-review-20261210.zh-CN.md)
+
 ## 命令行复核
 
 ```bash

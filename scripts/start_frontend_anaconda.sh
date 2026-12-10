@@ -80,7 +80,7 @@ stop_port() {
     local cmd
     cmd="$(ps -p "$pid" -o command= 2>/dev/null || true)"
     case "$cmd" in
-      *raed_agritrust.dashboard*) echo "==> 停止旧前端 PID=$pid"; kill "$pid" 2>/dev/null || true ;;
+      *raed_agritrust.dashboard*"--root $PROJECT_ROOT --run-id "*) echo "==> 停止旧前端 PID=$pid"; kill "$pid" 2>/dev/null || true ;;
       *) echo "==> 端口 ${PORT} 被非本项目进程占用（PID=${pid}），不停止：${cmd}" >&2 ;;
     esac
   done
