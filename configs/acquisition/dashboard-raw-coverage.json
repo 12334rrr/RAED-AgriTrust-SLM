@@ -77,15 +77,15 @@
       "baseline_bytes": 6944204764,
       "provenance_mapped": 8973,
       "queue_mapped": 1710,
-      "blocked": 8972,
+      "blocked": 8883,
       "needs_fixed_version_or_sha256": 1707,
       "needs_authorized_version_recipe": 7263,
       "excluded": 9,
       "excluded_bytes": 15514968,
       "excluded_partial": 9,
       "has_sha256_pinned_candidate": 2,
-      "configured_files": 1,
-      "configured_bytes": 3857
+      "configured_files": 90,
+      "configured_bytes": 42419880
     },
     "chinapesticide": {
       "disk_entries": 1,
@@ -159,14 +159,14 @@
       "baseline_bytes": 7388648204,
       "provenance_mapped": 10154,
       "queue_mapped": 2954,
-      "blocked": 10153,
+      "blocked": 10031,
       "needs_authorized_version_recipe": 7200,
       "needs_fixed_version_or_sha256": 2953,
       "excluded": 5,
       "excluded_bytes": 938863,
       "excluded_partial": 5,
-      "configured_files": 1,
-      "configured_bytes": 884
+      "configured_files": 123,
+      "configured_bytes": 2946709
     },
     "hf": {
       "disk_entries": 17,
@@ -255,13 +255,13 @@
       "baseline_bytes": 7705241145,
       "provenance_mapped": 65781,
       "queue_mapped": 1650,
-      "blocked": 112049,
+      "blocked": 111978,
       "needs_object_provenance": 47268,
       "excluded": 376,
       "excluded_bytes": 631366,
       "excluded_partial": 376,
-      "configured_files": 1000,
-      "configured_bytes": 1669664,
+      "configured_files": 1071,
+      "configured_bytes": 7288387,
       "needs_fixed_version_or_sha256": 649,
       "needs_authorized_version_recipe": 64131,
       "source_version_unavailable": 1
@@ -346,11 +346,11 @@
   "baseline_bytes": 98428037574,
   "provenance_mapped": 106097,
   "queue_mapped": 7901,
-  "blocked": 161903,
+  "blocked": 161621,
   "needs_object_provenance": 58361,
   "needs_authorized_version_recipe": 98196,
-  "configured_files": 2555,
-  "configured_bytes": 63022502629,
+  "configured_files": 2837,
+  "configured_bytes": 63073483200,
   "excluded": 564,
   "excluded_bytes": 1147755402,
   "excluded_partial": 564,
@@ -370,5 +370,10 @@
     "data/raw/external/agris_ods/versions/global-agris-transport-recovery-20261026-01/AGRIS.ODS.TR9.xml": "观察所得 SHA-256 与冻结值不同",
     "data/raw/external/faostat/global-faostat-20261024-01/MDDW.zip": "观察所得 SHA-256 与冻结值不同"
   },
-  "source_version_unavailable": 12
+  "source_version_unavailable": 12,
+  "cli_frozen_inventory": {
+    "entry": "scripts/restore_raw_inventory.py",
+    "additional_pmc_files": 105662,
+    "additional_pmc_bytes": 6504111816
+  }
 }

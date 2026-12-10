@@ -1,0 +1,2361 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "govuk-frozen-20261211",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.gov.uk/",
+      "review_method": "explicit_public_Content_API_attachment_links_robots404_observed_no_downstream_grant",
+      "source_id": "uk-guidance-official-assets",
+      "status": "eligible_for_download"
+    },
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "review_method": "observed_GOVUK_footer_licence_link",
+      "source_id": "uk-ogl-official-policy",
+      "status": "eligible_for_download"
+    },
+    {
+      "source_id": "govuk-food-farming",
+      "official_entry_url": "https://content-api.publishing.service.gov.uk/",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked",
+      "human_review_performed": false
+    }
+  ],
+  "objects": [
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 6685,
+      "expected_sha256": "f2a1d21a10e2194dc04b8607e7488ac049f72d59821b5629443983e9ee0f6735",
+      "format": "binary",
+      "max_bytes": 6685,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/008ff6677b6e622c0cd910fdc464eef8e76eb3b0ca10c583c7f240256ef47d9d.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7e3273ed915d74e6224bbf/u10-2013.csv",
+      "object_id": "6364f0e11b7ae8ef03c4c643"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 22012,
+      "expected_sha256": "3cb8709d693023a2cebc11257e0079f3094bf8879c99bb56ffc7e35f6c5f074b",
+      "format": "pdf",
+      "max_bytes": 22012,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/0731eeeb8c34c7382cfa778097ce3a4c5e9e768aca03a30cb4a658bcc7e7bd92.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6155d4098fa8f5297eda65fb/bird-flu-botswana-declaration-wales-welsh.pdf",
+      "object_id": "3cf17859681cafc9dcd81fc0"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 20601,
+      "expected_sha256": "c16ead5ab651f603d6a9deaeeffe5d1565a0cf4bb41b0f38171b2defaafc15c6",
+      "format": "zip",
+      "max_bytes": 20601,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/0748821b86e7b1bb077f142693a563819ceb5be91025adea5bb9c67ef700cc35.docx",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69fc535e8cc72d2f863ea584/annex-f-mc.docx",
+      "object_id": "60ceaf9e6a2b4fbdbfc7db01"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 9527,
+      "expected_sha256": "e93cc2b293bb525f771e6636fb5807e0c5455b4f6c310fc732ce604b5f2ef4e3",
+      "format": "binary",
+      "max_bytes": 9527,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/0f737d54433acece429c1f7dd46939c97c22c4651cd41e918e05eeec58756a64.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5f96f93bd3bf7f35ef43f2f2/RPA_582_DIGI_AW_NG.png",
+      "object_id": "be43e9262c23c45e01cc4968"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 18671,
+      "expected_sha256": "58438a914f9884adc7453c537379f6ace7802bf3b7f06814ce612dafa9e1d32f",
+      "format": "zip",
+      "max_bytes": 18671,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/103caadf2ad2bf42ca2b71adc74959ee3da5e16cc3f3584a9e9b4b63150a95ed.docx",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69fc524ccd2e0e8b5b20b214/annexe-eii-mc.docx",
+      "object_id": "1091cf5c1c7e65e3f1471911"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 8481,
+      "expected_sha256": "29e53b53fc8f7a6870ed36cbe1e53b1b9ea647b1c35c07f918574c7610ee2aef",
+      "format": "pdf",
+      "max_bytes": 8481,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/11454a890d74ee01fa81e99ae959ff81ef18b6bee85373b78c3109e28440ced8.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a758bdde5274a545822c5a6/24sch.pdf",
+      "object_id": "c0506a8ef7be3788a98cbc29"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 4805,
+      "expected_sha256": "096b51330776260b315e85853bfd5bc968fb1ad6195ff73121573f0afd5885db",
+      "format": "binary",
+      "max_bytes": 4805,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/13c3d03d787efd627b4d6a673137fe3e8c9c28a359ea9c6b7d6347f445a04c8f.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7e328940f0b62302689cb0/u10-2011.csv",
+      "object_id": "fb40e4c10444092f0c31c068"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 38912,
+      "expected_sha256": "08ee9686b782feb785c00ff4b8b25803a54c21969896ccf1b8aa39d0f7ed9451",
+      "format": "binary",
+      "max_bytes": 38912,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/1543e3ed4d5c906fcebfb6584c1d9acbd6e6206d19b7623476ca9a66d101929c.doc",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a8001f740f0b62305b889ca/Record_of_Outgoing_ABP.doc",
+      "object_id": "d8214df97da9c38ebf9995c1"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 41687,
+      "expected_sha256": "e8111d6bd8745cc3b5e74c7c2f3f559d90ff20c9d20e6be255896d8e7ef21ccd",
+      "format": "pdf",
+      "max_bytes": 41687,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/17cac24c39b962d951ba4d486fc9e819690cc5368a949ead72c4ba60947e3461.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5b4727fae5274a3755402c24/IMP-GEN-14-04.pdf",
+      "object_id": "c0b7455f8a6eac44c9cd4368"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 11686,
+      "expected_sha256": "618216744615d18809a9c9b8cb6768c2527da890308118a4759bf8720e0d62fd",
+      "format": "pdf",
+      "max_bytes": 11686,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/19bc5470399e22c1c88ebc9c108e8092c497caaf1418b0c36b7a95802c45f76a.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7e3b3d40f0b62305b81a5e/Ukraine_-_dairy_quota_-_annex_1.pdf",
+      "object_id": "05506a633a033f18d736ea4c"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 19442,
+      "expected_sha256": "12450f6596f4a29ef7d3bf8d7bbe9ccb178fe86fcd27a21dcabffeb1e2fcf3a5",
+      "format": "zip",
+      "max_bytes": 19442,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/1ae251d0be4872864921c8a866940a681af9c22104f92d811c39a13e1e6b9d7d.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6464fb9d0b72d300133446c5/project-development-phase-costs-form.ods",
+      "object_id": "723e5a1d4e5806aa45819081"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 35470,
+      "expected_sha256": "44f359a81a10389cf6220a34486612d9b327441997130f1197e6f771468979e4",
+      "format": "binary",
+      "max_bytes": 35470,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/1bdf02cafba5c09ba78da440378ecbd28f8025f56e0f9f7a0b1bab43625d0e4c.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5b47370ce5274a37613f79a3/Trades_2017.csv",
+      "object_id": "2f84264dbcde5687a3e01fb5"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 13927,
+      "expected_sha256": "4a7d8580c00e40a35e9a53fd2990f60677f831c3d40bea44f764d0b338c7a32a",
+      "format": "pdf",
+      "max_bytes": 13927,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/1e898fa282e1093266811753e32a8e483455461bef9ccdc3bc4c83bcaed0997e.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d8280ed915d269ba8b1b7/Ukraine_cereal_quota_-_annex_1.pdf",
+      "object_id": "7389cd7c63651ef730eea924"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 16737,
+      "expected_sha256": "11fe13da7c01618ac4d9050798913cca1799e4b86748b59c19ca46adb661e069",
+      "format": "zip",
+      "max_bytes": 16737,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/23d5dd658fa976a36eef840ecea184bf6a21854c4b29c1018ef82dd943b88981.docx",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5accb084ed915d32a3a70774/EnglandWMPPlansubmissionproforma.docx",
+      "object_id": "d7de09a14e5cb38ba59b38b0"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 36398,
+      "expected_sha256": "abd31cc69d45b39f914aa0c5b24a6c7f5fba7c94e5af537879a7ae616a53e0f7",
+      "format": "pdf",
+      "max_bytes": 36398,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/24f9e3f7924e98e3c7c08ae705a5cd34fdf0a149374750a8f44a1aa5890d1039.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a751057e5274a3cb28695e3/European_grants_team_structure.pdf",
+      "object_id": "ebfc4a88e192c423fc776209"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 23132,
+      "expected_sha256": "0e1f4bdfd2838b742f3b27f050b6297b77ec11b850600d2244be6d75595f1222",
+      "format": "zip",
+      "max_bytes": 23132,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/276a0cb3a72f347fb3b73dabf12e101d73b624117cbe9a61c22d7dca2e334a1f.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/62d7ff1fd3bf7f2861b89400/food-and-drink-export-council-diversity-monitoring-form.odt",
+      "object_id": "46b9c22d5b1d8a6a7e1581e8"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 10313,
+      "expected_sha256": "157598180412755dd39176e024e5c3b013addb7e23531ba25ff28b72e153e858",
+      "format": "zip",
+      "max_bytes": 10313,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/2a43a7c1865d73a5bc454489bcc1972fa9d3ed1b03360e039ff560f6e96912b6.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6a4e4f45024e48e52f26f553/SPCS-2026-application-summary.ods",
+      "object_id": "fcdc86ec22aed63b02e9489f"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 52736,
+      "expected_sha256": "ecb2e8aa4ef134d05dbed523a6af8b4606c63eac815772f1c4949a69357422ad",
+      "format": "binary",
+      "max_bytes": 52736,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/2bcd682c73bb1a4c5d10725baa5eebff14467295f605c3d1e62d9619793d12b2.doc",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a75692aed915d6faf2b2c5c/minimum_percentage_of_meat.doc",
+      "object_id": "e41bae45ee1f142e40427e1c"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 17183,
+      "expected_sha256": "c7fadb01428ae66f87b6df3f9c76be617a76a43ec0e99b11a5622ff0b7db8f11",
+      "format": "binary",
+      "max_bytes": 17183,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/2d21f89aa31fb33d582f5c52b9b0166bfae6deb61c49e6b9de893c2d256eb523.jpg",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67640342cdb5e64b69e3085b/Picture3.jpg",
+      "object_id": "762fa334ec84ceb4058a504b"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 29797,
+      "expected_sha256": "e8ac951464fd04da51b0c05bae7afb9f85f79d7c13eebb94142310fa42299e60",
+      "format": "pdf",
+      "max_bytes": 29797,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/2e1384aad00a6d05bd4fb9e686e87ad5b1c78598679d5d0128c05474fe766269.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d54e240f0b60aaa293cb7/badger-cull-monitoring-2014.pdf",
+      "object_id": "5d2833d71185102142e4b6ee"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 52017,
+      "expected_sha256": "2896f72ca782998d0f174404c0c4031491f4d27791b19456409dbcf35fcd36d1",
+      "format": "binary",
+      "max_bytes": 52017,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/2eba88dbfd810c686117ec3cd53e4538263bb4d37dbfacd1da5ab9b23fdadcfe.jpg",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a8224a940f0b62305b92b5c/Disclaimer.JPG",
+      "object_id": "9cbbe49eab26ed681791302c"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 17759,
+      "expected_sha256": "cc4b9fb3c487da18aa87fc3debb1876636ff689e56c5bde961dcb461482abfcd",
+      "format": "zip",
+      "max_bytes": 17759,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/30c486d33bffbd33f4f1dcd7b100a7f62e17bbaff9c08fab2bd64ce5aa75b5f9.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6880aa649fab8e2e86160ef1/ASCA_ffurflen_cyfeirio_cwynion.odt",
+      "object_id": "e233575933a72125eb1403ac"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 14438,
+      "expected_sha256": "1fdec1be3311e107fa4f9af5b5b2de9e33de82aa15a062c459112e3591f4368f",
+      "format": "pdf",
+      "max_bytes": 14438,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/315d7b3448ee4b560c4c5b7e437981171d9d9b1a212a8440614664a743c9954f.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d56a1ed915d28e9f39afb/Ukraine_cereal_quota_-_annex_2.pdf",
+      "object_id": "ef924e1d8aa71e77469831b6"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 6447,
+      "expected_sha256": "55411280ac16a1e0d0fc511a8438b52b038dcb327da1b08e10226c92ac12dce4",
+      "format": "zip",
+      "max_bytes": 6447,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/3415e32a7135513bfb076fbf1c421e5c455c873fe418320d355c75af07f2c2a9.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6abd27c3efad0f1df67227f2/EDO365.ods",
+      "object_id": "048ee60b6dc4ba82aab95b45"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 9226,
+      "expected_sha256": "60ac7fb51ebe67ccb96a2db9c65743b92542ae1d77a7a2db2e595c51ad037b8b",
+      "format": "zip",
+      "max_bytes": 9226,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/3d19b1c316c0e5c3f988a1e04d74209be945041ad4886057c37c77e0c2189ef2.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/61d8463bd3bf7f0540d10bc9/Under_10m_Variations_2021.ods",
+      "object_id": "f4b5706ffd72e1d6460cb9fe"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 38023,
+      "expected_sha256": "b84681f105c75d80c41cc37b5435a6a5a1867878f8aa354fdad256b2f4afccd4",
+      "format": "pdf",
+      "max_bytes": 38023,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/3f3bd8770e26885ae5b5f7a37ddf329ec0da26f9a9cd2912fc3ca602ebe03f20.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d849fe5274a676d53288f/fish_tag_form.pdf",
+      "object_id": "5cdba417ca3dbd0114245ca7"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 47811,
+      "expected_sha256": "f7032e02de8c5ee20337934f48cd37fd2a55b8e77a5203ea30af48d435b0f7e5",
+      "format": "binary",
+      "max_bytes": 47811,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4041b5d084376ed97a883ba50e267c6683c986fe9ac76bf1fc9d43cb5954c0b4.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6786ae2df041702a11ca0f8e/Defra_detailed.png",
+      "object_id": "17b829cde602d07bc94b6b1a"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 25778,
+      "expected_sha256": "00334e4fe276feb52268d66150547c2374f26641e021a80810fba8a659eccf25",
+      "format": "pdf",
+      "max_bytes": 25778,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4574e0fba903a52e13768ecfac2a128017b501f8fb7d1fbc5feaef234074528d.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7557dfe5274a3cb2869ab9/FAQsBuyingBritishforOperationalFeeding.pdf",
+      "object_id": "2d4fcaa8dba2cb7c8064ec75"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 31232,
+      "expected_sha256": "c79be06d11fd8c6f1a9b176e3c875c7f41ca93f2a79a1330fb9f3cb9a2f47b40",
+      "format": "binary",
+      "max_bytes": 31232,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4916a5a5d51ebd91df526a9420d6f58804ec943711761c7d3c3772be31f836ff.xls",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a81587de5274a2e8ab537d8/Staff_hourly_rates_calculator.xls",
+      "object_id": "28c0458b2ea23bccae794f88"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 8515,
+      "expected_sha256": "a8c5bcc960ef4e6849a396be3bcb4483f7c221144244c541981758c85243f6b5",
+      "format": "binary",
+      "max_bytes": 8515,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4922e8140f3e152b3c7d2fc811b9a73f3dae9ae84309e7d42cb19b5fb55327df.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67890ee7976cb51ae1573512/RPA_582_DIGI_AW.png",
+      "object_id": "e1382e127b4b6a2e315866e8"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 71008,
+      "expected_sha256": "4d63cfde8a776ff8bd74934204bd8577174799167cc528d87b3fb9aa92eae67d",
+      "format": "binary",
+      "max_bytes": 71008,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4c2119bd8e151c821b5b8412a80d57e05ec2b458fa739b3eb1cc6dcc5e6026dc.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69dcdf34daa863aa5db66621/14._UK_AA123.png",
+      "object_id": "f3f20ed12dc543ecc7f102b2"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 5550,
+      "expected_sha256": "55c6ab20763075a9f00b19d04e8541267c5c9c130f2b6f95edbd2a488184f9b3",
+      "format": "binary",
+      "max_bytes": 5550,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4c6c0b60740604a5e6ed444f7fb1fa9cb5237c4b0f8083e6310981fbf1292746.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67370bf8f6920bfb5abc7bcd/Under_10m_Variations_2024.csv",
+      "object_id": "b0773e98f38988ecf6fd0bfc"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 7181,
+      "expected_sha256": "e49c35f5e0eb9e11d4d5a34bb0d4bc372d80d791cebebca1a4ed33f7f312a36f",
+      "format": "binary",
+      "max_bytes": 7181,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4cd0224c18eba9eec173013716e001826c820c17e4b83a5bacfa1ab133e0a42b.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d8256e5274a6b89a507ec/December_2014_-_u10_pool_-_updated.csv",
+      "object_id": "0b6e72f066ba9725d977082b"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 13052,
+      "expected_sha256": "8cbf4296d3a7c76519cb3b7de7b088214a151caf5daf7dccb946a90cd7eb67b1",
+      "format": "zip",
+      "max_bytes": 13052,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/4e70fe1f6d8d8ebf6688249ff0105b6574ee71a683e5379b07d9625e41e51ab2.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6accfb5271dbe79328fd4366/Seed_Potato_Classification_Scheme__SPCS__2026_List_of_Certified_Varieties__3_.ods",
+      "object_id": "612ad7e5eb6062d601fdba17"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 19433,
+      "expected_sha256": "10a5dd1c88746965146194f4ebbb725fc872b57ddf3dbf33b21c79b9250267b3",
+      "format": "pdf",
+      "max_bytes": 19433,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5103f0b4ff3fe6b9a668334d1aa5eba18544925561ae589a5a71fcc520a32a04.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6155d0a8d3bf7f56080b19a8/bird-flu-botswana-declaration-england.pdf",
+      "object_id": "63e2fa7f8cf979a4aa2cf2b6"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 40925,
+      "expected_sha256": "91368377d948dcf1d262fd500c14fb9df5a2bf61d3fd9cf01156db262948ff95",
+      "format": "binary",
+      "max_bytes": 40925,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/51a09e6ab15314b27c899a4c3606f1cec6f64d6eadc3dc3f1d75dc691fa0783f.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5b47333740f0b678e20d8e18/Trades_2016.csv",
+      "object_id": "ecacb05c7bfdcf4903a88d69"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 13473,
+      "expected_sha256": "7d3924d989cf57bb9388e5fac26e2f7bfa97ada2a41547d62130b4e762dad58e",
+      "format": "zip",
+      "max_bytes": 13473,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/51c077e259d80ef759a0a6bbae00c7009d1d01ff091a95bd52495825fab0f542.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6a059de122977ebc82cb3f5f/Contingency_plan_template.odt",
+      "object_id": "4c8762fd794c4735432611d0"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 43879,
+      "expected_sha256": "4a3f3cfd21aede334984736267c033a324001a64885d9a5502cd36c13a8e1f4c",
+      "format": "pdf",
+      "max_bytes": 43879,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/54c310ba429963ffc000c1bd4e6366a044e05ab59611a1c6774118f2d2d4b534.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a81d243e5274a2e87dbfa8b/IMP-GEN-2007-01-bread-cake-all-small-amount-of-animal-products-all-non-eu.pdf",
+      "object_id": "ddc2ce82a275930f5044b06b"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 13086,
+      "expected_sha256": "af53c04fe48cfdc020a0a49c0faad5aeff41fea0ba551c3b967dfb081ac971e0",
+      "format": "zip",
+      "max_bytes": 13086,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/56fe3a1246c29bcad31ac028829b30fe5ee0dad4469723c831ea0b7efc915f9c.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5f049371d3bf7f2bf5e81bdd/Natural_mineral_water__template_for_London_gazette_announcement.odt",
+      "object_id": "b3ed311657c00f94c7efa49d"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 12160,
+      "expected_sha256": "9e4564eb95425713c3716185f4755e42dc1ae7696ccec00e439d79d27b7dc0a8",
+      "format": "binary",
+      "max_bytes": 12160,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/58f0df8c852ef7e50ebce1fd9231560c469b4523aba11c76d6a9ecf1b6fbf508.jpg",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/676aa1f13229e84d9bbdea50/Figure_1.jpg",
+      "object_id": "d89a591f9d7c2fae6843d344"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 4197,
+      "expected_sha256": "511b54b752db527d17f1530dfde4ebb5075256a242c0c69e791ab36415c66706",
+      "format": "binary",
+      "max_bytes": 4197,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/597ea478f5cf9d86eea311218d2559dcc87730f9c65f084e9ab32f29e6d20914.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d5747e5274a33be64898a/u10-2010.csv",
+      "object_id": "5f9b0dffecee3953a4b2ab4c"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 25015,
+      "expected_sha256": "1de4e80a79c345fbd933ca85f23a80eee17b2bb48d6253b8504695248fcc89d0",
+      "format": "zip",
+      "max_bytes": 25015,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5abef31739360e5a660aa86324d502601bb4b20881342bae45ea9b8d232a6538.xlsx",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/692872349c1eda2cdf034215/MMO_Landing_Label_Template.xlsx",
+      "object_id": "4782cd923846732b60d9294d"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 70323,
+      "expected_sha256": "c5aff25bf73d313be4839a6cc1b64ff1665156d9b93899f624dc4dfad10004df",
+      "format": "binary",
+      "max_bytes": 70323,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5b04c579f97139a1426407c4fb391389e977c74e7f2e4e090c8647d42d3180ae.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69dcde4feb7e7bc5651702b2/4._UKNI1234EU.PNG",
+      "object_id": "c69b39b52046212ef9aa5fd8"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 9963,
+      "expected_sha256": "f942cc42997ccef36d95788877817dd1b559aa21c0c01d15f895b5eebad011ff",
+      "format": "pdf",
+      "max_bytes": 9963,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5b410f48f7a0a58b6f5747e17d6de8e2e98edc53d779ad6e5c0fb401130ecdc1.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a75a678ed915d506ee80707/Ukraine_-_Pigmeat_quota_-_annex_1.pdf",
+      "object_id": "0aad953e792d5b85a061d4bd"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 50176,
+      "expected_sha256": "2e6479201e2753e6dcc25ee0a875ef5caf4a4d264a695e71eeedc0beaca611b8",
+      "format": "binary",
+      "max_bytes": 50176,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5bae2eba99f405e7adb4951bf40b30e9b15401b2fdb1acf2eb5c11710ab7b0db.doc",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a80c969e5274a2e87dbbd15/logbook-templates.doc",
+      "object_id": "6b2384f71a091aa79bf33703"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 19720,
+      "expected_sha256": "03e506dfb3446fa42cc0b92f5b827f402882d7cf0422aca9c13ccbf91fc5fd31",
+      "format": "zip",
+      "max_bytes": 19720,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5ea43c3bb1589d5cd29919e6dc31047ea647bfc1a41b7d08b41853ea2da18701.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6733353dc10bb403d96bf2aa/2017_SO_changes_dataset.ods",
+      "object_id": "b096649c7eec78a24454cec4"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 5687,
+      "expected_sha256": "a55ee85a5f12a98af7d01b4d91323f244bfea0cb1571d5f0b3c3bde162af8e1a",
+      "format": "binary",
+      "max_bytes": 5687,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/609cfe6e56bb7944325c57798a88d36ea8e0a0c94780b00041f2c58202222f58.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69270e339c1eda2cdf0340d7/Under_10m_Variations_2025.csv",
+      "object_id": "ff37688cdbdb0c2b87903990"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 28338,
+      "expected_sha256": "e01cf9a16d6821887e05ba1ffbe2b0fdfeeb736a7855062696e1bb96e1af65b1",
+      "format": "pdf",
+      "max_bytes": 28338,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/60b1e4b6200157bd905d22973263f327406e0822fbde4aecce27177d973653b2.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6155d3db8fa8f52982a85fb3/bird-flu-botswana-declaration-scotland.pdf",
+      "object_id": "fac556554b7fd7983a575cef"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 5836,
+      "expected_sha256": "823705b65caf6698702869f275031440c500feb35ab3a7141dd4e5955cfd56c4",
+      "format": "pdf",
+      "max_bytes": 5836,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/636c2d7fb604bba2e98639c14da52e118ef691020187fd1498df8a458b6f39a6.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a81e77740f0b62302699ca8/ungulates-approved-noneu.pdf",
+      "object_id": "86ea69ed84bb09a590776c3e"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 10333,
+      "expected_sha256": "a046ba2228f9ef9398844f84a0c6ff73c6436063186cf9768fb5d82b3141ca2c",
+      "format": "zip",
+      "max_bytes": 10333,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/67285be6fe0ca534e5346002eb8300e3b4760b3357d0adc11811fd7b1fd5bd77.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6ac60b87e635a394acb9236a/EDO359_-_Meat_Producing_Water_Fowl.ods",
+      "object_id": "95440ff70f0c09e7ea90a219"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 9211,
+      "expected_sha256": "5b7908e07b88641be59d8f3ffaac25c6e3b3dac85068755a5cbaaebd25e4b60a",
+      "format": "zip",
+      "max_bytes": 9211,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/6972cc7cd926742b38c8b04049d172d1d7bf74519def1d16a9b228de570d4037.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5fe1cfca8fa8f56afb2296d0/Under_10m_Variations_2020.ods",
+      "object_id": "7920f4b8a78a2497348920ef"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 28166,
+      "expected_sha256": "445740e3ecd9eaeec5b6496c664714fa6f59a9bf574659c2a62dc4ece61344d8",
+      "format": "pdf",
+      "max_bytes": 28166,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/6e85b642f065d1842a69a7c86585e53b98730f3b71456b142a55b4215ecdbf38.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5b90da1ced915d1ee05b2342/Blank_buyer_sales_note.pdf",
+      "object_id": "42d6dcf6b8846fe8544bc4f7"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 12211,
+      "expected_sha256": "5147596b392cd4a20fd96df1f005c00b048a297b112ce61de02d7e1d2f69c703",
+      "format": "zip",
+      "max_bytes": 12211,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/717578faa2d7e38f80e394805b20a78c9184a52758a38eeea2625ff17ad67393.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5f8f1381d3bf7f499e84dcb0/register_a_business_or_organisation_for_the_IPAFFS_service.odt",
+      "object_id": "105d1f585ea9cf5e7fab507e"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 36287,
+      "expected_sha256": "58403846f4675eae2f53634fdab6cb08f90357a3b44265f6e886a31f847c4d8c",
+      "format": "pdf",
+      "max_bytes": 36287,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/771ada87ffe6db68146e37cd9fccf0bd1d90a0c743b65f3ef2ac82e29fb412ea.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67b4b7574e79a175a4c2fe91/ovs-note-2025-12.pdf",
+      "object_id": "9a53b0826608de9f2a1e1384"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 39049,
+      "expected_sha256": "1602127561ee16e7c83c297e3359f8b844a9d31467fc6b0436b639b850a992c1",
+      "format": "pdf",
+      "max_bytes": 39049,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/7e4f5f482be1a189ba9dfe173fb40f384e54fb33eb593e1d3744e72e07494e0c.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7e2d4b40f0b62305b814ad/shellfisgtagform__5_.pdf",
+      "object_id": "4d10707381dc45b018836d59"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 14413,
+      "expected_sha256": "57238376f3f52d102c84f0d18d9c468978be3d1fca4b734c5cdc8c94b31eb605",
+      "format": "zip",
+      "max_bytes": 14413,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/82520e48867e4597c840f403646a2585ba7e8f33cb35c13971183886a5c8f26b.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5d836177ed915d5230060771/SOP2056_SOP2057_AUT_Cold_Water_mporters_BMP_Template_-_MASTER.ODT",
+      "object_id": "33aa6d80ff65d5df0fe09cc7"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 7608,
+      "expected_sha256": "103c5396406c44ef2d35993f39a51f3cc3f23a6c76a38b10784c232e85aaa5bd",
+      "format": "zip",
+      "max_bytes": 7608,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/844ec004b7f0b315c0d86aa6dba7be87d154ed4d1721cb4d0bd9d1df1c066ed4.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6167e4368fa8f52979b6c9d7/SPCS_2021_Directory_of_Merchants__Breeders.ods",
+      "object_id": "c6e0407f8c2a63876feb3aef"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 36940,
+      "expected_sha256": "f8e71289f3340136baccb7ecd7468fd13d3e9195b0e74429407083c50dae0c7f",
+      "format": "binary",
+      "max_bytes": 36940,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/85b3714a273f3da3be51cf1d85621cc6f0f8760d5c7e460a8fe463c10d2aa86a.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/64c255577aea5b001407504e/NIPHL-QR-code.png",
+      "object_id": "ae9ca07965763c5448cbf799"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 7056,
+      "expected_sha256": "d3c5d5516fafa6192d0f03345f6fc1b3a78fbbe30aae9894b9dd18776844d8af",
+      "format": "zip",
+      "max_bytes": 7056,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/85ce4f4552e87cab5aa66af6550e45f34a2dbbe4524b0cebe08d59a3903b383f.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/65797436095987001295df60/June_Survey_Uses_and_Users_13dec23.odt",
+      "object_id": "4211473ef421bd944cccabff"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 5823,
+      "expected_sha256": "75ec1d6f7df4c6569b8e14b9da1642feb290c0690167074890cd5635d00f59e5",
+      "format": "binary",
+      "max_bytes": 5823,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/867fc4876bcc950f717d9e52f42bf849b74e1ae5717334e95c8041a565eb234a.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7f9122ed915d74e622b3eb/Pool_December_worksheets.csv",
+      "object_id": "dc5aab510f4f18a68aed77c4"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 35312,
+      "expected_sha256": "98549ae419bbcb1faa7dba52e4497ec2a0fc093f9d0db8b14f43a8f3f30d03ce",
+      "format": "binary",
+      "max_bytes": 35312,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/86e50b276453418667c7143ace25a2526c0d72f810e37331b46b453a4df1fcbc.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5e4fe99d86650c10f29ebb3d/2019_non-sector_pool_quota_trades.csv",
+      "object_id": "5cafed4cb4b357c69280c307"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 29704,
+      "expected_sha256": "ef648920a8223f1e2ec0b7389fb9238d198e74edb44d41c7f7817fee92ffe5f6",
+      "format": "binary",
+      "max_bytes": 29704,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/87a3d84c56f790cd744efdefe5f0962720ce5e56b470a8e1ca1d5b2071e489a9.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5c3dfd1b40f0b67c3c0ff30b/Trades_2018.csv",
+      "object_id": "8b44cdf21437b0f90fa1de93"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 11914,
+      "expected_sha256": "a13dc3e7a9314ed50a8725e08cf40c46edb8f61d6c07ce2d0cd9878667c8c38a",
+      "format": "zip",
+      "max_bytes": 11914,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/88a8ce119b5bf8c5436886e960c8c14af888cb535ed29ce83eee61ef70cdb1a4.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/686f9e1e81dd8f70f5de3dbe/SPCS_2025_Application_Summary.ods",
+      "object_id": "642214ec8589c2ea17274ee3"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 17936,
+      "expected_sha256": "ad10e8ddb8901c74ad12a488af4bd9a94878b02de1ca747b5574088ee39590be",
+      "format": "zip",
+      "max_bytes": 17936,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/8a3967bb46594da57fe7c15dc7f587d1b3e40f4332e8890b7fc173d512411d3f.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/686cefc9a08d3a3ca3b67891/asca-complaint-referral-form.odt",
+      "object_id": "d1f8eabb7cfa813e4d3e490c"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 6857,
+      "expected_sha256": "77500dc3fce905238fbc26c4327dc713c670bd5483e5aa381045ef4f1769171e",
+      "format": "binary",
+      "max_bytes": 6857,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/8fcf89c5642e2a429833ca1e7adba31190c2cc00bdd986fd14e4e27422b8d575.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/653bc18ed10f35000d9a6ae1/Under_10m_Variations_2023.csv",
+      "object_id": "15e1b7ee475ceacfbca10349"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 36963,
+      "expected_sha256": "f5ff2933e8fae91bc9b66e5ce392df2721070848d73bf60cea261dfb486b7b2e",
+      "format": "binary",
+      "max_bytes": 36963,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/90fc5dad10f16b96633424c7e27729dbd2917f8cc0f17bb26c3b0eceaa0bdccc.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6786ae4f3ef063b15dca0f95/RPA_582_SML_AW_NG_Exclusion_White.png",
+      "object_id": "50a6a52a864c51b2552d3487"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 22440,
+      "expected_sha256": "4ef350fb342e0c544c90f06adb0cc5a36a3c6b70835eb914f059dcf5b8138420",
+      "format": "zip",
+      "max_bytes": 22440,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/9420c8001f2279db9cb378107fd8c7f29e72e36bc40b5c0c924a9d8b1e7f7e53.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6ac60b747fbf55f651b92381/EDO357_-_Meat_Producing_Chickens.ods",
+      "object_id": "d306be2d97091b6f2e4584a8"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 12523,
+      "expected_sha256": "f0e74a4696326d12cbd4011273960fac1d4f6862b9a84bfd9047d74f9624d5bb",
+      "format": "zip",
+      "max_bytes": 12523,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/97972db14a0af3abf782ce465f027354ffcccceb5a2a456b0a64030fd21bb2de.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69ea034720a498c16734ae9f/structure-june-guidance-20260423.odt",
+      "object_id": "838d3924d2f6f3a9a6975bc2"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 43844,
+      "expected_sha256": "44f092e69cd19fe714ae4c9ca365ba032f64378d7e43fd7cc617d19b0817d9ee",
+      "format": "pdf",
+      "max_bytes": 43844,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/97e0b29ee38e56897e6481da7401eabbe869ad5608fe6d99fdef1b47cb8a6702.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a816e7b40f0b6230269744f/fbs-fixedcostmethod-23apr15.pdf",
+      "object_id": "e1ccf7304a736c5a12e22899"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 17319,
+      "expected_sha256": "a791f5051a59e58b666afd8bc9e02ee9ee690fc2536ba1b659cb2beec4c4851d",
+      "format": "zip",
+      "max_bytes": 17319,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/9936065781070f9f0127b5e94e87dea168399e734e08d23a254d44ca288b63b9.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/690e267b43f8a16323729912/Get_an_exemption_from_housing_your_birds_in_an_AIPZ_in_England.odt",
+      "object_id": "fbda4c304b8ebb89fb19ba00"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 36686,
+      "expected_sha256": "5eb2aeab0a6795a241200466056e7fe41b39f33bb6ce7b78ab57ec741c248911",
+      "format": "pdf",
+      "max_bytes": 36686,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/9e136653e9bb24c2cd1cba1bd025a9d1bb1c57f91f3aac251526fc024316a598.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/61645b49d3bf7f5606fccefe/IMP-GEN-2011-08-Hay-and-Straw-EU-members-Norway-Switzerland-Lichtenstei.pdf",
+      "object_id": "682fcb2d07f9b0969c4b5067"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 20461,
+      "expected_sha256": "493c866714d98d3657b52bf6172d8a391d49ba55d4ed2c4f765fc40e46189c17",
+      "format": "zip",
+      "max_bytes": 20461,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/9e70f6c5e45084b9294bdc9c548fdec9050e13042de7d036cd798460eaac8731.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/639883a1d3bf7f3f82d24763/Housing_form_odt.odt",
+      "object_id": "278f1f19e95430147e442ced"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 46213,
+      "expected_sha256": "9d0c1dee9d6f130735045e4d1076b18365de631bb46f3c38556fdc321c6b396c",
+      "format": "pdf",
+      "max_bytes": 46213,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/a53acad49c73efd2cd91f196f704483081fee73eb91ef10733f85fb695380b2f.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a802f12e5274a2e8ab4eac6/IMP-GEN-2004-8-poultry-and-hatching-eggs-ni.pdf",
+      "object_id": "f27b59f34027246498180137"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 41687,
+      "expected_sha256": "e8111d6bd8745cc3b5e74c7c2f3f559d90ff20c9d20e6be255896d8e7ef21ccd",
+      "format": "pdf",
+      "max_bytes": 41687,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/a65e60d13988e214c2d8bc7e3906de55b31143bf69b8ae078a5617aaa697b94d.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5b47281b40f0b678c0a9f1d8/IMP-GEN-14-03.pdf",
+      "object_id": "af4a416ba07626ec8e2f01d6"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 8686,
+      "expected_sha256": "df918bc1a650a8210ebf90bd00a7030cb5d0e2317f6b035dfc773b3fc0cbee37",
+      "format": "pdf",
+      "max_bytes": 8686,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/a6e8eda7ab8fe96995fec904ba7bedc6b561f5609c1d2fe39e961b07a58244e3.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a75133840f0b6397f35d7b6/Ukraine_-_beef_quota_-_annex_1.pdf",
+      "object_id": "ce0eb10997c6b0fec285e6ee"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 25011,
+      "expected_sha256": "a5db8a49a09268888870a15ae43694e74a04b803fe6221051ea82a2d523163ed",
+      "format": "binary",
+      "max_bytes": 25011,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/aa6a22ccf8501d6b648fc084b84879ba9186e8be1a370c712783070f1533b14a.jpg",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67640353e6ff7c8a1fde9bd1/Picture4.jpg",
+      "object_id": "467913983db0d1166bfb9fc1"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 18239,
+      "expected_sha256": "cede4008c01c8f2b522115638b251dd2f3d084d320dea346f4237563276d1346",
+      "format": "zip",
+      "max_bytes": 18239,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/aa9b80c2eebbb1afd13053c51326c5339d3caaa6f15247a53fb7c334f7cf74f7.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/62d13887e90e071e820023a4/food-and-drink-export-council-expression-of-interest-form.odt",
+      "object_id": "97afe1acf1763d469fef60f0"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 41743,
+      "expected_sha256": "04b9b950bd49fb15a297ffc613693396e7c427f08829f32408dfa84c27fb93ce",
+      "format": "pdf",
+      "max_bytes": 41743,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/aafa0a59dd591c07d058c7637a29358530733c1e9d40197c41c63a609adf3bef.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7f5a9940f0b62305b86a24/TAY-GEN-2005-912-pet-health-feed-supplements-containing-milk-not-pet-food-in-Reg-1774-2004.pdf",
+      "object_id": "7e35ea7f964a6ed4b597ba96"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 43850,
+      "expected_sha256": "8fbb1c3def84e22f4461163218788bcadcc14c1de83f18a9ff1d77fd25764584",
+      "format": "pdf",
+      "max_bytes": 43850,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/adc1fb41a5243c342c14736d66cfe49b0e448d7b82da2594404571e6f56d2a63.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5afedd00e5274a4dee66dcdf/EMFF_privacy_notice.pdf",
+      "object_id": "a37faaee449e070dc165c39a"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 41295,
+      "expected_sha256": "109763c2da29f44246fcfaff35f2e4c659f7b673782dd1483ba48e80923d2c47",
+      "format": "pdf",
+      "max_bytes": 41295,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/af571e1ba01bd0022af6aa7cebce913bde58420b024b738acefa1c426906cdb0.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a81eaebed915d74e3400c11/Criteria_for_UK_breeds_at_risk_list.pdf",
+      "object_id": "e70dbcae483f772ae9f9b48c"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 16927,
+      "expected_sha256": "6193aaff38a6da4a8ff139e04ab5ac3dc5c8ee3da1dfd822ef6ffab548c806fc",
+      "format": "binary",
+      "max_bytes": 16927,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/b00d2c0878befb772050c63b7aafcaef912353563e52e7619260ebab19ebcedf.jpg",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/676404fccdb5e64b69e3085e/Figure_1.jpg",
+      "object_id": "c0a22725e17de4243eeb9f02"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 7533,
+      "expected_sha256": "c438791d0a437cdb9b84e9e6d5350da9f6ba2bdb1587c39a01fbced59f5e93df",
+      "format": "zip",
+      "max_bytes": 7533,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/b064f355c6067b460c8de404c9a6e26fa23a16c6b812c0a41d6632180ad0f212.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67c0640f72e83aab48866bce/annex-to-great-britain-nutrition-and-health-claims-register-of-health-claims-authorised-on-the-basis-of-proprietary-data-27-february-2025.ods",
+      "object_id": "618654ac53c2d13b6b977369"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 41334,
+      "expected_sha256": "69d51a22aa42f1d17f50c0cb42eb156553ea00f26299eeaa8e6527017ceecfc4",
+      "format": "pdf",
+      "max_bytes": 41334,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/b102828b5fa2d9ecc4cb05816b9dc4bde6146f461830e104569932c67b43578f.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a82d04240f0b62305b947c5/UK_breeds_at_risk_list.pdf",
+      "object_id": "ea8c0c00ba31d2834bde51a4"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 48997,
+      "expected_sha256": "668ca3a96aff25f5553d262d36b59fbfc59c3497dee30ffc3aaaeff1ca4792c8",
+      "format": "pdf",
+      "max_bytes": 48997,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/b90214f3102e2baf3eb471902b0ff2b07a9696c0f22a7d29ca182ac450ba3911.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6798e992419bdbc8514fdf82/information-note-ticks.pdf",
+      "object_id": "02b72aa40ac68d1a9bb32ed6"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 5564,
+      "expected_sha256": "ebd60acb2968f7f73ae10f84492b8954fa646bd4ef5e514cc7776e9f7681dfe5",
+      "format": "binary",
+      "max_bytes": 5564,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/bc32647f61763f7168c3b3cf4cafc4f9ceee328c122992d2d8ff3df8f140b831.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7daad640f0b65d88633b0b/u10-2012.csv",
+      "object_id": "72b60a91bd84c925857c280d"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 36864,
+      "expected_sha256": "ae16438553324709477f967b3d67c74af0b9c9bba425fe15e15c0d7306769946",
+      "format": "binary",
+      "max_bytes": 36864,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/bf37bd4d7832d092b1276188a5833b6db29dbb0e530ce8afa057f20936dc2235.doc",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a818cef40f0b62305b8f8f5/Record_of_Incoming_ABP.doc",
+      "object_id": "4686d1e560ade45e13ef2787"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 37736,
+      "expected_sha256": "7883d0fa7d13468d73a8b0f30e58f4b13a0d4cb76fb45e7d8ea4bf70e57935a4",
+      "format": "pdf",
+      "max_bytes": 37736,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/c07133dccc118e7f75c340e025eabf5307f817aea68496fb55889128b97f4323.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d8009ed915d2d2ac09534/england_and_wales_layer_registration.pdf",
+      "object_id": "2d1daa8cc86d380b7cc3872a"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 41297,
+      "expected_sha256": "40bef5e44082db3fdc9167b349938a798731133aa823ca09bcb7390972a1df63",
+      "format": "pdf",
+      "max_bytes": 41297,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/c0f43ce4a2ec685efa821e85324b5d3cf2e6fd10869d9f5cb4cae88849f759c1.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a82f078e5274a2e87dc3bd6/Evidence_for_inclusion_in_UK_breeds_at_risk_list.pdf",
+      "object_id": "06a3e13883f36c832963a933"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 30644,
+      "expected_sha256": "584a2f9fd306ca7018feffa3346fb6ded5c7689438021fca4d3b65e196cd30ce",
+      "format": "pdf",
+      "max_bytes": 30644,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/c4636131c330f95f5f3b0f37bcd82a0d9706d301a328b11afce5de3a72dc183a.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a79e7f4e5274a684690cf1e/20101202DFS_FAQsU.pdf",
+      "object_id": "a3568bee64f064d36d29b967"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 9350,
+      "expected_sha256": "e526645e7409df0f9de853a06a30872625d1e0fe730c50f0cda68a4933646829",
+      "format": "pdf",
+      "max_bytes": 9350,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/c65903aba8bd6da1640dc86ad27a3ef1c83857d372ad57677f9a5c9856d7d6d5.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7498ede5274a44083b7f51/Ukraine_-_Eggs_quota_-_annex_1.pdf",
+      "object_id": "322e6de2a3dda11f087042c6"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 3923,
+      "expected_sha256": "68f0e805a3a46249cb1c694f2b7b5f53fc31cd2d3171cc4dc165d53b2a9dd51e",
+      "format": "binary",
+      "max_bytes": 3923,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/c7d2d3dca9fa50414b9eb4458a73dc68afd7b4d5349ec98dacfe92464e565884.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5df77131e5274a08e626bd88/U10_Catch_Limits_To_Date_15Dec2019.csv",
+      "object_id": "f1c6d4ae61d5d2838ea67b0f"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 21438,
+      "expected_sha256": "db9ef305c0b34b8b0c0f619d8bb4472e97694ec34f350aa2ca2157adcebdafd5",
+      "format": "pdf",
+      "max_bytes": 21438,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/c9ea50a37f7a1632aae01c67ec38beeb06ff91f925792b981dbe2a66a26d1ce0.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6155d3fad3bf7f55fc098cba/bird-flu-botswana-declaration-wales-english.pdf",
+      "object_id": "bb02e23559cd8ec3da0af506"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 23142,
+      "expected_sha256": "452ab1dcae3c991e92cb34b0e46f83ba7ac4c71fa2e7eead42738ffd2afb3637",
+      "format": "zip",
+      "max_bytes": 23142,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/d31134f1c8881f97dc93fc50c2ef81ceb39622ed8193b9bd91b6c53f8a37b278.xlsx",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a81db1fed915d74e62347bb/Pool__December_worksheets.xlsx",
+      "object_id": "b2ea942042a060209972c89f"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 19769,
+      "expected_sha256": "7dd6e9597b7a8828171635ba8296a2f3dc55df578ad79d231657a901c9a526e6",
+      "format": "zip",
+      "max_bytes": 19769,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/d4cbfbb79d6b1f4c9d62f0bc1e644beb1504bda4d65e2ba43906cce13149bdca.docx",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69fc4fe44fb0713aa63ea57f/annex-e-i-mc.docx",
+      "object_id": "add23aa872a4a02bc12ea737"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 66981,
+      "expected_sha256": "d0c814889fb1b21081ed390698de1621559010e9e833109a79dac52d82781721",
+      "format": "binary",
+      "max_bytes": 66981,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/d8a732f5c571d649c94224f32f2714412e586de76d4f667774e03a9492b9e69a.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69dcdef2eb7e7bc5651702b6/11._UK1234.PNG",
+      "object_id": "2b0f1d5d6deced8499abd825"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 20197,
+      "expected_sha256": "35441e80ddc46c518ef0da1371b5d8a79f468eef64fc145658f21aa0f787e404",
+      "format": "zip",
+      "max_bytes": 20197,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/d8f70b8fc5792150328b896a10a0faf1e1d289dede8377207d4eab3cb131a03e.docx",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69fc53e8cd2e0e8b5b20b217/annex-g-mc.docx",
+      "object_id": "a3920c4af49f604348036bb0"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 11026,
+      "expected_sha256": "90b848330ae5254091d1831af19efa082187d39916c42247a9084240b14d9284",
+      "format": "zip",
+      "max_bytes": 11026,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/dd7fb24bf2447c71eb2341bf32192b0de45aa9fb8fe3897e53c5953d5e363bd9.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5b9f8b59ed915d2e31cb482c/abp-tse-approved-plants.ods",
+      "object_id": "242bad10e2217e4199e367d7"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 7393,
+      "expected_sha256": "66a1a7e62ab01576f5514bf97af61aaa2566afbefc5441677f44460db3a07d93",
+      "format": "pdf",
+      "max_bytes": 7393,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/dd9bd423d79bb237d7f894b3de60b1315e25ec4d1346ccdd090799a04f1d0ca5.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5acccbc140f0b617dca71027/TAY-GEN-94-1144-leather-manufacturered-bone-horn-articles-glue-oils-and-waxes-and-catgut-all-countries.pdf",
+      "object_id": "7165a84e26d817a7d04222f9"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 23179,
+      "expected_sha256": "aab3df8e3620651cdf17c2a69ef7db1d98ded782a237008203f5e2bfb188172c",
+      "format": "zip",
+      "max_bytes": 23179,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/ddccb4dcb65d94da6e77add865341b313bd5f151774421676cf87cd8c62a0223.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/60edadb68fa8f50c7450eb37/UK_DUS_testing_capability_ornamental_plant_varieties_list.ods",
+      "object_id": "8ca3870ba432ba233ba523a6"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 13109,
+      "expected_sha256": "5793d54ba4c60a3a0cf1a971212956ada317f1f089147051c29b7dfdc89de612",
+      "format": "binary",
+      "max_bytes": 13109,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/e1d439cfbc41876bfead6581822c2ac4f84cdb57ea8e58358bf98b9b96fcfd95.jpg",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6764050d3229e84d9bbde8a4/Figure_2.jpg",
+      "object_id": "755ad320bf070ba7da254334"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 19594,
+      "expected_sha256": "309dab784b94d53539de2fa9f3c761c61c8a4a3052b33933abaa03737966ec25",
+      "format": "pdf",
+      "max_bytes": 19594,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/e1eb6e1f9c306a1e6342ed8ccf362fc56765094256178692e454b4f76b30c317.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7db408ed915d2ac884d0c2/cattle-movements-general-licence-sole-occupancy-group.pdf",
+      "object_id": "34f77db919b18f0a7b59e0a9"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 13338,
+      "expected_sha256": "205758e215fff4271cbbab21c1c840e98dd76cc0efbb4ad6ce9b81f6774762c6",
+      "format": "pdf",
+      "max_bytes": 13338,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/e67112996fb6986c11d366415f6ee60c8b0b267f85166f99bf13fa98a4963b07.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cf83eed915d28e9f39433/Ukraine_-_Poultry_quota_-_annex_1.pdf",
+      "object_id": "c8a99faa968430505488f32a"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 7497,
+      "expected_sha256": "b58851e6a87dde4e2507597120a6b0d527f504a47ae4783eaf9a301aafb7178d",
+      "format": "zip",
+      "max_bytes": 7497,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/e80cceebd4f4950f884a007e0199801e5d7b14a9a6f7eaff4001d1b5194e20a6.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67584902b668b6f11c6bc008/Supplement_GB_TB_Stats_Uses_Misuses_241211.odt",
+      "object_id": "5a94fa3dfaa5a4df79f6180f"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 68641,
+      "expected_sha256": "491642a6af1e82461366b469b12b4b05be6bea457da53c161514109aba6f9a3e",
+      "format": "binary",
+      "max_bytes": 68641,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/e92e77292788cd38fd845e3aebc623787ff63839d592a94129ade07545635839.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69dcdecba1cd1c174934dce0/9._GB1234.PNG",
+      "object_id": "e7d8b8ad0d59929586f08143"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 36702,
+      "expected_sha256": "49a9b5d307de76fff547700caf3a019383f8566d4968412e49d12481dbd2149d",
+      "format": "pdf",
+      "max_bytes": 36702,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/e9cd2cd35940501996372946af582ce3a70e7f3a922be603f6fb2dffa4b371c0.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/69a9b4eb1f59a04b996e783d/on-farm-mixinf-guidance-farmers.pdf",
+      "object_id": "acdce36f5db965fc5e98e41a"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 32711,
+      "expected_sha256": "1b9367a705197741fe1325b1b56b2cb70dab84ed3e15ac582f0858e072518030",
+      "format": "pdf",
+      "max_bytes": 32711,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/e9cf8b49f4416879af8afab3f070ac00c7a7f937489ce972e3573874f9bddb79.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7c3a0ee5274a1f5cc76a62/fertiliseruse-userstatement-04sep13.pdf",
+      "object_id": "afed062fc40d6c8a9a654114"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 44768,
+      "expected_sha256": "fbc72985c20851212a7f07a099c174e5432010130c8743adbc9e1348b3339703",
+      "format": "pdf",
+      "max_bytes": 44768,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/edbe8a6e7fd1053cd2e3e285beede44cbad93ee0a8dc677864d2ada0cc07662e.pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/63c96d9cd3bf7f24b35c0f13/Small_hive_beetle_in_Calabria__Italy_-_declaration_of_special_measures__England_.pdf",
+      "object_id": "f9e92546e0b665aa1d024063"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 32517,
+      "expected_sha256": "8bc31024e22362e40129d2b5b07677fc1740c13a29703dee0e211a862eec1f34",
+      "format": "binary",
+      "max_bytes": 32517,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/eef92c9137a98a8aa436129d53c25efa4d1cb3afbab532b5a66fbb93255cefc5.csv",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5b47330f40f0b678e484c040/Trades_2015.csv",
+      "object_id": "6407f8bc738dc89e634853e2"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 6631,
+      "expected_sha256": "a2753c13c5fc623845beaf13f0c7034aaf9bb754dc6388c2d2dcc004b039c931",
+      "format": "binary",
+      "max_bytes": 6631,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/f144c3b516a241058784da1f19b22d54c1297a717088622d1a4c24c944ffee1e.png",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/67519d2d0191590a5f351154/DEFRA_digital.png",
+      "object_id": "fcb9d4753b838cbe41d6d3b9"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 6566,
+      "expected_sha256": "0762cd496eee24a3b1aed22df4dc082df5faee312cfe9224a116bf0ee4aff0b3",
+      "format": "zip",
+      "max_bytes": 6566,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/f7548a5b5aa4e261f30b0b092a622f60751f9c17c96ed3e2435a1e82c80461c6.odt",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/5f087ce3d3bf7f2be6e021b8/Chinese_GM_rice_questionnaire_.odt",
+      "object_id": "5f5b2b61b597002cce8f4ce6"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 8091,
+      "expected_sha256": "dce8842a621b9ff3c2cf7ef14b0e83ee01e31001721170cf65a1074c0ae0ccba",
+      "format": "zip",
+      "max_bytes": 8091,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/f7a70af177bb3346522620119e01262c0406c742d9263307c7207f20f204a7e7.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6874f30693d52d8659e46558/2024_SLR_update_dataset_20250714.ods",
+      "object_id": "48723384549e9da31c460305"
+    },
+    {
+      "dataset": "英国农业指导附件原件[隔离:逐文件许可/质量未审]",
+      "expected_bytes": 7869,
+      "expected_sha256": "45610fc7a44540a8f2e12d47a365fbb9a1db0ea27b5c2abe163a1174ccfa078b",
+      "format": "zip",
+      "max_bytes": 7869,
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/feba500acb2efd6625d3511402dd71d3f9e4d2398df8558d11a089ab44b3c594.ods",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-guidance-official-assets",
+      "url": "https://assets.publishing.service.gov.uk/media/6ac60b9e35adbc27761df958/EDO361_-_Pullets.ods",
+      "object_id": "32e81ebcf922b07def5ec818"
+    },
+    {
+      "dataset": "英国OGL v3许可证据[政策元数据:不计农业知识]",
+      "expected_bytes": 10450,
+      "expected_sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5",
+      "format": "html",
+      "max_bytes": 10450,
+      "path": "data/raw/external/govuk/global-uk-ogl-v3-evidence-20261028-01/ogl-v3.html",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "source_id": "uk-ogl-official-policy",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "object_id": "f2e283f4ff9377d00f9d697b"
+    },
+    {
+      "object_id": "51c570c3ebddb7b5d87b69b0",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/13f9ffe757baa95ad2a01704402b28ccb9f82ec8e59d65cc1cda952268d44511.json",
+      "url": "https://www.gov.uk/api/content/government/statistics/historical-statistics-notices-on-uk-milk-prices-and-composition-of-milk-2017",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 61384,
+      "expected_sha256": "c14dcc64ff68e366f873eb4b0289b7ebd9d809f9a4fec820898de7e2494823f4",
+      "max_bytes": 61384,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "2f1e0ca9715c689a9fc4c351",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/2a9502abd9077d23e7165b8131dfb11f60c1326ee512a62bcc80394611c514ad.json",
+      "url": "https://www.gov.uk/api/content/government/statistics/milk-price-and-production-statistics-northern-ireland-march-2023",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 11786,
+      "expected_sha256": "db62df7f6df94a9241c2e02b89c4d65ed5a288757b70f7848d15ca349dee9130",
+      "max_bytes": 11786,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "59987939856b7f42cb98e27f",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/3fb5c42824b5321110093d3337916245b65af6afde544b6deda0b473f84d191a.json",
+      "url": "https://www.gov.uk/api/content/government/publications/bovine-tb-risk-based-trading-empowering-farmers-to-manage-tb-trading-risks",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 15137,
+      "expected_sha256": "0ceaa3aaa107917f2f4e17b1bb92f511adcd8843c9fa39cf3ffb8202433d21eb",
+      "max_bytes": 15137,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "808b93ac0f952a9aff2c9720",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/55c47e935fd0784ea8589c58a26716958e3d311aceda8c372177a59cc20e6fc6.json",
+      "url": "https://www.gov.uk/api/content/government/statistics/historical-statistics-notices-on-uk-milk-prices-and-composition-of-milk-2025",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 45919,
+      "expected_sha256": "6346e3d503be5bc464a7e92e9ef00e56b5cc33b42f2db6663b66962a5f36313e",
+      "max_bytes": 45919,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "b76803d584f246137e8b3d38",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/7e73a8ead5b8d55a09f5d319c7ac8243519d6a8d5271cd3fd31aaf3618391d13.json",
+      "url": "https://www.gov.uk/api/content/guidance/nitrate-vulnerable-zone-designations-and-appeals-2021-to-2024",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 12702,
+      "expected_sha256": "6516c6e2e9465c60ed1bae95c32dc6efb82610383111dad8760ed8298be25fa7",
+      "max_bytes": 12702,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "388cae0cc04e1f18f8fd95a2",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/948cdb9809d608f1bcf6bf3ae2ea4956245dad3bd3e0e2443ee325cf398e9b97.json",
+      "url": "https://www.gov.uk/api/content/government/statistics/pesticide-usage-survey-report-soft-fruit-in-the-united-kingdom",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 8152,
+      "expected_sha256": "f3e15cd4b9d4ec8723954220d668ee8606a42724392413acce7b8ca5a03585c6",
+      "max_bytes": 8152,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "d9aa1b5ab1f62faa0a61a95e",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/a93123521b74e9b0c3aa045cf1fd3f2783aa7ff1d0fa1ad3d246c010258c4e06.json",
+      "url": "https://www.gov.uk/api/content/government/publications/other-animal-products-health-certificates",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 74884,
+      "expected_sha256": "58e26b695f974a4d10a89f40db213b05ccc7d30f97d6c3624857f7538374ffd1",
+      "max_bytes": 74884,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "61f751ddbea1b323551989a9",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/bf0ecd872a38fd398a4152fea820b6921b82556baf3208ef227456fccb20e859.json",
+      "url": "https://www.gov.uk/api/content/government/statistics/ni-milk-quality-statistics-february-2026--2",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 8273,
+      "expected_sha256": "06a33332fa619db7d21dcac87b018bb3149274458737f08973321b693b80bb22",
+      "max_bytes": 8273,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    },
+    {
+      "object_id": "ac1ddfc196abb3f04dffee4d",
+      "path": "data/raw/external/govuk/global-govuk-food-farming-20261027-01/e926b1e8b69614558633bee503734045b9c36b28ef922f3c93f50c95fe8a811a.json",
+      "url": "https://www.gov.uk/api/content/government/statistics/northern-ireland-milk-quality-statistics-september-2024",
+      "format": "json",
+      "source_id": "govuk-food-farming",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 11580,
+      "expected_sha256": "ae4e6abf920ad72cf645c2625f4c0701984c17eaed0859a8e65a152b91ba95ac",
+      "max_bytes": 11580,
+      "dataset": "GOV.UK Food and farming [逐篇用途待审]"
+    }
+  ],
+  "allowed_hosts": [
+    "assets.publishing.service.gov.uk",
+    "www.gov.uk",
+    "www.nationalarchives.gov.uk"
+  ],
+  "max_requests": 244,
+  "max_attempts": 2,
+  "max_transfer_bytes": 5891650,
+  "min_interval_seconds": 2,
+  "timeout_seconds": 35,
+  "expanded_max_bytes": 536870912,
+  "reserve_bytes": 268435456,
+  "scope": "2026-12-11 HTTPS GET 与冻结基线逐件通过原始字节数、SHA-256 和原件格式校验。"
+}

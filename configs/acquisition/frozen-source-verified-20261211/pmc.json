@@ -1,0 +1,1865 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "pmc-frozen-20261211",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "expected_objects": 631,
+      "human_review_performed": false,
+      "license_scope": "per-article metadata license; media and third-party exceptions separate",
+      "official_entry_url": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+      "review_method": "official_source_checked",
+      "source_id": "pmc-oa-s3-fulltext",
+      "status": "eligible_for_download"
+    }
+  ],
+  "objects": [
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 110174,
+      "expected_md5": "a4b4cbb95c587efc20a331924c671881",
+      "expected_sha256": "42c463fb9dc59aa14ca5971ad36196a43a2925c65a3303b123064bc7076c7a71",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 110174,
+      "metadata_sha256": "7ff8001d5e7f8455fb0c85e372059e5dc7d9b4a4f6853bd826c8da295cb0aefa",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC12402295.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC12402295.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12402295.1/PMC12402295.1.xml",
+      "object_id": "b9f29ccdb1c237cde3a3ccfb"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 99097,
+      "expected_md5": "4ec87fe4aac440d6fae887ea1bd30318",
+      "expected_sha256": "e86943fb3eaed6ed19870dff8f70ab4e1d60ad2a2240db06f76cb4ef5cad00b8",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 99097,
+      "metadata_sha256": "333b674e59eddac6b572f32c2e450e007dedc415a8aaa56defff3bcdfe62f69f",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC12807264.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC12807264.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807264.1/PMC12807264.1.xml",
+      "object_id": "d24a9e8c226cba06f89b8225"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 94643,
+      "expected_md5": "d660be1ff7283f669acd94b6eddba22c",
+      "expected_sha256": "0db23f1b67df33a7c3770988f31d24b944e90cffbf5405406690e891586dcf83",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 94643,
+      "metadata_sha256": "a68e09f635668b5d175f2e535e075adfbaac69fe5b73490b0772108aea29e4ce",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC12810096.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC12810096.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12810096.1/PMC12810096.1.xml",
+      "object_id": "564b794de4195f7949c82fa9"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 9566,
+      "expected_md5": "0b936fc8ee3110cd681b59d68a25b41f",
+      "expected_sha256": "287ed107b05ad86866b9b4da835c817385659998ddb67273bfdc97430b615201",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 9566,
+      "metadata_sha256": "6d6fe3cc5d63cc6ba7c7009f0d9c3dfed453b55606c4aaa926c8a55012e3b82b",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13176796.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13176796.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13176796.1/PMC13176796.1.xml",
+      "object_id": "459592069edb3d1b4b351bc0"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 82020,
+      "expected_md5": "3c9a25404070bcc5fd9e5623650657dc",
+      "expected_sha256": "3af5c65a4ded086330d182bef5afeb25c08efa20e7f420c1c10faa090a6554ea",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 82020,
+      "metadata_sha256": "344a29b9c03de37b4f52705ffdd8417c260873ef45758a7eb5039f54975c760a",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13330783.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13330783.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13330783.1/PMC13330783.1.xml",
+      "object_id": "ddc884b11a521773bc1884de"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 37188,
+      "expected_md5": "8daf4ca5b8e45d7236004a64cb61e0a1",
+      "expected_sha256": "f3e0d85235f76a23a08bae558a1049fd7414bd31f2ad7929950c1c0ead81539f",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 37188,
+      "metadata_sha256": "16c4e0efeea2b013f2721d17d2c3c20883e0693b1be351ff9f558ae8724a6e19",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13398706.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13398706.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13398706.1/PMC13398706.1.xml",
+      "object_id": "53c09dc50b1a489b5a7f1a3c"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 98588,
+      "expected_md5": "806eccf57418b8ab15f92e20e3a43e5a",
+      "expected_sha256": "22239afaa0d9d17565c377c4b0680104dc5a32ce28c25b36d7e99b2cce3864ac",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 98588,
+      "metadata_sha256": "8622066d87a2d2038ccbd10674186c9e63bb0e80f4aa0d7cb72954a541f15bc0",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13468673.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13468673.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13468673.1/PMC13468673.1.xml",
+      "object_id": "25823213f23e11767498fabb"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 105784,
+      "expected_md5": "35000a73d3f7e2c5ae78802a29a4fb01",
+      "expected_sha256": "44e041b45952953f2850a1e54fb3c35a258593ba3157a136a5feb4b102c1a356",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 105784,
+      "metadata_sha256": "010efc931beb82036c28407ef6c86de6fdabd3021dfcd4272f45bf0c436044bc",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13470347.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13470347.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13470347.1/PMC13470347.1.xml",
+      "object_id": "4c2325c2143e3fc12db0e271"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 17756,
+      "expected_md5": "6b0c09f75dd76330ed5180780a5f401e",
+      "expected_sha256": "2e3c9eb5e05a7e2863c4f67690d04ba08b3b3819890c18693216a9745cb5b21e",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 17756,
+      "metadata_sha256": "a25e57561e54624ec4a63a3e9fc7e01e981c8472e4588f557ff71c5551bc9c1e",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13470663.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13470663.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13470663.1/PMC13470663.1.xml",
+      "object_id": "3b9ab0d68e32591801a9b29e"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 17654,
+      "expected_md5": "8d54155206cdea2cdd2b926c3b1e16c8",
+      "expected_sha256": "edbcc07a92e2920ac3a0d29e181e95c5e698381c2349364b56c1f6ce9b6953b4",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 17654,
+      "metadata_sha256": "af21808e6e34a4e968eeef909732c7194a511c990e02ff54d79837e5e78b25d0",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13470863.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13470863.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13470863.1/PMC13470863.1.xml",
+      "object_id": "60a836cb25fdcc4b1151e191"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 108154,
+      "expected_md5": "1af85435d9685e06b063143f449e843e",
+      "expected_sha256": "c0ea9e49942d64cffa31af5e3bbe02e45992e07799c9cd2e92aa922774e9502c",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 108154,
+      "metadata_sha256": "3a755aa122f767fd62920a02039d9ce166fd9c7fc15afd4f1842fbf3c005ea73",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13473403.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13473403.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13473403.1/PMC13473403.1.xml",
+      "object_id": "8ef7998520b3f24d9fa59dbe"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 80552,
+      "expected_md5": "645415b0a6db20c75705726ef1779078",
+      "expected_sha256": "aa4dba1610bc3812af5a54210748ac4b290bbaca18dc4063e604773120fc6d7f",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 80552,
+      "metadata_sha256": "dab5bb66a544d3e1b2e0507403be286f8bd9b9462fd6489f9874ed803e071007",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13481492.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13481492.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13481492.1/PMC13481492.1.xml",
+      "object_id": "aa162cb02a0868cff6fe3c9b"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 95040,
+      "expected_md5": "6f78a3a386b1bccdcac4c07477d08875",
+      "expected_sha256": "9459d19899a6df46c2b876492a785b5816f14e1bd87a7d8f1a7f4b06e2701fb9",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 95040,
+      "metadata_sha256": "f19956bf170f7e11406ab039f00dcf5a515df2b7f03d66a994a3f4587a073ad5",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13486298.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13486298.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13486298.1/PMC13486298.1.xml",
+      "object_id": "be13ad17e7f355e42cd0afb9"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 74859,
+      "expected_md5": "c2cf6b62a1f7d03431838dc8698ea9bb",
+      "expected_sha256": "c15403c22c21e175dff052ace27070ddfc9fa1a02990cd37903d2fd5cdb50f81",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 74859,
+      "metadata_sha256": "0f51790e206bf9c379c88ce1fe280afee08518aa0a89e21a3f72b0f469df07b8",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13492579.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13492579.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13492579.1/PMC13492579.1.xml",
+      "object_id": "6b9108850ffe79158b116722"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 10441,
+      "expected_md5": "9d80b602e2c02f46d6b02e549069a988",
+      "expected_sha256": "2e5e83a0e675138cd80b0bdc47546ff561bcdfd5107747e2d58a5d9636048c11",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 10441,
+      "metadata_sha256": "68eddd7b2e96fdb6d0fcf0e456492654452a78a8d0aa263aff0eb91630f759c7",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13498565.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13498565.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13498565.1/PMC13498565.1.xml",
+      "object_id": "3e904dead82804cfa897ca1d"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 92968,
+      "expected_md5": "4356c613feac5285d087ecc105d87071",
+      "expected_sha256": "5054d48e80647ef62fd52fb880038cfac12aa7c30fa462fbdbd0e5810d7975ce",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 92968,
+      "metadata_sha256": "dd008b3bf7b85692a482145a525cb639013997ca6579f4355214e5fc4c943a61",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13503530.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13503530.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13503530.1/PMC13503530.1.xml",
+      "object_id": "694c84c664278f5960b0a276"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 13852,
+      "expected_md5": "fc5403944f7bf1144a3308a048d32f81",
+      "expected_sha256": "78668825f21b0379bd1a1694ac70915e58b0ae06c6257e0437ab7371fc4ef56e",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 13852,
+      "metadata_sha256": "ce973e8a9630979f9c7b0c53b68f6f9b479ea8d98056bd1e5237241401c78634",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13504443.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13504443.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504443.1/PMC13504443.1.xml",
+      "object_id": "92ac6ef6f2f6ce5e154abeef"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 84852,
+      "expected_md5": "1cd95c5712f5681390c7d31178ed4979",
+      "expected_sha256": "ebbf36e8d7f7f19d7042053bb83497e1181ca092d551827c13bd0b5ee820664a",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 84852,
+      "metadata_sha256": "a963010be509c1c1f4a0ed96bab91113d5003bb9bb3ef4e94431929cc1246581",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13507284.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13507284.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13507284.1/PMC13507284.1.xml",
+      "object_id": "c3079b06430d0bebfd612b1c"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 104959,
+      "expected_md5": "e616a1e57052673e4fc3526852193542",
+      "expected_sha256": "4b943d62882ec8034a67fbe565796be1ffba77108395566f39fc509b1627f6d0",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 104959,
+      "metadata_sha256": "d5c1615ac09cb4b22bab2673ff4da3a8c472ca4a0d36e6cd166f12fa176a2289",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13510797.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13510797.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13510797.1/PMC13510797.1.xml",
+      "object_id": "1c82361394ed200e4e4d57da"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 91862,
+      "expected_md5": "6cbcc2c3aec70d553f3b239397b04787",
+      "expected_sha256": "b4f58df9c2231bb26449d6962e3a90f50c6f59945e48c5369e9501d6c8681634",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 91862,
+      "metadata_sha256": "89ed68f5578065b85cc453e892de0b7d65052f250b340d75ed29c76e10c85ab2",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13510986.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13510986.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13510986.1/PMC13510986.1.xml",
+      "object_id": "f4ddbd9924c4d316f88c8ccb"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 103731,
+      "expected_md5": "96a7abec337412159ea7c7cd17c91b51",
+      "expected_sha256": "83243f0a9970b0874bea4a1a039147121b60bffa2b446cfcdda98b713a7b3d2d",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 103731,
+      "metadata_sha256": "84c71712b02624f5f7fc7f2c2cf5f572edbf795dafe5304263aadc07e88912ab",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13512325.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13512325.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13512325.1/PMC13512325.1.xml",
+      "object_id": "8205a97a6fec7ac714a0db2a"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 110982,
+      "expected_md5": "5dd4ccaf4dc0ea160f6664221d52941d",
+      "expected_sha256": "5ec741549ee72bb1283180ef8e6b3f887d180596aee6187b3ed714ba2e660937",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 110982,
+      "metadata_sha256": "0b75801a032422266a943722336833c48ab1d2907806bd04ca59f3cb15c058b5",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13513143.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13513143.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13513143.1/PMC13513143.1.xml",
+      "object_id": "f73607dd6500f68a9075b1a6"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 102594,
+      "expected_md5": "72bf6ecf980200c924d89780a4811138",
+      "expected_sha256": "8e34c9e34c932dca64309488903832d7602e0fb297142ae0ea4aae767fefe5c7",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 102594,
+      "metadata_sha256": "c1b47c99297fa48515911d0bfb99cda3396348ed7ad64be9c8392002179c89de",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13513801.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13513801.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13513801.1/PMC13513801.1.xml",
+      "object_id": "63bf09bbd650595454e26759"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 112748,
+      "expected_md5": "17214f992b3eeda32dd9ebace30b456e",
+      "expected_sha256": "470f98aafeaa6ca8916b27a31dd97dbd5274ea6bf82ab2cb102c5e153b9c31c6",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 112748,
+      "metadata_sha256": "083fba76b27aefacb387f04782495c99493c115abea22c69c5a487a9a1761388",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13515574.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13515574.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13515574.1/PMC13515574.1.xml",
+      "object_id": "29da6a212a59d5380fa37fb1"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 112839,
+      "expected_md5": "db184dd3a9cdc2cd998dee2a3c55c4f0",
+      "expected_sha256": "f5f7ba651e8e0bc61a0d31682035d61cee1c5a79c175197a362180f0fd512cf2",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 112839,
+      "metadata_sha256": "8c62aa9fd18a164cf11dba225a60c41a5a7d5fa263314e2965f91b281872d53f",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13516082.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13516082.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13516082.1/PMC13516082.1.xml",
+      "object_id": "6385e17d0d7c65f1b429e91f"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 82287,
+      "expected_md5": "f4bf2d13c272a3e515590c7b916b7139",
+      "expected_sha256": "0bba8f8e01cf09f1bb27b390a9e69539cb1a9e52e9d8e599e785ac0619566328",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 82287,
+      "metadata_sha256": "919018f9d3d82733a3cd653a4355b46e8cd6308151960761ba858890b3857f9a",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13516213.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13516213.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13516213.1/PMC13516213.1.xml",
+      "object_id": "844f66141e7a22ad2026e28c"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 99396,
+      "expected_md5": "5957af013d31bf5858f48802a39a9773",
+      "expected_sha256": "58ad1ca048f2181ee8580343bda65c7c9033fa22f4bb804de8483c9005d48078",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 99396,
+      "metadata_sha256": "0a0f06fcb141762df57b4b21751dfbad56e1c365307b56ee6ceadafc688d943c",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13517013.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13517013.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13517013.1/PMC13517013.1.xml",
+      "object_id": "d890de380e62b47a6d60fe65"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 70128,
+      "expected_md5": "3d4a945bbe54bfce6d641b7d76529a1c",
+      "expected_sha256": "5c98b2b15b77c22a48b9b41746b67f6974a6fcaff057e5c08658979a5841b11c",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 70128,
+      "metadata_sha256": "c3cfb62f7a3538e39918f32c6a0fc4e5ea4653735976f107e23703fa21925b51",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13522201.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13522201.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13522201.1/PMC13522201.1.xml",
+      "object_id": "5d2cd49227e35bb49e594612"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 22141,
+      "expected_md5": "0f18a182febc4bd6d95149375c4856ce",
+      "expected_sha256": "1a9f2d73e1a27aad6ac1dff44d6bc3a3e127131ae6316c07cd706c4b7e745f87",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 22141,
+      "metadata_sha256": "c71e9d49ce063d6ee659aa834cd0c3267b98ca6c673d15a148f86f51b04b202e",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13524095.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13524095.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13524095.1/PMC13524095.1.xml",
+      "object_id": "5f26d0c6eccf5ebf69770718"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 22735,
+      "expected_md5": "dd704ab22779db2d9176458c6073483b",
+      "expected_sha256": "d408542cedc22a4dfc4abb962cc85d865b7c9c82c60aa45cef0d27be41c05054",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 22735,
+      "metadata_sha256": "0f924310bcad5a9557cd3278c4d77df334141758464b006e39c6af7690ae04ef",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13524096.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13524096.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13524096.1/PMC13524096.1.xml",
+      "object_id": "2b010ea53beb21fade3f31cc"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 37066,
+      "expected_md5": "1aa270bac15ec15fe6f7ec9cc8e4d9a8",
+      "expected_sha256": "8ab4337bd6fb602db9d1711012f82f6429d9580a904828663529b5b125236433",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 37066,
+      "metadata_sha256": "28685ed083e9f40cb41e0e4b6dacf7439abc95635e568057bfbf713cdedae212",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13526488.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13526488.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13526488.1/PMC13526488.1.xml",
+      "object_id": "8582152350d516d2c92e49fb"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 67172,
+      "expected_md5": "5d82c5bb3bf95fda83a608d46cb73003",
+      "expected_sha256": "0de19b21189a71d2923577b78a82c701606e1ebd178038a0fbec6dc5ac1dda28",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 67172,
+      "metadata_sha256": "a276b5d491959bbafa7ed32cfa3357bebfa11ad93484a85162eaf3c54dae6d5f",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13536461.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13536461.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13536461.1/PMC13536461.1.xml",
+      "object_id": "0cf6c47f0e7477f1bdab5e9b"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 86974,
+      "expected_md5": "d2d5f833a8e154de1beb8eb47840d665",
+      "expected_sha256": "ade85987989cdab3a8c8f86cfb39be0b5ad1d2e54999105be3c2ab38dc32b18c",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 86974,
+      "metadata_sha256": "8aa5c82671b1625977c9f494d831eab444cd5e585631b0524eef5a39ec1513cf",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13537746.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13537746.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13537746.1/PMC13537746.1.xml",
+      "object_id": "abb8a4e702924092ad989de9"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 86626,
+      "expected_md5": "5daf7f15d9256bc42c093a153ea00ea2",
+      "expected_sha256": "8afb4c695fb844e014feb9c973636c4a323166c77cbd8184dc60853ff49d8cf1",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 86626,
+      "metadata_sha256": "e1206e86425a38e09c131315791656cefa28abac0d03593bd6ddc1f2947a9e7c",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13542483.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13542483.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13542483.1/PMC13542483.1.xml",
+      "object_id": "eb756b645c50b36271a18654"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 89601,
+      "expected_md5": "a4131520248b04ccb63fb326cf9a7077",
+      "expected_sha256": "fca2027b4598de679815332aa388ae98052247d02d9397c3fdbc06cacc5c656e",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 89601,
+      "metadata_sha256": "beb59c78ca56d352ebc51a326d8bddc6f740c8f7d9199213a0e085c7dbe920e4",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13545189.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13545189.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13545189.1/PMC13545189.1.xml",
+      "object_id": "7c09f41d8949b90bf74f2154"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 110819,
+      "expected_md5": "3054c4211f1e439b9001f27773af63d4",
+      "expected_sha256": "d779f7bfd00f72dde30d42bd69112ff00d80e5b6ea5046649be9bcd9c9a39e9d",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 110819,
+      "metadata_sha256": "69e118f765be3253bbafe4e94b1cdc9266368c2d1bf14c6d95baed0a2db207c3",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13545263.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13545263.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13545263.1/PMC13545263.1.xml",
+      "object_id": "8e5b9e452131c217aa98def2"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 44576,
+      "expected_md5": "e3abcc1f1b4bf123291879bbd88bc8fa",
+      "expected_sha256": "7e68022f8ec0cea3f61a9b3a485b66864da29edbcd7741f063489d20ac914233",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 44576,
+      "metadata_sha256": "ce91084d049795af3db2e4be77f93b9ece597b5a158c45b419bfab059685e410",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13545821.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13545821.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13545821.1/PMC13545821.1.xml",
+      "object_id": "0b1a4b5a2bb8456530df4732"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 66828,
+      "expected_md5": "27fb797a75901be25cb0ab3b5b10aa76",
+      "expected_sha256": "95d80c93acff1be66983f679cda658939f8e1edeaf2fd0e61c70d8122829600d",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 66828,
+      "metadata_sha256": "ff1f3059b7df0e783935ac82388a3482194b019c082c09f35a62b33678987a83",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13545954.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13545954.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13545954.1/PMC13545954.1.xml",
+      "object_id": "43137ed3eb380ab5b5204e88"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 46035,
+      "expected_md5": "461fb137cb90e8d9158a70a37a7e1de9",
+      "expected_sha256": "d3192ffa61280d6cfd7690de58b1768c3fb3f8e250c2241663e87b7fd969153b",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 46035,
+      "metadata_sha256": "4723bdf0660dc1d5cf8bb63a262f06669b66624298377fc075d129c9338c11ec",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13546110.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13546110.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13546110.1/PMC13546110.1.xml",
+      "object_id": "fd48b52dcbe033b12e166398"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 83097,
+      "expected_md5": "ac44f27879162a3876664ded629a0d21",
+      "expected_sha256": "8703397e6555fc752b198668fbf9123bae7876c8ca6f7f5ec9a8c9cfc25cca61",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 83097,
+      "metadata_sha256": "aef180c54294b8307b8d7261691ec4839ff9318cb8db52e930f35c25922d8798",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13550810.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13550810.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13550810.1/PMC13550810.1.xml",
+      "object_id": "cce9f89fddb62db3f18ad640"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 53867,
+      "expected_md5": "4dd6f7a9baec593c24694219d0f1518c",
+      "expected_sha256": "e68a86c32bab68ac593f864033e0b90b608cd77c465b197a3266b34d871b6308",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 53867,
+      "metadata_sha256": "1c86c338231e4fa111584af099c54baf164f9d932efcd964a2be8eb35abe866b",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13560682.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13560682.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13560682.1/PMC13560682.1.xml",
+      "object_id": "6074c46437798fdd5827c537"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 84339,
+      "expected_md5": "8323736ae9317588c3aedebe730ec41d",
+      "expected_sha256": "2ce474326e8baf390dd5f1a40125b811790765edc15faf053aae459a56db72e4",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 84339,
+      "metadata_sha256": "3eb3b913805f48ee576a6b1df1a49813e3ad3cc1e0cc7e7009e47e160c675d16",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13561932.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13561932.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13561932.1/PMC13561932.1.xml",
+      "object_id": "9167f6880387cd0e7f7f127a"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 60202,
+      "expected_md5": "b9ca36311d6810de8d689a993b7d4c5a",
+      "expected_sha256": "ed72b2198cf283a58555aa52b5f716f1773648934f53377127623318d6ed2fc0",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 60202,
+      "metadata_sha256": "9b02ea15420dfc2f5013db5ce9885c655203432a49968b75275eb90f4eb643b6",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13562646.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13562646.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13562646.1/PMC13562646.1.xml",
+      "object_id": "2e7c1a77616caf68c75512bc"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 101925,
+      "expected_md5": "4d038c993b876b0b2497db86c9755529",
+      "expected_sha256": "27d843bf696325ccf5189c3e4a44614dda53123cbef3fda463d22307c9d3b1aa",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 101925,
+      "metadata_sha256": "901dd96a7304c31436d354b46a86f8fb49be9b4f01567d45611ba8d937a157ab",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13564504.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13564504.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13564504.1/PMC13564504.1.xml",
+      "object_id": "b48cf66694ef4221203af354"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 90101,
+      "expected_md5": "a2fac83a2f745a748536c5d03c2c9b8b",
+      "expected_sha256": "674d5d091eb7d8881b80fc4979329b865a649ed4c4b0ab5aa7cf0a5a6d6dc06e",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 90101,
+      "metadata_sha256": "208d185e6555409b6918808d41621869899476e05f1b05ea554038fea6d957ef",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13565006.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13565006.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13565006.1/PMC13565006.1.xml",
+      "object_id": "8455a94503530b07b3bacc64"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 101343,
+      "expected_md5": "2203c8095108865b16a6710d6fc4c967",
+      "expected_sha256": "22ab72d1a356ca8b82a6a6aec17a07081323aa2ded85bba538d5a2e0e78e3f4d",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 101343,
+      "metadata_sha256": "6678d5b81069680120bfa7425f15cfa664534434304c929766a42ffddbab5814",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13566942.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13566942.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13566942.1/PMC13566942.1.xml",
+      "object_id": "6b49981346cb471c7315ee02"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 92541,
+      "expected_md5": "b64f866adf136b704afd97bdde98f7f4",
+      "expected_sha256": "baced093b5c714157044f9623ab528a95705d105ce9acbe1cfdb0cc3bf8613cd",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 92541,
+      "metadata_sha256": "1c7670511164982deb46f968acaed2ed2991128d1255f328354b96ce8b81f955",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13567472.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13567472.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13567472.1/PMC13567472.1.xml",
+      "object_id": "2d8daf23b359997f186fa424"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 93414,
+      "expected_md5": "28a20bd3240d754ec2787de66b038bda",
+      "expected_sha256": "dbf361d4f57f4736e333fc086589d2dd0c232eed413d2343c43423b6e4aa6bf2",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 93414,
+      "metadata_sha256": "3f790cc5d55b42745c2e9633231a8d984342b9167b8b1cf50686e715982694c3",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13567633.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13567633.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13567633.1/PMC13567633.1.xml",
+      "object_id": "8505d962733a0c99f21b36e6"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 99537,
+      "expected_md5": "fdcae235b5388768da3120d8591fe9d5",
+      "expected_sha256": "4aafecc1edb0053ce2d43010ce21c16848b24122593d86caaf5e20bc0abc4905",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 99537,
+      "metadata_sha256": "2c4fddebf0d66da2d10801638924bb877c4ce7563e6c5763468e95bcbd45b4aa",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13567697.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13567697.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13567697.1/PMC13567697.1.xml",
+      "object_id": "203f77d4abe68b0979c44f09"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 86016,
+      "expected_md5": "143a234745d0ca5e82a3f572c8f7b11d",
+      "expected_sha256": "bacb3488c475f6b57528f5c6fedc824c1a23b05eb7f2b7cc43cec36e48a6c85d",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 86016,
+      "metadata_sha256": "632ecd9409ddd0c6ca3dc498caba0fe2654cbd46355e189ed5a536275732b843",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13567938.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13567938.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13567938.1/PMC13567938.1.xml",
+      "object_id": "d02c0dc43350f21c827d933b"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 105489,
+      "expected_md5": "04787c425f75dc8721306ad750a787c5",
+      "expected_sha256": "a998c3fd8037e2ab310c7ec2b0fb03f0d68a0b956710824a3d4564293d26d296",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 105489,
+      "metadata_sha256": "5e4b0dceb93b9718380bfb7d6b4985c6688c175512a6ca7204fc85c516d9596f",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13568508.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13568508.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13568508.1/PMC13568508.1.xml",
+      "object_id": "4a0e0099beafafcd908ccd39"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 59051,
+      "expected_md5": "9e0223630cd78ccd47460aabe9c31372",
+      "expected_sha256": "f0f834a0bf0231859dd2e60ab20819df4506fe1582ed301e707ea7205a4c94c5",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 59051,
+      "metadata_sha256": "cd4950a2a1c4342791de46344621b9acfe756770f16d5206ee7030830e3a1250",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13571303.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13571303.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13571303.1/PMC13571303.1.xml",
+      "object_id": "e24c70d12f19bc320db850a2"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 106815,
+      "expected_md5": "013704ec783e06525041e9ef59897e73",
+      "expected_sha256": "410a25d76a29b66be2f16d8f6b46dbf80cea73d137deb61c4d03b2b8b4b09ca7",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 106815,
+      "metadata_sha256": "085b6f07dbb6e656cef0e521bb36f56e0e93bf0506a9d42ab14a24967ae6af5e",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13572227.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13572227.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13572227.1/PMC13572227.1.xml",
+      "object_id": "c2ac71d38efb488c801c2e19"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 55307,
+      "expected_md5": "75b0467bb5fcbd6bb85d25ea95d64490",
+      "expected_sha256": "83506e7db86fb8ef6c92870a2d5f0e10dbbdcc04269edb420cbe652f813bd0fe",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 55307,
+      "metadata_sha256": "23d278eacda5f1d10efc309b3d284f9db40cda993eb235f541d0746ddad6fab0",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13572293.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13572293.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13572293.1/PMC13572293.1.xml",
+      "object_id": "4ceef00f3fdc750b97950622"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 88730,
+      "expected_md5": "21afed88fd6adada382b786aa14de592",
+      "expected_sha256": "85918a3c2496c844db7696f5f4cfb2a67df597439a04c0827c8be8589bcec8e0",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 88730,
+      "metadata_sha256": "726786e8399b32fede9a19c3743db51cbe94cbfcd5f2ff1b5b6a63ad0164fd8a",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13577761.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13577761.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13577761.1/PMC13577761.1.xml",
+      "object_id": "5ca657a9c7385ebaf52795cd"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 113055,
+      "expected_md5": "1e5defe39fdca86898ad65844243be29",
+      "expected_sha256": "09211e6ef08345f5ca081d2262c0e4aacdb2a899d166f0ea70096d28bca79e4c",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 113055,
+      "metadata_sha256": "6010bef2a0f44e759c6d86df05930c51c328bbc520be16140f21c6c55240d2d8",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13582002.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13582002.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582002.1/PMC13582002.1.xml",
+      "object_id": "9e82c6c66e03444f4f97230b"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 84436,
+      "expected_md5": "09e9f531f98c23cbee43e05c313e6ec1",
+      "expected_sha256": "c82e1fc7d1e67b0438764d5b74b81b6e0fc79b9b55d0f6b3846f7e55f232cb9c",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 84436,
+      "metadata_sha256": "8e38579d713d8aa10b90f99bc771977c2884543ca82f65eaa879c0373a0d21c4",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13582027.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13582027.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582027.1/PMC13582027.1.xml",
+      "object_id": "a70f2321473a3570c3a3af41"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 70219,
+      "expected_md5": "25c50a2eda4e428071af55bbae38bd69",
+      "expected_sha256": "ab1098359ffe927d97b31d538ea1acae538a15e5b090b4ca5922c4d9a9b79b23",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 70219,
+      "metadata_sha256": "bb4023dc3ec42578527c0823c5d32c3846af4c7fe5bb8c9ce94b8c71ac5013f8",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13584553.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13584553.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13584553.1/PMC13584553.1.xml",
+      "object_id": "72d1cd72042e7e1a5b4f077d"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 23563,
+      "expected_md5": "9ba12b738246f6492b13dd8d9435e066",
+      "expected_sha256": "a2e640e4033030b1a6aa8268a32f384df836d9a40107325225a3bac015155799",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 23563,
+      "metadata_sha256": "64dd79f335c229bebabb3db6960f5abc1e9fc208f0b326712e0f0b4eb66fc88a",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13586772.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13586772.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13586772.1/PMC13586772.1.xml",
+      "object_id": "cdef77b41793d37ccf4ea892"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 63633,
+      "expected_md5": "70f4bf014fa09b8c0c3608133b26e102",
+      "expected_sha256": "05382bb6f412f3903edd7ec525f35cea68fa7423fbdc080a8973004bc12456f1",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 63633,
+      "metadata_sha256": "1ec840387093c58c08646565254c33c7f63abc96aaefef53bc9e519f81fc8960",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13589330.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13589330.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13589330.1/PMC13589330.1.xml",
+      "object_id": "87f906c1e6ed29e9ab199e2f"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 24202,
+      "expected_md5": "3ed2f41b37018b1272491baefe3a0188",
+      "expected_sha256": "700566ecd3de9929c648517c084671fe83fecaecec7af588a4f05fce845340d4",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 24202,
+      "metadata_sha256": "d02dce66f819c79ad9b07ca08ef6077dff5ff3cc06af8d7f7f3b0632bcec9446",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13591272.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13591272.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13591272.1/PMC13591272.1.xml",
+      "object_id": "2f6a0e095f7874302ba30736"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 80382,
+      "expected_md5": "905f83b5a8b5abd7293478d79d1541ab",
+      "expected_sha256": "a9742fee8a0376c6b51bfa60df556dd8ec2010016a84ce49204c769aa4275dc1",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 80382,
+      "metadata_sha256": "bc789d0c73e7f8bbc0acc9d1f2c8a7ce81e58a94206e1f6db7b9a8f3bb08c653",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13594884.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13594884.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13594884.1/PMC13594884.1.xml",
+      "object_id": "138ef8673737ffd12b552928"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 108869,
+      "expected_md5": "429be86a847f6d0afc999534bb3bf659",
+      "expected_sha256": "968f60b9ce499ddcabf4ce4dbe4d683fe253c5df2a1f7418ba72321933e54598",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 108869,
+      "metadata_sha256": "f1b25e765c256b691ab871af76baca26a754da09bfc8201dff0fed5d978db16c",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13595582.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13595582.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13595582.1/PMC13595582.1.xml",
+      "object_id": "fdb0f7379521f5801a9f9871"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 72034,
+      "expected_md5": "38a3d832cc29b287afc008af556d8bc9",
+      "expected_sha256": "055715069fbbb037b8cc9766e8b9c39f49089edc45369bfcc3053c9c8a97e7ff",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 72034,
+      "metadata_sha256": "637959c73397a180c4f65a292f4a8b98ed7f100d8510d0046a0dbc3714608a83",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13597886.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13597886.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13597886.1/PMC13597886.1.xml",
+      "object_id": "41b3ff509870245e3b3a6918"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 68450,
+      "expected_md5": "457849eede93ae15af84d48755ba2273",
+      "expected_sha256": "0f1446c0f725129aa9f8875d333203241ec3a51bcbb895badc02700506a727b2",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 68450,
+      "metadata_sha256": "f93615212777fffdeb69b5447f28a97cdb645b4c4073e541cb595c64bc60ec86",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13601772.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13601772.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13601772.1/PMC13601772.1.xml",
+      "object_id": "258685599e2e407d82189842"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 113183,
+      "expected_md5": "3e90426d270abbf4e15d36acf9c2ca52",
+      "expected_sha256": "145c58da721957752c10a906476f3e6ee6927c98d678550d3f772593488286ed",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 113183,
+      "metadata_sha256": "72aefb01a125abb51c1e003eb3bee73e357a22222a2c9b7118245f5c87204d0a",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13603866.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13603866.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13603866.1/PMC13603866.1.xml",
+      "object_id": "50ef042d5ba78b5f890132ef"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 113208,
+      "expected_md5": "48dc9aa99462f4edfa194453919fa186",
+      "expected_sha256": "a66e82fcf7e1365d6ce89139d1d89c8833ad9a98a01455b2866c695a3d7c288d",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 113208,
+      "metadata_sha256": "1a8ab5682f42a921eacd3509ad38cb0388f7a2ab04483dfbb8326db16febaf1e",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13606302.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13606302.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13606302.1/PMC13606302.1.xml",
+      "object_id": "4119b001655b842e5bc1361a"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 83010,
+      "expected_md5": "685f92fdd4e3036ba5e0afd71a1ce98e",
+      "expected_sha256": "8852f2840dbc4f4f4bfcbeaa829ba6fe111203430f5aa17ca92c93e8fb84dfd9",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 83010,
+      "metadata_sha256": "4480af5911646c643a36b01347e44d29e07cb20e8a528872008aa09a02fe67de",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13619223.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13619223.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13619223.1/PMC13619223.1.xml",
+      "object_id": "a872773316e60a1846dc0eb3"
+    },
+    {
+      "dataset": "PMC研究全文[逐篇许可:下游待审]",
+      "expected_bytes": 17209,
+      "expected_md5": "6343cc9a10427e1913390ed106c4d369",
+      "expected_sha256": "b8a0c05c50737f83caa6fb6b272c87d941bb5d35dd63565a7fc11a46f8ce64d9",
+      "format": "jats",
+      "license_name": "CC BY",
+      "max_bytes": 17209,
+      "metadata_sha256": "07f72324bd77cab0fc44fdfff460551a42960f44fd257b2b2c9e86ea7fc5edca",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13685545.1.xml",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/pmc/global-pmc-20261024-01/metadata/PMC13685545.1.json"
+      ],
+      "source_id": "pmc-oa-s3-fulltext",
+      "upstream_release": "1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13685545.1/PMC13685545.1.xml",
+      "object_id": "b314d222ea8b947e474af567"
+    },
+    {
+      "object_id": "812c7892844c54ba8a64ee10",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13513836.1.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13513836.1/PMC13513836.1.xml",
+      "format": "jats",
+      "source_id": "pmc-oa-s3-fulltext",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 179875,
+      "expected_sha256": "6b294549a5757bdfd508d1387abc1d1601500756c2b07b7603d683072d2adc01",
+      "max_bytes": 179875,
+      "dataset": "PMC 开放全文 [下游用途待审]",
+      "expected_md5": "1ec3e8575f08b79d4ceb9563a2d5c337",
+      "license_name": "CC BY"
+    },
+    {
+      "object_id": "ecbd81daad12a8ffe40d62e7",
+      "path": "data/raw/external/pmc/global-pmc-20261024-01/xml/PMC13571493.1.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13571493.1/PMC13571493.1.xml",
+      "format": "jats",
+      "source_id": "pmc-oa-s3-fulltext",
+      "rights": {
+        "download": "yes",
+        "index": "unknown",
+        "train": "unknown",
+        "distill": "unknown",
+        "redistribute": "unknown",
+        "external_teacher": "unknown"
+      },
+      "expected_bytes": 136334,
+      "expected_sha256": "a3c849782931776ae5469347709691dad174945ffe787b9c1aa364195189020b",
+      "max_bytes": 136334,
+      "dataset": "PMC 开放全文 [下游用途待审]",
+      "expected_md5": "5e284583b076411731ce8ccd7ba42b37",
+      "license_name": "CC BY"
+    }
+  ],
+  "allowed_hosts": [
+    "pmc-oa-opendata.s3.amazonaws.com"
+  ],
+  "max_requests": 142,
+  "max_attempts": 2,
+  "max_transfer_bytes": 11237446,
+  "min_interval_seconds": 1,
+  "timeout_seconds": 35,
+  "expanded_max_bytes": 33554432,
+  "reserve_bytes": 268435456,
+  "scope": "2026-12-11 HTTPS GET 与冻结基线逐件通过原始字节数、SHA-256 和原件格式校验。"
+}

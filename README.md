@@ -14,7 +14,7 @@ bash scripts/start_frontend_anaconda.sh
 
 默认打开 [8767 数据看板](http://127.0.0.1:8767/)，首页沿用原有研究看板和左侧工具栏。进入左侧「数据下载」，可选 PMC 元数据、FAOSTAT 归档或 HSE 历史登记原页作为小型样例。也可选单个对象或登记批次。下载完成时，页面自动更新来源图表和文件列表；获准文本支持原文预览。首次启动本机库存为零。直接打开下载区可用 `--download`。
 
-“恢复全部原始数据”先显示冻结版本、磁盘估计和缺口，再按历史相对路径执行已配置部分。2026-12-10 物理基线 164,458 个文件，已配置 2,555 个哈希校验候选，另有 161,903 个待补。查看[覆盖口径、隔离复现与已知阻塞](docs/data/raw-recovery-20261210.zh-CN.md)和[下载中心接口](docs/data/download-center.zh-CN.md)。正式 R1–R4 仍未验收。
+“恢复全部原始数据”按历史相对路径执行下载区已登记的部分。克隆后可先运行 `python scripts/restore_raw_inventory.py --plan-only` 查看含 PMC 批量原版清单的文件数、预计字节数和缺口。物理基线为 164,458 个文件，全量恢复待验收。操作步骤见[快速上手](docs/guides/quickstart-data-download.zh-CN.md)，冻结基线见[原始库存验收记录](docs/data/raw-recovery-20261210.zh-CN.md)。
 
 本机库存现可按来源族和文件类型筛选。具备同一冻结库存时，可运行 `python scripts/build_dashboard_raw_display.py` 发布 5,200 条逐件校验的 PMC 公共元数据字段。原件和本机预览登记存于本机。首次私有 Git 检出仍从空库存开始。 [全来源与系统复核](docs/data/raw-display-review-20261210.zh-CN.md)
 

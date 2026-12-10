@@ -1,0 +1,1861 @@
+{
+  "baseline_sha256": "fcaf3fa8e999af21e71025c8c973348631acc9185ba4ee4df6ef8e48cf1c4f7a",
+  "sources": [
+    {
+      "source_id": "github-the-crop",
+      "official_entry_url": "https://github.com/RenqiChen/The_Crop",
+      "status": "eligible_for_download",
+      "review_method": "official_public_commit_archive"
+    },
+    {
+      "source_id": "github-agrieval",
+      "official_entry_url": "https://github.com/YanPioneer/AgriEval",
+      "status": "eligible_for_download",
+      "review_method": "official_public_commit_archive"
+    },
+    {
+      "source_id": "github-agmmu",
+      "official_entry_url": "https://github.com/AgMMU/AgMMU",
+      "status": "eligible_for_download",
+      "review_method": "official_public_commit_archive"
+    },
+    {
+      "source_id": "github-lived",
+      "official_entry_url": "https://github.com/llmlivestock/LIVED",
+      "status": "eligible_for_download",
+      "review_method": "official_public_commit_archive"
+    }
+  ],
+  "bundles": [
+    {
+      "archive": {
+        "object_id": "45e44ca016428f4b74436d9b",
+        "path": "data/raw/The_Crop.tar.gz",
+        "source_id": "github-the-crop",
+        "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+        "expected_sha256": "08f4382e61c369eb7430a6ab5df1888790c7177dd1079ad35829f557e5577fb3",
+        "expected_bytes": 1736859,
+        "max_bytes": 1736859,
+        "rights": {
+          "download": "yes",
+          "index": "unknown",
+          "train": "unknown",
+          "distill": "unknown",
+          "redistribute": "unknown",
+          "external_teacher": "unknown"
+        },
+        "url": "https://codeload.github.com/RenqiChen/The_Crop/legacy.tar.gz/bbc4707bc4b7a6841911e85d1ee5ceae8f2514b4",
+        "format": "gzip",
+        "allowed_hosts": [
+          "codeload.github.com"
+        ],
+        "expanded_max_bytes": 100663296,
+        "dashboard_version": "bbc4707bc4b7a6841911e85d1ee5ceae8f2514b4",
+        "dashboard_preview": false
+      },
+      "members": [
+        {
+          "object_id": "c57dd6e51c767231c5401f5f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/.gitattributes",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5337d889bd25f8cf7e7ae211edcca529d90b91756daed7b1826c14e834b803f9",
+          "expected_bytes": 65,
+          "max_bytes": 65,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "2e51911794adc0a871e1c296",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/benchmark/en/prompt_benchmark_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4e8298eeebe7e63d24210edc379bb5c50441d5d58ddce28e607f609963db239a",
+          "expected_bytes": 3874,
+          "max_bytes": 3874,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "47f78c97a5b4aa63a62e1bcf",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/benchmark/zh/prompt_benchmark_zh.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5e5f7cfe6575db1bd23f4e5da138a5cdb49fa2b1e4a93cfa081bfde425045889",
+          "expected_bytes": 4036,
+          "max_bytes": 4036,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "11ea3d48a0fda15caad6f9ca",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/multi_turn/en/prompt_multi_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ab19e1c9050716d94bc53a7c9b3a5f7d81854c79a97a065a84e24074908da4d3",
+          "expected_bytes": 7650,
+          "max_bytes": 7650,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "65813bbd3c7ab15b18c701e8",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/multi_turn/zh/prompt_multi_zh.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "a5aace8e02f46d69fcc2af25836b469d632ef91c2a4eb356e2693887d4fd09e5",
+          "expected_bytes": 7301,
+          "max_bytes": 7301,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "0970d0b4289dd067d3ec6560",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/cqa_en/prompt_cqa_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "e2f03082436c46414920f201e75774b90487a6996d0f0b99bbc989ffd9685dfc",
+          "expected_bytes": 3519,
+          "max_bytes": 3519,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "3424f2d0f17630490389ab8f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/cqa_zh/prompt_cqa_zh.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "329f6ddb53c62ee957d26720dbf6caea957f792c02e880cba1ae1d3037e7b2f1",
+          "expected_bytes": 3621,
+          "max_bytes": 3621,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "c07cd3f8a8ac17d90d911054",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/ee_en/prompt_ee_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "92d8e3b974bb2fc2456fb9643cdd1231b11e3e1095277e45fd6db1ed8f65bedc",
+          "expected_bytes": 4082,
+          "max_bytes": 4082,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "8712c7c53a30b9a967de1528",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/ee_zh/prompt_ee_zh.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "7dcd683c73af86928708e1c8e964cbeb56a68b99b278b0036840c7244c44d0c4",
+          "expected_bytes": 3497,
+          "max_bytes": 3497,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "baa30e9563212a82a4f4b101",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/ner_en/prompt_ner_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "1140c802a56eb8c5a6079aec1b203c182663475b0899e654263b890957e73f94",
+          "expected_bytes": 3774,
+          "max_bytes": 3774,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "148ab81714b91b1c7ca4a519",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/ner_zh/prompt_ner_zh.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "d0d09a4ac96e86ffc3548771abb4fec1baed1bb98ce83b75b0a70332989cd239",
+          "expected_bytes": 3182,
+          "max_bytes": 3182,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "51b2a6297ac5e2db11ab3d0c",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/oqa_en/prompt_dqa_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "07684538c894a671ccc6af586fb6d2d5107f56a68f87aa9689ae9ac7aa42bfa9",
+          "expected_bytes": 3699,
+          "max_bytes": 3699,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "99c169c3ce68e518f6c2069d",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/oqa_zh/prompt_dqa_zh.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "bfc2f7ec180a5a80394a11a63c27657df738adfa05f373f769486f1e60d461b2",
+          "expected_bytes": 3140,
+          "max_bytes": 3140,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "28eb8929eebadd5a6ee9defd",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/summary_en/prompt_summary_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "8f6d32332ab903c2587d3ae66c489993e5eb834892f6354db58a9c1db4dc789b",
+          "expected_bytes": 3891,
+          "max_bytes": 3891,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "f06d07972a063a27b265aed6",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Code/prompt/single_turn/summary_zh/prompt_summary_zh.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "b36c5975be490ea29f67592a51a13f5f7e44e028b817f3ec294f15692710b39c",
+          "expected_bytes": 3591,
+          "max_bytes": 3591,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "7324033ba4626d2380f73a3f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Figure/benchmark_aft_distribution.png",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5b3ef303bbef72a532229542f689d12ad5c63d3e631d5df45994ee8315ac7666",
+          "expected_bytes": 622053,
+          "max_bytes": 622053,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "36ea9889bfb1e4c0e952cd9b",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Figure/dataset_pre_distribution.png",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ffc6fe0bbbdcc4362ace4a5a083477cc203354fc66c2caff9fe8c21a7cc7a7b6",
+          "expected_bytes": 921563,
+          "max_bytes": 921563,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "2acd291770d1f8ab13bd126c",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/LICENSE",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "expected_bytes": 11357,
+          "max_bytes": 11357,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9eb0b79f8345b60f16de95ec",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/LICENSE-CC-BY-NC",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "c84442114f4da9b2593efa430845e11a0605b0c16259feb906661bc0bd504fb8",
+          "expected_bytes": 19354,
+          "max_bytes": 19354,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9214465168425d56dac5406e",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/README.md",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2cd599592b59c2f909919777e1b22c217025c8b0c4375a8e4c7748655c6a19a0",
+          "expected_bytes": 12619,
+          "max_bytes": 12619,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "eaa0aca362eebc67d0baa5ce",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/Result/API_result.xlsx",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "248b4abb5a7b202e6812989b408cf949c82f39d06a43edab4ea4903135c2cd80",
+          "expected_bytes": 134679,
+          "max_bytes": 134679,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "648cbd40b27dcd2063237214",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/evaluate/claude3_benchmark.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "16775ab8c5f33e084013007d31894b08e8ff553bc6f39be8ea7081b67182a4cc",
+          "expected_bytes": 2754,
+          "max_bytes": 2754,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "2878d189f8a9aaed4a40edb8",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/evaluate/claude3_benchmark_en.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "da2a61dbce59ab1a5d06dc7fd2f7ece7120a8457426bcdf2f08ca47d75166ab8",
+          "expected_bytes": 2549,
+          "max_bytes": 2549,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "ecebfb27f98d6bd2bf832732",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/evaluate/gpt3_benchmark.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "06674d774b227461427e2553dab5b9c79d0ec9836a8f7d48a0fcceddd601e498",
+          "expected_bytes": 2613,
+          "max_bytes": 2613,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "fa97d9bfeefea9339af1e470",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/evaluate/gpt4_benchmark.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "24eab297d707faef703c8d670287101672465d05eec2059e94956ebc89856f4d",
+          "expected_bytes": 2615,
+          "max_bytes": 2615,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "e2e5512bf3eb4a01fb816b76",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/evaluate/localmodel_benchmark.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "a7ca7b758264b1307b5cafb84f3496c675b163b14472aa96d532063b082e2d99",
+          "expected_bytes": 2668,
+          "max_bytes": 2668,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "7439a311190e427c0845280d",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/evaluate/qianwen_benchmark.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "7b220499e21bcf98ac7a1f75da708878436d9b3dd80d17959a2866df89ff9dac",
+          "expected_bytes": 2654,
+          "max_bytes": 2654,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "0cb84742e2a5505aab5547f3",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/requirements.txt",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4cffc47732cb11fd4fc7353a0657771d211b41ec15bfeaf23e0a899374a56223",
+          "expected_bytes": 227,
+          "max_bytes": 227,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "41092b2bedf3944da59980c1",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/data/SFT_ruozhiba.json",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "55e630ee0b6c139368dacb6b1aa5b34673ef3bbc54473adb1f95985a1ad334b9",
+          "expected_bytes": 134,
+          "max_bytes": 134,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "acbaf068724264b916f6e754",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/data/dataset_info.json",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "475c3cbf49acdf1817ccb91f0f1d8b05bdf3a28fbf8d4d7e8f8242835c87b9f3",
+          "expected_bytes": 60,
+          "max_bytes": 60,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "a9466628e7760a43b2fe6cb9",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/api.sh",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "eecef12ac39f4f5db22f604850eae92f377c3ba5ab186c588a903c88917124f8",
+          "expected_bytes": 193,
+          "max_bytes": 193,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "31f4ca45627537fec7985e27",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/api_demo.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "45af9a3cabf2a7d49d32b660b4266a40bd8f29a0a6cbb3f6ad67dff51eab623e",
+          "expected_bytes": 381,
+          "max_bytes": 381,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "5cb2abe8882ea42324a59943",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/cli_demo.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "bc9f426b5b499b93516b1747dc325628d9f4bd47fdf49f829dae5c6ec0cc802d",
+          "expected_bytes": 1309,
+          "max_bytes": 1309,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "2a77d36673e5c18a0f821375",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/evaluate.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "92bcc08f31f330e25ec93efb02dd033e0f7c949b08578be9083c188e270f598c",
+          "expected_bytes": 108,
+          "max_bytes": 108,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "2e33f590d10daf080f27a2ed",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/export_model.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "043dcd837282a9bec41a07180b84ac84d7276100780972b29c7504ead967cfe3",
+          "expected_bytes": 107,
+          "max_bytes": 107,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "b36ddae3b4adefc7c3d07ba9",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5c81a098c0658d054943540ae74be46080d4e4012a543dde3584bef547f51a43",
+          "expected_bytes": 383,
+          "max_bytes": 383,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "3a5faedea2b3bbe75ff47626",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/api/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "6e50a7d540cf6bb3dac7d23c6359f288cff65c6a69247f9020c23b9f7a8db48e",
+          "expected_bytes": 55,
+          "max_bytes": 55,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "71e71894621b826016426b27",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/api/app.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "fceb4694aa3453f52c6525e76d905dc29ec0d1ec6d59493768451b522c01a805",
+          "expected_bytes": 8717,
+          "max_bytes": 8717,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "cd7a435868772c8a67c662d3",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/api/protocol.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "79c86e0c5895f60059e8552ad998c31d0ce25144e5d98ac46cf93cd182b0bdab",
+          "expected_bytes": 3127,
+          "max_bytes": 3127,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "fc3a1b605b0a5181254b936f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/chat/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "0bc97125d1e806148e462c7d3cd0538e3fd47aec4b8ac0ea1af451f7a6210f46",
+          "expected_bytes": 110,
+          "max_bytes": 110,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "fa8440f1692f32b0bf54149c",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/chat/base_engine.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2ad7031ad6ed883b973a2d15e5f3a1b1373f638dc0ac43574b1f6ff9e4eaf120",
+          "expected_bytes": 1704,
+          "max_bytes": 1704,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "8956ffb948f2622d0ffc418f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/chat/chat_model.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "9db4389d0275c38c8d5ac53616e29e1f9dc92ea3138a66665cdb54a4aeab415a",
+          "expected_bytes": 3243,
+          "max_bytes": 3243,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "5e81f974232ad9e69f6049a6",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/chat/hf_engine.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "90d91ec83bf1a44bd89d0232aa1f05f6648d9825db7f7a13c40253f673eb20f9",
+          "expected_bytes": 10056,
+          "max_bytes": 10056,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "d1947444d6442b0ef5c0139c",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/chat/vllm_engine.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "63cc6e89c60e63bfb699b6cb1c1b0f55b5c8c3a5d95127ee3c555af2d3c30fa1",
+          "expected_bytes": 5989,
+          "max_bytes": 5989,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "4f3f67392529cb0e8c26b07f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "7f4b062cd29bd78417d02b47ee5bd17394966fcdcb5d36382102507768beeee7",
+          "expected_bytes": 377,
+          "max_bytes": 377,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "b70d8bef1237bdeefe4ba3a0",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/aligner.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "9fba84a9513cebdd3c32ed97205dc1d070a7cb4c3c0c00eb776adafcb5fbc019",
+          "expected_bytes": 5372,
+          "max_bytes": 5372,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "4560dd19447433865997cde3",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/collator.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "15dae97357542de49b12c0f5354550a5340ab6cdd7d1dda3c3671230b2e9bba9",
+          "expected_bytes": 2089,
+          "max_bytes": 2089,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "15f4c00b78aae70335c57216",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/formatter.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "fd7544856e22bf964749773b3fcc5947a18e60403e4ce391dba8713d4bf11c40",
+          "expected_bytes": 6341,
+          "max_bytes": 6341,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "26429950363fa1d574775177",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/loader.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "29ee5c72c00fd9cd34eb636208233c5eb0d423d0862c6f1cc490ec2e92826aa9",
+          "expected_bytes": 7364,
+          "max_bytes": 7364,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "c3e044964d8a5063125daf41",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/parser.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "62d0c550bda4f04c2d52ee4d6d34661150ae5c984fb59a2c9e01d660580bdcfe",
+          "expected_bytes": 4857,
+          "max_bytes": 4857,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "64b35dafa7f1976ea5ee433d",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/preprocess.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4e9616527588fbc7d25d055f48f567dfdde4b217a135dee12ada5c5efec259b6",
+          "expected_bytes": 11328,
+          "max_bytes": 11328,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9137841fb53acd005ced2531",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/template.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "b357d124cbb14f0977f1188d95a36b47de0dd6b46468ef29f3acc9efc3ce4974",
+          "expected_bytes": 32011,
+          "max_bytes": 32011,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "df075164f5237468048b5491",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/data/utils.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "a3dd47b5566207bdf76524ded3e409fc5c1b83e4eabe5efa753b17e99e44cb0f",
+          "expected_bytes": 3698,
+          "max_bytes": 3698,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "238caae11cb2930a1290a515",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/eval/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "07f923856d673fd292d68a3ebc894d64ef1dcfc7fa00f4702e854d1f7b5f71e2",
+          "expected_bytes": 59,
+          "max_bytes": 59,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "ed87eeca4407444144377a22",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/eval/evaluator.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4f763572b1ae74c0a7b7032c14713d0a4bdc0d88ce4baaea07f6b16c6deb8df6",
+          "expected_bytes": 5763,
+          "max_bytes": 5763,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "1c18cd5b50a53222140f1f89",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/eval/template.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "9e0f768c8055b52a42f148df0eb310e5ed146d450b84fe1a12b50923bdb25f49",
+          "expected_bytes": 2419,
+          "max_bytes": 2419,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9649b2a2009055710fa71f3a",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/extras/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expected_bytes": 0,
+          "max_bytes": 0,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "0714ec4e86b8696837822e8f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/extras/callbacks.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "8f1f697e8426507d59fbfc3e0a42920552128ed3f992a3c3076d8267dd9965b2",
+          "expected_bytes": 6495,
+          "max_bytes": 6495,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "21b64f7f6194b2d6fdcce559",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/extras/constants.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "940427e16c718a148d736ae0c6bfd554a3acf9dd24ccb60258dd2856bc9600c0",
+          "expected_bytes": 35727,
+          "max_bytes": 35727,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "e5a8a680adae6ffeca65ee3c",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/extras/logging.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "acc741bb04a0518783f2371451f5f0fac8b43c30cc73673b26a1066d97cc9d8a",
+          "expected_bytes": 1117,
+          "max_bytes": 1117,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "1783d75cfd4ca2c9b1ae9ee6",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/extras/misc.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "a38752b2f58aa25b7f5082f17645e3f5123b58b7822c5fb507382e46f1c7d460",
+          "expected_bytes": 7450,
+          "max_bytes": 7450,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "6384923bba5e7362919f9c0d",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/extras/packages.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "17a98b6a435559b79f0ca871eb7c0b80467ec79cb15588069a8073839fa9545b",
+          "expected_bytes": 1517,
+          "max_bytes": 1517,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "526d9e3af7a2ef2cf73e3be7",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/extras/ploting.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "7a6543d911f8e755197eba3b83c92aafefcd134394ded330db8f98fd4c23596e",
+          "expected_bytes": 1824,
+          "max_bytes": 1824,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "804153a40bd786228bce51b4",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/hparams/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "356726e22d2145898fcaf33fad0c4fc0bc363309732a5d471dad7097ad839a90",
+          "expected_bytes": 494,
+          "max_bytes": 494,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "1de77b3bd76c21ddd997635d",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/hparams/data_args.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5215cc82b60dad182b5309d9edcf8bc0eb325862b14b77cc62f8eb3a3a413a77",
+          "expected_bytes": 3871,
+          "max_bytes": 3871,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "2808c990d82005ff9e5f34fb",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/hparams/evaluation_args.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "d9dcb1664450e8a7585f8aed2ad88404eb209370ddd6ce12c9c666a2463c584c",
+          "expected_bytes": 1462,
+          "max_bytes": 1462,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "204fce4cccbd32198df7820d",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/hparams/finetuning_args.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "004826b1543a122face380ef91ed9e0732541a7202dd07335aea2ff9e31133dc",
+          "expected_bytes": 12586,
+          "max_bytes": 12586,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "263e6c81a5471bc6548138ca",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/hparams/generating_args.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "52cc3849146851306b4ddbc6c54570dc13dcafcf3a8edc2e3a27233f1b356bf3",
+          "expected_bytes": 1915,
+          "max_bytes": 1915,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "f665ad990ebb7ffa544b7382",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/hparams/model_args.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "16d458a442623b15adc223ab0c4f02dd7839516ea7dca37366d566477a5335d8",
+          "expected_bytes": 7515,
+          "max_bytes": 7515,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "6defd904ddb3305732d960a1",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/hparams/parser.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "50104762b07de9e45bdefb406f60ff0a840adc845b4fb72d6ed15eb78ff23192",
+          "expected_bytes": 14546,
+          "max_bytes": 14546,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "367f7468e0aa509153009d5c",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "c23ee76df290c26c0b1c86289eb856bed91b3511366f14a8cdb022c5765b78f8",
+          "expected_bytes": 266,
+          "max_bytes": 266,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "7376c358e00a00d1165a77f3",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/adapter.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "d62933a53eb76fd2e3b7f7ad491c7447746daa74b642139cdcadbb84249f5616",
+          "expected_bytes": 8281,
+          "max_bytes": 8281,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9de734e43d3cd7d07fb685cb",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/loader.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "974d6a8bdd63d9d0e1c18766a5d37bdad3dffe4de6aac648144015a59fd11bfb",
+          "expected_bytes": 5013,
+          "max_bytes": 5013,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "c7d7307ec0d7208a045ae153",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/patcher.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4e4b94b01e0f6aec06c6fd5e2b85cd741f5b6f0c85b5ff385121faa1d2b4393f",
+          "expected_bytes": 5798,
+          "max_bytes": 5798,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "e1e113d847f083df7afaea76",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expected_bytes": 0,
+          "max_bytes": 0,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "781f1ef5cfd4e0da01e8200a",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/attention.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "82d6a85e541091cb88f83fc4e9782656968280d864fdab4dde4beda9ac70e82b",
+          "expected_bytes": 1998,
+          "max_bytes": 1998,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "3ba0bfe2513605a6cc562927",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/checkpointing.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "faa00d8ab9d178bf07074802ca7ecce3695e30f46c8d082c70b28c39b6083a95",
+          "expected_bytes": 4028,
+          "max_bytes": 4028,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "8bbb7247100091f803490886",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/embedding.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "6230ec6083747a2528d5e4d4cdf2bb54418cc556d958edc88eab254b4f146a26",
+          "expected_bytes": 2219,
+          "max_bytes": 2219,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "f4b58443cb50cb14d370ad1a",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/longlora.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "86d8f9896a02ddcb14ac2b89f7d48bc486aba3cbc6ebc139894fbec2fc170222",
+          "expected_bytes": 13800,
+          "max_bytes": 13800,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "60295ce2fea9b546af9ae68a",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/misc.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "92ea958ac12cf51976e571c2e00847560bbf4a78929d5aa12ed83f00a3307ce6",
+          "expected_bytes": 4501,
+          "max_bytes": 4501,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "28277529a0f35145f6719f23",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/mod.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2d971dd1aeb640fe94d9cb918c6c95ef5240c7a004f637881dc0a704eb56df6b",
+          "expected_bytes": 832,
+          "max_bytes": 832,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "bed3f35b10ee84b0cb1d23e8",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/moe.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "b43a7d37fe45c52445121d66a3c0eefb35215c996140997158e299561fbc0d16",
+          "expected_bytes": 1386,
+          "max_bytes": 1386,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "eb46f7c06a5a99a0e996362b",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/quantization.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "14960ff133526a814f2bc9830c0f701a4060855624a8af4782298f1f3417f14c",
+          "expected_bytes": 6262,
+          "max_bytes": 6262,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "96974685134c8f717228f3ca",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/rope.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "95ab435d72f4573e34dd5f97c119421b4d5e2c654ae0e6054fa6ce0c79dd28a0",
+          "expected_bytes": 1474,
+          "max_bytes": 1474,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "4537e86cfb186bac641dd815",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/model/utils/unsloth.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "0a1ce3e275535bbc35697153b5ab853d2bb8c3d70b2683fba3d1bde4f0708ea6",
+          "expected_bytes": 2886,
+          "max_bytes": 2886,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "8195c3b34229e0ca9f7d0492",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "f36857d612346288a3a73591bfd6616c69b2c00500b4486df03a72d5a81a5eea",
+          "expected_bytes": 81,
+          "max_bytes": 81,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "41a90e83ab91456b05af2286",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/dpo/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "75364515c17ee49d6f54a7b9e75b1e8b8b75069e6a8e7a5c9e7e9a66c1a22093",
+          "expected_bytes": 54,
+          "max_bytes": 54,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "fb6134845d5cf0115070f733",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/dpo/trainer.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "94bf5d46a14bcd29ae0fdc631956162404ee22924da28ecf64684931e98eed01",
+          "expected_bytes": 7577,
+          "max_bytes": 7577,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "661728269c1bc5aeb40239b2",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/dpo/workflow.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "28a8cea1dff7b32c94913050329af7fef38fceee7248314396bcdf5640d6c601",
+          "expected_bytes": 3090,
+          "max_bytes": 3090,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "c68c6a051cd15c15100a1980",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/orpo/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "200a44180c768000f79ce563c810d559e691c78f5c3173bcb5dc964b18192206",
+          "expected_bytes": 56,
+          "max_bytes": 56,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "ff6a635db2e28d47c5bdff18",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/orpo/trainer.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2f43764fd41dae2d332d9b98d4159154e068f2cb47d2cb467ce0e9161774f397",
+          "expected_bytes": 5636,
+          "max_bytes": 5636,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "0950d375a90fa548bcd3e6e7",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/orpo/workflow.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "bb9e7130aa7c7733e72f2ab460a2b8c773aa89624bd7e695b845c6c71aa2cbf3",
+          "expected_bytes": 2586,
+          "max_bytes": 2586,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "424c8d0673590d4453fb7de9",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/ppo/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "cf4ecac81ffde9f6cb5164e246d19c0036b0b3910aacf1bd2efafea229444733",
+          "expected_bytes": 54,
+          "max_bytes": 54,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "0a7d6dace197750e68a45a07",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/ppo/trainer.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "37b212e4c29f7899563351c606dce059126463435c24837226aea8d6b633786f",
+          "expected_bytes": 20807,
+          "max_bytes": 20807,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9856315735feaec0658a2756",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/ppo/utils.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "0e0949406ab4a871bd0e467623b548b7d670e47cac4c84b36dfbf7619b74fbf5",
+          "expected_bytes": 2380,
+          "max_bytes": 2380,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "952aa720461691ad158c75b5",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/ppo/workflow.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "d5de135c5039205ef96dcd7b50b660ad782be29b2ff6e68f14a498341677c2c7",
+          "expected_bytes": 2634,
+          "max_bytes": 2634,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "eefc50a0ecd48d5526f0cfc3",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/pt/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "12ab207d1393761f67f97fa4fc32ee41743dfd2747aff3d0a9435428a2fe4d26",
+          "expected_bytes": 52,
+          "max_bytes": 52,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "97ce8be88a43515ee85f1d33",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/pt/trainer.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "c9cc31f381bc90934934d7deed434f17a0d408b3548412334df2106d207b4794",
+          "expected_bytes": 1348,
+          "max_bytes": 1348,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "525c0632125f86d9c46bafaa",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/pt/workflow.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2982cdf598e4d4e593f01684c05aff7e15c5278140466a01fb0a9ee3e25db29f",
+          "expected_bytes": 2439,
+          "max_bytes": 2439,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "a879799f7727c4bf6604e9e6",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/rm/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "1708e6b454699c288c3e13d89770994a18cfaa205f97fe254d62126f2ebfd1c2",
+          "expected_bytes": 52,
+          "max_bytes": 52,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "523d9351008e45b0ce11af3f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/rm/metric.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "53d468cbfc8f618629dbed50fe93935f01d658930dc47b3ff0b99eb6f665fcb2",
+          "expected_bytes": 267,
+          "max_bytes": 267,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "3e67ee7c050a176f00d95555",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/rm/trainer.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "338fee55e0966fa34ab100a9fa75c16415994fd4b95fea96cbf4160105f01490",
+          "expected_bytes": 5318,
+          "max_bytes": 5318,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "26363b9eca7e6d8ce0cd79a2",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/rm/workflow.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5497ab9c261874e574cc0044a6df043d6c9f4b06a0d596a87617ed771bc74c20",
+          "expected_bytes": 3041,
+          "max_bytes": 3041,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "99ec19cd4442f3f622e2818b",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/sft/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "668d9c03f463f3f9420be44f6059a039834190263913c7ff88ad54e1de980f73",
+          "expected_bytes": 54,
+          "max_bytes": 54,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "df28a0a48cbcc4b5d0b9cd5d",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/sft/metric.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "8543e52c598dbf7842714e8ce5ac9892bedb0a0d91215bb21edb833c279f6f66",
+          "expected_bytes": 2247,
+          "max_bytes": 2247,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "b1cebd1aae9dbfd3582f0ebc",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/sft/trainer.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ac8dd03ad31b27adb0d92954555f9102727fc08aa578fef11906acf8ab9d518a",
+          "expected_bytes": 5314,
+          "max_bytes": 5314,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "5eec23ca80e7e8943f214551",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/sft/workflow.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "9d1f7611af716ee1d2785d43359d636c3950d72e36d94c66b97232df386333d7",
+          "expected_bytes": 4300,
+          "max_bytes": 4300,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "72e335abba3cbe86d29b0ba5",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/tuner.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "3c42eb9725a7c9a3e040c3bb55fe19620ead57557484113af89fb9e60675c354",
+          "expected_bytes": 3914,
+          "max_bytes": 3914,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "f6c7f6b03008222cf66153f3",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/train/utils.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "c62255104e0826d8f41e9f5f7003d4dc9cb02c3676543a5626703a597aec2a6e",
+          "expected_bytes": 16536,
+          "max_bytes": 16536,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "66f9025a7442199214553473",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "e2a2ecfa044fc60cdba816a4d498514c4e23aa0dbe386236bf946c90e2f9b021",
+          "expected_bytes": 95,
+          "max_bytes": 95,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "46ea25c79ac5dc3258ca6a78",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/chatter.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "f53ce59960922162485ade65fada36c03371091394b52adbd59936b372643cb5",
+          "expected_bytes": 4956,
+          "max_bytes": 4956,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "291613c0068b14e14257c64e",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/common.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "a7f98cb27b7d41ad4d67de8d612da2331f5f4d5b2be1e401a89ba47e51a19ac6",
+          "expected_bytes": 4881,
+          "max_bytes": 4881,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "d2a2ebf80b2a860799d5351f",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/__init__.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5e4a8c6e6bc4b2f26f32b11922b693f411010742ca1ac43d72eb13220f7efea0",
+          "expected_bytes": 362,
+          "max_bytes": 362,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "ba7763afc7c6057dd6044c01",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/chatbot.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "0b39e4f7a9384bb8f74bb96b770da67a9f224b7e9d35b7df878f58e102c8e3fe",
+          "expected_bytes": 2103,
+          "max_bytes": 2103,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9f8459f349ec7f3a8d6454cb",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/data.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "cecb3ee697bcf8eddbb3f68967bcf1e3b09507887ba033bde17f2db64cb6b8e9",
+          "expected_bytes": 3839,
+          "max_bytes": 3839,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "19ab0c79da75d3e671bff85b",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/eval.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ee60a789c220d60901d4ceefedb05aba67e2ed10a843e42f312617ee42112cae",
+          "expected_bytes": 2776,
+          "max_bytes": 2776,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "de7b0d9416be47797c1832b8",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/export.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ecdd633e8cf24f09bb98396086a543db5d2c8904691fdc3d42c570f297e96d1c",
+          "expected_bytes": 3753,
+          "max_bytes": 3753,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "ecd2d94aa60f2caa9345f619",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/infer.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "dd8bcd2299cba43ce682ea7395b5f38169379ee4e18ac7a14c58d5f23370202a",
+          "expected_bytes": 1356,
+          "max_bytes": 1356,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "422bf882d40c334403053ebb",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/top.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "3ca1d64d79962e671d7262897268b36588eacf7032db4f7722e782194b306731",
+          "expected_bytes": 2396,
+          "max_bytes": 2396,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "0eaa99855b05269f3643d3ad",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/components/train.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4e9ed81d61bb2279956b551bc8a1d0bab2b723abefb9bdf4e0af773fbc544c75",
+          "expected_bytes": 9925,
+          "max_bytes": 9925,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "63d699843d3485f94dc0051a",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/css.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "a85505b944975e94f789d12d6a8d02405c19412cdb94ce7f7aeb5a2d5ccb612a",
+          "expected_bytes": 567,
+          "max_bytes": 567,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "b46d5cefcf0ac45900ad61ba",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/engine.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4d10eee9b4da2dd4ec82f77504354866e1bb2cba05144aa49b81c55f786ab252",
+          "expected_bytes": 2695,
+          "max_bytes": 2695,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "b0ca1f1a63bdcd392849f320",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/interface.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "22cabd3aee19d1523caea796f11dfbda130af445b41694a2de21c83baa7a5971",
+          "expected_bytes": 2600,
+          "max_bytes": 2600,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "9736fafb91f60304498136c1",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/locales.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "406499fef648d09cb16c54335e8f8fcd7fb3d496b6fbe28587080452f4797e4a",
+          "expected_bytes": 42316,
+          "max_bytes": 42316,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "21d3d6466c46a04e626deb1e",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/manager.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "f5fd5e94c083e75d7c9591a4747e381728c78e5d21ed2d488a01bc1f85926529",
+          "expected_bytes": 2004,
+          "max_bytes": 2004,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "e80ae7e328ac6b4c29a4c949",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/runner.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "26a816d4c243b291c994b6c972bcee5f5aba6582839bf308d54984de0ac3f372",
+          "expected_bytes": 15703,
+          "max_bytes": 15703,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "5348cc35a166da6865d2048e",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/llmtuner/webui/utils.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "babc8e4bc4412ee0a186a42016fc024613424bc2334aebf39797845c93bc40e8",
+          "expected_bytes": 3313,
+          "max_bytes": 3313,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "ddbd198dcb5d762bca0bdd2e",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/train_bash.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "b713e59349e9fe80e5bb66e88edd97208a4bee849ae1a805286e286876c61489",
+          "expected_bytes": 156,
+          "max_bytes": 156,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "bf8c2e6af7feee986c602dde",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/train_web.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2a528ac06c1dd8fc53d88fa6646aa29e69f83c456c1beeca8725689f0a12a667",
+          "expected_bytes": 186,
+          "max_bytes": 186,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        },
+        {
+          "object_id": "1ed7987de8eb9441f971dcf6",
+          "path": "data/raw/RenqiChen-The_Crop-bbc4707/train/src/web_demo.py",
+          "source_id": "github-the-crop",
+          "dataset": "The_Crop 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "f21da7b03cc2c8ad84da84d346cfb4e1ee33e3922804ac53614861f9e7ccf22a",
+          "expected_bytes": 198,
+          "max_bytes": 198,
+          "member_of": "data/raw/The_Crop.tar.gz"
+        }
+      ],
+      "member_directory": "RenqiChen-The_Crop-bbc4707"
+    },
+    {
+      "archive": {
+        "object_id": "ff46f13101922c9c00c75474",
+        "path": "data/raw/AgriEval.tar.gz",
+        "source_id": "github-agrieval",
+        "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+        "expected_sha256": "c74289b865ca13854163465a0a9f0d6569e74908eb3e65877b3dc16d52a337b8",
+        "expected_bytes": 3960639,
+        "max_bytes": 3960639,
+        "rights": {
+          "download": "yes",
+          "index": "unknown",
+          "train": "unknown",
+          "distill": "unknown",
+          "redistribute": "unknown",
+          "external_teacher": "unknown"
+        },
+        "url": "https://codeload.github.com/YanPioneer/AgriEval/legacy.tar.gz/46f92806e3af884aa62423a8561cd86cbbff748d",
+        "format": "gzip",
+        "allowed_hosts": [
+          "codeload.github.com"
+        ],
+        "expanded_max_bytes": 100663296,
+        "dashboard_version": "46f92806e3af884aa62423a8561cd86cbbff748d",
+        "dashboard_preview": false
+      },
+      "members": [
+        {
+          "object_id": "a82d3fada53d311e438935ca",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/AgriBench 数据集社区许可协议.md",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "bfe7d4f02094f9d2efc84933b4a48446183d225e6f55c6047d61a4709a7754c2",
+          "expected_bytes": 2888,
+          "max_bytes": 2888,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "ab33450583f69fe9d7a25584",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/Dataset/simple_merged_choice_v6_5(rag).json",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "314d3dbb27fd1ce902f31a64fa9c99c7a29152760e5e9f5414f6631bd0029287",
+          "expected_bytes": 491896,
+          "max_bytes": 491896,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "534c9da19ea0e9b1fae75023",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/Dataset/simple_merged_choice_v8_2(shuffle).json",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ff3779e7b731464e466fef1a0902302317ca527241467958874aacdc8fcd19d2",
+          "expected_bytes": 6660336,
+          "max_bytes": 6660336,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "0e34558112b0023851bb7992",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/Dataset/simple_merged_question_v2_2(rag).json",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "f83f2037d66a0603925cac40b6c75ec4546df14826313bad36fc0891ce96c28f",
+          "expected_bytes": 305207,
+          "max_bytes": 305207,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "69c05193182c13799d7faefb",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/Dataset/simple_merged_question_v4_2(main).json",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "689d076b409969a192201881cf5600ba07812dc487e5204e149bd9a2b05e3131",
+          "expected_bytes": 1695853,
+          "max_bytes": 1695853,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "e32c3bd511854449b23bfb59",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/LICENSE.txt",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "expected_bytes": 11357,
+          "max_bytes": 11357,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "428584b4dae88da62b36af8a",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/README.md",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "7547ed7be26ee238f6fbfe6e598b6ab4e6c0a273067b2ad17e77f0da2437d077",
+          "expected_bytes": 4723,
+          "max_bytes": 4723,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "70d600f881cd5e4104c1088e",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/eval/choice_result_evaluate.py",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "29fcfadeca391d00f22fb8f95c4b064fc9d8e65d6a724fe0e0a27de0e466edd6",
+          "expected_bytes": 11028,
+          "max_bytes": 11028,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "80a5853a8a1cf2128520a6ce",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/eval/choice_run.py",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "1d50dba4bb560c3b1e6a3dfd0051bb57c1ba53c402b252039637042d88279e9a",
+          "expected_bytes": 12019,
+          "max_bytes": 12019,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "66fb37d9dae909e0a945c180",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/eval/qa_result_evaluate.py",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5b103efeedae44948da351a3f8542d4af3c7bbd31c66c79023d1fd54c4a6d477",
+          "expected_bytes": 11572,
+          "max_bytes": 11572,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "1d991198627e170ff879a644",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/eval/qa_run.py",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "8f449929ece2ad965193bc5b20cabd7d505ebac88e50d3b1296720e9b3fa3591",
+          "expected_bytes": 10533,
+          "max_bytes": 10533,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "57cf0f31721fed182dfe5649",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/eval/run_multi_choice_base.py",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ed23496d5b99bacc02cbcd4d6ba9288dd4ff6580dd0aa149f5010fd389660e6d",
+          "expected_bytes": 6790,
+          "max_bytes": 6790,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "1b327b369cb294f827d5a476",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/image/Example_main.pdf",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2e8cada23a6f3e571a5643deec345e57c55fe99dcd270eef9b711fff524204e8",
+          "expected_bytes": 165323,
+          "max_bytes": 165323,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "5ab3ba8a2c73f199abbaf95e",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/image/Example_main_01.png",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "07bc6ad09c102fc139a4517dad1c98dda81fee0790f50dae825e47a3566f4824",
+          "expected_bytes": 398369,
+          "max_bytes": 398369,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "614ede4841826c7a9330b8c8",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/image/NIPS_main_figure.pdf",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "7c23e6bea73d845cee8d6c4b70de2cfc2a502bf8924c756cf9ab9b01b86dc452",
+          "expected_bytes": 642941,
+          "max_bytes": 642941,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "1bc1b5b072a56f2533e5f564",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/image/NIPS_main_figure_01.png",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "1c2284930de1465fdfecc59c434183b2fc96aeef1d658f197bb1e47de07f408b",
+          "expected_bytes": 1141092,
+          "max_bytes": 1141092,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        },
+        {
+          "object_id": "5f3917a7f6785eaca69e9ab0",
+          "path": "data/raw/YanPioneer-AgriEval-46f9280/中文.md",
+          "source_id": "github-agrieval",
+          "dataset": "AgriEval 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "91efa3b909f725d1e529cdaa0fdefa7c528d54fdf30219b04a26d56e87a58aa6",
+          "expected_bytes": 2371,
+          "max_bytes": 2371,
+          "member_of": "data/raw/AgriEval.tar.gz"
+        }
+      ],
+      "member_directory": "YanPioneer-AgriEval-46f9280"
+    },
+    {
+      "archive": {
+        "object_id": "2a12a55a6d6bc8a65c59ab4e",
+        "path": "data/raw/AgMMU.tar.gz",
+        "source_id": "github-agmmu",
+        "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+        "expected_sha256": "27231ad4f3e0e5f729e50cec2d72cd236454c86403e1e808e5dabff698072029",
+        "expected_bytes": 13565102,
+        "max_bytes": 13565102,
+        "rights": {
+          "download": "yes",
+          "index": "unknown",
+          "train": "unknown",
+          "distill": "unknown",
+          "redistribute": "unknown",
+          "external_teacher": "unknown"
+        },
+        "url": "https://codeload.github.com/AgMMU/AgMMU/legacy.tar.gz/d3b120416d2865b7dcaa7cbb29fb18dd1a87d3fb",
+        "format": "gzip",
+        "allowed_hosts": [
+          "codeload.github.com"
+        ],
+        "expanded_max_bytes": 100663296,
+        "dashboard_version": "d3b120416d2865b7dcaa7cbb29fb18dd1a87d3fb",
+        "dashboard_preview": false
+      },
+      "members": [
+        {
+          "object_id": "e8b7fc50c929f799429bf7b0",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/README.md",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "afbf8be0d2aea8bd2f17c1f8f66c15cfa691385411403bb6097191fe9239e807",
+          "expected_bytes": 7225,
+          "max_bytes": 7225,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "ccb0b87579f2b367029e9767",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/assets/agmmu_icon2.png",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "9f44dfb37c8a39f24bf618c56ea723dfb4e28d1901969b914bb62dc4cd5ffb71",
+          "expected_bytes": 235510,
+          "max_bytes": 235510,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "a2d010af35e5cd635e31eb00",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/assets/agmmu_objectives.png",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "914b2d868146ed6fe27a5f010d9f1c7e5f53338498e03b59435fb7d03e6c0225",
+          "expected_bytes": 151823,
+          "max_bytes": 151823,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "ecb780a05c2b6f6c65b40b33",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/assets/agmmu_overview_v2.png",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "de1cbbc2c49b5afa9cfa8efa4e5daf35ec4a3c01e29cb21411f87df292e75e7d",
+          "expected_bytes": 1644634,
+          "max_bytes": 1644634,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "17ce6c49ded0e8500a12903f",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/assets/comparison_dataset.png",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "7b4de69feeff368d26d02966e788c4919c8f21b877476fb370cda95c96667aca",
+          "expected_bytes": 33200,
+          "max_bytes": 33200,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "31c2dffce529e6c927946d27",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/data/6k_evalset_wbg.json",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5cc236a6ced681225043e0a825d363beda5234cb07ccc1c452c9bb1c692307f3",
+          "expected_bytes": 22068997,
+          "max_bytes": 22068997,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "b7dd36221b02a95ea92ffe28",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/download.sh",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "b1e171bc2f86301aeb6c2bdfc3e5bbeedddd503481d762783c747d3a8b89ebfd",
+          "expected_bytes": 449,
+          "max_bytes": 449,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "0fae6fb949792e534517d51e",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/evaluation/eval.py",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4bb2d364f858653ed75e136785a7717dce1f8407c9b665615772d7eb63887737",
+          "expected_bytes": 3661,
+          "max_bytes": 3661,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "5b2425a60b0822260e950767",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/evaluation/gpt_example.json",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "b483a3913ab50658ac39c08ed9dc662429b02264d51fe6c3d5f331d3d1570a41",
+          "expected_bytes": 20797,
+          "max_bytes": 20797,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "8eae5f54439ba36f4961c33d",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/scored_gpt.json",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "2da0af199cbb0fb69dcaaba4b0f5113df938a8f1d5a198a5331b05400de3d6d9",
+          "expected_bytes": 24648075,
+          "max_bytes": 24648075,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "ab39cf2b866d57994b208a3b",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/scoring/score.py",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "b9fb60db40436a533e0dc936608dace43396ab5507872983864473412ad12ff9",
+          "expected_bytes": 12080,
+          "max_bytes": 12080,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "a3372880d31997f24aaab434",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/scoring/supporting_files/examples_s1.json",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "4a199d3b079ea2c56529110355de342e17798765efec8451069813dade70312c",
+          "expected_bytes": 7902,
+          "max_bytes": 7902,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "a44069e3e863295cf44b5b69",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/scoring/supporting_files/examples_s2.json",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "3f9ee4087a0480eba357e7d384fa98c8aec6d893bde222913529f56607d22d6f",
+          "expected_bytes": 4329,
+          "max_bytes": 4329,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "f4cacba70d9b2848150d2b0e",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/scoring/supporting_files/few_word_examples.json",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "218f8880ab691ea020f490de7ce5ae32352575ff522b0426c4548617f4df5282",
+          "expected_bytes": 6064,
+          "max_bytes": 6064,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "b8cbc702a11582d27dffefa0",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/scoring/supporting_files/multi_statement.json",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "34f6d484e32961dd0671e71c2a6378d094d620f0a68c160fdb92294c5cc8ab15",
+          "expected_bytes": 13301,
+          "max_bytes": 13301,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        },
+        {
+          "object_id": "cd126d25a279d707991f957c",
+          "path": "data/raw/AgMMU-AgMMU-d3b1204/scoring_eval_pipeline/utils.py",
+          "source_id": "github-agmmu",
+          "dataset": "AgMMU 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "e66ef067c5f95ad940f0c6d2ef31e046fa89704d2dacb251a1053c4e8bb6ba8c",
+          "expected_bytes": 4341,
+          "max_bytes": 4341,
+          "member_of": "data/raw/AgMMU.tar.gz"
+        }
+      ],
+      "member_directory": "AgMMU-AgMMU-d3b1204"
+    },
+    {
+      "archive": {
+        "object_id": "0fa97a7a0f8f5a2919b9eacd",
+        "path": "data/raw/LIVED.tar.gz",
+        "source_id": "github-lived",
+        "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+        "expected_sha256": "b872eda50501c76fd560f7d109188c66d71fb71fd5f5a8ba99bd0e0ac12e7011",
+        "expected_bytes": 67999,
+        "max_bytes": 67999,
+        "rights": {
+          "download": "yes",
+          "index": "unknown",
+          "train": "unknown",
+          "distill": "unknown",
+          "redistribute": "unknown",
+          "external_teacher": "unknown"
+        },
+        "url": "https://codeload.github.com/llmlivestock/LIVED/legacy.tar.gz/42934b9c0a27e17d56178c291d435438554c785c",
+        "format": "gzip",
+        "allowed_hosts": [
+          "codeload.github.com"
+        ],
+        "expanded_max_bytes": 100663296,
+        "dashboard_version": "42934b9c0a27e17d56178c291d435438554c785c",
+        "dashboard_preview": false
+      },
+      "members": [
+        {
+          "object_id": "afc13a8d086776d6b0316d32",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/.gitignore",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "8f1f58fd32af1d9afe3c8d06ebe19deef3656ab96408bbdfb46cf45e8eeb0bc3",
+          "expected_bytes": 38,
+          "max_bytes": 38,
+          "member_of": "data/raw/LIVED.tar.gz"
+        },
+        {
+          "object_id": "2924b280b6c02b6d851eb089",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/README.md",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "9885d8388bec03abd601eea993f2944100520890b9d72a5589a9c8eb51441106",
+          "expected_bytes": 1058,
+          "max_bytes": 1058,
+          "member_of": "data/raw/LIVED.tar.gz"
+        },
+        {
+          "object_id": "0dedf9d1db76c422ac4c30b3",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/minidata/completion.json",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "5923a6b29863b12e7bc73b19a789c4292415827e1f19a7ca000394c4f40be5cc",
+          "expected_bytes": 28021,
+          "max_bytes": 28021,
+          "member_of": "data/raw/LIVED.tar.gz"
+        },
+        {
+          "object_id": "38e64c991e47533f584e71ad",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/minidata/judgment.json",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "ec41493db211b70ec9094d178c0acf0e946375784bb7ef387c3de03439567229",
+          "expected_bytes": 21608,
+          "max_bytes": 21608,
+          "member_of": "data/raw/LIVED.tar.gz"
+        },
+        {
+          "object_id": "fafa5155dc7f9e74a6eba4bd",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/minidata/multiple-choice.json",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "09819c27cf6be045cd8192df48990e0489369af3b1e60f541f02e368e93bdab4",
+          "expected_bytes": 134686,
+          "max_bytes": 134686,
+          "member_of": "data/raw/LIVED.tar.gz"
+        },
+        {
+          "object_id": "76b47a43f931ce626cec944f",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/minidata/open-ended.json",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "0bd6ebe743e5137b7c6016c6560f8a1e1923a924154d71e9793f5d4f70ba4796",
+          "expected_bytes": 28547,
+          "max_bytes": 28547,
+          "member_of": "data/raw/LIVED.tar.gz"
+        },
+        {
+          "object_id": "ec55a331238fa3709e8ab000",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/utils/Accuracy.py",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "588a9f8a4cd4cf8caf0fa73c42e178b9f449d8c67041d87f36f49d4aa2f9e335",
+          "expected_bytes": 874,
+          "max_bytes": 874,
+          "member_of": "data/raw/LIVED.tar.gz"
+        },
+        {
+          "object_id": "3c97fb06a85a0e58c23c597b",
+          "path": "data/raw/llmlivestock-LIVED-42934b9/utils/CosineSimilarity.py",
+          "source_id": "github-lived",
+          "dataset": "LIVED 固定公开快照 [评测侧原件：后续用途待审]",
+          "expected_sha256": "292d26a9cd3bb73053a7b2c63a9e7489c97b0c081dc175ba775f9f396cfd4281",
+          "expected_bytes": 464,
+          "max_bytes": 464,
+          "member_of": "data/raw/LIVED.tar.gz"
+        }
+      ],
+      "member_directory": "llmlivestock-LIVED-42934b9"
+    }
+  ]
+}

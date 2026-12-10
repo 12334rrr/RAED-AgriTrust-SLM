@@ -46,6 +46,26 @@ python scripts/download_pipeline_source.py --source restore-all --dry-run
 
 原件按登记路径写到 `data/raw`，既有 replay 记录保留原 replay 目录。任务、校验条件和分片归属留在 `data/interim`。重开页面会重扫磁盘，本机手动移除原件后库存会相应减少。接口、权限和恢复证据位置见[下载中心](../data/download-center.zh-CN.md)。
 
+## 克隆后批量恢复原版文件
+
+在独立克隆中，从仓库根目录运行。下载区的原有入口可以继续单选文件或恢复已登记批次，PMC 大批次使用下面的命令。
+
+```bash
+conda activate raed-agritrust-migration
+python scripts/restore_raw_inventory.py --plan-only
+python scripts/restore_raw_inventory.py --report data/interim/raw-recovery/_download.json
+```
+
+预检不发源站请求。执行时沿用原始相对路径，逐文件检查长度、SHA-256 和原件格式，并登记已恢复文件供本机看板浏览。重跑时复用已校验文件与可续传分片，新的报告应使用新文件名。可用 `--family` 选择单一来源族，例如 `--family pmc`。现有方案覆盖范围和实物比对结果见[逐来源恢复记录](../data/raw-source-recovery-20261211.zh-CN.md)。
+
+持有受控的冻结物理 JSONL 时，可以在空环境下载后独立验收。程序先校验冻结清单的 SHA-256，再比较所有路径、大小与 SHA-256。报告中存在缺失、额外文件或字节变化时，全量验收退出码为 2。
+
+```bash
+python scripts/restore_raw_inventory.py --verify-only \
+  --baseline /path/to/authorized/physical.jsonl \
+  --report data/interim/raw-recovery/_acceptance.json
+```
+
 ## 仓库文件地图
 
 | 路径 | 这是什么 / 什么时候看 |
@@ -61,6 +81,7 @@ python scripts/download_pipeline_source.py --source restore-all --dry-run
 | `src/raed_agritrust/acquisition.py` | 公开采集队列：流式下载、续传、校验、登记 |
 | `scripts/run_public_acquisition.py` | 采集队列执行入口 |
 | `scripts/download_pipeline_source.py` | 命令行采集下载与校验入口 |
+| `scripts/restore_raw_inventory.py` | 批量恢复原始文件与冻结库存验收 |
 | `scripts/start_frontend_anaconda.sh` | Anaconda 一键启动脚本 |
 | `scripts/commit_and_push.sh` | 安全提交/推送；默认排除 `data/` 数据产物 |
 | `configs/acquisition/` | 已登记的公开来源采集计划 |
