@@ -85,7 +85,7 @@ class DashboardTests(unittest.TestCase):
         try:
             base = f"http://127.0.0.1:{server.server_port}"
             with urlopen(base + "/") as response:
-                self.assertIn("原始数据观测台", response.read().decode())
+                self.assertIn('id="navigation"', response.read().decode())
             with urlopen(base + "/research") as response:
                 self.assertIn("农业数据，全景可见。", response.read().decode())
             with urlopen(base + "/api/info") as response:
@@ -93,7 +93,7 @@ class DashboardTests(unittest.TestCase):
             with urlopen(base + "/api/records?limit=1") as response:
                 self.assertEqual(json.load(response)["total"], 3)
             with urlopen(base + "/acquisition") as response:
-                self.assertEqual(response.url, base + "/research#acquisition")
+                self.assertEqual(response.url, base + "/#acquisition")
             with self.assertRaises(HTTPError) as error:
                 urlopen(Request(base + "/api/records", headers={"Origin": "https://example.invalid"}))
             self.assertEqual(error.exception.code, 403)

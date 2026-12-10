@@ -201,7 +201,7 @@ DEFENSE_PAGE = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>开题答辩总览 · RAED-AgriTrust-SLM</title>
 <link rel="stylesheet" href="/assets/raw-console.css"></head><body>
-<header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="主导航"><a href="/defense" aria-current="page">答辩总览</a><a href="/">原始数据</a><a href="/#download">下载区</a><a href="/research">研究数据</a></nav></div></header>
+<header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="主导航"><a href="/defense" aria-current="page">答辩总览</a><a href="/raw">原始数据</a><a href="/#download">下载区</a><a href="/">原版总览</a></nav></div></header>
 <main class="frame">
 <div class="hero"><div><h1>开题答辩 · 研究与系统总览</h1><p>可追溯农业知识库与可信咨询小模型</p></div><a class="button" href="/#download">进入演示</a></div>
 <div class="note"><b>口径说明：</b>本页的“历史盘点”数字来自仓库已提交文档，是当前本机加工数据清理前的记录；现场可用数据以 <code>/api/info</code> 和 <code>data/raw</code> 实测为准。正式 R1–R4 验收均未完成，不能把历史机器口径当作合格结论。</div>
@@ -287,7 +287,7 @@ PAGE = """<!doctype html>
 <body>
 <header class="topbar"><div class="frame">
 <a class="brand" href="/">RAED AgriTrust</a>
-<nav aria-label="主导航"><a href="/" aria-current="page">数据目录</a><a href="/#download">下载区</a><a href="/defense">答辩总览</a><a href="/research">研究数据</a></nav>
+<nav aria-label="主导航"><a href="/raw" aria-current="page">数据目录</a><a href="/#download">下载区</a><a href="/defense">答辩总览</a><a href="/">原版总览</a></nav>
 </div></header>
 <main class="frame">
 <div class="hero">
@@ -319,7 +319,7 @@ PAGE = """<!doctype html>
 <section class="panel" id="download">
 <div class="section-heading"><h2>下载与恢复</h2><button id="restore">恢复全部原始数据</button></div>
 <p id="coverage" class="muted"></p>
-<p class="subtle">下载由本机服务从登记源站获取并校验，原件写入项目的 <code>data/raw/</code>。<a href="/download">查看已发布加工数据与导出</a></p>
+<p class="subtle">下载由本机服务从登记源站获取并校验，原件写入项目的 <code>data/raw/</code>。<a href="/download" target="_top">查看已发布加工数据与导出</a></p>
 <details><summary>来源检查与恢复缺口</summary><div id="coverageTable"></div></details>
 <div id="sources">正在读取…</div>
 <h3>下载任务</h3><div id="jobMessage" class="subtle" role="status"></div><div id="jobs"></div>
@@ -330,7 +330,7 @@ PAGE = """<!doctype html>
 
 def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapshot | None = None,
                 *, run_id: str = "rebuild-20261020-01-full"):
-    ResearchHandler = research_handler_for(snapshot, root=index.root, pipeline_jobs=jobs, index_path="/research")
+    ResearchHandler = research_handler_for(snapshot, root=index.root, pipeline_jobs=jobs, index_path="/")
 
     class RawHandler(ResearchHandler):
         server_version = "AgriTrustRaw/1"
@@ -358,7 +358,8 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
             self.send_header("Content-Security-Policy",
                              "default-src 'self'; script-src 'self'; "
                              "style-src 'self'; img-src 'self' data:; "
-                             "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+                             "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors "
+                             + ("'self'" if getattr(self, "_embedded_raw", False) else "'none'"))
             self.end_headers()
             try:
                 self.wfile.write(body)
@@ -378,9 +379,13 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
             if not self.authorized():
                 return
             parsed = urlsplit(self.path)
-            if parsed.path in ("/", "/raw"):
+            if parsed.path == "/raw":
                 index.refresh()
-                self.send_bytes(PAGE.encode("utf-8"), "text/html; charset=utf-8")
+                embedded = parse_qs(parsed.query).get("embedded")
+                self._embedded_raw = embedded in (["1"], ["files"])
+                classes = "raw-embedded raw-files" if embedded == ["files"] else "raw-embedded"
+                body = PAGE.replace("<body>", f'<body class="{classes}">', 1) if self._embedded_raw else PAGE
+                self.send_bytes(body.encode("utf-8"), "text/html; charset=utf-8")
                 return
             if parsed.path == "/defense":
                 index.refresh()

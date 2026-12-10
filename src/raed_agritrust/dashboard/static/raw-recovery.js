@@ -1,9 +1,3 @@
-const researchSections = new Set(['overview', 'knowledge', 'wiki', 'acquisition', 'sources', 'quality',
-  'browse', 'acceptance', 'storage', 'gallery', 'explorer', 'releaseData', 'readiness', 'audit', 'content']);
-if (location.pathname === '/' && researchSections.has(location.hash.slice(1))) {
-  location.replace('/research' + location.search + location.hash);
-}
-
 const $ = id => document.getElementById(id);
 const number = value => Number(value ?? 0).toLocaleString('zh-CN');
 const bytes = value => `${number(value)} B`;

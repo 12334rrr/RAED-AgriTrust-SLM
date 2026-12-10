@@ -81,3 +81,9 @@ code{font-size:.88em;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:940px){.catalogue{grid-template-columns:minmax(0,1fr)}.facet-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:210px}}
 @media(max-width:580px){.frame{width:calc(100% - 24px)}.topbar .frame{padding-block:10px;display:grid;gap:5px}.hero{display:block;padding:18px}.hero .actions{margin-top:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card,.panel{padding:12px}main{padding-top:13px}.toolbar input[type=search]{flex-basis:100%}.facet-list{grid-template-columns:1fr}.file-table td:first-child{min-width:155px}}
+
+.raw-embedded .topbar,.raw-embedded .hero{display:none}
+.raw-embedded .frame{width:calc(100% - 24px);display:flex;flex-direction:column;padding-top:12px}
+.raw-embedded #download{order:-1}
+
+.raw-files #download{display:none}

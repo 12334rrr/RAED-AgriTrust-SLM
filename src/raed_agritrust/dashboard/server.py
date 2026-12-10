@@ -15,6 +15,7 @@ from .release import ReleaseView
 
 STATIC = Path(__file__).parent / "static"
 ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
+          "/research": ("index.html", "text/html; charset=utf-8"),
           "/library": ("library.html", "text/html; charset=utf-8"),
           "/library.js": ("library.js", "text/javascript; charset=utf-8"),
           "/library.css": ("library.css", "text/css; charset=utf-8"),

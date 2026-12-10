@@ -19,7 +19,7 @@
   <div class="workspace">
     <header class="topbar">
       <div class="breadcrumb"><button class="icon-button menu-toggle" id="menuToggle" aria-label="展开导航">☰</button><span>RAED-AgriTrust-SLM</span><span class="slash">/</span><strong>数据观测台</strong></div>
-      <div class="top-actions"><a class="button" href="/raw">原始数据目录</a><a class="button subtle" href="/download">加工数据下载</a><a class="button subtle" href="/library">打开可用资料库</a><a class="button subtle" href="/quality-data">原文资格加工</a><a class="button subtle" href="/data-foundation">逐用途数据交付</a><a class="button subtle" href="/r1-qualification">R1 资格证据</a><span class="connection"><span class="live-dot"></span><span id="connectionText">连接中</span></span><button id="exportSummary" class="button subtle" disabled>导出概览</button><button id="fullscreen" class="icon-button" title="全屏浏览" aria-label="全屏浏览">⛶</button></div>
+      <div class="top-actions"><a class="button" href="#download">数据下载</a><a class="button subtle" href="/raw">原始数据目录</a><a class="button subtle" href="/download">加工数据下载</a><a class="button subtle" href="/library">打开可用资料库</a><a class="button subtle" href="/quality-data">原文资格加工</a><a class="button subtle" href="/data-foundation">逐用途数据交付</a><a class="button subtle" href="/r1-qualification">R1 资格证据</a><span class="connection"><span class="live-dot"></span><span id="connectionText">连接中</span></span><button id="exportSummary" class="button subtle" disabled>导出概览</button><button id="fullscreen" class="icon-button" title="全屏浏览" aria-label="全屏浏览">⛶</button></div>
     </header>
     <main id="main">
       <section class="page-heading"><div><div class="eyebrow">AGRICULTURAL DATA OBSERVATORY</div><h1 id="pageTitle">农业数据，全景可见。</h1><p id="pageDescription">查看当前统一语料与数据处理进度。</p></div><div class="snapshot-pill"><span class="live-dot"></span><span id="snapshotName">正在读取快照…</span></div></section>
@@ -30,6 +30,10 @@
       <section id="knowledgeData" hidden aria-label="统一语料浏览"></section>
       <section id="wikiData" hidden aria-label="维基百科正文解析"></section>
       <section id="acquisitionData" hidden aria-label="获取进度"></section>
+      <section id="downloadData" hidden aria-label="数据下载">
+        <div class="page-buttons"><a class="button subtle" href="/raw#download">全页打开原件下载</a><a class="button subtle" href="/download">已发布加工数据下载</a></div>
+        <iframe id="downloadFrame" class="workspace-download-frame" title="登记源站原件下载"></iframe>
+      </section>
       <div id="snapshotContext" class="section-intro"><h2>规范化快照统计</h2><p>以下为所选处理快照，与当前统一语料分别计数。</p></div>
       <section id="metrics" class="metrics" aria-label="规范化快照指标"></section>
       <section id="overviewDetails" hidden></section>
