@@ -24,7 +24,7 @@ OPEN_DEFENSE=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --port) PORT="$2"; shift 2 ;;
+    --port) PORT="${2:?--port 需要一个端口号}"; shift 2 ;;
     --download) OPEN_DOWNLOAD=1; shift ;;
     --defense) OPEN_DEFENSE=1; shift ;;
     --no-open) DO_OPEN=0; shift ;;
@@ -34,6 +34,11 @@ while [ $# -gt 0 ]; do
     *) echo "未知参数：$1（用 --help 查看用法）" >&2; exit 2 ;;
   esac
 done
+
+if ! [[ "$PORT" =~ ^[1-9][0-9]{0,4}$ ]] || [ "$PORT" -gt 65535 ]; then
+  echo "错误：端口须在 1–65535 之间。" >&2
+  exit 2
+fi
 
 echo "==> 项目目录：$PROJECT_ROOT"
 echo "==> 端口：$PORT"
@@ -81,7 +86,7 @@ stop_port() {
     cmd="$(ps -p "$pid" -o command= 2>/dev/null || true)"
     case "$cmd" in
       *raed_agritrust.dashboard*"--root $PROJECT_ROOT --run-id "*) echo "==> 停止旧前端 PID=$pid"; kill "$pid" 2>/dev/null || true ;;
-      *) echo "==> 端口 ${PORT} 被非本项目进程占用（PID=${pid}），不停止：${cmd}" >&2 ;;
+      *) echo "==> 端口 ${PORT} 被其他进程占用（PID=${pid}），可用 --port 指定端口。" >&2; return 1 ;;
     esac
   done
   sleep 1
@@ -114,7 +119,10 @@ echo "==> 已在后台启动 PID=${PID}，日志：$LOG"
 # 5) 等待监听就绪（最多 30 秒）。
 ok=0
 for _ in $(seq 1 30); do
-  if curl -fsS -o /dev/null --max-time 2 -H "Host: 127.0.0.1:$PORT" "$URL" 2>/dev/null; then ok=1; break; fi
+  if ! kill -0 "$PID" 2>/dev/null; then break; fi
+  if curl -fsS --max-time 2 "${URL}api/info" 2>/dev/null |
+    "$ENV_PY" -c 'import json,sys; d=json.load(sys.stdin); raise SystemExit(d.get("root") != sys.argv[1] or d.get("app") != "raed-agritrust-raw-only")' "$PROJECT_ROOT" 2>/dev/null
+  then ok=1; break; fi
   sleep 1
 done
 if [ "$ok" -ne 1 ]; then
@@ -123,7 +131,6 @@ if [ "$ok" -ne 1 ]; then
   exit 1
 fi
 echo "==> 已就绪：$URL"
-grep -m1 -o '"app": "[^"]*"' <(curl -fsS -H "Host: 127.0.0.1:$PORT" "http://127.0.0.1:$PORT/api/info") >/dev/null 2>&1 || true
 
 # 6) 打开浏览器（macOS/Linux 自动；可选关闭）。
 if [ "$DO_OPEN" -eq 1 ]; then
@@ -137,5 +144,5 @@ if [ "$OPEN_DEFENSE" -eq 1 ]; then
 elif [ "$OPEN_DOWNLOAD" -eq 1 ]; then
   echo "==> 原始数据采集区：${URL}#download"
 else
-  echo "==> 原始数据观测台：${URL}（页面内“从原始 HTTPS 源下载”区域）"
+  echo "==> 原始数据观测台：${URL}（原始目录、下载区和研究数据）"
 fi

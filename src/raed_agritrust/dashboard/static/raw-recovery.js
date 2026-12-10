@@ -1,3 +1,9 @@
+const researchSections = new Set(['overview', 'knowledge', 'wiki', 'acquisition', 'sources', 'quality',
+  'browse', 'acceptance', 'storage', 'gallery', 'explorer', 'releaseData', 'readiness', 'audit', 'content']);
+if (location.pathname === '/' && researchSections.has(location.hash.slice(1))) {
+  location.replace('/research' + location.search + location.hash);
+}
+
 const $ = id => document.getElementById(id);
 const number = value => Number(value ?? 0).toLocaleString('zh-CN');
 const bytes = value => `${number(value)} B`;
@@ -165,6 +171,7 @@ async function preview(path) {
   $('previewPath').textContent = path;
   $('fileMeta').replaceChildren();
   $('preview').hidden = true;
+  $('savePreview').hidden = true;
   $('details').scrollIntoView({block: 'nearest'});
   try {
     const item = await api('/api/raw/detail?path=' + encodeURIComponent(path));
@@ -180,6 +187,19 @@ async function preview(path) {
       if (request !== detailRequest) return;
       $('preview').hidden = false;
       $('preview').textContent = data.text + (data.truncated ? '\n\n[… 前 64 KiB …]' : '');
+      const save = $('savePreview');
+      save.hidden = false;
+      save.onclick = () => {
+        const json = data.mode === 'fields';
+        const text = $('preview').textContent;
+        const object = new Blob([text], {type: json ? 'application/json' : 'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(object);
+        const link = element('a');
+        link.href = url;
+        link.download = path.split('/').at(-1) + (json ? '.fields.json' : '.preview.txt');
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
     }
   } catch (error) {
     if (request !== detailRequest) return;

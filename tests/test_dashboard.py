@@ -74,6 +74,34 @@ class DashboardTests(unittest.TestCase):
             time.sleep(.01)
         self.assertEqual(self.snapshot.index_status()["status"], "ready")
 
+    def test_unified_routes_share_a_completed_research_snapshot(self):
+        from raed_agritrust.dashboard.pipeline_download import PipelineDownloadManager
+        from raed_agritrust.dashboard.raw_only import RawIndex, handler_for as unified_handler
+        index = RawIndex(self.root)
+        handler = unified_handler(index, PipelineDownloadManager(self.root), self.snapshot)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            base = f"http://127.0.0.1:{server.server_port}"
+            with urlopen(base + "/") as response:
+                self.assertIn("原始数据观测台", response.read().decode())
+            with urlopen(base + "/research") as response:
+                self.assertIn("农业数据，全景可见。", response.read().decode())
+            with urlopen(base + "/api/info") as response:
+                self.assertEqual(json.load(response)["research_run_id"], self.snapshot.run_id)
+            with urlopen(base + "/api/records?limit=1") as response:
+                self.assertEqual(json.load(response)["total"], 3)
+            with urlopen(base + "/acquisition") as response:
+                self.assertEqual(response.url, base + "/research#acquisition")
+            with self.assertRaises(HTTPError) as error:
+                urlopen(Request(base + "/api/records", headers={"Origin": "https://example.invalid"}))
+            self.assertEqual(error.exception.code, 403)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
     def test_keyset_pages_and_json_keep_original_database_unchanged(self):
         first = self.snapshot.records_page(limit=1, include_json=True)
         second = self.snapshot.records_page(limit=1, after=first["next_cursor"], include_json=True)

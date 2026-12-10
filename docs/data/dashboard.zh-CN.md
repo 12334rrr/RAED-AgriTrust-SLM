@@ -1,8 +1,10 @@
 # 本地农业数据观测台
 
-从浏览器查看完成数据快照，无需在 VS Code 中加载数十 GB 的 JSONL。默认只监听 `127.0.0.1:8765`，图表库、页面资源及数据接口都在本机；没有 CDN、外部分析服务或原始数据上传。
+从浏览器查看完成数据快照，无需在 VS Code 中加载数十 GB 的 JSONL。默认只监听 `127.0.0.1:8767`，图表库、页面资源及数据接口都在本机；没有 CDN、外部分析服务或原始数据上传。
 
 ## 启动与停止
+
+首页集中展示原始目录与来源下载。原快照图表和加工数据入口位于 `/research`，需要本机持有对应完成快照。原有 `/library`、`/download` 等地址继续使用同一个服务。
 
 在项目根目录执行：
 
@@ -10,7 +12,7 @@
 .\scripts\start_data_dashboard.ps1
 ```
 
-随后打开 `http://127.0.0.1:8765`。显式加 `-OpenBrowser` 可同时打开用户浏览器。如果当前终端找不到 Python，可指定：
+随后打开 `http://127.0.0.1:8767`。显式加 `-OpenBrowser` 可同时打开用户浏览器。如果当前终端找不到 Python，可指定：
 
 ```powershell
 .\scripts\start_data_dashboard.ps1 -PythonPath 'G:/Languages/Anaconda/Anaconda/python.exe'
@@ -21,7 +23,7 @@
 
 ```powershell
 $env:PYTHONPATH = 'src'
-python -m raed_agritrust.dashboard --root . --run-id full-20261008-v3 --port 8765
+python -m raed_agritrust.dashboard --root . --run-id full-20261008-v3 --port 8767
 ```
 
 前台运行用 Ctrl+C 停止。后台启动器核对服务所属项目与运行 ID，停止时再次核对进程命令，不停止其他服务；不会改变原数据。Python 仍无新增运行依赖。图表库随代码提供，不需要 npm install 或前端编译。
@@ -29,9 +31,9 @@ python -m raed_agritrust.dashboard --root . --run-id full-20261008-v3 --port 876
 ## 页面与操作
 
 - 数据总览顶部接入当前激活的统一索引：显示真实可检索工程片段数、冻结批次数，提供主题检索与首3条记录预览。所选规范化快照的图表和指标继续保留，单独标注范围，不与统一索引相加。
-- 当前统一语料（`/#knowledge`）：默认每页10条，只读游标分页浏览当前索引；支持正文检索、本条记录JSON、署名/许可、原件路径及字符范围。详情明确标注检索片段可能只覆盖摘要一部分；经原XML与获准覆盖核对的完整短摘要标为“标题与完整摘要”，修订字段保留旧片段ID及质量引用。记录JSON包含全部字段，不表示其中text一定是完整文档。分页绑定索引版本，版本切换后要求刷新，不能沿用旧游标。检索只显示前5条匹配结果，不能当作独立Hit@5测量；冻结split不是训练授权。
-- 维基百科正文（`/#wiki`）：现有完整中英文已选择候选的解析视图，当前8,403篇，支持语言/标题筛选、正文/源码完整分页、表格/模板/引用、署名及完整JSON。旧快照6篇/47候选不代表此视图；未展开语义结构保留，解析候选不计合格知识。详情见[解析与上下文指南](wiki-parser.zh-CN.md)。
-- 获取进度（`/#acquisition`）：同一侧栏、页头与样式内查看获取/处理任务、数据时间、失败和来源限制。旧`/acquisition`链接自动转至主界面的该分区，不再展示独立页面。
+- 当前统一语料（`/research#knowledge`）：默认每页10条，只读游标分页浏览当前索引；支持正文检索、本条记录JSON、署名/许可、原件路径及字符范围。详情明确标注检索片段可能只覆盖摘要一部分；经原XML与获准覆盖核对的完整短摘要标为“标题与完整摘要”，修订字段保留旧片段ID及质量引用。记录JSON包含全部字段，不表示其中text一定是完整文档。分页绑定索引版本，版本切换后要求刷新，不能沿用旧游标。检索只显示前5条匹配结果，不能当作独立Hit@5测量；冻结split不是训练授权。
+- 维基百科正文（`/research#wiki`）：现有完整中英文已选择候选的解析视图，当前8,403篇，支持语言/标题筛选、正文/源码完整分页、表格/模板/引用、署名及完整JSON。旧快照6篇/47候选不代表此视图；未展开语义结构保留，解析候选不计合格知识。详情见[解析与上下文指南](wiki-parser.zh-CN.md)。
+- 获取进度（`/research#acquisition`）：同一侧栏、页头与样式内查看获取/处理任务、数据时间、失败和来源限制。旧`/acquisition`链接自动转至主界面的该分区，不再展示独立页面。
 - 数据总览：输入、规范记录、候选片段、互斥输入流向与来源族拆分。
 - 来源对比：体量、质量构成、集中度、解析产率、风险信号、平行坐标与热力对照。
 - 内容画像：语种、年份、词信号、作物和地区完整性、上游材料分类。
@@ -42,8 +44,8 @@ python -m raed_agritrust.dashboard --root . --run-id full-20261008-v3 --port 876
 - 项目达标情况：逐项展示 R1–R7 的目标、候选或准备数量、正式合格量、未实测项与所缺证据。
 - 口径与校验：工程检查、预期空集阻断、哈希引用、未实测指标和统计单位。
 - 图表总览：所有适用图表；来源筛选、图形类型筛选与搜索，逐图放大、数据表、PNG 和 CSV 导出，概览 JSON 导出。
-- 资格审核视图（`http://127.0.0.1:8765/qualification`）：与"格式清洗完成快照"相互独立的第二个视图，展示候选数据资格审核运行。内容仅来自小型已审计 JSON（qualification_manifest、rights_report、readiness-report），不解压任何记录正文：权利研究统计与六用途 yes/no/unknown 合计、逐来源权利矩阵（status、置信度、可达性、六用途判定、"待人工确认"动作列）、数据集映射补齐结果、资格重算 headline 与正式出口状态。机器权利研究结论一律标注待人工确认；未测量项保持 not_measured，候选量单列，不以本视图冒充课题达标。
-- 自动发布视图（`http://127.0.0.1:8765/release`）：v2 自动协议（`auto-agri-release-v2`）发布运行视图，读取 `data/processed/auto-release/<run>/release_manifest.json`、`READY.json`/`CALIBRATION.json`、readiness 与 summary 小型 JSON，不解压记录正文。展示整体终态（ready/partial_ready/calibration_only/no_usable_data）、各角色真实行数与状态、v2 权利台账六用途判定合计、remap/eligibility/corpus/qa/audit 阶段 headline、发布文件 rows/bytes/sha256 及限制清单。所有数字来自实际文件统计；自动审核结果一律标注 human_review_performed=false，与专家审核区分，不提供人工批准入口，不冒称课题达标。
+- 资格审核视图（`http://127.0.0.1:8767/qualification`）：与"格式清洗完成快照"相互独立的第二个视图，展示候选数据资格审核运行。内容仅来自小型已审计 JSON（qualification_manifest、rights_report、readiness-report），不解压任何记录正文：权利研究统计与六用途 yes/no/unknown 合计、逐来源权利矩阵（status、置信度、可达性、六用途判定、"待人工确认"动作列）、数据集映射补齐结果、资格重算 headline 与正式出口状态。机器权利研究结论一律标注待人工确认；未测量项保持 not_measured，候选量单列，不以本视图冒充课题达标。
+- 自动发布视图（`http://127.0.0.1:8767/release`）：v2 自动协议（`auto-agri-release-v2`）发布运行视图，读取 `data/processed/auto-release/<run>/release_manifest.json`、`READY.json`/`CALIBRATION.json`、readiness 与 summary 小型 JSON，不解压记录正文。展示整体终态（ready/partial_ready/calibration_only/no_usable_data）、各角色真实行数与状态、v2 权利台账六用途判定合计、remap/eligibility/corpus/qa/audit 阶段 headline、发布文件 rows/bytes/sha256 及限制清单。所有数字来自实际文件统计；自动审核结果一律标注 human_review_performed=false，与专家审核区分，不提供人工批准入口，不冒称课题达标。
 
 各图标明统计口径与筛选范围。已掌握来源联合统计的图可随来源筛选；出版年份、全文字符长度等仅有全量汇总的图标为“全量快照”，不制造来源内分布。CSV 输出会转义文本公式前缀，数据正文与上游 HTML 始终作为文本显示。
 

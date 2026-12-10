@@ -2,24 +2,33 @@
 
 ## 克隆并启动
 
-用已有访问权限的 SSH 账户执行以下命令。首次需要安装 Anaconda/Miniconda 并创建项目环境。Python 支持 3.11–3.13。仓库读取权限与原件获取、展示和再分发权限分别判断。
+用有私有仓库访问权限的 SSH 账户克隆交付分支。macOS 和 Linux 用户可用 Anaconda 或 Miniconda 启动：
 
 ```bash
 git clone --branch codex/raw-dashboard-recovery git@github.com:12334rrr/RAED-AgriTrust-SLM.git
 cd RAED-AgriTrust-SLM
 conda env create -f infra/environments/macos-reproduction-minimal.yml
-bash scripts/start_frontend_anaconda.sh --defense
+bash scripts/start_frontend_anaconda.sh
 ```
 
-已有 `raed-agritrust-migration` 环境时，直接执行最后一行。使用 `--download` 打开下载区，`--port 8790` 可另选端口。`--no-open` 只启动服务，`--foreground` 在前台运行，`--stop` 停止指定端口的项目服务。看板只监听本机，可离线打开。初次启动的空库存无需准备加工库、旧队列、`.env` 或模型。
+已有 `raed-agritrust-migration` 环境时，跳过创建环境。也可直接用 Python 3.11–3.13，从项目根目录执行 `PYTHONPATH=src python -m raed_agritrust.dashboard --root .`。PowerShell 对应命令：
 
-## 答辩操作
+```powershell
+$env:PYTHONPATH = 'src'
+python -m raed_agritrust.dashboard --root .
+```
 
-1. 从 [答辩总览](http://127.0.0.1:8767/defense) 查看研究目标、R1–R7 与物理盘点。
-2. 进入[下载区](http://127.0.0.1:8767/#download)，在 PMC、FAOSTAT 或 HSE 对应批次点击“下载演示样例”。也可选明确对象或整批。
-3. 查看任务 ID、字节、落盘相对路径、校验和失败原因。运行中可取消。中断后用“重试”复用匹配的 `.part`。
-4. 完成后来源图表和文件列表自动刷新。点击 PMC 元数据或 HSE 样例可查看原文。FAOSTAT ZIP 提供路径和校验元数据。HSE 历史登记仅用于来源核验。
-5. “恢复全部原始数据”先展示版本、候选字节与缺口。启动后执行已配置部分。当前全量验收仍有阻塞，详见[覆盖报告](../data/raw-recovery-20261210.zh-CN.md)。
+然后打开[本机数据看板](http://127.0.0.1:8767/)。每位同事都在自己的电脑启动，`127.0.0.1` 指向打开浏览器的那台电脑。初次启动无需加工库、旧队列、`.env` 或模型。看板可离线打开，从源站获取原件时需要联网。
+
+## 在浏览器查看和下载
+
+1. 在[下载区](http://127.0.0.1:8767/#download)点击 PMC 批次的「下载演示样例」。也可选 FAOSTAT、HSE、CGSpace 或 GOV.UK 样例，或按对象 ID 选择文件。
+2. 在同一页看下载进度和校验结果。成功后原件保存在此电脑的项目 `data/raw/` 下，任务行显示相对路径。运行中可取消；重试可复用匹配的分片。
+3. 回[原始数据目录](http://127.0.0.1:8767/)筛选刚下载的文件，或点击任务结果中的路径。获准的内容可以预览并使用「保存预览」另存；其他对象显示文件元数据和原件位置。HSE 历史登记仅作来源核验。
+4. 在同一个端口打开[答辩总览](http://127.0.0.1:8767/defense)、[研究数据](http://127.0.0.1:8767/research)、[原资料库](http://127.0.0.1:8767/library)或[加工数据下载](http://127.0.0.1:8767/download)。加工页面依赖本机获准的对应发布版本。缺少快照时，页面说明可用条件，原件下载可继续。
+5. 「恢复全部原始数据」只执行已登记、可核验的部分。点击前可查看预估字节与缺口。 [覆盖报告](../data/raw-display-review-20261210.zh-CN.md)
+
+`--download`、`--defense` 仍可直达相应分区。`--port 8790` 可另选端口，`--no-open` 只启动服务，`--foreground` 在前台运行，`--stop` 停止指定端口的项目服务。
 
 ## 发布本机预览
 
@@ -82,7 +91,7 @@ bash scripts/start_frontend_anaconda.sh --defense
 
 脚本启动后直接打开 <http://127.0.0.1:8767/defense>。该页是静态研究与系统总览，包含：
 
-- R1–R5 任务书目标、历史盘点口径与当前状态（明确“历史盘点 ≠ 正式合格”）；
+- R1–R7 任务书目标、历史盘点口径与当前状态（明确“历史盘点 ≠ 正式合格”）；
 - 全量统一的规模数据、18 阶段流水线与技术路线；
 - 本机实时原始文件数、字节数、顶层来源数和可下载对象数；
 - 原始数据浏览、原始源下载、脚本校验的现场演示顺序。

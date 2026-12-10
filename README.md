@@ -9,10 +9,10 @@
 用有权限的账户从私有 SSH 远程克隆项目。安装 Anaconda/Miniconda，并按[快速上手](docs/guides/quickstart-data-download.zh-CN.md)创建 Python 3.11–3.13 的项目环境。进入仓库后执行：
 
 ```bash
-bash scripts/start_frontend_anaconda.sh --defense
+bash scripts/start_frontend_anaconda.sh
 ```
 
-答辩页展示 R1–R7、历史快照和本机统计。进入“下载区”，可选 PMC 元数据、FAOSTAT 归档或 HSE 历史登记原页作为小型样例。也可选单个对象或登记批次。下载完成时，页面自动更新来源图表和文件列表；获准文本支持原文预览。首次启动本机库存为零。直接打开下载区可用 `--download`。
+默认打开 [8767 数据看板](http://127.0.0.1:8767/)，同一站点提供原件目录、下载区、答辩总览和研究数据。进入“下载区”，可选 PMC 元数据、FAOSTAT 归档或 HSE 历史登记原页作为小型样例。也可选单个对象或登记批次。下载完成时，页面自动更新来源图表和文件列表；获准文本支持原文预览。首次启动本机库存为零。直接打开下载区可用 `--download`。
 
 “恢复全部原始数据”先显示冻结版本、磁盘估计和缺口，再按历史相对路径执行已配置部分。2026-12-10 物理基线 164,458 个文件，已配置 2,555 个哈希校验候选，另有 161,903 个待补。查看[覆盖口径、隔离复现与已知阻塞](docs/data/raw-recovery-20261210.zh-CN.md)和[下载中心接口](docs/data/download-center.zh-CN.md)。正式 R1–R4 仍未验收。
 
@@ -74,11 +74,11 @@ conda activate raed-agritrust-migration
 # 推荐：一键启动并直接打开原始数据采集下载页
 bash scripts/start_frontend_anaconda.sh --download
 
-# 通用看板入口（已激活环境时使用；脚本默认端口 8765，这里显式指定 8767）
+# 通用看板入口（已激活环境时使用；默认端口 8767）
 bash scripts/start_data_dashboard.sh --port 8767
 ```
 
-当前启动入口打开[本地原始数据观测台](http://127.0.0.1:8767/)，使用 `--defense` 进入答辩页。下文带日期的研究视图链接保留原有验收记录。旧加工库页面需要历史工作面及匹配的加工快照，在当前原始数据服务中访问会返回 404。
+当前首页提供原件目录与下载，`--defense` 直达答辩页。旧加工页面沿用原链接，研究总览位于 [研究数据](http://127.0.0.1:8767/research)。加工数据的浏览与导出需要本机持有对应发布版本。
 
 ```bash
 # 查询本机已发布的原文资料

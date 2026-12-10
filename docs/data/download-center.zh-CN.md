@@ -2,6 +2,8 @@
 
 `bash scripts/start_frontend_anaconda.sh --download` 打开下载区，`--defense` 打开答辩总览。环境配置和演示顺序见[快速上手](../guides/quickstart-data-download.zh-CN.md)。
 
+默认站点为 [http://127.0.0.1:8767/](http://127.0.0.1:8767/)。[下载区](http://127.0.0.1:8767/#download)从登记源站下载校验原件，写入浏览者本机的项目目录。[加工数据下载](http://127.0.0.1:8767/download)浏览与导出本机已有、通过既有发布校验的加工数据。具备对应展示权限的原件详情可在页面上另存预览。
+
 ## 目录和执行方式
 
 浏览器和 `scripts/download_pipeline_source.py` 都从 `configs/acquisition/dashboard-raw-sources.json` 选择登记对象。来源注册表指向已审核的零费用计划。执行入口为 `scripts/run_public_acquisition.py`，由既有采集队列流式获取原件。历史目标和 replay 目标各自沿用冻结相对路径。每个计划对象的 `expected_bytes` 是固定长度，`max_bytes` 是流式读取上限；期望 SHA-256 与实测值分别保留。

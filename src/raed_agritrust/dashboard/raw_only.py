@@ -1,7 +1,7 @@
 """Raw-only loopback viewer: browse data/raw without derived artifacts."""
 from __future__ import annotations
 
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from collections import Counter
 import hashlib
 import html
@@ -13,6 +13,8 @@ import stat
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
 
+from .data import DashboardError, RUN_RE, Snapshot
+from .server import handler_for as research_handler_for
 from .pipeline_download import (PipelineDownloadError, PipelineDownloadManager, catalog,
                                 coverage, restore_summary)
 from .registration import raw_path, runtime_receipts
@@ -199,7 +201,7 @@ DEFENSE_PAGE = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>开题答辩总览 · RAED-AgriTrust-SLM</title>
 <link rel="stylesheet" href="/assets/raw-console.css"></head><body>
-<header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="主导航"><a href="/defense" aria-current="page">答辩总览</a><a href="/">原始数据</a><a href="/#download">下载区</a></nav></div></header>
+<header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="主导航"><a href="/defense" aria-current="page">答辩总览</a><a href="/">原始数据</a><a href="/#download">下载区</a><a href="/research">研究数据</a></nav></div></header>
 <main class="frame">
 <div class="hero"><div><h1>开题答辩 · 研究与系统总览</h1><p>可追溯农业知识库与可信咨询小模型</p></div><a class="button" href="/#download">进入演示</a></div>
 <div class="note"><b>口径说明：</b>本页的“历史盘点”数字来自仓库已提交文档，是当前本机加工数据清理前的记录；现场可用数据以 <code>/api/info</code> 和 <code>data/raw</code> 实测为准。正式 R1–R4 验收均未完成，不能把历史机器口径当作合格结论。</div>
@@ -285,7 +287,7 @@ PAGE = """<!doctype html>
 <body>
 <header class="topbar"><div class="frame">
 <a class="brand" href="/">RAED AgriTrust</a>
-<nav aria-label="主导航"><a href="/" aria-current="page">数据目录</a><a href="/#download">下载区</a><a href="/defense">答辩总览</a></nav>
+<nav aria-label="主导航"><a href="/" aria-current="page">数据目录</a><a href="/#download">下载区</a><a href="/defense">答辩总览</a><a href="/research">研究数据</a></nav>
 </div></header>
 <main class="frame">
 <div class="hero">
@@ -309,7 +311,7 @@ PAGE = """<!doctype html>
 <form class="toolbar" id="searchForm"><input id="query" type="search" aria-label="搜索路径或来源" placeholder="搜索路径、来源或数据集"><button class="ghost" type="submit">搜索</button>
 <label class="check"><input id="previewOnly" type="checkbox">只看可预览</label></form>
 <div id="inventoryMessage" role="status" class="subtle"></div>
-<div id="details" class="details" hidden><div class="section-heading"><h3 id="previewPath"></h3><button class="link" id="closePreview">关闭</button></div><dl class="meta" id="fileMeta"></dl><pre id="preview" hidden></pre></div>
+<div id="details" class="details" hidden><div class="section-heading"><h3 id="previewPath"></h3><div class="actions"><button class="link" id="savePreview" hidden>保存预览</button><button class="link" id="closePreview">关闭</button></div></div><dl class="meta" id="fileMeta"></dl><pre id="preview" hidden></pre></div>
 <div id="files">正在读取…</div>
 <div class="toolbar pager"><button class="ghost" id="prev">上一页</button><span id="pageInfo" class="muted" aria-live="polite"></span><button class="ghost" id="next">下一页</button></div>
 </section>
@@ -317,6 +319,7 @@ PAGE = """<!doctype html>
 <section class="panel" id="download">
 <div class="section-heading"><h2>下载与恢复</h2><button id="restore">恢复全部原始数据</button></div>
 <p id="coverage" class="muted"></p>
+<p class="subtle">下载由本机服务从登记源站获取并校验，原件写入项目的 <code>data/raw/</code>。<a href="/download">查看已发布加工数据与导出</a></p>
 <details><summary>来源检查与恢复缺口</summary><div id="coverageTable"></div></details>
 <div id="sources">正在读取…</div>
 <h3>下载任务</h3><div id="jobMessage" class="subtle" role="status"></div><div id="jobs"></div>
@@ -325,8 +328,11 @@ PAGE = """<!doctype html>
 <script src="/assets/raw-recovery.js" defer></script></body></html>"""
 
 
-def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
-    class RawHandler(BaseHTTPRequestHandler):
+def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapshot | None = None,
+                *, run_id: str = "rebuild-20261020-01-full"):
+    ResearchHandler = research_handler_for(snapshot, root=index.root, pipeline_jobs=jobs, index_path="/research")
+
+    class RawHandler(ResearchHandler):
         server_version = "AgriTrustRaw/1"
 
         def authorized(self) -> bool:
@@ -341,6 +347,8 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
             return True
 
         def send_bytes(self, body: bytes, content_type: str, status: int = 200):
+            if getattr(self, "_research_response", False):
+                return super().send_bytes(body, content_type, status)
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
@@ -383,8 +391,8 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                 asset = Path(__file__).parent / "static" / Path(parsed.path).name
                 self.send_bytes(asset.read_bytes(), assets[parsed.path] + "; charset=utf-8")
                 return
-            if not parsed.path.startswith("/api/"):
-                self.send_json({"error": "没有这个页面。"}, 404)
+            if parsed.path in {"/api/raw-files", "/api/raw-page"}:
+                self.send_json({"error": "请从原始数据页查看本机文件与已获准的内容。", "url": "/raw"}, 410)
                 return
             query = parse_qs(parsed.query, keep_blank_values=True)
             try:
@@ -392,7 +400,8 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                     result = {"app": "raed-agritrust-raw-only", "mode": "raw-only",
                               "root": str(index.root), "raw": str(index.raw),
                               "files": len(index.files), "bytes": index.total_bytes,
-                              "groups": len(index.groups)}
+                              "groups": len(index.groups), "run_id": run_id,
+                              "research_run_id": snapshot.run_id if snapshot else None}
                 elif parsed.path == "/api/raw/overview":
                     result = {"schema": "raw-overview-v1", "files": len(index.files),
                               "bytes": index.total_bytes, "groups": index.groups, "formats": index.formats,
@@ -432,7 +441,11 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
                         raise ValueError("对象预览数超出范围。")
                     result = {"jobs": jobs.jobs(target_limit=target_limit)}
                 else:
-                    self.send_json({"error": "没有这个接口。"}, 404)
+                    self._research_response = True
+                    try:
+                        super().do_GET()
+                    finally:
+                        self._research_response = False
                     return
                 self.send_json(result)
             except (ValueError, FileNotFoundError) as error:
@@ -493,10 +506,17 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager):
     return RawHandler
 
 
-def serve_raw(root: Path, port: int):
+def serve_raw(root: Path, port: int, run_id: str = "rebuild-20261020-01-full"):
     index = RawIndex(root)
     jobs = PipelineDownloadManager(index.root)
-    server = ThreadingHTTPServer(("127.0.0.1", port), handler_for(index, jobs))
+    snapshot = None
+    if RUN_RE.fullmatch(run_id) and (index.root / "data/processed/full-unification" / run_id / "COMPLETED").is_file():
+        try:
+            snapshot = Snapshot(index.root, run_id)
+            snapshot.start_index()
+        except (DashboardError, OSError, ValueError, KeyError, TypeError):
+            print(f"研究快照 {run_id} 无法载入，原始数据与下载入口仍可使用。", flush=True)
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler_for(index, jobs, snapshot, run_id=run_id))
     server.daemon_threads = True
     print(f"原始数据观测台：http://127.0.0.1:{server.server_port}", flush=True)
     print(f"开题答辩总览：http://127.0.0.1:{server.server_port}/defense", flush=True)

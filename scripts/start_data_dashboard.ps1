@@ -1,7 +1,7 @@
 param(
     [string]$PythonPath = 'python',
-    [string]$RunId = 'full-20261008-v3',
-    [ValidateRange(1, 65535)][int]$Port = 8765,
+    [string]$RunId = 'rebuild-20261020-01-full',
+    [ValidateRange(1, 65535)][int]$Port = 8767,
     [switch]$Stop,
     [switch]$OpenBrowser
 )
@@ -27,7 +27,7 @@ if ($Stop) {
 
 try { $taskExisting = Invoke-RestMethod -Uri "$taskUrl/api/info" -TimeoutSec 2 } catch { $taskExisting = $null }
 if ($null -ne $taskExisting) {
-    if ($taskExisting.app -ne 'raed-data-dashboard' -or $taskExisting.root -ne $taskRoot -or $taskExisting.run_id -ne $RunId) { throw 'This port is serving a different snapshot or project.' }
+    if ($taskExisting.app -ne 'raed-agritrust-raw-only' -or $taskExisting.root -ne $taskRoot -or $taskExisting.run_id -ne $RunId) { throw 'This port is serving a different snapshot or project.' }
     Write-Output "Dashboard is already running: $taskUrl"
     if ($OpenBrowser) { Start-Process $taskUrl }
     return
@@ -53,12 +53,12 @@ for ($taskAttempt = 0; $taskAttempt -lt 25; $taskAttempt++) {
     if ($taskWorker.HasExited) { throw "Dashboard exited. See $taskOutput/server-$Port.stderr.log" }
     try {
         $taskHealth = Invoke-RestMethod -Uri "$taskUrl/api/info" -TimeoutSec 2
-        $taskReady = $taskHealth.app -eq 'raed-data-dashboard' -and $taskHealth.run_id -eq $RunId -and $taskHealth.root -eq $taskRoot
+        $taskReady = $taskHealth.app -eq 'raed-agritrust-raw-only' -and $taskHealth.run_id -eq $RunId -and $taskHealth.root -eq $taskRoot
     } catch { }
     if ($taskReady) { break }
     Start-Sleep -Milliseconds 200
 }
 if (-not $taskReady) { throw "Dashboard has not answered yet. Check $taskOutput/server-$Port.stderr.log" }
 Write-Output "Dashboard: $taskUrl"
-Write-Output 'Charts are ready. On first launch, the local record browsing index is built in the background.'
+Write-Output 'Browse local files, open the download area, or visit the research workspace.'
 if ($OpenBrowser) { Start-Process $taskUrl }

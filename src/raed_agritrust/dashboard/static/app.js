@@ -1100,7 +1100,13 @@ function applyDeepLink() {
 
 function renderBrowse() {
   if (state.browseTab === 'release') return renderReleaseData();
-  if (state.browseTab === 'raw') return renderRaw();
+  if (state.browseTab === 'raw') {
+    if (location.pathname === '/research') {
+      location.assign('/raw#library');
+      return;
+    }
+    return renderRaw();
+  }
   return renderExplorer();
 }
 
@@ -1294,7 +1300,19 @@ async function start() {
     render(); pollStatus();
   } catch (error) {
     $('connectionText').textContent = '连接失败'; $('notice').classList.add('error'); $('notice').textContent = error.message;
-    $('chartGrid').replaceChildren(make('div', 'empty', '请确认本地看板服务已启动，并保留完成快照及审计文件。'));
+    if (location.pathname === '/research') {
+      $('connectionText').textContent = '研究快照待核验';
+      $('snapshotName').textContent = '加工快照待挂载';
+      $('sideRun').textContent = '加工快照待挂载';
+      $('chartGrid').replaceChildren(make('div', 'empty', '安装匹配的加工发布后可查看对应内容。原始目录及已发布数据入口仍可打开。'));
+      if (location.hash === '#acquisition') {
+        state.view = 'acquisition';
+        $('acquisitionData').hidden = false;
+        renderAcquisition();
+      }
+    } else {
+      $('chartGrid').replaceChildren(make('div', 'empty', '请确认本地看板服务已启动，并保留完成快照及审计文件。'));
+    }
   }
 }
 

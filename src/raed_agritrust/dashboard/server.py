@@ -43,10 +43,22 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
 
 
-def handler_for(snapshot: Snapshot):
-    qualification = QualificationView(snapshot.root)
-    release = ReleaseView(snapshot.root)
-    pipeline_jobs = PipelineDownloadManager(snapshot.root)
+_SNAPSHOT_APIS = {
+    "/api/summary", "/api/status", "/api/records", "/api/samples",
+    "/api/raw-files", "/api/raw-page", "/api/record", "/api/preview",
+}
+
+
+def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
+                pipeline_jobs: PipelineDownloadManager | None = None, index_path: str = "/"):
+    if snapshot is not None:
+        root = snapshot.root
+    if root is None:
+        raise ValueError("缺少本机研究目录。")
+    qualification = QualificationView(root)
+    release = ReleaseView(root)
+    if pipeline_jobs is None:
+        pipeline_jobs = PipelineDownloadManager(root)
     class Handler(BaseHTTPRequestHandler):
         server_version = "AgriTrustLocal/1"
 
@@ -127,17 +139,21 @@ def handler_for(snapshot: Snapshot):
             parsed = urlsplit(self.path)
             if parsed.path == '/acquisition':
                 self.send_response(302)
-                self.send_header('Location', '/#acquisition')
+                self.send_header('Location', index_path + '#acquisition')
                 self.send_header('Cache-Control', 'no-store')
                 self.send_header('Content-Length', '0')
                 self.end_headers()
                 return
-            if parsed.path in ASSETS:
-                filename, content_type = ASSETS[parsed.path]
+            asset = "/" if parsed.path == index_path else parsed.path
+            if asset in ASSETS:
+                filename, content_type = ASSETS[asset]
                 self.send_bytes((STATIC / filename).read_bytes(), content_type)
                 return
             if not parsed.path.startswith("/api/"):
                 self.send_json({"error": "没有这个页面。"}, 404)
+                return
+            if snapshot is None and parsed.path in _SNAPSHOT_APIS:
+                self.send_json({"error": "本机尚未挂载通过核验的加工快照。"}, 503)
                 return
             query = parse_qs(parsed.query, keep_blank_values=True)
             def arg(name, default=""):
@@ -149,7 +165,7 @@ def handler_for(snapshot: Snapshot):
                 return value
             try:
                 if parsed.path == "/api/info":
-                    result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id, "root": str(snapshot.root)}
+                    result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id if snapshot is not None else None, "root": str(root)}
                 elif parsed.path == "/api/pipeline-download/sources":
                     result = pipeline_jobs.sources()
                 elif parsed.path == "/api/pipeline-download/status":
@@ -158,15 +174,15 @@ def handler_for(snapshot: Snapshot):
                     result = {"jobs": pipeline_jobs.jobs()}
                 elif parsed.path == "/api/download-catalog":
                     from .download_center import catalog
-                    result = catalog(snapshot.root)
+                    result = catalog(root)
                 elif parsed.path == "/api/download-sample":
                     from .download_center import sample
-                    result = sample(snapshot.root, arg('dataset'),
+                    result = sample(root, arg('dataset'),
                                     int(arg('after', '0')), int(arg('limit', '10')))
                 elif parsed.path in ('/api/download-file', '/api/download-limited'):
                     from .download_center import export_path
                     dataset = arg('dataset')
-                    path, name, count = export_path(snapshot.root, dataset)
+                    path, name, count = export_path(root, dataset)
                     if parsed.path == '/api/download-file':
                         self.send_download(path, name, 0)
                     else:
@@ -179,7 +195,7 @@ def handler_for(snapshot: Snapshot):
                     from ..paragraph_data import ParagraphData
                     paragraphs = None
                     try:
-                        paragraphs = ParagraphData(snapshot.root)
+                        paragraphs = ParagraphData(root)
                         if parsed.path == '/api/text-training': result = paragraphs.summary()
                         elif parsed.path == '/api/text-training-records': result = paragraphs.page(arg('view'),arg('q'),int(arg('after','0')),int(arg('limit','10')))
                         elif parsed.path == '/api/text-training-record': result = paragraphs.detail(arg('id'),arg('view'))
@@ -194,7 +210,7 @@ def handler_for(snapshot: Snapshot):
                     from ..training_data import TrainingData
                     training = None
                     try:
-                        training = TrainingData(snapshot.root)
+                        training = TrainingData(root)
                         if parsed.path == '/api/training-data': result = training.summary()
                         elif parsed.path == '/api/training-data-records': result = training.page(arg('view'),arg('q'),int(arg('after','0')),int(arg('limit','10')))
                         elif parsed.path == '/api/training-data-record': result = training.detail(arg('id'),arg('view'))
@@ -209,7 +225,7 @@ def handler_for(snapshot: Snapshot):
                     from ..quality_view import QualityView
                     quality = None
                     try:
-                        quality = QualityView(snapshot.root, arg('purpose', 'index'), arg('scope', 'machine_screened'))
+                        quality = QualityView(root, arg('purpose', 'index'), arg('scope', 'machine_screened'))
                         if parsed.path == '/api/quality-data':
                             result = quality.summary()
                         elif parsed.path == '/api/quality-data-record':
@@ -224,7 +240,7 @@ def handler_for(snapshot: Snapshot):
                     from ..reference_library import Library
                     lib = None
                     try:
-                        lib = Library(snapshot.root)
+                        lib = Library(root)
                         if parsed.path == '/api/library': result = lib.summary()
                         elif parsed.path == '/api/library-records':
                             if arg('view') != lib.view: raise ValueError('reference view changed')
@@ -247,7 +263,7 @@ def handler_for(snapshot: Snapshot):
                     from ..r1_active_guard import open_qualification
                     qv = None
                     try:
-                        qv = open_qualification(snapshot.root)
+                        qv = open_qualification(root)
                         if parsed.path == '/api/r1-auto-qualification':
                             result = qv.summary()
                         elif parsed.path == '/api/r1-auto-qualification-report':
@@ -279,7 +295,7 @@ def handler_for(snapshot: Snapshot):
                     from ..data_foundation import Foundation, REPORTS
                     f = None
                     try:
-                        f = Foundation(snapshot.root)
+                        f = Foundation(root)
                         if parsed.path == '/api/data-foundation':
                             result = f.summary()
                         elif parsed.path == '/api/data-foundation-report':
@@ -309,7 +325,7 @@ def handler_for(snapshot: Snapshot):
                     from .. import expert_review_package as erp
                     v = None
                     try:
-                        v = erp.Package(snapshot.root)
+                        v = erp.Package(root)
                         if parsed.path == '/api/expert-review':
                             result = v.summary()
                         elif parsed.path == '/api/expert-review-report':
@@ -348,65 +364,65 @@ def handler_for(snapshot: Snapshot):
                         if v is not None: v.close()
                 elif parsed.path == '/api/acquisition':
                     from .acquisition import status
-                    result = status(snapshot.root)
+                    result = status(root)
                 elif parsed.path == '/api/global-index':
                     from .global_index import current
-                    try:result=current(snapshot.root,arg('q'))
+                    try:result=current(root,arg('q'))
                     except (ValueError,OSError,KeyError):raise DashboardError('统一索引尚不可用或版本校验未通过。')
                 elif parsed.path == '/api/evidence-roles':
                     from .evidence_roles import current
-                    try:result=current(snapshot.root,arg('q'),arg('scope','original_evidence'))
+                    try:result=current(root,arg('q'),arg('scope','original_evidence'))
                     except (ValueError,OSError,KeyError):raise DashboardError('来源角色审查未就绪或版本校验未通过。')
                 elif parsed.path == '/api/title-review':
                     from .title_scope import current
-                    try:result=current(snapshot.root,arg('q'),arg('scope','agri_candidate'))
+                    try:result=current(root,arg('q'),arg('scope','agri_candidate'))
                     except (ValueError,OSError,KeyError):raise DashboardError('标题复核未就绪或版本校验未通过。')
                 elif parsed.path == '/api/source-integrity':
                     from .source_integrity import current
-                    try:result=current(snapshot.root,arg('q'),arg('scope','agri_candidate'))
+                    try:result=current(root,arg('q'),arg('scope','agri_candidate'))
                     except (ValueError,OSError,KeyError):raise DashboardError('原文质量复核未就绪或版本校验未通过。')
                 elif parsed.path == '/api/source-math':
                     from .source_math import current
-                    try:result=current(snapshot.root)
+                    try:result=current(root)
                     except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('原始数学标记复核未就绪或版本校验未通过。')
                 elif parsed.path == '/api/evaluation-candidates':
                     from .evaluation_candidates import current
-                    try:result=current(snapshot.root)
+                    try:result=current(root)
                     except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('评测候选审计未就绪、版本变化或尚未通过。')
                 elif parsed.path == '/api/pesticide-evidence':
                     from ..pesticide_sources import current
-                    try:result=current(snapshot.root,arg('product'),arg('notice'),int(arg('page','1')),arg('view'))
+                    try:result=current(root,arg('product'),arg('notice'),int(arg('page','1')),arg('view'))
                     except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('农药来源复核包未就绪、记录不在范围或版本已变化，请刷新。')
                 elif parsed.path == '/api/candidate-records':
                     from .candidates import records
-                    try:result=records(snapshot.root,arg('scope','math_safe_candidate'),arg('q'),int(arg('after','0')),int(arg('limit','10')),arg('run'),arg('view'))
+                    try:result=records(root,arg('scope','math_safe_candidate'),arg('q'),int(arg('after','0')),int(arg('limit','10')),arg('run'),arg('view'))
                     except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('候选/复核记录不可读取或版本校验未通过，请刷新。')
                 elif parsed.path == '/api/candidate-context':
                     from .candidates import context
-                    try:result=context(snapshot.root,arg('id'),arg('scope','math_safe_candidate'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'),arg('view'),arg('json','0')=='1')
+                    try:result=context(root,arg('id'),arg('scope','math_safe_candidate'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'),arg('view'),arg('json','0')=='1')
                     except (ValueError,OSError,KeyError,StopIteration):raise DashboardError('该片段不在当前范围，或候选/复核版本已变化，请刷新。')
                 elif parsed.path == '/api/global-records':
                     from .global_index import records_page
-                    try:result=records_page(snapshot.root,int(arg('after','0')),int(arg('limit','10')),arg('run'))
+                    try:result=records_page(root,int(arg('after','0')),int(arg('limit','10')),arg('run'))
                     except (ValueError,OSError,KeyError):raise DashboardError('统一语料不可读取或版本校验未通过。')
                 elif parsed.path == '/api/wiki':
                     from .wiki import overview
-                    result=overview(snapshot.root)
+                    result=overview(root)
                 elif parsed.path == '/api/global-quality':
                     from .quality_review import detail
-                    result=detail(snapshot.root,arg('id'),arg('run'))
+                    result=detail(root,arg('id'),arg('run'))
                 elif parsed.path == '/api/global-context':
                     from .context import page
-                    result=page(snapshot.root,arg('id'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'),arg('json','0')=='1')
+                    result=page(root,arg('id'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'),arg('json','0')=='1')
                 elif parsed.path == '/api/global-parent':
                     from .context import archived_parent
-                    result=archived_parent(snapshot.root,arg('id'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'))
+                    result=archived_parent(root,arg('id'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'))
                 elif parsed.path == '/api/wiki-records':
                     from .wiki import page
-                    result=page(snapshot.root,int(arg('after','0')),int(arg('limit','10')),arg('language'),arg('q'),arg('run'))
+                    result=page(root,int(arg('after','0')),int(arg('limit','10')),arg('language'),arg('q'),arg('run'))
                 elif parsed.path == '/api/wiki-record':
                     from .wiki import detail
-                    result=detail(snapshot.root,arg('id'),arg('view','parsed'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'))
+                    result=detail(root,arg('id'),arg('view','parsed'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'))
                 elif parsed.path == "/api/summary":
                     result = snapshot.overview()
                 elif parsed.path == "/api/status":
