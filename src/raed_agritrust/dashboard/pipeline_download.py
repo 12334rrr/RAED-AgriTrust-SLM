@@ -11,12 +11,16 @@ passes source/object IDs, never URLs or filesystem paths.
 from __future__ import annotations
 
 from collections import deque
+from dataclasses import dataclass
 from datetime import datetime, timezone
+from ..data_pipeline.contract import digest as spec_digest
+from .registration import partial_owner, raw_path
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import threading
 import time
@@ -26,7 +30,7 @@ SCHEMA = "public-acquisition-queue-v1"
 _SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]{2,90}$")
 _SAFE_OBJECT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,120}$")
 _ACTIVE = {"queued", "starting", "running", "cancelling"}
-_TERMINAL = {"completed", "failed", "cancelled"}
+_TERMINAL = {"completed", "partial", "failed", "cancelled", "interrupted", "permission_denied", "version_unavailable"}
 
 
 class PipelineDownloadError(ValueError):
@@ -41,73 +45,88 @@ def _root(root) -> Path:
     return Path(root).resolve()
 
 
-def _configs(root: Path) -> list[Path]:
-    directory = root / "configs" / "acquisition"
-    if not directory.is_dir():
-        return []
-    return sorted(directory.glob("*.json"))
+@dataclass(frozen=True)
+class Source:
+    config: Path
+    entry: dict
+    plan: dict
 
 
-def _load_plan(path: Path) -> dict | None:
-    try:
-        plan = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
-        return None
-    if not isinstance(plan, dict) or plan.get("schema_version") != SCHEMA:
-        return None
-    if plan.get("spend_cap") != 0:
-        return None
-    return plan
+def _registry(root: Path) -> dict:
+    path = root / "configs/acquisition/dashboard-raw-sources.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data["schema"] != "dashboard-raw-sources-v1":
+        raise PipelineDownloadError("不支持的看板来源注册表。")
+    return data["sources"]
+
+
+def _source_plan(root: Path, source_id: str) -> Source:
+    if not _SAFE_ID.fullmatch(source_id):
+        raise PipelineDownloadError("来源 ID 不合法。")
+    entry = _registry(root).get(source_id)
+    if entry is None:
+        raise PipelineDownloadError("来源不存在或尚未审核为看板采集计划。")
+    base = (root / "configs/acquisition").resolve()
+    path = (base / entry["plan"]).resolve()
+    if not path.is_relative_to(base):
+        raise PipelineDownloadError("采集计划超出注册表范围。")
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    if plan.get("schema_version") != SCHEMA or plan.get("spend_cap") != 0:
+        raise PipelineDownloadError("采集计划未通过 schema 或零费用约束检查。")
+    return Source(path, entry, plan)
+
+
+def _objects(source_id: str, source: Source) -> list[dict]:
+    result = []
+    include = source.entry.get("include")
+    for obj in source.plan["objects"]:
+        key = obj["object_id"]
+        if obj["rights"]["download"] != "yes" or (include is not None and key not in include):
+            continue
+        item = {**obj, "dashboard_original_path": obj["path"]}
+        if source.entry.get("replay"):
+            item["path"] = _replay_path(source_id, obj)
+        item.update(source.entry.get("pins", {}).get(key, {}))
+        if source.entry.get("pinned_only") and not item.get("expected_sha256"):
+            continue
+        item["dashboard_preview"] = key in source.entry.get("preview", [])
+        item["dashboard_version"] = source.plan["run_id"]
+        result.append(item)
+    return result
 
 
 def catalog(root) -> dict:
-    """Expose committed acquisition plans that permit raw download."""
+    """Expose only explicitly reviewed, zero-spend plans."""
     root = _root(root)
     items = []
-    for path in _configs(root):
-        plan = _load_plan(path)
-        if plan is None:
-            continue
-        objects = [obj for obj in plan.get("objects", [])
-                   if isinstance(obj, dict) and obj.get("rights", {}).get("download") == "yes"]
+    for source_id in _registry(root):
+        source = _source_plan(root, source_id)
+        objects = _objects(source_id, source)
         if not objects:
             continue
-        sizes = [int(obj.get("expected_bytes") or obj.get("max_bytes") or 0) for obj in objects]
-        names = sorted({str(obj.get("dataset", "公开原始资产")) for obj in objects})
-        item = {
-            "id": path.stem,
+        names = sorted({obj["dataset"] for obj in objects})
+        items.append({
+            "id": source_id, "family": source.entry["family"],
             "name": names[0] if len(names) == 1 else "公开原始资产采集批次",
-            "description": str(plan.get("access_scope") or plan.get("scope") or
-                               "项目已登记的公开来源原件采集批次；下载后仍需按用途规则复核。"),
-            "config": str(path.relative_to(root)),
-            "run_id": str(plan.get("run_id", "")),
-            "hosts": list(plan.get("allowed_hosts", [])),
+            "description": source.plan.get("access_scope") or source.plan.get("scope") or
+                           "限已登记对象与已审核的获取用途。",
+            "config": str(source.config.relative_to(root)),
+            "run_id": source.plan["run_id"], "hosts": source.plan["allowed_hosts"],
+            "entries": sorted({s["official_entry_url"] for s in source.plan["sources"]
+                               if s.get("official_entry_url")}),
             "object_count": len(objects),
-            "bytes": sum(sizes),
+            "bytes": sum(obj.get("expected_bytes", obj["max_bytes"]) or obj["max_bytes"] for obj in objects),
             "bytes_is_exact": all(obj.get("expected_bytes") is not None for obj in objects),
-            "object_ids": [str(obj.get("object_id", "")) for obj in objects],
-        }
-        items.append(item)
-    return {
-        "schema_version": "pipeline-download-sources-v1",
-        "root": str(root),
-        "runner": "scripts/run_public_acquisition.py",
-        "storage": "data/raw/...（本机原始资产目录，不是看板数据库）",
-        "resumable": True,
-        "items": items,
-    }
-
-
-def _source_plan(root: Path, source_id: str) -> tuple[Path, dict]:
-    if not _SAFE_ID.fullmatch(source_id):
-        raise PipelineDownloadError("来源 ID 不合法。")
-    path = root / "configs" / "acquisition" / f"{source_id}.json"
-    if not path.is_file():
-        raise PipelineDownloadError("来源不存在或不是已登记采集计划。")
-    plan = _load_plan(path)
-    if plan is None:
-        raise PipelineDownloadError("采集计划未通过 schema 或零费用约束检查。")
-    return path, plan
+            "object_ids": [obj["object_id"] for obj in objects],
+            "demo": source.entry.get("demo"),
+            "objects": [{"id": obj["object_id"], "path": obj["path"], "format": obj["format"],
+                         "expected_bytes": obj.get("expected_bytes"), "max_bytes": obj["max_bytes"],
+                         "pinned": bool(obj.get("expected_sha256"))} for obj in objects],
+        })
+    return {"schema_version": "pipeline-download-sources-v1", "runner": "scripts/run_public_acquisition.py",
+            "storage": "data/raw", "resumable": True, "items": items}
 
 
 def _ui_run_id(source_id: str, object_id: str | None, seed: str) -> str:
@@ -132,58 +151,113 @@ def _replay_path(source_id: str, obj: dict) -> str:
 
 
 def build_plan(root, source_id: str, object_id: str | None = None) -> tuple[Path, dict]:
-    """Return a deterministic plan path under data/interim; no network access.
-
-    Raw files are written to a dashboard-owned replay path. This keeps fresh
-    clones from colliding with frozen mtime entries that refer to files absent
-    from Git, while preserving the original URL, hash and rights in the spec.
-    """
+    """Build a deterministic, ID-selected acquisition plan without network access."""
     root = _root(root)
-    source_path, plan = _source_plan(root, source_id)
-    objects = list(plan.get("objects", []))
-    if object_id:
+    if source_id == "restore-all" and object_id is None:
+        return build_restore_plan(root)
+    source = _source_plan(root, source_id)
+    objects = _objects(source_id, source)
+    if object_id is not None:
         if not _SAFE_OBJECT.fullmatch(object_id):
             raise PipelineDownloadError("对象 ID 不合法。")
-        objects = [obj for obj in objects if obj.get("object_id") == object_id]
-        if not objects:
-            raise PipelineDownloadError("该对象不在当前来源的采集计划中。")
-    replayed = []
-    for obj in objects:
-        item = dict(obj)
-        item["dashboard_original_path"] = str(obj.get("path", ""))
-        item["path"] = _replay_path(source_id, item)
-        replayed.append(item)
-    plan["objects"] = replayed
-    seed = hashlib.sha256(source_path.read_bytes() + b"dashboard-replay-v2").hexdigest()[:8]
+        objects = [obj for obj in objects if obj["object_id"] == object_id]
+    if not objects:
+        raise PipelineDownloadError("当前来源没有符合权限和版本约束的对象。")
+    plan = {**source.plan, "objects": objects, "dashboard_snapshot": True}
+    seed = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()[:12]
     plan["run_id"] = _ui_run_id(source_id, object_id, seed)
-    budget = sum(int(obj.get("max_bytes") or 0) for obj in objects)
-    if budget:
-        plan["max_transfer_bytes"] = min(int(plan.get("max_transfer_bytes", budget)), budget + 1_048_576)
+    budget = sum(obj["max_bytes"] for obj in objects)
+    plan["max_transfer_bytes"] = min(plan.get("max_transfer_bytes", budget), budget)
+    plan["reserve_bytes"] = min(plan.get("reserve_bytes", 256 << 20), 256 << 20)
+    return _save_plan(root, plan)
+
+
+def _save_plan(root: Path, plan: dict) -> tuple[Path, dict]:
     payload = json.dumps(plan, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     digest = hashlib.sha256(payload).hexdigest()
     plan_dir = root / "data" / "interim" / "pipeline-download-ui" / "plans"
     plan_dir.mkdir(parents=True, exist_ok=True)
     target = plan_dir / f"{digest[:16]}.json"
     if not target.exists():
-        tmp = target.with_name(target.name + ".tmp")
+        tmp = target.with_name(f"{target.name}.{uuid.uuid4().hex}.tmp")
         tmp.write_bytes(payload)
         os.replace(tmp, target)
     return target, plan
 
 
+def coverage(root: Path) -> dict:
+    path = root / "configs/acquisition/dashboard-raw-coverage.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def build_restore_plan(root: Path) -> tuple[Path, dict]:
+    """Compose the currently covered portion of the frozen physical inventory."""
+    configs = {key: _source_plan(root, key) for key in _registry(root)}
+    sources, targets = {}, {}
+    report = coverage(root)
+    if not report:
+        raise PipelineDownloadError("缺少冻结基线覆盖表。")
+    excluded = set(report.get("outside_baseline", [])) | set(report.get("known_unavailable", {}))
+    for key, source in configs.items():
+        sources.update({item["source_id"]: item for item in source.plan["sources"]})
+        for obj in _objects(key, source):
+            if not obj.get("expected_sha256") or obj.get("expected_bytes") is None:
+                continue
+            # The known missing replay version is retriable independently. It
+            # did not exist in the physical baseline and is not part of restore.
+            if obj["path"] in excluded:
+                continue
+            path = obj["path"]
+            old = targets.get(path)
+            if old:
+                if old["expected_sha256"] != obj["expected_sha256"]:
+                    raise PipelineDownloadError("同一路径存在冲突的冻结版本。")
+                continue
+            targets[path] = {**obj, "dashboard_object_id": obj["object_id"],
+                             "allowed_hosts": source.plan["allowed_hosts"],
+                             "expanded_max_bytes": source.plan["expanded_max_bytes"]}
+    if not targets:
+        raise PipelineDownloadError("没有获准的基线恢复对象。")
+    if (len(targets) != report["configured_files"] or
+            sum(obj["expected_bytes"] for obj in targets.values()) != report["configured_bytes"]):
+        raise PipelineDownloadError("恢复计划与冻结覆盖表不一致。")
+    plan = {
+        "schema_version": SCHEMA, "spend_cap": 0, "dashboard_snapshot": True,
+        "blocked_count": report["baseline_files"] - len(targets),
+        "allowed_hosts": sorted({h for s in configs.values() for h in s.plan["allowed_hosts"]}),
+        "sources": list(sources.values()), "reserve_bytes": 256 << 20,
+        "expanded_max_bytes": max(s.plan["expanded_max_bytes"] for s in configs.values()),
+        "min_interval_seconds": max(s.plan["min_interval_seconds"] for s in configs.values()),
+        "timeout_seconds": max(s.plan["timeout_seconds"] for s in configs.values()),
+        "max_attempts": 2, "max_requests": 2 * len(targets),
+        "max_transfer_bytes": 2 * sum(o["expected_bytes"] for o in targets.values()),
+        "objects": [{**obj, "object_id": hashlib.sha256(path.encode()).hexdigest()[:24]}
+                    for path, obj in targets.items()],
+    }
+    plan["run_id"] = f"ui-restore-{spec_digest(plan)[:16]}"
+    return _save_plan(root, plan)
+
+
+def _part(path: Path, spec: dict, plan: dict) -> Path:
+    if plan.get("dashboard_snapshot"):
+        return path.with_name(f"{path.name}.{partial_owner(spec)[:16]}.part")
+    return path.with_name(path.name + ".part")
+
+
+def restore_summary(root: Path) -> dict:
+    return {**coverage(root), "free_bytes": shutil.disk_usage(root).free}
+
+
 def progress(root, plan: dict) -> dict:
     """Read local target/part sizes; never hashes large files on status polls."""
     root = _root(root)
-    raw_root = (root / "data" / "raw").resolve()
     targets = []
     downloaded = expected = 0
     for spec in plan.get("objects", []):
         rel = str(spec.get("path", ""))
-        path = (root / rel).resolve()
-        if not path.is_relative_to(raw_root):
-            raise PipelineDownloadError("采集目标不在 data/raw 范围内。")
+        path = raw_path(root, rel)
         size = int(spec.get("expected_bytes") or spec.get("max_bytes") or 0)
-        part = path.with_name(path.name + ".part")
+        part = _part(path, spec, plan)
         if path.is_file():
             local = path.stat().st_size
             state = "verified-or-cached"
@@ -196,6 +270,7 @@ def progress(root, plan: dict) -> dict:
         downloaded += min(local, size) if size else local
         targets.append({
             "object_id": str(spec.get("object_id", "")),
+            "label": spec.get("dashboard_object_id", spec["object_id"]),
             "path": str(path),
             "relative_path": str(path.relative_to(root)),
             "size": local,
@@ -238,11 +313,13 @@ def verify_plan(root, plan: dict) -> dict:
             "path": target["relative_path"],
             "absolute_path": target["path"],
             "dataset": target.get("dataset", ""),
-            "expected_bytes": target["expected_size"],
+            "expected_bytes": spec.get("expected_bytes"),
+            "max_bytes": spec.get("max_bytes"),
+            "expected_sha256": spec.get("expected_sha256"),
             "format": str(spec.get("format", "")),
             "errors": [],
         }
-        part = path.with_name(path.name + ".part")
+        part = _part(path, spec, plan)
         if part.is_file():
             item["part_bytes"] = part.stat().st_size
         if not path.is_file():
@@ -252,15 +329,17 @@ def verify_plan(root, plan: dict) -> dict:
             continue
         size = path.stat().st_size
         item["actual_bytes"] = size
-        item["sha256"] = _file_sha256(path)
         if item["expected_bytes"] is not None and size != item["expected_bytes"]:
             item["errors"].append(f"字节数不符：期望 {item['expected_bytes']}，实际 {size}")
+        if item["max_bytes"] is not None and size > item["max_bytes"]:
+            item["errors"].append(f"超过字节上限 {item['max_bytes']}")
         if size == 0:
             item["errors"].append("目标文件为空")
         try:
             from ..acquisition import validate_asset
-            validate_asset(path, spec, expanded or int(spec.get("max_bytes") or 0))
+            item["sha256"] = validate_asset(path, spec, spec.get("expanded_max_bytes", expanded) or int(spec.get("max_bytes") or 0))
         except Exception as exc:  # noqa: BLE001 - fail closed with a readable reason
+            item["sha256"] = _file_sha256(path)
             item["errors"].append(f"{type(exc).__name__}: {exc}")
         item["ok"] = not item["errors"]
         items.append(item)
@@ -268,7 +347,8 @@ def verify_plan(root, plan: dict) -> dict:
     return {
         "schema": "pipeline-download-verification-v1",
         "run_id": str(plan.get("run_id", "")),
-        "ok": len(verified) == len(items) and bool(items),
+        "ok": len(verified) == len(items) and bool(items) and not plan.get("blocked_count"),
+        "blocked_count": plan.get("blocked_count", 0),
         "objects": len(items),
         "verified": len(verified),
         "failed": len(items) - len(verified),
@@ -313,6 +393,23 @@ class PipelineDownloadManager:
         self.root = _root(root)
         self._jobs: dict[str, dict] = {}
         self._lock = threading.RLock()
+        self._directory = self.root / "data/interim/pipeline-download-ui/jobs"
+        for path in self._directory.glob("_*.json"):
+            try:
+                job = json.loads(path.read_text(encoding="utf-8"))
+                job["plan"] = json.loads((self.root / job["plan_path"]).read_text(encoding="utf-8"))
+                if job["status"] in _ACTIVE:
+                    job.update(status="interrupted", error="服务已重启，可按原选择重试。")
+                self._jobs[job["id"]] = job
+            except (OSError, ValueError, KeyError):
+                continue
+
+    def _save(self, job: dict) -> None:
+        from ..data_pipeline.inventory import atomic_json
+        saved = {key: job[key] for key in
+                 ("id", "source_id", "object_id", "status", "created_at", "finished_at",
+                  "returncode", "error", "plan_path")}
+        atomic_json(self._directory / f"_{job['id']}.json", saved)
 
     def sources(self) -> dict:
         return catalog(self.root)
@@ -352,11 +449,13 @@ class PipelineDownloadManager:
                 "_last_ts": time.monotonic(),
             }
             self._jobs[job_id] = job
+            self._save(job)
         script = self.root / "scripts" / "run_public_acquisition.py"
         if not script.is_file():
             with self._lock:
                 job["status"] = "failed"
                 job["error"] = "采集脚本不存在。"
+                self._save(job)
             return self._public(job)
         env = os.environ.copy()
         src = str(self.root / "src")
@@ -371,10 +470,15 @@ class PipelineDownloadManager:
             with self._lock:
                 job["status"] = "failed"
                 job["error"] = f"无法启动采集脚本：{type(exc).__name__}"
+                self._save(job)
             return self._public(job)
         with self._lock:
             job["proc"] = proc
-            job["status"] = "running"
+            if job["cancel_requested"]:
+                proc.terminate()
+            else:
+                job["status"] = "running"
+            self._save(job)
         threading.Thread(target=self._pump, args=(job_id,), daemon=True).start()
         threading.Thread(target=self._watch, args=(job_id,), daemon=True).start()
         return self._public(job)
@@ -394,15 +498,28 @@ class PipelineDownloadManager:
             job = self._jobs[job_id]
         try:
             state = progress(self.root, job["plan"])
-        except PipelineDownloadError as exc:
-            with self._lock:
-                job["status"] = "failed"
-                job["error"] = str(exc)
+        except (ValueError, OSError):
+            # Files may move between stat calls while the worker atomically promotes a part.
             return
+            return
+        queue_path = self.root / "data/interim" / job["plan"]["run_id"] / "_status.json"
+        try:
+            rows = {row["id"]: row for row in json.loads(queue_path.read_text())["objects"]}
+        except (OSError, ValueError, KeyError):
+            rows = {}
+        for target in state["targets"]:
+            row = rows.get(target["object_id"], {})
+            if row:
+                if target["state"] == "verified-or-cached" and row["state"] == "downloaded_verified" and target["size"] == row["bytes"]:
+                    target["state"] = "verified"
+                elif row["state"] != "downloaded_verified" and (row.get("error") or target["state"] != "downloading"):
+                    target["state"] = row["state"]
+                target["error"] = row.get("error")
+                target["sha256"] = row.get("sha256")
         now = time.monotonic()
         with self._lock:
-            delta = now - job["_last_ts"]
-            diff = max(0, state["transferred_bytes"] - job["_last_bytes"])
+            delta = now - job.get("_last_ts", now)
+            diff = max(0, state["transferred_bytes"] - job.get("_last_bytes", 0))
             if delta >= 0.5:
                 job["speed_bps"] = diff / delta
                 job["_last_ts"] = now
@@ -425,40 +542,34 @@ class PipelineDownloadManager:
             time.sleep(0.5)
         with self._lock:
             job = self._jobs[job_id]
-            job["returncode"] = returncode
-            job["finished_at"] = _now()
-            tail = " | ".join(list(job["log"])[-3:])
-            queue_error = queue_failure(list(job["log"]))
+            targets = job.get("targets", [])
+            verified = sum(t["state"] == "verified" for t in targets)
+            errors = [t["error"] for t in targets if t.get("error")]
+            blocked = job["plan"].get("blocked_count", 0)
+            status = "failed"
+            error = " | ".join(errors[:3]) or queue_failure(list(job["log"]))
             if job["cancel_requested"]:
-                job["status"] = "cancelled"
-                job["error"] = "已取消；未完成的 .part 文件保留，重试可续传。" + tail
-            elif returncode == 0:
-                targets = job.get("targets", [])
-                unverified = [t for t in targets if t.get("state") != "verified-or-cached"]
-                # Disk state is authoritative: a benign snapshot status (written
-                # before the final flush) or a transient error that later succeeded
-                # must not turn a fully verified download into a false failure.
-                if not targets:
-                    ok = not queue_error
-                else:
-                    ok = not unverified
-                if ok:
-                    job["status"] = "completed"
-                    job["error"] = ""
-                else:
-                    detail = f"{len(unverified)} 个对象未落盘" if unverified else queue_error
-                    job["status"] = "failed"
-                    job["error"] = (detail or tail)[:500]
-            else:
-                job["status"] = "failed"
-                job["error"] = (queue_error or tail or f"采集进程退出码 {returncode}")[:500]
-            job["speed_bps"] = 0.0
+                status, error = "cancelled", "已取消；保留未完成下载，可从原任务重试。"
+            elif returncode == 0 and targets and verified == len(targets) and not blocked:
+                status, error = "completed", ""
+            elif verified:
+                status = "partial"
+            elif any(t["state"] == "blocked_access" for t in targets):
+                status = "permission_denied"
+            elif any("mismatch" in e.lower() or e in {"HTTP 404", "HTTP 410"} for e in errors):
+                status = "version_unavailable"
+            if blocked and status != "cancelled":
+                error = f"基线另有 {blocked:,} 个文件缺少获准的恢复路径。 " + error
+            job.update(status=status, error=error or ("" if status == "completed" else "采集未完成。"),
+                       returncode=returncode, finished_at=_now(), speed_bps=0.0)
+            self._save(job)
 
     def _public(self, job: dict) -> dict:
         result = {k: v for k, v in job.items() if not k.startswith("_") and k not in {"proc", "plan", "log"}}
         result["log"] = list(job.get("log", []))
         # The browser uses job_id; keep the legacy id for existing API clients.
         result["job_id"] = result.get("id", "")
+        result["blocked_count"] = job.get("plan", {}).get("blocked_count", 0)
         return result
 
     def status(self, job_id: str) -> dict:
@@ -484,6 +595,7 @@ class PipelineDownloadManager:
                 return self._public(job)
             job["cancel_requested"] = True
             job["status"] = "cancelling"
+            self._save(job)
             proc = job.get("proc")
         if proc is not None and proc.poll() is None:
             proc.terminate()

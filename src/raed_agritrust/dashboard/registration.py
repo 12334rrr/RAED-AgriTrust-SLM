@@ -1,11 +1,12 @@
 """Append raw-file entries without refreshing or replacing frozen snapshots."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
 
-from ..data_pipeline.contract import file_hash
+from ..data_pipeline.contract import digest, file_hash
 from ..data_pipeline.inventory import atomic_json, now
 
 SCHEMA = "dashboard-raw-extensions-v1"
@@ -86,3 +87,25 @@ def register_batch(root: Path, specs: list[dict], *, dry_run: bool = False) -> d
     finally:
         if not dry_run:
             lock.unlink()
+
+
+def runtime_receipts(root: Path) -> Path:
+    return root / "data/manifests/dashboard-raw-restorations"
+
+
+def register_restoration(root: Path, spec: dict) -> dict:
+    """Publish a fresh local fingerprint without changing the historical manifest."""
+    entry = freeze_entry(root, spec)
+    key = hashlib.sha256(entry["path"].encode()).hexdigest()
+    directory = runtime_receipts(root) / key[:2]
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"{key}-{entry['mtime_ns']}-{entry['sha256']}.json"
+    if not path.exists():
+        atomic_json(path, entry)
+    return entry
+
+
+def partial_owner(spec: dict) -> str:
+    """The same approved target keeps its partial across selection sizes."""
+    return digest({key: value for key, value in spec.items()
+                   if key not in {"object_id", "dashboard_object_id", "allowed_hosts", "expanded_max_bytes"}})

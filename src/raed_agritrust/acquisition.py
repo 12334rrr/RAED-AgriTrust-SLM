@@ -23,9 +23,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 import xml.etree.ElementTree as ET
 
-from .dashboard.registration import raw_path, register_batch
+from .dashboard.registration import partial_owner
+from .dashboard.registration import raw_path, register_batch, register_restoration
 from .archives import validate_zip
 from .data_pipeline.contract import digest, file_hash
 from .data_pipeline.inventory import atomic_json, now
@@ -70,13 +72,13 @@ class Redirect(urllib.request.HTTPRedirectHandler):
 
 
 @contextmanager
-def lease(path):
+def lease(path, *, wait=False):
     """OS advisory lock releases after crash; PID is informational, never kill it."""
     import fcntl
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+") as f:
         try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(f, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise ValueError("acquisition already running") from exc
         f.seek(0)
@@ -90,6 +92,9 @@ def lease(path):
 
 
 def validate_asset(path, spec, expanded_max):
+    size = path.stat().st_size
+    if size <= 0 or size > spec.get("max_bytes", size):
+        raise ValueError("file is empty or exceeds byte budget")
     actual = file_hash(path)
     if spec.get("expected_sha256") and actual != spec["expected_sha256"]:
         raise ValueError("upstream SHA256 mismatch")
@@ -196,7 +201,7 @@ class Queue:
         for source in self.plan["sources"]:
             db.execute("INSERT OR IGNORE INTO source(id,spec) VALUES(?,?)", (source["source_id"], json.dumps(source)))
         for spec in self.plan["objects"]:
-            checked_url(spec["url"], self.plan["allowed_hosts"])
+            checked_url(spec["url"], spec.get("allowed_hosts", self.plan["allowed_hosts"]))
             raw_path(self.root, spec["path"])
             state = "queued" if spec["rights"]["download"] == "yes" else "rights_unknown"
             db.execute("INSERT OR IGNORE INTO object(id,source_id,spec,state) VALUES(?,?,?,?)",
@@ -206,20 +211,28 @@ class Queue:
         # The raw file is the source of truth. If a verified asset was removed from disk
         # (manual cleanup, disk repair), reset its queue row so a fresh run re-downloads it
         # instead of reporting a false-complete snapshot.
-        for row in db.execute("SELECT id,spec FROM object WHERE state='downloaded_verified'").fetchall():
+        for row in db.execute("SELECT id,spec,bytes,sha256 FROM object WHERE state='downloaded_verified'").fetchall():
             spec = json.loads(row["spec"])
             try:
                 target = raw_path(self.root, spec["path"])
             except ValueError:
                 continue
-            if not target.is_file():
-                db.execute("UPDATE object SET state='retry_wait',attempts=0,bytes=NULL,sha256=NULL,error=NULL WHERE id=?",
+            invalid = not target.is_file()
+            if self.plan.get("dashboard_snapshot") and not invalid:
+                invalid = target.stat().st_size != row["bytes"] or file_hash(target) != row["sha256"]
+            if invalid:
+                db.execute("UPDATE object SET state='retry_wait',attempts=0,next_retry=0,bytes=NULL,sha256=NULL,error=NULL WHERE id=?",
                            (row["id"],))
         # Compatibility repair for early queue-v1 registration contention.
         # Attempt logs stay immutable; only the recoverable object state moves.
         db.execute("""UPDATE object SET state='retry_wait' WHERE state='blocked_by_resource'
           AND error LIKE 'FileExistsError:%dashboard-raw-extensions.lock%'
           AND attempts<?""",(self.plan['max_attempts'],))
+        if self.plan.get("dashboard_snapshot"):
+            # A deliberate retry starts a fresh attempt budget. Keep the server's
+            # Retry-After and access decisions in the source checkpoint.
+            db.execute("""UPDATE object SET state='retry_wait',attempts=0,next_retry=0
+                          WHERE state IN ('blocked_by_resource','failed','retry_wait')""")
         db.commit()
         return db
 
@@ -234,16 +247,34 @@ class Queue:
     def download(self, spec, opener, remaining):
         target = raw_path(self.root, spec["path"])
         target.parent.mkdir(parents=True, exist_ok=True)
+        dashboard = self.plan.get("dashboard_snapshot")
+        expanded = spec.get("expanded_max_bytes", self.plan["expanded_max_bytes"])
+        hosts = spec.get("allowed_hosts", self.plan["allowed_hosts"])
+        storage = self.root / "data/interim/pipeline-download-ui"
         if target.exists():
-            sha = validate_asset(target, spec, self.plan["expanded_max_bytes"])
-            self.register(spec)
-            return {"bytes": target.stat().st_size, "sha256": sha, "http": None, "transferred": 0}
+            try:
+                sha = validate_asset(target, spec, expanded)
+            except (ValueError, EOFError, ET.ParseError):
+                if not dashboard or not spec.get("expected_sha256"):
+                    raise
+                quarantine = storage / "quarantine" / uuid.uuid4().hex / spec["path"]
+                quarantine.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(target, quarantine)
+            else:
+                self.register(spec)
+                return {"bytes": target.stat().st_size, "sha256": sha, "http": None, "transferred": 0}
         part = target.with_name(target.name + ".part")
         meta_path = self.directory / ("_partial-" + digest(spec) + ".json")
+        owner = digest(spec)
+        if dashboard:
+            # Scope ownership to the reviewed spec, across batch and single-object jobs.
+            key = owner = partial_owner(spec)
+            part = target.with_name(f"{target.name}.{key[:16]}.part")
+            meta_path = storage / "partials" / f"_{key}.json"
         if part.is_symlink() or meta_path.is_symlink():
             raise ValueError("partial path must not be a symlink")
         old = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-        if part.exists() and old.get("spec_sha256") != digest(spec):
+        if part.exists() and old.get("spec_sha256") != owner:
             raise ValueError("unowned partial file")
         complete_md5 = False
         if part.exists() and spec.get('expected_md5'):
@@ -254,11 +285,18 @@ class Queue:
             complete_md5 = md5.hexdigest() == spec['expected_md5']
         if part.exists() and ((spec.get('expected_bytes') == part.stat().st_size
                 and spec.get('expected_sha256')) or complete_md5):
-            sha = validate_asset(part, spec, self.plan['expanded_max_bytes'])
-            os.replace(part,target)
-            self.register(spec)
-            return {'bytes':target.stat().st_size,'sha256':sha,'http':None,'transferred':0}
+            try:
+                sha = validate_asset(part, spec, expanded)
+            except ValueError:
+                if not dashboard:
+                    raise
+            else:
+                os.replace(part, target)
+                self.register(spec)
+                return {"bytes": target.stat().st_size, "sha256": sha, "http": None, "transferred": 0}
         offset = part.stat().st_size if part.exists() else 0
+        if spec.get("expected_bytes") is not None and offset >= spec["expected_bytes"]:
+            offset = 0
         etag = old.get("etag")
         validator = etag if etag and not etag.startswith("W/") else old.get("last_modified")
         if not validator and not spec.get("expected_sha256"):
@@ -271,12 +309,14 @@ class Queue:
         maximum = min(spec["max_bytes"], remaining)
         if spec.get("expected_bytes") and spec["expected_bytes"] - offset > maximum:
             raise ResourceLimit("object exceeds remaining byte budget")
-        if shutil.disk_usage(self.root).free < maximum + self.plan["reserve_bytes"]:
+        expected = spec.get("expected_bytes")
+        allocation = min(maximum, expected) if expected is not None else maximum
+        if shutil.disk_usage(self.root).free < allocation + self.plan["reserve_bytes"]:
             raise ResourceLimit("disk reserve boundary")
         self.metrics['http'] = -1  # Request attempted, even if connection times out.
         with opener.open(urllib.request.Request(spec["url"], headers=headers), timeout=self.plan["timeout_seconds"]) as r:
             self.metrics['http'] = r.status
-            checked_url(r.geturl(), self.plan["allowed_hosts"])
+            checked_url(r.geturl(), hosts)
             resumed = r.status == 206 and offset > 0
             if r.status not in (200, 206) or (r.status == 206 and not resumed):
                 raise ValueError("unexpected HTTP partial/status")
@@ -295,7 +335,7 @@ class Queue:
             length = int(r.headers["Content-Length"]) if r.headers.get("Content-Length") else None
             if length is not None and length > maximum:
                 raise ResourceLimit("Content-Length exceeds byte budget")
-            atomic_json(meta_path, {"spec_sha256": digest(spec), "etag": r.headers.get("ETag"),
+            atomic_json(meta_path, {"spec_sha256": owner, "etag": r.headers.get("ETag"),
                                   "last_modified": r.headers.get("Last-Modified")})
             count, updated = 0, time.monotonic()
             with part.open("ab" if resumed else "wb") as f:
@@ -313,12 +353,20 @@ class Queue:
                 os.fsync(f.fileno())
             if count == 0 or (length is not None and count != length):
                 raise ValueError("truncated response; partial retained")
-        sha = validate_asset(part, spec, self.plan["expanded_max_bytes"])
+        sha = validate_asset(part, spec, expanded)
         os.replace(part, target)
         self.register(spec)
         return {"bytes": target.stat().st_size, "sha256": sha, "http": r.status, "transferred": count}
 
     def register(self, spec):
+        if self.plan.get("dashboard_snapshot"):
+            register_restoration(self.root, {
+                "path": spec["path"], "dataset": spec["dataset"], "source_id": spec["source_id"],
+                "parsed_records": None, "adapter": spec.get("dashboard_adapter", "file_asset"),
+                "display": spec.get("dashboard_preview", False), "version": spec["dashboard_version"],
+                "upstream": spec["url"], "expected_sha256": spec.get("expected_sha256"),
+            })
+            return
         for attempt in range(50):
             try:
                 register_batch(self.root, [{"path": spec["path"], "dataset": spec["dataset"],
@@ -349,8 +397,9 @@ class Queue:
             db = self.connect()
             opener = urllib.request.build_opener(Redirect(self.plan["allowed_hosts"]),
                                                 urllib.request.HTTPCookieProcessor(CookieJar()))
-            transferred = db.execute('SELECT COALESCE(SUM(bytes),0) FROM attempt').fetchone()[0]
-            requests = db.execute('SELECT COUNT(*) FROM attempt WHERE http IS NOT NULL').fetchone()[0]
+            live_budget = self.plan.get("dashboard_snapshot")
+            transferred = 0 if live_budget else db.execute('SELECT COALESCE(SUM(bytes),0) FROM attempt').fetchone()[0]
+            requests = 0 if live_budget else db.execute('SELECT COUNT(*) FROM attempt WHERE http IS NOT NULL').fetchone()[0]
             status = "partial_ready"
             wait_ticks = 0
             try:
@@ -395,7 +444,12 @@ class Queue:
                     http, count, error = None, 0, None
                     self.metrics = {"bytes": 0, "http": None}
                     try:
-                        result = self.download(spec, opener, self.plan["max_transfer_bytes"] - transferred)
+                        if spec.get("allowed_hosts"):
+                            opener = urllib.request.build_opener(Redirect(spec["allowed_hosts"]),
+                                                                urllib.request.HTTPCookieProcessor(CookieJar()))
+                        lock_key = hashlib.sha256(spec["path"].encode()).hexdigest()
+                        with lease(self.root / f"data/interim/acquisition-target-locks/_{lock_key}.lock", wait=True):
+                            result = self.download(spec, opener, self.plan["max_transfer_bytes"] - transferred)
                         http, count = result["http"], result["transferred"]
                         db.execute("UPDATE object SET state='downloaded_verified',bytes=?,sha256=?,error=NULL WHERE id=?",
                                    (result["bytes"], result["sha256"], row["id"]))

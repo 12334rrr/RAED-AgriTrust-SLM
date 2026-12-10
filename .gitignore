@@ -58,3 +58,6 @@ Thumbs.db
 # Live raw-registry writer state; only its atomically published JSON is archived.
 /data/manifests/dashboard-raw-extensions.json.partial
 /data/manifests/dashboard-raw-extensions.lock
+
+# Local fingerprints from the raw-download dashboard
+/data/manifests/dashboard-raw-restorations/

@@ -95,6 +95,10 @@ class PipelineDownloadContract(unittest.TestCase):
             "sources": [{"source_id": "source-1"}],
             "objects": [spec],
         }
+        (config_dir / "dashboard-raw-sources.json").write_text(json.dumps({
+            "schema": "dashboard-raw-sources-v1",
+            "sources": {"test-source-01": {"plan": "test-source-01.json", "family": "test"}},
+        }))
         (config_dir / "test-source-01.json").write_text(json.dumps(config), encoding="utf-8")
         _, plan = pd.build_plan(root, "test-source-01")
         target = root / plan["objects"][0]["path"]
@@ -111,6 +115,15 @@ class PipelineDownloadContract(unittest.TestCase):
         self.assertEqual(report["failed"], 0)
         self.assertEqual(report["actual_bytes"], len(body))
         self.assertEqual(report["items"][0]["sha256"], hashlib.sha256(body).hexdigest())
+
+    def test_verify_uses_max_bytes_as_ceiling(self):
+        root, plan, target = self._verification_root(b"raw object without a fixed length")
+        del plan["objects"][0]["expected_bytes"]
+        report = pd.verify_plan(root, plan)
+        self.assertTrue(report["ok"])
+        self.assertIsNone(report["items"][0]["expected_bytes"])
+        plan["objects"][0]["max_bytes"] = target.stat().st_size - 1
+        self.assertFalse(pd.verify_plan(root, plan)["ok"])
 
     def test_verify_plan_rejects_corrupted_raw_file(self):
         root, plan, target = self._verification_root(b"hello raw world\n")
