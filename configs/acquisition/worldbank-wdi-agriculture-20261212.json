@@ -1,0 +1,237 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "spend_cap": 0,
+  "run_id": "worldbank-wdi-agriculture-20261212",
+  "allowed_hosts": [
+    "api.worldbank.org"
+  ],
+  "scope": "公开原件与逐件哈希，用途审核独立。",
+  "transport": {"kind": "worldbank-system-curl"},
+  "reserve_bytes": 268435456,
+  "max_attempts": 3,
+  "max_requests": 28,
+  "timeout_seconds": 55,
+  "min_interval_seconds": 1.1,
+  "max_transfer_bytes": 259622,
+  "expanded_max_bytes": 41943040,
+  "sources": [
+    {
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "official_entry_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked",
+      "human_review_performed": false,
+      "expected_objects": 8
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "AG.CON.FERT.ZS",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/AG.CON.FERT.ZS?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/AG.CON.FERT.ZS.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 36189,
+      "max_bytes": 36189,
+      "expected_sha256": "337a946e822a71faa66e844aa4568d3c12933fea2794c82115b4e81a51a2535d",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "object_id": "AG.LND.AGRI.K2",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/AG.LND.AGRI.K2?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/AG.LND.AGRI.K2.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 29975,
+      "max_bytes": 29975,
+      "expected_sha256": "4d977d853461054b1909ae17c1b0338100a4ad913f48c044b4f4b687a33b9d43",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "object_id": "AG.LND.ARBL.HA",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/AG.LND.ARBL.HA?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/AG.LND.ARBL.HA.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 29497,
+      "max_bytes": 29497,
+      "expected_sha256": "27ebfab3078a22cc30fa74a7d4ab0fb246f93164d619f64cca7da9ef15dce6c2",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "object_id": "AG.LND.IRIG.AG.ZS",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/AG.LND.IRIG.AG.ZS?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/AG.LND.IRIG.AG.ZS.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 35087,
+      "max_bytes": 35087,
+      "expected_sha256": "f94467147b20082f5db59f900ffd9cbd39fc83c30e24f87f2f18fe4a4fbb7b73",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "object_id": "AG.PRD.CROP.XD",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/AG.PRD.CROP.XD?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/AG.PRD.CROP.XD.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 31488,
+      "max_bytes": 31488,
+      "expected_sha256": "abe59be6d66a7515bc58b06370031b671925a04de619330caba4001d68fcb4a7",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "object_id": "AG.PRD.FOOD.XD",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/AG.PRD.FOOD.XD?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/AG.PRD.FOOD.XD.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 31500,
+      "max_bytes": 31500,
+      "expected_sha256": "fc74451cb083be3ff2d1c4ade121a1359d8520be071433b2b3ef87c04b271f2a",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "object_id": "AG.YLD.CREL.KG",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/AG.YLD.CREL.KG?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/AG.YLD.CREL.KG.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 30133,
+      "max_bytes": 30133,
+      "expected_sha256": "dbf4005bb8479173e276110bcbfcbe6f03413e1babbce0f5c92e58cd299951bc",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "object_id": "NV.AGR.TOTL.ZS",
+      "url": "https://api.worldbank.org/v2/country/CHN;IND;BRA;KEN;NGA;USA/indicator/NV.AGR.TOTL.ZS?format=json&source=2&date=2000:2023&per_page=150",
+      "path": "data/raw/external/worldbank/worldbank-wdi-agriculture-20261212/NV.AGR.TOTL.ZS.json",
+      "dataset": "世界银行 WDI 农业与土地指标",
+      "source_id": "worldbank-wdi-agriculture-20261212",
+      "format": "json",
+      "expected_bytes": 35753,
+      "max_bytes": 35753,
+      "expected_sha256": "d40ff13f1c0950932003be49d186afc47c84683a4f2cbb4cb0a2a4f84dedd1ad",
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "WDI 许可及第三方例外以指标数据提供方为准",
+      "dashboard_source_title": "世界银行 WDI 农业与土地指标",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://data.worldbank.org/summary-terms-of-use",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    }
+  ]
+}

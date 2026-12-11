@@ -97,6 +97,8 @@ code{font-size:.88em;overflow-wrap:anywhere}
 #jobMessage { min-height: 1.45em; }
 
 .raw-examples { width: 100%; }
+.alignment-batch { margin-block: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); }
+.alignment-batch p { margin-bottom: 6px; }
 .sample-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .sample-actions p { margin: 0; color: var(--muted); }
 .sample-preview { display: grid; gap: 2px; text-align: left; color: var(--ink); background: var(--soft); border-color: var(--line); }

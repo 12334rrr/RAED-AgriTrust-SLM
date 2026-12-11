@@ -221,6 +221,13 @@ async function preview(path) {
     if (item.previewable) {
       const data = await api('/api/raw/preview?path=' + encodeURIComponent(path));
       if (request !== detailRequest) return;
+      if (data.mode === 'zip') {
+        status.textContent = '可在主看板查看原版归档及其中的数据。';
+        const link = element('a', '打开归档成员预览');
+        link.href = '/#raw?' + new URLSearchParams({path}); link.target = '_top';
+        body.append(link);
+        return;
+      }
       status.textContent = data.mode === 'fields' ? '源站 JSON 的获准字段' : data.mode === 'table'
         ? (data.rows.length ? `原件表格 · 展示 ${number(data.rows.length)} 行${data.rows_remaining ? `，另有 ${number(data.rows_remaining)} 行` : ''}` : '原件仅包含表头，没有数据行。')
         : data.truncated ? '原始文本 · 展示前 64 KiB' : '原始文本';
@@ -301,10 +308,35 @@ async function loadSources() {
   }
   inventoryCatalogue = catalog;
   renderSourceTable();
+  renderAlignmentReleases(catalog.items);
   $('downloadSamples').replaceChildren(...catalog.items.filter(source => source.demo && sampleSources[source.id]).map(source => {
     const sample = source.objects.find(item => item.id === source.demo);
     const size = sample?.expected_bytes == null ? '' : ` · ${bytesShort(sample.expected_bytes)}`;
     return button('下载样例 · ' + sampleSources[source.id] + size, () => start(source.id, source.demo));
+  }));
+}
+
+function renderAlignmentReleases(sources) {
+  const batches = new Map();
+  for (const source of sources) {
+    if (!source.alignment_release) continue;
+    if (!batches.has(source.alignment_release)) batches.set(source.alignment_release, []);
+    batches.get(source.alignment_release).push(source);
+  }
+  $('alignmentReleases').replaceChildren(...Array.from(batches, ([release, batch]) => {
+    const group = element('section'); group.className = 'alignment-batch';
+    const summary = element('p');
+    const targets = batch.reduce((sum, source) => sum + source.object_count, 0);
+    const aligned = batch.reduce((sum, source) => sum + source.aligned, 0);
+    summary.append(element('strong', `同版原件 · ${number(aligned)} / ${number(targets)} 已核验`),
+      document.createTextNode(` · ${release}`));
+    const scope = element('p', batch.map(source => `${source.name} ${source.aligned}/${source.object_count}`).join(' · '));
+    scope.className = 'subtle';
+    const run = button(aligned === targets ? '重新核验本批次' : '下载并对齐本批次', async () => {
+      for (const source of batch) await start(source.id);
+    });
+    group.append(summary, scope, run);
+    return group;
   }));
 }
 

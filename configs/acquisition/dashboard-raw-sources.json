@@ -8052,6 +8052,20 @@
       "preview": ["metadata", "article-pdf", "article-jats"],
       "include_in_restore": false
     },
+    "worldbank-wdi-agriculture-20261212": {
+      "plan": "worldbank-wdi-agriculture-20261212.json",
+      "family": "worldbank",
+      "preview": ["AG.CON.FERT.ZS", "AG.LND.AGRI.K2", "AG.LND.ARBL.HA", "AG.LND.IRIG.AG.ZS", "AG.PRD.CROP.XD", "AG.PRD.FOOD.XD", "AG.YLD.CREL.KG", "NV.AGR.TOTL.ZS"],
+      "alignment_release": "public-agriculture-20261212",
+      "include_in_restore": false
+    },
+    "usda-fdc-foundation-20261212": {
+      "plan": "usda-fdc-foundation-20261212.json",
+      "family": "usda-agdata",
+      "preview": ["fdc-json-2026-04-30", "fdc-json-2026-10-29"],
+      "alignment_release": "public-agriculture-20261212",
+      "include_in_restore": false
+    },
     "mxode-afaf-frozen-20261211": {
       "plan": "frozen-source-verified-20261211/mxode.json",
       "family": "mxode-chinese-qa-afaf.parquet",

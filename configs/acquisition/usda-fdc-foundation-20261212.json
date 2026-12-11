@@ -1,0 +1,80 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "spend_cap": 0,
+  "run_id": "usda-fdc-foundation-20261212",
+  "allowed_hosts": [
+    "fdc.nal.usda.gov"
+  ],
+  "scope": "公开原件与逐件哈希，用途审核独立。",
+  "reserve_bytes": 268435456,
+  "max_attempts": 3,
+  "max_requests": 10,
+  "timeout_seconds": 55,
+  "min_interval_seconds": 1.1,
+  "max_transfer_bytes": 1166169,
+  "expanded_max_bytes": 41943040,
+  "sources": [
+    {
+      "source_id": "usda-fdc-foundation-20261212",
+      "official_entry_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked",
+      "human_review_performed": false,
+      "expected_objects": 2
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "fdc-json-2026-04-30",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "path": "data/raw/external/usda-agdata/usda-fdc-foundation-20261212/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "dataset": "USDA FoodData Central 基础食品原版",
+      "source_id": "usda-fdc-foundation-20261212",
+      "format": "zip",
+      "expected_bytes": 469303,
+      "max_bytes": 469303,
+      "expected_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "dashboard_preview_mode": "zip-members",
+      "dashboard_licence": "CC0 1.0",
+      "dashboard_source_title": "USDA FoodData Central 基础食品原版",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://fdc.nal.usda.gov/",
+        "https://fdc.nal.usda.gov/download-datasets/"
+      ]
+    },
+    {
+      "object_id": "fdc-json-2026-10-29",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "path": "data/raw/external/usda-agdata/usda-fdc-foundation-20261212/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "dataset": "USDA FoodData Central 基础食品原版",
+      "source_id": "usda-fdc-foundation-20261212",
+      "format": "zip",
+      "expected_bytes": 696866,
+      "max_bytes": 696866,
+      "expected_sha256": "dd414cc9f1a132626bad354ef6655972c78b44aff14f16114dc899708663c579",
+      "dashboard_preview_mode": "zip-members",
+      "dashboard_licence": "CC0 1.0",
+      "dashboard_source_title": "USDA FoodData Central 基础食品原版",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://fdc.nal.usda.gov/",
+        "https://fdc.nal.usda.gov/download-datasets/"
+      ]
+    }
+  ]
+}

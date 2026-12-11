@@ -9,6 +9,8 @@ import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
+from io import BytesIO
+from zipfile import ZipFile
 
 from raed_agritrust.dashboard.pipeline_download import PipelineDownloadManager
 from raed_agritrust.dashboard.raw_only import RawIndex, handler_for
@@ -127,6 +129,18 @@ class RawOnlyTests(unittest.TestCase):
                 os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
                 with self.assertRaisesRegex(ValueError, "原件内容已变化"):
                     index.pdf("pmc/article.pdf")
+
+    def test_zip_members_are_listed_and_sampled_without_unpacking(self):
+        data = BytesIO()
+        with ZipFile(data, "w") as archive:
+            archive.writestr("records.csv", "name,value\ncassava,1\n")
+            archive.writestr("documentation.bin", b"sample")
+        result = RawIndex._zip_preview("data.zip", data.getvalue(), "records.csv")
+        self.assertEqual(result["text"], "name,value\ncassava,1\n")
+        self.assertEqual([(entry["name"], entry["previewable"]) for entry in result["members"]],
+                         [("records.csv", True), ("documentation.bin", False)])
+        with self.assertRaises(ValueError):
+            RawIndex._zip_preview("data.zip", data.getvalue(), "../records.csv")
 
     def test_raw_and_defense_pages_are_served(self):
         with tempfile.TemporaryDirectory() as tmp:

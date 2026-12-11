@@ -51,6 +51,12 @@ python scripts/download_pipeline_source.py --source restore-all --dry-run
 
 ## 克隆后批量恢复原版文件
 
+在「数据下载」中找到 `public-agriculture-20261212`，点击「下载并对齐本批次」。屏幕上的 **10 / 10 已核验** 表示这批世界银行 WDI 和 USDA FoodData Central 原件都和已登记的版本一致。点击任务结果中的文件，或返回「原始文件与快照」，可查看 WDI 原始 JSON、USDA 原版 ZIP 的成员清单与内容。 [打开数据下载](http://127.0.0.1:8767/#download)
+
+WDI 下载使用系统 `curl`（7.76 或以上），可用 `curl --version` 核对。WDI 上游可能回修数据。遇到源站字节变更时，任务会报出版本不符，原件对齐仍以登记的 SHA-256 为准。
+
+历史库存另有独立的路径、字节和 SHA-256 验收，覆盖范围与该批次各自显示。
+
 在独立克隆中，从仓库根目录运行。下载区的原有入口可以继续单选文件或恢复已登记批次，PMC 大批次使用下面的命令。
 
 ```bash

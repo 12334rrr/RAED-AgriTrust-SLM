@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
 from raed_agritrust.acquisition import Queue
 from raed_agritrust.data_pipeline.inventory import atomic_json, now
+from raed_agritrust.worldbank import WorldBankCurlQueue
 
 
 def main():
@@ -17,7 +18,9 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    queue = Queue(args.root, json.loads(args.plan.read_text()))
+    plan = json.loads(args.plan.read_text())
+    queue_type = WorldBankCurlQueue if plan.get('transport', {}).get('kind') == 'worldbank-system-curl' else Queue
+    queue = queue_type(args.root, plan)
     if args.dry_run:
         print(json.dumps(queue.dry_run(), indent=2))
         return 0

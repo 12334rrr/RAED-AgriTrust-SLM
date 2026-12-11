@@ -6,6 +6,7 @@ from collections import Counter
 import csv
 import hashlib
 import html
+from io import BytesIO
 import json
 import os
 import subprocess
@@ -13,6 +14,7 @@ from pathlib import Path
 import stat
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
+from zipfile import ZipFile, BadZipFile
 
 from .data import DashboardError, RUN_RE, Snapshot
 from .server import handler_for as research_handler_for
@@ -31,6 +33,7 @@ _PAGE = 50
 _MAX_PAGE = 200
 _PREVIEW_BYTES = 64 * 1024
 _MAX_PREVIEW_FILE = 4 * 1024 * 1024
+_MAX_PREVIEW_ARCHIVE = 16 * 1024 * 1024
 
 
 def _json_bytes(value) -> bytes:
@@ -239,15 +242,18 @@ class RawIndex:
             raise ValueError("此对象保留文件元数据；原文预览暂无授权。")
         path = raw_path(self.root, "data/raw/" + rel)
         suffix = path.suffix.lower()
-        if suffix not in _TEXT_SUFFIXES and not (suffix == ".pdf" and entry.get("mode") == "pdf"):
+        mode = entry.get("mode")
+        allowed_binary = {"pdf": ".pdf", "zip-members": ".zip"}
+        if suffix not in _TEXT_SUFFIXES and allowed_binary.get(mode) != suffix:
             raise ValueError("该文件保留元数据和原件位置。")
+        maximum = _MAX_PREVIEW_ARCHIVE if mode == "zip-members" else _MAX_PREVIEW_FILE
         with path.open("rb") as handle:
             before = os.fstat(handle.fileno())
             if (entry["bytes"], entry["mtime_ns"]) != (before.st_size, before.st_mtime_ns):
                 raise ValueError("原件与本机冻结登记不一致。")
-            if before.st_size > _MAX_PREVIEW_FILE:
-                raise ValueError("该文本超过 4 MiB，保留元数据。")
-            body = handle.read(_MAX_PREVIEW_FILE + 1)
+            if before.st_size > maximum:
+                raise ValueError("此文件超出预览大小限制。")
+            body = handle.read(maximum + 1)
             after = os.fstat(handle.fileno())
         if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
             raise ValueError("读取时原件已变化。")
@@ -263,10 +269,12 @@ class RawIndex:
             raise ValueError("已登记对象的 PDF 格式不符。")
         return body
 
-    def preview(self, rel: str) -> dict:
+    def preview(self, rel: str, member: str = "") -> dict:
         if self._preview.get(rel, {}).get("mode") == "pdf":
             return {"path": rel, "mode": "pdf"}
         entry, body = self._read_preview(rel)
+        if entry.get("mode") == "zip-members":
+            return self._zip_preview(rel, body, member)
         if entry.get("kind") == "pmc-fields":
             fields = pmc_fields(body, Path(rel))
             return {"path": rel, "bytes": len(body), "fields": fields, "truncated": False,
@@ -296,6 +304,26 @@ class RawIndex:
                 result.update(mode="table", caption=caption, columns=rows[header_row], rows=records[:20],
                               rows_remaining=max(0, len(records) - 20))
         return result
+
+    @staticmethod
+    def _zip_preview(rel: str, body: bytes, member: str) -> dict:
+        with ZipFile(BytesIO(body)) as archive:
+            files = [info for info in archive.infolist() if not info.is_dir()]
+            readable = {item.filename: item for item in files
+                        if Path(item.filename).suffix.lower() in {".csv", ".tsv", ".txt", ".json"}}
+            files = files[:100]
+            if member and member not in readable:
+                raise ValueError("该原始成员未登记为文本预览。")
+            selected = member or next((item.filename for item in files if item.filename in readable), "")
+            result = {"path": rel, "mode": "zip", "member": selected,
+                      "members": [{"name": item.filename, "bytes": item.file_size,
+                                   "previewable": item.filename in readable} for item in files]}
+            if selected:
+                with archive.open(readable[selected]) as stream:
+                    prefix = stream.read(_PREVIEW_BYTES + 1)
+                result.update(text=prefix[:_PREVIEW_BYTES].decode("utf-8-sig", errors="replace"),
+                              truncated=len(prefix) > _PREVIEW_BYTES)
+            return result
 
 
 DEFENSE_PAGE = """<!doctype html>
@@ -428,6 +456,7 @@ PAGE = """<!doctype html>
 <p id="coverage" class="muted"></p>
 <p class="subtle">本机服务从登记源站获取并校验原件。<a href="/#workbench/download" target="_top">查看加工数据与导出</a></p>
 <div id="downloadSamples" class="toolbar samples" aria-label="下载样例"></div>
+<div id="alignmentReleases" aria-label="可核验的同版批次"></div>
 <div class="toolbar"><input id="sourceQuery" type="search" placeholder="搜索登记来源或对象" aria-label="搜索登记来源或对象"><span id="sourceCount" class="subtle" role="status"></span><a href="#jobQueue">查看下载任务</a></div>
 <div id="jobMessage" class="subtle" role="status"></div>
 <details><summary>来源检查与恢复缺口</summary><div id="coverageTable"></div></details>
@@ -530,7 +559,7 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                                         family=self.arg(query, "family"), kind=self.arg(query, "type"),
                                         preview_only=self.arg(query, "preview") == "yes")
                 elif parsed.path == "/api/raw/preview":
-                    result = index.preview(self.arg(query, "path", bound=4096))
+                    result = index.preview(self.arg(query, "path", bound=4096), self.arg(query, "member", bound=4096))
                 elif parsed.path == "/api/raw/pdf":
                     pdf = index.pdf(self.arg(query, "path", bound=4096))
                     self._embedded_raw = True
@@ -551,6 +580,13 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                         source["verified"] = sum(file_states.get(obj["path"]) == "verified"
                                                  for obj in source["objects"])
                         source["missing"] = sum(obj["path"] not in file_states for obj in source["objects"])
+                        if source.get("alignment_release"):
+                            pins = source["reviewed_previews"]
+                            source["aligned"] = sum(
+                                file_states.get(path) == "verified"
+                                and index.by_path.get(path.removeprefix("data/raw/"), {}).get("sha256") == pin["sha256"]
+                                for path, pin in pins.items()
+                            )
                 elif parsed.path == "/api/raw/restore":
                     result = restore_summary(index.root)
                 elif parsed.path == "/api/pipeline-download/status":
@@ -569,7 +605,7 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                         self._research_response = False
                     return
                 self.send_json(result)
-            except (ValueError, FileNotFoundError) as error:
+            except (ValueError, FileNotFoundError, BadZipFile) as error:
                 self.send_json({"error": str(error)}, 400)
             except OSError:
                 self.send_json({"error": "本地原始文件不可读取。"}, 503)

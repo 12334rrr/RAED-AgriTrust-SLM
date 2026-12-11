@@ -121,6 +121,7 @@ def catalog(root) -> dict:
             "bytes_is_exact": all(obj.get("expected_bytes") is not None for obj in objects),
             "object_ids": [obj["object_id"] for obj in objects],
             "demo": source.entry.get("demo"),
+            "alignment_release": source.entry.get("alignment_release"),
             "objects": [{"id": obj["object_id"], "path": obj["path"], "format": obj["format"],
                          "expected_bytes": obj.get("expected_bytes"), "max_bytes": obj["max_bytes"],
                          "pinned": bool(obj.get("expected_sha256"))} for obj in objects],
@@ -133,7 +134,7 @@ def catalog(root) -> dict:
                               "uses": {key: obj["rights"].get(key, "unknown") for key in ("index", "train")},
                               "upstream": obj["url"]}
                 for obj in objects if obj["dashboard_preview"] and obj.get("dashboard_preview_mode")
-                in {"text", "table", "pmc-bibliography", "jats-original", "pdf"}
+                in {"text", "table", "pmc-bibliography", "jats-original", "pdf", "zip-members"}
                 and obj.get("expected_sha256") and obj.get("expected_bytes") is not None
             },
         })

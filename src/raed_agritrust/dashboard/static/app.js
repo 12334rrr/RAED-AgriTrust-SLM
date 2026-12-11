@@ -745,6 +745,35 @@ function rawPdfViewer(path) {
   return view;
 }
 
+function rawArchiveViewer(path, preview) {
+  const panel = make('div', 'record-section');
+  const options = preview.members.filter(item => item.previewable);
+  const list = simpleTable(preview.members.map(item => ({原始成员: item.name, 字节数: item.bytes})));
+  const members = make('details', 'preview-item');
+  members.append(make('summary', '', `查看 ${preview.members.length} 个归档成员`), list);
+  panel.append(members);
+  if (!preview.member) return panel;
+  const label = selectField('原始成员预览', 'rawZipMember', options.map(item => [item.name, item.name]), preview.member);
+  const note = make('p', 'chart-note'), code = make('pre', 'json-code');
+  let selection = 0;
+  const show = data => {
+    note.textContent = data.truncated ? '展示原始成员前 64 KiB。完整文件保留在原版归档。' : '完整原始成员';
+    code.textContent = data.text;
+  };
+  show(preview);
+  label.addEventListener('change', async event => {
+    const request = ++selection;
+    note.textContent = '正在校验并读取成员…';
+    try {
+      const data = await api('/api/raw/preview', {path, member: event.target.value});
+      if (request === selection) show(data);
+    } catch (error) {if (request === selection) note.textContent = error.message;}
+  });
+  const controls = make('div', 'explorer-controls'); controls.append(label);
+  panel.append(controls, note, code);
+  return panel;
+}
+
 function rawReadingTools(item, dialog) {
   const reading = item.reading;
   const content = make('section', 'raw-reading');
@@ -816,6 +845,11 @@ async function openRawDetail(path, offset = null) {
     if (preview.mode === 'pdf') {
       status.textContent = '完整论文 PDF';
       content.append(rawPdfViewer(path));
+      return;
+    }
+    if (preview.mode === 'zip') {
+      status.textContent = '原版归档与内部数据';
+      content.append(rawArchiveViewer(path, preview));
       return;
     }
     status.textContent = preview.mode === 'fields' ? '已获准查看的源站字段' : preview.mode === 'table'

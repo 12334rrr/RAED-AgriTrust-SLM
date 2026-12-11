@@ -73,11 +73,22 @@ class WorldBankCurlQueue(Queue):
     def __init__(self,root,plan):
         if plan.get('allowed_hosts')!=['api.worldbank.org']:
             raise ValueError('curl transport is limited to the declared public World Bank API')
-        transport=plan['transport'];self.binary=Path(transport['binary']).resolve()
-        if (not self.binary.is_absolute() or file_hash(self.binary)!=transport['binary_sha256']):
-            raise ValueError('pinned system curl binary changed')
+        transport=plan['transport']
+        if transport.get('kind')=='worldbank-system-curl':
+            binary=shutil.which('curl')
+            if not binary:
+                raise ValueError('此世界银行采集计划需要系统 curl 7.76 或更高版本。')
+            self.binary=Path(binary).resolve()
+        else:
+            self.binary=Path(transport['binary']).resolve()
+            if file_hash(self.binary)!=transport['binary_sha256']:
+                raise ValueError('pinned system curl binary changed')
         version=subprocess.run([str(self.binary),'--disable','--version'],capture_output=True,text=True,check=True)
-        if not version.stdout.startswith('curl '+transport['version']+' '):
+        if transport.get('kind')=='worldbank-system-curl':
+            match=re.match(r'curl (\d+)\.(\d+)\.(\d+) ',version.stdout)
+            if not match or tuple(map(int,match.groups()))<(7,76,0):
+                raise ValueError('此世界银行采集计划需要系统 curl 7.76 或更高版本。')
+        elif not version.stdout.startswith('curl '+transport['version']+' '):
             raise ValueError('system curl version changed')
         super().__init__(root,plan)
 
