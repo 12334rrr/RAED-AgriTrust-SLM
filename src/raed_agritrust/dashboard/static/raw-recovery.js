@@ -211,6 +211,13 @@ async function preview(path) {
     $('fileMeta').replaceChildren(...fields.filter(([, value]) => value)
       .flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
     metadata.hidden = false;
+    if (item.reading) {
+      status.textContent = '题录、论文全文和用途状态可在主看板查看。';
+      const link = element('a', '在主看板查阅题录与论文原件');
+      link.href = '/#raw?' + new URLSearchParams({path}); link.target = '_top';
+      body.append(link);
+      return;
+    }
     if (item.previewable) {
       const data = await api('/api/raw/preview?path=' + encodeURIComponent(path));
       if (request !== detailRequest) return;
@@ -449,6 +456,7 @@ $('refresh').onclick = async () => {
   }
 };
 $('sourceQuery').oninput = renderSourceTable;
+$('sourceQuery').value = (filters.get('source') || '').slice(0, 300);
 loadInventory().then(loadSources).catch(showInventoryError);
 if (filesOnly) {
   window.addEventListener('message', event => {

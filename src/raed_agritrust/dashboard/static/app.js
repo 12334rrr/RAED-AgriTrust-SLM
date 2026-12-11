@@ -735,6 +735,45 @@ function renderRaw() {
   }
 }
 
+function rawPdfViewer(path) {
+  const view = make('div', 'raw-pdf-view');
+  const url = '/api/raw/pdf?' + new URLSearchParams({path});
+  const direct = make('a', 'button subtle', '在新标签打开本机 PDF');
+  direct.href = url; direct.target = '_blank'; direct.rel = 'noopener';
+  const frame = make('iframe'); frame.title = '论文原版 PDF'; frame.src = url;
+  view.append(direct, frame);
+  return view;
+}
+
+function rawReadingTools(item, dialog) {
+  const reading = item.reading;
+  const content = make('section', 'raw-reading');
+  const status = {yes: '已批准', no: '限制使用', unknown: '待审核'};
+  content.append(make('p', 'chart-note', `知识库索引 ${status[item.uses.index]} · 后训练 ${status[item.uses.train]}`));
+  const actions = make('div', 'page-buttons'), documentView = make('div');
+  for (const object of reading.related) {
+    if (!object.available) continue;
+    const open = object.mode === 'pdf' ? () => {
+      documentView.replaceChildren(rawPdfViewer(object.path));
+      documentView.scrollIntoView({block: 'nearest'});
+    } : () => openRawDetail(object.path);
+    actions.append(button(object.label, open, object.mode === 'pdf' ? 'button' : 'button subtle'));
+  }
+  if (reading.related.some(object => !object.available)) {
+    const download = make('a', 'button subtle', '获取缺少的原件');
+    download.href = '#download?' + new URLSearchParams({source: reading.source});
+    download.addEventListener('click', () => dialog.close()); actions.append(download);
+  }
+  for (const [href, label] of [[reading.article_url, '期刊来源'], [reading.license_url, '许可条款'],
+    [reading.research_data_url, '论文列出的试验数据仓库']]) {
+    if (!/^https:\/\//i.test(href || '')) continue;
+    const link = make('a', 'button subtle', label);
+    link.href = href; link.target = '_blank'; link.rel = 'noreferrer'; actions.append(link);
+  }
+  content.append(actions, documentView);
+  return content;
+}
+
 async function openRawDetail(path, offset = null) {
   const request = ++state.rawDetailToken;
   const dialog = $('rawDialog'), body = $('rawBody');
@@ -768,27 +807,38 @@ async function openRawDetail(path, offset = null) {
     metadata.append(make('h3', '', '文件信息与来源'), fields, actions);
     const content = make('section', 'record-section');
     content.append(make('h3', '', '原件内容'), make('p', 'raw-preview-status', item.previewable ? '正在核验原件…' : '此文件目前开放文件信息和已登记的来源。'));
+    if (item.reading) content.append(rawReadingTools(item, dialog));
     body.replaceChildren(content, metadata);
     if (!item.previewable) return;
     const preview = await api('/api/raw/preview', {path});
     if (request !== state.rawDetailToken || !dialog.open) return;
     const status = content.querySelector('.raw-preview-status');
+    if (preview.mode === 'pdf') {
+      status.textContent = '完整论文 PDF';
+      content.append(rawPdfViewer(path));
+      return;
+    }
     status.textContent = preview.mode === 'fields' ? '已获准查看的源站字段' : preview.mode === 'table'
       ? (preview.rows.length ? `显示 ${preview.rows.length} 行` : '该原件是空白表单，包含实际列名。')
+      : preview.mode === 'bibliography' ? 'PMC 题录与原始 JSON' : preview.mode === 'xml' ? '完整 JATS XML 原件'
       : preview.truncated ? '原始文本 · 展示前 64 KiB' : '原始文本';
-    if (preview.mode === 'fields') content.append(simpleTable(Object.entries(preview.fields).map(([字段, 值]) => ({字段, 值}))));
+    if (preview.fields) content.append(simpleTable(Object.entries(preview.fields).map(([字段, 值]) => ({
+      字段, 值: 字段 === 'pmid' ? String(值) : 值
+    }))));
     if (preview.mode === 'table') content.append(table(preview.columns, preview.rows, (tr, row) => {
       for (const value of row) tr.append(make('td', '', value));
     }));
     const code = make('pre', 'json-code', preview.text);
-    if (preview.mode === 'text') content.append(code);
+    if (['text', 'xml'].includes(preview.mode)) content.append(code);
     else {
       const source = make('details', 'preview-item');
-      source.append(make('summary', '', preview.mode === 'fields' ? '查看字段 JSON' : '查看 CSV 源文本'), code);
+      const label = {bibliography: '展开完整原始 JSON', fields: '查看字段 JSON', table: '查看 CSV 源文本'}[preview.mode];
+      source.append(make('summary', '', label), code);
       content.append(source);
     }
-    const extension = preview.mode === 'fields' ? '.fields.json' : '.preview.txt';
-    actions.append(button('保存当前预览', () => saveFile(preview.text, $('rawTitle').textContent + extension, 'text/plain;charset=utf-8')));
+    const original = ['bibliography', 'xml'].includes(preview.mode);
+    const extension = original ? '' : preview.mode === 'fields' ? '.fields.json' : '.preview.txt';
+    actions.append(button(original ? '保存原件内容' : '保存当前预览', () => saveFile(preview.text, $('rawTitle').textContent + extension, 'text/plain;charset=utf-8')));
   } catch (error) {
     if (request !== state.rawDetailToken || !dialog.open) return;
     const status = body.querySelector('.raw-preview-status');
@@ -1491,7 +1541,10 @@ function render() {
   if (state.view === 'download') {
     $('downloadData').hidden = false;
     const frame = $('downloadFrame');
-    if (!frame.hasAttribute('src')) frame.src = '/raw?embedded=download';
+    const query = new URLSearchParams({embedded: 'download'});
+    if (state.downloadSource) query.set('source', state.downloadSource);
+    const url = '/raw?' + query;
+    if (frame.getAttribute('src') !== url) frame.src = url;
     return;
   }
   if (!state.snapshot) return renderWithoutSnapshot();
@@ -1581,6 +1634,7 @@ function syncLocation() {
   const [section, tool] = hash.split('/');
   const target = sectionAliases[section] ?? section;
   state.view = Object.hasOwn(sections, target) ? target : 'overview';
+  state.downloadSource = section === 'download' ? new URLSearchParams(query).get('source') : '';
   state.researchTool = state.view === 'workbench' && Object.hasOwn(researchTools, tool) ? tool : '';
   state.browseTab = section === 'releaseData' ? 'release' : (section === 'raw' || !state.snapshot) ? 'raw' : 'records';
   state.acceptTab = hash === 'audit' ? 'audit' : 'r9';

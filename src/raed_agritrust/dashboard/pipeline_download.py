@@ -129,9 +129,12 @@ def catalog(root) -> dict:
                               "source_id": obj["source_id"], "mode": obj["dashboard_preview_mode"],
                               "licence": obj["dashboard_licence"], "credit": obj["dashboard_source_title"],
                               "header_row": obj.get("dashboard_csv_header_row", 0),
+                              "reading": obj.get("dashboard_reading"),
+                              "uses": {key: obj["rights"].get(key, "unknown") for key in ("index", "train")},
                               "upstream": obj["url"]}
                 for obj in objects if obj["dashboard_preview"] and obj.get("dashboard_preview_mode")
-                in {"text", "table"} and obj.get("expected_sha256") and obj.get("expected_bytes") is not None
+                in {"text", "table", "pmc-bibliography", "jats-original", "pdf"}
+                and obj.get("expected_sha256") and obj.get("expected_bytes") is not None
             },
         })
     return {"schema_version": "pipeline-download-sources-v1", "runner": "scripts/run_public_acquisition.py",
@@ -208,6 +211,8 @@ def build_restore_plan(root: Path) -> tuple[Path, dict]:
         raise PipelineDownloadError("缺少冻结基线覆盖表。")
     excluded = set(report.get("outside_baseline", [])) | set(report.get("known_unavailable", {}))
     for key, source in configs.items():
+        if source.entry.get("include_in_restore") is False:
+            continue
         sources.update({item["source_id"]: item for item in source.plan["sources"]})
         for obj in _objects(key, source):
             if not obj.get("expected_sha256") or obj.get("expected_bytes") is None:

@@ -216,6 +216,11 @@ class RawIndex:
         if (item["sha256"] and item["sha256"] == historical.get("sha256")):
             item = {**item, **{key: historical[key] for key in ("adapter", "parsed_records", "registered_at")
                                if key in historical}}
+        permit = self._preview.get(rel, {})
+        if reading := permit.get("reading"):
+            related = [{**other, "available": self._preview.get(other["path"], {}).get("mode") == other["mode"]}
+                       for other in reading.get("related", [])]
+            item = {**item, "reading": {**reading, "related": related}, "uses": permit["uses"]}
         if item["type"] == "image":
             path = raw_path(self.root, "data/raw/" + rel)
             with path.open("rb") as stream:
@@ -228,12 +233,13 @@ class RawIndex:
                 return {**item, "width": dimensions[0], "height": dimensions[1]}
         return item
 
-    def preview(self, rel: str) -> dict:
+    def _read_preview(self, rel: str) -> tuple[dict, bytes]:
         entry = self._preview.get(rel)
         if not entry:
             raise ValueError("此对象保留文件元数据；原文预览暂无授权。")
         path = raw_path(self.root, "data/raw/" + rel)
-        if path.suffix.lower() not in _TEXT_SUFFIXES:
+        suffix = path.suffix.lower()
+        if suffix not in _TEXT_SUFFIXES and not (suffix == ".pdf" and entry.get("mode") == "pdf"):
             raise ValueError("该文件保留元数据和原件位置。")
         with path.open("rb") as handle:
             before = os.fstat(handle.fileno())
@@ -247,15 +253,40 @@ class RawIndex:
             raise ValueError("读取时原件已变化。")
         if hashlib.sha256(body).hexdigest() != entry["sha256"]:
             raise ValueError("原件内容已变化。")
+        return entry, body
+
+    def pdf(self, rel: str) -> bytes:
+        if self._preview.get(rel, {}).get("mode") != "pdf":
+            raise ValueError("此对象没有已登记的 PDF 阅览权限。")
+        _, body = self._read_preview(rel)
+        if not body.startswith(b"%PDF-"):
+            raise ValueError("已登记对象的 PDF 格式不符。")
+        return body
+
+    def preview(self, rel: str) -> dict:
+        if self._preview.get(rel, {}).get("mode") == "pdf":
+            return {"path": rel, "mode": "pdf"}
+        entry, body = self._read_preview(rel)
         if entry.get("kind") == "pmc-fields":
-            fields = pmc_fields(body, path)
-            return {"path": rel, "bytes": before.st_size, "fields": fields, "truncated": False,
+            fields = pmc_fields(body, Path(rel))
+            return {"path": rel, "bytes": len(body), "fields": fields, "truncated": False,
                     "text": json.dumps(fields, indent=2), "mode": "fields"}
+        if entry.get("mode") == "pmc-bibliography":
+            text = body.decode("utf-8")
+            data = json.loads(text)
+            if (f"{data.get('pmcid')}.{data.get('version')}.json" != Path(rel).name
+                    or data.get("is_retracted") is not False or data.get("license_code") != entry["licence"]):
+                raise ValueError("PMC 题录的标识、许可或撤稿状态不符。")
+            fields = {key: data[key] for key in ("title", "citation", "pmcid", "pmid", "doi", "version", "license_code")
+                      if key in data}
+            return {"path": rel, "bytes": len(body), "mode": "bibliography", "fields": fields, "text": text}
+        if entry.get("mode") == "jats-original":
+            return {"path": rel, "bytes": len(body), "mode": "xml", "text": body.decode("utf-8")}
         truncated = len(body) > _PREVIEW_BYTES
         mode = entry.get("mode", "text")
         encoding = "cp1252" if mode == "table" else "utf-8-sig"
         content = body[:_PREVIEW_BYTES].decode(encoding, errors="replace")
-        result = {"path": rel, "bytes": before.st_size, "truncated": truncated, "text": content, "mode": "text"}
+        result = {"path": rel, "bytes": len(body), "truncated": truncated, "text": content, "mode": "text"}
         if mode == "table" and not truncated:
             rows = list(csv.reader(content.splitlines(keepends=True)))
             header_row = entry.get("header_row", 0)
@@ -500,6 +531,14 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                                         preview_only=self.arg(query, "preview") == "yes")
                 elif parsed.path == "/api/raw/preview":
                     result = index.preview(self.arg(query, "path", bound=4096))
+                elif parsed.path == "/api/raw/pdf":
+                    pdf = index.pdf(self.arg(query, "path", bound=4096))
+                    self._embedded_raw = True
+                    try:
+                        self.send_bytes(pdf, "application/pdf")
+                    finally:
+                        self._embedded_raw = False
+                    return
                 elif parsed.path == "/api/raw/detail":
                     result = index.detail(self.arg(query, "path", bound=4096))
                 elif parsed.path == "/api/raw/source-review":

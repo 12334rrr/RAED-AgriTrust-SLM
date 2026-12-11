@@ -102,6 +102,32 @@ class RawOnlyTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     index.preview(file)
 
+    def test_pdf_preview_requires_exact_approved_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "data/raw/pmc/article.pdf"
+            path = root / rel
+            path.parent.mkdir(parents=True)
+            body = b"%PDF-1.7\nexample"
+            path.write_bytes(body)
+            stamp = path.stat()
+            entry = {"path": rel, "bytes": len(body), "mtime_ns": stamp.st_mtime_ns,
+                     "sha256": hashlib.sha256(body).hexdigest(), "source_id": "pmc-reading"}
+            manifest = root / "data/manifests/dashboard-raw-extensions.json"
+            manifest.parent.mkdir()
+            manifest.write_text(json.dumps({"files": [entry]}))
+            pin = {**entry, "mode": "pdf", "licence": "CC BY-NC-ND", "credit": "PMC", "upstream": "https://example.org/article.pdf"}
+            source = {"id": "article", "family": "pmc", "run_id": "abc", "demo": None,
+                      "objects": [{"id": "pdf", "path": rel}], "reviewed_previews": {rel: pin}}
+            with patch("raed_agritrust.dashboard.raw_only.catalog", return_value={"items": [source]}):
+                index = RawIndex(root)
+                self.assertEqual(index.pdf("pmc/article.pdf"), body)
+                self.assertEqual(index.preview("pmc/article.pdf")["mode"], "pdf")
+                path.write_bytes(body.replace(b"example", b"changed"))
+                os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+                with self.assertRaisesRegex(ValueError, "原件内容已变化"):
+                    index.pdf("pmc/article.pdf")
+
     def test_raw_and_defense_pages_are_served(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -151,6 +177,7 @@ class RawOnlyTests(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertIn("library", body)
                 self.assertEqual(get("/api/raw-page")[0], 410)
+                self.assertEqual(get('/api/raw/pdf?path=pmc/unknown.pdf')[0], 400)
                 self.assertEqual(get('/assets/raw-console.css')[0], 200)
                 self.assertEqual(get('/api/pipeline-download/jobs?target_limit=201')[0], 400)
 

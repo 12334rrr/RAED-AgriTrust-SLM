@@ -1,0 +1,179 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "pmc11377699-reading-20261212",
+  "spend_cap": 0,
+  "allowed_hosts": [
+    "pmc-oa-opendata.s3.amazonaws.com"
+  ],
+  "max_requests": 12,
+  "max_attempts": 2,
+  "max_transfer_bytes": 2000000,
+  "min_interval_seconds": 1,
+  "timeout_seconds": 60,
+  "expanded_max_bytes": 4194304,
+  "reserve_bytes": 268435456,
+  "scope": "PMC11377699.1 原件核验与本地非商业阅览，检索与训练用途待审。",
+  "sources": [
+    {
+      "source_id": "pmc-oa-s3-metadata",
+      "official_entry_url": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+      "status": "eligible_for_download",
+      "human_review_performed": false,
+      "review_method": "official_source_checked",
+      "license_scope": "original article for noncommercial reading, separate project downstream review",
+      "expected_objects": 1
+    },
+    {
+      "source_id": "pmc-oa-s3-reading",
+      "official_entry_url": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+      "status": "eligible_for_download",
+      "human_review_performed": false,
+      "review_method": "official_source_checked",
+      "license_scope": "original article for noncommercial reading, separate project downstream review",
+      "expected_objects": 2
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "metadata",
+      "source_id": "pmc-oa-s3-metadata",
+      "dataset": "木薯氮处理研究 PMC11377699.1［仅阅览］",
+      "path": "data/raw/external/pmc/agris-pmc-originals-20261203-p01/metadata/PMC11377699.1.json",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/metadata/PMC11377699.1.json",
+      "format": "json",
+      "expected_bytes": 1211,
+      "max_bytes": 1211,
+      "expected_sha256": "0df87384b2f9771af5566cd838a685d0921ed4ad4544c31f4aa5742df53421cb",
+      "expected_md5": "40d6f7877bd40f79302a1ac644c63309",
+      "upstream_release": "1",
+      "license_name": "CC BY-NC-ND",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://www.nature.com/articles/s41598-024-71157-0",
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      ],
+      "dashboard_preview_mode": "pmc-bibliography",
+      "dashboard_licence": "CC BY-NC-ND",
+      "dashboard_source_title": "Mbe et al. · Scientific Reports 14, 20709 (2024)",
+      "dashboard_reading": {
+        "article_url": "https://www.nature.com/articles/s41598-024-71157-0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "research_data_url": "https://www.cassavabase.org/",
+        "source": "pmc11377699-reading-20261212",
+        "related": [
+          {
+            "path": "external/pmc/agris-pmc-originals-20261203-p01/pdf/PMC11377699.1.pdf",
+            "mode": "pdf",
+            "label": "完整论文 PDF（17 页）"
+          },
+          {
+            "path": "external/pmc/agris-pmc-originals-20261203-p01/xml/PMC11377699.1.xml",
+            "mode": "jats-original",
+            "label": "完整 JATS XML"
+          }
+        ]
+      }
+    },
+    {
+      "object_id": "article-pdf",
+      "source_id": "pmc-oa-s3-reading",
+      "dataset": "木薯氮处理研究 PMC11377699.1［仅阅览］",
+      "path": "data/raw/external/pmc/agris-pmc-originals-20261203-p01/pdf/PMC11377699.1.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11377699.1/PMC11377699.1.pdf",
+      "format": "pdf",
+      "expected_bytes": 1693282,
+      "max_bytes": 1693282,
+      "expected_sha256": "c75fd4f90dc518765f4d0aadf1f13968fe3e93505cf23aaafa20f5a2fdc824d1",
+      "expected_md5": "6189756d48ae97706cae9430611cbfb9",
+      "upstream_release": "1",
+      "license_name": "CC BY-NC-ND",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://www.nature.com/articles/s41598-024-71157-0",
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      ],
+      "dashboard_preview_mode": "pdf",
+      "dashboard_licence": "CC BY-NC-ND",
+      "dashboard_source_title": "Mbe et al. · Scientific Reports 14, 20709 (2024)",
+      "dashboard_reading": {
+        "article_url": "https://www.nature.com/articles/s41598-024-71157-0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "research_data_url": "https://www.cassavabase.org/",
+        "source": "pmc11377699-reading-20261212",
+        "related": [
+          {
+            "path": "external/pmc/agris-pmc-originals-20261203-p01/metadata/PMC11377699.1.json",
+            "mode": "pmc-bibliography",
+            "label": "PMC 原始题录 JSON"
+          },
+          {
+            "path": "external/pmc/agris-pmc-originals-20261203-p01/xml/PMC11377699.1.xml",
+            "mode": "jats-original",
+            "label": "完整 JATS XML"
+          }
+        ]
+      }
+    },
+    {
+      "object_id": "article-jats",
+      "source_id": "pmc-oa-s3-reading",
+      "dataset": "木薯氮处理研究 PMC11377699.1［仅阅览］",
+      "path": "data/raw/external/pmc/agris-pmc-originals-20261203-p01/xml/PMC11377699.1.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11377699.1/PMC11377699.1.xml",
+      "format": "jats",
+      "expected_bytes": 225004,
+      "max_bytes": 225004,
+      "expected_sha256": "ac09f636232228bb55a06b20b3fdb291130f314ae7e690532de03af0c29e06e2",
+      "expected_md5": "46c22f8a3f0f46076ec518b62b72e2a1",
+      "upstream_release": "1",
+      "license_name": "CC BY-NC-ND",
+      "rights": {
+        "distill": "unknown",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown",
+        "download": "yes"
+      },
+      "rights_evidence_refs": [
+        "https://www.nature.com/articles/s41598-024-71157-0",
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      ],
+      "dashboard_preview_mode": "jats-original",
+      "dashboard_licence": "CC BY-NC-ND",
+      "dashboard_source_title": "Mbe et al. · Scientific Reports 14, 20709 (2024)",
+      "dashboard_reading": {
+        "article_url": "https://www.nature.com/articles/s41598-024-71157-0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "research_data_url": "https://www.cassavabase.org/",
+        "source": "pmc11377699-reading-20261212",
+        "related": [
+          {
+            "path": "external/pmc/agris-pmc-originals-20261203-p01/metadata/PMC11377699.1.json",
+            "mode": "pmc-bibliography",
+            "label": "PMC 原始题录 JSON"
+          },
+          {
+            "path": "external/pmc/agris-pmc-originals-20261203-p01/pdf/PMC11377699.1.pdf",
+            "mode": "pdf",
+            "label": "完整论文 PDF（17 页）"
+          }
+        ]
+      }
+    }
+  ]
+}

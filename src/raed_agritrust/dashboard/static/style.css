@@ -75,6 +75,9 @@
 #rawExplorer th:last-child { min-width: 64px; }
 #rawDialog h2 { overflow-wrap: anywhere; }
 .raw-preview-status { margin: 8px 0 12px; }
+.raw-reading { margin-bottom: 14px; }
+.raw-pdf-view { margin-block: 12px; }
+.raw-pdf-view iframe { display: block; width: 100%; height: min(65vh, 720px); border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
 .chart-views { margin-block: 14px; }
 .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px; }
 .research-tool { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; margin: 0; }
