@@ -8001,6 +8001,8 @@
         "cdbb572c-3d4a-4705-b8e2-47bb857c7dc9"
       ],
       "demo": "cdbb572c-3d4a-4705-b8e2-47bb857c7dc9",
+      "preview": ["cdbb572c-3d4a-4705-b8e2-47bb857c7dc9"],
+      "save": ["cdbb572c-3d4a-4705-b8e2-47bb857c7dc9"],
       "pins": {
         "cdbb572c-3d4a-4705-b8e2-47bb857c7dc9": {
           "expected_bytes": 3857,
@@ -8015,9 +8017,16 @@
         "a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60"
       ],
       "demo": "a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60",
+      "preview": ["a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60"],
+      "save": ["a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60"],
       "pins": {
         "a0ae53c112504455cdd5d6bfbdbd1dc8047460a0f94da12002edf15f5eb0ec60": {
           "expected_bytes": 884,
+          "format": "csv",
+          "text_encoding": "cp1252",
+          "original_filename": "Transparency_Initiative.csv",
+          "dashboard_licence": "Crown copyright · Open Government Licence v3.0",
+          "dashboard_source_title": "Marine Management Organisation · European Maritime and Fisheries Fund (EMFF): before you apply",
           "expected_sha256": "771b0e7a1fc674be03f320306707bf2795ddad523d2f7cfb490857dceb00ddd6"
         }
       }
@@ -8050,6 +8059,58 @@
     "hf-frozen-20261211": {
       "plan": "frozen-source-verified-20261211/hf.json",
       "family": "hf",
+      "pinned_only": true
+    },
+    "figshare-current": {
+      "plan": "global-expansion-20261024/figshare-public-api-bootstrap-20261027.json",
+      "family": "figshare",
+      "include": [
+        "figshare-oai-sets"
+      ],
+      "historical_restore": false
+    },
+    "ilri-current": {
+      "plan": "global-expansion-20261024/ilri-entry-evidence-20261028.json",
+      "family": "ilri",
+      "include": [
+        "rights"
+      ],
+      "historical_restore": false
+    },
+    "benchmark-the-crop": {
+      "plan": "frozen-source-verified-20261211/defense-benchmark-archives.json",
+      "family": "the-crop",
+      "include": [
+        "45e44ca016428f4b74436d9b"
+      ],
+      "historical_restore": false,
+      "pinned_only": true
+    },
+    "benchmark-agrieval": {
+      "plan": "frozen-source-verified-20261211/defense-benchmark-archives.json",
+      "family": "agrieval",
+      "include": [
+        "ff46f13101922c9c00c75474"
+      ],
+      "historical_restore": false,
+      "pinned_only": true
+    },
+    "benchmark-agmmu": {
+      "plan": "frozen-source-verified-20261211/defense-benchmark-archives.json",
+      "family": "agmmu",
+      "include": [
+        "2a12a55a6d6bc8a65c59ab4e"
+      ],
+      "historical_restore": false,
+      "pinned_only": true
+    },
+    "benchmark-lived": {
+      "plan": "frozen-source-verified-20261211/defense-benchmark-archives.json",
+      "family": "lived",
+      "include": [
+        "0fa97a7a0f8f5a2919b9eacd"
+      ],
+      "historical_restore": false,
       "pinned_only": true
     }
   }

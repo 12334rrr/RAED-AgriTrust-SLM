@@ -3,17 +3,20 @@ from __future__ import annotations
 
 from http.server import ThreadingHTTPServer
 from collections import Counter
+import csv
 import hashlib
 import html
 import json
 import os
 import subprocess
 from pathlib import Path
+from io import StringIO
 import stat
 from threading import RLock
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 from .data import DashboardError, RUN_RE, Snapshot
+from .defense import Defense, PAGES
 from .server import handler_for as research_handler_for
 from .pipeline_download import (PipelineDownloadError, PipelineDownloadManager, catalog,
                                 coverage, restore_summary)
@@ -66,6 +69,7 @@ class RawIndex:
                     receipts[entry["path"], entry["mtime_ns"], entry["bytes"]] = entry
                 except (OSError, ValueError, KeyError):
                     continue
+            receipt_paths = {key[0] for key in receipts}
             files, entries, formats, types, groups = [], {}, Counter(), Counter(), {}
             for folder, _dirs, names in os.walk(self.raw):
                 for name in names:
@@ -96,14 +100,29 @@ class RawIndex:
                                       and historical.get("source_id") == "pmc-oa-s3-metadata"
                                       and review.get("kind") == "pmc-fields")
                     permit = review if pinned_preview else receipt if receipt and receipt.get("display") else None
+                    if permit is receipt and receipt and source_id == "pmc-oa-s3-metadata":
+                        try:
+                            if info.st_size > 64 * 1024:
+                                raise ValueError("metadata exceeds preview size")
+                            pmc_fields(path.read_bytes(), path)
+                        except (OSError, ValueError):
+                            permit = None
+                        else:
+                            permit = {**receipt, "kind": "pmc-fields"}
                     dataset = entry.get("dataset", "")
                     item = {"path": relative.as_posix(), "bytes": info.st_size,
                             "mtime_ns": info.st_mtime_ns, "source_id": source_id, "family": family,
-                            "version": entry.get("version") or version, "upstream": entry.get("upstream"),
+                            "registered_at": entry.get("registered_at"), "name": entry.get("display_name"),
+                            "save": bool(receipt and receipt.get("save")),
+                            "licence": entry.get("licence"), "source_title": entry.get("source_title"),
+                            "preview_kind": permit.get("kind") if permit else None,
+                            "version": entry.get("version") or version, "upstream": entry.get("upstream") or (
+                                f"https://pmc-oa-opendata.s3.amazonaws.com/metadata/{path.name}" if pinned_preview else None),
                             "format": self._format(path), "type": file_type(path), "previewable": permit is not None,
                             "dataset": dataset, "scope": scope_label(family, dataset),
                             "sha256": receipt["sha256"] if receipt else old_pin if frozen else None,
-                            "status": "verified" if receipt or pinned_preview else "historical" if frozen else "unverified"}
+                            "status": ("verified" if receipt or pinned_preview else "historical" if frozen
+                                       else "changed" if rel in receipt_paths else "unverified")}
                     files.append(item)
                     if permit:
                         entries[item["path"]] = permit
@@ -193,8 +212,14 @@ class RawIndex:
             fields = pmc_fields(body, path)
             return {"path": rel, "bytes": before.st_size, "fields": fields, "truncated": False,
                     "text": json.dumps(fields, indent=2), "mode": "fields"}
+        encoding = entry.get("text_encoding", "utf-8")
+        if path.suffix.lower() == ".csv" and len(body) <= _PREVIEW_BYTES:
+            rows = [row for row in csv.reader(StringIO(body.decode(encoding))) if any(cell.strip() for cell in row)]
+            return {"path": rel, "bytes": before.st_size, "text": "", "mode": "table",
+                    "rows": [row[:24] for row in rows[:30]],
+                    "truncated": len(rows) > 30 or any(len(row) > 24 for row in rows)}
         return {"path": rel, "bytes": before.st_size, "truncated": len(body) > _PREVIEW_BYTES,
-                "text": body[:_PREVIEW_BYTES].decode("utf-8", errors="replace"), "mode": "text"}
+                "text": body[:_PREVIEW_BYTES].decode(encoding, errors="replace"), "mode": "text"}
 
 
 DEFENSE_PAGE = """<!doctype html>
@@ -330,7 +355,9 @@ PAGE = """<!doctype html>
 
 def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapshot | None = None,
                 *, run_id: str = "rebuild-20261020-01-full"):
-    ResearchHandler = research_handler_for(snapshot, root=index.root, pipeline_jobs=jobs, index_path="/")
+    ResearchHandler = research_handler_for(snapshot, root=index.root, pipeline_jobs=jobs, index_path="/research")
+    defense = Defense(index, jobs)
+    static = Path(__file__).parent / "static"
 
     class RawHandler(ResearchHandler):
         server_version = "AgriTrustRaw/1"
@@ -387,11 +414,17 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                 body = PAGE.replace("<body>", f'<body class="{classes}">', 1) if self._embedded_raw else PAGE
                 self.send_bytes(body.encode("utf-8"), "text/html; charset=utf-8")
                 return
-            if parsed.path == "/defense":
+            if parsed.path in PAGES:
+                body = (static / "defense.html").read_text(encoding="utf-8")
+                self.send_bytes(body.encode("utf-8"), "text/html; charset=utf-8")
+                return
+            if parsed.path == "/defense-legacy":
                 index.refresh()
                 self.send_bytes(defense_page(index, jobs), "text/html; charset=utf-8")
                 return
-            assets = {"/assets/raw-recovery.js": "text/javascript", "/assets/raw-console.css": "text/css"}
+            assets = {"/assets/raw-recovery.js": "text/javascript", "/assets/raw-console.css": "text/css",
+                      "/assets/defense.js": "text/javascript", "/assets/defense.css": "text/css",
+                      "/assets/defense-download.js": "text/javascript", "/assets/defense-browse.js": "text/javascript"}
             if parsed.path in assets:
                 asset = Path(__file__).parent / "static" / Path(parsed.path).name
                 self.send_bytes(asset.read_bytes(), assets[parsed.path] + "; charset=utf-8")
@@ -400,6 +433,9 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                 self.send_json({"error": "请从原始数据页查看本机文件与已获准的内容。", "url": "/raw"}, 410)
                 return
             query = parse_qs(parsed.query, keep_blank_values=True)
+            if parsed.path.startswith("/api/defense/"):
+                self.defense_get(parsed.path.removeprefix("/api/defense/"), query)
+                return
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-agritrust-raw-only", "mode": "raw-only",
@@ -458,11 +494,56 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
             except OSError:
                 self.send_json({"error": "本地原始文件不可读取。"}, 503)
 
+        def defense_get(self, action, query):
+            try:
+                if action == "overview":
+                    result = defense.overview()
+                elif action == "sources":
+                    result = defense.sources()
+                elif action == "jobs":
+                    result = {"jobs": defense.recent_jobs()}
+                elif action == "job":
+                    result = defense.job(jobs.status(self.arg(query, "id")), include_items=True)
+                elif action == "files":
+                    offset = int(self.arg(query, "offset", "0"))
+                    if offset < 0:
+                        raise ValueError("分页无效")
+                    result = defense.page(query=self.arg(query, "q"), family=self.arg(query, "family"), offset=offset,
+                                          fmt=self.arg(query, "format"), job_id=self.arg(query, "job"),
+                                          state=self.arg(query, "state"))
+                elif action == "detail":
+                    _, result = defense.detail(self.arg(query, "id"))
+                elif action == "preview":
+                    result = defense.preview(self.arg(query, "id"))
+                elif action == "save":
+                    name, body = defense.save(self.arg(query, "id"))
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(name, safe=""))
+                    self.send_header("Content-Length", str(len(body)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                else:
+                    self.send_json({"error": "没有这个看板入口。"}, 404)
+                    return
+                self.send_json(result)
+            except FileNotFoundError:
+                self.send_json({"error": "该原件已移除，或不在当前本机库存中。"}, 404)
+            except PipelineDownloadError as error:
+                self.send_json({"error": str(error)}, 400)
+            except ValueError:
+                self.send_json({"error": "无法查看该内容。请核对筛选条件、查看权限与校验状态。"}, 400)
+            except (OSError, KeyError):
+                self.send_json({"error": "本机数据暂时不可读取。请刷新库存后再试。"}, 503)
+
         def do_POST(self):
             if not self.authorized():
                 return
             parsed = urlsplit(self.path)
-            if not parsed.path.startswith("/api/pipeline-download/"):
+            if not parsed.path.startswith(("/api/pipeline-download/", "/api/defense/")):
                 self.send_json({"error": "原始数据看板只提供只读浏览；下载走采集流水线接口。"}, 405)
                 return
             try:
@@ -480,7 +561,21 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                         raise ValueError("只接受任务 ID。")
                 if not isinstance(body, dict):
                     raise ValueError("请求必须是 JSON 对象。")
-                if parsed.path == "/api/pipeline-download/refresh":
+                if parsed.path == "/api/defense/quote":
+                    result = defense.quote(body)
+                elif parsed.path == "/api/defense/start":
+                    result = defense.start(body)
+                elif parsed.path in {"/api/defense/cancel", "/api/defense/retry"}:
+                    if set(body) != {"job_id"} or not isinstance(body["job_id"], str):
+                        raise PipelineDownloadError("请选择有效的下载任务。")
+                    operation = jobs.cancel if parsed.path.endswith("/cancel") else jobs.retry
+                    result = defense.job(operation(body["job_id"]))
+                elif parsed.path == "/api/defense/refresh":
+                    if body:
+                        raise PipelineDownloadError("刷新不接受参数。")
+                    index.refresh()
+                    result = {"ok": True}
+                elif parsed.path == "/api/pipeline-download/refresh":
                     if body:
                         raise ValueError("刷新不接受参数。")
                     index.refresh()
@@ -501,7 +596,10 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                     return
                 self.send_json(result)
             except (PipelineDownloadError, ValueError) as error:
-                self.send_json({"error": str(error)}, 400)
+                message = str(error)
+                if parsed.path.startswith("/api/defense/") and not isinstance(error, PipelineDownloadError):
+                    message = "请求无效，或本机配置已改变。请刷新后重试。"
+                self.send_json({"error": message}, 400)
             except OSError:
                 self.send_json({"error": "本机采集服务暂时不可用。"}, 503)
 

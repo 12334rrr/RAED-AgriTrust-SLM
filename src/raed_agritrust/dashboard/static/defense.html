@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgriTrust · 开题答辩看板</title>
+  <link rel="stylesheet" href="/assets/defense.css">
+  <script type="module" src="/assets/defense.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">A</span><span>AgriTrust<small>农业可信咨询研究</small></span></a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="/defense">答辩总览</a><a href="/get-data">数据下载</a><a href="/browse">数据浏览</a><a href="/research-materials">研究资料</a>
+      </nav>
+      <a href="/help" class="help-link">使用帮助</a>
+      <button id="menu" class="secondary menu-button" aria-haspopup="dialog">菜单</button>
+    </div>
+  </header>
+  <dialog id="navigation" aria-labelledby="nav-title">
+    <header class="dialog-head"><h2 id="nav-title">导航</h2><form method="dialog"><button class="secondary">关闭</button></form></header>
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <a href="/defense">答辩总览</a><a href="/get-data">数据下载</a><a href="/browse">数据浏览</a><a href="/research-materials">研究资料</a><a href="/help">使用帮助</a>
+    </nav>
+  </dialog>
+  <main id="main" tabindex="-1" class="shell">
+    <section id="guide" class="guide" aria-label="第一次使用引导" hidden>
+      <div><strong id="guide-label"></strong><p id="guide-text"></p></div>
+      <div class="actions"><button id="guide-next">下一步</button><button id="guide-dismiss" class="secondary">退出引导</button></div>
+    </section>
+    <div id="overview">
+      <section class="hero">
+        <div>
+          <p class="kicker">开题答辩 · 研究与实物演示</p>
+          <h1>基于检索增强证据蒸馏的农业可信咨询小模型关键技术研究</h1>
+          <p class="lede">面向农户与基层农技推广人员，研究如何让小模型找到可靠农业证据，并在用药条件缺失、证据冲突或时效不明时澄清或拒答。</p>
+          <div class="actions"><button data-guide>开始演示</button><a class="button secondary" href="/browse">查看本机数据</a></div>
+        </div>
+        <aside class="hero-aside" aria-label="研究目标与路线">
+          <p class="kicker">研究目标</p>
+          <p class="hero-goal">让农业咨询回答有出处、能核对、知边界。</p>
+          <ol class="route"><li>获取原件与核验许可</li><li>组织知识库与检索证据</li><li>证据接地蒸馏与小模型训练</li><li>检索、幻觉及农药安全评测</li></ol>
+        </aside>
+      </section>
+      <section class="section" aria-labelledby="stock-title">
+        <div class="section-head"><div><h2 id="stock-title">本机已校验库存</h2><p id="stock-stamp" role="status">正在读取本机库存…</p></div><a href="/get-data#tasks">查看下载记录 →</a></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="two-col" id="chart-box" hidden>
+          <section class="panel"><h3>分来源文件数</h3><div id="sources-chart"></div></section>
+          <section class="panel"><h3>文件格式分布</h3><div id="formats-chart"></div></section>
+        </div>
+        <p class="muted" id="stock-note"></p>
+      </section>
+      <section class="section" aria-labelledby="status-title">
+        <div class="section-head"><div><h2 id="status-title">研究成果与验收状态</h2><p>课题指标以任务书和实证记录为准。历史审计日期为 2026-11-16。</p></div><a href="/research-materials">打开研究资料 →</a></div>
+        <div class="two-col">
+          <article class="panel"><h3>已具备的研究基础</h3><p>原件获取与留证、候选语料加工、检索基线和评测构造入口已实现。</p><p>历史送审包含 1,011,524 条工程片段，其中 682,513 条按冻结机器规则入选，严格资格视图正式放行为 0 条。</p></article>
+          <article class="panel"><h3>仍待实证的指标</h3><p>R1 知识片段 ≥100 万；R2 Hit@5 ≥85%；R3 蒸馏 ≥2 万条且接地率 ≥90%；R4 评测 ≥500 题，其中农药 ≥100 题，覆盖至少 4 类。</p><p>R5–R7 的学生模型、单卡 48 GB 推理、准确率和幻觉指标尚无验收实测。R7 原文口径待确认。</p></article>
+        </div>
+      </section>
+    </div>
+    <div id="download" hidden>
+      <div class="page-head"><h1>数据下载</h1><p>从登记来源获取原件。请求源站需要联网，完成校验后可在本机浏览。</p></div>
+      <section class="panel demo">
+        <div><h2>推荐演示小样本</h2><p>PMC 文章元数据、CGSpace 开放许可文献和 GOV.UK 渔业公开报表模板各 1 个，便于对照来源和权限。</p></div>
+        <button id="choose-demo" disabled>选用这组样本</button>
+      </section>
+      <form id="download-form" class="section">
+        <div class="two-col form-grid">
+          <section class="panel" aria-labelledby="find-source">
+            <h2 id="find-source">选来源</h2>
+            <label for="source-search">搜索来源</label><input type="search" id="source-search" placeholder="名称、机构或格式">
+            <p id="selection" class="muted" aria-live="polite"></p>
+            <div id="source-list"><p>正在读取来源目录…</p></div>
+          </section>
+          <section class="panel" aria-labelledby="setup-title">
+            <h2 id="setup-title">设置数量与预估</h2>
+            <label for="amount">每个来源的数量</label>
+            <input id="amount" type="number" min="1" max="200" step="1" value="1" required aria-describedby="limit-note">
+            <p id="limit-note" class="muted">整包按包计数，每批最多选择 8 个来源。相同落盘对象只执行一次。</p>
+            <details><summary>高级设置</summary><label for="file-format">按格式选择</label><select id="file-format"><option value="">所有格式</option></select>
+              <label for="first">每个来源从第几个对象开始</label><input type="number" id="first" min="1" value="1" step="1" required>
+              <p class="muted">沿发布批次的登记顺序选择，推荐对象排在前面。</p>
+            </details>
+            <div class="actions"><button id="estimate" disabled type="submit">计算预计占用</button></div>
+            <p id="plan-error" class="notice error" role="alert" hidden></p>
+            <div id="plan-result" hidden aria-live="polite"></div>
+          </section>
+        </div>
+      </form>
+      <section id="tasks" class="section" aria-labelledby="tasks-title"><div class="section-head"><div><h2 id="tasks-title">下载记录</h2><p>各来源独立执行。任务在刷新和重启后可再次查看。</p></div></div>
+        <div id="task-list"><p>正在读取任务…</p></div>
+      </section>
+      <p class="muted"><a href="/raw#download">历史版本维护</a> · 查看冻结基线的恢复方案和覆盖范围。</p>
+    </div>
+    <div id="browse" hidden>
+      <div class="page-head"><h1>数据浏览</h1><p>按来源、格式和校验状态浏览本机原件。内容预览与原件保存依授权开放。</p></div>
+      <div id="job-filter" class="notice" hidden></div>
+      <form id="browse-form" class="panel filters">
+        <label>搜索文件名<input id="search-file" name="q" type="search" placeholder="输入文件名或资料名称"></label>
+        <label>来源<select id="browse-family" name="family"><option value="">全部来源</option></select></label>
+        <label>文件格式<select id="browse-format" name="format"><option value="">所有格式</option></select></label>
+        <label>库存状态<select name="state"><option value="">全部状态</option><option value="verified">已校验</option><option value="historical">历史登记</option><option value="unverified">等待校验</option><option value="changed">校验需重做</option></select></label>
+        <div class="actions"><button type="submit">筛选</button><a class="button secondary" href="/browse">清除条件</a><button id="refresh-stock" class="secondary" type="button">刷新库存</button></div>
+      </form>
+      <div class="section-head"><h2>本机文件</h2><p id="files-count" role="status">正在读取…</p></div>
+      <div id="files"></div><nav class="actions pager" id="paging" aria-label="文件分页"></nav>
+      <dialog id="file-dialog" aria-labelledby="file-title">
+        <header class="dialog-head"><h2 id="file-title">查看原件</h2><form method="dialog"><button class="secondary">关闭</button></form></header>
+        <div id="file-body"></div>
+      </dialog>
+    </div>
+    <div id="research" hidden>
+      <div class="page-head"><h1>研究资料</h1><p>查阅研究快照、加工阶段、资格证据与项目交付。各入口按本机发布状态提供数据。</p></div>
+      <div class="two-col">
+        <section class="panel"><h2>语料与检索</h2>
+          <ul class="link-list"><li><a href="/research#overview">研究数据总览</a></li><li><a href="/research#knowledge">当前统一语料</a></li><li><a href="/research#wiki">维基百科正文</a></li><li><a href="/library">可用资料库</a></li><li><a href="/research#browse">快照与原始文件</a></li></ul>
+        </section>
+        <section class="panel"><h2>资格与评测</h2>
+          <ul class="link-list"><li><a href="/research#acceptance">达标与校验</a></li><li><a href="/research#quality">质量与用途</a></li><li><a href="/quality-data">原文资格加工</a></li><li><a href="/data-foundation">逐用途数据交付</a></li><li><a href="/r1-qualification">R1 资格证据</a></li><li><a href="/expert-review">专家送审包</a></li><li><a href="/qualification">资格与发布校验</a></li></ul>
+        </section>
+        <section class="panel"><h2>加工与交付</h2>
+          <ul class="link-list"><li><a href="/research#acquisition">获取进度</a></li><li><a href="/research#sources">来源与画像</a></li><li><a href="/research#storage">存储与运行</a></li><li><a href="/research#gallery">图表总览</a></li><li><a href="/training-data">训练数据</a> · <a href="/text-training">段落训练数据</a></li><li><a href="/download">加工数据下载</a></li></ul>
+        </section>
+        <section class="panel"><h2>历史版本维护</h2>
+          <ul class="link-list"><li><a href="/raw">原始数据观测台</a></li><li><a href="/raw#download">原始库存恢复</a></li><li><a href="/defense-legacy">历史答辩快照</a></li></ul>
+        </section>
+      </div>
+    </div>
+    <div id="help" hidden>
+      <div class="page-head"><h1>使用帮助</h1><p>在本机查看研究概况、下载来源原件并核对结果。</p><button data-guide>重新打开引导</button></div>
+      <div class="two-col">
+        <section class="panel"><h2>两分钟答辩操作</h2><ol class="help-steps">
+          <li>在答辩总览讲研究问题、路线和当前库存。</li><li>去数据下载，选用推荐小样本并核对每个来源的数量和预计字节。</li>
+          <li>开始下载，查看各来源的下载记录和校验对象数。</li><li>点击「查看本次获取的数据」，打开任一文件，核对发布链接、校验时间和 SHA-256。获准文件可预览或保存。</li>
+        </ol></section>
+        <section class="panel"><h2>数字与权限</h2><p>已校验文件数计本机落盘文件。一个整包计一个文件与一个归档包。浏览记录数计直接可预览的 PMC 条目。字节数为原件实际大小。</p><p>预计新增量按登记长度与上限计算。系统保留原件字节，解压校验按流读取，下载任务不展开成员到磁盘。</p><p>预览为有限长度的文本或公开元数据字段。原件保存独立按源授权开放，状态以详情为准。</p></section>
+        <section class="panel"><h2>网络与失败处理</h2><p>总览、帮助与已校验原件可离线查看。源站失败时，保留成功任务，可在下载记录重试失败任务，或选择其他获准来源。</p><p>开场前已有库存时，展示原件详情的本机登记日期和状态。若库存为空，仍可讲解来源目录、预估与研究路线。</p></section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell footer"><span>RAED-AgriTrust-SLM · 本机看板</span><a href="/help">操作与口径说明</a></footer>
+</body>
+</html>

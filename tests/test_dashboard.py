@@ -93,7 +93,7 @@ class DashboardTests(unittest.TestCase):
             with urlopen(base + "/api/records?limit=1") as response:
                 self.assertEqual(json.load(response)["total"], 3)
             with urlopen(base + "/acquisition") as response:
-                self.assertEqual(response.url, base + "/#acquisition")
+                self.assertEqual(response.url, base + "/research#acquisition")
             with self.assertRaises(HTTPError) as error:
                 urlopen(Request(base + "/api/records", headers={"Origin": "https://example.invalid"}))
             self.assertEqual(error.exception.code, 403)

@@ -43,7 +43,8 @@ def freeze_entry(root: Path, spec: dict) -> dict:
             "sha256": sha, "registered_at": now()}
 
 
-def register_batch(root: Path, specs: list[dict], *, dry_run: bool = False) -> dict:
+def register_batch(root: Path, specs: list[dict], *, dry_run: bool = False,
+                   preserve_existing: bool = False) -> dict:
     root = root.resolve()
     manifest = root / "data/manifests/dashboard-raw-extensions.json"
     lock = manifest.with_suffix(".lock")
@@ -65,6 +66,10 @@ def register_batch(root: Path, specs: list[dict], *, dry_run: bool = False) -> d
             if rel in seen:
                 raise ValueError("batch contains duplicate paths")
             seen.add(rel)
+            if preserve_existing and rel in existing:
+                raw_path(root, rel)
+                unchanged.append(rel)
+                continue
             try:
                 entry = freeze_entry(root, spec)
             except FileNotFoundError:

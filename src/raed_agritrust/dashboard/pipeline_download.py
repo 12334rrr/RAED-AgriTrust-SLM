@@ -29,7 +29,7 @@ import uuid
 SCHEMA = "public-acquisition-queue-v1"
 _SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]{2,90}$")
 _SAFE_OBJECT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,120}$")
-_ACTIVE = {"queued", "starting", "running", "cancelling"}
+_ACTIVE = {"queued", "starting", "running", "validating", "cancelling"}
 _TERMINAL = {"completed", "partial", "failed", "cancelled", "interrupted", "permission_denied", "version_unavailable"}
 
 
@@ -93,6 +93,8 @@ def _objects(source_id: str, source: Source) -> list[dict]:
             continue
         item["dashboard_preview"] = key in source.entry.get("preview", [])
         item["dashboard_version"] = source.plan["run_id"]
+        if key in source.entry.get("save", ()):
+            item["dashboard_save"] = True
         result.append(item)
     return result
 
@@ -150,10 +152,11 @@ def _replay_path(source_id: str, obj: dict) -> str:
     return f"data/raw/pipeline-download/{source_id}/{object_id}{suffix}"
 
 
-def build_plan(root, source_id: str, object_id: str | None = None) -> tuple[Path, dict]:
+def build_plan(root, source_id: str, object_id: str | None = None, *,
+               selected: tuple[str, ...] = ()) -> tuple[Path, dict]:
     """Build a deterministic, ID-selected acquisition plan without network access."""
     root = _root(root)
-    if source_id == "restore-all" and object_id is None:
+    if source_id == "restore-all" and object_id is None and not selected:
         return build_restore_plan(root)
     source = _source_plan(root, source_id)
     objects = _objects(source_id, source)
@@ -161,9 +164,16 @@ def build_plan(root, source_id: str, object_id: str | None = None) -> tuple[Path
         if not _SAFE_OBJECT.fullmatch(object_id):
             raise PipelineDownloadError("对象 ID 不合法。")
         objects = [obj for obj in objects if obj["object_id"] == object_id]
+    elif selected:
+        ids = set(selected)
+        objects = [obj for obj in objects if obj["object_id"] in ids]
+        if len(objects) != len(ids) or len(ids) != len(selected):
+            raise PipelineDownloadError("来源对象已经变化，请重新预检。")
     if not objects:
         raise PipelineDownloadError("当前来源没有符合权限和版本约束的对象。")
     plan = {**source.plan, "objects": objects, "dashboard_snapshot": True}
+    if selected:
+        plan["dashboard_publish_extensions"] = True
     seed = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()[:12]
     plan["run_id"] = _ui_run_id(source_id, object_id, seed)
     budget = sum(obj["max_bytes"] for obj in objects)
@@ -199,6 +209,8 @@ def build_restore_plan(root: Path) -> tuple[Path, dict]:
         raise PipelineDownloadError("缺少冻结基线覆盖表。")
     excluded = set(report.get("outside_baseline", [])) | set(report.get("known_unavailable", {}))
     for key, source in configs.items():
+        if source.entry.get("historical_restore") is False:
+            continue
         sources.update({item["source_id"]: item for item in source.plan["sources"]})
         for obj in _objects(key, source):
             if not obj.get("expected_sha256") or obj.get("expected_bytes") is None:
@@ -281,7 +293,8 @@ def progress(root, plan: dict) -> dict:
             "state": state,
             "dataset": str(spec.get("dataset", "")),
         })
-    percent = round(100 * downloaded / expected, 1) if expected else None
+    exact = bool(targets) and all(t["size_exact"] for t in targets)
+    percent = round(100 * downloaded / expected, 1) if expected and exact else None
     return {"transferred_bytes": downloaded, "expected_bytes": expected,
             "percent": percent, "targets": targets}
 
@@ -410,24 +423,28 @@ class PipelineDownloadManager:
         saved = {key: job[key] for key in
                  ("id", "source_id", "object_id", "status", "created_at", "finished_at",
                   "returncode", "error", "plan_path")}
+        saved["received_bytes"] = job.get("received_bytes", 0)
         atomic_json(self._directory / f"_{job['id']}.json", saved)
 
     def sources(self) -> dict:
         return catalog(self.root)
 
-    def _active_job(self, source_id: str, object_id: str | None) -> dict | None:
-        for job in self._jobs.values():
-            if job["source_id"] == source_id and job.get("object_id", "") == (object_id or "") and job["status"] in _ACTIVE:
-                return job
-        return None
+    def _active_job(self, run_id: str) -> dict | None:
+        return next((job for job in self._jobs.values()
+                     if job["status"] in _ACTIVE and job["plan"]["run_id"] == run_id), None)
 
     def start(self, source_id: str, object_id: str | None = None) -> dict:
-        plan_path, plan = build_plan(self.root, source_id, object_id)
+        return self.start_plan(source_id, object_id, *build_plan(self.root, source_id, object_id))
+
+    def start_plan(self, source_id: str, object_id: str | None, plan_path: Path, plan: dict,
+                   *, request_id: str | None = None) -> dict:
         with self._lock:
-            active = self._active_job(source_id, object_id)
+            if request_id and request_id in self._jobs:
+                return self.status(request_id)
+            active = self._active_job(plan["run_id"])
             if active is not None:
                 return self._public(active)
-            job_id = uuid.uuid4().hex[:12]
+            job_id = request_id or uuid.uuid4().hex[:12]
             job = {
                 "id": job_id,
                 "source_id": source_id,
@@ -480,7 +497,9 @@ class PipelineDownloadManager:
             else:
                 job["status"] = "running"
             self._save(job)
-        threading.Thread(target=self._pump, args=(job_id,), daemon=True).start()
+        pump = threading.Thread(target=self._pump, args=(job_id,), daemon=True)
+        job["_pump"] = pump
+        pump.start()
         threading.Thread(target=self._watch, args=(job_id,), daemon=True).start()
         return self._public(job)
 
@@ -490,9 +509,29 @@ class PipelineDownloadManager:
             proc = job.get("proc")
         if proc is None or proc.stdout is None:
             return
-        for line in proc.stdout:
-            with self._lock:
-                job["log"].append(line.rstrip()[:300])
+        log_path = self._directory / f"_{job_id}.log"
+        with log_path.open("a", encoding="utf-8") as log, proc.stdout:
+            for line in proc.stdout:
+                log.write(line)
+                log.flush()
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    event = {}
+                with self._lock:
+                    job["log"].append(line.rstrip()[:300])
+                    if not isinstance(event, dict):
+                        continue
+                    phase = event.get("phase")
+                    if phase == "validating" and job["status"] == "running":
+                        job["status"] = "validating"
+                    if type(event.get("received")) is int:
+                        job["inflight_bytes"] = event["received"]
+                    if type(event.get("transferred")) is int and "object" in event:
+                        job["received_bytes"] = job.get("received_bytes", 0) + event["transferred"]
+                        job["inflight_bytes"] = 0
+                        if job["status"] == "validating":
+                            job["status"] = "running"
 
     def _refresh(self, job_id: str) -> None:
         with self._lock:
@@ -540,6 +579,9 @@ class PipelineDownloadManager:
             if returncode is not None:
                 break
             time.sleep(0.5)
+        pump = self._jobs[job_id].get("_pump")
+        if pump is not None:
+            pump.join(timeout=1)
         with self._lock:
             job = self._jobs[job_id]
             targets = job.get("targets", [])
@@ -561,7 +603,9 @@ class PipelineDownloadManager:
             if blocked and status != "cancelled":
                 error = f"基线另有 {blocked:,} 个文件缺少获准的恢复路径。 " + error
             job.update(status=status, error=error or ("" if status == "completed" else "采集未完成。"),
-                       returncode=returncode, finished_at=_now(), speed_bps=0.0)
+                       returncode=returncode, finished_at=_now(), speed_bps=0.0,
+                       received_bytes=job.get("received_bytes", 0) + job.get("inflight_bytes", 0),
+                       inflight_bytes=0)
             self._save(job)
 
     def _public(self, job: dict) -> dict:
@@ -585,9 +629,11 @@ class PipelineDownloadManager:
         with self._lock:
             return self._public(job)
 
-    def jobs(self, target_limit: int | None = None) -> list[dict]:
+    def jobs(self, target_limit: int | None = None, *, recent: int | None = None) -> list[dict]:
         with self._lock:
             ids = list(self._jobs)
+        if recent is not None:
+            ids = ids[-recent:]
         result = [self.status(job_id) for job_id in ids]
         if target_limit is not None:
             for job in result:
@@ -617,6 +663,7 @@ class PipelineDownloadManager:
             if job is None:
                 raise PipelineDownloadError("下载任务不存在或看板已重启。")
             source_id, object_id = job["source_id"], job.get("object_id") or None
+            plan_path, plan = self.root / job["plan_path"], job["plan"]
         old = self.status(job_id)
         if old["status"] in _ACTIVE:
             self.cancel(job_id)
@@ -626,7 +673,7 @@ class PipelineDownloadManager:
                 time.sleep(0.1)
             else:
                 raise PipelineDownloadError("原任务仍在取消，请等待结束后重试。")
-        return self.start(source_id, object_id)
+        return self.start_plan(source_id, object_id, plan_path, plan)
 
 
 def sys_executable() -> str:

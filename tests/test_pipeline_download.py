@@ -137,10 +137,10 @@ class PipelineDownloadContract(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             manager = pd.PipelineDownloadManager(Path(tmp))
             for source_id in ("restore-all", "test-source"):
-                job = {"source_id": source_id, "object_id": "", "status": "running"}
+                job = {"source_id": source_id, "status": "running", "plan": {"run_id": source_id + "-test"}}
                 manager._jobs[source_id] = job
-                self.assertIs(manager._active_job(source_id, None), job)
-                self.assertIsNone(manager._active_job(source_id, "specific-object"))
+                self.assertIs(manager._active_job(source_id + "-test"), job)
+                self.assertIsNone(manager._active_job(source_id + "-different-plan"))
 
     def test_public_job_exposes_browser_compatible_job_id(self):
         manager = pd.PipelineDownloadManager(ROOT)
