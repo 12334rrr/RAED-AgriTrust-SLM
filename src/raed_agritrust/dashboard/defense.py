@@ -100,6 +100,8 @@ def file_id(path):
 def error_message(error):
     value = str(error or "").lower()
     for clues, message in (
+        (("已取消",), "任务已取消。重试时会复用已校验文件和可续传分片。"),
+        (("服务已重启",), "服务重启时任务尚未结束。可按原选择重试。"),
         (("disk", "reserve", "no space", "磁盘"), "本机空间不足。请释放空间或减少下载数量。"),
         (("429", "rate limit"), "源站正在限流。稍后重试，或选择其他来源。"),
         (("403", "401", "blocked_access", "权限"), "源站拒绝访问。请选择其他获准来源或核对授权。"),
@@ -288,13 +290,15 @@ class Defense:
         number = row.get("target_count", len(items))
         completed = sum(t["state"] == "verified" for t in items)
         failed = sum(bool(t.get("error")) for t in items)
-        data = {"id": row["job_id"], "name": LABELS.get(row["source_id"], "历史库存恢复"),
+        source_id = row["source_id"]
+        name = next((s["name"] for s in self._catalog()["items"] if s["id"] == source_id), "历史库存恢复")
+        data = {"id": row["job_id"], "name": name,
                 "status": row["status"], "created": row["created_at"], "finished": row["finished_at"],
                 "count": number, "completed": completed, "failed": failed, "received_or_reused": row.get("transferred_bytes", 0),
                 "received": row.get("received_bytes", 0) + row.get("inflight_bytes", 0),
                 "error": error_message(row["error"]), "byte_percent": row.get("percent")}
         if include_items:
-            data["items"] = [{"name": safe_name(t["relative_path"]), "state": t["state"],
+            data["items"] = [{"name": display_name({"path": t["relative_path"], "dataset": t["dataset"]}), "state": t["state"],
                               "error": error_message(t.get("error"))} for t in items[:MAX_COUNT]]
         return data
 

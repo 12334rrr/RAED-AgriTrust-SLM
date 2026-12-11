@@ -215,7 +215,7 @@ class RawIndex:
         encoding = entry.get("text_encoding", "utf-8")
         if path.suffix.lower() == ".csv" and len(body) <= _PREVIEW_BYTES:
             rows = [row for row in csv.reader(StringIO(body.decode(encoding))) if any(cell.strip() for cell in row)]
-            return {"path": rel, "bytes": before.st_size, "text": "", "mode": "table",
+            return {"path": rel, "bytes": before.st_size, "text": body.decode(encoding), "mode": "table",
                     "rows": [row[:24] for row in rows[:30]],
                     "truncated": len(rows) > 30 or any(len(row) > 24 for row in rows)}
         return {"path": rel, "bytes": before.st_size, "truncated": len(body) > _PREVIEW_BYTES,

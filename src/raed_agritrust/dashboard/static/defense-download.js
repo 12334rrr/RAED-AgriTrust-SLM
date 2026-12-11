@@ -190,8 +190,9 @@ export async function mountDownload() {
     const progress = el('progress');
     const percent = job.count ? Math.round(100 * job.completed / job.count) : 0;
     progress.max = 100;
-    if (job.count) progress.value = percent;
-    progress.setAttribute('aria-label','已校验对象 ' + job.completed + '，计划对象 ' + job.count);
+    const uncertain = job.byte_percent == null && active.has(job.status);
+    if (job.count && !uncertain) progress.value = percent;
+    progress.setAttribute('aria-label', uncertain ? '正在获取，总字节未知' : '已校验对象 ' + job.completed + '，计划对象 ' + job.count);
     const measured = job.byte_percent == null ? '源站总字节未定' : '计划字节就绪 ' + job.byte_percent + '%';
     card.append(progress,el('p','已校验 ' + job.completed + ' / ' + job.count + ' 个（' + percent + '%） · ' +
       '本次已接收 ' + bytes(job.received) + ' · 本机就绪 ' + bytes(job.received_or_reused) + ' · ' + measured,'muted'));
@@ -225,7 +226,7 @@ export async function mountDownload() {
     card.append(details);
     return card;
   }
-  let pollRequest = 0;
+  let pollRequest = 0, initialTaskLink = location.hash.startsWith('#task-') ? location.hash.slice(1) : '';
   async function poll() {
     const current = ++pollRequest;
     const host = $('task-list');
@@ -250,6 +251,10 @@ export async function mountDownload() {
         }
       });
       host.replaceChildren(...(cards.length ? cards : [el('p','暂无下载任务。选用样本或从来源目录开始。','notice')]));
+      if (initialTaskLink) {
+        document.getElementById(initialTaskLink)?.scrollIntoView({block:'center'});
+        initialTaskLink = '';
+      }
       const restore = host.querySelector('[data-restore-focus]');
       restore?.querySelectorAll('button,a,summary')[Number(restore.dataset.restoreFocus)]?.focus({preventScroll:true});
     } catch (err) {
