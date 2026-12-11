@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from http.server import ThreadingHTTPServer
 from collections import Counter
+import csv
 import hashlib
 import html
 import json
@@ -51,14 +52,18 @@ class RawIndex:
     def refresh(self):
         with self._lock:
             approved = self._load_display()
+            sources = catalog(self.root)["items"]
+            reviewed = {path: pin for source in sources for path, pin in source["reviewed_previews"].items()}
+            demos = {source["id"]: obj["path"].removeprefix("data/raw/") for source in sources
+                     for obj in source["objects"] if obj["id"] == source["demo"]}
             if self._history_pending and any(self.raw.iterdir()):
                 try:
-                    self._historical = historical_entries(self.root, preview_paths=approved)
+                    self._historical = historical_entries(self.root, preview_paths=approved.keys() | reviewed.keys())
                 except (OSError, ValueError, KeyError, subprocess.SubprocessError):
                     pass
                 self._history_pending = False
             planned = {obj["path"]: (source["family"], source["run_id"])
-                       for source in catalog(self.root)["items"] for obj in source["objects"]}
+                       for source in sources for obj in source["objects"]}
             receipts = {}
             for path in runtime_receipts(self.root).glob("*/*.json"):
                 try:
@@ -67,6 +72,7 @@ class RawIndex:
                 except (OSError, ValueError, KeyError):
                     continue
             files, entries, formats, types, groups = [], {}, Counter(), Counter(), {}
+            type_bytes, image_formats = Counter(), Counter()
             for folder, _dirs, names in os.walk(self.raw):
                 for name in names:
                     if excluded_name(name):
@@ -96,6 +102,12 @@ class RawIndex:
                                       and historical.get("source_id") == "pmc-oa-s3-metadata"
                                       and review.get("kind") == "pmc-fields")
                     permit = review if pinned_preview else receipt if receipt and receipt.get("display") else None
+                    display_pin = reviewed.get(rel)
+                    if display_pin:
+                        permit = None
+                        if ((receipt or frozen) and entry.get("sha256") == display_pin["sha256"]
+                                and source_id == display_pin["source_id"] and info.st_size == display_pin["bytes"]):
+                            permit = {**display_pin, "mtime_ns": info.st_mtime_ns}
                     if permit and permit is receipt and source_id == "pmc-oa-s3-metadata":
                         try:
                             with path.open("rb") as handle:
@@ -106,30 +118,43 @@ class RawIndex:
                         else:
                             permit = {**receipt, "kind": "pmc-fields"}
                     dataset = entry.get("dataset", "")
+                    kind = file_type(path)
                     item = {"path": relative.as_posix(), "bytes": info.st_size,
                             "mtime_ns": info.st_mtime_ns, "source_id": source_id, "family": family,
                             "version": entry.get("version") or version, "upstream": entry.get("upstream"),
-                            "format": self._format(path), "type": file_type(path), "previewable": permit is not None,
+                            "format": self._format(path), "type": kind, "previewable": permit is not None,
                             "dataset": dataset, "scope": scope_label(family, dataset),
                             "sha256": receipt["sha256"] if receipt else old_pin if frozen else None,
                             "status": "verified" if receipt or pinned_preview else "historical" if frozen else "unverified"}
+                    if permit and display_pin:
+                        item.update({key: permit[key] for key in ("licence", "credit", "upstream")})
                     files.append(item)
                     if permit:
                         entries[item["path"]] = permit
                     group = groups.setdefault(family, {"name": family, "files": 0, "bytes": 0,
-                                                       "verified": 0, "historical": 0, "unverified": 0, "previewable": 0})
+                                                       "verified": 0, "historical": 0, "unverified": 0, "previewable": 0,
+                                                       "types": Counter(), "type_bytes": Counter(), "image_formats": Counter()})
                     group["files"] += 1
                     group["bytes"] += info.st_size
                     group[item["status"]] += 1
                     group["previewable"] += item["previewable"]
                     formats[item["format"]] += 1
-                    types[item["type"]] += 1
+                    types[kind] += 1
+                    type_bytes[kind] += info.st_size
+                    group["types"][kind] += 1
+                    group["type_bytes"][kind] += info.st_size
+                    if kind == "image":
+                        image_formats[item["format"]] += 1
+                        group["image_formats"][item["format"]] += 1
             self._preview = entries
             self.files = sorted(files, key=lambda entry: entry["path"])
             self.total_bytes = sum(item["bytes"] for item in files)
             self.groups = dict(sorted(groups.items(), key=lambda kv: kv[1]["bytes"], reverse=True))
             self.formats = formats.most_common()
             self.types = types.most_common()
+            self.type_bytes = type_bytes.most_common()
+            self.image_formats = image_formats.most_common()
+            self.samples = {name: path for name, path in demos.items() if path in entries}
             self.by_path = {item["path"]: item for item in files}
             self.file_states = {f"data/raw/{item['path']}": item["status"] for item in files}
 
@@ -137,6 +162,7 @@ class RawIndex:
         with self._lock:
             return {"schema": "raw-overview-v1", "files": len(self.files), "bytes": self.total_bytes,
                     "groups": self.groups, "formats": self.formats, "types": self.types,
+                    "type_bytes": self.type_bytes, "image_formats": self.image_formats, "samples": self.samples,
                     "previewable": len(self._preview), "status_counts": {
                         state: sum(group[state] for group in self.groups.values())
                         for state in ("verified", "historical", "unverified")
@@ -221,8 +247,20 @@ class RawIndex:
             fields = pmc_fields(body, path)
             return {"path": rel, "bytes": before.st_size, "fields": fields, "truncated": False,
                     "text": json.dumps(fields, indent=2), "mode": "fields"}
-        return {"path": rel, "bytes": before.st_size, "truncated": len(body) > _PREVIEW_BYTES,
-                "text": body[:_PREVIEW_BYTES].decode("utf-8", errors="replace"), "mode": "text"}
+        truncated = len(body) > _PREVIEW_BYTES
+        mode = entry.get("mode", "text")
+        encoding = "cp1252" if mode == "table" else "utf-8-sig"
+        content = body[:_PREVIEW_BYTES].decode(encoding, errors="replace")
+        result = {"path": rel, "bytes": before.st_size, "truncated": truncated, "text": content, "mode": "text"}
+        if mode == "table" and not truncated:
+            rows = list(csv.reader(content.splitlines(keepends=True)))
+            header_row = entry.get("header_row", 0)
+            if 0 <= header_row < len(rows):
+                records = [row for row in rows[header_row + 1:] if any(cell.strip() for cell in row)]
+                caption = " ".join(cell for row in rows[:header_row] for cell in row if cell.strip())
+                result.update(mode="table", caption=caption, columns=rows[header_row], rows=records[:20],
+                              rows_remaining=max(0, len(records) - 20))
+        return result
 
 
 DEFENSE_PAGE = """<!doctype html>
@@ -328,6 +366,10 @@ PAGE = """<!doctype html>
 <div class="card"><span>来源族 / 文件类型</span><b id="groupCount">—</b></div>
 <div class="card"><span>库存容量</span><b id="totalBytes">—</b></div>
 </div>
+<section class="panel raw-examples" aria-labelledby="examplesHeading">
+<div class="section-heading"><h2 id="examplesHeading">打开原件看看</h2><a href="/#download" target="_top">下载样例</a></div>
+<div class="sample-actions" id="previewSamples">正在读取可查看的原件…</div>
+</section>
 <div class="catalogue">
 <aside class="panel facets" aria-label="目录筛选">
 <div class="section-heading"><h2>来源族</h2><button id="resetFilters" class="link">清除筛选</button></div>
@@ -339,7 +381,9 @@ PAGE = """<!doctype html>
 <form class="toolbar" id="searchForm"><input id="query" type="search" aria-label="搜索路径或来源" placeholder="搜索路径、来源或数据集"><button class="ghost" type="submit">搜索</button>
 <label class="check"><input id="previewOnly" type="checkbox">只看可预览</label></form>
 <div id="inventoryMessage" role="status" class="subtle"></div>
-<div id="details" class="details" hidden><div class="section-heading"><h3 id="previewPath"></h3><div class="actions"><button class="link" id="savePreview" hidden>保存预览</button><button class="link" id="closePreview">关闭</button></div></div><dl class="meta" id="fileMeta"></dl><pre id="preview" hidden></pre></div>
+<dialog id="details" class="details" aria-labelledby="previewPath"><div class="section-heading"><h3 id="previewPath"></h3><div class="actions"><button class="link" id="savePreview" hidden>保存预览</button><button class="ghost" id="closePreview" autofocus>关闭</button></div></div>
+<p id="previewStatus" class="subtle" role="status"></p><div id="previewBody"></div>
+<details id="previewMetadata" hidden><summary>文件信息与来源</summary><dl class="meta" id="fileMeta"></dl></details></dialog>
 <div id="files">正在读取…</div>
 <div class="toolbar pager"><button class="ghost" id="prev">上一页</button><span id="pageInfo" class="muted" aria-live="polite"></span><button class="ghost" id="next">下一页</button></div>
 </section>

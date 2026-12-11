@@ -12,7 +12,7 @@
 bash scripts/start_frontend_anaconda.sh
 ```
 
-默认打开 [8767 多功能数据看板](http://127.0.0.1:8767/)。从原侧栏「数据下载」选择已登记原件，完成核验后可在「数据总览」看本机指标、「图表总览」放大或导出图表、「快照与原始文件」搜索本机原件。加工、资料库、评审和验收视图使用本机对应的获准发布版本。 [快速上手](docs/guides/quickstart-data-download.zh-CN.md)
+默认打开 8767 多功能数据看板。从「下载与进度」进入「数据下载」，核验完成后在「数据查阅 → 原始文件与快照」直接打开样例，在「图表与校验 → 全部图表」查看库存分布、统计表和导出选项。加工、资料库、评审和验收视图使用本机对应的获准发布版本。 [本机看板](http://127.0.0.1:8767/) · [快速上手](docs/guides/quickstart-data-download.zh-CN.md)
 
 “恢复全部原始数据”按历史相对路径执行下载区已登记的部分。克隆后可先运行 `python scripts/restore_raw_inventory.py --plan-only` 查看含 PMC 批量原版清单的文件数、预计字节数和缺口。物理基线为 164,458 个文件，全量恢复待验收。操作步骤见[快速上手](docs/guides/quickstart-data-download.zh-CN.md)，冻结基线见[原始库存验收记录](docs/data/raw-recovery-20261210.zh-CN.md)。
 

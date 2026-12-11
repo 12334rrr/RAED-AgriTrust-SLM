@@ -70,3 +70,15 @@
   .workspace-download-frame { min-height: 450px; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+.nav-group > summary { list-style: none; cursor: pointer; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group[open] > summary { color: var(--ink); font-weight: 650; }
+.nav-chevron { margin-inline-start: auto; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.nav-group[open] .nav-chevron { transform: rotate(225deg); }
+.nav-children { margin: 2px 0 6px 15px; border-left: 1px solid var(--line); padding-left: 7px; }
+.nav-children .nav-link { padding: 8px 7px; gap: 7px; min-height: 34px; }
+.nav-children .nav-link.active::before { display: none; }
+.nav-children svg { width: 15px; height: 15px; }
+.chart-icon { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 7px; color: #2c6752; background: #e8f1e7; }
+.chart-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }

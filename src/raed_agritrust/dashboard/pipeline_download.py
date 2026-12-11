@@ -124,6 +124,15 @@ def catalog(root) -> dict:
             "objects": [{"id": obj["object_id"], "path": obj["path"], "format": obj["format"],
                          "expected_bytes": obj.get("expected_bytes"), "max_bytes": obj["max_bytes"],
                          "pinned": bool(obj.get("expected_sha256"))} for obj in objects],
+            "reviewed_previews": {
+                obj["path"]: {"sha256": obj["expected_sha256"], "bytes": obj["expected_bytes"],
+                              "source_id": obj["source_id"], "mode": obj["dashboard_preview_mode"],
+                              "licence": obj["dashboard_licence"], "credit": obj["dashboard_source_title"],
+                              "header_row": obj.get("dashboard_csv_header_row", 0),
+                              "upstream": obj["url"]}
+                for obj in objects if obj["dashboard_preview"] and obj.get("dashboard_preview_mode")
+                in {"text", "table"} and obj.get("expected_sha256") and obj.get("expected_bytes") is not None
+            },
         })
     return {"schema_version": "pipeline-download-sources-v1", "runner": "scripts/run_public_acquisition.py",
             "storage": "data/raw", "resumable": True, "items": items}

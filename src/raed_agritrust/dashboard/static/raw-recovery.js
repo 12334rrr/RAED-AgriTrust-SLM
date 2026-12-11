@@ -2,8 +2,9 @@ const $ = id => document.getElementById(id);
 const number = value => Number(value ?? 0).toLocaleString('zh-CN');
 const bytes = value => `${number(value)} B`;
 const filters = new URLSearchParams(location.search);
+const filesOnly = filters.get('embedded') === 'files';
 const state = {family: (filters.get('family') || '').slice(0, 300), type: (filters.get('type') || '').slice(0, 300),
-  query: '', preview: false, offset: 0, limit: 50};
+  query: '', preview: filters.get('preview') === 'yes', offset: 0, limit: 50};
 const kinds = {json: 'JSON / JSONL', xml: 'XML / RDF', web: '网页', table: '表格',
   document: '文档', image: '图片', archive: '归档', text: '文本与许可', code: '代码与配置', other: '其他'};
 const sourceNames = {};
@@ -17,6 +18,8 @@ const sampleSources = {
   'cgspace-frozen-demo':'CGSpace 文本',
   'govuk-frozen-demo':'GOV.UK 附件',
 };
+const sampleKinds = {'pmc-metadata-20261024': '查看 JSON 字段', 'cgspace-frozen-demo': '阅读原始文本',
+  'govuk-frozen-demo': '查看 CSV 表格'};
 
 const active = new Set(['starting', 'running', 'cancelling', 'queued']);
 const failedTargets = new Set();
@@ -119,11 +122,24 @@ function updateFilters(change) {
 
 async function loadInventory() {
   overview = await api('/api/raw/overview');
+  $('previewOnly').checked = state.preview;
   $('fileCount').textContent = number(overview.files);
   $('totalBytes').textContent = bytesShort(overview.bytes);
   $('totalBytes').title = bytes(overview.bytes);
   $('groupCount').textContent = `${number(Object.keys(overview.groups).length)} / ${number(overview.types.length)}`;
   $('previewCount').textContent = number(overview.previewable);
+  const examples = $('previewSamples');
+  const samples = Object.entries(sampleSources).filter(([key]) => overview.samples?.[key]);
+  examples.replaceChildren(...samples.map(([key, title]) => {
+    const action = button('', () => preview(overview.samples[key]));
+    action.className = 'sample-preview';
+    action.append(element('strong', title), element('span', sampleKinds[key]));
+    return action;
+  }));
+  if (!samples.length) {
+    examples.append(element('p', overview.previewable ? '选择「只看可预览」查看本机可读文件。'
+      : '本机暂无可读样例。下载样例并通过核验后，这里会显示预览入口。'));
+  }
   renderFacets();
   await loadFiles();
 }
@@ -150,18 +166,20 @@ async function loadFiles() {
   $('next').disabled = state.offset + state.limit >= result.total;
   const rows = result.items.map(file => {
     const location = element('div');
-    const name = button(file.path.split('/').at(-1), () => preview(file.path));
-    name.className = 'link';
+    const name = element('strong', file.path.split('/').at(-1));
     const directory = element('div', file.path.split('/').slice(0, -1).join('/'));
     directory.className = 'subtle';
     location.append(name, directory);
     const scope = element('div');
     scope.append(pill(file.previewable ? '可查看内容' : '文件元数据'));
     if (file.scope) scope.append(element('div', file.scope));
+    const action = button(file.previewable ? '查看内容' : '查看信息', () => preview(file.path));
+    action.className = file.previewable ? 'ghost preview-action' : 'link preview-action';
+    action.setAttribute('aria-label', `${action.textContent} ${name.textContent}`);
     return [location, sourceNames[file.family] ?? file.family, kinds[file.type] ?? file.type,
-      bytesShort(file.bytes), scope];
+      bytesShort(file.bytes), scope, action];
   });
-  const tableNode = rows.length ? table(['文件', '来源族', '类型', '大小', '展示范围'], rows)
+  const tableNode = rows.length ? table(['文件', '来源族', '类型', '大小', '展示范围', '操作'], rows)
     : element('p', overview?.files ? '没有符合筛选条件的文件。' : '本机库存为空，可在下载区获取样例。');
   tableNode.classList.add('file-table');
   $('files').replaceChildren(tableNode);
@@ -169,34 +187,54 @@ async function loadFiles() {
 
 async function preview(path) {
   const request = ++detailRequest;
-  $('details').hidden = false;
+  const dialog = $('details'), body = $('previewBody'), status = $('previewStatus'), metadata = $('previewMetadata');
   $('previewPath').textContent = path.split('/').at(-1);
+  status.textContent = '正在读取原件…';
   $('fileMeta').replaceChildren();
-  $('preview').hidden = true;
+  body.replaceChildren();
+  metadata.hidden = true;
+  metadata.open = false;
   $('savePreview').hidden = true;
-  $('details').scrollIntoView({block: 'nearest'});
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
   try {
     const item = await api('/api/raw/detail?path=' + encodeURIComponent(path));
     if (request !== detailRequest) return;
-    const fields = [['来源', sourceNames[item.family] ?? item.family], ['来源 ID', item.source_id],
+    const fields = [['本机路径', 'data/raw/' + item.path], ['来源', sourceNames[item.family] ?? item.family], ['来源 ID', item.source_id],
       ['类型', kinds[item.type]], ['像素尺寸', item.width && item.height ? `${number(item.width)} × ${number(item.height)}` : ''],
       ['宽高比', item.width && item.height ? (item.width / item.height).toFixed(2) + ' : 1' : ''],
       ['实际字节', bytes(item.bytes)], ['版本', item.version],
       ['校验', names[item.status]], ['展示范围', item.previewable ? '可查看内容' : '文件元数据'],
-      ['用途标记', item.scope], ['上游入口', item.upstream], ['SHA-256', item.sha256]];
+      ['用途标记', item.scope], ['许可', item.licence], ['来源署名', item.credit],
+      ['上游入口', item.upstream], ['SHA-256', item.sha256]];
     $('fileMeta').replaceChildren(...fields.filter(([, value]) => value)
       .flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
+    metadata.hidden = false;
     if (item.previewable) {
       const data = await api('/api/raw/preview?path=' + encodeURIComponent(path));
       if (request !== detailRequest) return;
-      $('preview').hidden = false;
-      $('preview').textContent = data.text + (data.truncated ? '\n\n[… 前 64 KiB …]' : '');
+      status.textContent = data.mode === 'fields' ? '源站 JSON 的获准字段' : data.mode === 'table'
+        ? (data.rows.length ? `原件表格 · 展示 ${number(data.rows.length)} 行${data.rows_remaining ? `，另有 ${number(data.rows_remaining)} 行` : ''}` : '原件仅包含表头，没有数据行。')
+        : data.truncated ? '原始文本 · 展示前 64 KiB' : '原始文本';
+      if (item.credit && item.licence) body.append(element('p', `${item.credit} · ${item.licence}`));
+      if (data.mode === 'table') {
+        if (data.caption) body.append(element('h3', data.caption));
+        body.append(table(data.columns, data.rows));
+      }
+      if (data.mode === 'fields') body.append(table(['字段', '源站值'], Object.entries(data.fields)));
+      const raw = element('pre', data.text);
+      raw.id = 'preview';
+      if (data.mode === 'text') body.append(raw);
+      else {
+        const source = element('details');
+        source.append(element('summary', data.mode === 'fields' ? '查看字段 JSON' : '查看 CSV 源文本'), raw);
+        body.append(source);
+      }
       const save = $('savePreview');
       save.hidden = false;
       save.onclick = () => {
         const json = data.mode === 'fields';
-        const text = $('preview').textContent;
-        const object = new Blob([text], {type: json ? 'application/json' : 'text/plain;charset=utf-8'});
+        const object = new Blob([data.text], {type: json ? 'application/json' : 'text/plain;charset=utf-8'});
         const url = URL.createObjectURL(object);
         const link = element('a');
         link.href = url;
@@ -204,11 +242,13 @@ async function preview(path) {
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       };
+    } else {
+      metadata.open = true;
+      status.textContent = '该文件当前仅登记了文件信息，内容预览待审核。';
     }
   } catch (error) {
     if (request !== detailRequest) return;
-    $('preview').hidden = false;
-    $('preview').textContent = error.message;
+    status.textContent = error.message;
   }
 }
 
@@ -220,6 +260,12 @@ async function start(source, object) {
 }
 
 async function loadSources() {
+  if (filesOnly) {
+    const review = await api('/api/raw/source-review');
+    for (const [key, entry] of Object.entries(review.families ?? {})) sourceNames[key] = entry.name;
+    renderFacets();
+    return loadFiles();
+  }
   const [plan, catalog, review] = await Promise.all([
     api('/api/raw/restore'), download('sources'), api('/api/raw/source-review')
   ]);
@@ -387,12 +433,14 @@ $('previewOnly').onchange = event => updateFilters({preview: event.target.checke
 $('resetFilters').onclick = () => updateFilters({family: '', type: '', query: '', preview: false}).catch(showInventoryError);
 $('prev').onclick = () => { state.offset = Math.max(0, state.offset - state.limit); loadFiles().catch(showInventoryError); };
 $('next').onclick = () => { state.offset += state.limit; loadFiles().catch(showInventoryError); };
-$('closePreview').onclick = () => { detailRequest++; $('details').hidden = true; };
+$('closePreview').onclick = () => $('details').close();
+$('details').addEventListener('close', () => {if (!$('details').open) detailRequest++;});
 $('refresh').onclick = async () => {
   $('refresh').disabled = true;
   try {
     await download('refresh', {});
     await Promise.all([loadInventory(), loadSources()]);
+    if (window.parent !== window) window.parent.postMessage({type: 'agritrust-inventory-updated'}, location.origin);
   } catch (error) {
     showInventoryError(error);
   } finally {
@@ -401,7 +449,15 @@ $('refresh').onclick = async () => {
 };
 $('sourceQuery').oninput = renderSourceTable;
 loadInventory().then(loadSources).catch(showInventoryError);
-loadJobs().catch(showError);
-setInterval(() => {
-  if (!document.hidden) loadJobs().catch(showError);
-}, 2300);
+if (filesOnly) {
+  window.addEventListener('message', event => {
+    if (event.origin === location.origin && event.source === window.parent && event.data?.type === 'agritrust-inventory-refresh') {
+      loadInventory().catch(showInventoryError);
+    }
+  });
+} else {
+  loadJobs().catch(showError);
+  setInterval(() => {
+    if (!document.hidden) loadJobs().catch(showError);
+  }, 2300);
+}

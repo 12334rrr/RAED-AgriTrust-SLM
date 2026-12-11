@@ -8,6 +8,7 @@ import threading
 import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 from raed_agritrust.dashboard.pipeline_download import PipelineDownloadManager
 from raed_agritrust.dashboard.raw_only import RawIndex, handler_for
@@ -67,6 +68,39 @@ class RawOnlyTests(unittest.TestCase):
             os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
             with self.assertRaisesRegex(ValueError, "原件内容已变化"):
                 index.preview(text_rel)
+
+    def test_reviewed_csv_requires_the_exact_frozen_object(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "data/raw/govuk/form.csv"
+            path = root / rel
+            path.parent.mkdir(parents=True)
+            body = 'Name,Unit\r\n"Cost, estimated",£\r\n'.encode('cp1252')
+            path.write_bytes(body)
+            stamp = path.stat()
+            entry = {"path": rel, "bytes": len(body), "mtime_ns": stamp.st_mtime_ns,
+                     "sha256": hashlib.sha256(body).hexdigest(), "source_id": "public-form"}
+            manifest = root / "data/manifests/dashboard-raw-extensions.json"
+            manifest.parent.mkdir()
+            manifest.write_text(json.dumps({"files": [entry]}))
+            pin = {**entry, "mode": "table", "licence": "OGL", "credit": "Publisher", "upstream": "https://example.org/form.csv"}
+            source = {"id": "form", "family": "govuk", "run_id": "abc", "demo": "form",
+                      "objects": [{"id": "form", "path": rel}], "reviewed_previews": {rel: pin}}
+            with patch("raed_agritrust.dashboard.raw_only.catalog", return_value={"items": [source]}):
+                index = RawIndex(root)
+                file = "govuk/form.csv"
+                self.assertEqual(index.overview()["samples"], {"form": file})
+                self.assertEqual(index.overview()["groups"]["govuk"]["type_bytes"], {"table": len(body)})
+                self.assertEqual(index.detail(file)["licence"], "OGL")
+                preview = index.preview(file)
+                self.assertEqual(preview["columns"], ["Name", "Unit"])
+                self.assertEqual(preview["rows"], [["Cost, estimated", "£"]])
+
+                pin["sha256"] = "0" * 64
+                index.refresh()
+                self.assertEqual(index.overview()["samples"], {})
+                with self.assertRaises(ValueError):
+                    index.preview(file)
 
     def test_raw_and_defense_pages_are_served(self):
         with tempfile.TemporaryDirectory() as tmp:

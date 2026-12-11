@@ -23,6 +23,7 @@ paths.knowledge = paths.explorer;
 paths.wiki = paths.content;
 paths.acquisition = paths.storage;
 paths.download = paths.browse;
+paths.data = '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"/>';
 const sections = {
   overview: ['数据总览', '农业数据，全景可见。', '先查当前可检索的真实数据，再看各阶段处理规模与验收进度。', '规范化快照图表'],
   knowledge: ['当前统一语料', '已整理的数据，直接查看。', '浏览当前已建索引的真实片段，检索正文并核对来源、许可和原文位置。', '当前语料 · 只读浏览'],
@@ -30,13 +31,18 @@ const sections = {
   acquisition: ['获取进度', '从获取到整理，进度可追踪。', '查看各来源的获取、处理与隔离记录；下载和候选数量不计作合格知识。', '获取与处理队列'],
   sources: ['来源与画像', '从来源，理解数据差异。', '比较规模、产率、质量构成和风险信号；语言、年份、领域词与字段完整性，保留原始分布与未知项。', '九类来源 · 内容画像'],
   quality: ['质量与用途', '候选与合格，分别看清。', '理解去重、审核缺口与用途阻断，追踪正式合格数量。', '质量、授权与验收缺口'],
-  browse: ['快照与原始文件', '三类数据，一套筛选。', '查看处理快照的规范记录、历史发布与原始文件；当前索引正文可进入“当前统一语料”浏览。', '快照浏览 · 来源可筛选'],
+  browse: ['原始文件与快照', '原始文件与快照', '先看本机原件，可切换至规范记录和发布数据。', '快照浏览 · 来源可筛选'],
   acceptance: ['达标与校验', '项目口径，逐项对账。', 'R1–R9 逐项核算，候选、自动发布和正式验收分别展示；数量与缺口以当前运行清单为准。', '达标核算 · 审计口径'],
   storage: ['存储与运行', '让大文件，也有清晰轮廓。', '文件体积、行数、阶段耗时与资源观察，不再需要直接打开大文件。', '文件与处理过程'],
-  gallery: ['图表总览', '把数据的每一面，放在一起。', '适用的图形全部汇集；可搜索、放大、切换数据表或导出。', '全部图表 · 按需渲染'],
+  gallery: ['全部图表', '全部图表', '按来源和图形类型筛选，可放大、查看统计数据或导出。', '图表与统计'],
   download: ['数据下载', '下载与恢复', '从登记来源获取原件、查看校验结果和本机库存。', '原始数据获取']
 };
 const sectionAliases = {explorer: 'browse', raw: 'browse', releaseData: 'browse', readiness: 'acceptance', audit: 'acceptance', content: 'sources'};
+const navigationGroups = [
+  ['data', '数据查阅', ['browse', 'knowledge', 'wiki']],
+  ['gallery', '图表与校验', ['gallery', 'sources', 'quality', 'storage', 'acceptance']],
+  ['download', '下载与进度', ['download', 'acquisition']],
+];
 const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: '', search: '', kind: '', snapshot: null, rawInventory: null, charts: [], recordsTab: 'records',
   cursors: [0], page: 0, next: null, request: 0, index: null, chartDialog: null, recordToken: 0,
   recordsMode: 'json', pageSize: 10, rawFile: null, rawOffset: 0, rawLimit: 5, rawFilesPage: 1, rawQuery: '', rawContentQuery: '', rawRequest: 0, sampleRequest: 0,
@@ -120,18 +126,44 @@ function panel(title, description) {
 }
 
 function updateNavigation() {
-  $('navigation').replaceChildren();
-  for (const [key, [label]] of Object.entries(sections)) {
-    const link = make('a', 'nav-link' + (key === state.view ? ' active' : ''));
-    link.href = '#' + key;
-    // Icon markup is a fixed application constant, never dataset text.
-    const icon = make('span'); icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[key]}</svg>`;
-    link.append(icon, make('span', '', label));
-    const count = key === 'gallery' ? state.charts.length : state.charts.filter(item => item.section === key).length;
-    if (count) link.append(make('span', 'nav-count', count));
-    if (key === state.view) link.setAttribute('aria-current', 'page');
-    link.addEventListener('click', () => setNavigationOpen(false));
-    $('navigation').append(link);
+  const navigation = $('navigation');
+  if (!navigation.childElementCount) {
+    const icon = key => {
+      // Only the built-in icon shapes are used as markup.
+      const node = make('span', 'nav-icon');
+      node.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[key]}</svg>`;
+      return node;
+    };
+    const linkFor = key => {
+      const link = make('a', 'nav-link');
+      link.href = key === 'browse' ? '#raw' : '#' + key;
+      link.dataset.view = key;
+      link.append(icon(key === 'browse' ? 'raw' : key), make('span', '', sections[key][0]));
+      link.addEventListener('click', () => setNavigationOpen(false));
+      return link;
+    };
+    navigation.append(linkFor('overview'));
+    for (const [key, label, views] of navigationGroups) {
+      const group = make('details', 'nav-group');
+      const summary = make('summary', 'nav-link');
+      summary.append(icon(key), make('span', '', label), make('span', 'nav-chevron'));
+      const links = make('div', 'nav-children');
+      links.append(...views.map(linkFor));
+      group.append(summary, links);
+      navigation.append(group);
+    }
+  }
+  for (const link of navigation.querySelectorAll('a')) {
+    const current = link.dataset.view === state.view;
+    link.classList.toggle('active', current);
+    if (current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  if (navigation.dataset.view !== state.view) {
+    for (const group of navigation.querySelectorAll('.nav-group')) {
+      group.open = Boolean(group.querySelector('[aria-current]'));
+    }
+    navigation.dataset.view = state.view;
   }
 }
 
@@ -199,7 +231,12 @@ function chartInstance(container, descriptor) {
       const value = descriptor.filterField === 'type'
         ? Object.keys(rawTypeNames).find(key => rawTypeNames[key] === params.name)
         : params.name;
-      if (value) location.href = '/raw?' + new URLSearchParams({[descriptor.filterField]: value}) + '#library';
+      if (value) {
+        const filters = new URLSearchParams({[descriptor.filterField]: value});
+        if (descriptor.filterField === 'type' && descriptor.family) filters.set('family', descriptor.family);
+        if (descriptor.id === 'raw-preview-by-family') filters.set('preview', 'yes');
+        location.href = '/raw?' + filters + '#library';
+      }
     });
   } else if (descriptor.id === 'source-volume' || descriptor.id === 'source-treemap') {
     instance.on('click', params => {
@@ -244,7 +281,9 @@ function drawCharts() {
     const card = make('article', 'chart-card' + (descriptor.wide ? ' wide' : ''));
     card.dataset.chartId = descriptor.id;
     const heading = make('div', 'chart-heading'), title = make('div', 'card-title');
-    title.append(make('span', 'chart-number', String(state.charts.indexOf(descriptor) + 1).padStart(2, '0')), make('h3', '', descriptor.title));
+    const icon = make('span', 'chart-icon');
+    icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${paths.gallery}</svg>`;
+    title.append(icon, make('h3', '', descriptor.title));
     const tools = make('div', 'card-actions');
     tools.append(button('放大', () => openChart(descriptor), ''), button('数据', () => openChart(descriptor, true), ''));
     heading.append(title, tools);
@@ -282,7 +321,7 @@ function selectField(label, id, entries, value = '') {
 
 function browseTabs() {
   const tabs = make('div', 'page-buttons');
-  for (const [key, label] of [['records', '规范记录'], ['release', '发布数据'], ['raw', '本机原始文件']]) {
+  for (const [key, label] of [['raw', '本机原始文件'], ['records', '规范记录'], ['release', '发布数据']]) {
     const active = state.browseTab === key;
     const tab = button(label, () => {state.browseTab = key; render();}, active ? 'button pri' : 'button subtle');
     tab.setAttribute('aria-pressed', String(active));
@@ -1192,6 +1231,7 @@ async function refreshRawInventory(rescan = false) {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'
     });
     if (!response.ok) throw new Error('本机库存刷新失败。');
+    $('rawExplorer').querySelector('iframe')?.contentWindow.postMessage({type: 'agritrust-inventory-refresh'}, location.origin);
   }
   state.rawInventory = await api('/api/raw/overview');
   render();
@@ -1207,6 +1247,8 @@ function renderRawSummary() {
   const tools = make('div', 'page-buttons');
   const browse = make('a', 'button subtle', '浏览原件');
   browse.href = '#raw';
+  const gallery = make('a', 'button subtle', '全部图表');
+  gallery.href = '#gallery';
   const download = make('a', 'button subtle', '数据下载');
   download.href = '#download';
   const refresh = button('刷新库存', async () => {
@@ -1214,12 +1256,12 @@ function renderRawSummary() {
     try { await refreshRawInventory(true); } catch (error) { toast(error.message); }
     finally { refresh.disabled = false; }
   });
-  tools.append(browse, download, refresh);
+  tools.append(browse, gallery, download, refresh);
   section.append(title, tools);
   const metrics = make('dl', 'inventory-grid');
-  for (const [name, value] of [['原始文件', num(inventory.files) + ' 个'], ['库存容量', bytes(inventory.bytes)],
-    ['来源族', num(Object.keys(inventory.groups).length) + ' 类'], ['已核验', num(inventory.status_counts?.verified) + ' 个'],
-    ['可预览', num(inventory.previewable) + ' 个'], ['图片', num(inventory.types.find(row => row[0] === 'image')?.[1]) + ' 张']]) {
+  for (const [name, value] of [['原始文件', num(inventory.files)], ['库存容量', bytes(inventory.bytes)],
+    ['来源族', num(Object.keys(inventory.groups).length)], ['已核验', num(inventory.status_counts?.verified)],
+    ['可预览', num(inventory.previewable)], ['图片', num(inventory.types.find(row => row[0] === 'image')?.[1])]]) {
     const group = make('div');
     group.append(make('dt', '', name), make('dd', '', value));
     metrics.append(group);
@@ -1261,11 +1303,19 @@ function renderWithoutSnapshot() {
     $('releaseData').hidden = state.browseTab !== 'release';
     renderBrowse();
   } else if (['overview','gallery','sources','quality','storage'].includes(state.view) && state.rawInventory) {
-    if (state.view === 'overview' || state.view === 'gallery') renderRawSummary();
+    if (state.view === 'overview') renderRawSummary();
     if (state.rawInventory.files) {
+      $('sectionIntro').replaceChildren(make('h2', '', '本机库存图表'),
+        make('p', '', '加工图表将在通过核验的本机快照挂载后显示。'));
+      $('sectionIntro').hidden = false;
       document.querySelector('.filterbar').hidden = false;
       $('chartSearch').disabled = $('kindFilter').disabled = false;
       drawCharts();
+    } else if (state.view !== 'overview') {
+      const download = make('a', 'button subtle', '下载样例');
+      download.href = '#download';
+      $('sectionIntro').replaceChildren(make('p', '', '本机库存为空，下载样例后即可查看库存图表。'), download);
+      $('sectionIntro').hidden = false;
     }
   } else {
     const empty = make('div', 'empty');
@@ -1305,7 +1355,7 @@ function render() {
   if (!state.snapshot) return renderWithoutSnapshot();
   $('sectionIntro').replaceChildren(make('h2', '', current[3]), make('p', '', '标记“全量快照”的图不随来源筛选；未知值与未实测项目保留。'));
   updateMetrics();
-  if (state.view === 'overview' || state.view === 'gallery') renderRawSummary();
+  if (state.view === 'overview') renderRawSummary();
   const currentData = ['knowledge', 'acquisition', 'wiki'].includes(state.view);
   $('metrics').hidden = currentData; $('snapshotContext').hidden = currentData;
   document.querySelector('.filterbar').hidden = currentData;
@@ -1405,7 +1455,12 @@ function bindEvents() {
   $('menuToggle').addEventListener('click', () => {
     const open = !$('sidebar').classList.contains('open');
     setNavigationOpen(open);
-    if (open) $('navigation').querySelector('[aria-current]')?.focus();
+    if (open) {
+      const current = $('navigation').querySelector('[aria-current]');
+      const group = current?.closest('.nav-group');
+      if (group) group.open = true;
+      current?.focus();
+    }
   });
   $('navBackdrop').addEventListener('click', () => {setNavigationOpen(false); $('menuToggle').focus();});
   document.addEventListener('keydown', event => {
@@ -1419,6 +1474,8 @@ function bindEvents() {
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.data?.type !== 'agritrust-inventory-updated') return;
     if ([...document.querySelectorAll('#downloadFrame, #rawExplorer iframe')].some(frame => frame.contentWindow === event.source)) {
+      const viewer = $('rawExplorer').querySelector('iframe')?.contentWindow;
+      if (viewer && viewer !== event.source) viewer.postMessage({type: 'agritrust-inventory-refresh'}, location.origin);
       refreshRawInventory().catch(error => toast(error.message));
     }
   });

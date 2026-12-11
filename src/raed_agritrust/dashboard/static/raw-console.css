@@ -94,3 +94,21 @@ code{font-size:.88em;overflow-wrap:anywhere}
 .samples { margin: 10px 0; }
 #sourceQuery { min-width: 0; width: min(288px,100%); }
 #jobMessage { min-height: 1.45em; }
+
+.raw-examples { width: 100%; }
+.sample-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sample-actions p { margin: 0; color: var(--muted); }
+.sample-preview { display: grid; gap: 2px; text-align: left; color: var(--ink); background: var(--soft); border-color: var(--line); }
+.sample-preview:hover { border-color: var(--green); }
+.sample-preview span { font-size: 12px; color: var(--green); }
+.file-table .preview-action { white-space: nowrap; font-size: 12px; }
+.file-table th { white-space: nowrap; }
+.file-table td:nth-child(2) { min-width: 100px; }
+.file-table td:nth-child(4) { min-width: 76px; white-space: nowrap; }
+dialog.details { width: min(820px, calc(100% - 28px)); max-height: calc(100% - 24px); margin: auto; padding: 18px; color: var(--ink); box-shadow: 0 16px 45px #132f2830; }
+.raw-embedded dialog.details { margin: 12px auto auto; }
+dialog.details::backdrop { background: #132f2870; }
+dialog.details .meta { padding-top: 8px; }
+dialog.details #previewBody { margin-bottom: 12px; }
+dialog.details #previewBody td { min-width: 75px; }
+dialog.details #previewBody summary { color: var(--green); font-size: 13px; margin-top: 9px; }
