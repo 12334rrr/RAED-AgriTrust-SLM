@@ -288,7 +288,12 @@ async function loadSources() {
   for (const [key, entry] of Object.entries(checked)) sourceNames[key] = entry.name;
   renderFacets();
   await loadFiles();
-  $('coverage').textContent = `${plan.baseline_id ?? '无冻结基线'} · ${number(plan.baseline_files)} 个基线文件 · ${number(plan.configured_files)} 个已配置哈希校验候选 · ${number(plan.blocked)} 个待补 · 候选落盘 ${bytes(plan.configured_bytes)}，当前余量 ${bytes(plan.free_bytes)}`;
+  $('coverage').textContent = `${plan.baseline_id ?? '无冻结基线'} · ${number(plan.baseline_files)} 个基线文件 · 网页恢复范围 ${number(plan.configured_files)} 个，预计 ${bytesShort(plan.configured_bytes)} · 当前磁盘余量 ${bytesShort(plan.free_bytes)}`;
+  const full = plan.cli_frozen_inventory;
+  if (full?.configured_files) {
+    $('fullCoverage').hidden = false;
+    $('fullCoverage').textContent = `含命令行批量方案，历史基线已有 ${number(full.configured_files)} 个可执行恢复方案，仍有 ${number(full.missing_recipes)} 个需要原版来源或受控历史副本。`;
+  }
   $('restore').disabled = !plan.configured_files;
   $('restore').onclick = async () => {
     if (!confirm(`${$('coverage').textContent}\n启动已配置部分？待补文件会保留在全量验收缺口中。`)) return;

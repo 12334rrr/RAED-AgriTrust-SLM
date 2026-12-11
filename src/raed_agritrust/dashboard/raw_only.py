@@ -452,8 +452,9 @@ PAGE = """<!doctype html>
 </section>
 </div>
 <section class="panel" id="download">
-<div class="section-heading"><h2>下载与恢复</h2><button id="restore">恢复全部原始数据</button></div>
+<div class="section-heading"><h2>下载与恢复</h2><button id="restore">恢复已登记的历史原件</button></div>
 <p id="coverage" class="muted"></p>
+<p id="fullCoverage" class="subtle" hidden></p>
 <p class="subtle">本机服务从登记源站获取并校验原件。<a href="/#workbench/download" target="_top">查看加工数据与导出</a></p>
 <div id="downloadSamples" class="toolbar samples" aria-label="下载样例"></div>
 <div id="alignmentReleases" aria-label="可核验的同版批次"></div>
