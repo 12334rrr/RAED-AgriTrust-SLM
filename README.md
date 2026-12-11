@@ -12,7 +12,7 @@
 bash scripts/start_frontend_anaconda.sh
 ```
 
-默认打开 [8767 数据看板](http://127.0.0.1:8767/)，首页沿用原有研究看板和左侧工具栏。进入左侧「数据下载」，可选 PMC 元数据、FAOSTAT 归档或 HSE 历史登记原页作为小型样例。也可选单个对象或登记批次。下载完成时，页面自动更新来源图表和文件列表；获准文本支持原文预览。首次启动本机库存为零。直接打开下载区可用 `--download`。
+默认打开 [开题答辩看板](http://127.0.0.1:8767/)。从「开始演示」或「数据下载」选择登记来源、配置数量并预估磁盘占用。完成下载和校验后，可在「数据浏览」查看来源、版本、SHA-256 和获准内容。原有研究看板位于 [研究总览](http://127.0.0.1:8767/research)，原始版本恢复在「研究资料」的历史版本维护区。首次启动本机库存为零，`--download` 可直达下载。 [使用手册](docs/guides/quickstart-data-download.zh-CN.md) · [验收记录](docs/guides/defense-dashboard-acceptance.zh-CN.md)
 
 “恢复全部原始数据”按历史相对路径执行下载区已登记的部分。克隆后可先运行 `python scripts/restore_raw_inventory.py --plan-only` 查看含 PMC 批量原版清单的文件数、预计字节数和缺口。物理基线为 164,458 个文件，全量恢复待验收。操作步骤见[快速上手](docs/guides/quickstart-data-download.zh-CN.md)，冻结基线见[原始库存验收记录](docs/data/raw-recovery-20261210.zh-CN.md)。
 
