@@ -62,7 +62,7 @@ export function facts(pairs) {
   return list;
 }
 export const stateLabels = {verified:'已校验',historical:'历史登记',unverified:'等待校验',changed:'校验需重做'};
-export const jobStates = {queued:'排队中',starting:'正在准备',running:'下载中',validating:'正在校验',cancelling:'正在取消',
+export const jobStates = {queued:'排队中',starting:'正在准备',running:'下载中',validating:'正在校验与登记',cancelling:'正在取消',
   completed:'已完成',partial:'部分成功',failed:'失败',cancelled:'已取消',interrupted:'服务重启后已中断',
   permission_denied:'访问受限',version_unavailable:'版本或校验异常'};
 

@@ -411,14 +411,8 @@ class Queue:
                           "source_id": spec["source_id"], "parsed_records": None})
         if not specs:
             return
-        for attempt in range(50):
-            try:
-                register_batch(self.root, specs, preserve_existing=True)
-                return
-            except FileExistsError:
-                if attempt == 49:
-                    raise
-                time.sleep(0.1)
+        print(json.dumps({"phase": "validating"}), flush=True)
+        register_batch(self.root, specs, preserve_existing=True, wait=True)
 
     def snapshot(self, db, status):
         objects = [dict(r) for r in db.execute("SELECT * FROM object ORDER BY id")]

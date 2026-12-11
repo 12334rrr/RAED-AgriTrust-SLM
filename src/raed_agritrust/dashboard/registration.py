@@ -1,6 +1,7 @@
 """Append raw-file entries without refreshing or replacing frozen snapshots."""
 from __future__ import annotations
 
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -43,16 +44,39 @@ def freeze_entry(root: Path, spec: dict) -> dict:
             "sha256": sha, "registered_at": now()}
 
 
+@contextmanager
+def _manifest_lock(root: Path, manifest: Path, *, wait: bool):
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    legacy = manifest.with_suffix(".lock")
+    try:
+        import fcntl
+    except ImportError:
+        # Retain exclusive-file locking for Windows registration callers.
+        fd = os.open(legacy, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+        try:
+            yield
+        finally:
+            legacy.unlink()
+        return
+    lock = root / "data/interim/acquisition-target-locks/_dashboard-raw-extensions.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise FileExistsError(lock) from error
+        # A previous program version may still hold its exclusive-file lock.
+        if legacy.exists():
+            raise FileExistsError(legacy)
+        yield
+
+
 def register_batch(root: Path, specs: list[dict], *, dry_run: bool = False,
-                   preserve_existing: bool = False) -> dict:
+                   preserve_existing: bool = False, wait: bool = False) -> dict:
     root = root.resolve()
     manifest = root / "data/manifests/dashboard-raw-extensions.json"
-    lock = manifest.with_suffix(".lock")
-    if not dry_run:
-        manifest.parent.mkdir(parents=True, exist_ok=True)
-        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-        os.close(fd)
-    try:
+    with nullcontext() if dry_run else _manifest_lock(root, manifest, wait=wait):
         payload = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {"schema_version": SCHEMA, "files": []}
         if payload.get("schema_version") != SCHEMA:
             raise ValueError("unsupported raw extension manifest")
@@ -89,9 +113,6 @@ def register_batch(root: Path, specs: list[dict], *, dry_run: bool = False,
             atomic_json(manifest, payload)
         return {"dry_run": dry_run, "added": [e["path"] for e in added], "unchanged": unchanged,
                 "skipped": skipped, "total_entries": len(existing) + len(added)}
-    finally:
-        if not dry_run:
-            lock.unlink()
 
 
 def runtime_receipts(root: Path) -> Path:
