@@ -7,12 +7,28 @@ import threading
 import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 from raed_agritrust.dashboard.pipeline_download import PipelineDownloadManager
+from raed_agritrust.dashboard.raw_display import historical_entries
 from raed_agritrust.dashboard.raw_only import RawIndex, handler_for
 
 
 class RawOnlyTests(unittest.TestCase):
+    def test_sparse_local_manifest_retains_committed_approved_preview_proof(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "data/manifests/dashboard-raw-extensions.json"
+            manifest.parent.mkdir(parents=True)
+            local = {"path": "data/raw/local", "bytes": 1}
+            approved = {"path": "data/raw/approved", "bytes": 2}
+            other = {"path": "data/raw/other", "bytes": 3}
+            manifest.write_text(json.dumps({"files": [local]}))
+            with patch("raed_agritrust.dashboard.raw_display.subprocess.check_output",
+                       return_value=json.dumps({"files": [approved, other]}).encode()):
+                self.assertEqual(historical_entries(root, preview_paths=[approved["path"]]),
+                                 {local["path"]: local, approved["path"]: approved})
+
     def test_raw_index_creates_missing_raw_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

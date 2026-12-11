@@ -5,7 +5,7 @@
 使用有权访问私有仓库的 SSH 账户。在 macOS 或 Linux 的终端执行以下命令。Windows 下载演示可在 WSL2 中执行同一流程，浏览器打开终端给出的本机地址。
 
 ```bash
-git clone --branch codex/defense-dashboard git@github.com:12334rrr/RAED-AgriTrust-SLM.git
+git clone --branch codex/raw-dashboard-recovery git@github.com:12334rrr/RAED-AgriTrust-SLM.git
 cd RAED-AgriTrust-SLM
 conda env create -f infra/environments/macos-reproduction-minimal.yml
 ```
@@ -21,6 +21,24 @@ bash scripts/start_frontend_anaconda.sh
 打开 [本机答辩看板](http://127.0.0.1:8767/)。`--defense` 直达答辩总览，`--download` 直达下载，`--port 8790` 可另选端口，`--foreground --no-open` 可在终端前台观察启动状态。已有合适版本的 Python 时可执行 `PYTHONPATH=src python -m raed_agritrust.dashboard --root .`。
 
 每位评委可在自己的电脑启动，`127.0.0.1` 指向打开浏览器的那台电脑。干净克隆无需旧队列、模型和加工库存。总览、帮助与本机库存可离线打开；新下载需要联网。下次启动会重新识别本机已有文件和下载记录。
+
+## 与团队看板对齐数据
+
+本机看板继续通过原启动脚本和默认端口 **8767** 使用。团队现有看板中的 **5,200 条 PMC 公共元数据**有一份固定文件清单。已取得团队授权的原件目录后，以包含 `data/raw` 的父目录作为 `--from-approved-root`，在自己的检出中执行：
+
+```bash
+conda activate raed-agritrust-migration
+python scripts/sync_defense_inventory.py --pmc-preview \
+  --from-approved-root /path/to/authorized/project-snapshot \
+  --report data/interim/defense-alignment/_pmc.json
+bash scripts/start_frontend_anaconda.sh
+```
+
+报告的 `matched_files` 应为 **5,200**，基线长度应为 **8,083,202 字节**。脚本逐个核对路径、字节、SHA-256 和 PMC 公开字段条件，登记后可在现有看板「数据浏览」中刷新库存。已经持有对应原件时可省略 `--from-approved-root`，只比对原件时使用 `--pmc-preview --verify-only`。已有不同字节的同名文件会保留并报告差异。
+
+如需复现先前答辩验收的 **8 件小样本**，执行 `python scripts/sync_defense_inventory.py`，有获准的本地副本时可追加 `--from-approved-root`。8 件合计 **1,905,990 字节**。这里的获取路径按冻结版本逐件验收。Figshare 当前在线响应已发生变化，干净检出从公开源只复现了 7 件，Figshare 要用具有相同散列的获准副本。
+
+全库逐文件一致性见下文「克隆后批量恢复原版文件」。当前本机 164,458 个基线路径均匹配已冻结物理版本。其他机器若要复原整库，还需要团队已授权的历史原件及对应冻结清单。 [历史恢复覆盖与缺口](../data/raw-source-recovery-20261211.zh-CN.md)
 
 ## 选源、预估与下载
 

@@ -53,13 +53,13 @@ class RawIndex:
 
     def refresh(self):
         with self._lock:
+            approved = self._load_display()
             if self._history_pending and any(self.raw.iterdir()):
                 try:
-                    self._historical = historical_entries(self.root)
+                    self._historical = historical_entries(self.root, preview_paths=approved)
                 except (OSError, ValueError, KeyError, subprocess.SubprocessError):
                     pass
                 self._history_pending = False
-            approved = self._load_display()
             planned = {obj["path"]: (source["family"], source["run_id"])
                        for source in catalog(self.root)["items"] for obj in source["objects"]}
             receipts = {}

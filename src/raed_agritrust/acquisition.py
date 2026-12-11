@@ -266,7 +266,7 @@ class Queue:
             try:
                 sha = validate_asset(target, spec, expanded)
             except (ValueError, EOFError, ET.ParseError):
-                if not dashboard or not spec.get("expected_sha256"):
+                if self.plan.get("preserve_existing_targets") or not dashboard or not spec.get("expected_sha256"):
                     raise
                 quarantine = storage / "quarantine" / uuid.uuid4().hex / spec["path"]
                 quarantine.parent.mkdir(parents=True, exist_ok=True)

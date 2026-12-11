@@ -65,12 +65,24 @@ def scope_label(family: str, dataset: str) -> str:
     return "用途待核" if family in _RESTRICTED_FAMILIES else ""
 
 
-def historical_entries(root: Path) -> dict:
+def historical_entries(root: Path, *, preview_paths=()) -> dict:
     manifest = root / "data/manifests/dashboard-raw-extensions.json"
-    payload = manifest.read_bytes() if manifest.is_file() else subprocess.check_output(
-        ["git", "show", "HEAD:data/manifests/dashboard-raw-extensions.json"],
-        cwd=root, stderr=subprocess.DEVNULL, timeout=10)
-    return {entry["path"]: entry for entry in json.loads(payload)["files"]}
+    command = ["git", "show", "HEAD:data/manifests/dashboard-raw-extensions.json"]
+    if not manifest.is_file():
+        payload = subprocess.check_output(command, cwd=root, stderr=subprocess.DEVNULL, timeout=10)
+        return {entry["path"]: entry for entry in json.loads(payload)["files"]}
+    entries = {entry["path"]: entry for entry in json.loads(manifest.read_bytes())["files"]}
+    missing = set(preview_paths).difference(entries)
+    if missing:
+        # An append after local manifest cleanup can leave a small runtime
+        # manifest. Preserve the committed proof for already approved previews.
+        try:
+            frozen = subprocess.check_output(command, cwd=root, stderr=subprocess.DEVNULL, timeout=10)
+            entries.update((entry["path"], entry) for entry in json.loads(frozen)["files"]
+                           if entry["path"] in missing)
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+            pass
+    return entries
 
 
 def pmc_fields(body: bytes, path: Path) -> dict:

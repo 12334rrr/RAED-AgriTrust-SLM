@@ -153,10 +153,10 @@ def _replay_path(source_id: str, obj: dict) -> str:
 
 
 def build_plan(root, source_id: str, object_id: str | None = None, *,
-               selected: tuple[str, ...] = ()) -> tuple[Path, dict]:
+               selected: tuple[str, ...] = (), frozen: dict | None = None) -> tuple[Path, dict]:
     """Build a deterministic, ID-selected acquisition plan without network access."""
     root = _root(root)
-    if source_id == "restore-all" and object_id is None and not selected:
+    if source_id == "restore-all" and object_id is None and not selected and frozen is None:
         return build_restore_plan(root)
     source = _source_plan(root, source_id)
     objects = _objects(source_id, source)
@@ -174,6 +174,18 @@ def build_plan(root, source_id: str, object_id: str | None = None, *,
     plan = {**source.plan, "objects": objects, "dashboard_snapshot": True}
     if selected:
         plan["dashboard_publish_extensions"] = True
+    if frozen is not None:
+        if len(objects) != 1:
+            raise PipelineDownloadError("冻结基线每条只能绑定一个已登记对象。")
+        spec = objects[0]
+        size, checksum = frozen.get("bytes"), frozen.get("sha256")
+        if (spec["path"] != frozen.get("path") or type(size) is not int or not 0 < size <= spec["max_bytes"]
+                or not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum)
+                or spec.get("expected_bytes") not in (None, size)
+                or spec.get("expected_sha256") not in (None, checksum)):
+            raise PipelineDownloadError("冻结指纹与来源登记不一致。")
+        spec.update(expected_bytes=size, expected_sha256=checksum)
+        plan["preserve_existing_targets"] = True
     seed = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()[:12]
     plan["run_id"] = _ui_run_id(source_id, object_id, seed)
     budget = sum(obj["max_bytes"] for obj in objects)
