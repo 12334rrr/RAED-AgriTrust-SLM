@@ -8,7 +8,7 @@ import sqlite3
 import zlib
 from urllib.parse import parse_qs, urlsplit
 
-from .data import DashboardError, Snapshot
+from .data import DashboardError, Snapshot, load_json
 from .pipeline_download import PipelineDownloadError, PipelineDownloadManager
 from .qualification import QualificationView
 from .release import ReleaseView
@@ -36,12 +36,37 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/charts.mjs": ("charts.mjs", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8"),
+          "/workspace-tool.css": ("workspace-tool.css", "text/css; charset=utf-8"),
           "/qualification": ("qualification.html", "text/html; charset=utf-8"),
           "/acquisition.js": ("acquisition.js", "text/javascript; charset=utf-8"),
           "/download": ("download.html", "text/html; charset=utf-8"),
           "/download.js": ("download.js", "text/javascript; charset=utf-8"),
           "/download.css": ("download.css", "text/css; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
+
+_WORKSPACE_TOOLS = (
+    "/library", "/download", "/qualification", "/quality-data", "/data-foundation",
+    "/r1-qualification", "/expert-review", "/training-data", "/text-training",
+)
+
+
+def historical_charts(root: Path) -> dict:
+    run_id = "rebuild-20261020-01-full"
+    reports = root / "docs/research"
+    audit = load_json(reports / "2026-10-20-full-unification-completion-audit.json")
+    summary = load_json(reports / "full-unification" / run_id / "reviewed-summary.json")
+    if (audit.get("run_id") != run_id or audit.get("all_reconciliations_passed") is not True
+            or audit.get("config_sha256") != summary.get("config_sha256")
+            or audit.get("input_sha256") != summary.get("input_manifest_sha256")
+            or audit.get("input_terminal_states") != summary.get("validation", {}).get("input_terminal_states")):
+        raise DashboardError("历史报告与审核汇总不匹配。")
+    invocation = audit["resources"]["final_invocation"]
+    finished_at = invocation["finished_at"]
+    return {"run_id": run_id, "run": {"client_date": finished_at[:10], "finished_at": finished_at},
+            "summary": summary, "audit": {"split_family_distribution": audit["split_family_distribution"],
+                                           "final_storage": audit["resources"]["final_storage"],
+                                           "resources": {"final_invocation": {"started_at": invocation["started_at"],
+                                                                              "finished_at": finished_at}}}}
 
 
 _SNAPSHOT_APIS = {
@@ -94,7 +119,8 @@ def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
             self.send_header("Cache-Control", "no-store" if self.path.startswith("/api/") else "no-cache")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
-            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+            ancestors = "'self'" if getattr(self, "_workspace_tool", False) else "'none'"
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors " + ancestors)
             self.end_headers()
             try:
                 self.wfile.write(body)
@@ -148,7 +174,19 @@ def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
             asset = "/" if parsed.path == index_path else parsed.path
             if asset in ASSETS:
                 filename, content_type = ASSETS[asset]
-                self.send_bytes((STATIC / filename).read_bytes(), content_type)
+                body = (STATIC / filename).read_bytes()
+                if asset in _WORKSPACE_TOOLS and parse_qs(parsed.query).get("workspace") == ["1"]:
+                    page = body.decode("utf-8").replace('<body>', '<body class="in-workspace">', 1)
+                    page = page.replace('</head>', '<link rel="stylesheet" href="/workspace-tool.css"></head>', 1)
+                    for tool in _WORKSPACE_TOOLS:
+                        page = page.replace(f'href="{tool}"', f'href="/#workbench{tool}" target="_top"')
+                    page = page.replace('href="/"', 'href="/" target="_top"')
+                    body = page.encode("utf-8")
+                    self._workspace_tool = True
+                try:
+                    self.send_bytes(body, content_type)
+                finally:
+                    self._workspace_tool = False
                 return
             if not parsed.path.startswith("/api/"):
                 self.send_json({"error": "没有这个页面。"}, 404)
@@ -424,6 +462,8 @@ def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
                 elif parsed.path == '/api/wiki-record':
                     from .wiki import detail
                     result=detail(root,arg('id'),arg('view','parsed'),int(arg('offset','0')),int(arg('limit','12000')),arg('run'))
+                elif parsed.path == "/api/historical-charts":
+                    result = historical_charts(root)
                 elif parsed.path == "/api/summary":
                     result = snapshot.overview()
                 elif parsed.path == "/api/status":

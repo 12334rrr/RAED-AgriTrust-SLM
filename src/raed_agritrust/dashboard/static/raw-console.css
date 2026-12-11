@@ -87,6 +87,7 @@ code{font-size:.88em;overflow-wrap:anywhere}
 .raw-embedded #download{order:-1}
 
 .raw-files #download{display:none}
+.raw-download .cards,.raw-download .raw-examples,.raw-download .catalogue{display:none}
 
 .source-actions { display: grid; grid-template-columns: repeat(2,minmax(0,auto)); gap: 6px; min-width: 220px; }
 .source-actions select, .source-actions p { grid-column: 1 / -1; min-width: 0; max-width: 260px; margin: 0; overflow-wrap: anywhere; }

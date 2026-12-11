@@ -212,6 +212,10 @@ class RawIndex:
         info = raw_path(self.root, "data/raw/" + rel).stat()
         if (info.st_size, info.st_mtime_ns) != (item["bytes"], item["mtime_ns"]):
             raise ValueError("文件已更改，请刷新库存。")
+        historical = self._historical.get("data/raw/" + rel, {})
+        if (item["sha256"] and item["sha256"] == historical.get("sha256")):
+            item = {**item, **{key: historical[key] for key in ("adapter", "parsed_records", "registered_at")
+                               if key in historical}}
         if item["type"] == "image":
             path = raw_path(self.root, "data/raw/" + rel)
             with path.open("rb") as stream:
@@ -391,7 +395,7 @@ PAGE = """<!doctype html>
 <section class="panel" id="download">
 <div class="section-heading"><h2>下载与恢复</h2><button id="restore">恢复全部原始数据</button></div>
 <p id="coverage" class="muted"></p>
-<p class="subtle">本机服务从登记源站获取并校验原件。<a href="/download" target="_top">查看加工数据与导出</a></p>
+<p class="subtle">本机服务从登记源站获取并校验原件。<a href="/#workbench/download" target="_top">查看加工数据与导出</a></p>
 <div id="downloadSamples" class="toolbar samples" aria-label="下载样例"></div>
 <div class="toolbar"><input id="sourceQuery" type="search" placeholder="搜索登记来源或对象" aria-label="搜索登记来源或对象"><span id="sourceCount" class="subtle" role="status"></span><a href="#jobQueue">查看下载任务</a></div>
 <div id="jobMessage" class="subtle" role="status"></div>
@@ -456,8 +460,9 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
             parsed = urlsplit(self.path)
             if parsed.path == "/raw":
                 embedded = parse_qs(parsed.query).get("embedded")
-                self._embedded_raw = embedded in (["1"], ["files"])
-                classes = "raw-embedded raw-files" if embedded == ["files"] else "raw-embedded"
+                self._embedded_raw = embedded in (["1"], ["files"], ["download"])
+                classes = {"files": "raw-embedded raw-files", "download": "raw-embedded raw-download"}.get(
+                    embedded[0] if self._embedded_raw else "", "raw-embedded")
                 body = PAGE.replace("<body>", f'<body class="{classes}">', 1) if self._embedded_raw else PAGE
                 self.send_bytes(body.encode("utf-8"), "text/html; charset=utf-8")
                 return

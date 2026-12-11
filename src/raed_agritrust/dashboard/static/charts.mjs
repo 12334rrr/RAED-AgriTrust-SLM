@@ -143,13 +143,18 @@ export function buildRawCharts(inventory, family = '') {
 
 export function buildCharts(snapshot, selectedSource = '') {
   const s = snapshot.summary, a = snapshot.audit, f = snapshot.files;
+  const historical = snapshot.files === undefined;
   const all = Object.entries(s.per_source).map(([name, item]) => ({name, ...item}));
   const selected = selectedSource ? all.filter(item => item.name === selectedSource) : all;
   const scope = selectedSource || '全部来源';
   const totals = field => sum(selected.map(item => item[field] || 0));
   const charts = [];
   const add = (id, section, title, kind, note, option, rows, full = false, wide = false) => {
-    charts.push({id, section, title, kind, note, scope: full ? '全量快照' : scope, option: {...baseOption(), ...option}, rows, wide});
+    if (historical && !rows.length) return;
+    const label = full ? '全量快照' : scope;
+    charts.push({id, section, title, kind, note,
+      scope: historical ? `历史 · ${snapshot.run.client_date} · ${label}` : label,
+      exportRun: snapshot.run_id, option: {...baseOption(), ...option}, rows, wide});
   };
   const sourceRows = all.map(item => ({来源: item.name, 原始输入: item.input_records, 规范记录: item.canonical_records, 候选片段: item.candidate_unique_chunks || 0}));
   const canonical = totals('canonical_records');
@@ -305,6 +310,34 @@ export function buildCharts(snapshot, selectedSource = '') {
       [{要求: requirement, 目标: target, 正式合格: qualified, 缺口: target - qualified}], true);
   }
 
+  const observedRuns = (a.resources?.operational_restarts || []).map(item => ({name: `进程 ${item.recorded_pid}`, start: Date.parse(item.started_at),
+    end: Date.parse(item.interrupted_at || item.last_observed_at), note: item.interrupted_at ? '已记录中断时刻' : '末次观察时刻；精确停止时间未知'}));
+  if (a.resources?.final_invocation) observedRuns.push({name: '末次成功调用', start: Date.parse(a.resources.final_invocation.started_at),
+    end: Date.parse(a.resources.final_invocation.finished_at), note: '来自调用记录；不含完成清单写入尾段'});
+  observedRuns.sort((x, y) => x.start - y.start);
+  add('process-gantt', 'storage', '清洗调用的观察时段', '甘特时间轴', '仅画记录中明确的开始与中断 / 最后观察 / 调用结束窗口，不推断空白时段的原因；全部日期可在数据表中查看。',
+    {legend: {show: false}, grid: {left: 118, right: 30, top: 25, bottom: 55}, xAxis: {type: 'time', axisLabel: {fontSize: 10}},
+      yAxis: {type: 'category', data: observedRuns.map(item => item.name), axisLabel: {fontSize: 10}, axisLine: {show: false}, axisTick: {show: false}},
+      tooltip: {...baseOption().tooltip, formatter: p => `${observedRuns[p.value[2]].name}\n${new Date(p.value[0]).toLocaleString('zh-CN')}\n至 ${new Date(p.value[1]).toLocaleString('zh-CN')}\n${observedRuns[p.value[2]].note}`},
+      series: [{type: 'custom', encode: {x: [0, 1], y: 2}, data: observedRuns.map((item, index) => [item.start, item.end, index]),
+        renderItem: (params, api) => {
+          const start = api.coord([api.value(0), api.value(2)]), end = api.coord([api.value(1), api.value(2)]);
+          const left = Math.max(start[0], params.coordSys.x), right = Math.min(end[0], params.coordSys.x + params.coordSys.width);
+          return {type: 'rect', shape: {x: left, y: start[1] - 9, width: Math.max(0, right - left), height: 18, r: 3}, style: {fill: palette[api.value(2)], opacity: .8}};
+        }}]}, observedRuns.map(item => ({调用: item.name, 开始时间: new Date(item.start).toISOString(), 结束或观察时间: new Date(item.end).toISOString(), 口径: item.note})), true, true);
+
+  if (historical) {
+    const directories = {processed: '加工目录', interim: '中间目录', quarantine: '隔离目录', report: '报告目录'};
+    const storage = Object.entries(a.final_storage).map(([key, value]) => ({目录: directories[key] || key,
+      文件数: value.files, 字节数: value.logical_file_bytes}));
+    const option = bars(storage.map(item => item.目录), storage.map(item => item.字节数), true, '字节');
+    option.xAxis.axisLabel.formatter = bytes;
+    option.series[0].label.formatter = p => bytes(p.value);
+    add('archive-directory-bytes', 'storage', '清洗完成时的运行目录体积', '横向条形图',
+      '使用完成审计记录的目录逻辑字节。', option, storage, true);
+    return charts;
+  }
+
   const stored = f.filter(item => item.bytes > 0);
   const roles = [...new Set(stored.map(item => item.role))];
   add('storage-tree', 'storage', '正式清单中的文件体积', '矩形树图', '仅汇总清单列出的文件，包括原文数据库；不含分片副本，不能当作整个运行目录占用。面积按字节计算。',
@@ -362,20 +395,5 @@ export function buildCharts(snapshot, selectedSource = '') {
       data: [{name: '原始文件', value: sum(formatSources.flatMap(([, values]) => Object.values(values))), children: formatSources.map(([source, values]) => ({name: source,
         value: sum(Object.values(values)), children: Object.entries(values).map(([name, value]) => ({name, value}))}))}]}]},
     formatSources.flatMap(([来源, values]) => Object.entries(values).map(([格式, 文件数]) => ({来源, 格式, 文件数}))), false, true);
-  const observedRuns = (a.resources?.operational_restarts || []).map(item => ({name: `进程 ${item.recorded_pid}`, start: Date.parse(item.started_at),
-    end: Date.parse(item.interrupted_at || item.last_observed_at), note: item.interrupted_at ? '已记录中断时刻' : '末次观察时刻；精确停止时间未知'}));
-  if (a.resources?.final_invocation) observedRuns.push({name: '末次成功调用', start: Date.parse(a.resources.final_invocation.started_at),
-    end: Date.parse(a.resources.final_invocation.finished_at), note: '来自调用记录；不含完成清单写入尾段'});
-  observedRuns.sort((x, y) => x.start - y.start);
-  add('process-gantt', 'storage', '清洗调用的观察时段', '甘特时间轴', '仅画记录中明确的开始与中断 / 最后观察 / 调用结束窗口，不推断空白时段的原因；全部日期可在数据表中查看。',
-    {legend: {show: false}, grid: {left: 118, right: 30, top: 25, bottom: 55}, xAxis: {type: 'time', axisLabel: {fontSize: 10}},
-      yAxis: {type: 'category', data: observedRuns.map(item => item.name), axisLabel: {fontSize: 10}, axisLine: {show: false}, axisTick: {show: false}},
-      tooltip: {...baseOption().tooltip, formatter: p => `${observedRuns[p.value[2]].name}\n${new Date(p.value[0]).toLocaleString('zh-CN')}\n至 ${new Date(p.value[1]).toLocaleString('zh-CN')}\n${observedRuns[p.value[2]].note}`},
-      series: [{type: 'custom', encode: {x: [0, 1], y: 2}, data: observedRuns.map((item, index) => [item.start, item.end, index]),
-        renderItem: (params, api) => {
-          const start = api.coord([api.value(0), api.value(2)]), end = api.coord([api.value(1), api.value(2)]);
-          const left = Math.max(start[0], params.coordSys.x), right = Math.min(end[0], params.coordSys.x + params.coordSys.width);
-          return {type: 'rect', shape: {x: left, y: start[1] - 9, width: Math.max(0, right - left), height: 18, r: 3}, style: {fill: palette[api.value(2)], opacity: .8}};
-        }}]}, observedRuns.map(item => ({调用: item.name, 开始时间: new Date(item.start).toISOString(), 结束或观察时间: new Date(item.end).toISOString(), 口径: item.note})), true, true);
   return charts;
 }

@@ -166,7 +166,8 @@ async function loadFiles() {
   $('next').disabled = state.offset + state.limit >= result.total;
   const rows = result.items.map(file => {
     const location = element('div');
-    const name = element('strong', file.path.split('/').at(-1));
+    const name = button(file.path.split('/').at(-1), () => preview(file.path));
+    name.className = 'link';
     const directory = element('div', file.path.split('/').slice(0, -1).join('/'));
     directory.className = 'subtle';
     location.append(name, directory);
