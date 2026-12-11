@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from raed_agritrust.dashboard.defense import DEMO, Defense
-from raed_agritrust.dashboard.pipeline_download import PipelineDownloadError, PipelineDownloadManager
+from raed_agritrust.dashboard.pipeline_download import PipelineDownloadError, PipelineDownloadManager, build_plan
 from raed_agritrust.dashboard.raw_only import RawIndex
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +42,9 @@ class DefensePreflightTests(unittest.TestCase):
         unknown = self.view.quote({"sources": ["figshare-current"], "quantity": 1})
         self.assertEqual((unknown["min_bytes"], unknown["unknown_sizes"]), (0, 1))
         self.assertGreater(unknown["max_bytes"], 0)
+        for source, name in (("figshare-current", "figshare-oai-sets.xml"), ("ilri-current", "rights.html")):
+            _, plan = build_plan(self.root, source)
+            self.assertEqual(plan["objects"][0]["path"], f"data/raw/pipeline-download/{source}/{name}")
         with patch("raed_agritrust.dashboard.defense.shutil.disk_usage") as storage:
             storage.return_value.free = 0
             selection = {"sources": ["benchmark-the-crop"], "quantity": 1}

@@ -38,7 +38,7 @@ class PipelineDownloadError(ValueError):
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
 def _root(root) -> Path:
@@ -424,6 +424,11 @@ class PipelineDownloadManager:
                  ("id", "source_id", "object_id", "status", "created_at", "finished_at",
                   "returncode", "error", "plan_path")}
         saved["received_bytes"] = job.get("received_bytes", 0)
+        if job["plan"].get("dashboard_publish_extensions") and job["status"] in _TERMINAL and "targets" in job:
+            # A retry can update the same queue database. Freeze the outcome of
+            # this bounded selection so old jobs keep their own receipt.
+            for key in ("targets", "transferred_bytes", "expected_bytes", "percent"):
+                saved[key] = job[key]
         atomic_json(self._directory / f"_{job['id']}.json", saved)
 
     def sources(self) -> dict:
@@ -631,7 +636,7 @@ class PipelineDownloadManager:
 
     def jobs(self, target_limit: int | None = None, *, recent: int | None = None) -> list[dict]:
         with self._lock:
-            ids = list(self._jobs)
+            ids = sorted(self._jobs, key=lambda key: (self._jobs[key]["created_at"], key))
         if recent is not None:
             ids = ids[-recent:]
         result = [self.status(job_id) for job_id in ids]

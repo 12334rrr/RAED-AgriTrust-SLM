@@ -142,6 +142,23 @@ class PipelineDownloadContract(unittest.TestCase):
                 self.assertIs(manager._active_job(source_id + "-test"), job)
                 self.assertIsNone(manager._active_job(source_id + "-different-plan"))
 
+    def test_terminal_selection_keeps_its_outcome_after_restart(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            plan_path, plan = pd._save_plan(root, {"run_id": "ui-fixture-batch", "dashboard_publish_extensions": True})
+            manager = pd.PipelineDownloadManager(root)
+            target = {"object_id": "slow", "state": "downloading"}
+            job = {"id": "old-cancelled", "source_id": "fixture", "object_id": "", "status": "cancelled",
+                   "created_at": "2026-12-11T05:33:48+00:00", "finished_at": "2026-12-11T05:33:51+00:00",
+                   "returncode": -15, "error": "已取消", "plan_path": str(plan_path.relative_to(root)),
+                   "plan": plan, "targets": [target], "transferred_bytes": 3, "expected_bytes": 6,
+                   "received_bytes": 3, "percent": 50}
+            manager._save(job)
+            restarted = pd.PipelineDownloadManager(root).status(job["id"])
+            self.assertEqual(restarted["targets"], [target])
+            self.assertEqual(restarted["received_bytes"], 3)
+            self.assertEqual(restarted["status"], "cancelled")
+
     def test_public_job_exposes_browser_compatible_job_id(self):
         manager = pd.PipelineDownloadManager(ROOT)
         public = manager._public({"id": "abc123", "status": "completed", "log": []})

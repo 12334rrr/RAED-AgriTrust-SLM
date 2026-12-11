@@ -353,11 +353,13 @@ class Defense:
         self.refresh()
         paths = None
         if job_id:
-            paths = {t["relative_path"].removeprefix("data/raw/") for t in self.jobs.status(job_id).get("targets", [])
-                     if t["state"] == "verified"}
+            paths = {t["relative_path"].removeprefix("data/raw/"): t.get("sha256")
+                     for t in self.jobs.status(job_id).get("targets", []) if t["state"] == "verified"}
         needle = query.strip().casefold()
         items = [item for item in self.index.files
-                 if (paths is None or item["path"] in paths)
+                 if (paths is None or (
+                      item["status"] == "verified" and item["path"] in paths
+                      and (not paths[item["path"]] or paths[item["path"]] == item["sha256"])))
                  and (not family or item["family"] == family) and (not fmt or item["format"] == fmt)
                  and (not state or item["status"] == state)
                  and (not needle or needle in display_name(item).casefold()
