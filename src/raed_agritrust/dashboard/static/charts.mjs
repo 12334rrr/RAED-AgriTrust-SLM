@@ -86,6 +86,39 @@ function observedLine(points, field, transform = x => x) {
   return data;
 }
 
+export const rawTypeNames = {json: 'JSON / JSONL', xml: 'XML / RDF', web: '网页', table: '表格',
+  document: '文档', image: '图片', archive: '归档', text: '文本与许可', code: '代码与配置', other: '其他'};
+
+export function buildRawCharts(inventory, family = '') {
+  if (!inventory?.files) return [];
+  const groups = Object.values(inventory.groups).filter(group => !family || group.name === family);
+  const scope = family ? '本机原始库存 · ' + family : '本机原始库存';
+  const result = [];
+  const add = (id, section, title, note, entries, unit) => {
+    if (!entries.length) return;
+    const sorted = [...entries].sort((a, b) => b[1] - a[1]);
+    const visible = sorted.slice(0, 10).reverse();
+    const option = {...baseOption(), ...bars(visible.map(row => row[0]), visible.map(row => row[1]), true, unit)};
+    option.grid = {...option.grid, left: 16, right: 28, top: 24, bottom: 20, containLabel: true};
+    option.yAxis.axisLabel = {...option.yAxis.axisLabel, width: 95, overflow: 'truncate'};
+    option.tooltip = {...option.tooltip, valueFormatter: unit === '字节' ? bytes : num};
+    if (unit === '字节') option.xAxis.axisLabel.formatter = bytes;
+    result.push({id, section, title, note, scope, kind: '横向条形图', option,
+      rows: sorted.map(([类别, 数值]) => ({类别, [unit]: 数值})),
+      wide: sorted.length > 5, filterField: id === 'raw-types' ? 'type' : ['raw-family','raw-volume'].includes(id) ? 'family' : ''});
+  };
+  add('raw-family', 'overview', '各来源的原始文件数', '图中显示前 10 项，数据表包含全部来源。点击条形进入原始文件筛选。',
+    groups.map(group => [group.name, group.files]), '文件数');
+  add('raw-volume', 'storage', '各来源的库存容量', '容量按本机原件实际字节统计，归档对象按落盘文件计。',
+    groups.map(group => [group.name, group.bytes]), '字节');
+  if (!family) add('raw-types', 'sources', '原始文件类型分布', '每个文件按扩展名归类。点击条形查看相应类型的原件。',
+    inventory.types.map(([type, count]) => [rawTypeNames[type] || type, count]), '文件数');
+  add('raw-checks', 'quality', '本机原件核验状态', '核验状态描述落盘和登记情况，不代表知识片段或正式验收。',
+    [['已核验', sum(groups.map(group => group.verified || 0))], ['历史登记', sum(groups.map(group => group.historical || 0))],
+     ['待核验', sum(groups.map(group => group.unverified || 0))]], '文件数');
+  return result;
+}
+
 export function buildCharts(snapshot, selectedSource = '') {
   const s = snapshot.summary, a = snapshot.audit, f = snapshot.files;
   const all = Object.entries(s.per_source).map(([name, item]) => ({name, ...item}));

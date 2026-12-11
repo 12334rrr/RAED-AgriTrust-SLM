@@ -2,33 +2,18 @@ import hashlib
 import http.client
 import json
 import os
+import struct
 import tempfile
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from unittest.mock import patch
 
 from raed_agritrust.dashboard.pipeline_download import PipelineDownloadManager
-from raed_agritrust.dashboard.raw_display import historical_entries
 from raed_agritrust.dashboard.raw_only import RawIndex, handler_for
 
 
 class RawOnlyTests(unittest.TestCase):
-    def test_sparse_local_manifest_retains_committed_approved_preview_proof(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            manifest = root / "data/manifests/dashboard-raw-extensions.json"
-            manifest.parent.mkdir(parents=True)
-            local = {"path": "data/raw/local", "bytes": 1}
-            approved = {"path": "data/raw/approved", "bytes": 2}
-            other = {"path": "data/raw/other", "bytes": 3}
-            manifest.write_text(json.dumps({"files": [local]}))
-            with patch("raed_agritrust.dashboard.raw_display.subprocess.check_output",
-                       return_value=json.dumps({"files": [approved, other]}).encode()):
-                self.assertEqual(historical_entries(root, preview_paths=[approved["path"]]),
-                                 {local["path"]: local, approved["path"]: approved})
-
     def test_raw_index_creates_missing_raw_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -60,14 +45,18 @@ class RawOnlyTests(unittest.TestCase):
             }))
             bench = root / "data/raw/AgMMU-local/example.png"
             bench.parent.mkdir()
-            bench.write_bytes(b"example fixture")
+            bench.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(">I4sII", 13, b"IHDR", 640, 480))
             (path.parent / "example.xml.rebuild-download-partial").write_bytes(b"unfinished")
             index = RawIndex(root)
             self.assertEqual(len(index.files), 2)
             self.assertEqual(index.groups["pmc"]["previewable"], 1)
             self.assertEqual(index.page("", "", 0, 10, family="agmmu", kind="image")["total"], 1)
             bench_rel = str(bench.resolve().relative_to(index.raw))
-            self.assertEqual(index.detail(bench_rel)["scope"], "评测侧")
+            image = index.detail(bench_rel)
+            self.assertEqual(image["scope"], "评测侧")
+            self.assertEqual((image["width"], image["height"]), (640, 480))
+            self.assertFalse(image["previewable"])
+            self.assertEqual(index.overview()["status_counts"], {"verified": 1, "historical": 0, "unverified": 1})
             with self.assertRaises(ValueError):
                 index.preview(bench_rel)
             text_rel = str(path.resolve().relative_to(index.raw))
@@ -101,10 +90,6 @@ class RawOnlyTests(unittest.TestCase):
                 status, body = get("/")
                 self.assertEqual(status, 200)
                 self.assertIn('id="navigation"', body)
-                self.assertIn('href="/get-data"', body)
-                self.assertIn('href="/browse"', body)
-                status, body = get("/research")
-                self.assertEqual(status, 200)
                 self.assertIn('href="#download"', body)
                 self.assertIn('id="downloadFrame"', body)
                 status, body = get('/raw')

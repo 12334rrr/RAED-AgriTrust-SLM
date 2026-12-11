@@ -101,7 +101,7 @@ LOG="$PROJECT_ROOT/data/interim/data-preparation-pipeline-20261118-03/_frontend-
 mkdir -p "$(dirname "$LOG")"
 URL="http://127.0.0.1:$PORT/"
 OPEN_URL="$URL"
-if [ "$OPEN_DOWNLOAD" -eq 1 ]; then OPEN_URL="${URL}get-data"; fi
+if [ "$OPEN_DOWNLOAD" -eq 1 ]; then OPEN_URL="${URL}#download"; fi
 if [ "$OPEN_DEFENSE" -eq 1 ]; then OPEN_URL="${URL}defense"; fi
 
 cd "$PROJECT_ROOT"
@@ -142,7 +142,7 @@ fi
 if [ "$OPEN_DEFENSE" -eq 1 ]; then
   echo "==> 开题答辩总览：${URL}defense"
 elif [ "$OPEN_DOWNLOAD" -eq 1 ]; then
-  echo "==> 原始数据采集区：${URL}get-data"
+  echo "==> 原始数据采集区：${URL}#download"
 else
   echo "==> 原始数据观测台：${URL}（原始目录、下载区和研究数据）"
 fi

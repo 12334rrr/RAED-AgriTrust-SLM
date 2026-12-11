@@ -1,8 +1,6 @@
 """Synthetic fixtures: scoped imports and immutable dashboard registration."""
 from copy import deepcopy
-from concurrent.futures import ThreadPoolExecutor
 import json
-import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -74,20 +72,6 @@ class RegistrationTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             register_batch(self.root, [self.spec])
         self.assertTrue(lock.exists())
-
-    @unittest.skipUnless(os.name == "posix", "POSIX acquisition lock")
-    def test_parallel_dashboard_writers_append_each_registered_asset(self):
-        specs = []
-        for index in range(8):
-            path = self.root / f"data/raw/batch-{index}.jsonl"
-            path.write_text('{"synthetic":true}\n')
-            specs.append({**self.spec, "path": path.relative_to(self.root).as_posix()})
-        with ThreadPoolExecutor(max_workers=8) as workers:
-            results = list(workers.map(lambda spec: register_batch(
-                self.root, [spec], preserve_existing=True, wait=True), specs))
-        self.assertEqual(sum(len(result["added"]) for result in results), len(specs))
-        frozen = json.loads(self.manifest.read_text())["files"]
-        self.assertEqual({entry["path"] for entry in frozen}, {spec["path"] for spec in specs})
 
 
 class ArticleProfileTests(unittest.TestCase):

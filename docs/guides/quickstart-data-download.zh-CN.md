@@ -1,69 +1,51 @@
-# 开题答辩看板快速上手
+# 快速上手：启动仓库并从原始源下载数据
 
-## 克隆与环境
+## 克隆并启动
 
-使用有权访问私有仓库的 SSH 账户。在 macOS 或 Linux 的终端执行以下命令。Windows 下载演示可在 WSL2 中执行同一流程，浏览器打开终端给出的本机地址。
+用有私有仓库访问权限的 SSH 账户克隆交付分支。macOS 和 Linux 用户可用 Anaconda 或 Miniconda 启动：
 
 ```bash
 git clone --branch codex/raw-dashboard-recovery git@github.com:12334rrr/RAED-AgriTrust-SLM.git
 cd RAED-AgriTrust-SLM
 conda env create -f infra/environments/macos-reproduction-minimal.yml
-```
-
-已有 `raed-agritrust-migration` 环境时可直接启动。答辩页与下载基础链路也可使用 Python 3.11–3.13 直接运行；项目里的加工、评测等入口另有各自的环境和数据要求。激活后的 Python 运行中需要可验证源站 HTTPS 证书。
-
-## 启动
-
-```bash
 bash scripts/start_frontend_anaconda.sh
 ```
 
-打开 [本机答辩看板](http://127.0.0.1:8767/)。`--defense` 直达答辩总览，`--download` 直达下载，`--port 8790` 可另选端口，`--foreground --no-open` 可在终端前台观察启动状态。已有合适版本的 Python 时可执行 `PYTHONPATH=src python -m raed_agritrust.dashboard --root .`。
+已有 `raed-agritrust-migration` 环境时，跳过创建环境。也可直接用 Python 3.11–3.13，从项目根目录执行 `PYTHONPATH=src python -m raed_agritrust.dashboard --root .`。PowerShell 对应命令：
 
-每位评委可在自己的电脑启动，`127.0.0.1` 指向打开浏览器的那台电脑。干净克隆无需旧队列、模型和加工库存。总览、帮助与本机库存可离线打开；新下载需要联网。下次启动会重新识别本机已有文件和下载记录。
+```powershell
+$env:PYTHONPATH = 'src'
+python -m raed_agritrust.dashboard --root .
+```
 
-## 与团队看板对齐数据
+然后打开[本机数据看板](http://127.0.0.1:8767/)，从原左侧菜单进入数据下载、快照与原始文件、图表总览及研究功能。每位同事都在自己的电脑启动，`127.0.0.1` 指向打开浏览器的那台电脑。初次启动无需加工库、旧队列、`.env` 或模型。看板可离线打开，从源站获取原件时需要联网。
 
-本机看板继续通过原启动脚本和默认端口 **8767** 使用。团队现有看板中的 **5,200 条 PMC 公共元数据**有一份固定文件清单。已取得团队授权的原件目录后，以包含 `data/raw` 的父目录作为 `--from-approved-root`，在自己的检出中执行：
+## 在浏览器查看和下载
+
+1. 从左侧进入[数据下载](http://127.0.0.1:8767/#download)。新检出可先选下载区顶部的 PMC 元数据、CGSpace 文本或 GOV.UK 附件样例。也可按名称或对象搜索登记来源，选择单个对象；下载整批时先核对对象数量和容量。
+2. 点击「查看下载任务」，看已核验数、当前字节和失败原因。运行中可取消；重试可复用匹配分片。文件经校验后登记到本机库存。
+3. 回[数据总览](http://127.0.0.1:8767/#overview)核对文件数、来源、容量、已核验文件、可预览项和图片数。在[图表总览](http://127.0.0.1:8767/#gallery)可以查看来源数量、容量、原件类型和校验状态，放大图表、切换数据表并导出 PNG、CSV。
+4. 在「快照与原始文件」的「本机原始文件」或[原始数据目录](http://127.0.0.1:8767/raw)按来源、类型、文件名搜索。已核验任务项可直接打开对应文件。查看图片时可核对支持格式的像素尺寸与宽高比；文件预览和导出依该对象的许可。通过预览权限核验的 PMC 记录可另存公开字段。
+5. 当前统一语料、维基百科正文、达标与校验，以及顶部「研究与加工」中的资料库、逐用途交付、专家送审等入口，随本机已获准加工快照显示其指标和内容。干净检出下载原件后，可先用本机库存指标和图表分析，正式研究指标按对应发布版本展示。
+6. 「恢复全部原始数据」按冻结基线执行已登记部分，操作前可查看预估字节和覆盖缺口。 [覆盖报告](../data/raw-display-review-20261210.zh-CN.md)
+
+`--download`、`--defense` 仍可直达相应分区。`--port 8790` 可另选端口，`--no-open` 只启动服务，`--foreground` 在前台运行，`--stop` 停止指定端口的项目服务。
+
+## 发布本机预览
+
+持有已冻结的同一原始库存时，在项目根目录运行 `python scripts/build_dashboard_raw_display.py`。工具依本机文件和历史登记逐件回放 SHA-256、mtime、PMC ID、许可与撤稿状态。通过的公开元数据字段可从“可查看内容”数字卡或“只看可预览”进入。其他类型可查文件元数据和权限状态。缺少冻结原件的电脑仍可打开看板，并从下载区获取样例。 [本轮验证](../data/raw-display-review-20261210.zh-CN.md)
+
+## 命令行复核
 
 ```bash
 conda activate raed-agritrust-migration
-python scripts/sync_defense_inventory.py --pmc-preview \
-  --from-approved-root /path/to/authorized/project-snapshot \
-  --report data/interim/defense-alignment/_pmc.json
-bash scripts/start_frontend_anaconda.sh
+python scripts/download_pipeline_source.py --list
+python scripts/download_pipeline_source.py --source pmc-metadata-20261024 --object PMC12806879.1.metadata
+python scripts/download_pipeline_source.py --source pmc-metadata-20261024 --object PMC12806879.1.metadata --verify-only
+python scripts/download_pipeline_source.py --source restore-all --dry-run
 ```
 
-报告的 `matched_files` 应为 **5,200**，基线长度应为 **8,083,202 字节**。脚本逐个核对路径、字节、SHA-256 和 PMC 公开字段条件，登记后可在现有看板「数据浏览」中刷新库存。已经持有对应原件时可省略 `--from-approved-root`，只比对原件时使用 `--pmc-preview --verify-only`。已有不同字节的同名文件会保留并报告差异。
-
-如需复现先前答辩验收的 **8 件小样本**，执行 `python scripts/sync_defense_inventory.py`，有获准的本地副本时可追加 `--from-approved-root`。8 件合计 **1,905,990 字节**。这里的获取路径按冻结版本逐件验收。Figshare 当前在线响应已发生变化，干净检出从公开源只复现了 7 件，Figshare 要用具有相同散列的获准副本。
-
-全库逐文件一致性见下文「克隆后批量恢复原版文件」。当前本机 164,458 个基线路径均匹配已冻结物理版本。其他机器若要复原整库，还需要团队已授权的历史原件及对应冻结清单。 [历史恢复覆盖与缺口](../data/raw-source-recovery-20261211.zh-CN.md)
-
-## 选源、预估与下载
-
-1. 在「答辩总览」点击「开始演示」，或直接打开「数据下载」。引导可退出和重新打开。
-2. 点击「选用这组样本」。PMC 文章元数据 741 字节、CGSpace 开放许可文献 3,857 字节和 GOV.UK 渔业公开报表模板 884 字节，各 1 个，空库存时预计新增 **5,482 字节**。
-3. 自选时可按名称、机构和格式搜索。数量按每个来源计算。选择多个来源时，各来源应用同一起始序号与数量，预估列出实际分配；相同落盘对象只计一次。若要继续下一批，在「高级设置」调整起始序号和格式。整包按包下载，已知包内成员数单列。
-4. 点击「计算预计占用」。已知长度显示精确字节；未知长度显示范围和注册上限；预计复用单列。磁盘空间检查包含文件上限和当前计划的保留余量（本轮推荐样本为 256 MiB）。任务保留原始压缩包，展开成员不落盘。超过小样本阈值的选择需要确认。数据或计划变化、预估过期时重新计算。
-5. 点击「开始下载」。下载记录列出各来源自己的状态、本次已接收字节、已校验对象数和计划数。可取消运行中的任务，可重试取消、中断或失败的任务。校验合格的已知原件和受信分片按采集队列规则复用。
-
-## 浏览、核对和保存
-
-从完成的任务点击「查看本次获取的数据」。结果页已限定到该任务通过校验且仍在本机的文件。进入「查看原件」，核对发布入口、登记日期、实际字节和 SHA-256。可预览的格式按权限显示受限文本、表格或公共字段。点击「保存文件」可下载具有保存授权的原件，PMC「保存公开字段」导出许可允许展示的字段。缺少展示许可的记录可查文件信息和来源。通过「清除条件」回到全部本机库存。
-
-总览显示已校验文件数、体积、来源和可浏览 PMC 元数据记录。一个归档计一个文件、一个包；可浏览的元数据条目不代表训练片段。历史登记和待校验文件可在浏览页筛选。研究资料中保留加工、评测、资格等入口。
-
-## 两分钟答辩操作
-
-| 时间 | 操作 |
-|---|---|
-| 0:00–0:30 | 打开「答辩总览」。介绍农业咨询如何使用检索证据，指向技术路线和本机库存数。 |
-| 0:30–1:00 | 点击「开始演示」进入「数据下载」，选用样本，读出三源各一个对象及预估字节。 |
-| 1:00–1:30 | 提交，等待下载记录显示「已完成」及已校验数量，选择一个已完成的来源。 |
-| 1:30–2:00 | 点击「查看本次获取的数据」及「查看原件」，核对源站地址、时间和 SHA-256。CGSpace 文本与 GOV.UK 模板可现场保存，PMC 可保存公开字段。 |
-
-出现源站错误时切换到另一个已登记来源，或从「数据浏览」打开提前准备的已校验库存，在详情指出其登记时间。断网且没有库存时，仍可现场讲解项目、来源配置和预估，并记录本次无法验证实时下载。
+原件按登记路径写到 `data/raw`，既有 replay 记录保留原 replay 目录。任务、校验条件和分片归属留在 `data/interim`。使用命令行下载或手动修改库存后，点击看板「刷新库存」重新扫描磁盘。接口、权限和恢复证据位置见[下载中心](../data/download-center.zh-CN.md)。
 
 ## 克隆后批量恢复原版文件
 
@@ -85,8 +67,55 @@ python scripts/restore_raw_inventory.py --verify-only \
   --report data/interim/raw-recovery/_acceptance.json
 ```
 
-## 技术复核
+## 仓库文件地图
 
-- 历史研究主页位于 `/research`。旧首页书签的分区链接仍可直接打开，版本、页面和例外详见[验收与路由映射](defense-dashboard-acceptance.zh-CN.md)。
-- 只读检查可运行 `python scripts/download_pipeline_source.py --list`。采集计划、回执、历史扩展清单和诊断路径见[下载中心](../data/download-center.zh-CN.md)。
-- 正式课题要求见[验收口径](../requirements.md)。当前工程库存、阶段候选、严格资格、模型训练与正式课题验收按各自证据报告。
+| 路径 | 这是什么 / 什么时候看 |
+|---|---|
+| `README.md` | 项目总入口；顶部有本指南链接和状态摘要 |
+| `AGENTS.md`、`.claude/CLAUDE.md` | AI/人工协作规则；改代码或数据前必读 |
+| `docs/README.md` | 文档中心 |
+| `docs/guides/quickstart-data-download.zh-CN.md` | 本指南 |
+| `docs/data/download-center.zh-CN.md` | 采集下载接口、字段与安全边界 |
+| `docs/data/continuous-preparation-pipeline.zh-CN.md` | 下载后如何继续整理 |
+| `src/raed_agritrust/dashboard/pipeline_download.py` | 采集计划目录、任务状态、进度、取消/重试与落盘校验 |
+| `src/raed_agritrust/dashboard/raw_only.py` | 原始数据只读观测台与采集入口页面 |
+| `src/raed_agritrust/acquisition.py` | 公开采集队列：流式下载、续传、校验、登记 |
+| `scripts/run_public_acquisition.py` | 采集队列执行入口 |
+| `scripts/download_pipeline_source.py` | 命令行采集下载与校验入口 |
+| `scripts/restore_raw_inventory.py` | 批量恢复原始文件与冻结库存验收 |
+| `scripts/start_frontend_anaconda.sh` | Anaconda 一键启动脚本 |
+| `scripts/commit_and_push.sh` | 安全提交/推送；默认排除 `data/` 数据产物 |
+| `configs/acquisition/` | 已登记的公开来源采集计划 |
+| `data/raw/` | 原始资产保存位置；本机保留，不随 Git 分发 |
+| `tests/test_pipeline_download.py` | 采集下载契约测试 |
+
+## 九、验证是否装好
+
+```bash
+cd /path/to/RAED-AgriTrust-SLM
+
+bash -n scripts/start_frontend_anaconda.sh
+PYTHONPATH=src python -m unittest tests.test_pipeline_download -v
+PYTHONPATH=src python -m unittest tests.test_raw_only -v
+PYTHONPATH=src python scripts/download_pipeline_source.py --list
+PYTHONPATH=src python scripts/download_pipeline_source.py \
+  --source hse-authorisation-products-20261104-01 \
+  --object product-30590 --verify-only
+```
+
+页面能打开、来源清单非空、脚本下载返回码为 0 且报告中每个对象的 `ok=true`，即认为采集下载链路可用。`verify-all` 属于仓库证据校验，需在完整检出环境中单独运行。
+
+## 十、开题答辩演示入口
+
+```bash
+bash scripts/start_frontend_anaconda.sh --defense
+```
+
+脚本启动后直接打开 <http://127.0.0.1:8767/defense>。该页是静态研究与系统总览，包含：
+
+- R1–R7 任务书目标、历史盘点口径与当前状态（明确“历史盘点 ≠ 正式合格”）；
+- 全量统一的规模数据、18 阶段流水线与技术路线；
+- 本机实时原始文件数、字节数、顶层来源数和可下载对象数；
+- 原始数据浏览、原始源下载、脚本校验的现场演示顺序。
+
+页面只读取仓库已提交文档和 `data/raw` 实时统计，不依赖已删除的加工数据。干净克隆后没有 `data/` 也能启动：看板会自动创建空的 `data/raw`，再点击下载区即可现场演示从原始源下载。答辩时建议按“总览页 → 原始数据页 → 下载一个对象 → 展示校验报告”的顺序操作。

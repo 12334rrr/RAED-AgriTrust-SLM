@@ -10,7 +10,6 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import gzip
-import csv
 import hashlib
 from http.client import HTTPException
 from http.cookiejar import CookieJar
@@ -125,16 +124,6 @@ def validate_asset(path, spec, expanded_max):
         if path.stat().st_size > 16*1024*1024:
             raise ValueError('JSON asset exceeds bounded object size')
         json.loads(path.read_text(encoding='utf-8'))
-    if kind == "csv":
-        if size > 8 << 20:
-            raise ValueError("CSV exceeds bounded object size")
-        with path.open(encoding=spec.get("text_encoding", "utf-8-sig"), newline="") as handle:
-            try:
-                nonempty = sum(any(cell.strip() for cell in row) for row in csv.reader(handle, strict=True))
-            except csv.Error as error:
-                raise ValueError("invalid CSV structure") from error
-            if not nonempty:
-                raise ValueError("CSV has no readable rows")
     if kind == 'utf8-text':
         if path.stat().st_size > 8*1024*1024:
             raise ValueError('text asset exceeds bounded object size')
@@ -266,7 +255,7 @@ class Queue:
             try:
                 sha = validate_asset(target, spec, expanded)
             except (ValueError, EOFError, ET.ParseError):
-                if self.plan.get("preserve_existing_targets") or not dashboard or not spec.get("expected_sha256"):
+                if not dashboard or not spec.get("expected_sha256"):
                     raise
                 quarantine = storage / "quarantine" / uuid.uuid4().hex / spec["path"]
                 quarantine.parent.mkdir(parents=True, exist_ok=True)
@@ -360,16 +349,14 @@ class Queue:
                     if count > maximum or offset + count > spec["max_bytes"]:
                         raise ValueError("stream exceeded byte budget")
                     f.write(block)
-                    if time.monotonic() - updated > (1 if dashboard else 20):
+                    if time.monotonic() - updated > 20:
                         print(json.dumps({"object": spec["object_id"], "bytes": offset + count,
-                                          "received": count, "phase": "downloading"}), flush=True)
+                                          "phase": "downloading"}), flush=True)
                         updated = time.monotonic()
                 f.flush()
                 os.fsync(f.fileno())
             if count == 0 or (length is not None and count != length):
                 raise ValueError("truncated response; partial retained")
-        if dashboard:
-            print(json.dumps({"object": spec["object_id"], "phase": "validating", "received": count}), flush=True)
         sha = validate_asset(part, spec, expanded)
         os.replace(part, target)
         self.register(spec)
@@ -382,11 +369,6 @@ class Queue:
                 "parsed_records": None, "adapter": spec.get("dashboard_adapter", "file_asset"),
                 "display": spec.get("dashboard_preview", False), "version": spec["dashboard_version"],
                 "upstream": spec["url"], "expected_sha256": spec.get("expected_sha256"),
-                "save": spec.get("dashboard_save", False),
-                "display_name": spec.get("original_filename"),
-                "text_encoding": spec.get("text_encoding", "utf-8-sig"),
-                "licence": spec.get("dashboard_licence"),
-                "source_title": spec.get("dashboard_source_title"),
             })
             return
         for attempt in range(50):
@@ -399,20 +381,6 @@ class Queue:
                 if attempt==49:
                     raise
                 time.sleep(0.1)
-
-    def publish_extensions(self, db):
-        if not self.plan.get("dashboard_publish_extensions"):
-            return
-        specs = []
-        for row in db.execute("SELECT spec FROM object WHERE state='downloaded_verified'"):
-            spec = json.loads(row["spec"])
-            specs.append({"path": spec["path"], "dataset": spec["dataset"],
-                          "adapter": spec.get("dashboard_adapter", "file_asset"),
-                          "source_id": spec["source_id"], "parsed_records": None})
-        if not specs:
-            return
-        print(json.dumps({"phase": "validating"}), flush=True)
-        register_batch(self.root, specs, preserve_existing=True, wait=True)
 
     def snapshot(self, db, status):
         objects = [dict(r) for r in db.execute("SELECT * FROM object ORDER BY id")]
@@ -520,7 +488,6 @@ class Queue:
                 pending = db.execute("SELECT COUNT(*) FROM object WHERE state!='downloaded_verified'").fetchone()[0]
                 if not pending:
                     status = "snapshot_complete"
-                self.publish_extensions(db)
                 return self.snapshot(db, status)
             finally:
                 db.close()

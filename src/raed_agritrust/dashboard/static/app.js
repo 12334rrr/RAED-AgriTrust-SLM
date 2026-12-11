@@ -1,4 +1,4 @@
-import {buildCharts, num, bytes, compact, pct, stateNames, purposeNames} from './charts.mjs';
+import {buildCharts, buildRawCharts, rawTypeNames, num, bytes, compact, pct, stateNames, purposeNames} from './charts.mjs';
 
 const $ = id => document.getElementById(id);
 const make = (tag, className = '', text = '') => {
@@ -37,7 +37,7 @@ const sections = {
   download: ['数据下载', '下载与恢复', '从登记来源获取原件、查看校验结果和本机库存。', '原始数据获取']
 };
 const sectionAliases = {explorer: 'browse', raw: 'browse', releaseData: 'browse', readiness: 'acceptance', audit: 'acceptance', content: 'sources'};
-const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: '', search: '', kind: '', snapshot: null, charts: [], recordsTab: 'records',
+const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: '', search: '', kind: '', snapshot: null, rawInventory: null, charts: [], recordsTab: 'records',
   cursors: [0], page: 0, next: null, request: 0, index: null, chartDialog: null, recordToken: 0,
   recordsMode: 'json', pageSize: 10, rawFile: null, rawOffset: 0, rawLimit: 5, rawFilesPage: 1, rawQuery: '', rawContentQuery: '', rawRequest: 0, sampleRequest: 0,
   releaseRun: '', releaseFile: '', releaseCursor: 0, releaseF1: '', releaseF2: '', releaseQ: '', releaseToken: 0, releaseTilesDone: false};
@@ -130,7 +130,7 @@ function updateNavigation() {
     const count = key === 'gallery' ? state.charts.length : state.charts.filter(item => item.section === key).length;
     if (count) link.append(make('span', 'nav-count', count));
     if (key === state.view) link.setAttribute('aria-current', 'page');
-    link.addEventListener('click', () => $('sidebar').classList.remove('open'));
+    link.addEventListener('click', () => setNavigationOpen(false));
     $('navigation').append(link);
   }
 }
@@ -194,7 +194,14 @@ function chartInstance(container, descriptor) {
   instance.setOption(descriptor.option);
   container.setAttribute('role', 'img');
   container.setAttribute('aria-label', descriptor.title + '；' + descriptor.note);
-  if (descriptor.id === 'source-volume' || descriptor.id === 'source-treemap') {
+  if (descriptor.filterField) {
+    instance.on('click', params => {
+      const value = descriptor.filterField === 'type'
+        ? Object.keys(rawTypeNames).find(key => rawTypeNames[key] === params.name)
+        : params.name;
+      if (value) location.href = '/raw?' + new URLSearchParams({[descriptor.filterField]: value}) + '#library';
+    });
+  } else if (descriptor.id === 'source-volume' || descriptor.id === 'source-treemap') {
     instance.on('click', params => {
       if (Object.hasOwn(state.snapshot.summary.per_source, params.name)) {
         state.source = params.name; $('sourceFilter').value = params.name; resetRecordPage(); render(); toast('已筛选来源：' + params.name);
@@ -204,10 +211,14 @@ function chartInstance(container, descriptor) {
   return instance;
 }
 
-function drawCharts() {
+function disposeCardCharts() {
   observer?.disconnect();
   for (const item of instances.values()) item.instance?.dispose();
   instances.clear();
+}
+
+function drawCharts() {
+  disposeCardCharts();
   $('chartGrid').replaceChildren();
   const allowed = state.view === 'sources' ? ['sources', 'content'] : [state.view];
   const visible = state.charts.filter(item => (state.view === 'gallery' || allowed.includes(item.section))
@@ -269,15 +280,19 @@ function selectField(label, id, entries, value = '') {
   select.value = value; wrapper.append(select); return wrapper;
 }
 
+function browseTabs() {
+  const tabs = make('div', 'page-buttons');
+  for (const [key, label] of [['records', '规范记录'], ['release', '发布数据'], ['raw', '本机原始文件']]) {
+    const active = state.browseTab === key;
+    const tab = button(label, () => {state.browseTab = key; render();}, active ? 'button pri' : 'button subtle');
+    tab.setAttribute('aria-pressed', String(active));
+    tabs.append(tab);
+  }
+  return tabs;
+}
+
 function renderExplorer() {
-  $('explorer').replaceChildren();
-  const browseTabs = make('div', 'page-buttons');
-  [['records', '规范记录'], ['release', '发布数据'], ['raw', '原始 JSON']].forEach(([key, label]) => {
-    const b = button(label + (state.browseTab === key ? ' ●' : ''), () => {state.browseTab = key; render();}, 'button subtle');
-    if (state.browseTab === key) b.classList.add('pri');
-    browseTabs.append(b);
-  });
-  $('explorer').append(browseTabs);
+  $('explorer').replaceChildren(browseTabs());
   const tabs = make('div', 'tabs');
   for (const [key, title] of [['records', '规范记录'], ['files', '数据文件与出口']]) {
     const btn = button(title, () => {state.recordsTab = key; renderExplorer();}, 'tab-button' + (state.recordsTab === key ? ' active' : ''));
@@ -285,7 +300,7 @@ function renderExplorer() {
   }
   $('explorer').append(tabs);
   if (state.recordsTab === 'files') {renderFiles(); return;}
-  const {box, head} = panel('规范记录浏览', '这是清洗后的统一契约 JSON。原始 JSON、XML 和 Parquet 字段请进入“原始 JSON 分页”；两者分别保留。');
+  const {box, head} = panel('规范记录浏览', '这是清洗后的统一契约 JSON。原始 JSON、XML 和 Parquet 字段可在“本机原始文件”查看对应原件和获准预览。');
   head.append(badge(state.source || '全部来源'));
   const mode = make('div', 'tabs');
   for (const [key, title] of [['json', 'JSON 分页'], ['table', '表格列表']]) mode.append(button(title, () => {state.recordsMode = key; if (!(key === 'json' ? [5, 10, 20] : [10, 20, 50]).includes(state.pageSize)) state.pageSize = 10; resetRecordPage(); renderExplorer();}, 'tab-button' + (state.recordsMode === key ? ' active' : '')));
@@ -650,15 +665,7 @@ async function loadRawPage(request) {
 async function renderReleaseData() {
   const host = $('releaseData'); const request = ++state.recordToken;
   host.replaceChildren();
-  const tabBar = make('div', 'page-buttons');
-  [['records', '规范记录'], ['release', '发布数据'], ['raw', '原始 JSON']].forEach(([key, label]) => {
-    const b = button(label + (state.browseTab === key ? ' ●' : ''), () => {state.browseTab = key; render();}, 'button subtle');
-    if (state.browseTab === key) b.classList.add('pri');
-    tabBar.append(b);
-  });
-  const tabHead = panel('数据浏览', '规范记录 / 发布数据 / 原始 JSON 三类视图共用来源与筛选；当前视图：' + ({records: '规范记录', release: '发布数据', raw: '原始 JSON'})[state.browseTab]);
-  tabHead.box.prepend(tabBar);
-  host.append(tabHead.box);
+  host.append(browseTabs());
   let runs = [];
   try { runs = (await api('/api/release-runs')).runs.filter(item => item.overall_status); }
   catch (error) { host.append(panel('自动发布数据', '').box, make('div', 'page-error', '读取发布运行失败：' + error.message)); return; }
@@ -1105,19 +1112,21 @@ function renderBrowse() {
   if (state.browseTab === 'raw') {
     const host = $('rawExplorer');
     if (!host.querySelector('iframe')) {
-      const tabs = make('div', 'page-buttons');
-      for (const [key, label] of [['records', '规范记录'], ['release', '发布数据']]) {
-        tabs.append(button(label, () => {state.browseTab = key; render();}));
-      }
       const frame = make('iframe', 'workspace-download-frame');
       frame.title = '原始文件目录';
       frame.src = '/raw?embedded=files';
-      host.replaceChildren(tabs, frame);
+      host.replaceChildren(browseTabs(), frame);
     }
     host.hidden = false;
     return;
   }
-  return renderExplorer();
+  const host = $('explorer');
+  host.hidden = false;
+  if (!state.snapshot) {
+    host.replaceChildren(browseTabs(), make('p', 'empty', '规范记录需要对应的本机加工快照。可先浏览原始文件。'));
+    return;
+  }
+  renderExplorer();
 }
 
 function htmlEsc(text) {
@@ -1177,6 +1186,66 @@ function formatTime(value) {
   return value ? new Date(value).toLocaleString('zh-CN', {timeZone: 'Asia/Shanghai', hour12: false}) : '—';
 }
 
+async function refreshRawInventory(rescan = false) {
+  if (rescan) {
+    const response = await fetch('/api/pipeline-download/refresh', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'
+    });
+    if (!response.ok) throw new Error('本机库存刷新失败。');
+  }
+  state.rawInventory = await api('/api/raw/overview');
+  render();
+}
+
+function renderRawSummary() {
+  const inventory = state.rawInventory;
+  const host = $('rawSummary');
+  if (!inventory) return;
+  host.hidden = false;
+  const section = make('div', 'inventory-heading');
+  const title = make('h2', '', '本机原始数据');
+  const tools = make('div', 'page-buttons');
+  const browse = make('a', 'button subtle', '浏览原件');
+  browse.href = '#raw';
+  const download = make('a', 'button subtle', '数据下载');
+  download.href = '#download';
+  const refresh = button('刷新库存', async () => {
+    refresh.disabled = true;
+    try { await refreshRawInventory(true); } catch (error) { toast(error.message); }
+    finally { refresh.disabled = false; }
+  });
+  tools.append(browse, download, refresh);
+  section.append(title, tools);
+  const metrics = make('dl', 'inventory-grid');
+  for (const [name, value] of [['原始文件', num(inventory.files) + ' 个'], ['库存容量', bytes(inventory.bytes)],
+    ['来源族', num(Object.keys(inventory.groups).length) + ' 类'], ['已核验', num(inventory.status_counts?.verified) + ' 个'],
+    ['可预览', num(inventory.previewable) + ' 个'], ['图片', num(inventory.types.find(row => row[0] === 'image')?.[1]) + ' 张']]) {
+    const group = make('div');
+    group.append(make('dt', '', name), make('dd', '', value));
+    metrics.append(group);
+  }
+  host.replaceChildren(section, metrics);
+  if (!inventory.files) host.append(make('p', 'chart-note', '本机库存为空。先在数据下载中选取一个登记样本，下载完成后查看本页。'));
+}
+
+function updateChartFilters() {
+  const sources = state.snapshot?.summary.per_source || state.rawInventory?.groups || {};
+  const keys = Object.keys(sources);
+  if (!keys.includes(state.source)) state.source = '';
+  const source = $('sourceFilter');
+  if (source.options.length !== keys.length + 1 || keys.some((key, index) => source.options[index + 1]?.value !== key)) {
+    source.replaceChildren(new Option('全部来源', ''), ...keys.map(key => new Option(key, key)));
+  }
+  source.value = state.source;
+  const kinds = [...new Set(state.charts.map(item => item.kind))];
+  if (!kinds.includes(state.kind)) state.kind = '';
+  const kind = $('kindFilter');
+  if (kind.options.length !== kinds.length + 1 || kinds.some((key, index) => kind.options[index + 1]?.value !== key)) {
+    kind.replaceChildren(new Option('所有图形', ''), ...kinds.map(key => new Option(key, key)));
+  }
+  kind.value = state.kind;
+}
+
 function renderWithoutSnapshot() {
   const stateText = '本机还没有通过校验的加工快照。恢复或挂载匹配的发布版本后显示该页的数据。';
   if (state.view === 'knowledge') {
@@ -1188,9 +1257,16 @@ function renderWithoutSnapshot() {
   } else if (state.view === 'acquisition') {
     $('acquisitionData').hidden = false;
     renderAcquisition();
-  } else if (state.view === 'browse' && state.browseTab !== 'records') {
+  } else if (state.view === 'browse') {
     $('releaseData').hidden = state.browseTab !== 'release';
     renderBrowse();
+  } else if (['overview','gallery','sources','quality','storage'].includes(state.view) && state.rawInventory) {
+    if (state.view === 'overview' || state.view === 'gallery') renderRawSummary();
+    if (state.rawInventory.files) {
+      document.querySelector('.filterbar').hidden = false;
+      $('chartSearch').disabled = $('kindFilter').disabled = false;
+      drawCharts();
+    }
   } else {
     const empty = make('div', 'empty');
     empty.append(make('p', '', stateText));
@@ -1211,11 +1287,15 @@ function render() {
   $('pageTitle').textContent = current[1]; $('pageDescription').textContent = current[2];
   for (const id of ['metrics', 'snapshotContext', 'sectionIntro', 'chartGrid', 'knowledgeHome', 'wikiHome',
     'knowledgeData', 'wikiData', 'acquisitionData', 'explorer', 'releaseData', 'rawExplorer',
-    'readiness', 'audit', 'overviewDetails', 'downloadData']) $(id).hidden = true;
+    'readiness', 'audit', 'overviewDetails', 'downloadData', 'rawSummary']) $(id).hidden = true;
   document.querySelector('.filterbar').hidden = true;
   document.querySelector('.snapshot-pill').hidden = true;
   $('onboarding').hidden = !state.snapshot || state.view !== 'overview';
+  const liveCharts = buildRawCharts(state.rawInventory, state.snapshot ? '' : state.source);
+  state.charts = state.snapshot ? [...buildCharts(state.snapshot, state.source), ...liveCharts] : liveCharts;
+  updateChartFilters();
   updateNavigation();
+  disposeCardCharts();
   if (state.view === 'download') {
     $('downloadData').hidden = false;
     const frame = $('downloadFrame');
@@ -1224,8 +1304,8 @@ function render() {
   }
   if (!state.snapshot) return renderWithoutSnapshot();
   $('sectionIntro').replaceChildren(make('h2', '', current[3]), make('p', '', '标记“全量快照”的图不随来源筛选；未知值与未实测项目保留。'));
-  state.charts = buildCharts(state.snapshot, state.source);
-  updateNavigation(); updateMetrics();
+  updateMetrics();
+  if (state.view === 'overview' || state.view === 'gallery') renderRawSummary();
   const currentData = ['knowledge', 'acquisition', 'wiki'].includes(state.view);
   $('metrics').hidden = currentData; $('snapshotContext').hidden = currentData;
   document.querySelector('.filterbar').hidden = currentData;
@@ -1270,8 +1350,8 @@ function renderOnboarding(snapshot) {
   box.append(head);
   const steps = make('ol', 'onboarding-steps');
   const data = [
-    ['1', '下载原始资产', '进入原始数据采集下载页，选择已登记来源；可下载全部对象，也可填写单个 object_id。', '打开采集下载', () => {location.href = '/download';}],
-    ['2', '观察传输状态', '下载任务会显示保存路径、文件大小、进度、速度、取消与重试；中断后重试可续传。', '查看任务队列', () => {location.href = '/download#jobsTitle';}],
+    ['1', '下载原始资产', '进入原始数据采集下载页，选择已登记来源；可下载全部对象，也可填写单个 object_id。', '打开采集下载', () => {location.hash = 'download';}],
+    ['2', '观察传输状态', '下载任务会显示保存路径、文件大小、进度、速度、取消与重试；中断后重试可续传。', '查看任务队列', () => {location.hash = 'download';}],
     ['3', '运行整理流水线', '回到命令行按 docs/data/continuous-preparation-pipeline.zh-CN.md 处理 data/raw 中的原件；下载不等于合格数据。', '查看流水线说明', () => {window.open('/library', '_blank');}],
     ['4', '刷新并复核', '整理后重启或刷新看板，检查资料库、资格、逐用途交付与验收页；未放行项仍按规则隔离。', '查看达标口径', () => {location.hash = 'acceptance';}]
   ];
@@ -1299,9 +1379,16 @@ function syncLocation() {
   const hash = location.hash.slice(1);
   const target = sectionAliases[hash] ?? hash;
   state.view = Object.hasOwn(sections, target) ? target : 'overview';
-  state.browseTab = hash === 'releaseData' ? 'release' : hash === 'raw' ? 'raw' : 'records';
+  state.browseTab = hash === 'releaseData' ? 'release' : (hash === 'raw' || !state.snapshot) ? 'raw' : 'records';
   state.acceptTab = hash === 'audit' ? 'audit' : 'r9';
   applyDeepLink();
+}
+
+function setNavigationOpen(open) {
+  $('sidebar').classList.toggle('open', open);
+  $('navBackdrop').hidden = !open;
+  $('menuToggle').setAttribute('aria-expanded', String(open));
+  $('menuToggle').setAttribute('aria-label', open ? '关闭导航' : '打开导航');
 }
 
 function bindEvents() {
@@ -1315,23 +1402,45 @@ function bindEvents() {
   $('chartSearch').addEventListener('input', event => {state.search = event.target.value; drawCharts();});
   $('kindFilter').addEventListener('change', event => {state.kind = event.target.value; drawCharts();});
   $('resetFilters').addEventListener('click', () => {state.source = ''; state.search = ''; state.kind = ''; $('sourceFilter').value = ''; $('chartSearch').value = ''; $('kindFilter').value = ''; resetRecordPage(); render();});
-  $('menuToggle').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+  $('menuToggle').addEventListener('click', () => {
+    const open = !$('sidebar').classList.contains('open');
+    setNavigationOpen(open);
+    if (open) $('navigation').querySelector('[aria-current]')?.focus();
+  });
+  $('navBackdrop').addEventListener('click', () => {setNavigationOpen(false); $('menuToggle').focus();});
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && $('sidebar').classList.contains('open')) {
+      setNavigationOpen(false);
+      $('menuToggle').focus();
+    }
+  });
+  const mobile = matchMedia('(max-width: 820px)');
+  mobile.addEventListener('change', event => {if (!event.matches) setNavigationOpen(false);});
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.data?.type !== 'agritrust-inventory-updated') return;
+    if ([...document.querySelectorAll('#downloadFrame, #rawExplorer iframe')].some(frame => frame.contentWindow === event.source)) {
+      refreshRawInventory().catch(error => toast(error.message));
+    }
+  });
   $('fullscreen').addEventListener('click', async () => {
     try {if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen();} catch {toast('浏览器未允许全屏，可以使用 F11。');}
   });
-  $('exportSummary').addEventListener('click', () => saveFile(JSON.stringify(state.snapshot, null, 2), state.snapshot.run_id + '-dashboard-summary.json', 'application/json'));
+  $('exportSummary').addEventListener('click', () => {
+    const data = state.snapshot || state.rawInventory;
+    if (data) saveFile(JSON.stringify(data, null, 2), (state.snapshot?.run_id || 'local-raw') + '-dashboard-summary.json', 'application/json');
+  });
   $('closeChart').addEventListener('click', () => $('chartDialog').close());
   $('chartDialog').addEventListener('close', () => {dialogInstance?.dispose(); dialogInstance = null;});
   $('closeRecord').addEventListener('click', () => $('recordDialog').close());
   $('closeKnowledge').addEventListener('click', () => $('knowledgeDialog').close());
   $('closeWiki').addEventListener('click', () => {state.wikiDetailToken++; $('wikiDialog').close();});
   $('recordDialog').addEventListener('close', () => {state.recordToken++;});
-  $('downloadCsv').addEventListener('click', () => {if (state.chartDialog) saveFile(csv(state.chartDialog.rows), `${state.snapshot.run_id}-${state.chartDialog.id}.csv`, 'text/csv;charset=utf-8');});
+  $('downloadCsv').addEventListener('click', () => {if (state.chartDialog) saveFile(csv(state.chartDialog.rows), `${state.chartDialog.id.startsWith('raw-') ? 'local-raw' : state.snapshot.run_id}-${state.chartDialog.id}.csv`, 'text/csv;charset=utf-8');});
   $('downloadChart').addEventListener('click', () => {
     if (!state.chartDialog) return;
     if ($('dialogChart').hidden) {$('dialogChart').hidden = false; $('dialogData').hidden = true; dialogInstance = chartInstance($('dialogChart'), state.chartDialog);}
     dialogInstance?.resize();
-    requestAnimationFrame(() => downloadImage(dialogInstance, `${state.snapshot.run_id}-${state.chartDialog.id}.png`));
+    requestAnimationFrame(() => {if (dialogInstance) downloadImage(dialogInstance, `${state.chartDialog.id.startsWith('raw-') ? 'local-raw' : state.snapshot.run_id}-${state.chartDialog.id}.png`);});
   });
   $('showChartData').addEventListener('click', () => {
     const showChart = $('dialogChart').hidden; $('dialogChart').hidden = !showChart; $('dialogData').hidden = showChart;
@@ -1347,7 +1456,13 @@ async function start() {
   updateNavigation();
   try {
     if (!window.echarts) throw new Error('本地图表库没有加载完成，请核对项目中的 vendor 文件。');
-    state.snapshot = await api('/api/summary');
+    const [snapshotResult, rawResult] = await Promise.allSettled([api('/api/summary'), api('/api/raw/overview')]);
+    if (rawResult.status === 'fulfilled') {
+      state.rawInventory = rawResult.value;
+      $('exportSummary').disabled = false;
+    }
+    if (snapshotResult.status === 'rejected') throw snapshotResult.reason;
+    state.snapshot = snapshotResult.value;
     syncLocation();
     const snapshot = state.snapshot;
     $('connectionText').textContent = '本机已连接'; $('sideRun').textContent = '图表快照 · ' + snapshot.run_id; $('snapshotName').textContent = '图表快照 · ' + snapshot.run_id;
@@ -1360,10 +1475,11 @@ async function start() {
     $('exportSummary').disabled = false;
     render(); pollStatus();
   } catch (error) {
-    $('connectionText').textContent = '加工快照待挂载';
+    $('connectionText').textContent = state.rawInventory ? '本机已连接' : '连接异常';
     $('snapshotName').textContent = '加工快照待挂载';
-    $('sideRun').textContent = '加工快照待挂载';
-    $('notice').textContent = error.message;
+    $('sideRun').textContent = state.rawInventory ? '本机原始库存可用' : '加工快照待挂载';
+    $('notice').textContent = state.rawInventory
+      ? '加工快照待挂载。原始数据下载、库存指标和图表可直接查看。' : error.message;
     syncLocation();
     render();
   }

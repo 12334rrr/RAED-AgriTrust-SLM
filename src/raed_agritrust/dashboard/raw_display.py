@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import struct
 
 DISPLAY_MANIFEST = "data/manifests/dashboard-raw-display.json"
 DISPLAY_SCHEMA = "dashboard-raw-display-v1"
@@ -67,22 +68,55 @@ def scope_label(family: str, dataset: str) -> str:
 
 def historical_entries(root: Path, *, preview_paths=()) -> dict:
     manifest = root / "data/manifests/dashboard-raw-extensions.json"
-    command = ["git", "show", "HEAD:data/manifests/dashboard-raw-extensions.json"]
+
+    def committed():
+        return subprocess.check_output(
+            ["git", "show", "HEAD:data/manifests/dashboard-raw-extensions.json"],
+            cwd=root, stderr=subprocess.DEVNULL, timeout=10)
+
     if not manifest.is_file():
-        payload = subprocess.check_output(command, cwd=root, stderr=subprocess.DEVNULL, timeout=10)
-        return {entry["path"]: entry for entry in json.loads(payload)["files"]}
-    entries = {entry["path"]: entry for entry in json.loads(manifest.read_bytes())["files"]}
-    missing = set(preview_paths).difference(entries)
+        return {entry["path"]: entry for entry in json.loads(committed())["files"]}
+    result = {entry["path"]: entry for entry in json.loads(manifest.read_bytes())["files"]}
+    missing = set(preview_paths).difference(result)
     if missing:
-        # An append after local manifest cleanup can leave a small runtime
-        # manifest. Preserve the committed proof for already approved previews.
         try:
-            frozen = subprocess.check_output(command, cwd=root, stderr=subprocess.DEVNULL, timeout=10)
-            entries.update((entry["path"], entry) for entry in json.loads(frozen)["files"]
-                           if entry["path"] in missing)
-        except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+            result.update((entry["path"], entry) for entry in json.loads(committed())["files"]
+                          if entry["path"] in missing)
+        except (OSError, KeyError, ValueError, subprocess.SubprocessError):
             pass
-    return entries
+    return result
+
+
+def image_dimensions(header: bytes) -> tuple[int, int] | None:
+    """Read raster dimensions from a bounded header, without decoding pixels."""
+    if header.startswith(b"\x89PNG\r\n\x1a\n") and header[12:16] == b"IHDR" and len(header) >= 24:
+        size = struct.unpack_from(">II", header, 16)
+    elif header[:6] in (b"GIF87a", b"GIF89a") and len(header) >= 10:
+        size = struct.unpack_from("<HH", header, 6)
+    elif header.startswith(b"\xff\xd8"):
+        offset = 2
+        size = (0, 0)
+        while offset + 4 < len(header) and header[offset] == 0xff:
+            offset += 1
+            while offset < len(header) and header[offset] == 0xff:
+                offset += 1
+            if offset + 3 >= len(header):
+                break
+            marker = header[offset]
+            offset += 1
+            if marker in (0xd9, 0xda):
+                break
+            length = int.from_bytes(header[offset:offset + 2], "big")
+            if length < 2 or offset + length > len(header):
+                break
+            if marker in (0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf) and length >= 8:
+                height, width = struct.unpack_from(">HH", header, offset + 3)
+                size = (width, height)
+                break
+            offset += length
+    else:
+        return None
+    return size if all(size) else None
 
 
 def pmc_fields(body: bytes, path: Path) -> dict:

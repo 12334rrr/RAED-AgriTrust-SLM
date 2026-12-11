@@ -1,14 +1,22 @@
 const $ = id => document.getElementById(id);
 const number = value => Number(value ?? 0).toLocaleString('zh-CN');
 const bytes = value => `${number(value)} B`;
-const state = {family: '', type: '', query: '', preview: false, offset: 0, limit: 50};
+const filters = new URLSearchParams(location.search);
+const state = {family: (filters.get('family') || '').slice(0, 300), type: (filters.get('type') || '').slice(0, 300),
+  query: '', preview: false, offset: 0, limit: 50};
 const kinds = {json: 'JSON / JSONL', xml: 'XML / RDF', web: '网页', table: '表格',
   document: '文档', image: '图片', archive: '归档', text: '文本与许可', code: '代码与配置', other: '其他'};
 const sourceNames = {};
 const bytesShort = value => value >= 2 ** 30
   ? `${(value / 2 ** 30).toFixed(2)} GiB` : value >= 2 ** 20
     ? `${(value / 2 ** 20).toFixed(1)} MiB` : bytes(value);
-let overview, fileRequest = 0, detailRequest = 0;
+let overview, inventoryCatalogue, fileRequest = 0, detailRequest = 0;
+const selectedObjects = new Map(), submitted = new Set();
+const sampleSources = {
+  'pmc-metadata-20261024':'PMC 元数据',
+  'cgspace-frozen-demo':'CGSpace 文本',
+  'govuk-frozen-demo':'GOV.UK 附件',
+};
 
 const active = new Set(['starting', 'running', 'cancelling', 'queued']);
 const failedTargets = new Set();
@@ -31,7 +39,7 @@ function button(label, action) {
   const node = element('button', label);
   node.onclick = async () => {
     node.disabled = true;
-    try { await action(); } catch (error) { $('jobs').textContent = error.message; }
+    try { await action(); } catch (error) { showError(error); }
     finally { if (node.isConnected) node.disabled = false; }
   };
   return node;
@@ -162,7 +170,7 @@ async function loadFiles() {
 async function preview(path) {
   const request = ++detailRequest;
   $('details').hidden = false;
-  $('previewPath').textContent = path;
+  $('previewPath').textContent = path.split('/').at(-1);
   $('fileMeta').replaceChildren();
   $('preview').hidden = true;
   $('savePreview').hidden = true;
@@ -171,7 +179,9 @@ async function preview(path) {
     const item = await api('/api/raw/detail?path=' + encodeURIComponent(path));
     if (request !== detailRequest) return;
     const fields = [['来源', sourceNames[item.family] ?? item.family], ['来源 ID', item.source_id],
-      ['类型', kinds[item.type]], ['实际字节', bytes(item.bytes)], ['版本', item.version],
+      ['类型', kinds[item.type]], ['像素尺寸', item.width && item.height ? `${number(item.width)} × ${number(item.height)}` : ''],
+      ['宽高比', item.width && item.height ? (item.width / item.height).toFixed(2) + ' : 1' : ''],
+      ['实际字节', bytes(item.bytes)], ['版本', item.version],
       ['校验', names[item.status]], ['展示范围', item.previewable ? '可查看内容' : '文件元数据'],
       ['用途标记', item.scope], ['上游入口', item.upstream], ['SHA-256', item.sha256]];
     $('fileMeta').replaceChildren(...fields.filter(([, value]) => value)
@@ -204,7 +214,8 @@ async function preview(path) {
 
 async function start(source, object) {
   const data = await download('start', object ? {source_id: source, object_id: object} : {source_id: source});
-  $('jobMessage').textContent = `任务 ${data.job_id} 已提交。`;
+  submitted.add(data.job_id);
+  $('jobMessage').textContent = `任务 ${data.job_id} 已提交。完成校验后可在本机文件中查看。`;
   await loadJobs();
 }
 
@@ -234,34 +245,66 @@ async function loadSources() {
     $('coverageTable').append(element('h3', '已实测版本不可用'),
       table(['冻结路径', '结果'], unavailable));
   }
-  const rows = catalog.items.map(source => {
+  inventoryCatalogue = catalog;
+  renderSourceTable();
+  $('downloadSamples').replaceChildren(...catalog.items.filter(source => source.demo && sampleSources[source.id]).map(source => {
+    const sample = source.objects.find(item => item.id === source.demo);
+    const size = sample?.expected_bytes == null ? '' : ` · ${bytesShort(sample.expected_bytes)}`;
+    return button('下载样例 · ' + sampleSources[source.id] + size, () => start(source.id, source.demo));
+  }));
+}
+
+function renderSourceTable() {
+  if (!inventoryCatalogue) return;
+  const query = $('sourceQuery').value.trim().toLowerCase();
+  const sources = inventoryCatalogue.items.filter(source => !query
+    || [source.id, source.name, source.family, sourceNames[source.family]].some(value => value?.toLowerCase().includes(query))
+    || source.objects.some(item => item.id.toLowerCase().includes(query)));
+  $('sourceCount').textContent = `${number(sources.length)} / ${number(inventoryCatalogue.items.length)} 个登记来源`;
+  const rows = sources.map(source => {
     const options = element('div');
+    options.className = 'source-actions';
     const select = element('select');
-    select.setAttribute('aria-label', source.id + ' 的对象');
+    select.setAttribute('aria-label', (sourceNames[source.family] ?? source.id) + ' 的对象');
     select.add(new Option('选择具体对象', ''));
     for (const object of source.objects) {
-      select.add(new Option(`${object.id} · ${object.format} · ${bytes(object.expected_bytes ?? object.max_bytes)}`, object.id));
+      const label = object.expected_bytes == null ? '上限 ' : '';
+      select.add(new Option(`${object.id} · ${object.format} · ${label}${bytesShort(object.expected_bytes ?? object.max_bytes)}`, object.id));
     }
     const chosen = element('p');
-    select.onchange = () => {
+    chosen.className = 'subtle';
+    select.value = selectedObjects.get(source.id) ?? '';
+    const selectObject = () => {
+      selectedObjects.set(source.id, select.value);
       const object = source.objects.find(item => item.id === select.value);
-      chosen.textContent = object ? object.path : '';
+      chosen.textContent = object ? '文件名 ' + object.path.split('/').at(-1) : '';
     };
+    select.onchange = selectObject;
+    selectObject();
     options.append(select, button('下载所选对象', async () => {
       if (!select.value) throw new Error('请先选择一个对象。');
       await start(source.id, select.value);
-    }), button('下载此来源', () => start(source.id)), chosen);
+    }), button('下载此来源', async () => {
+      if (confirm(`下载 ${sourceNames[source.family] ?? source.id} 的 ${number(source.object_count)} 个对象？总大小${source.bytes_is_exact ? '约 ' : '上限 '}${bytesShort(source.bytes)}。`)) {
+        await start(source.id);
+      }
+    }), chosen);
     if (source.demo) options.prepend(button('下载演示样例', () => start(source.id, source.demo)));
     const details = element('details');
-    details.append(element('summary', source.id), element('p', source.description),
-      element('p', source.entries.join(' · ') || source.hosts.join(' · ')),
-      element('p', source.objects[0]?.path.replace(/\/[^/]+$/, '/') || ''));
+    details.append(element('summary', sourceNames[source.family] ?? source.id), element('p', source.description));
+    for (const url of source.entries) {
+      if (!url.startsWith('https://')) continue;
+      const link = element('a', '发布入口 ↗');
+      link.href = url; link.target = '_blank'; link.rel = 'noreferrer';
+      details.append(link, ' ');
+    }
     return [details, source.name, source.run_id, number(source.object_count),
-      (source.bytes_is_exact ? '' : '上限 ') + bytes(source.bytes),
+      (source.bytes_is_exact ? '' : '上限 ') + bytesShort(source.bytes),
       `通过 ${number(source.verified)} / 待下载 ${number(source.missing)} / 最近失败 ${number(source.objects.filter(o => failedTargets.has(o.path)).length)}`,
       options];
   });
-  $('sources').replaceChildren(table(['来源 / 入口 / 目录', '范围', '版本', '对象', '大小', '本机状态', '操作'], rows));
+  $('sources').replaceChildren(rows.length ? table(['来源 / 入口', '范围', '版本', '对象', '大小', '本机状态', '操作'], rows)
+    : element('p', '没有匹配的来源。'));
 }
 
 const seen = new Map();
@@ -280,16 +323,19 @@ async function loadJobs() {
     let refresh = false;
     const jobs = [];
     failedTargets.clear();
-    for (const job of data.jobs.slice().reverse()) {
+    for (const job of data.jobs.slice().sort((a,b) => b.created_at.localeCompare(a.created_at))) {
       const details = element('details');
       details.dataset.job = job.job_id;
       details.open = opened.get(job.job_id) ?? (data.jobs.length < 5 || active.has(job.status));
       details.append(element('summary',
-        `${job.source_id} · ${job.job_id} · ${names[job.status] ?? job.status}`));
+        `${inventoryCatalogue?.items.find(source => source.id === job.source_id)?.name ?? job.source_id} · ${job.job_id} · ${names[job.status] ?? job.status}`));
       const bar = element('progress');
       bar.max = 100;
-      if (job.percent !== null && job.percent !== undefined) bar.value = job.percent;
-      details.append(bar, element('p', `${bytes(job.transferred_bytes)} / ${bytes(job.expected_bytes)} · ${bytes(Math.round(job.speed_bps ?? 0))}/s`));
+      if (job.bytes_is_exact && job.percent != null) bar.value = job.percent;
+      else if (!active.has(job.status)) bar.value = job.target_count ? 100 * job.target_verified / job.target_count : 0;
+      bar.setAttribute('aria-label', '本机获取进度');
+      const status = job.bytes_is_exact ? ` / ${bytesShort(job.expected_bytes)}` : ' · 总字节数未知';
+      details.append(bar, element('p', `已校验 ${number(job.target_verified)} / ${number(job.target_count)} 个对象 · 本机已收到或复用 ${bytesShort(job.transferred_bytes)}${status}`));
       if (job.error) details.append(element('p', job.error));
       if (active.has(job.status)) {
         details.append(button('取消', async () => { await download('cancel', {job_id: job.job_id}); }));
@@ -302,22 +348,27 @@ async function loadJobs() {
         if (target.state === 'verified') failedTargets.delete(target.relative_path);
       }
       if (targets.length) {
-        details.append(table(['对象及落盘位置', '当前字节', '状态', 'SHA-256 / 原因'], targets.slice(0, 25).map(target => [
+        details.append(table(['对象', '当前字节', '状态', 'SHA-256 / 原因'], targets.slice(0, 25).map(target => [
           target.state === 'verified'
-            ? button(target.relative_path, () => preview(target.relative_path.slice('data/raw/'.length)))
-            : target.relative_path,
+            ? button(target.relative_path.split('/').at(-1), () => preview(target.relative_path.slice('data/raw/'.length)))
+            : target.relative_path.split('/').at(-1),
           bytes(target.size), names[target.state] ?? target.state, target.error || target.sha256
         ])));
         if (job.target_count > targets.length) details.append(element('p', `显示前 ${number(targets.length)} / ${number(job.target_count)} 项，完整状态见任务接口。`));
       }
-      if (!active.has(job.status) && seen.get(job.job_id) !== job.status) refresh = true;
+      if (!active.has(job.status) && (seen.has(job.job_id) || submitted.has(job.job_id)) && seen.get(job.job_id) !== job.status) {
+        refresh = true;
+        submitted.delete(job.job_id);
+      }
       seen.set(job.job_id, job.status);
       jobs.push(details);
     }
     $('jobs').replaceChildren(...(jobs.length ? jobs : [element('p', '尚未提交下载任务。')]));
     if (refresh) {
       await download('refresh', {});
-      await Promise.all([loadInventory(), loadSources()]);
+      await loadInventory();
+      await loadSources();
+      if (window.parent !== window) window.parent.postMessage({type:'agritrust-inventory-updated'}, location.origin);
     }
   } finally {
     loadingJobs = false;
@@ -348,6 +399,7 @@ $('refresh').onclick = async () => {
     $('refresh').disabled = false;
   }
 };
+$('sourceQuery').oninput = renderSourceTable;
 loadInventory().then(loadSources).catch(showInventoryError);
 loadJobs().catch(showError);
 setInterval(() => {
