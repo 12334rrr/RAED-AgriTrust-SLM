@@ -1546,12 +1546,12 @@ async function renderZipInventory(host) {
       const family = source.querySelector('select').value;
       const items = report.items.filter(item => (!status || status === item.status) && (!family || family === item.family));
       const rows = items.slice(offset, offset + 12);
-      list.replaceChildren(rows.length ? table(['归档', '成员格式', '压缩大小', '处理状态'], rows, (tr, item) => {
+      list.replaceChildren(rows.length ? table(['归档', '成员格式', '压缩 / 解压大小', '处理状态'], rows, (tr, item) => {
         const original = make('a', '', item.name);
         original.href = '#raw?' + new URLSearchParams({path: item.path.replace(/^data\/raw\//, '')});
         const name = make('td'); name.append(original, make('small', 'file-path', item.family));
         tr.append(name, make('td', '', Object.entries(item.kinds || {}).map(([kind, count]) => `${kind} × ${num(count)}`).join(' · ')),
-          make('td', '', item.bytes == null ? '—' : bytes(item.bytes)), make('td', '', labels[item.status]));
+          make('td', '', item.bytes == null ? '—' : `${bytes(item.bytes)} / ${bytes(item.expanded_bytes)}`), make('td', '', labels[item.status]));
       }) : make('p', 'empty', '没有匹配的 ZIP。'));
       pageText.textContent = items.length ? `${num(offset + 1)}–${num(offset + rows.length)} / ${num(items.length)}` : '0 份';
       prev.disabled = offset === 0; next.disabled = offset + 12 >= items.length;

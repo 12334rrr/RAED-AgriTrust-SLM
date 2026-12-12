@@ -54,7 +54,8 @@ def audit(root, progress=lambda event: None):
         items.append(item)
         progress({"phase": "inspecting", "completed": offset, "total": len(paths), "asset": path.name})
     report = {"inspected_at": now(), "items": items, "counts": dict(Counter(item["status"] for item in items))}
-    atomic_json(root / WORK / "_archives.json", report)
+    with lease(root / WORK / "_archive-report.lock", wait=True):
+        atomic_json(root / WORK / "_archives.json", report)
     return report
 
 
