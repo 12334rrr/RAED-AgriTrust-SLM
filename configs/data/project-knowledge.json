@@ -1,0 +1,21 @@
+{
+  "schema": "project-knowledge-inputs-v1",
+  "sources": [
+    {
+      "source": "faostat-20261024",
+      "adapter": "faostat",
+      "objects": ["RL", "QI", "QCL", "QV", "PP", "FBS", "TCLI"],
+      "publisher": "FAO · FAOSTAT",
+      "licence": "CC BY 4.0 with FAO statistical database terms",
+      "licence_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/"
+    },
+    {
+      "source": "usda-fdc-foundation-20261212",
+      "adapter": "foundation",
+      "objects": ["fdc-json-2026-04-30", "fdc-json-2026-10-29"],
+      "publisher": "USDA Agricultural Research Service · FoodData Central",
+      "licence": "CC0 1.0",
+      "licence_url": "https://fdc.nal.usda.gov/?s=1"
+    }
+  ]
+}

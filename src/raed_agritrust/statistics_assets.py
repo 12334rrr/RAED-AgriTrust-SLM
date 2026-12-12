@@ -110,7 +110,7 @@ def build_table(path, destination, *, expanded_max, reserve_bytes=0, progress=No
         raise
 
 
-def query_table(database, *, filters, limit=10):
+def query_table(database, *, filters, limit=10, observations_only=False):
     if not 1<=limit<=100:
         raise ValueError('query limit outside 1..100')
     with sqlite3.connect(Path(database).resolve().as_uri()+'?mode=ro',uri=True) as db:
@@ -118,6 +118,7 @@ def query_table(database, *, filters, limit=10):
         for member,table,header_json,_ in db.execute('SELECT * FROM members'):
             headers=json.loads(header_json)
             if not re.fullmatch(r'data_\d+',table):raise ValueError('invalid table identifier')
+            if observations_only and headers.count('Value') != 1:continue
             if any(headers.count(k)!=1 for k in filters):continue
             columns=[r[1] for r in db.execute('PRAGMA table_info('+table+')')][1:]
             sql='SELECT * FROM '+table

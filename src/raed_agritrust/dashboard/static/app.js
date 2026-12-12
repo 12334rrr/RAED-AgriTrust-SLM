@@ -51,6 +51,7 @@ const navigationGroups = [
   ['download', '下载与进度', ['download', 'acquisition']],
 ];
 const researchTools = {
+  'project-knowledge': ['项目知识库', '检索已清洗的 FAOSTAT 指标和 USDA 食品成分', 'knowledge'],
   library: ['可用资料库', '查阅已整理的可用正文和资料', 'knowledge'],
   download: ['加工数据下载', '下载并验证已发布的加工数据', 'download'],
   'quality-data': ['原文资格加工', '查验原文条件、风险及处理结论', 'quality'],
@@ -1397,6 +1398,13 @@ function renderResearch() {
     if (host.dataset.tool === state.researchTool) return;
     const links = make('div', 'page-buttons');
     const back = make('a', 'button subtle', '← 全部研究工具'); back.href = '#workbench';
+    if (state.researchTool === 'project-knowledge') {
+      host.replaceChildren(links);
+      links.append(back);
+      renderProjectKnowledge(host);
+      host.dataset.tool = state.researchTool;
+      return;
+    }
     const standalone = make('a', 'button subtle', '独立打开'); standalone.href = '/' + state.researchTool;
     links.append(back, standalone);
     const frame = make('iframe', 'workspace-download-frame');
@@ -1413,6 +1421,88 @@ function renderResearch() {
     host.replaceChildren(grid);
   }
   host.dataset.tool = state.researchTool;
+}
+
+async function renderProjectKnowledge(host) {
+  const section = panel('项目知识库', '按地区、指标和年份查原始统计，或按名称检索食品成分。');
+  const output = make('div'), form = make('form', 'explorer-controls');
+  output.setAttribute('aria-live', 'polite');
+  output.textContent = '正在读取本机知识库…';
+  section.box.append(form, output);
+  host.append(section.box);
+  try {
+    const report = await api('/api/project-knowledge');
+    if (!section.box.isConnected) return;
+    section.head.append(badge(`${num(report.statistical_observations)} 条观测 · ${num(report.reference_cards)} 个检索条目`));
+    const datasets = Object.values(report.inputs).filter(asset => asset.adapter === 'faostat');
+    const modes = [['', '检索条目'], ...datasets.map(asset => [asset.id, asset.title])];
+    const dataset = selectField('来源', 'projectDataset', modes);
+    const fields = make('div', 'explorer-controls');
+    const search = make('button', 'button', '查询'); search.type = 'submit';
+    form.append(dataset, fields, search);
+    fields.setAttribute('role', 'group');
+    fields.setAttribute('aria-label', '查询条件');
+    let filters = {}, request = 0;
+    function addFilter(name, label, placeholder) {
+      const group = make('label', '', label), input = make('input');
+      input.name = name; input.maxLength = 160; input.placeholder = placeholder;
+      group.append(input); fields.append(group); filters[name] = input;
+    }
+    function change() {
+      request++; filters = {}; fields.replaceChildren();
+      if ($('projectDataset').value) {
+        for (const [key, label, example] of [['area', '地区', '如 China'], ['item', '项目', '如 Country area'],
+          ['element', '指标', '如 Area'], ['year', '年份', '如 2022']]) addFilter(key, label, example);
+      } else addFilter('q', '名称或关键词', '如 apple');
+      output.textContent = '填写条件后查询，也可直接查看样例。';
+    }
+    async function showFood(item) {
+      const current = ++request;
+      try {
+        const data = await api('/api/project-knowledge', {food: item.fdc_id, dataset: item.dataset});
+        if (current !== request) return;
+        output.replaceChildren(make('h3', '', data.item.description), sourceLink(data.source),
+          simpleTable(data.item.nutrients.map(n => ({成分: n.name, 原始量: n.amount, 单位: n.unit}))));
+      } catch (error) {if (current === request) output.textContent = error.message;}
+    }
+    function sourceLink(asset) {
+      const row = make('p', 'chart-note', `${asset.publisher} · ${asset.version} · ${asset.licence} `);
+      const original = make('a', '', '查看原件');
+      original.href = '#raw?' + new URLSearchParams({path: (asset.raw_path || asset.path).replace(/^data\/raw\//, '')});
+      row.append(original);
+      return row;
+    }
+    dataset.addEventListener('change', change);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const current = ++request, selection = $('projectDataset').value;
+      const values = Object.fromEntries(Object.entries(filters).map(([key, input]) => [key, input.value.trim()]));
+      output.textContent = '正在检索本机数据…';
+      try {
+        const result = await api('/api/project-knowledge', selection ? {dataset: selection, ...values} : values);
+        if (current !== request) return;
+        if (!result.items.length) {output.textContent = '没有匹配记录。'; return;}
+        if (selection) {
+          output.replaceChildren(sourceLink(result.source), simpleTable(result.items.map(({fields: row, record_number}) => ({
+            原始行: record_number, 地区: row.Area || '', 项目: row.Item || '', 指标: row.Element || '', 年份: row.Year || '',
+            原始值: row.Value, 单位: row.Unit || '', 标记: row.Flag || '', 备注: row.Note || ''
+          }))));
+        } else {
+          output.replaceChildren(...result.items.map(item => {
+            const row = make('article', 'record-section');
+            const activate = () => {
+              if (item.fdc_id) return showFood(item);
+              $('projectDataset').value = item.dataset; change(); form.requestSubmit();
+            };
+            row.append(button(item.text, activate, 'text-button'), sourceLink(item));
+            return row;
+          }));
+        }
+      } catch (error) {if (current === request) output.textContent = error.message;}
+    });
+    change();
+    form.requestSubmit();
+  } catch (error) {output.textContent = error.message;}
 }
 
 function htmlEsc(text) {

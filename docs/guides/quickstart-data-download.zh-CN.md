@@ -35,6 +35,8 @@ python -m raed_agritrust.dashboard --root .
 
 ## 发布本机预览
 
+从已下载且合格的原件构建项目知识库，可按[项目知识库清洗与构建指南](../data/project-knowledge.zh-CN.md)运行，完成后从「研究与加工 → 项目知识库」查询。
+
 持有已冻结的同一原始库存时，在项目根目录运行 `python scripts/build_dashboard_raw_display.py`。工具依本机文件和历史登记逐件回放 SHA-256、mtime、PMC ID、许可与撤稿状态。通过的公开元数据字段可从“可查看内容”数字卡或“只看可预览”进入。其他类型可查文件元数据和权限状态。缺少冻结原件的电脑仍可打开看板，并从下载区获取样例。 [本轮验证](../data/raw-display-review-20261210.zh-CN.md)
 
 ## 命令行复核

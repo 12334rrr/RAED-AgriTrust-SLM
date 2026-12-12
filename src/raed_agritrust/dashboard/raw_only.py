@@ -706,6 +706,25 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                 elif parsed.path == "/api/raw/source-review":
                     report = index.root / "configs/acquisition/dashboard-source-review.json"
                     result = json.loads(report.read_text()) if report.is_file() else {}
+                elif parsed.path == "/api/project-knowledge":
+                    from ..project_knowledge import Knowledge, STAT_FIELDS
+
+                    try:
+                        knowledge = Knowledge(index.root)
+                    except FileNotFoundError:
+                        self.send_json({"error": "本机项目知识库尚未发布。"}, 404)
+                        return
+                    dataset = self.arg(query, "dataset")
+                    food_id = self.arg(query, "food")
+                    text = self.arg(query, "q")
+                    if food_id:
+                        result = knowledge.food(int(food_id), dataset)
+                    elif dataset:
+                        result = knowledge.statistics(dataset, {key: self.arg(query, key) for key in STAT_FIELDS})
+                    elif "q" in query:
+                        result = {"items": knowledge.query(text)}
+                    else:
+                        result = knowledge.summary()
                 elif parsed.path == "/api/pipeline-download/sources":
                     result = jobs.sources()
                     file_states = index.file_states
