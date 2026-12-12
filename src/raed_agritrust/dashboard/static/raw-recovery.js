@@ -17,9 +17,10 @@ const sampleSources = {
   'pmc-metadata-20261024':'PMC 元数据',
   'cgspace-frozen-demo':'CGSpace 文本',
   'govuk-frozen-demo':'GOV.UK 附件',
+  'faostat-20261024':'FAOSTAT 土地利用',
 };
 const sampleKinds = {'pmc-metadata-20261024': '查看 JSON 字段', 'cgspace-frozen-demo': '阅读原始文本',
-  'govuk-frozen-demo': '查看 CSV 表格'};
+  'govuk-frozen-demo': '查看 CSV 表格', 'faostat-20261024': '查看原始指标表格'};
 const frozenSource = 'restore-frozen-inventory';
 
 const active = new Set(['starting', 'running', 'cancelling', 'queued']);
@@ -211,8 +212,14 @@ async function preview(path) {
       ['上游入口', item.upstream], ['SHA-256', item.sha256]];
     const useStatus = {yes: '已批准', no: '不可用', unknown: '待审核'};
     fields.push(['知识库索引', useStatus[item.uses?.index] || '待审核'], ['后训练', useStatus[item.uses?.train] || '待审核']);
-    $('fileMeta').replaceChildren(...fields.filter(([, value]) => value)
-      .flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
+    $('fileMeta').replaceChildren(...fields.filter(([, value]) => value).flatMap(([key, value]) => {
+      const description = element('dd', value);
+      if (key === '上游入口' && /^https:\/\//i.test(value)) {
+        const link = element('a', '打开原始来源');
+        link.href = value; link.target = '_blank'; link.rel = 'noreferrer'; description.replaceChildren(link);
+      }
+      return [element('dt', key), description];
+    }));
     metadata.hidden = false;
     if (item.reading) {
       status.textContent = '题录、论文全文和用途状态可在主看板查看。';
@@ -224,14 +231,15 @@ async function preview(path) {
     if (item.previewable) {
       const data = await api('/api/raw/preview?path=' + encodeURIComponent(path));
       if (request !== detailRequest) return;
-      if (data.mode === 'zip') {
-        status.textContent = '可在主看板查看原版归档及其中的数据。';
-        const link = element('a', '打开归档成员预览');
+      if (['zip', 'pdf', 'xml', 'png'].includes(data.mode)) {
+        status.textContent = '已登记原件可在主看板打开。';
+        const labels = {zip: '打开归档成员预览', pdf: '打开原始 PDF', xml: '打开论文原文与 XML', png: '打开原始图片'};
+        const link = element('a', labels[data.mode]);
         link.href = '/#raw?' + new URLSearchParams({path}); link.target = '_top';
         body.append(link);
         return;
       }
-      status.textContent = data.mode === 'fields' ? '源站 JSON 的获准字段' : data.mode === 'table'
+      status.textContent = data.mode === 'bibliography' ? 'PMC 题录与原始 JSON' : data.mode === 'fields' ? '源站 JSON 的获准字段' : data.mode === 'table'
         ? (data.rows.length ? `原件表格 · 展示 ${number(data.rows.length)} 行${data.rows_remaining ? `，另有 ${number(data.rows_remaining)} 行` : ''}` : '原件仅包含表头，没有数据行。')
         : data.truncated ? '原始文本 · 展示前 64 KiB' : '原始文本';
       if (item.credit && item.licence) body.append(element('p', `${item.credit} · ${item.licence}`));
@@ -239,24 +247,25 @@ async function preview(path) {
         if (data.caption) body.append(element('h3', data.caption));
         body.append(table(data.columns, data.rows));
       }
-      if (data.mode === 'fields') body.append(table(['字段', '源站值'], Object.entries(data.fields)));
+      if (data.fields) body.append(table(['字段', '源站值'], Object.entries(data.fields)));
       const raw = element('pre', data.text);
       raw.id = 'preview';
       if (data.mode === 'text') body.append(raw);
       else {
         const source = element('details');
-        source.append(element('summary', data.mode === 'fields' ? '查看字段 JSON' : '查看 CSV 源文本'), raw);
+        const labels = {bibliography: '展开完整原始 JSON', fields: '查看字段 JSON', table: '查看 CSV 源文本'};
+        source.append(element('summary', labels[data.mode]), raw);
         body.append(source);
       }
       const save = $('savePreview');
       save.hidden = false;
       save.onclick = () => {
-        const json = data.mode === 'fields';
+        const json = ['fields', 'bibliography'].includes(data.mode);
         const object = new Blob([data.text], {type: json ? 'application/json' : 'text/plain;charset=utf-8'});
         const url = URL.createObjectURL(object);
         const link = element('a');
         link.href = url;
-        link.download = path.split('/').at(-1) + (json ? '.fields.json' : '.preview.txt');
+        link.download = path.split('/').at(-1) + (data.mode === 'bibliography' ? '' : json ? '.fields.json' : '.preview.txt');
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       };

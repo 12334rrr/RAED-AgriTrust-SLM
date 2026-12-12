@@ -37,6 +37,52 @@ class RawOnlyTests(unittest.TestCase):
             self.assertEqual(index.files, [])
             self.assertEqual(index.total_bytes, 0)
 
+    def test_historical_pmc_can_be_read_using_the_frozen_lock_without_a_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prefix = "data/raw/external/pmc/test-release"
+            sources = {
+                "metadata/PMC123.1.json": json.dumps({"pmcid": "PMC123", "version": 1, "license_code": "CC BY",
+                    "is_retracted": False, "is_pmc_openaccess": True, "title": "Cassava statistics"}).encode(),
+                "metadata/PMC456.1.json": json.dumps({"pmcid": "PMC456", "version": 1, "license_code": "CC BY",
+                    "is_retracted": True, "is_pmc_openaccess": True, "title": "Withdrawn"}).encode(),
+                "xml/PMC123.1.xml": (b'<article><front><article-meta><title-group><article-title>Cassava statistics'
+                    b'</article-title></title-group></article-meta></front><body><p>Harvest observations.</p></body></article>'),
+            }
+            rows = []
+            for name, body in sources.items():
+                rel = f"{prefix}/{name}"
+                file = root / rel
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(body)
+                fulltext = name.endswith(".xml")
+                key = f"{file.stem}/{file.name}" if fulltext else name
+                rows.append("\t".join((rel, str(len(body)), hashlib.sha256(body).hexdigest(), key,
+                    hashlib.md5(body).hexdigest(), "CC BY" if fulltext else "-")))
+            config = root / "configs/acquisition"
+            folder = config / "pmc-frozen-20261211"
+            folder.mkdir(parents=True)
+            lock = ("\n".join(rows) + "\n").encode()
+            (folder / "objects.tsv").write_bytes(lock)
+            (config / "dashboard-raw-coverage.json").write_text(json.dumps({"physical_manifest_sha256": "base"}))
+            (folder / "receipt.json").write_text(json.dumps({"baseline_sha256": "base", "inventory_release": "test",
+                "objects": len(sources), "bytes": sum(map(len, sources.values())), "lock_sha256": hashlib.sha256(lock).hexdigest()}))
+            index = RawIndex(root)
+            metadata = f"{prefix}/metadata/PMC123.1.json".removeprefix("data/raw/")
+            item = index.detail(metadata)
+            self.assertTrue(item["preview_pending"])
+            self.assertEqual(item["uses"], {"index": "unknown", "train": "unknown"})
+            self.assertEqual(index.preview(metadata)["fields"]["title"], "Cassava statistics")
+            self.assertFalse(index.detail(metadata.replace("PMC123", "PMC456"))["previewable"])
+            xml = index.preview(f"{prefix}/xml/PMC123.1.xml".removeprefix("data/raw/"))
+            self.assertEqual(xml["paragraphs"], ["Harvest observations."])
+            file = root / "data/raw" / metadata
+            stamp = file.stat()
+            file.write_bytes(file.read_bytes().replace(b"Cassava", b"Sorghum"))
+            os.utime(file, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+            with self.assertRaisesRegex(ValueError, "原件内容已变化"):
+                index.preview(metadata)
+
     def test_catalogue_separates_frozen_preview_and_restricted_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -146,12 +192,14 @@ class RawOnlyTests(unittest.TestCase):
         with ZipFile(data, "w") as archive:
             archive.writestr("records.csv", "name,value\ncassava,1\n")
             archive.writestr("documentation.bin", b"sample")
-        result = RawIndex._zip_preview("data.zip", data.getvalue(), "records.csv")
+        result = RawIndex._zip_preview("data.zip", data, "records.csv")
         self.assertEqual(result["text"], "name,value\ncassava,1\n")
+        self.assertEqual(result["columns"], ["name", "value"])
+        self.assertEqual(result["rows"], [["cassava", "1"]])
         self.assertEqual([(entry["name"], entry["previewable"]) for entry in result["members"]],
                          [("records.csv", True), ("documentation.bin", False)])
         with self.assertRaises(ValueError):
-            RawIndex._zip_preview("data.zip", data.getvalue(), "../records.csv")
+            RawIndex._zip_preview("data.zip", data, "../records.csv")
 
     def test_raw_and_defense_pages_are_served(self):
         with tempfile.TemporaryDirectory() as tmp:

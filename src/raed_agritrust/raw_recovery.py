@@ -29,7 +29,7 @@ RIGHTS = {purpose: "yes" if purpose == "download" else "unknown"
 BATCH_SIZE = 128
 
 
-def pmc_objects(root: Path) -> tuple[dict, list[dict]]:
+def pmc_objects(root: Path, *, check_local_paths: bool = True) -> tuple[dict, list[dict]]:
     directory = root / "configs/acquisition/pmc-frozen-20261211"
     lock = directory / "objects.tsv"
     receipt = json.loads((directory / "receipt.json").read_text(encoding="utf-8"))
@@ -42,7 +42,8 @@ def pmc_objects(root: Path) -> tuple[dict, list[dict]]:
             target = Path(path)
             parts = target.parts
             if (len(parts) != 7 or parts[:4] != ("data", "raw", "external", "pmc")
-                    or raw_path(root, path) != root / target or path != target.as_posix()
+                    or path != target.as_posix() or '..' in parts or '\\' in path
+                    or (check_local_paths and raw_path(root, path) != root / target)
                     or path in objects or not SHA256.fullmatch(sha) or not MD5.fullmatch(md5)):
                 raise ValueError("invalid or duplicate frozen PMC path or checksum")
             filename = target.name

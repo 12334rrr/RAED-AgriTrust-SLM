@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from http.server import ThreadingHTTPServer
 from collections import Counter
+from contextlib import contextmanager
 import csv
 import hashlib
 import html
-from io import BytesIO
+from itertools import islice
 import json
 import os
 import subprocess
@@ -15,6 +16,7 @@ import stat
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile, BadZipFile
+from xml.etree import ElementTree
 
 from .data import DashboardError, RUN_RE, Snapshot
 from .server import handler_for as research_handler_for
@@ -33,7 +35,7 @@ _PAGE = 50
 _MAX_PAGE = 200
 _PREVIEW_BYTES = 64 * 1024
 _MAX_PREVIEW_FILE = 4 * 1024 * 1024
-_MAX_PREVIEW_ARCHIVE = 16 * 1024 * 1024
+_MAX_PREVIEW_ARCHIVE = 64 * 1024 * 1024
 
 
 def _json_bytes(value) -> bytes:
@@ -50,13 +52,68 @@ class RawIndex:
         self._lock = RLock()
         self._historical = {}
         self._history_pending = True
+        self._pmc_pins = None
+        self._benchmark_previews = None
+        self._metadata_checks = {}
         self.refresh()
+
+    def _load_pmc_pins(self):
+        from ..raw_recovery import pmc_objects
+
+        try:
+            _, objects = pmc_objects(self.root, check_local_paths=False)
+        except (OSError, ValueError, KeyError):
+            return {}
+        return {obj["path"]: {"sha256": obj["expected_sha256"], "bytes": obj["expected_bytes"],
+                              "source_id": obj["source_id"], "upstream": obj["url"], "dataset": obj["dataset"],
+                              "version": obj["dashboard_version"], "licence": obj.get("license_name"),
+                              "credit": "PubMed Central · 署名见原件",
+                              "mode": "pmc-bibliography" if obj["format"] == "json" else "jats-original"}
+                for obj in objects}
+
+    def _pmc_permit(self, path, info, pin):
+        if info.st_size != pin["bytes"]:
+            return None
+        if pin["mode"] == "jats-original":
+            return pin
+        stamp = (info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+        previous, licence = self._metadata_checks.get(path, (None, None))
+        if previous != stamp:
+            licence = None
+            try:
+                with path.open("rb") as handle:
+                    body = handle.read(MAX_METADATA_BYTES + 1)
+                licence = pmc_fields(body, path)["license_code"]
+            except (OSError, ValueError):
+                pass
+            self._metadata_checks[path] = (stamp, licence)
+        return {**pin, "licence": licence} if licence else None
+
+    def _load_benchmark_previews(self):
+        from ..raw_recovery import benchmark_archives
+
+        try:
+            bundles = benchmark_archives(self.root)["bundles"]
+        except (OSError, ValueError, KeyError):
+            return {}
+        return {obj["path"]: {"sha256": obj["expected_sha256"], "bytes": obj["expected_bytes"],
+                              "source_id": obj["source_id"], "upstream": obj["dashboard_png"],
+                              "mode": "png", "licence": "CC BY-NC 4.0 · 评测图表",
+                              "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+                              "credit": "Renqi Chen 等 · The_Crop · 原图"}
+                for bundle in bundles for obj in bundle["members"] if obj.get("dashboard_png")}
 
     def refresh(self):
         with self._lock:
+            if self._pmc_pins is None and (self.raw / "external" / "pmc").is_dir():
+                self._pmc_pins = self._load_pmc_pins()
+            if self._benchmark_previews is None and any(self.raw.iterdir()):
+                self._benchmark_previews = self._load_benchmark_previews()
+            pmc_pins = self._pmc_pins or {}
             approved = self._load_display()
             sources = catalog(self.root)["items"]
             reviewed = {path: pin for source in sources for path, pin in source["reviewed_previews"].items()}
+            reviewed.update(self._benchmark_previews or {})
             demos = {source["id"]: obj["path"].removeprefix("data/raw/") for source in sources
                      for obj in source["objects"] if obj["id"] == source["demo"]}
             if self._history_pending and any(self.raw.iterdir()):
@@ -65,7 +122,7 @@ class RawIndex:
                 except (OSError, ValueError, KeyError, subprocess.SubprocessError):
                     pass
                 self._history_pending = False
-            planned = {obj["path"]: (source["family"], source["run_id"])
+            planned = {obj["path"]: (source["family"], source["run_id"], obj)
                        for source in sources for obj in source["objects"]}
             receipts = {}
             for path in runtime_receipts(self.root).glob("*/*.json"):
@@ -96,8 +153,11 @@ class RawIndex:
                     frozen = historical.get("mtime_ns") == info.st_mtime_ns and historical.get("bytes") == info.st_size
                     entry = receipt or historical
                     relative = path.relative_to(self.raw)
-                    family, version = planned.get(rel, (source_family(relative), None))
-                    source_id = entry.get("source_id") or family
+                    family, version, spec = planned.get(rel, (source_family(relative), None, {}))
+                    pmc_pin = pmc_pins.get(rel, {})
+                    display_pin = reviewed.get(rel)
+                    source_id = (entry.get("source_id") or pmc_pin.get("source_id") or spec.get("source_id")
+                                 or (display_pin or {}).get("source_id") or family)
                     review = approved.get(rel, {})
                     pinned_preview = (frozen and old_pin and review.get("sha256") == old_pin
                                       and review.get("bytes") == info.st_size
@@ -105,12 +165,18 @@ class RawIndex:
                                       and historical.get("source_id") == "pmc-oa-s3-metadata"
                                       and review.get("kind") == "pmc-fields")
                     permit = review if pinned_preview else receipt if receipt and receipt.get("display") else None
-                    display_pin = reviewed.get(rel)
+                    pending = False
                     if display_pin:
                         permit = None
-                        if ((receipt or frozen) and entry.get("sha256") == display_pin["sha256"]
-                                and source_id == display_pin["source_id"] and info.st_size == display_pin["bytes"]):
+                        if (info.st_size == display_pin["bytes"]
+                                and entry.get("sha256") in {None, display_pin["sha256"]}):
                             permit = {**display_pin, "mtime_ns": info.st_mtime_ns}
+                            pending = not ((receipt or frozen) and entry.get("sha256") == display_pin["sha256"])
+                    elif pmc_pin and entry.get("sha256") in {None, pmc_pin["sha256"]}:
+                        candidate = self._pmc_permit(path, info, pmc_pin)
+                        if candidate:
+                            permit = {**candidate, "mtime_ns": info.st_mtime_ns}
+                            pending = not ((receipt or frozen) and entry.get("sha256") == candidate["sha256"])
                     if permit and permit is receipt and source_id == "pmc-oa-s3-metadata":
                         try:
                             with path.open("rb") as handle:
@@ -120,17 +186,19 @@ class RawIndex:
                             permit = None
                         else:
                             permit = {**receipt, "kind": "pmc-fields"}
-                    dataset = entry.get("dataset", "")
+                    dataset = entry.get("dataset") or pmc_pin.get("dataset") or spec.get("dataset", "")
                     kind = file_type(path)
                     item = {"path": relative.as_posix(), "bytes": info.st_size,
                             "mtime_ns": info.st_mtime_ns, "source_id": source_id, "family": family,
-                            "version": entry.get("version") or version, "upstream": entry.get("upstream"),
+                            "version": entry.get("version") or pmc_pin.get("version") or version,
+                            "upstream": entry.get("upstream") or pmc_pin.get("upstream") or spec.get("upstream"),
                             "format": self._format(path), "type": kind, "previewable": permit is not None,
+                            "preview_pending": pending,
                             "dataset": dataset, "scope": scope_label(family, dataset),
                             "sha256": receipt["sha256"] if receipt else old_pin if frozen else None,
                             "status": "verified" if receipt or pinned_preview else "historical" if frozen else "unverified"}
-                    if permit and display_pin:
-                        item.update({key: permit[key] for key in ("licence", "credit", "upstream")})
+                    if permit and (display_pin or pmc_pin):
+                        item.update({key: permit[key] for key in ("licence", "licence_url", "credit", "upstream") if key in permit})
                     elif receipt and receipt.get("licence"):
                         item["licence"] = receipt["licence"]
                     if receipt and receipt.get("rights"):
@@ -206,8 +274,8 @@ class RawIndex:
                      and (not family or item["family"] == family)
                      and (not kind or item["type"] == kind)
                      and (not preview_only or item["previewable"])
-                     and (not needle or needle in item["path"].lower()
-                          or needle in item["dataset"].lower() or needle in item["source_id"].lower())]
+                    and (not needle or any(needle in (item.get(key) or "").lower()
+                                           for key in ("path", "dataset", "source_id", "family", "upstream")))]
         total = len(items)
         selected = items[offset:offset + limit]
         return {"total": total, "offset": offset, "limit": limit, "items": selected}
@@ -230,6 +298,8 @@ class RawIndex:
             item = {**item, "reading": {**reading, "related": related}, "uses": permit["uses"]}
         if item.get("scope") == "评测侧":
             item = {**item, "uses": {"index": "no", "train": "no"}}
+        elif permit.get("uses"):
+            item = {**item, "uses": permit["uses"]}
         elif "uses" not in item:
             item = {**item, "uses": {"index": "unknown", "train": "unknown"}}
         if item["type"] == "image":
@@ -244,14 +314,15 @@ class RawIndex:
                 return {**item, "width": dimensions[0], "height": dimensions[1]}
         return item
 
-    def _read_preview(self, rel: str) -> tuple[dict, bytes]:
+    @contextmanager
+    def _open_preview(self, rel: str):
         entry = self._preview.get(rel)
         if not entry:
             raise ValueError("此对象保留文件元数据；原文预览暂无授权。")
         path = raw_path(self.root, "data/raw/" + rel)
         suffix = path.suffix.lower()
         mode = entry.get("mode")
-        allowed_binary = {"pdf": ".pdf", "zip-members": ".zip"}
+        allowed_binary = {"pdf": ".pdf", "png": ".png", "zip-members": ".zip"}
         if suffix not in _TEXT_SUFFIXES and allowed_binary.get(mode) != suffix:
             raise ValueError("该文件保留元数据和原件位置。")
         maximum = _MAX_PREVIEW_ARCHIVE if mode == "zip-members" else _MAX_PREVIEW_FILE
@@ -261,28 +332,40 @@ class RawIndex:
                 raise ValueError("原件与本机冻结登记不一致。")
             if before.st_size > maximum:
                 raise ValueError("此文件超出预览大小限制。")
-            body = handle.read(maximum + 1)
+            if hashlib.file_digest(handle, "sha256").hexdigest() != entry["sha256"]:
+                raise ValueError("原件内容已变化。")
+            handle.seek(0)
+            yield entry, handle
             after = os.fstat(handle.fileno())
-        if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
-            raise ValueError("读取时原件已变化。")
-        if hashlib.sha256(body).hexdigest() != entry["sha256"]:
-            raise ValueError("原件内容已变化。")
-        return entry, body
+            if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                raise ValueError("读取时原件已变化。")
 
     def pdf(self, rel: str) -> bytes:
         if self._preview.get(rel, {}).get("mode") != "pdf":
             raise ValueError("此对象没有已登记的 PDF 阅览权限。")
-        _, body = self._read_preview(rel)
+        with self._open_preview(rel) as (_, stream):
+            body = stream.read(_MAX_PREVIEW_FILE + 1)
         if not body.startswith(b"%PDF-"):
             raise ValueError("已登记对象的 PDF 格式不符。")
         return body
 
+    def png(self, rel: str) -> bytes:
+        if self._preview.get(rel, {}).get("mode") != "png":
+            raise ValueError("此对象没有已登记的图片阅览权限。")
+        with self._open_preview(rel) as (_, stream):
+            body = stream.read(_MAX_PREVIEW_FILE + 1)
+        if not body.startswith(b"\x89PNG\r\n\x1a\n") or not image_dimensions(body):
+            raise ValueError("已登记对象的 PNG 格式不符。")
+        return body
+
     def preview(self, rel: str, member: str = "") -> dict:
-        if self._preview.get(rel, {}).get("mode") == "pdf":
-            return {"path": rel, "mode": "pdf"}
-        entry, body = self._read_preview(rel)
-        if entry.get("mode") == "zip-members":
-            return self._zip_preview(rel, body, member)
+        mode = self._preview.get(rel, {}).get("mode")
+        if mode in {"pdf", "png"}:
+            return {"path": rel, "mode": mode}
+        with self._open_preview(rel) as (entry, stream):
+            if entry.get("mode") == "zip-members":
+                return self._zip_preview(rel, stream, member)
+            body = stream.read(_MAX_PREVIEW_FILE + 1)
         if entry.get("kind") == "pmc-fields":
             fields = pmc_fields(body, Path(rel))
             return {"path": rel, "bytes": len(body), "fields": fields, "truncated": False,
@@ -297,7 +380,8 @@ class RawIndex:
                       if key in data}
             return {"path": rel, "bytes": len(body), "mode": "bibliography", "fields": fields, "text": text}
         if entry.get("mode") == "jats-original":
-            return {"path": rel, "bytes": len(body), "mode": "xml", "text": body.decode("utf-8")}
+            return {"path": rel, "bytes": len(body), "mode": "xml", "text": body.decode("utf-8"),
+                    **self._article_excerpt(body)}
         truncated = len(body) > _PREVIEW_BYTES
         mode = entry.get("mode", "text")
         encoding = "cp1252" if mode == "table" else "utf-8-sig"
@@ -314,8 +398,27 @@ class RawIndex:
         return result
 
     @staticmethod
-    def _zip_preview(rel: str, body: bytes, member: str) -> dict:
-        with ZipFile(BytesIO(body)) as archive:
+    def _article_excerpt(body: bytes) -> dict:
+        # Only the frozen article bytes are passed through. The reading view
+        # extracts text, excluding graphics, links, external entities and HTML.
+        if b"<!ENTITY" in body.upper():
+            return {}
+        try:
+            article = ElementTree.fromstring(body)
+        except ElementTree.ParseError:
+            return {}
+        title = article.find("./{*}front/{*}article-meta/{*}title-group/{*}article-title")
+        main = article.find("./{*}body")
+        abstract = article.find("./{*}front/{*}article-meta/{*}abstract")
+        portions = [abstract] if abstract is not None else []
+        if main is not None:
+            portions.extend(islice(main.iterfind(".//{*}p"), 12))
+        return {"title": "".join(title.itertext()).strip() if title is not None else "",
+                "paragraphs": [text[:4000] for element in portions if (text := "".join(element.itertext()).strip())]}
+
+    @staticmethod
+    def _zip_preview(rel: str, stream, member: str) -> dict:
+        with ZipFile(stream) as archive:
             files = [info for info in archive.infolist() if not info.is_dir()]
             readable = {item.filename: item for item in files
                         if Path(item.filename).suffix.lower() in {".csv", ".tsv", ".txt", ".json"}}
@@ -329,8 +432,20 @@ class RawIndex:
             if selected:
                 with archive.open(readable[selected]) as stream:
                     prefix = stream.read(_PREVIEW_BYTES + 1)
-                result.update(text=prefix[:_PREVIEW_BYTES].decode("utf-8-sig", errors="replace"),
-                              truncated=len(prefix) > _PREVIEW_BYTES)
+                truncated = len(prefix) > _PREVIEW_BYTES
+                raw = prefix[:_PREVIEW_BYTES]
+                try:
+                    text = raw.decode("utf-8-sig")
+                except UnicodeDecodeError:
+                    text = raw.decode("cp1252", errors="replace")
+                result.update(text=text, truncated=truncated)
+                suffix = Path(selected).suffix.lower()
+                if suffix in {".csv", ".tsv"}:
+                    rows = list(csv.reader(text.splitlines(keepends=True), delimiter="\t" if suffix == ".tsv" else ","))
+                    if truncated:
+                        rows = rows[:-1]
+                    if rows:
+                        result.update(columns=rows[0], rows=rows[1:21])
             return result
 
 
@@ -579,6 +694,10 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                         self.send_bytes(pdf, "application/pdf")
                     finally:
                         self._embedded_raw = False
+                    return
+                elif parsed.path == "/api/raw/png":
+                    image = index.png(self.arg(query, "path", bound=4096))
+                    self.send_bytes(image, "image/png")
                     return
                 elif parsed.path == "/api/raw/detail":
                     result = index.detail(self.arg(query, "path", bound=4096))

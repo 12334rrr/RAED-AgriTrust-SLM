@@ -64,7 +64,7 @@ const researchTools = {
 const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: '', search: '', kind: '', snapshot: null, historical: null,
   chartView: 'current', chartSources: {}, rawInventory: null, charts: [], recordsTab: 'records', researchTool: '',
   cursors: [0], page: 0, next: null, request: 0, index: null, chartDialog: null, recordToken: 0,
-  recordsMode: 'json', pageSize: 10, rawFilters: {family: '', type: '', q: '', preview: '', offset: 0},
+  recordsMode: 'json', pageSize: 10, rawFilters: {family: '', type: '', q: '', preview: 'yes', offset: 0},
   openRaw: null, rawRequest: 0, rawDetailToken: 0, sampleRequest: 0,
   releaseRun: '', releaseFile: '', releaseCursor: 0, releaseF1: '', releaseF2: '', releaseQ: '', releaseToken: 0, releaseTilesDone: false};
 Object.assign(state, {knowledgeQuery: '', knowledgeScope: 'math_safe_candidate', knowledgeView: '', knowledgeCursors: [0], knowledgePage: 0, knowledgeToken: 0, acquisitionToken: 0, knowledgeRun: ''});
@@ -653,21 +653,22 @@ function renderReadiness() {
 
 const rawStatus = {verified: '已核验', historical: '历史登记', unverified: '待核验'};
 const sampleLabels = {'pmc-metadata-20261024': 'PMC 元数据 · JSON', 'cgspace-frozen-demo': 'CGSpace · 原始文本',
-  'govuk-frozen-demo': 'GOV.UK · CSV 表格'};
+  'govuk-frozen-demo': 'GOV.UK · CSV 表格', 'faostat-20261024': 'FAOSTAT · 土地利用指标'};
 
 function renderRaw() {
   const inventory = state.rawInventory;
   const filters = state.rawFilters;
   const host = $('rawExplorer');
   const listing = panel('本机原始文件', '点击任意文件名或一行，查看来源、校验和可用的原件内容。');
-  if (inventory) listing.head.append(badge(`${num(inventory.files)} 份原件 · ${num(inventory.previewable)} 份可预览`));
+  if (inventory) listing.head.append(badge(`${num(inventory.previewable)} 份可读 · ${num(inventory.files)} 份本机文件`));
   const examples = make('div', 'page-buttons raw-examples');
   for (const [key, path] of Object.entries(inventory?.samples || {})) {
     if (sampleLabels[key]) examples.append(button(sampleLabels[key], () => openRawDetail(path)));
   }
   if (examples.childElementCount) listing.box.append(examples);
   const form = make('form', 'explorer-controls raw-filters');
-  const family = selectField('来源族', 'rawFamily', [['', '全部来源族'], ...Object.keys(inventory?.groups || {}).map(key => [key, key])], filters.family);
+  const family = selectField('来源族', 'rawFamily', [['', '全部来源族'],
+    ...Object.entries(inventory?.groups || {}).map(([key, group]) => [key, `${key} · ${num(group.previewable)} 份可读`])], filters.family);
   const type = selectField('文件类型', 'rawType', [['', '全部类型'], ...Object.entries(rawTypeNames)], filters.type);
   const queryLabel = make('label', '', '文件或数据集'), query = make('input');
   query.type = 'search'; query.placeholder = '搜索文件名、来源或路径'; query.value = filters.q; queryLabel.append(query);
@@ -696,7 +697,11 @@ function renderRaw() {
       q: query.value.trim(), preview: preview.checked ? 'yes' : '', offset: 0});
     load();
   });
-  for (const control of [family, type, preview]) control.addEventListener('change', () => form.requestSubmit());
+  family.addEventListener('change', () => {
+    if ($('rawFamily').value && !inventory?.groups[$('rawFamily').value]?.previewable) preview.checked = false;
+    form.requestSubmit();
+  });
+  for (const control of [type, preview]) control.addEventListener('change', () => form.requestSubmit());
   load();
   if (state.openRaw) {
     const {path, offset} = state.openRaw;
@@ -722,10 +727,17 @@ function renderRaw() {
           make('small', 'file-path mono', item.path.slice(0, Math.max(0, item.path.lastIndexOf('/')))));
         const source = make('td'); source.append(make('div', '', item.dataset || item.family), badge(item.format));
         tr.append(file, source, make('td', 'numeric', bytes(item.bytes)),
-          make('td', '', rawStatus[item.status] || item.status), make('td', '', item.previewable ? '原件内容' : '文件详情'));
+          make('td', '', rawStatus[item.status] || item.status),
+          make('td', '', item.previewable ? (item.preview_pending ? '查看原件 · 打开时核验' : '查看原件') : '仅文件信息'));
         tr.classList.add('interactive-row');
         tr.addEventListener('click', event => {if (!event.target.closest('button,a')) openRawDetail(item.path);});
-      }) : make('p', 'empty', data.total ? '当前页无文件。' : '没有匹配的原始文件。'));
+      }) : make('p', 'empty', data.total ? '当前页无文件。' : '当前筛选没有匹配的原始文件。'));
+      if (!data.total && filters.preview === 'yes') {
+        results.append(button('查看匹配的全部文件', () => {preview.checked = false; form.requestSubmit();}, 'button subtle'));
+      }
+      if (!inventory?.files) {
+        const download = make('a', 'button', '下载原始数据'); download.href = '#download'; results.append(download);
+      }
       label.textContent = data.total ? `第 ${num(filters.offset + 1)}–${num(filters.offset + data.items.length)} 份 · 共 ${num(data.total)} 份` : '0 份文件';
       prev.disabled = filters.offset === 0;
       next.disabled = filters.offset + data.items.length >= data.total;
@@ -740,7 +752,7 @@ function rawPdfViewer(path) {
   const url = '/api/raw/pdf?' + new URLSearchParams({path});
   const direct = make('a', 'button subtle', '在新标签打开本机 PDF');
   direct.href = url; direct.target = '_blank'; direct.rel = 'noopener';
-  const frame = make('iframe'); frame.title = '论文原版 PDF'; frame.src = url;
+  const frame = make('iframe'); frame.title = '原版 PDF'; frame.src = url;
   view.append(direct, frame);
   return view;
 }
@@ -755,10 +767,19 @@ function rawArchiveViewer(path, preview) {
   if (!preview.member) return panel;
   const label = selectField('原始成员预览', 'rawZipMember', options.map(item => [item.name, item.name]), preview.member);
   const note = make('p', 'chart-note'), code = make('pre', 'json-code');
+  const rows = make('div'), source = make('details', 'preview-item');
+  source.append(make('summary', '', '查看 CSV 原始文本'));
   let selection = 0;
   const show = data => {
-    note.textContent = data.truncated ? '展示原始成员前 64 KiB。完整文件保留在原版归档。' : '完整原始成员';
+    note.textContent = data.columns ? `原始表格 · ${num(data.rows.length)} 行预览`
+      : data.truncated ? '展示原始成员前 64 KiB。完整文件保留在原版归档。' : '完整原始成员';
     code.textContent = data.text;
+    if (data.columns) {
+      source.append(code);
+      rows.replaceChildren(table(data.columns, data.rows, (tr, row) => {
+        for (const value of row) tr.append(make('td', '', value));
+      }), source);
+    } else rows.replaceChildren(code);
   };
   show(preview);
   label.addEventListener('change', async event => {
@@ -770,7 +791,7 @@ function rawArchiveViewer(path, preview) {
     } catch (error) {if (request === selection) note.textContent = error.message;}
   });
   const controls = make('div', 'explorer-controls'); controls.append(label);
-  panel.append(controls, note, code);
+  panel.append(controls, note, rows);
   return panel;
 }
 
@@ -834,8 +855,16 @@ async function openRawDetail(path, offset = null) {
     }
     metadata.append(make('h3', '', '文件信息与来源'), fields, actions);
     const content = make('section', 'record-section');
-    content.append(make('h3', '', '原件内容'), make('p', 'raw-preview-status', item.previewable ? '正在核验原件…' : '此文件目前开放文件信息和已登记的来源。'));
+    content.append(make('h3', '', '原件内容'), make('p', 'raw-preview-status', item.previewable ? '正在核验原件…' : '此文件的内容预览待审核。下方可查文件与来源信息。'));
     content.append(make('p', 'chart-note', `知识库索引 ${useStatus[item.uses?.index] || '待审核'} · 后训练 ${useStatus[item.uses?.train] || '待审核'}`));
+    if (!item.reading && /^https:\/\//i.test(item.upstream || '')) {
+      const link = make('a', 'button subtle', '打开原始来源');
+      link.href = item.upstream; link.target = '_blank'; link.rel = 'noreferrer'; content.append(link);
+    }
+    if (/^https:\/\//i.test(item.licence_url || '')) {
+      const link = make('a', 'button subtle', item.licence);
+      link.href = item.licence_url; link.target = '_blank'; link.rel = 'noreferrer'; content.append(link);
+    }
     if (item.reading) content.append(rawReadingTools(item, dialog));
     body.replaceChildren(content, metadata);
     if (!item.previewable) return;
@@ -845,6 +874,17 @@ async function openRawDetail(path, offset = null) {
     if (preview.mode === 'pdf') {
       status.textContent = '完整原始 PDF';
       content.append(rawPdfViewer(path));
+      return;
+    }
+    if (preview.mode === 'png') {
+      const image = make('img', 'raw-original-image');
+      image.alt = $('rawTitle').textContent;
+      image.addEventListener('load', () => {
+        status.textContent = `原始图片 · ${num(image.naturalWidth)} × ${num(image.naturalHeight)} 像素`;
+      });
+      image.addEventListener('error', () => {status.textContent = '图片核验或读取失败，请刷新库存后重试。';});
+      image.src = '/api/raw/png?' + new URLSearchParams({path});
+      content.append(image);
       return;
     }
     if (preview.mode === 'zip') {
@@ -862,11 +902,18 @@ async function openRawDetail(path, offset = null) {
     if (preview.mode === 'table') content.append(table(preview.columns, preview.rows, (tr, row) => {
       for (const value of row) tr.append(make('td', '', value));
     }));
+    if (preview.mode === 'xml' && preview.paragraphs?.length) {
+      if (preview.title) content.append(make('h4', '', preview.title));
+      const excerpt = make('details', 'preview-item');
+      excerpt.open = true;
+      excerpt.append(make('summary', '', '原文摘读'), ...preview.paragraphs.map(text => make('p', '', text)));
+      content.append(excerpt);
+    }
     const code = make('pre', 'json-code', preview.text);
-    if (['text', 'xml'].includes(preview.mode)) content.append(code);
+    if (preview.mode === 'text') content.append(code);
     else {
       const source = make('details', 'preview-item');
-      const label = {bibliography: '展开完整原始 JSON', fields: '查看字段 JSON', table: '查看 CSV 源文本'}[preview.mode];
+      const label = {bibliography: '展开完整原始 JSON', xml: '展开完整 XML 原件', fields: '查看字段 JSON', table: '查看 CSV 源文本'}[preview.mode];
       source.append(make('summary', '', label), code);
       content.append(source);
     }
@@ -1674,10 +1721,13 @@ function syncLocation() {
   state.acceptTab = hash === 'audit' ? 'audit' : 'r9';
   applyDeepLink();
   state.openRaw = null;
-  if (section === 'raw' && query) {
+  if (section === 'raw') {
     const parameters = new URLSearchParams(query);
-    Object.assign(state.rawFilters, {family: parameters.get('family') || '', type: parameters.get('type') || '',
-      preview: parameters.get('preview') === 'yes' ? 'yes' : '', q: '', offset: 0});
+    const family = parameters.get('family') || '', type = parameters.get('type') || '';
+    const defaultPreview = family || type ? '' : 'yes';
+    Object.assign(state.rawFilters, {family, type,
+      preview: parameters.has('preview') ? (parameters.get('preview') === 'yes' ? 'yes' : '') : defaultPreview,
+      q: parameters.get('q') || '', offset: 0});
     const path = parameters.get('path');
     if (path) state.openRaw = {path, offset: parameters.get('offset')};
   }

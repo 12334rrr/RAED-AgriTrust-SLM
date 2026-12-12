@@ -124,6 +124,7 @@ def catalog(root) -> dict:
             "demo": source.entry.get("demo"),
             "alignment_release": source.entry.get("alignment_release"),
             "objects": [{"id": obj["object_id"], "path": obj["path"], "format": obj["format"],
+                         "source_id": obj["source_id"], "dataset": obj["dataset"], "upstream": obj["url"],
                          "expected_bytes": obj.get("expected_bytes"), "max_bytes": obj["max_bytes"],
                          "pinned": bool(obj.get("expected_sha256"))} for obj in objects],
             "reviewed_previews": {

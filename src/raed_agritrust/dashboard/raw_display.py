@@ -59,10 +59,10 @@ def excluded_name(name: str) -> bool:
 
 
 def scope_label(family: str, dataset: str) -> str:
-    if "[隔离" in dataset:
-        return "隔离"
     if "[评测" in dataset or family in {"agmmu", "agrieval", "agribench", "the-crop", "lived", "peqqs-15631486"}:
         return "评测侧"
+    if "[隔离" in dataset:
+        return "隔离"
     return "用途待核" if family in _RESTRICTED_FAMILIES else ""
 
 

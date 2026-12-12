@@ -2753,7 +2753,10 @@
         },
         "FBS": {
           "expected_sha256": "26200855ed5da3d0805e34219124e241d0e0bc6959d0995ebc77a10dd84cbaf1",
-          "expected_bytes": 54840802
+          "expected_bytes": 54840802,
+          "dashboard_preview_mode": "zip-members",
+          "dashboard_licence": "CC BY 4.0；适用 FAO 统计数据库使用条款",
+          "dashboard_source_title": "FAO · FAOSTAT"
         },
         "FBSH": {
           "expected_sha256": "925bac969ea3904eca1a33f0b3d7ea4416bbac79d14db50b0db43cd2a77a3adb",
@@ -2873,19 +2876,31 @@
         },
         "PP": {
           "expected_sha256": "327f70a2230032d3966d6e9583ec5caf0e9416aa9fd91b444e02f6b8665c984d",
-          "expected_bytes": 11684078
+          "expected_bytes": 11684078,
+          "dashboard_preview_mode": "zip-members",
+          "dashboard_licence": "CC BY 4.0；适用 FAO 统计数据库使用条款",
+          "dashboard_source_title": "FAO · FAOSTAT"
         },
         "QCL": {
           "expected_sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
-          "expected_bytes": 33921825
+          "expected_bytes": 33921825,
+          "dashboard_preview_mode": "zip-members",
+          "dashboard_licence": "CC BY 4.0；适用 FAO 统计数据库使用条款",
+          "dashboard_source_title": "FAO · FAOSTAT"
         },
         "QI": {
           "expected_sha256": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
-          "expected_bytes": 16167197
+          "expected_bytes": 16167197,
+          "dashboard_preview_mode": "zip-members",
+          "dashboard_licence": "CC BY 4.0；适用 FAO 统计数据库使用条款",
+          "dashboard_source_title": "FAO · FAOSTAT"
         },
         "QV": {
           "expected_sha256": "14e7b718f1be0dd70e3493aeccb04d2ff2ddc1a39e17a062867f1182a807c422",
-          "expected_bytes": 30326566
+          "expected_bytes": 30326566,
+          "dashboard_preview_mode": "zip-members",
+          "dashboard_licence": "CC BY 4.0；适用 FAO 统计数据库使用条款",
+          "dashboard_source_title": "FAO · FAOSTAT"
         },
         "RA": {
           "expected_sha256": "78e6fe92d6a2eef441afbb76baebf0297b52f55616c3393c0a92f947f954c148",
@@ -2905,7 +2920,10 @@
         },
         "RL": {
           "expected_sha256": "39b739fbfb694971207a2efa572c41e8de2386fc5cb33caaf2a188e9c9a6ca3f",
-          "expected_bytes": 2970716
+          "expected_bytes": 2970716,
+          "dashboard_preview_mode": "zip-members",
+          "dashboard_licence": "CC BY 4.0；适用 FAO 统计数据库使用条款",
+          "dashboard_source_title": "FAO · FAOSTAT"
         },
         "RLIS": {
           "expected_sha256": "9c46c83b2ea5830e46c41747a2d478bb7087b7f49c9120396064f1df850b1629",
@@ -2949,7 +2967,10 @@
         },
         "TCLI": {
           "expected_sha256": "0ef0d28b07cca5ebe1597dc2f6b914cc2ae064340a9cf373c56c084beb5e0f19",
-          "expected_bytes": 853915
+          "expected_bytes": 853915,
+          "dashboard_preview_mode": "zip-members",
+          "dashboard_licence": "CC BY 4.0；适用 FAO 统计数据库使用条款",
+          "dashboard_source_title": "FAO · FAOSTAT"
         },
         "TI": {
           "expected_sha256": "f67dfb517026a749cbb04e884c3c9129ad9fcae3bd9a07e9b8cfb412a0d7583e",
@@ -2964,8 +2985,8 @@
           "expected_bytes": 387051
         }
       },
-      "demo": "AF",
-      "preview": []
+      "demo": "RL",
+      "preview": ["RL", "QCL", "QI", "QV", "PP", "FBS", "TCLI"]
     },
     "agrovoc-20261007": {
       "plan": "global-expansion-20261024/agrovoc.json",
