@@ -291,17 +291,16 @@ async function loadSources() {
   for (const [key, entry] of Object.entries(checked)) sourceNames[key] = entry.name;
   renderFacets();
   await loadFiles();
-  $('coverage').textContent = `${plan.baseline_id ?? '无冻结基线'} · ${number(plan.baseline_files)} 个基线文件 · 网页恢复范围 ${number(plan.configured_files)} 个，预计 ${bytesShort(plan.configured_bytes)} · 当前磁盘余量 ${bytesShort(plan.free_bytes)}`;
+  $('coverage').textContent = `${plan.baseline_id ?? '无冻结基线'} · ${number(plan.baseline_files)} 个基线文件 · 已登记历史原件入口 ${number(plan.configured_files)} 个，预计 ${bytesShort(plan.configured_bytes)} · 当前磁盘余量 ${bytesShort(plan.free_bytes)}`;
   const full = plan.cli_frozen_inventory;
   if (full?.configured_files) {
     $('fullCoverage').hidden = false;
-    $('fullCoverage').textContent = `含命令行批量方案，历史基线已有 ${number(full.configured_files)} 个可执行恢复方案，仍有 ${number(full.missing_recipes)} 个需要原版来源或受控历史副本。`;
+    $('fullCoverage').textContent = `冻结库存 ${number(full.configured_files)} 个有恢复方案，${number(full.missing_recipes)} 个仍需要原版来源或受控历史副本。`;
     $('frozenRecovery').hidden = false;
     const select = $('frozenFamily'), selected = select.value;
-    const groups = Object.entries(plan.families).filter(([key, entry]) => entry.configured_files > 0
-      || ['pmc', 'agmmu', 'agrieval', 'lived', 'the-crop'].includes(key));
+    const groups = Object.entries(full.by_family ?? {});
     select.replaceChildren(new Option(`全部已登记来源 · ${number(full.configured_files)} 件`, ''),
-      ...groups.map(([key]) => new Option(sourceNames[key] || key, key)));
+      ...groups.map(([key, count]) => new Option(`${sourceNames[key] || key} · ${number(count)} 件`, key)));
     select.value = selected;
     $('startFrozen').onclick = async () => {
       const family = select.value;
@@ -319,7 +318,8 @@ async function loadSources() {
   $('coverageTable').replaceChildren(table(['来源族', '上游入口检查', '本机', '基线', '候选', '待补'],
     Object.entries(plan.families ?? {}).map(([key, group]) => [
       sourceNames[key] ?? key, checked[key] ? [checks[checked[key].state], checked[key].http].filter(Boolean).join(' · ') : '待检查',
-      number(overview?.groups[key]?.files), number(group.baseline_files), number(group.configured_files), number(group.blocked)
+      number(overview?.groups[key]?.files), number(group.baseline_files),
+      number(full?.by_family?.[key] ?? 0), number(group.baseline_files - (full?.by_family?.[key] ?? 0))
     ])));
   const unavailable = Object.entries(plan.known_unavailable ?? {});
   if (unavailable.length) {
@@ -451,6 +451,7 @@ async function loadJobs() {
         details.append(breakdown);
       }
       if (job.verification_report) details.append(element('p', '逐件核验报告 · ' + job.verification_report));
+      if (job.baseline_missing_recipes) details.append(element('p', `${number(job.baseline_missing_recipes)} 个基线文件缺少原版恢复方案。`));
       if (job.error) details.append(element('p', job.error));
       if (active.has(job.status)) {
         details.append(button('取消', async () => { await download('cancel', {job_id: job.job_id}); }));

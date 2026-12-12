@@ -159,14 +159,14 @@
       "baseline_bytes": 7388648204,
       "provenance_mapped": 10154,
       "queue_mapped": 2954,
-      "blocked": 10030,
+      "blocked": 10018,
       "needs_authorized_version_recipe": 7200,
       "needs_fixed_version_or_sha256": 2953,
       "excluded": 5,
       "excluded_bytes": 938863,
       "excluded_partial": 5,
-      "configured_files": 124,
-      "configured_bytes": 2957159
+      "configured_files": 136,
+      "configured_bytes": 7211383
     },
     "hf": {
       "disk_entries": 17,
@@ -350,11 +350,11 @@
   "baseline_bytes": 98428037574,
   "provenance_mapped": 106097,
   "queue_mapped": 7901,
-  "blocked": 161598,
+  "blocked": 161586,
   "needs_object_provenance": 58361,
   "needs_authorized_version_recipe": 98196,
-  "configured_files": 2860,
-  "configured_bytes": 63279091683,
+  "configured_files": 2872,
+  "configured_bytes": 63283345907,
   "excluded": 564,
   "excluded_bytes": 1147755402,
   "excluded_partial": 564,
@@ -377,10 +377,26 @@
   "source_version_unavailable": 12,
   "cli_frozen_inventory": {
     "entry": "scripts/restore_raw_inventory.py",
-    "configured_files": 108697,
-    "missing_recipes": 55761,
-    "configured_bytes": 69865451341,
+    "configured_files": 108709,
+    "missing_recipes": 55749,
+    "configured_bytes": 69869705565,
     "additional_pmc_files": 105662,
-    "additional_pmc_bytes": 6504111816
+    "additional_pmc_bytes": 6504111816,
+    "by_family": {
+      "agmmu": 17,
+      "agrieval": 18,
+      "agris_ods": 1144,
+      "agrovoc": 1,
+      "cgspace": 90,
+      "faostat": 69,
+      "govuk": 136,
+      "hf": 16,
+      "hse": 322,
+      "lived": 9,
+      "mxode-chinese-qa-afaf.parquet": 1,
+      "pmc": 106733,
+      "the-crop": 131,
+      "wikipedia": 22
+    }
   }
 }

@@ -843,7 +843,7 @@ async function openRawDetail(path, offset = null) {
     if (request !== state.rawDetailToken || !dialog.open) return;
     const status = content.querySelector('.raw-preview-status');
     if (preview.mode === 'pdf') {
-      status.textContent = '完整论文 PDF';
+      status.textContent = '完整原始 PDF';
       content.append(rawPdfViewer(path));
       return;
     }

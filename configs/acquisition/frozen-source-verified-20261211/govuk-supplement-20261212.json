@@ -1,0 +1,274 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "govuk-frozen-20261212",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.gov.uk/",
+      "review_method": "explicit_public_Content_API_attachment_links_robots404_observed_no_downstream_grant",
+      "source_id": "uk-guidance-official-assets",
+      "status": "eligible_for_download"
+    },
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "review_method": "observed_GOVUK_footer_licence_link",
+      "source_id": "uk-ogl-official-policy",
+      "status": "eligible_for_download"
+    },
+    {
+      "source_id": "govuk-food-farming",
+      "official_entry_url": "https://content-api.publishing.service.gov.uk/",
+      "status": "eligible_for_download",
+      "review_method": "official_source_checked",
+      "human_review_performed": false
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "5549307bc8ddab320509171ac015c7379843f780d5b478bcc034ed16151d993a",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5549307bc8ddab320509171ac015c7379843f780d5b478bcc034ed16151d993a.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/66434c1aae748c43d3793a9f/Complete_woodland_management_plan_--_Example_1.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 484954,
+      "expected_sha256": "91a1de0e85ca2f1794191bdffc6cfe285467e7fc3bbdd34997bbd9af5b7a8e5b",
+      "max_bytes": 484954
+    },
+    {
+      "object_id": "5fc5e3a187e4095ea62ccf23a79a59aa6140acac1e7944591c976f4e12759bc8",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/5fc5e3a187e4095ea62ccf23a79a59aa6140acac1e7944591c976f4e12759bc8.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/66434c33bd01f5ed32793aae/Complete_woodland_management_plan_--_Example_2.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 402063,
+      "expected_sha256": "d9070d97c247899808677a277570a8c4cd9bb2558b6fb30d2187ce20fbb0495f",
+      "max_bytes": 402063
+    },
+    {
+      "object_id": "776249b3a711dad9018454fb38c7155a8cd9d636606d9bd9f5989a45cc8d72ce",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/776249b3a711dad9018454fb38c7155a8cd9d636606d9bd9f5989a45cc8d72ce.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/66434c4af34f9b5a56adc6b4/Complete_woodland_management_plan_--_Example_3.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 456477,
+      "expected_sha256": "05e6c9ec8d7829604ec51764d6168615ba0abb5886c631e46c2b7ec58d7563ef",
+      "max_bytes": 456477
+    },
+    {
+      "object_id": "aa20b0c98b115f3f828ab5495bc92118c4f1b3be3c3906fb81351341fb5cb079",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/aa20b0c98b115f3f828ab5495bc92118c4f1b3be3c3906fb81351341fb5cb079.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/641073c8e90e076cd09acda9/fbs-uk-farmclassification-2014-14mar23.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 450367,
+      "expected_sha256": "ffa8c8036676ef5ffefab4006bf43cccbe9f6b4c6be2ab2018e3d4c1ddcc0508",
+      "max_bytes": 450367,
+      "dashboard_preview_mode": "pdf",
+      "dashboard_licence": "Open Government Licence v3.0（GOV.UK）",
+      "dashboard_source_title": "Department for Environment, Food & Rural Affairs · Farm Classification in the United Kingdom"
+    },
+    {
+      "object_id": "ae52e624ea6fbd5a90674a40b1dd2140e616588416a006dbd4b0012cfe0f54db",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/ae52e624ea6fbd5a90674a40b1dd2140e616588416a006dbd4b0012cfe0f54db.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7a0ffee5274a34770e3fad/defra-stats-foodfarm-landuselivestock-december-decembersheepdatasourcereview110830.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 116837,
+      "expected_sha256": "99b67cfbfb57bcd24a1ca7ef5456aede544abf26b03699aae906683c7b884d2e",
+      "max_bytes": 116837
+    },
+    {
+      "object_id": "b45f7bd75f9868fb7a1c2891d9cb591c025cebeb710cbd1c0b2a8f00a1691125",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/b45f7bd75f9868fb7a1c2891d9cb591c025cebeb710cbd1c0b2a8f00a1691125.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7ee1b0e5274a2e8ab48cb4/fbs-farmmanage-eu-typology-handbook.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 397728,
+      "expected_sha256": "4e0f3717a902bd1f4eefcff461045a76b28c63a6c2b3fe67859d32fe2f852810",
+      "max_bytes": 397728
+    },
+    {
+      "object_id": "f0ec6ca25f28793e22078660f53e87c78c7b595ee30933a197bd3499ffaa75a8",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/f0ec6ca25f28793e22078660f53e87c78c7b595ee30933a197bd3499ffaa75a8.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/5a79f993e5274a34770e3596/defra-stats-foodfarm-landuselivestock-june-results-BovineRegisters.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 173321,
+      "expected_sha256": "12605f3bd9134eb195688a3cec2303251f4980fa8f2a50bf3d06fbb4758a8989",
+      "max_bytes": 173321
+    },
+    {
+      "object_id": "fbe03e9c2111644e5ffcc8895cf1f2f0abc8af4a27a235aee8828c882fb798ee",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/fbe03e9c2111644e5ffcc8895cf1f2f0abc8af4a27a235aee8828c882fb798ee.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7a560340f0b66eab99b769/defra-stats-foodfarm-landuselivestock-june-results-typology.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 184706,
+      "expected_sha256": "5b21cc1a988bf7ea3127e79dbabba9ef61d944a80c38abccb47530af8ee9cafc",
+      "max_bytes": 184706
+    },
+    {
+      "object_id": "123a5266a5d7aab5388aa55f220f4a953093fc6289781e09b6c9f2768d7d5326",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/123a5266a5d7aab5388aa55f220f4a953093fc6289781e09b6c9f2768d7d5326.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/64ddcfa5c8dee400127f1dd8/cereals-vcu-procedures-2024.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 414415,
+      "expected_sha256": "7dd09a08c40657911bdcf296c34f0b66dedd1d918ef1758f55cdbff909c9383a",
+      "max_bytes": 414415
+    },
+    {
+      "object_id": "49397788fbe3f5b9056ff2b41eb144c42b6be95b1cea4f2ce65b570983c960ae",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/49397788fbe3f5b9056ff2b41eb144c42b6be95b1cea4f2ce65b570983c960ae.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/65c4eaa2cc433b000ca90ab0/220921_SmallWoodlandManagement_PlanTemplate_v1.2.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 272611,
+      "expected_sha256": "ab54c118fea4382c4eb849c966c74676b231822b0c7060034c419573031152c7",
+      "max_bytes": 272611
+    },
+    {
+      "object_id": "7505ba016b084228cb2a45f97eb074ad76e9e392998f98c34de8baccb5100d58",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/7505ba016b084228cb2a45f97eb074ad76e9e392998f98c34de8baccb5100d58.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/693c0353cfacd5e888491ec9/Cereals_VCU_Procedures_-_Harvest_2025.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 390851,
+      "expected_sha256": "aff8a2d38f725de8db10ff9400585ccb67abff293df1eeb50d25bcd49045c5ae",
+      "max_bytes": 390851
+    },
+    {
+      "object_id": "f605743cf43111e9968e84e4117ce943e17ac43eb8eb1432518116b2cb0801bf",
+      "source_id": "uk-guidance-official-assets",
+      "path": "data/raw/external/govuk/global-uk-guidance-assets-20261028-01/f605743cf43111e9968e84e4117ce943e17ac43eb8eb1432518116b2cb0801bf.pdf",
+      "url": "https://assets.publishing.service.gov.uk/media/693c03ed33c7ace9c4a420df/Cereals_VCU_Procedures-_Harvest_2026.pdf",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "dataset": "GOV.UK 历史农业及林业附件（已核验原版）",
+      "expected_bytes": 509894,
+      "expected_sha256": "da7132e51ffe14d7ca014ad8efaa75d23410328e44d33574c13637a64937288a",
+      "max_bytes": 509894
+    }
+  ],
+  "allowed_hosts": [
+    "assets.publishing.service.gov.uk",
+    "www.gov.uk",
+    "www.nationalarchives.gov.uk"
+  ],
+  "max_requests": 24,
+  "max_attempts": 2,
+  "max_transfer_bytes": 8508448,
+  "min_interval_seconds": 2,
+  "timeout_seconds": 35,
+  "expanded_max_bytes": 536870912,
+  "reserve_bytes": 268435456,
+  "scope": "官方静态农业与林业附件；2026-12-12 实际 GET 并匹配历史基线路径、字节数和 SHA-256。用途沿用原计划审查状态。"
+}
