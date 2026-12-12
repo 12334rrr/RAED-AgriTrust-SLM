@@ -48,6 +48,8 @@ def build_table(path, destination, *, expanded_max, reserve_bytes=0, progress=No
             csvs = [info for info in members if not info.is_dir() and info.filename.lower().endswith('.csv')]
             if not csvs:
                 raise ValueError('FAOSTAT archive has no CSV member')
+            total_bytes = sum(info.file_size for info in csvs)
+            processed_bytes = 0
             for index, info in enumerate(csvs):
                 table = 'data_' + str(index)
                 count = 0
@@ -55,6 +57,9 @@ def build_table(path, destination, *, expanded_max, reserve_bytes=0, progress=No
                 if encoding not in ('utf-8-sig','cp1252'):
                     raise ValueError('unsupported explicitly reviewed encoding')
                 with archive.open(info) as binary, TextIOWrapper(binary, encoding=encoding, newline='') as text:
+                    if progress:
+                        progress({'member': info.filename, 'rows': summary['rows'], 'phase': 'normalizing',
+                                  'bytes': processed_bytes, 'total_bytes': total_bytes})
                     reader = csv.reader(text, strict=True)
                     headers = next(reader, [])
                     if not headers or len(headers)>150 or any('\x00' in h for h in headers):
@@ -82,7 +87,9 @@ def build_table(path, destination, *, expanded_max, reserve_bytes=0, progress=No
                             if shutil.disk_usage(destination.parent).free<reserve_bytes+128*2**20:
                                 raise OSError('statistics disk reserve boundary')
                             db.executemany(insert,batch);db.commit();batch=[]
-                            if progress:progress({'member':info.filename,'rows':count,'phase':'normalizing'})
+                            if progress:
+                                progress({'member': info.filename, 'rows': summary['rows'] + count, 'phase': 'normalizing',
+                                          'bytes': processed_bytes + binary.tell(), 'total_bytes': total_bytes})
                     if batch:db.executemany(insert,batch)
                 db.execute('INSERT INTO members VALUES (?,?,?,?)',(info.filename,table,json.dumps(headers,ensure_ascii=False),count))
                 # Exact filter query, with all original dimensions available.
@@ -94,8 +101,12 @@ def build_table(path, destination, *, expanded_max, reserve_bytes=0, progress=No
                                            'internal_columns':columns,'encoding':encoding,
                                            'role':'observations' if observations else 'codebook_or_metadata'})
                 summary['rows'] += count
+                processed_bytes += info.file_size
                 if observations:summary['observation_rows'] += count
                 db.commit()
+                if progress:
+                    progress({'member': info.filename, 'rows': summary['rows'], 'phase': 'normalizing',
+                              'bytes': processed_bytes, 'total_bytes': total_bytes})
         db.executemany('INSERT INTO provenance VALUES (?,?)',[(k,json.dumps(v,ensure_ascii=False)) for k,v in summary.items()])
         db.commit()
         if db.execute('PRAGMA quick_check').fetchone()[0]!='ok':

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 from contextlib import closing
+import csv
 from decimal import Decimal
 import json
 import os
@@ -53,12 +54,20 @@ def _assets(root, matrix):
                    "bytes": obj["expected_bytes"], **{k: entry[k] for k in ("publisher", "licence", "licence_url")}}
 
 
-def _foundation(db, path, asset):
+def source_policy(root):
+    matrix = json.loads((root / POLICY).read_text())
+    if matrix.get("schema") != "project-knowledge-inputs-v1":
+        raise ValueError("unsupported knowledge source policy")
+    return matrix
+
+
+def _foundation(db, path, asset, progress):
     with ZipFile(path) as archive:
         files = [entry for entry in zip_members(archive, 32 << 20) if entry.filename.endswith(".json")]
         if len(files) != 1:
             raise ValueError("expected one Foundation Foods JSON member")
         member = files[0].filename
+        progress({"phase": "normalizing", "member": member, "rows": 0})
         rows = json.loads(archive.read(files[0]), parse_float=Decimal)["FoundationFoods"]
     counts = Counter()
     for position, row in enumerate(rows):
@@ -84,6 +93,7 @@ def _foundation(db, path, asset):
         db.execute("INSERT INTO foods VALUES (?,?,?)", (asset["id"], row["fdcId"], json.dumps(record, ensure_ascii=False)))
         counts["foods"] += 1
         counts["nutrients"] += len(nutrients)
+    progress({"phase": "normalizing", "member": member, "rows": len(rows)})
     return dict(counts)
 
 
@@ -119,13 +129,23 @@ def _inventory(root, directory, outcomes):
     return dict(counts), sources
 
 
-def _publish(root, stage, matrix, run_id):
+def _publish(root, stage, matrix, run_id, progress):
     published, rejected, outcomes = {}, [], {}
+    assets = list(_assets(root, matrix))
+
+    def emit(phase, completed, **fields):
+        progress({"phase": phase, "completed": completed, "total": len(assets),
+                  "accepted": len(published), "rejected": len(rejected), **fields})
+
     with closing(sqlite3.connect(stage / "reference.sqlite")) as db:
         db.execute("CREATE TABLE foods (edition TEXT, id INTEGER, payload TEXT, PRIMARY KEY (edition,id))")
         db.execute("CREATE TABLE cards (cid TEXT PRIMARY KEY, payload TEXT)")
-        for asset in _assets(root, matrix):
+        for offset, asset in enumerate(assets):
             key = asset["id"]
+            emit("checking", offset, asset=key)
+
+            def member_progress(event):
+                emit(event["phase"], offset, asset=key, **{k: v for k, v in event.items() if k != "phase"})
             if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]{1,80}", key):
                 raise ValueError("invalid approved knowledge object ID")
             path = raw_path(root, asset["path"])
@@ -143,14 +163,14 @@ def _publish(root, stage, matrix, run_id):
             db.execute("SAVEPOINT source")
             try:
                 if asset["adapter"] == "faostat":
-                    result = build_table(path, table, expanded_max=ZIP_BUDGET)
+                    result = build_table(path, table, expanded_max=ZIP_BUDGET, progress=member_progress)
                     if result["invalid_numeric_values"]:
                         raise ValueError(f"non-numeric observations in {key}")
                     asset.update(table=table.name, observations=result["observation_rows"], rows=result["rows"],
                                  invalid_numeric_values=result["invalid_numeric_values"])
                 else:
-                    asset.update(_foundation(db, path, asset))
-            except (ValueError, KeyError, TypeError, BadZipFile, sqlite3.IntegrityError) as error:
+                    asset.update(_foundation(db, path, asset, member_progress))
+            except (ValueError, KeyError, TypeError, BadZipFile, csv.Error, sqlite3.IntegrityError) as error:
                 db.execute("ROLLBACK TO source")
                 db.execute("RELEASE source")
                 table.unlink(missing_ok=True)
@@ -164,7 +184,9 @@ def _publish(root, stage, matrix, run_id):
             published[key] = asset
             outcomes[asset["path"]] = "published"
         if not published:
+            emit("checking", len(assets))
             raise ValueError("no approved and byte-verified source files are available")
+        emit("indexing", len(assets))
         editions = sorted(key for key, asset in published.items() if asset["adapter"] == "foundation")
         current = editions[-1] if editions else ""
         with (stage / "knowledge.jsonl").open("w", encoding="utf-8") as stream:
@@ -180,7 +202,9 @@ def _publish(root, stage, matrix, run_id):
         card_count = db.execute("SELECT count(*) FROM cards").fetchone()[0]
     corpus = stage / "knowledge.jsonl"
     build_sharded_index(corpus, stage / "index", corpus_sha256=file_hash(corpus), n_shards=4, log=lambda _: None)
+    emit("inventory", len(assets))
     states, families = _inventory(root, stage, outcomes)
+    emit("verifying", len(assets))
     outputs = {p.relative_to(stage).as_posix(): {"bytes": p.stat().st_size, "mtime_ns": p.stat().st_mtime_ns, "sha256": file_hash(p)}
                for p in sorted(stage.rglob("*")) if p.is_file()}
     report = {"schema": SCHEMA, "run_id": run_id, "status": "ready", "notice": NOTICE,
@@ -202,7 +226,7 @@ def _card(db, stream, source_id, title, source, fields):
     _write(stream, item)
 
 
-def build(root, run_id):
+def build(root, run_id, *, progress=lambda event: None):
     if not RUN.fullmatch(run_id):
         raise ValueError("invalid release version")
     root = Path(root).resolve()
@@ -212,14 +236,13 @@ def build(root, run_id):
         destination = base / run_id
         if destination.exists():
             raise FileExistsError("release already exists; use a new run ID")
-        matrix = json.loads((root / POLICY).read_text())
-        if matrix.get("schema") != "project-knowledge-inputs-v1":
-            raise ValueError("unsupported knowledge source policy")
+        matrix = source_policy(root)
         with TemporaryDirectory(dir=base, prefix=".building-") as pending:
             stage = Path(pending) / run_id
             stage.mkdir()
-            report = _publish(root, stage, matrix, run_id)
+            report = _publish(root, stage, matrix, run_id, progress)
             stage.rename(destination)
+        progress({"phase": "publishing"})
         atomic_json(base / "active.json", {"run_id": run_id, "sha256": file_hash(destination / "manifest.json")})
     return report
 

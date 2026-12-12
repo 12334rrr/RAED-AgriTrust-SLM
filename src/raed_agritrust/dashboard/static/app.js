@@ -51,7 +51,7 @@ const navigationGroups = [
   ['download', '下载与进度', ['download', 'acquisition']],
 ];
 const researchTools = {
-  'project-knowledge': ['项目知识库', '检索已清洗的 FAOSTAT 指标和 USDA 食品成分', 'knowledge'],
+  'project-knowledge': ['项目知识库', '盘点 ZIP、跟踪清洗进度并检索已发布数据', 'knowledge'],
   library: ['可用资料库', '查阅已整理的可用正文和资料', 'knowledge'],
   download: ['加工数据下载', '下载并验证已发布的加工数据', 'download'],
   'quality-data': ['原文资格加工', '查验原文条件、风险及处理结论', 'quality'],
@@ -1401,7 +1401,7 @@ function renderResearch() {
     if (state.researchTool === 'project-knowledge') {
       host.replaceChildren(links);
       links.append(back);
-      renderProjectKnowledge(host);
+      renderProjectWorkspace(host);
       host.dataset.tool = state.researchTool;
       return;
     }
@@ -1421,6 +1421,144 @@ function renderResearch() {
     host.replaceChildren(grid);
   }
   host.dataset.tool = state.researchTool;
+}
+
+function renderProjectWorkspace(host) {
+  const tabs = make('div', 'project-tabs'), panel = make('div', 'project-content');
+  tabs.setAttribute('aria-label', '项目数据工作区');
+  host.append(tabs, panel);
+  const views = [['清洗进度', renderCleaningProgress], ['ZIP 清单', renderZipInventory], ['知识库查询', renderProjectKnowledge]];
+  for (const [label, renderView] of views) tabs.append(button(label, event => {
+    for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab === event.currentTarget));
+    panel.replaceChildren();
+    renderView(panel);
+  }, 'button subtle'));
+  tabs.firstElementChild.click();
+}
+
+function renderCleaningProgress(host) {
+  const section = panel('原始数据清洗', '核对 ZIP 原件后清洗登记的 CSV 和 JSON，并将通过的记录发布到项目知识库。');
+  section.box.classList.add('project-progress');
+  const controls = make('div', 'page-buttons'), pipeline = make('ol', 'project-stages');
+  const detail = make('div', 'project-task-detail'), message = make('p', 'project-task-message');
+  const overall = make('progress'), member = make('progress'), current = make('p', 'project-member');
+  overall.setAttribute('aria-label', '文件处理进度');
+  member.setAttribute('aria-label', '当前归档 CSV 字节进度');
+  message.setAttribute('role', 'status');
+  const actions = [['audit', '盘点 ZIP'], ['build', '清洗 ZIP 并发布'], ['documents', '准备 PMC 正文']];
+  for (const [mode, label] of actions) controls.append(button(label, () => launch(mode), mode === 'build' ? 'button pri' : 'button subtle'));
+  detail.append(pipeline, message, overall, current, member);
+  section.box.append(controls, detail);
+  host.append(section.box);
+  let timer, submitting = false, error = '';
+  const active = new Set(['queued', 'running']);
+  const phases = { starting: '启动任务', inspecting: '盘点 ZIP', checking: '校验原件', normalizing: '清洗成员',
+    documents: '核验论文和清洗段落', indexing: '构建检索索引', inventory: '记录文件处置', verifying: '校验产物', publishing: '发布知识库' };
+
+  function paint(job) {
+    for (const action of controls.children) action.disabled = submitting || active.has(job.state);
+    const groups = job.mode === 'audit' ? [['盘点 ZIP', 'inspecting']] : job.mode === 'documents'
+      ? [['清洗正文', 'documents'], ['校验产物', 'verifying']] : [['原件校验与清洗', 'checking', 'normalizing'],
+        ['构建索引', 'indexing'], ['清单与校验', 'inventory', 'verifying'], ['发布知识库', 'publishing']];
+    const step = groups.findIndex(group => group.slice(1).includes(job.phase));
+    pipeline.replaceChildren(...groups.map(([name], i) => {
+      const phase = make('li', '', name);
+      phase.dataset.state = job.state === 'done' || i < step ? 'done' : i === step ? 'current' : 'waiting';
+      if (i === step && active.has(job.state)) phase.setAttribute('aria-current', 'step');
+      return phase;
+    }));
+    const result = job.result || {};
+    const summary = job.mode === 'audit' ? `已盘点 ${num(result.archives)} 份 ZIP，可在 ZIP 清单查看。` : job.mode === 'documents'
+      ? `已整理 ${num(result.clean_documents || 0)} 篇论文、${num(result.clean_paragraphs || 0)} 个候选段落。` :
+      `已发布 ${num(result.statistical_observations)} 条统计观测、${num(result.reference_cards)} 个检索条目。`;
+    const counts = job.total > 0 ? ` · ${num(job.completed)} / ${num(job.total)} 份` : '';
+    message.textContent = error || job.message || (job.state === 'done' ? summary : job.state === 'idle'
+      ? '选择任务开始。已发布的知识库仍可查询。' : `${phases[job.phase] || '任务排队中'}${counts}`);
+    if (job.state === 'done' && job.mode === 'build' && result.skipped_inputs?.length) {
+      message.textContent += ' 待处理：' + result.skipped_inputs.map(item => item.id + '（' +
+        ({not_downloaded: '待下载', source_fingerprint_mismatch: '指纹不同', source_failed_cleaning: '解析失败'}[item.reason] || item.reason) + '）').join('、');
+    }
+    if (job.state === 'done' && job.mode === 'documents' && result.index_status) {
+      message.textContent += ' 文献拆分仍待核对。';
+    }
+    overall.hidden = job.state === 'idle' || !active.has(job.state) && !job.total;
+    overall.max = job.total || 1;
+    if (job.total) overall.value = job.completed || 0;
+    else overall.removeAttribute('value');
+    current.textContent = [job.asset, job.member, job.rows != null ? `已读 ${num(job.rows)} 行` : '',
+      job.total_bytes ? `${bytes(job.bytes || 0)} / ${bytes(job.total_bytes)}` : ''].filter(Boolean).join(' · ');
+    member.hidden = !active.has(job.state) || !job.total_bytes;
+    if (!member.hidden) {member.max = job.total_bytes; member.value = job.bytes || 0;}
+  }
+
+  async function refresh() {
+    if (!detail.isConnected) return;
+    try { paint(await api('/api/project-knowledge/task')); }
+    catch (failure) { if (detail.isConnected) message.textContent = failure.message; }
+    if (detail.isConnected) timer = setTimeout(refresh, 900);
+  }
+  async function launch(mode) {
+    submitting = true;
+    for (const action of controls.children) action.disabled = true;
+    error = '';
+    clearTimeout(timer);
+    try {
+      const response = await fetch('/api/project-knowledge/task', {method: 'POST',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mode})});
+      const job = await response.json();
+      if (!response.ok) throw Error(job.error || '任务启动失败。');
+    } catch (failure) {error = failure.message;}
+    finally {submitting = false;}
+    refresh();
+  }
+  refresh();
+}
+
+async function renderZipInventory(host) {
+  const section = panel('ZIP 清单', '按归档成员类型和处理状态查看本机 ZIP。');
+  const filters = make('div', 'explorer-controls'), output = make('div');
+  section.box.append(filters, output);
+  host.append(section.box);
+  output.textContent = '正在读取 ZIP 盘点结果…';
+  try {
+    const report = await api('/api/project-knowledge/archives');
+    if (!section.box.isConnected) return;
+    if (!report.inspected_at) {output.textContent = '请先在清洗进度中运行「盘点 ZIP」。'; return;}
+    const labels = {configured: '已登记清洗方案', pending_review: '待补许可或适配', inspection_failed: '无法读取归档'};
+    const metrics = make('div', 'project-zip-metrics');
+    for (const [key, label] of [['all', '本机 ZIP'], ...Object.entries(labels)]) {
+      const card = make('div'); card.append(make('strong', '', num(key === 'all' ? report.items.length : report.counts[key] || 0)), make('span', '', label));
+      metrics.append(card);
+    }
+    filters.before(metrics);
+    const selector = selectField('处理状态', 'projectZipFilter', [['', '全部状态'], ...Object.entries(labels)]);
+    const source = selectField('来源', 'projectZipSource', [['', '全部来源'],
+      ...[...new Set(report.items.map(item => item.family))].sort().map(family => [family, family])]);
+    filters.append(selector, source, button('保存盘点清单', () =>
+      saveFile(JSON.stringify(report, null, 2), 'zip-inventory.json', 'application/json')));
+    const list = make('div'), navigation = make('div', 'page-buttons project-pages'), pageText = make('span');
+    let offset = 0;
+    const prev = button('上一页', () => {offset -= 12; show();}), next = button('下一页', () => {offset += 12; show();});
+    navigation.append(prev, pageText, next);
+    output.replaceChildren(list, navigation);
+    function show() {
+      const status = selector.querySelector('select').value;
+      const family = source.querySelector('select').value;
+      const items = report.items.filter(item => (!status || status === item.status) && (!family || family === item.family));
+      const rows = items.slice(offset, offset + 12);
+      list.replaceChildren(rows.length ? table(['归档', '成员格式', '压缩大小', '处理状态'], rows, (tr, item) => {
+        const original = make('a', '', item.name);
+        original.href = '#raw?' + new URLSearchParams({path: item.path.replace(/^data\/raw\//, '')});
+        const name = make('td'); name.append(original, make('small', 'file-path', item.family));
+        tr.append(name, make('td', '', Object.entries(item.kinds || {}).map(([kind, count]) => `${kind} × ${num(count)}`).join(' · ')),
+          make('td', '', item.bytes == null ? '—' : bytes(item.bytes)), make('td', '', labels[item.status]));
+      }) : make('p', 'empty', '没有匹配的 ZIP。'));
+      pageText.textContent = items.length ? `${num(offset + 1)}–${num(offset + rows.length)} / ${num(items.length)}` : '0 份';
+      prev.disabled = offset === 0; next.disabled = offset + 12 >= items.length;
+    }
+    for (const filter of [selector, source]) filter.addEventListener('change', () => {offset = 0; show();});
+    show();
+  } catch (failure) {output.textContent = failure.message;}
 }
 
 async function renderProjectKnowledge(host) {

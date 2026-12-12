@@ -8,9 +8,27 @@ from zipfile import ZipFile
 
 from raed_agritrust.project_documents import _document, _paragraphs
 from raed_agritrust.project_knowledge import Knowledge, POLICY, build
+from raed_agritrust.project_tasks import audit, status
 
 
 class ProjectKnowledgeTests(unittest.TestCase):
+    def test_zip_audit_keeps_structural_and_review_dispositions_separate(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "data/raw/external/faostat"
+            raw.mkdir(parents=True)
+            with ZipFile(raw / "valid.zip", "w") as archive:
+                archive.writestr("records.csv", "Item,Value\nWheat,10\n")
+            with ZipFile(raw / "unsafe.zip", "w") as archive:
+                archive.writestr("../outside.csv", "Item,Value\nWheat,10\n")
+            events = []
+            with patch("raed_agritrust.project_tasks.source_policy", return_value={"sources": []}):
+                result = audit(root, events.append)
+            self.assertEqual(result["counts"], {"pending_review": 1, "inspection_failed": 1})
+            self.assertEqual(result["items"][1]["kinds"], {".csv": 1})
+            self.assertEqual((events[-1]["completed"], events[-1]["total"]), (2, 2))
+            self.assertEqual(status(root)["state"], "idle")
+
     def test_build_preserves_units_precision_and_provenance(self):
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -27,8 +45,12 @@ class ProjectKnowledgeTests(unittest.TestCase):
             (root / POLICY).write_text(json.dumps({"schema": "project-knowledge-inputs-v1", "sources": [
                 {"source": "faostat-test", "adapter": "faostat", "objects": ["RL"],
                  "publisher": "FAO", "licence": "CC BY 4.0", "licence_url": "https://example.org/terms"}]}))
+            events = []
             with patch("raed_agritrust.project_knowledge.build_plan", return_value=(None, {"objects": [item]})):
-                report = build(root, "test-run")
+                report = build(root, "test-run", progress=events.append)
+            self.assertEqual({event["phase"] for event in events}, {"checking", "normalizing", "indexing", "inventory", "verifying", "publishing"})
+            of_csv = [event for event in events if event["phase"] == "normalizing"]
+            self.assertEqual(of_csv[-1]["bytes"], of_csv[-1]["total_bytes"])
             knowledge = Knowledge(root)
             self.assertEqual(report["statistical_observations"], 1)
             self.assertEqual(report["inventory_status"], {"published": 1})

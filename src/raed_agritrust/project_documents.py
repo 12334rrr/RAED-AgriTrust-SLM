@@ -137,7 +137,7 @@ def _reviewed_documents(root, objects, pins):
             yield from pool.map(worker, batch, chunksize=5)
 
 
-def prepare_documents(root, run_id):
+def prepare_documents(root, run_id, *, progress=lambda event: None):
     if not RUN.fullmatch(run_id):
         raise ValueError("invalid document release version")
     root = Path(root).resolve()
@@ -154,6 +154,7 @@ def prepare_documents(root, run_id):
             split_status = "evaluation_reservations_unavailable"
         _, objects = pmc_objects(root, check_local_paths=False)
         pins = {obj["path"]: obj for obj in objects}
+        total = sum(obj["format"] == "jats" for obj in objects)
         counts, reasons, identities = Counter(), Counter(), set()
         with TemporaryDirectory(dir=base, prefix=".building-") as pending:
             stage = Path(pending) / run_id
@@ -186,8 +187,12 @@ def prepare_documents(root, run_id):
                             reason = "duplicate_version" if key in identities else "no_admissible_paragraphs"
                     reasons[reason] += 1
                     _write(audit, {"path": rel, "state": reason})
+                    if counts["source_objects"] % 100 == 0 or counts["source_objects"] == total:
+                        progress({"phase": "documents", "completed": counts["source_objects"], "total": total,
+                                  "accepted": counts["clean_documents"], "rows": counts["clean_paragraphs"]})
                     if counts["source_objects"] % 5000 == 0:
                         print(f"[documents] {counts['source_objects']} reviewed", flush=True)
+            progress({"phase": "verifying", "completed": total, "total": total})
             report = {"run_id": run_id, "status": split_status, "counts": counts, "dispositions": reasons,
                       "indexed": 0, "formal_R1": 0, "outputs": {p.name: file_hash(p) for p in stage.iterdir()}}
             atomic_json(stage / "manifest.json", report)

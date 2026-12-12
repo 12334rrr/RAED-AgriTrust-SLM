@@ -17,6 +17,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build").add_argument("--run-id", required=True)
     commands.add_parser("prepare-documents").add_argument("--run-id", required=True)
+    commands.add_parser("audit-archives")
+    commands.add_parser("dashboard-task").add_argument("task_id")
     commands.add_parser("verify")
     commands.add_parser("summary")
     commands.add_parser("query").add_argument("text")
@@ -28,7 +30,16 @@ def main():
     food.add_argument("fdc_id", type=int)
     food.add_argument("--edition", default="")
     args = parser.parse_args()
-    if args.command == "build":
+    if args.command == "dashboard-task":
+        from raed_agritrust.project_tasks import run
+
+        run(args.root.resolve(), args.task_id)
+        return 0
+    if args.command == "audit-archives":
+        from raed_agritrust.project_tasks import audit
+
+        result = audit(args.root.resolve())
+    elif args.command == "build":
         result = build(args.root, args.run_id)
         result = {key: result[key] for key in ("run_id", "inventory_status", "reference_cards", "statistical_observations", "skipped_inputs")}
     elif args.command == "prepare-documents":

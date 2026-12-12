@@ -583,7 +583,7 @@ PAGE = """<!doctype html>
 <div id="frozenRecovery" class="toolbar samples" hidden aria-label="冻结库存批量恢复">
 <label>恢复范围 <select id="frozenFamily"><option value="">全部已登记来源</option></select></label>
 <button id="startFrozen">恢复并核验冻结库存</button></div>
-<p class="subtle">本机服务从登记源站获取并校验原件。<a href="/#workbench/download" target="_top">查看加工数据与导出</a></p>
+<p class="subtle">本机服务从登记源站获取并校验原件。<a href="/#workbench/project-knowledge" target="_top">清洗已下载的 ZIP</a> · <a href="/#workbench/download" target="_top">查看加工数据与导出</a></p>
 <div id="downloadSamples" class="toolbar samples" aria-label="下载样例"></div>
 <div id="alignmentReleases" aria-label="可核验的同版批次"></div>
 <div class="toolbar"><input id="sourceQuery" type="search" placeholder="搜索登记来源或对象" aria-label="搜索登记来源或对象"><span id="sourceCount" class="subtle" role="status"></span><a href="#jobQueue">查看下载任务</a></div>
@@ -706,6 +706,11 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                 elif parsed.path == "/api/raw/source-review":
                     report = index.root / "configs/acquisition/dashboard-source-review.json"
                     result = json.loads(report.read_text()) if report.is_file() else {}
+                elif parsed.path in {"/api/project-knowledge/archives", "/api/project-knowledge/task"}:
+                    from .. import project_tasks
+
+                    read = project_tasks.archives if parsed.path.endswith("/archives") else project_tasks.status
+                    result = read(index.root)
                 elif parsed.path == "/api/project-knowledge":
                     from ..project_knowledge import Knowledge, STAT_FIELDS
 
@@ -766,7 +771,8 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
             if not self.authorized():
                 return
             parsed = urlsplit(self.path)
-            if not parsed.path.startswith("/api/pipeline-download/"):
+            knowledge_task = parsed.path == "/api/project-knowledge/task"
+            if not knowledge_task and not parsed.path.startswith("/api/pipeline-download/"):
                 self.send_json({"error": "原始数据看板只提供只读浏览；下载走采集流水线接口。"}, 405)
                 return
             try:
@@ -784,7 +790,13 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                         raise ValueError("只接受任务 ID。")
                 if not isinstance(body, dict):
                     raise ValueError("请求必须是 JSON 对象。")
-                if parsed.path == "/api/pipeline-download/refresh":
+                if knowledge_task:
+                    from ..project_tasks import start
+
+                    if set(body) != {"mode"} or not isinstance(body["mode"], str):
+                        raise ValueError("只接受登记的清洗任务类型。")
+                    result = start(index.root, body["mode"])
+                elif parsed.path == "/api/pipeline-download/refresh":
                     if body:
                         raise ValueError("刷新不接受参数。")
                     index.refresh()

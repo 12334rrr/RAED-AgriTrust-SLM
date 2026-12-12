@@ -85,3 +85,29 @@
 .research-tool:hover { border-color: #80a489; background: #f8fbf7; }
 .research-tool h3 { margin: 2px 0 6px; }
 .research-tool p { font-size: 11px; color: var(--muted); }
+
+.project-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.project-tabs [aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
+.project-content { min-width: 0; }
+.project-content .table-panel { margin-top: 0; }
+.project-content td:first-child { overflow-wrap: anywhere; }
+.project-progress .panel-heading h3 { font-size: 18px; }
+.project-progress .panel-heading p { max-width: 68ch; }
+.project-task-detail { padding: 18px; margin-top: 16px; background: #f5faf6; border: 1px solid #d9e9de; border-radius: 12px; }
+.project-stages { list-style: none; padding: 0; margin: 0 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; }
+.project-stages li { padding: 9px 12px; border-radius: 7px; background: #edf2ee; color: #53685a; font-size: 12px; }
+.project-stages [data-state="current"] { background: #d9ebe4; color: #184634; box-shadow: inset 0 -2px #378761; font-weight: 600; }
+.project-stages [data-state="done"] { background: #e3f0e6; color: #285a3c; }
+.project-stages [data-state="done"]::before { content: '✓ '; }
+.project-task-message { margin: 0 0 10px; color: #254a36; font-size: 14px; overflow-wrap: anywhere; }
+.project-member { margin: 8px 0 4px; color: #516756; font-size: 12px; overflow-wrap: anywhere; }
+.project-task-detail progress { display: block; width: 100%; height: 12px; accent-color: #2c8157; }
+.project-task-detail progress[hidden] { display: none; }
+.project-zip-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(142px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.project-zip-metrics > div { display: grid; gap: 7px; border: 1px solid #d9e9de; border-radius: 10px; padding: 14px; color: #4e6856; }
+.project-zip-metrics strong { font-size: 23px; color: #22533a; font-variant-numeric: tabular-nums; }
+.project-pages { align-items: center; margin-top: 13px; }
+@media (max-width: 600px) {
+  .project-task-detail { padding: 12px; }
+  .project-stages, .project-zip-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
