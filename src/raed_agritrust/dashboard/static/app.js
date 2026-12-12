@@ -777,8 +777,6 @@ function rawArchiveViewer(path, preview) {
 function rawReadingTools(item, dialog) {
   const reading = item.reading;
   const content = make('section', 'raw-reading');
-  const status = {yes: '已批准', no: '限制使用', unknown: '待审核'};
-  content.append(make('p', 'chart-note', `知识库索引 ${status[item.uses.index]} · 后训练 ${status[item.uses.train]}`));
   const actions = make('div', 'page-buttons'), documentView = make('div');
   for (const object of reading.related) {
     if (!object.available) continue;
@@ -817,11 +815,13 @@ async function openRawDetail(path, offset = null) {
     const filePath = 'data/raw/' + item.path;
     const actions = make('div', 'page-buttons'); actions.append(button('复制本机路径', () => copy(filePath)));
     const fields = make('dl', 'record-fields');
+    const useStatus = {yes: '已批准', no: '不可用', unknown: '待审核'};
     const modified = item.mtime_ns ? formatTime(new Date(item.mtime_ns / 1e6).toISOString()) : '';
     for (const [name, value] of [['本机路径', filePath], ['来源族', item.family], ['来源 ID', item.source_id],
       ['数据集', item.dataset], ['格式', item.format], ['数据类型', rawTypeNames[item.type]], ['大小', `${bytes(item.bytes)} · ${num(item.bytes)} 字节`],
       ['本机修改时间', modified], ['校验状态', rawStatus[item.status]], ['版本', item.version], ['处理适配器', item.adapter],
       ['登记解析条数', item.parsed_records], ['定位行（从 0 开始）', offset], ['用途标记', item.scope],
+      ['知识库索引', useStatus[item.uses?.index] || '待审核'], ['后训练', useStatus[item.uses?.train] || '待审核'],
       ['许可', item.licence], ['署名', item.credit], ['登记时间', item.registered_at], ['SHA-256', item.sha256],
       ['像素尺寸', item.width ? `${num(item.width)} × ${num(item.height)}` : ''], ['宽高比', item.height ? (item.width / item.height).toFixed(2) : ''],
       ['上游入口', item.upstream]]) {

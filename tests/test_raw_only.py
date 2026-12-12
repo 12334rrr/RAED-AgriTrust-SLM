@@ -12,11 +12,22 @@ from unittest.mock import patch
 from io import BytesIO
 from zipfile import ZipFile
 
-from raed_agritrust.dashboard.pipeline_download import PipelineDownloadManager
+from raed_agritrust.dashboard.pipeline_download import FROZEN_SOURCE_ID, PipelineDownloadManager, build_plan
 from raed_agritrust.dashboard.raw_only import RawIndex, handler_for
 
 
 class RawOnlyTests(unittest.TestCase):
+    def test_frozen_plan_accepts_only_registered_source_families(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            baseline = {'physical_manifest_sha256': 'a' * 64, 'cli_frozen_inventory': {'configured_files': 108697},
+                        'families': {'pmc': {'baseline_files': 10}}}
+            with patch('raed_agritrust.dashboard.pipeline_download.coverage', return_value=baseline):
+                _, descriptor = build_plan(root, FROZEN_SOURCE_ID, 'pmc')
+                self.assertEqual(descriptor, {'frozen_recovery': True, 'family': 'pmc', 'baseline_sha256': 'a' * 64})
+                with self.assertRaises(ValueError):
+                    build_plan(root, FROZEN_SOURCE_ID, '../../outside')
+
     def test_raw_index_creates_missing_raw_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

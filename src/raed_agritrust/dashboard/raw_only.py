@@ -131,6 +131,10 @@ class RawIndex:
                             "status": "verified" if receipt or pinned_preview else "historical" if frozen else "unverified"}
                     if permit and display_pin:
                         item.update({key: permit[key] for key in ("licence", "credit", "upstream")})
+                    elif receipt and receipt.get("licence"):
+                        item["licence"] = receipt["licence"]
+                    if receipt and receipt.get("rights"):
+                        item["uses"] = receipt["rights"]
                     files.append(item)
                     if permit:
                         entries[item["path"]] = permit
@@ -224,6 +228,10 @@ class RawIndex:
             related = [{**other, "available": self._preview.get(other["path"], {}).get("mode") == other["mode"]}
                        for other in reading.get("related", [])]
             item = {**item, "reading": {**reading, "related": related}, "uses": permit["uses"]}
+        if item.get("scope") == "评测侧":
+            item = {**item, "uses": {"index": "no", "train": "no"}}
+        elif "uses" not in item:
+            item = {**item, "uses": {"index": "unknown", "train": "unknown"}}
         if item["type"] == "image":
             path = raw_path(self.root, "data/raw/" + rel)
             with path.open("rb") as stream:
@@ -455,6 +463,9 @@ PAGE = """<!doctype html>
 <div class="section-heading"><h2>下载与恢复</h2><button id="restore">恢复已登记的历史原件</button></div>
 <p id="coverage" class="muted"></p>
 <p id="fullCoverage" class="subtle" hidden></p>
+<div id="frozenRecovery" class="toolbar samples" hidden aria-label="冻结库存批量恢复">
+<label>恢复范围 <select id="frozenFamily"><option value="">全部已登记来源</option></select></label>
+<button id="startFrozen">恢复并核验冻结库存</button></div>
 <p class="subtle">本机服务从登记源站获取并校验原件。<a href="/#workbench/download" target="_top">查看加工数据与导出</a></p>
 <div id="downloadSamples" class="toolbar samples" aria-label="下载样例"></div>
 <div id="alignmentReleases" aria-label="可核验的同版批次"></div>

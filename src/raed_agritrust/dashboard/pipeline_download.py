@@ -27,6 +27,7 @@ import time
 import uuid
 
 SCHEMA = "public-acquisition-queue-v1"
+FROZEN_SOURCE_ID = "restore-frozen-inventory"
 _SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]{2,90}$")
 _SAFE_OBJECT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,120}$")
 _ACTIVE = {"queued", "starting", "running", "cancelling"}
@@ -168,6 +169,14 @@ def build_plan(root, source_id: str, object_id: str | None = None) -> tuple[Path
     root = _root(root)
     if source_id == "restore-all" and object_id is None:
         return build_restore_plan(root)
+    if source_id == FROZEN_SOURCE_ID:
+        baseline = coverage(root)
+        if not baseline.get("cli_frozen_inventory", {}).get("configured_files"):
+            raise PipelineDownloadError("缺少完整冻结恢复配置。")
+        if object_id and object_id not in baseline["families"]:
+            raise PipelineDownloadError("此来源族不在冻结库存内。")
+        return _save_plan(root, {"frozen_recovery": True, "family": object_id or "",
+                                "baseline_sha256": baseline["physical_manifest_sha256"]})
     source = _source_plan(root, source_id)
     objects = _objects(source_id, source)
     if object_id is not None:
@@ -262,6 +271,12 @@ def _part(path: Path, spec: dict, plan: dict) -> Path:
 
 def restore_summary(root: Path) -> dict:
     return {**coverage(root), "free_bytes": shutil.disk_usage(root).free}
+
+
+def frozen_job_path(root: Path, job_id: str) -> Path:
+    if not re.fullmatch(r"[0-9a-f]{12}", job_id):
+        raise PipelineDownloadError("冻结任务 ID 不合法。")
+    return root / "data/interim/pipeline-download-ui/frozen-recovery" / job_id
 
 
 def progress(root, plan: dict) -> dict:
@@ -440,6 +455,12 @@ class PipelineDownloadManager:
     def start(self, source_id: str, object_id: str | None = None) -> dict:
         plan_path, plan = build_plan(self.root, source_id, object_id)
         with self._lock:
+            if source_id == FROZEN_SOURCE_ID:
+                for active in self._jobs.values():
+                    if active["source_id"] == source_id and active["status"] in _ACTIVE:
+                        if active["object_id"] == (object_id or ""):
+                            return self._public(active)
+                        raise PipelineDownloadError("本机已有冻结库存恢复任务运行中。")
             active = self._active_job(source_id, object_id)
             if active is not None:
                 return self._public(active)
@@ -456,7 +477,7 @@ class PipelineDownloadManager:
                 "cancel_requested": False,
                 "plan_path": str(plan_path.relative_to(self.root)),
                 "plan": plan,
-                "runner": "scripts/run_public_acquisition.py",
+                "runner": "scripts/run_dashboard_recovery.py" if plan.get("frozen_recovery") else "scripts/run_public_acquisition.py",
                 "log": deque(maxlen=40),
                 "transferred_bytes": 0,
                 "expected_bytes": 0,
@@ -467,7 +488,7 @@ class PipelineDownloadManager:
             }
             self._jobs[job_id] = job
             self._save(job)
-        script = self.root / "scripts" / "run_public_acquisition.py"
+        script = self.root / job["runner"]
         if not script.is_file():
             with self._lock:
                 job["status"] = "failed"
@@ -478,6 +499,8 @@ class PipelineDownloadManager:
         src = str(self.root / "src")
         env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "") if env.get("PYTHONPATH") else src
         command = [sys_executable(), str(script), "--plan", str(plan_path), "--root", str(self.root)]
+        if plan.get("frozen_recovery"):
+            command.extend(["--job-id", job_id])
         job["command"] = " ".join([str(script.relative_to(self.root)), "--plan", job["plan_path"], "--root", str(self.root)])
         try:
             proc = subprocess.Popen(command, cwd=str(self.root), env=env,
@@ -513,6 +536,14 @@ class PipelineDownloadManager:
     def _refresh(self, job_id: str) -> None:
         with self._lock:
             job = self._jobs[job_id]
+        if job["plan"].get("frozen_recovery"):
+            try:
+                state = json.loads((frozen_job_path(self.root, job_id) / "_status.json").read_text())
+            except (OSError, ValueError):
+                return
+            with self._lock:
+                job.update(state)
+            return
         try:
             state = progress(self.root, job["plan"])
         except (ValueError, OSError):
@@ -560,14 +591,15 @@ class PipelineDownloadManager:
         with self._lock:
             job = self._jobs[job_id]
             targets = job.get("targets", [])
-            verified = sum(t["state"] == "verified" for t in targets)
+            verified = job.get("target_verified", sum(t["state"] == "verified" for t in targets))
+            target_count = job.get("target_count", len(targets))
             errors = [t["error"] for t in targets if t.get("error")]
             blocked = job["plan"].get("blocked_count", 0)
             status = "failed"
             error = " | ".join(errors[:3]) or queue_failure(list(job["log"]))
             if job["cancel_requested"]:
                 status, error = "cancelled", "已取消；保留未完成下载，可从原任务重试。"
-            elif returncode == 0 and targets and verified == len(targets) and not blocked:
+            elif returncode == 0 and target_count and verified == target_count and not blocked:
                 status, error = "completed", ""
             elif verified:
                 status = "partial"
@@ -609,8 +641,8 @@ class PipelineDownloadManager:
         if target_limit is not None:
             for job in result:
                 targets = job.get("targets", [])
-                job["target_count"] = len(targets)
-                job["target_verified"] = sum(target["state"] == "verified" for target in targets)
+                job.setdefault("target_count", len(targets))
+                job.setdefault("target_verified", sum(target["state"] == "verified" for target in targets))
                 job["targets"] = targets[:target_limit]
         return result
 

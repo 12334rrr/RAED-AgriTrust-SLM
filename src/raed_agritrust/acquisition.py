@@ -364,10 +364,19 @@ class Queue:
 
     def register(self, spec):
         if self.plan.get("dashboard_snapshot"):
+            rights = spec.get("rights", {})
+            pinned_pmc = (spec.get("expected_sha256") and rights.get("download") == "yes"
+                          and spec.get("url", "").startswith("https://pmc-oa-opendata.s3.amazonaws.com/"))
+            metadata_preview = pinned_pmc and spec["source_id"] == "pmc-oa-s3-metadata" and spec["format"] == "json"
+            jats_preview = (pinned_pmc and spec["source_id"] == "pmc-oa-s3-fulltext" and spec["format"] == "jats"
+                            and spec.get("license_name") in {"CC BY", "CC0"})
             register_restoration(self.root, {
                 "path": spec["path"], "dataset": spec["dataset"], "source_id": spec["source_id"],
                 "parsed_records": None, "adapter": spec.get("dashboard_adapter", "file_asset"),
-                "display": spec.get("dashboard_preview", False), "version": spec["dashboard_version"],
+                "display": bool(spec.get("dashboard_preview") or metadata_preview or jats_preview),
+                "mode": "jats-original" if jats_preview else "text",
+                "rights": {key: rights.get(key, "unknown") for key in ("index", "train")},
+                "licence": spec.get("license_name"), "version": spec["dashboard_version"],
                 "upstream": spec["url"], "expected_sha256": spec.get("expected_sha256"),
             })
             return

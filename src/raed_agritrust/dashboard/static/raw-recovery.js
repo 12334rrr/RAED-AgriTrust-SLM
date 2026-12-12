@@ -20,6 +20,7 @@ const sampleSources = {
 };
 const sampleKinds = {'pmc-metadata-20261024': '查看 JSON 字段', 'cgspace-frozen-demo': '阅读原始文本',
   'govuk-frozen-demo': '查看 CSV 表格'};
+const frozenSource = 'restore-frozen-inventory';
 
 const active = new Set(['starting', 'running', 'cancelling', 'queued']);
 const failedTargets = new Set();
@@ -208,6 +209,8 @@ async function preview(path) {
       ['校验', names[item.status]], ['展示范围', item.previewable ? '可查看内容' : '文件元数据'],
       ['用途标记', item.scope], ['许可', item.licence], ['来源署名', item.credit],
       ['上游入口', item.upstream], ['SHA-256', item.sha256]];
+    const useStatus = {yes: '已批准', no: '不可用', unknown: '待审核'};
+    fields.push(['知识库索引', useStatus[item.uses?.index] || '待审核'], ['后训练', useStatus[item.uses?.train] || '待审核']);
     $('fileMeta').replaceChildren(...fields.filter(([, value]) => value)
       .flatMap(([key, value]) => [element('dt', key), element('dd', value)]));
     metadata.hidden = false;
@@ -293,6 +296,18 @@ async function loadSources() {
   if (full?.configured_files) {
     $('fullCoverage').hidden = false;
     $('fullCoverage').textContent = `含命令行批量方案，历史基线已有 ${number(full.configured_files)} 个可执行恢复方案，仍有 ${number(full.missing_recipes)} 个需要原版来源或受控历史副本。`;
+    $('frozenRecovery').hidden = false;
+    const select = $('frozenFamily'), selected = select.value;
+    const groups = Object.entries(plan.families).filter(([key, entry]) => entry.configured_files > 0
+      || ['pmc', 'agmmu', 'agrieval', 'lived', 'the-crop'].includes(key));
+    select.replaceChildren(new Option(`全部已登记来源 · ${number(full.configured_files)} 件`, ''),
+      ...groups.map(([key]) => new Option(sourceNames[key] || key, key)));
+    select.value = selected;
+    $('startFrozen').onclick = async () => {
+      const family = select.value;
+      if (!family && !confirm(`启动 ${number(full.configured_files)} 件原件的冻结恢复与逐件核验？预计最多 ${bytesShort(full.configured_bytes)}。任务可在下载队列中查看。`)) return;
+      try {await start(frozenSource, family || undefined);} catch (error) {showError(error);}
+    };
   }
   $('restore').disabled = !plan.configured_files;
   $('restore').onclick = async () => {
@@ -418,8 +433,9 @@ async function loadJobs() {
       const details = element('details');
       details.dataset.job = job.job_id;
       details.open = opened.get(job.job_id) ?? (data.jobs.length < 5 || active.has(job.status));
-      details.append(element('summary',
-        `${inventoryCatalogue?.items.find(source => source.id === job.source_id)?.name ?? job.source_id} · ${job.job_id} · ${names[job.status] ?? job.status}`));
+      const name = job.source_id === frozenSource ? `冻结库存恢复${job.object_id ? ' · ' + (sourceNames[job.object_id] || job.object_id) : ''}`
+        : inventoryCatalogue?.items.find(source => source.id === job.source_id)?.name ?? job.source_id;
+      details.append(element('summary', `${name} · ${job.job_id} · ${names[job.status] ?? job.status}`));
       const bar = element('progress');
       bar.max = 100;
       if (job.bytes_is_exact && job.percent != null) bar.value = job.percent;
@@ -427,6 +443,8 @@ async function loadJobs() {
       bar.setAttribute('aria-label', '本机获取进度');
       const status = job.bytes_is_exact ? ` / ${bytesShort(job.expected_bytes)}` : ' · 总字节数未知';
       details.append(bar, element('p', `已校验 ${number(job.target_verified)} / ${number(job.target_count)} 个对象 · 本机已收到或复用 ${bytesShort(job.transferred_bytes)}${status}`));
+      if (job.phase === 'verifying') details.append(element('p', '正在从磁盘重新计算哈希。'));
+      if (job.verification_report) details.append(element('p', '逐件核验报告 · ' + job.verification_report));
       if (job.error) details.append(element('p', job.error));
       if (active.has(job.status)) {
         details.append(button('取消', async () => { await download('cancel', {job_id: job.job_id}); }));
@@ -440,9 +458,7 @@ async function loadJobs() {
       }
       if (targets.length) {
         details.append(table(['对象', '当前字节', '状态', 'SHA-256 / 原因'], targets.slice(0, 25).map(target => [
-          target.state === 'verified'
-            ? button(target.relative_path.split('/').at(-1), () => preview(target.relative_path.slice('data/raw/'.length)))
-            : target.relative_path.split('/').at(-1),
+          target.state === 'verified' ? originalLink(target.relative_path) : target.relative_path.split('/').at(-1),
           bytes(target.size), names[target.state] ?? target.state, target.error || target.sha256
         ])));
         if (job.target_count > targets.length) details.append(element('p', `显示前 ${number(targets.length)} / ${number(job.target_count)} 项，完整状态见任务接口。`));
@@ -464,6 +480,18 @@ async function loadJobs() {
   } finally {
     loadingJobs = false;
   }
+}
+
+function originalLink(path) {
+  const link = element('a', path.split('/').at(-1));
+  link.href = '/#raw?' + new URLSearchParams({path: path.replace(/^data\/raw\//, '')});
+  link.target = '_top';
+  link.addEventListener('click', async event => {
+    event.preventDefault();
+    try {await download('refresh', {}); window.top.location.href = link.href;}
+    catch (error) {showInventoryError(error);}
+  });
+  return link;
 }
 
 $('searchForm').onsubmit = event => {
