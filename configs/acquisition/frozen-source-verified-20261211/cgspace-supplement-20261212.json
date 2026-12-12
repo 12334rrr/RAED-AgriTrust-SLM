@@ -1,0 +1,115 @@
+{
+  "schema_version": "public-acquisition-queue-v1",
+  "run_id": "cgspace-frozen-20261212",
+  "spend_cap": 0,
+  "sources": [
+    {
+      "human_review_performed": false,
+      "official_entry_url": "https://cgspace.cgiar.org/server/api",
+      "review_method": "official_source_checked",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "scope": "CC-BY-4.0 item metadata selection; per-file exceptions unresolved",
+      "source_id": "cgspace-ccby4-window"
+    }
+  ],
+  "objects": [
+    {
+      "source_id": "cgspace-ccby4-window",
+      "path": "data/raw/external/cgspace/global-cgspace-docs-20261025-041-public-remainder/assets/69f53466-b626-437f-bb65-6f34f132575a.pdf",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/69f53466-b626-437f-bb65-6f34f132575a/content",
+      "format": "pdf",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/items/1091d285-8f3b-4618-89c7-ba31dcaa07ee.json",
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/bitstreams/d256342f-590e-4e11-ac26-111bd91584d7.json"
+      ],
+      "expected_md5": "16555ef759c99d2ab47f45836d20cc13",
+      "original_filename": "Climate Risk Perception - 2025 12 05 FINAL.pdf",
+      "object_id": "162d73704741dced67d888b7",
+      "dataset": "CGSpace 历史农业研究原件（已核验原版）",
+      "expected_bytes": 3022493,
+      "expected_sha256": "05be67741d0d0cb6e84c986a9da2d417f7c2ac06d8995906b73738c948ca62a2",
+      "max_bytes": 3022493,
+      "license_name": "CGSpace 元数据列 CC BY 4.0，原件声明保留权利；需复核"
+    },
+    {
+      "source_id": "cgspace-ccby4-window",
+      "path": "data/raw/external/cgspace/global-cgspace-docs-20261025-041-public-remainder/assets/75c43bc5-dfc8-454e-b849-261e910f12d0.txt",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/75c43bc5-dfc8-454e-b849-261e910f12d0/content",
+      "format": "utf8-text",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/items/1091d285-8f3b-4618-89c7-ba31dcaa07ee.json",
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/bitstreams/83fb297a-db58-447a-b9ea-1098600ef129.json"
+      ],
+      "expected_md5": "9f4ab74a2b2523b493b3d800ee145ccc",
+      "original_filename": "Climate Risk Perception - 2025 12 05 FINAL.pdf.txt",
+      "object_id": "7845d99395ffc1293764e201",
+      "dataset": "CGSpace 历史农业研究原件（已核验原版）",
+      "expected_bytes": 100880,
+      "expected_sha256": "15e582f22b16cc949c6e7edc6bdc5d29078cb4d910f4e3fe508274686cf21c38",
+      "max_bytes": 100880,
+      "license_name": "CGSpace 元数据列 CC BY 4.0，原件声明保留权利；需复核"
+    },
+    {
+      "source_id": "cgspace-ccby4-window",
+      "path": "data/raw/external/cgspace/global-cgspace-docs-20261025-041-public-remainder/assets/9e663c0d-151d-4cf3-ab62-a5b9493a944b.txt",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/9e663c0d-151d-4cf3-ab62-a5b9493a944b/content",
+      "format": "utf8-text",
+      "rights": {
+        "distill": "unknown",
+        "download": "yes",
+        "external_teacher": "unknown",
+        "index": "unknown",
+        "redistribute": "unknown",
+        "train": "unknown"
+      },
+      "rights_evidence_refs": [
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/items/1046ee18-e70f-4f94-baea-e987621d468d.json",
+        "data/raw/external/cgspace/global-cgspace-docs-20261025-041/bitstreams/19f8107b-646b-4c68-ba00-1903756ca79b.json"
+      ],
+      "expected_md5": "a95d40e4f8f9daae651d23e91dc9d59a",
+      "original_filename": "SI-MFS Ghana Baseline Report Final - 27.11.2023.pdf.txt",
+      "object_id": "f083a6b4de76b8cf1d349751",
+      "dataset": "CGSpace 历史农业研究原件（已核验原版）",
+      "expected_bytes": 140351,
+      "expected_sha256": "24313d510ce8edb3c7ed2a70689f4ec41e890ce48dc4a19ea14a33e3fd4e38f8",
+      "max_bytes": 140351,
+      "dashboard_preview_mode": "text",
+      "dashboard_licence": "CC BY 4.0",
+      "dashboard_source_title": "International Institute of Tropical Agriculture · Characterization of mixed farming systems in Ghana"
+    }
+  ],
+  "allowed_hosts": [
+    "cgspace.cgiar.org"
+  ],
+  "max_requests": 6,
+  "max_attempts": 2,
+  "max_transfer_bytes": 6527448,
+  "min_interval_seconds": 2,
+  "timeout_seconds": 35,
+  "expanded_max_bytes": 67108864,
+  "reserve_bytes": 268435456,
+  "scope": "官方 CGSpace DSpace 原始研究资产；2026-12-12 GET 响应与冻结文件逐件匹配。知识库索引及后训练仍待逐用途审核。"
+}
