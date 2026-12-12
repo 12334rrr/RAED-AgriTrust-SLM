@@ -233,7 +233,7 @@ function drawCharts() {
   const live = state.chartView !== 'historical';
   const scoped = state.charts.filter(item => state.view === 'gallery' || item.section === state.view ||
     (live && ({overview: highlights, sources, quality}[state.view] || []).includes(item.id)));
-  if (live && state.view === 'overview' && !state.snapshot) {
+  if (live && state.view === 'overview' && scoped.every(item => item.id.startsWith('raw-'))) {
     scoped.splice(0, scoped.length, ...highlights.map(id => scoped.find(chart => chart.id === id)).filter(Boolean));
   }
   const visible = scoped.filter(item => (!state.kind || item.kind === state.kind) &&
@@ -293,7 +293,7 @@ function drawCharts() {
     heading.append(title, tools);
     const sub = make('div', 'chart-subheading');
     sub.append(badge(descriptor.kind), make('span', 'scope-tag', descriptor.scope),
-      make('span', 'scope-tag', state.chartView === 'historical' ? state.historical.run.client_date :
+      make('span', 'scope-tag', state.chartView === 'historical' ? state.historical?.run.client_date :
         descriptor.id.startsWith('raw-') && state.rawInventory?.scanned_at ? formatTime(state.rawInventory.scanned_at) : ''));
     const container = make('div', 'chart'); container.dataset.chartId = descriptor.id;
     const summary = make('p', 'chart-note', descriptor.note);
@@ -643,7 +643,7 @@ function renderAcceptance() {
     location.hash = 'raw?family=hse';
   }, 'button subtle'));
   if (!state.snapshot) {
-    head.box.append(make('p', 'chart-note', '本机加工快照待挂载。候选及正式计数以对应冻结记录为准。'), link('#gallery?view=historical', '打开历史加工图表'), link('#help', '检查本机版本'));
+    head.box.append(make('p', 'chart-note', '加工快照尚未接入。候选及正式计数以对应冻结记录为准。'), link('#gallery?view=historical', '打开历史加工图表'), link('#help', '检查本机版本'));
     return;
   }
   $('readiness').replaceChildren();
@@ -1795,6 +1795,7 @@ async function refreshRawInventory(rescan = false) {
     if (!response.ok) throw new Error('本机库存刷新失败。');
   }
   state.rawInventory = await api('/api/raw/overview');
+  state.dashboardRequests.rawInventory = 'ready';
   render();
 }
 
@@ -1833,12 +1834,13 @@ function renderRawSummary() {
   }
   const health = make('div', 'health-strip');
   for (const [symbol, value] of [
-    ['verified','原始库存可用'], [state.historical ? 'historical' : 'warning', state.historical ? '历史汇总可查看' : '历史汇总不可读'],
-    [state.snapshot ? 'verified' : 'warning', state.snapshot ? '加工快照可用' : '加工快照待挂载'],
+    ['verified','原始库存可用'],
+    ...(state.historical ? [['historical', '历史汇总可查看']] : []),
+    ...(state.snapshot ? [['verified', '加工快照可用']] : []),
     ['info', state.capabilities?.releases?.status === 'registered' ? '有发布运行登记' :
       state.capabilities ? '发布数据未发布' : '发布状态待核验'],
     ['search', state.capabilities?.retrieval?.status === 'ready' ? '工程索引可用' : '工程索引待就绪'],
-    ['warning', '学生模型训练未验证']
+    ['info', '学生模型训练未验证']
   ]) {
     const tag = badge(value);
     tag.prepend(navigationIcon(symbol)); health.append(tag);
@@ -1850,14 +1852,14 @@ function renderRawSummary() {
 
 function updateChartFilters() {
   const keys = Object.keys(state.chartSources);
-  if (!keys.includes(state.source)) state.source = '';
+  if (keys.length && !keys.includes(state.source)) state.source = '';
   const source = $('sourceFilter');
   if (source.options.length !== keys.length + 1 || keys.some((key, index) => source.options[index + 1]?.value !== key)) {
     source.replaceChildren(new Option('全部来源', ''), ...keys.map(key => new Option(key, key)));
   }
   source.value = state.source;
   const kinds = [...new Set(state.charts.map(item => item.kind))];
-  if (!kinds.includes(state.kind)) state.kind = '';
+  if (kinds.length && !kinds.includes(state.kind)) state.kind = '';
   const kind = $('kindFilter');
   if (kind.options.length !== kinds.length + 1 || kinds.some((key, index) => kind.options[index + 1]?.value !== key)) {
     kind.replaceChildren(new Option('所有图形', ''), ...kinds.map(key => new Option(key, key)));
@@ -1867,17 +1869,25 @@ function updateChartFilters() {
 
 function renderHelp(host) {
   const {box} = panel('核对本机数据版本', '本机服务检查发布索引、完成标记和对应的核验记录。');
+  const snapshot = state.snapshot ? '已接入' :
+    state.capabilities?.snapshot?.status === 'not_mounted' ? '尚未接入' : '待核验';
+  const status = make('p', 'chart-note', [
+    '原始库存' + (state.rawInventory ? '可用' : '待核验'),
+    '历史汇总' + (state.historical ? '可用' : '待核验'),
+    '加工快照' + snapshot
+  ].join(' · '));
+  status.setAttribute('role', 'status');
+  box.append(status);
   const steps = make('ol', 'audit-list');
   for (const text of [
     '确认本机服务正在运行并访问同一端口。',
     '如需加工视图，按项目的 docs/data/dashboard.zh-CN.md 和 docs/data/compact-reproduction.zh-CN.md 挂载可核验快照；资料库和训练出口须分别发布。',
-    '挂载后重新检查状态与汇总。两者返回 503 时，原件、影像和可核对的历史汇总仍可独立浏览。'
+    '接入快照后重新检查数据连接。原件、影像和历史汇总使用各自的数据来源。'
   ]) steps.append(make('li', '', text));
   const links = make('div', 'page-buttons');
   links.append(link('/#raw', '浏览原始文件', 'button subtle', 'raw'),
     link('/#gallery?view=historical', '查看历史汇总图表', 'button subtle', 'historical'),
-    link('/api/status', '检查状态接口', 'button subtle', 'info'),
-    link('/api/summary', '检查汇总接口', 'button subtle', 'audit'));
+    button('重新检查数据连接', loadDashboardData, 'button subtle'));
   box.append(steps, links);
   host.replaceChildren(box);
 }
@@ -1890,7 +1900,7 @@ function renderInventoryAnalysis() {
     const quality = panel('当前核验与用途', '以下核验覆盖的是落盘原件。自动发布和课题正式验收各自使用独立证据。');
     const status = inventory.status_counts;
     quality.box.append(simpleTable([
-      {维度:'工程候选', 当前值:'—', 状态: '加工快照待挂载'},
+      {维度:'工程候选', 当前值:'—', 状态: '加工快照尚未接入'},
       {维度:'已核验原件', 当前值:status.verified, 状态:'逐件登记核验'},
       {维度:'仅文件信息', 当前值:inventory.files - inventory.previewable, 状态:'当前无内容预览权限或受格式限制'},
       {维度:'用途隔离', 当前值:'—', 状态:'需核对逐用途发布版本'},
@@ -1962,67 +1972,44 @@ function renderAcceptanceMatrix(host) {
   host.append(control, body);
 }
 
-function renderWithoutSnapshot() {
-  const stateText = '本机还没有通过校验的加工快照。恢复或挂载匹配的发布版本后显示该页的数据。';
-  if (state.view === 'knowledge') {
-    $('knowledgeData').hidden = false;
-    renderCorpus($('knowledgeData'));
-  } else if (state.view === 'wiki') {
-    $('wikiData').hidden = false;
-    renderWiki($('wikiData'));
-  } else if (state.view === 'acquisition') {
-    $('acquisitionData').hidden = false;
-    renderAcquisition();
-  } else if (state.view === 'browse') {
-    $('releaseData').hidden = state.browseTab !== 'release';
-    renderBrowse();
-  } else if (state.view === 'acceptance') {
-    $('acceptance').hidden = false;
-    renderAcceptance();
-  } else if (chartPages.has(state.view) && (state.rawInventory || state.historical)) {
-    if (state.view === 'overview') {
-      renderRawSummary();
-      $('mediaData').hidden = false;
-      renderMedia($('mediaData'), {featured:true});
-      $('knowledgeHome').hidden = $('wikiHome').hidden = false;
-      renderCorpus($('knowledgeHome'), true);
-      renderWiki($('wikiHome'), true);
-    }
-    if (state.charts.length) {
-      const archived = state.chartView === 'historical';
-      $('sectionIntro').replaceChildren(make('h2', '', archived ? '历史加工图表' : '本机库存图表'),
-        make('p', '', archived ? `完成审计 · ${state.historical.run.client_date} · ${state.historical.run_id}` : '按本机落盘文件实时统计。'));
-      $('sectionIntro').hidden = false;
-      document.querySelector('.filterbar').hidden = false;
-      $('chartSearch').disabled = $('kindFilter').disabled = false;
-      drawCharts();
-    } else if (state.view !== 'overview') {
-      const download = make('a', 'button subtle', '下载样例');
-      download.href = '#download';
-      $('sectionIntro').replaceChildren(make('p', '', state.chartView === 'historical' ? '该视图没有相应的冻结证据。' : '本机库存为空，下载样例后即可查看库存图表。'));
-      if (state.chartView !== 'historical') $('sectionIntro').append(download);
-      $('sectionIntro').hidden = false;
-    }
-  } else {
-    const empty = make('div', 'empty');
-    empty.append(make('p', '', stateText));
-    const links = make('div', 'page-buttons');
-    for (const [href, label] of [['#raw', '查看原始文件'], ['#download', '数据下载'], ['#workbench/download', '查看加工发布']]) {
-      const link = make('a', 'button subtle', label);
-      link.href = href;
-      links.append(link);
-    }
-    empty.append(links);
-    $('chartGrid').replaceChildren(empty);
-    $('chartGrid').hidden = false;
+function renderOverviewSources() {
+  renderRawSummary();
+  $('mediaData').hidden = false;
+  renderMedia($('mediaData'), {featured: true});
+  $('knowledgeHome').hidden = $('wikiHome').hidden = false;
+  renderCorpus($('knowledgeHome'), true);
+  renderWiki($('wikiHome'), true);
+}
+
+function snapshotCharts(snapshot, source = '') {
+  if (!snapshot) return [];
+  try { return buildCharts(snapshot, source); }
+  catch { return null; }
+}
+
+function renderChartEmpty(incompatible = false) {
+  const archived = state.chartView === 'historical';
+  const availability = state.dashboardRequests?.[archived ? 'historical' : 'rawInventory'];
+  const scope = archived ? '历史汇总' : '本机库存';
+  const message = incompatible ? `${scope}的统计字段不足，暂时无法绘制。` :
+    availability === 'loading' ? `正在读取${scope}…` :
+    availability === 'unavailable' ? `${scope}暂不可读取。` : `${scope}暂无可绘制的图表。`;
+  const empty = make('div', 'empty', message);
+  empty.setAttribute('role', 'status');
+  if (availability === 'unavailable') empty.append(button('重新读取', loadDashboardData));
+  if (archived) empty.append(link('#' + state.view, '切换到本机数据'));
+  if (!archived && availability === 'ready' && !state.rawInventory?.files) {
+    empty.append(link('#download', '下载样例'));
   }
+  $('chartGrid').replaceChildren(empty);
+  $('chartGrid').hidden = false;
 }
 
 function render() {
   const current = sections[state.view];
   document.querySelector('.page-heading').classList.toggle('field-pattern', state.view === 'overview');
   const research = state.view === 'workbench' && researchTools[state.researchTool];
-  $('notice').hidden = state.view === 'workbench' && state.researchTool === 'project-knowledge';
+  renderDashboardStatus();
   const showingImages = state.view === 'browse' && state.browseTab === 'raw' && state.rawFilters.type === 'image';
   $('pageTitle').textContent = showingImages ? sections.media[1] : research ? research[0] : current[1];
   $('pageDescription').textContent = showingImages ? sections.media[2] : research ? research[1] : current[2];
@@ -2033,33 +2020,6 @@ function render() {
   document.querySelector('.filterbar').hidden = true;
   document.querySelector('.snapshot-pill').hidden = true;
   $('onboarding').hidden = !state.snapshot || state.view !== 'overview';
-  const showHistory = chartPages.has(state.view) && state.historical;
-  const archive = showHistory && state.chartView === 'historical';
-  const chartSnapshot = archive ? state.historical : state.snapshot;
-  state.chartSources = chartSnapshot?.summary.per_source || state.rawInventory?.groups || {};
-  if (!Object.hasOwn(state.chartSources, state.source)) state.source = '';
-  const liveCharts = archive ? [] : buildRawCharts(state.rawInventory, chartSnapshot ? '' : state.source);
-  state.charts = chartSnapshot ? [...buildCharts(chartSnapshot, state.source), ...liveCharts] : liveCharts;
-  if (state.source) {
-    const baseline = chartSnapshot ? [...buildCharts(chartSnapshot), ...liveCharts] : buildRawCharts(state.rawInventory);
-    const selected = new Map(state.charts.map(chart => [chart.id, chart]));
-    state.charts = baseline.map(chart => selected.get(chart.id) || {
-      ...chart, scope: state.source, rows: [], note: '当前来源未提供这一统计维度。切换到全部来源可查看可用范围。'
-    });
-  }
-  if (showHistory) {
-    const bar = $('chartViews'); bar.hidden = false;
-    bar.replaceChildren(...[['current', state.snapshot ? '本机数据与当前快照' : '本机原始库存'], ['historical', `历史加工 · ${state.historical.run.client_date}`]].map(([key, label]) => {
-      const tab = button(label, () => {
-        state.chartView = key; state.source = ''; state.kind = ''; state.search = ''; $('chartSearch').value = '';
-        writeChartURL();
-        render();
-      }, state.chartView === key ? 'button pri' : 'button subtle');
-      tab.setAttribute('aria-pressed', String(state.chartView === key));
-      return tab;
-    }));
-  }
-  updateChartFilters();
   updateNavigation();
   disposeCardCharts();
   if (state.view === 'workbench') return renderResearch();
@@ -2080,54 +2040,100 @@ function render() {
     renderHelp($('analysisData'));
     return;
   }
+  if (state.view === 'knowledge') {
+    $('knowledgeData').hidden = false;
+    return renderCorpus($('knowledgeData'));
+  }
+  if (state.view === 'wiki') {
+    $('wikiData').hidden = false;
+    return renderWiki($('wikiData'));
+  }
+  if (state.view === 'acquisition') {
+    $('acquisitionData').hidden = false;
+    return renderAcquisition();
+  }
+  if (state.view === 'browse') {
+    $('releaseData').hidden = state.browseTab !== 'release';
+    return renderBrowse();
+  }
+  if (state.view === 'acceptance') {
+    $('acceptance').hidden = false;
+    $('readiness').hidden = !state.snapshot || state.acceptTab !== 'r9';
+    $('audit').hidden = !state.snapshot || state.acceptTab !== 'audit';
+    return renderAcceptance();
+  }
+  renderChartPage(current);
+}
+
+function renderChartPage(current) {
+  const archive = state.chartView === 'historical';
+  const selectedSnapshot = archive ? state.historical : state.snapshot;
+  const rawSources = !archive && state.rawInventory?.groups || {};
+  const selectedSources = selectedSnapshot?.summary.per_source || rawSources;
+  state.chartSources = selectedSources;
+  if (Object.keys(selectedSources).length && !Object.hasOwn(selectedSources, state.source)) state.source = '';
+  const models = snapshotCharts(selectedSnapshot, state.source);
+  if (models === null && !archive) {
+    state.chartSources = rawSources;
+    if (!Object.hasOwn(rawSources, state.source)) state.source = '';
+  }
+  const liveCharts = archive ? [] : buildRawCharts(state.rawInventory, models?.length ? '' : state.source);
+  state.charts = [...(models || []), ...liveCharts];
+  if (state.source) {
+    const baseline = models?.length ? [...(snapshotCharts(selectedSnapshot) || []), ...liveCharts] :
+      archive ? [] : buildRawCharts(state.rawInventory);
+    const selected = new Map(state.charts.map(chart => [chart.id, chart]));
+    state.charts = baseline.map(chart => selected.get(chart.id) || {
+      ...chart, scope: state.source, rows: [], note: '当前来源未提供这一统计维度。切换到全部来源可查看可用范围。'
+    });
+  }
+  if (state.historical) {
+    const bar = $('chartViews'); bar.hidden = false;
+    bar.replaceChildren(...[['current', state.snapshot ? '本机数据与当前快照' : '本机原始库存'], ['historical', `历史加工 · ${state.historical.run.client_date}`]].map(([key, label]) => {
+      const tab = button(label, () => {
+        state.chartView = key; state.source = ''; state.kind = ''; state.search = ''; $('chartSearch').value = '';
+        writeChartURL();
+        render();
+      }, state.chartView === key ? 'button pri' : 'button subtle');
+      tab.setAttribute('aria-pressed', String(state.chartView === key));
+      return tab;
+    }));
+  }
+  updateChartFilters();
   if (state.view === 'gallery') {
-    const live = buildRawCharts(state.rawInventory).length, historical = state.historical ? buildCharts(state.historical).length : 0;
-    $('pageDescription').textContent = `本机原始库存 ${live} 图 / 历史加工 ${historical} 图 / 合计 ${live + historical} 个图表视图。分别使用各自的时间与数据口径。`;
+    const live = state.rawInventory ? buildRawCharts(state.rawInventory).length : null;
+    const history = state.historical ? snapshotCharts(state.historical) : null;
+    $('pageDescription').textContent = [
+      '本机原始库存 ' + (live === null ? '待读取' : `${live} 图`),
+      '历史加工 ' + (history === null ? '待读取' : `${history.length} 图`),
+      ...(live !== null && history !== null ? [`合计 ${live + history.length} 个图表视图`] : [])
+    ].join(' / ') + '。分别使用各自的时间与数据口径。';
   }
-  if (['sources','quality','storage'].includes(state.view)) renderInventoryAnalysis();
-  if (!state.snapshot) return renderWithoutSnapshot();
-  if (archive) {
-    $('sectionIntro').replaceChildren(make('h2', '', '历史加工图表'), make('p', '', state.historical.run_id));
-    $('sectionIntro').hidden = false;
-    document.querySelector('.filterbar').hidden = false;
-    $('chartSearch').disabled = $('kindFilter').disabled = false;
-    drawCharts();
-    return;
-  }
-  $('sectionIntro').replaceChildren(make('h2', '', current[3]), make('p', '', '标记“全量快照”的图不随来源筛选；未知值与未实测项目保留。'));
-  updateMetrics();
+  if (['sources', 'quality', 'storage'].includes(state.view)) renderInventoryAnalysis();
   if (state.view === 'overview') {
-    renderRawSummary();
-    $('mediaData').hidden = false;
-    renderMedia($('mediaData'), {featured:true});
+    renderOverviewSources();
+    if (state.snapshot) {
+      $('overviewDetails').hidden = false;
+      renderOverviewDetails();
+    }
   }
-  const currentData = ['knowledge', 'acquisition', 'wiki'].includes(state.view);
-  $('metrics').hidden = currentData; $('snapshotContext').hidden = currentData;
-  document.querySelector('.filterbar').hidden = currentData;
-  document.querySelector('.snapshot-pill').hidden = currentData;
-  $('chartGrid').hidden = currentData; $('sectionIntro').hidden = currentData;
-  if (!currentData) drawCharts();
-  $('knowledgeHome').hidden = state.view !== 'overview';
-  $('wikiHome').hidden = state.view !== 'overview';
-  $('knowledgeData').hidden = state.view !== 'knowledge';
-  $('wikiData').hidden = state.view !== 'wiki';
-  $('acquisitionData').hidden = state.view !== 'acquisition';
-  if (state.view === 'overview') {renderCorpus($('knowledgeHome'), true); renderWiki($('wikiHome'), true);}
-  if (state.view === 'knowledge') renderCorpus($('knowledgeData'));
-  if (state.view === 'wiki') renderWiki($('wikiData'));
-  if (state.view === 'acquisition') renderAcquisition();
-  const browseOn = state.view === 'browse', acceptOn = state.view === 'acceptance';
-  $('acceptance').hidden = !acceptOn;
-  $('explorer').hidden = !browseOn || state.browseTab !== 'records';
-  $('releaseData').hidden = !browseOn || state.browseTab !== 'release';
-  $('rawExplorer').hidden = !browseOn || state.browseTab !== 'raw';
-  $('readiness').hidden = !acceptOn || state.acceptTab !== 'r9';
-  $('audit').hidden = !acceptOn || state.acceptTab !== 'audit';
-  $('overviewDetails').hidden = state.view !== 'overview';
-  $('chartSearch').disabled = ['browse', 'acceptance'].includes(state.view); $('kindFilter').disabled = $('chartSearch').disabled;
-  if (state.view === 'overview') renderOverviewDetails();
-  if (browseOn) renderBrowse();
-  if (acceptOn) renderAcceptance();
+  const hasSnapshotCharts = !archive && Boolean(models?.length);
+  if (hasSnapshotCharts) {
+    $('metrics').hidden = $('snapshotContext').hidden = false;
+    document.querySelector('.snapshot-pill').hidden = false;
+    updateMetrics();
+  }
+  if (!state.charts.length) return renderChartEmpty(models === null);
+
+  const intro = archive ? '历史加工图表' : hasSnapshotCharts ? current[3] : '本机库存图表';
+  const description = archive ? `完成审计 · ${state.historical.run.client_date} · ${state.historical.run_id}` :
+    hasSnapshotCharts ? '标记“全量快照”的图不随来源筛选。' :
+      models === null ? '加工快照的统计字段不足。当前显示本机库存。' : '按本机落盘文件实时统计。';
+  $('sectionIntro').replaceChildren(make('h2', '', intro), make('p', '', description));
+  $('sectionIntro').hidden = false;
+  document.querySelector('.filterbar').hidden = false;
+  $('chartSearch').disabled = $('kindFilter').disabled = false;
+  drawCharts();
 }
 
 function renderOnboarding(snapshot) {
@@ -2160,15 +2166,24 @@ function renderOnboarding(snapshot) {
   box.append(make('p', 'onboarding-note', '说明：页面不会从看板数据库导出“原始数据”。原始文件由项目采集脚本从公开来源直接流式下载到 data/raw/。'));
 }
 
-async function pollStatus() {
+async function pollStatus(generation) {
+  if (generation !== dashboardGeneration || !state.snapshot) return;
   try {
     const previous = state.index?.status;
-    state.index = await api('/api/status');
+    const index = await api('/api/status');
+    if (generation !== dashboardGeneration) return;
+    state.index = index;
     updateIndexMessage();
     if (previous !== 'ready' && state.index.status === 'ready' && state.view === 'browse' && state.browseTab === 'records' && state.recordsTab === 'records') loadRecords();
     if (previous !== 'ready' && state.index.status === 'ready' && state.view === 'overview') renderOverviewDetails();
-    if (state.index.status !== 'ready' && state.index.status !== 'failed') setTimeout(pollStatus, 4000);
-  } catch {setTimeout(pollStatus, 10000);}
+    if (state.index.status !== 'ready' && state.index.status !== 'failed') {
+      setTimeout(() => pollStatus(generation), 4000);
+    }
+  } catch {
+    if (generation !== dashboardGeneration) return;
+    state.index = {status: 'failed', error: '暂时无法读取记录浏览索引'};
+    updateIndexMessage();
+  }
 }
 
 function syncLocation() {
@@ -2267,51 +2282,108 @@ function bindEvents() {
 
 }
 
-async function start() {
-  bindEvents();
-  syncLocation();
-  updateNavigation();
-  try {
+let dashboardGeneration = 0;
+let dashboardLoad;
+let dashboardFrame;
 
-    const [snapshotResult, rawResult, historicResult, infoResult, statusResult, capabilitiesResult] = await Promise.allSettled([
-      api('/api/summary'), api('/api/raw/overview'), api('/api/historical-charts'), api('/api/info'), api('/api/status'), api('/api/capabilities')
-    ]);
-    if (capabilitiesResult.status === 'fulfilled') state.capabilities = capabilitiesResult.value;
-    if (infoResult.status === 'fulfilled') state.info = infoResult.value;
-    state.snapshotUnavailable = snapshotResult.reason?.status === 503;
-    state.statusUnavailable = statusResult.reason?.status === 503;
-    if (historicResult.status === 'fulfilled') state.historical = historicResult.value;
-    if (rawResult.status === 'fulfilled') {
-      state.rawInventory = rawResult.value;
-      $('exportSummary').disabled = false;
-    }
-    if (snapshotResult.status === 'rejected') throw snapshotResult.reason;
-    state.snapshot = snapshotResult.value;
-    syncLocation();
-    const snapshot = state.snapshot;
-    $('connectionText').textContent = '本机已连接'; $('sideRun').textContent = '图表快照 · ' + snapshot.run_id; $('snapshotName').textContent = '图表快照 · ' + snapshot.run_id;
-    $('notice').replaceChildren(make('span', 'notice-tag', '数据范围'), make('span', '', '当前统一语料展示已建索引的真实片段；图表与快照浏览保留各处理阶段。候选、可检索工程数据与正式验收分别计数。'));
-    renderOnboarding(snapshot);
-    $('snapshotFooter').textContent = `快照完成于 ${formatTime(snapshot.run.finished_at)}（北京时间） · 图表使用已审核汇总 · 页面仅加载汇总和当前页`;
-    for (const source of Object.keys(snapshot.summary.per_source)) {const option = make('option', '', source); option.value = source; $('sourceFilter').append(option);}
-    state.charts = buildCharts(snapshot);
-    for (const kind of [...new Set(state.charts.map(item => item.kind))]) {const option = make('option', '', kind); option.value = kind; $('kindFilter').append(option);}
-    $('exportSummary').disabled = false;
-    render(); pollStatus();
-  } catch (error) {
-    $('connectionText').textContent = state.rawInventory ? '本机已连接' : '连接异常';
-    $('snapshotName').textContent = '加工快照待挂载';
-    $('sideRun').textContent = state.rawInventory ? '本机原始库存可用' : '加工快照待挂载';
-    $('notice').dataset.status = 'limited';
-    $('notice').replaceChildren(navigationIcon('warning'), make('strong', '', state.snapshotUnavailable ? '加工快照待挂载' : '加工状态暂不可用'),
-      make('span', '', state.snapshotUnavailable && state.statusUnavailable ? '状态和汇总接口返回 503。原始文件和历史汇总可继续查看。' : '请检查本机服务后重试。'),
-      link('/#help', '查看恢复步骤'),
-      button('重新检查', () => location.reload(), 'button subtle'));
+function renderDashboardStatus() {
+  const requests = Object.values(state.dashboardRequests ?? {});
+  const connected = requests.includes('ready');
+  const checking = requests.includes('loading');
+  const disconnected = requests.length > 0 && !connected && !checking;
+  $('connectionText').textContent = connected ? '本机已连接' : disconnected ? '暂未连接' : '连接中';
+  $('sideRun').textContent = state.snapshot ? '图表快照 · ' + state.snapshot.run_id :
+    state.rawInventory ? '本机原始库存可用' : state.historical ? '历史汇总可用' : connected ? '本机服务已连接' :
+      disconnected ? '等待连接本机服务' : '正在连接…';
+  $('exportSummary').disabled = !(state.snapshot || state.rawInventory);
+  if ($('exportSummary').disabled) $('exportSummary').title = '当前没有可导出的本机概览';
+  else $('exportSummary').removeAttribute('title');
 
-    if (state.rawInventory) $('snapshotFooter').textContent = '库存来自本机目录，历史加工图表标有审计日期。';
-    syncLocation();
-    render();
+  const notice = $('notice');
+  if (disconnected && notice.hidden) {
+    notice.replaceChildren(navigationIcon('info'), make('span', '', '暂时无法连接本机服务。'),
+      button('重新检查', loadDashboardData, 'button subtle'));
+  }
+  notice.hidden = !disconnected;
+}
+
+function scheduleDashboardRender(resource) {
+  renderDashboardStatus();
+  const viewNeedsUpdate = chartPages.has(state.view) || state.view === 'help' ||
+    (state.view === 'acceptance' && resource === 'snapshot') ||
+    (state.view === 'browse' && state.rawFilters.type !== 'image' &&
+      ['rawInventory', 'capabilities', 'snapshot'].includes(resource));
+  if (viewNeedsUpdate && !dashboardFrame) {
+    dashboardFrame = requestAnimationFrame(() => {
+      dashboardFrame = null;
+      if (chartPages.has(state.view) || ['help', 'acceptance', 'browse'].includes(state.view)) render();
+    });
   }
 }
 
-start();
+function loadDashboardData() {
+  if (dashboardLoad) return dashboardLoad;
+  const generation = ++dashboardGeneration;
+  state.dashboardRequests = Object.fromEntries(
+    ['rawInventory', 'historical', 'info', 'capabilities'].map(key => [key, 'loading'])
+  );
+  renderDashboardStatus();
+
+  async function load(key, path, accepts = Boolean) {
+    let value = null;
+    try {
+      const response = await api(path);
+      if (accepts(response)) value = response;
+    }
+    catch { /* Availability is rendered in the corresponding view. */ }
+    state[key] = value;
+    state.dashboardRequests[key] = value ? 'ready' : 'unavailable';
+    scheduleDashboardRender(key);
+    return value;
+  }
+
+  async function loadSnapshot() {
+    const capabilities = await load('capabilities', '/api/capabilities');
+    const oldRun = state.snapshot?.run_id;
+    if (capabilities?.snapshot?.status === 'ready') {
+      await load('snapshot', '/api/summary', response =>
+        response?.run_id === capabilities.snapshot.run_id && Boolean(response.summary?.per_source));
+    } else {
+      state.snapshot = null;
+    }
+    if (!state.snapshot) {
+      state.index = null;
+      $('snapshotFooter').textContent = '库存来自本机目录，历史加工图表标有审计日期。';
+      if (oldRun) scheduleDashboardRender('snapshot');
+      return;
+    }
+    const snapshot = state.snapshot;
+    $('snapshotName').textContent = '图表快照 · ' + snapshot.run_id;
+    const finishedAt = snapshot.run?.finished_at;
+    $('snapshotFooter').textContent = finishedAt ?
+      `快照完成于 ${formatTime(finishedAt)}（北京时间） · 页面仅加载汇总和当前页` :
+      `加工快照 · ${snapshot.run_id} · 页面仅加载汇总和当前页`;
+    if (oldRun !== snapshot.run_id) {
+      state.index = null;
+      if (state.view === 'browse') syncLocation();
+      renderOnboarding(snapshot);
+    }
+    pollStatus(generation);
+  }
+
+  dashboardLoad = Promise.allSettled([
+    load('rawInventory', '/api/raw/overview'),
+    load('historical', '/api/historical-charts'),
+    load('info', '/api/info'),
+    loadSnapshot()
+  ]).finally(() => {
+    dashboardLoad = null;
+    renderDashboardStatus();
+  });
+  return dashboardLoad;
+}
+
+bindEvents();
+syncLocation();
+loadDashboardData();
+render();

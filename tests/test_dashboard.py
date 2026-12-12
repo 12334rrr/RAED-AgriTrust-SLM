@@ -90,6 +90,10 @@ class DashboardTests(unittest.TestCase):
                 self.assertIn("农业数据，全景可见。", response.read().decode())
             with urlopen(base + "/api/info") as response:
                 self.assertEqual(json.load(response)["research_run_id"], self.snapshot.run_id)
+            with urlopen(base + "/api/capabilities") as response:
+                self.assertEqual(json.load(response)["snapshot"], {
+                    "status": "ready", "run_id": self.snapshot.run_id,
+                })
             with urlopen(base + "/api/records?limit=1") as response:
                 self.assertEqual(json.load(response)["total"], 3)
             with urlopen(base + "/acquisition") as response:

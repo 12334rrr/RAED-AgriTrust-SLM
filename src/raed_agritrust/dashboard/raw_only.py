@@ -20,7 +20,7 @@ from zipfile import ZipFile, BadZipFile
 from xml.etree import ElementTree
 
 from .data import DashboardError, RUN_RE, Snapshot
-from .server import handler_for as research_handler_for, historical_charts
+from .server import handler_for as research_handler_for, historical_charts, snapshot_capability
 from .pipeline_download import (PipelineDownloadError, PipelineDownloadManager, catalog,
                                 coverage, restore_summary)
 from .registration import raw_path, runtime_receipts
@@ -672,9 +672,7 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
         return {
             "raw": {"status": "ready", **{key: overview[key] for key in ("files", "bytes", "scanned_at")}},
             "history": history,
-            "snapshot": {"status": "ready", "run_id": snapshot.run_id} if snapshot else {
-                "status": "not_mounted", "code": "SNAPSHOT_NOT_MOUNTED", "retryable": True,
-                "action": "挂载通过核验的本机加工快照后重新检查"},
+            "snapshot": snapshot_capability(snapshot),
             "releases": {"status": "registered" if runs else "not_published", "run_count": len(runs)},
             "retrieval": retrieval,
             "model": {"status": "not_verified"},

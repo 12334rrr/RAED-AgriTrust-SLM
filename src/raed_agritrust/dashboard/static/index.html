@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>AgriTrust · 农业数据观测台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23236b56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 20c4-7 8-10 13-14M6 16C3 8 11 4 20 4c0 8-5 14-12 13M14 13v6h4M18 19h.1'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/download.css">
   <link rel="stylesheet" href="/design.css">
@@ -25,7 +26,7 @@
     </header>
     <main id="main" tabindex="-1">
       <section class="page-heading"><div><div class="eyebrow">AGRICULTURAL DATA OBSERVATORY</div><h1 id="pageTitle">农业数据，全景可见。</h1><p id="pageDescription">查看当前统一语料与数据处理进度。</p></div><div class="snapshot-pill"><span class="live-dot"></span><span id="snapshotName">正在读取快照…</span></div></section>
-      <div id="notice" class="notice" role="status">正在加载已完成的数据快照…</div>
+      <div id="notice" class="notice" role="status" hidden></div>
       <section id="onboarding" class="onboarding" hidden aria-label="新用户使用引导"></section>
       <section id="rawSummary" class="table-panel inventory-summary" aria-label="本机原始数据指标" hidden></section>
       <section id="knowledgeData" hidden aria-label="统一语料浏览"></section>

@@ -81,6 +81,15 @@ _SNAPSHOT_APIS = {
 }
 
 
+def snapshot_capability(snapshot: Snapshot | None) -> dict:
+    if snapshot is not None:
+        return {"status": "ready", "run_id": snapshot.run_id}
+    return {
+        "status": "not_mounted", "code": "SNAPSHOT_NOT_MOUNTED", "retryable": True,
+        "action": "挂载通过核验的本机加工快照后重新检查",
+    }
+
+
 def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
                 pipeline_jobs: PipelineDownloadManager | None = None, index_path: str = "/"):
     if snapshot is not None:
@@ -213,6 +222,8 @@ def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-data-dashboard", "run_id": snapshot.run_id if snapshot is not None else None, "root": str(root)}
+                elif parsed.path == "/api/capabilities":
+                    result = {"snapshot": snapshot_capability(snapshot)}
                 elif parsed.path == "/api/pipeline-download/sources":
                     result = pipeline_jobs.sources()
                 elif parsed.path == "/api/pipeline-download/status":
