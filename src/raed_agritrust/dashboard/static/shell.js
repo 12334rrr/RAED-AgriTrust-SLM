@@ -24,6 +24,11 @@ export function link(href, label, className = 'button subtle', symbol) {
 }
 
 const groups = [
+  ['overview', '课题试运营', [
+    ['/pilot', '课题驾驶舱', 'overview'], ['/pilot/consult', '咨询演示台', 'help'],
+    ['/pilot/knowledge', '知识库与检索', 'search'], ['/pilot/distill', '证据蒸馏', 'filter'],
+    ['/pilot/eval', '幻觉与安全评测', 'acceptance'], ['/pilot/model', '小模型与服务', 'code'],
+  ]],
   ['catalog', '数据资产', [
     ['/#raw', '原始文件与快照', 'raw', 'browse'], ['/#media', '影像资料', 'image', 'media'],
     ['/#knowledge', '当前统一语料', 'knowledge'], ['/#wiki', '维基百科正文', 'wiki'],
@@ -36,13 +41,13 @@ const groups = [
   ]],
   ['bar', '图表与验收', [
     ['/#gallery', '全部图表', 'gallery'], ['/#storage', '存储与运行', 'storage'],
-    ['/#acceptance', '达标与校验', 'acceptance'],
+    ['/#acceptance', '指标台账', 'acceptance'],
   ]],
   ['download', '下载与运维', [
     ['/download', '数据下载', 'download'], ['/#acquisition', '获取进度', 'acquisition'],
   ]],
-  ['help', '答辩与帮助', [
-    ['/defense', '开题答辩', 'defense'], ['/#audit', '口径说明', 'audit', 'audit'],
+  ['help', '汇报与帮助', [
+    ['/defense', '汇报放映', 'defense'], ['/#audit', '口径说明', 'audit', 'audit'],
     ['/#help', '使用帮助', 'help'],
   ]],
 ];

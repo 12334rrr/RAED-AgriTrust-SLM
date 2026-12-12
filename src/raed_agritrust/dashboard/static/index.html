@@ -9,11 +9,12 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/download.css">
   <link rel="stylesheet" href="/design.css">
+  <link rel="stylesheet" href="/pilot.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到数据内容</a>
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#overview"><span class="brand-mark" data-icon="brand"></span><span>AgriTrust<small>农业数据观测台</small></span></a>
+    <a class="brand" href="/#overview"><span class="brand-mark" data-icon="brand"></span><span>AgriTrust<small>农业数据观测台</small></span></a>
     <div class="sidebar-label">数据工作台</div>
     <nav id="navigation" aria-label="数据看板导航"></nav>
     <div class="sidebar-bottom"><span class="live-dot"></span>仅在本机运行<small>原始数据保存在你的电脑<br>完成快照 · 只读浏览</small><div class="sidebar-run" id="sideRun">正在连接…</div></div>
@@ -27,6 +28,8 @@
     <main id="main" tabindex="-1">
       <section class="page-heading"><div><div class="eyebrow">AGRICULTURAL DATA OBSERVATORY</div><h1 id="pageTitle">农业数据，全景可见。</h1><p id="pageDescription">查看当前统一语料与数据处理进度。</p></div><div class="snapshot-pill"><span class="live-dot"></span><span id="snapshotName">正在读取快照…</span></div></section>
       <div id="notice" class="notice" role="status" hidden></div>
+      <div id="pilotEntry" class="page-buttons pilot-entry" hidden><a class="button subtle" href="/pilot">课题试运营</a></div>
+      <section id="pilotContent" hidden aria-label="课题试运营"></section>
       <section id="onboarding" class="onboarding" hidden aria-label="新用户使用引导"></section>
       <section id="rawSummary" class="table-panel inventory-summary" aria-label="本机原始数据指标" hidden></section>
       <section id="knowledgeData" hidden aria-label="统一语料浏览"></section>
@@ -53,7 +56,7 @@
       <section id="acceptance" hidden></section>
       <section id="readiness" hidden></section>
       <section id="audit" hidden></section>
-      <footer class="footer"><span id="snapshotFooter">数据来自本地完成快照</span><a href="#audit">统计口径与校验说明</a></footer>
+      <footer class="footer"><span id="snapshotFooter">数据来自本地完成快照</span><a href="/#audit">统计口径与校验说明</a></footer>
     </main>
   </div>
   <dialog id="chartDialog" class="chart-dialog" aria-labelledby="dialogTitle"><div class="dialog-heading"><div><span class="eyebrow" id="dialogKind"></span><h2 id="dialogTitle"></h2></div><button type="button" class="icon-button" id="closeChart" aria-label="关闭图表" data-icon="close"></button></div><div id="dialogChart" class="dialog-chart"></div><p id="dialogNote" class="chart-note"></p><div class="dialog-tools"><button type="button" id="downloadChart" class="button">下载 PNG</button><button type="button" id="downloadCsv" class="button subtle">下载数据 CSV</button><button type="button" id="showChartData" class="button subtle">图 / 表切换</button></div><div id="dialogData" class="table-wrap" hidden></div></dialog>

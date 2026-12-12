@@ -1,0 +1,192 @@
+{
+  "title": "基于检索增强证据蒸馏的农业可信咨询小模型关键技术研究",
+  "context": "面向农户与基层农技推广人员，展示本机资料的可溯源检索、咨询判定与研究验收进度。",
+  "rows": [
+    {
+      "id": "R1",
+      "label": "合格知识片段",
+      "target": "≥ 1,000,000 条",
+      "current": 0,
+      "unit": "条",
+      "numeric_target": 1000000,
+      "basis": "来源许可与用途、去重、质量和原件位置均须复核；统计观测单独统计。",
+      "gap": "缺可执行的完整资格判定及合格 ID",
+      "next": "完成资格放行并对账正式索引",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 13
+    },
+    {
+      "id": "R2",
+      "label": "独立检索命中率",
+      "target": "Hit@5 ≥ 85%",
+      "current": "未测",
+      "unit": "",
+      "numeric_target": null,
+      "basis": "前五条中至少一条经专家标为相关；另报 Recall@5、nDCG、拒答与覆盖。",
+      "gap": "缺冻结专家相关性标注",
+      "next": "双人盲标、冻结抽样并重跑同协议",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 14
+    },
+    {
+      "id": "R3",
+      "label": "证据接地蒸馏",
+      "target": "≥ 20,000 条，接地率 ≥ 90%",
+      "current": 0,
+      "unit": "条",
+      "numeric_target": 20000,
+      "basis": "样本所有核心主张均由有效证据支持；另报主张级支持率。",
+      "gap": "尚无通过三重过滤的正式样本，接地率未测",
+      "next": "批准用途后生成小批证据引用答案，双人核验",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 15
+    },
+    {
+      "id": "R4",
+      "label": "独立幻觉与农药安全评测",
+      "target": "≥ 500 题、≥ 4 维，含 ≥ 100 农药题",
+      "current": 0,
+      "unit": "题",
+      "numeric_target": 500,
+      "basis": "每题须具上下文、金标证据、可答性、专家依据和来源族；农药题是子集。",
+      "gap": "缺核验题卡、金标与独立拆分",
+      "next": "完成许可和领域复核后冻结测试集",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 16
+    },
+    {
+      "id": "R5",
+      "label": "学生模型与单卡服务",
+      "target": "≤ 14B，单张 48GB 显卡推理",
+      "current": "未测",
+      "unit": "",
+      "numeric_target": null,
+      "basis": "记录有效 revision、精度、硬件、上下文、并发、KV cache 与延迟。",
+      "gap": "缺冻结学生权重与真实单卡记录",
+      "next": "在真实单卡以固定输入条件复测",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 17
+    },
+    {
+      "id": "R6",
+      "label": "农业知识准确率",
+      "target": "较同规模通用底座 ≥ 5 个百分点",
+      "current": "未测",
+      "unit": "",
+      "numeric_target": null,
+      "basis": "闭卷能力与等检索条件分别报告。",
+      "gap": "缺同条件模型及冻结金标结果",
+      "next": "用相同底座、提示模板和样本比较",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 18
+    },
+    {
+      "id": "R7",
+      "label": "幻觉指标",
+      "target": "原文：检出率降低 ≥ 30%",
+      "current": "未测",
+      "unit": "",
+      "numeric_target": null,
+      "basis": "ADR-0001 待负责人确认。若以发生率为准，基线为零时相对下降不可定义；检出 Recall 单列。",
+      "gap": "指标语义与实测均待确认",
+      "next": "签署口径后跑相同条件，保留失败与区间",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 19
+    },
+    {
+      "id": "R8",
+      "label": "成果形式",
+      "target": "报告、模型、数据集、发明专利申请 1 件、核心期刊及以上论文 1 篇",
+      "current": "待核对交付证据",
+      "unit": "",
+      "numeric_target": null,
+      "basis": "按正式签署的任务书及成果署名、资助标注要求核对。",
+      "gap": "缺正式交付证明",
+      "next": "逐项登记公开凭据与权限",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 20
+    },
+    {
+      "id": "R9",
+      "label": "周期与经费",
+      "target": "2 年、4 万元",
+      "current": "待任务书确认",
+      "unit": "",
+      "numeric_target": null,
+      "basis": "两年计划和预算约束以立项通知及任务书为准。",
+      "gap": "实际起止日期与经费未核对",
+      "next": "按获批任务书登记时间与预算",
+      "grade": "unmet",
+      "source_doc": "docs/requirements.md",
+      "line": 21
+    }
+  ],
+  "milestones": [
+    [
+      "基础与口径",
+      1,
+      2
+    ],
+    [
+      "数据与检索",
+      3,
+      6
+    ],
+    [
+      "蒸馏与评测",
+      7,
+      10
+    ],
+    [
+      "学生与消融",
+      11,
+      16
+    ],
+    [
+      "验收与成果",
+      17,
+      24
+    ]
+  ],
+  "stage": "数据与检索",
+  "stage_basis": "按当前工程工作对应计划阶段；实际立项日期待核对。",
+  "targets": {
+    "grounding": 90,
+    "dimensions": 4,
+    "pesticide": 100,
+    "student_billions": 14,
+    "gpu": 48,
+    "budget": 40000,
+    "years": 2
+  },
+  "deliverables": [
+    [
+      "研究报告",
+      "待补交付凭据"
+    ],
+    [
+      "学生模型",
+      "待验证"
+    ],
+    [
+      "农业安全评测数据集",
+      "待资格核验"
+    ],
+    [
+      "发明专利申请",
+      "待补申请凭据"
+    ],
+    [
+      "核心期刊及以上论文",
+      "待补发表凭据"
+    ]
+  ]
+}

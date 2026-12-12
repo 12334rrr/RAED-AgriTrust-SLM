@@ -4,11 +4,13 @@ import {bytes, num} from './charts.mjs';
 const names = {govuk: 'GOV.UK', agmmu: 'AgMMU', agrieval: 'AgriEval', 'the-crop': 'The_Crop'};
 const source = row => names[row.family] || row.family;
 const label = row => row.title || row.path.split('/').at(-1);
-const imageURL = row => '/api/raw/image?' + new URLSearchParams({path: row.asset_id});
+const imageURL = (row, thumbnail = false) => '/api/raw/' + (thumbnail ? 'thumbnail?' : 'image?') + new URLSearchParams({path: row.asset_id});
 const dimensions = row => row.width && row.height ? `${row.width} × ${row.height} 像素` : '尺寸未提供';
 const license = row => row.licence || '许可未登记';
 const description = row => [source(row), row.format.slice(1).toUpperCase(), dimensions(row), bytes(row.bytes)].join(' · ');
-const reason = row => row.previewable ? '原件读取失败，可能已移动或与登记不一致。' : '仅文件信息 · 当前登记未放行内容预览';
+const reason = row => row.previewable ? '原件读取失败，可能已移动或与登记不一致。' :
+  row.family === 'govuk' ? '缺少该附件的逐件展示授权记录。' : '评测侧资产尚未登记本机展示用途。';
+const mediaReview = '/api/pilot/evidence?document=media';
 
 function action(title, method, symbol, className = 'button subtle') {
   const button = node('button', title, className);
@@ -25,7 +27,7 @@ function image(row, fallback, lazy) {
   picture.decoding = 'async';
   if (lazy) picture.loading = 'lazy';
   picture.addEventListener('error', fallback, {once: true});
-  picture.src = imageURL(row);
+  picture.src = imageURL(row, lazy);
   return picture;
 }
 
@@ -89,6 +91,7 @@ function lightbox(rows, start, opener) {
     rights.textContent = row.previewable && row.uses?.download === 'yes'
       ? '按登记权限保存。训练或再分发须取得对应授权。'
       : '原件下载未放行。可查阅登记信息并复制引用。';
+    rights.append(' ', link(row.licence_url || mediaReview, row.licence_url ? '查看许可' : '查看影像许可核对'));
     download.hidden = !row.previewable || row.uses?.download !== 'yes';
     if (!download.hidden) download.href = imageURL(row);
     previous.disabled = position === 0;
@@ -123,7 +126,8 @@ function gallery(host, rows) {
     const caption = node('figcaption');
     caption.append(node('h3', label(row)), node('p', description(row)), node('p', license(row), 'badge'),
       node('p', row.scope || '用途未登记', 'badge'),
-      node('p', row.previewable ? '内容预览 · 用途按许可' : reason(row)));
+      node('p', row.previewable ? '内容预览 · 用途按许可' : reason(row)),
+      link(row.licence_url || mediaReview, row.licence_url ? '查看许可' : '查看影像许可核对'));
     card.append(frame, caption, action(row.previewable ? '查看与引用' : '查看文件信息', open, row.previewable ? 'preview' : 'info'));
     host.append(card);
   }
@@ -171,7 +175,7 @@ export async function renderMedia(host, {featured = false, family = '', only = f
     check.checked = only;
     const checkLabel = node('label', '只看内容预览');
     checkLabel.prepend(check);
-    const scope = node('p', '查看许可与训练、再分发权限独立登记。', 'chart-note');
+    const scope = node('p', '本页仅展示已登记许可的本机原件，不代表可对外分发。', 'chart-note');
     const count = node('p');
     count.setAttribute('role', 'status');
     let offset = 0;

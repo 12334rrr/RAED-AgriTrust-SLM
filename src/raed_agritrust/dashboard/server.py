@@ -12,6 +12,7 @@ from .data import DashboardError, Snapshot, load_json
 from .pipeline_download import PipelineDownloadError, PipelineDownloadManager
 from .qualification import QualificationView
 from .release import ReleaseView
+from .pilot import PAGES as PILOT_PAGES
 
 STATIC = Path(__file__).parent / "static"
 ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
@@ -49,6 +50,13 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/icon-sprite.svg": ("icon-sprite.svg", "image/svg+xml"),
           "/download.css": ("download.css", "text/css; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
+
+ASSETS.update({path: ASSETS["/"] for path in (*PILOT_PAGES, "/defense")})
+ASSETS.update({
+    "/pilot.js": ("pilot.js", "text/javascript; charset=utf-8"),
+    "/pilot-charts.js": ("pilot-charts.js", "text/javascript; charset=utf-8"),
+    "/pilot.css": ("pilot.css", "text/css; charset=utf-8"),
+})
 
 _WORKSPACE_TOOLS = (
     "/library", "/download", "/qualification", "/quality-data", "/data-foundation",

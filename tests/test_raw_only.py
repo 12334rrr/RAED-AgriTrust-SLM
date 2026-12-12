@@ -292,8 +292,8 @@ class RawOnlyTests(unittest.TestCase):
 
                 status, body = get("/defense")
                 self.assertEqual(status, 200)
-                self.assertIn("开题答辩", body)
-                self.assertIn("R1", body)
+                self.assertIn('id="pilotContent"', body)
+                self.assertIn('id="navigation"', body)
                 self.assertNotIn("__FILE_COUNT__", body)
                 self.assertNotIn("__RAW_BYTES__", body)
                 self.assertNotIn("__OBJECT_COUNT__", body)

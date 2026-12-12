@@ -10,7 +10,10 @@ const make = (tag, className = '', text = '') => {
   return node;
 };
 const chartPages = new Set(['overview', 'gallery', 'sources', 'quality', 'storage']);
+const pilotPaths = {'/pilot': 'overview', '/pilot/consult': 'consult', '/pilot/knowledge': 'knowledge',
+  '/pilot/distill': 'distill', '/pilot/eval': 'eval', '/pilot/model': 'model', '/defense': 'defense'};
 const sections = {
+  pilot: ['课题试运营', '课题试运营', '查看课题实测证据、咨询演示与验收缺口。'],
   overview: ['数据总览', '农业可信数据观测台', '面向农户与基层农技人员的农业可信咨询研究系统。', '规范化快照图表'],
   knowledge: ['当前统一语料', '当前统一语料', '浏览当前已建索引的真实片段，检索正文并核对来源、许可和原文位置。', '当前语料 · 只读浏览'],
   wiki: ['维基百科正文', '维基百科正文', '浏览中英文农业候选的完整解析正文、原文、表格、模板与引用；候选解析量与已获准知识分别计数。', '维基解析 · 全部候选'],
@@ -130,7 +133,7 @@ function panel(title, description) {
 
 let setNavigationOpen;
 function updateNavigation() {
-  const route = state.view === 'download' ? '/download' :
+  const route = state.view === 'pilot' ? location.pathname : state.view === 'download' ? '/download' :
     state.view === 'acceptance' && state.acceptTab === 'audit' ? 'audit' : state.view;
   markNavigation($('navigation'), state.view === 'browse' && state.rawFilters.type === 'image' ? 'media' : route, $('breadcrumbSection'), sections[state.view][0]);
 }
@@ -598,7 +601,7 @@ async function renderOverviewDetails() {
 function renderAcceptance() {
   const tabBar = make('div', 'page-buttons');
   [['r9', 'R1–R9 项目口径核算'], ['audit', '口径与校验']].forEach(([key, label]) => {
-    const b = button(label, () => {state.acceptTab = key; render();}, 'button subtle');
+    const b = button(label, () => {location.hash = key === 'r9' ? 'acceptance' : 'audit';}, 'button subtle');
     if (state.acceptTab === key) b.classList.add('pri');
     b.setAttribute('aria-pressed', String(state.acceptTab === key));
     tabBar.append(b);
@@ -607,20 +610,23 @@ function renderAcceptance() {
   head.box.prepend(tabBar);
   head.box.append(make('p', 'chart-note', '“正式确认 0”表示尚无完成全部资格判定并放行的记录，不表示候选全部不合格。R1 的资格判定、合格 ID 导出和完整验收器仍待补齐，并非每条都要求专家手审；用途权利与质量证据须逐项满足。尚未评定、已隔离和已判不合格分别解释；R2 命中率未测时不是 0%。'));
   $('acceptance').replaceChildren(head.box);
-  if (!state.snapshot && state.acceptTab === 'r9') renderAcceptanceMatrix(head.box);
+  if (!state.snapshot || state.acceptTab === 'audit') renderAcceptanceMatrix(head.box);
+  const trainingCatalog = api('/api/download-catalog');
+  const trainingSummary = (id, endpoint) => trainingCatalog.then(catalog =>
+    catalog.items.some(item => item.id === id && item.available) ? api(endpoint) : null);
   const usableTraining = make('p', 'chart-note', '正在核验当前可使用训练出口…');
   head.box.append(usableTraining);
-  api('/api/training-data').then(d => {
+  trainingSummary('evidence_qa', '/api/training-data').then(d => {
     if (!usableTraining.isConnected) return;
-    if (d.status !== 'ready') throw Error('training release unavailable');
+    if (d?.status !== 'ready') throw Error('training release unavailable');
     const link = make('a', '', '查看正文、问答、训练内容与下载'); link.href = '#workbench/training-data';
     usableTraining.replaceChildren(document.createTextNode(`当前自动协议可用：${num(d.accepted_knowledge)} 条知识、${num(d.evidence_qa_train)} 条证据问答、${num(d.messages_train)} 条训练 messages，是同一批数据的三个视图，不相加；并非零条可用。课题验收和教师蒸馏仍独立统计。 `), link);
   }).catch(() => {if (usableTraining.isConnected) usableTraining.textContent = '训练出口当前未通过完整性核验，不沿用旧可用数量。';});
   const usableText = make('p', 'chart-note', '正在核验完整正文训练出口…');
   head.box.append(usableText);
-  api('/api/text-training').then(d => {
+  trainingSummary('text_training', '/api/text-training').then(d => {
     if (!usableText.isConnected) return;
-    if (d.status !== 'ready') throw Error('text release unavailable');
+    if (d?.status !== 'ready') throw Error('text release unavailable');
     const link = make('a', '', '查看完整段落、来源和训练下载'); link.href = '#workbench/text-training';
     usableText.replaceChildren(document.createTextNode(`本机可训练正文：${num(d.cpt_train)} 段、${num(d.documents)} 篇论文。知识与训练导出是同一批记录，不相加；与旧字符窗口也不累加为R1，不计作教师蒸馏。 `), link);
   }).catch(() => {if (usableText.isConnected) usableText.textContent = '完整正文训练出口尚未发布或需要重新核验。';});
@@ -2005,9 +2011,32 @@ function renderChartEmpty(incompatible = false) {
   $('chartGrid').hidden = false;
 }
 
+let pilotRevision = 0;
+function pilotView() {
+  if (state.view === 'pilot') return pilotPaths[location.pathname] || 'overview';
+  if (state.view === 'gallery' && state.chartView === 'pilot') return 'charts';
+  if (state.view === 'acceptance' && state.acceptTab === 'r9') return 'ledger';
+  return '';
+}
+
+function showPilot(view, revision) {
+  const host = $('pilotContent');
+  host.hidden = false;
+  import('./pilot.js').then(module => {
+    if (revision === pilotRevision) module.mountPilot(host, view);
+  }).catch(() => {
+    if (revision !== pilotRevision) return;
+    host.replaceChildren(make('p', 'chart-note', '课题页面暂时无法加载。'),
+      button('重新检查', () => showPilot(view, revision)));
+  });
+}
+
 function render() {
+  const revision = ++pilotRevision;
+  const pilot = pilotView();
   const current = sections[state.view];
   document.querySelector('.page-heading').classList.toggle('field-pattern', state.view === 'overview');
+  document.querySelector('.page-heading').hidden = Boolean(pilot);
   const research = state.view === 'workbench' && researchTools[state.researchTool];
   renderDashboardStatus();
   const showingImages = state.view === 'browse' && state.browseTab === 'raw' && state.rawFilters.type === 'image';
@@ -2016,12 +2045,15 @@ function render() {
   document.title = $('pageTitle').textContent + ' · AgriTrust';
   for (const id of ['metrics', 'snapshotContext', 'sectionIntro', 'chartGrid', 'knowledgeHome', 'wikiHome',
     'knowledgeData', 'wikiData', 'acquisitionData', 'explorer', 'releaseData', 'rawExplorer',
-    'readiness', 'audit', 'acceptance', 'overviewDetails', 'downloadData', 'rawSummary', 'researchData', 'chartViews', 'mediaData', 'analysisData']) $(id).hidden = true;
+    'readiness', 'audit', 'acceptance', 'overviewDetails', 'downloadData', 'rawSummary', 'researchData',
+    'chartViews', 'mediaData', 'analysisData', 'pilotContent', 'pilotEntry']) $(id).hidden = true;
   document.querySelector('.filterbar').hidden = true;
   document.querySelector('.snapshot-pill').hidden = true;
   $('onboarding').hidden = !state.snapshot || state.view !== 'overview';
   updateNavigation();
   disposeCardCharts();
+  if (pilot) return showPilot(pilot, revision);
+  $('pilotEntry').hidden = state.view !== 'overview';
   if (state.view === 'workbench') return renderResearch();
   if (state.view === 'download') {
     $('downloadData').hidden = false;
@@ -2087,9 +2119,12 @@ function renderChartPage(current) {
       ...chart, scope: state.source, rows: [], note: '当前来源未提供这一统计维度。切换到全部来源可查看可用范围。'
     });
   }
-  if (state.historical) {
+  if (state.historical || state.view === 'gallery') {
     const bar = $('chartViews'); bar.hidden = false;
-    bar.replaceChildren(...[['current', state.snapshot ? '本机数据与当前快照' : '本机原始库存'], ['historical', `历史加工 · ${state.historical.run.client_date}`]].map(([key, label]) => {
+    const views = [['current', state.snapshot ? '本机数据与当前快照' : '本机原始库存']];
+    if (state.historical) views.push(['historical', `历史加工 · ${state.historical.run.client_date}`]);
+    if (state.view === 'gallery') views.push(['pilot', '课题图表']);
+    bar.replaceChildren(...views.map(([key, label]) => {
       const tab = button(label, () => {
         state.chartView = key; state.source = ''; state.kind = ''; state.search = ''; $('chartSearch').value = '';
         writeChartURL();
@@ -2190,9 +2225,12 @@ function syncLocation() {
   const [hash, query = ''] = location.hash.slice(1).split('?');
   const [section, tool] = hash.split('/');
   const target = sectionAliases[section] ?? section;
-  state.view = !section && location.pathname === '/download' ? 'download' : Object.hasOwn(sections, target) ? target : 'overview';
+  state.view = Object.hasOwn(pilotPaths, location.pathname) ? 'pilot' :
+    !section && location.pathname === '/download' ? 'download' :
+      Object.hasOwn(sections, target) && target !== 'pilot' ? target : 'overview';
   const params = new URLSearchParams(query);
-  state.chartView = params.get('view') === 'historical' ? 'historical' : 'current';
+  state.chartView = params.get('view') === 'historical' ? 'historical' :
+    state.view === 'gallery' && params.get('view') === 'pilot' ? 'pilot' : 'current';
   state.source = params.get('source') || '';
   state.kind = params.get('kind') || '';
   state.search = $('chartSearch').value = params.get('search') || '';
@@ -2221,7 +2259,7 @@ function syncLocation() {
 function writeChartURL() {
   if (!chartPages.has(state.view)) return;
   const params = new URLSearchParams();
-  for (const [key, value] of [['view', state.chartView === 'historical' ? 'historical' : ''],
+  for (const [key, value] of [['view', state.chartView === 'current' ? '' : state.chartView],
     ['source', state.source], ['kind', state.kind], ['search', state.search], ['status', state.chartStatus]]) {
     if (value) params.set(key, value);
   }
@@ -2236,6 +2274,7 @@ function bindEvents() {
   });
   window.addEventListener('hashchange', () => {
     syncLocation();
+    if (!state.dashboardRequests && !pilotView()) loadDashboardData();
     state.request++;
     render();
     window.scrollTo({top: 0});
@@ -2287,6 +2326,14 @@ let dashboardLoad;
 let dashboardFrame;
 
 function renderDashboardStatus() {
+  if (pilotView()) {
+    $('connectionText').textContent = '本机只读';
+    $('sideRun').textContent = '课题试运营';
+    $('exportSummary').disabled = true;
+    $('exportSummary').title = '请使用当前页面提供的台账或图表导出';
+    $('notice').hidden = true;
+    return;
+  }
   const requests = Object.values(state.dashboardRequests ?? {});
   const connected = requests.includes('ready');
   const checking = requests.includes('loading');
@@ -2309,14 +2356,14 @@ function renderDashboardStatus() {
 
 function scheduleDashboardRender(resource) {
   renderDashboardStatus();
-  const viewNeedsUpdate = chartPages.has(state.view) || state.view === 'help' ||
+  const viewNeedsUpdate = !pilotView() && (chartPages.has(state.view) || state.view === 'help' ||
     (state.view === 'acceptance' && resource === 'snapshot') ||
     (state.view === 'browse' && state.rawFilters.type !== 'image' &&
-      ['rawInventory', 'capabilities', 'snapshot'].includes(resource));
+      ['rawInventory', 'capabilities', 'snapshot'].includes(resource)));
   if (viewNeedsUpdate && !dashboardFrame) {
     dashboardFrame = requestAnimationFrame(() => {
       dashboardFrame = null;
-      if (chartPages.has(state.view) || ['help', 'acceptance', 'browse'].includes(state.view)) render();
+      if (!pilotView() && (chartPages.has(state.view) || ['help', 'acceptance', 'browse'].includes(state.view))) render();
     });
   }
 }
@@ -2385,5 +2432,5 @@ function loadDashboardData() {
 
 bindEvents();
 syncLocation();
-loadDashboardData();
+if (!pilotView()) loadDashboardData();
 render();

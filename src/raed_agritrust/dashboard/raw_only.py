@@ -7,13 +7,13 @@ from contextlib import contextmanager
 import csv
 from datetime import datetime, timezone
 import hashlib
-import html
 from itertools import islice
 import json
 import os
 import subprocess
 from pathlib import Path
 import stat
+from tempfile import TemporaryDirectory
 from threading import RLock
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile, BadZipFile
@@ -22,7 +22,7 @@ from xml.etree import ElementTree
 from .data import DashboardError, RUN_RE, Snapshot
 from .server import handler_for as research_handler_for, historical_charts, snapshot_capability
 from .pipeline_download import (PipelineDownloadError, PipelineDownloadManager, catalog,
-                                coverage, restore_summary)
+                                restore_summary)
 from .registration import raw_path, runtime_receipts
 from .raw_display import (DISPLAY_MANIFEST, DISPLAY_SCHEMA, MAX_METADATA_BYTES, excluded_name, file_type,
                           historical_entries, image_dimensions, pmc_fields, scope_label, source_family)
@@ -373,6 +373,28 @@ class RawIndex:
         body, _ = self.image(rel)
         return body
 
+    def thumbnail(self, rel: str) -> tuple[bytes, str]:
+        body, mime = self.image(rel)
+        if max(image_dimensions(body)) <= 1600:
+            return body, mime
+        suffix = ".png" if mime == "image/png" else ".jpg"
+        try:
+            with TemporaryDirectory(prefix="agritrust-thumbnail-") as workspace:
+                source = Path(workspace) / ("original" + suffix)
+                result = Path(workspace) / ("thumbnail" + suffix)
+                source.write_bytes(body)
+                subprocess.run(
+                    ["/usr/bin/sips", "-Z", "1600", str(source), "--out", str(result)],
+                    check=True, capture_output=True, timeout=3,
+                )
+                thumbnail = result.read_bytes()
+        except (OSError, subprocess.SubprocessError) as error:
+            raise ValueError("当前机器无法生成缩略图，可在详情里查看已授权原件。") from error
+        shape = image_dimensions(thumbnail)
+        if not shape or max(shape) > 1600:
+            raise ValueError("缩略图尺寸无法核验，可在详情里查看已授权原件。")
+        return thumbnail, mime
+
     def media(self, offset: int, limit: int) -> dict:
         result = self.page("", "", offset, limit, "", kind="image")
         assets = []
@@ -391,7 +413,7 @@ class RawIndex:
                          ".jpeg": "image/jpeg"}.get(row["format"]),
                 "format": row["format"], "width": item.get("width"), "height": item.get("height"),
                 "title": item.get("title"), "upstream": item.get("upstream"),
-                "licence": item.get("licence"), "credit": item.get("credit"),
+                "licence": item.get("licence"), "licence_url": item.get("licence_url"), "credit": item.get("credit"),
                 "registered_at": item.get("registered_at"), "scope": item.get("scope"),
                 "uses": item.get("uses", {}), "preview_mode": mode if previewable else "metadata",
                 "previewable": previewable,
@@ -487,104 +509,6 @@ class RawIndex:
                     if rows:
                         result.update(columns=rows[0], rows=rows[1:21])
             return result
-
-
-DEFENSE_PAGE = """<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>开题答辩总览 · RAED-AgriTrust-SLM</title>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assets/raw-console.css"><link rel="stylesheet" href="/design.css"></head><body class="defense">
-<a class="skip-link" href="#defenseMain">跳到答辩内容</a><header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="答辩操作"><a href="/">返回数据观测台</a><button id="printDefense" class="button print-link" type="button">打印</button><a href="#demo">进入演示</a></nav></div></header>
-<main class="frame" id="defenseMain" tabindex="-1">
-<div class="hero field-pattern"><div><p class="eyebrow">开题答辩</p><h1>基于检索增强证据蒸馏的农业可信咨询小模型关键技术研究</h1><p>面向农户与基层农技推广人员，验证来源可追溯的农业知识、证据约束的学生模型与独立安全评测。</p></div><a class="button" href="#demo">进入演示</a></div>
-<div class="note"><b>口径说明：</b>本页的“历史盘点”数字来自仓库已提交文档，是当前本机加工数据清理前的记录；现场可用数据以 <code>/api/info</code> 和 <code>data/raw</code> 实测为准。正式 R1–R4 验收均未完成，不能把历史机器口径当作合格结论。</div>
-<div class="cards">
-<div class="card"><span>本机原始文件</span><b>__FILE_COUNT__</b></div>
-<div class="card"><span>本机原始字节</span><b>__RAW_BYTES__</b></div>
-<div class="card"><span>来源组</span><b>__GROUP_COUNT__</b></div>
-<div class="card"><span>本机影像记录</span><b>__IMAGE_COUNT__</b></div>
-</div>
-<section class="panel defense-coverage"><h2>本机原件覆盖</h2>
-<label for="defenseCoverage">可预览文件 __PREVIEW_COUNT__ / __FILE_COUNT__</label>
-<meter id="defenseCoverage" min="0" max="1" value="__PREVIEW_RATIO__">__PREVIEW_COUNT__</meter>
-<p id="defenseChartCounts" class="muted">正在读取实时与历史图表目录…</p></section>
-<section class="panel"><h2>研究目标与当前状态</h2>
-<ol class="route-flow">
-<li>授权数据</li><li>解析清洗</li><li>检索原型</li><li>证据蒸馏待验收</li><li>学生训练待验证</li><li>独立评测</li><li>单卡服务待实测</li>
-</ol>
-<p><a href="/#gallery">实时库存图表</a> · <a href="/#gallery?view=historical">历史加工图表</a> · 已登记可下载对象 __OBJECT_COUNT__ 个</p>
-<table><thead><tr><th scope="col">编号</th><th scope="col">任务书目标</th><th scope="col">当前状态</th></tr></thead>
-<tbody>__REQUIREMENTS__</tbody></table></section>
-<section class="panel"><h2>2. 数据基础：历史盘点规模</h2>
-<p>2026-12-10 物理基线 __BASELINE__。文件数包含原始取得的页面、元数据、归档、展开成员和本地证据附件。</p>
-<p>2026-12-04 冻结候选快照 <code>unified-candidates-57d39633c8caa4e7755b</code>，12 月 7 日复核。R1 1,992 条、R2 1,046 条、R3 3,730 条、R4 545 道，含 143 道历史农药题。均为候选快照计数。</p>
-<p>2026-11-03 的 1,011,524 条为 41 批工程片段快照。2026-11-05 的 802,956 条资格行中，682,513 条通过当时的机器规则，正式资格仍需实质审核。</p>
-</section>
-<section class="panel"><h2>3. 技术路线</h2>
-<ol>
-<li><b>官方/公开来源优先采集</b>：AGRIS ODS、PMC、ILRI/CGSPACE、World Bank、GOV.UK、FAOSTAT、Wikipedia、HSE 等；保留许可、版本与哈希链路。</li>
-<li><b>18 阶段统一流水线</b>：清洗、资格、用途隔离、去重、切块、索引、送审、评测导出，每轮保留 run_id 与 manifest，fail-closed 可追溯。</li>
-<li><b>检索与生成</b>：结构感知切分 → BGE-M3 dense 与中文 BM25 混合召回 → RRF 融合 → reranker → 教师证据约束生成 → 三重过滤 → ≤14B 学生 SFT。</li>
-<li><b>独立评测</b>：事实/实体、数值/单位、适用条件/时效、证据/引用至少四维；农药剂量与安全为其中子集，需金标与复核。</li>
-</ol>
-<p class="muted">详细流程见 <a href="https://github.com/12334rrr/RAED-AgriTrust-SLM/blob/main/docs/data/continuous-preparation-pipeline.zh-CN.md">continuous-preparation-pipeline.zh-CN.md</a> 与 <code>docs/research/2026-10-05-rag-research.md</code>。</p>
-</section>
-<section id="demo" class="panel"><h2>现场演示</h2>
-<p><a href="/#raw">原始文件</a> · <a href="/#media">影像资料</a> · <a href="/#gallery">图表</a> · <a href="/download">下载</a> · <a href="/#acceptance">校验</a></p>
-<ol><li><a href="/#download">前往下载区</a>，选择小型样例。</li>
-<li>查看校验状态、相对路径与 SHA-256。</li>
-<li>点击落盘原件，核对来源、统计更新与原文。历史登记页仅供来源核验，现行农药建议需另核有效登记。</li></ol>
-</section>
-</main><script type="module" src="/tool-shell.js"></script></body></html>
-"""
-
-
-def _fmt_bytes(n: int) -> str:
-    if n >= 1024 ** 3:
-        return f"{n / 1024 ** 3:.2f} G"
-    if n >= 1024 ** 2:
-        return f"{n / 1024 ** 2:.1f} M"
-    if n >= 1024:
-        return f"{n / 1024:.1f} K"
-    return f"{n} B"
-
-
-def defense_page(index: RawIndex, jobs: PipelineDownloadManager) -> bytes:
-    """Render the static defense overview with live raw-file counters."""
-    items = catalog(index.root).get("items", [])
-    object_count = sum(int(item.get("object_count", 0)) for item in items)
-    statuses = [
-        "正式合格 0，语义及用途审核仍在进行。",
-        "独立 Hit@5 未测。", "正式资格及接地率未验证。",
-        "正式评测集尚未验收，仍需证据和专家核对。",
-        "学生训练和单张 48G 推理未验证。",
-        "未开展冻结条件下的农业准确率对比。",
-        "ADR-0001 待负责人确认口径，未测。",
-        "产出和凭据以最终签署的任务书核对。", "按实际立项日期和经费核对。",
-    ]
-    requirements = index.root / "docs/requirements.md"
-    rows = []
-    if requirements.is_file():
-        for line in requirements.read_text().splitlines():
-            cols = [part.strip() for part in line.strip("|").split("|")]
-            if len(cols) >= 3 and cols[0] in {f"R{i}" for i in range(1, 10)}:
-                row = [cols[0], cols[1], statuses[int(cols[0][1:]) - 1]]
-                rows.append("<tr>" + "".join(f"<td>{html.escape(value)}</td>" for value in row) + "</tr>")
-    if not rows:
-        rows = ['<tr><td>R1–R9</td><td colspan="2">请查阅 docs/requirements.md</td></tr>']
-    baseline = coverage(index.root)
-    physical = f"{baseline.get('baseline_files', 0):,} 个文件 / {baseline.get('baseline_bytes', 0):,} B"
-    overview = index.overview()
-    page = (DEFENSE_PAGE
-            .replace("__REQUIREMENTS__", "".join(rows))
-            .replace("__BASELINE__", physical)
-            .replace("__FILE_COUNT__", f"{len(index.files):,}")
-            .replace("__RAW_BYTES__", _fmt_bytes(index.total_bytes))
-            .replace("__GROUP_COUNT__", str(len(index.groups)))
-            .replace("__PREVIEW_COUNT__", f"{overview['previewable']:,}")
-            .replace("__PREVIEW_RATIO__", str(overview["previewable"] / overview["files"] if overview["files"] else 0))
-            .replace("__IMAGE_COUNT__", str(dict(index.types).get("image", 0)))
-            .replace("__OBJECT_COUNT__", str(object_count)))
-    return page.encode("utf-8")
 
 
 PAGE = """<!doctype html>
@@ -733,10 +657,6 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                 body = PAGE.replace("<body>", f'<body class="{classes}">', 1) if self._embedded_raw else PAGE
                 self.send_bytes(body.encode("utf-8"), "text/html; charset=utf-8")
                 return
-            if parsed.path == "/defense":
-                index.refresh()
-                self.send_bytes(defense_page(index, jobs), "text/html; charset=utf-8")
-                return
             assets = {"/assets/raw-recovery.js": "text/javascript", "/assets/raw-console.css": "text/css"}
             if parsed.path in assets:
                 asset = Path(__file__).parent / "static" / Path(parsed.path).name
@@ -746,6 +666,12 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                 self.send_json({"error": "请从原始数据页查看本机文件与已获准的内容。", "url": "/raw"}, 410)
                 return
             query = parse_qs(parsed.query, keep_blank_values=True)
+            if parsed.path.startswith("/api/pilot/"):
+                from .pilot import request as pilot_request
+
+                status, payload = pilot_request(index.root, index, parsed.path.removeprefix("/api/pilot/"), query)
+                self.send_json(payload, status)
+                return
             try:
                 if parsed.path == "/api/info":
                     result = {"app": "raed-agritrust-raw-only", "mode": "raw-only",
@@ -775,8 +701,9 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                     if offset < 0 or not 1 <= limit <= 50:
                         raise ValueError("影像分页参数超出范围。")
                     result = index.media(offset, limit)
-                elif parsed.path == "/api/raw/image":
-                    image, mime = index.image(self.arg(query, "path", bound=4096))
+                elif parsed.path in {"/api/raw/image", "/api/raw/thumbnail"}:
+                    read_image = index.thumbnail if parsed.path == "/api/raw/thumbnail" else index.image
+                    image, mime = read_image(self.arg(query, "path", bound=4096))
                     self.send_bytes(image, mime)
                     return
                 elif parsed.path == "/api/raw/pdf":
