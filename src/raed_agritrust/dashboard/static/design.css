@@ -200,7 +200,7 @@ figure.media-card { margin:0; }
   *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
 }
 @media print {
-  .defense header,.defense button,.nav-backdrop,.skip-link,.figure-footer { display:none !important; }
+  .defense header,.defense button,.defense .button,.nav-backdrop,.skip-link,.figure-footer { display:none !important; }
   .field-pattern { background:var(--surface) !important; color:var(--ink) !important; }
   .field-pattern p { color:var(--ink) !important; }
   .table-wrap { overflow:visible !important; }

@@ -20,7 +20,7 @@
 | `/#acquisition`、`/acquisition` | 302 跳转、实际队列、更新时间 | 通过，显示历史任务终态和失败记录 |
 | `/library`、`/quality-data`、`/data-foundation`、`/r1-qualification`、`/expert-review`、`/training-data`、`/text-training` | 共享导航、未发布提示、搜索、批次或下载禁用 | 实际降级路径通过。可用版本的查询、分页和真实训练导出仍需已挂载版本验证 |
 | `/qualification` | 共享导航、运行列表无可用项、加载禁用 | 通过。当前无真实可读的资格运行，完整版体验待运行挂载 |
-| `/defense` | 研究路线、库存覆盖、R1–R9、演示导航、打印 | 浏览器实测并留存 A4 PDF |
+| `/defense` | 研究路线、库存覆盖、R1–R9、演示导航、打印 | 浏览器实测并留存两页 A4 PDF，导航和控制按钮不进入打印 |
 | `/#help`、未知路径 | 挂载指引、返回入口、品牌 404 | 通过，未知路径仍为 HTTP 404 |
 
 ## 数据、异常和视觉
