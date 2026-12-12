@@ -101,7 +101,11 @@
 .project-stages [data-state="done"]::before { content: '✓ '; }
 .project-task-message { margin: 0 0 10px; color: #254a36; font-size: 14px; overflow-wrap: anywhere; }
 .project-member { margin: 8px 0 4px; color: #516756; font-size: 12px; overflow-wrap: anywhere; }
-.project-task-detail progress { display: block; width: 100%; height: 12px; accent-color: #2c8157; }
+.project-task-detail progress { display: block; width: 100%; height: 10px; accent-color: #2c8157; }
+.project-task-detail progress[value] { appearance: none; border: 0; border-radius: 99px; background: #dce8df; }
+.project-task-detail progress[value]::-webkit-progress-bar { background: #dce8df; border-radius: 99px; }
+.project-task-detail progress[value]::-webkit-progress-value { background: #2c8157; border-radius: 99px; }
+.project-task-detail progress[value]::-moz-progress-bar { background: #2c8157; border-radius: 99px; }
 .project-task-detail progress[hidden] { display: none; }
 .project-zip-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(142px, 1fr)); gap: 12px; margin-bottom: 14px; }
 .project-zip-metrics > div { display: grid; gap: 7px; border: 1px solid #d9e9de; border-radius: 10px; padding: 14px; color: #4e6856; }

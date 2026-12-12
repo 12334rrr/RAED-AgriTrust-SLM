@@ -1818,6 +1818,7 @@ function renderWithoutSnapshot() {
 function render() {
   const current = sections[state.view];
   const research = state.view === 'workbench' && researchTools[state.researchTool];
+  $('notice').hidden = state.view === 'workbench' && state.researchTool === 'project-knowledge';
   $('pageTitle').textContent = research ? research[0] : current[1]; $('pageDescription').textContent = research ? research[1] : current[2];
   for (const id of ['metrics', 'snapshotContext', 'sectionIntro', 'chartGrid', 'knowledgeHome', 'wikiHome',
     'knowledgeData', 'wikiData', 'acquisitionData', 'explorer', 'releaseData', 'rawExplorer',
