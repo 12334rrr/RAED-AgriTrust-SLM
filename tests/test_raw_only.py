@@ -188,6 +188,30 @@ class RawOnlyTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "原件内容已变化"):
                     index.pdf("pmc/article.pdf")
 
+    def test_jpeg_media_uses_registered_permissions_and_correct_mime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            raw = root / "data/raw/govuk"
+            raw.mkdir(parents=True)
+            # Minimal JPEG frame header for the MIME and dimension checks.
+            body = bytes.fromhex("ffd8ffc0000b080002000301011100ffd9")
+            approved = raw / "approved.jpg"
+            approved.write_bytes(body)
+            (raw / "restricted.jpg").write_bytes(body)
+            rel = "data/raw/govuk/approved.jpg"
+            pin = {"path": rel, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                   "mode": "jpeg", "licence": "Fixture permission"}
+            source = {"id": "jpg", "family": "govuk", "run_id": "test", "demo": None,
+                      "objects": [{"id": "jpg", "path": rel}], "reviewed_previews": {rel: pin}}
+            with patch("raed_agritrust.dashboard.raw_only.catalog", return_value={"items": [source]}):
+                index = RawIndex(root)
+                items = index.media(0, 10)["items"]
+                self.assertEqual([item["preview_mode"] for item in items], ["jpeg", "metadata"])
+                self.assertEqual((items[0]["width"], items[0]["height"]), (3, 2))
+                self.assertEqual(index.image("govuk/approved.jpg"), (body, "image/jpeg"))
+                with self.assertRaisesRegex(ValueError, "没有已登记"):
+                    index.image("govuk/restricted.jpg")
+
     def test_zip_members_are_listed_and_sampled_without_unpacking(self):
         data = BytesIO()
         with ZipFile(data, "w") as archive:
@@ -224,10 +248,10 @@ class RawOnlyTests(unittest.TestCase):
                 status, body = get("/")
                 self.assertEqual(status, 200)
                 self.assertIn('id="navigation"', body)
-                self.assertIn('href="#workbench/download"', body)
                 self.assertIn('id="rawDialog"', body)
                 self.assertNotIn('class="research-shortcuts"', body)
-                self.assertIn('id="downloadFrame"', body)
+                self.assertNotIn('id="downloadFrame"', body)
+                self.assertIn('id="downloadNotice"', body)
                 status, body = get('/raw')
                 self.assertEqual(status, 200)
                 self.assertIn("原始数据观测台", body)
@@ -243,10 +267,21 @@ class RawOnlyTests(unittest.TestCase):
                 self.assertIn('class="in-workspace"', body)
                 self.assertIn('href="/#workbench/text-training" target="_top"', body)
                 self.assertNotIn('class="in-workspace"', get('/library')[1])
-                self.assertEqual(get("/download")[0], 200)
+                status, body = get("/download")
+                self.assertEqual(status, 200)
+                self.assertIn('id="downloadNotice"', body)
+                self.assertNotIn('id="downloadFrame"', body)
+                status, body = get("/missing-page")
+                self.assertEqual(status, 404)
+                self.assertIn("找不到页面", body)
                 status, body = get("/api/summary")
                 self.assertEqual(status, 503)
                 self.assertIn("加工快照", body)
+                status, body = get("/api/capabilities")
+                self.assertEqual(status, 200)
+                capabilities = json.loads(body)
+                self.assertEqual(capabilities["snapshot"]["status"], "not_mounted")
+                self.assertEqual(capabilities["raw"]["files"], 0)
                 status, body = get("/api/download-catalog")
                 self.assertEqual(status, 200)
                 self.assertIn("library", body)

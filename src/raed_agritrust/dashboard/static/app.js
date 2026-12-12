@@ -1,3 +1,5 @@
+import {bindDrawer, decorateIcons, icon as navigationIcon, link, markNavigation, read, setupNavigation} from './shell.js';
+import {renderMedia} from './media.js';
 import {buildCharts, buildRawCharts, rawTypeNames, num, bytes, compact, pct, stateNames, purposeNames} from './charts.mjs';
 
 const $ = id => document.getElementById(id);
@@ -7,60 +9,43 @@ const make = (tag, className = '', text = '') => {
   if (text !== '') node.textContent = String(text);
   return node;
 };
-const paths = {overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-  sources: '<path d="M12 3v6m-7 4v8m14-8v8M5 13v-4h14v4M12 9v12"/><circle cx="12" cy="3" r="2"/>',
-  content: '<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',
-  quality: '<path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6zM8 12l3 3 5-6"/>',
-  storage: '<path d="M4 5h16v6H4zm0 9h16v6H4zM7 8h1m-1 9h1M12 8h5m-5 9h5"/>',
-  explorer: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
-  audit: '<path d="M5 3h11l4 4v14H5zM15 3v5h5M8 12h8M8 16h8"/>',
-  gallery: '<path d="M4 4v16h17M8 15v-5m5 5V6m5 9v-8"/>',
-  raw: '<path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18"/>',
-  browse: '<path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
-  acceptance: '<path d="M5 3h14v18H5zM8 7l1 1 2-2m2 1h3M8 12h3m2 0h3M8 17h3m2 0h3"/>',
-  readiness: '<path d="M5 3h14v18H5zM8 7l1 1 2-2m2 1h3M8 12h3m2 0h3M8 17h3m2 0h3"/>'};
-paths.knowledge = paths.explorer;
-paths.wiki = paths.content;
-paths.acquisition = paths.storage;
-paths.download = paths.browse;
-paths.data = '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"/>';
-paths.workbench = '<path d="M4 8h16v12H4zM9 8V4h6v4M4 13h16m-9 0v2h2v-2"/>';
-paths.ring = '<path d="M12 3a9 9 0 1 0 9 9h-5a4 4 0 1 1-4-4zM15 3.5V9h5.5"/>';
-paths.plot = '<path d="M4 4v16h16M7 15l4-5 3 2 5-6"/>';
-paths.scatter = '<path d="M4 4v16h16"/><circle cx="9" cy="14" r="1.5"/><circle cx="14" cy="9" r="1.5"/><circle cx="19" cy="6" r="1.5"/>';
-paths.flow = '<path d="M4 4h4v16H4zm12 1h4v5h-4zm0 9h4v5h-4zM8 8c4 0 4-1 8-1m-8 8c4 0 4 2 8 2"/>';
 const chartPages = new Set(['overview', 'gallery', 'sources', 'quality', 'storage']);
 const sections = {
-  overview: ['数据总览', '农业数据，全景可见。', '先查当前可检索的真实数据，再看各阶段处理规模与验收进度。', '规范化快照图表'],
-  knowledge: ['当前统一语料', '已整理的数据，直接查看。', '浏览当前已建索引的真实片段，检索正文并核对来源、许可和原文位置。', '当前语料 · 只读浏览'],
-  wiki: ['维基百科正文', '从源码，读到正文。', '浏览中英文农业候选的完整解析正文、原文、表格、模板与引用；候选解析量与已获准知识分别计数。', '维基解析 · 全部候选'],
+  overview: ['数据总览', '农业可信数据观测台', '面向农户与基层农技人员的农业可信咨询研究系统。', '规范化快照图表'],
+  knowledge: ['当前统一语料', '当前统一语料', '浏览当前已建索引的真实片段，检索正文并核对来源、许可和原文位置。', '当前语料 · 只读浏览'],
+  wiki: ['维基百科正文', '维基百科正文', '浏览中英文农业候选的完整解析正文、原文、表格、模板与引用；候选解析量与已获准知识分别计数。', '维基解析 · 全部候选'],
   workbench: ['研究与加工', '研究与加工', '打开资料库、资格审查、评审和训练工具。'],
-  acquisition: ['获取进度', '从获取到整理，进度可追踪。', '查看各来源的获取、处理与隔离记录；下载和候选数量不计作合格知识。', '获取与处理队列'],
-  sources: ['来源与画像', '从来源，理解数据差异。', '比较规模、产率、质量构成和风险信号；语言、年份、领域词与字段完整性，保留原始分布与未知项。', '九类来源 · 内容画像'],
-  quality: ['质量与用途', '候选与合格，分别看清。', '理解去重、审核缺口与用途阻断，追踪正式合格数量。', '质量、授权与验收缺口'],
+  acquisition: ['获取进度', '获取进度', '查看各来源的获取、处理与隔离记录；下载和候选数量不计作合格知识。', '获取与处理队列'],
+  sources: ['来源与画像', '来源与画像', '比较规模、产率、质量构成和风险信号；语言、年份、领域词与字段完整性，保留原始分布与未知项。', '九类来源 · 内容画像'],
+  quality: ['质量与用途', '质量与用途', '理解去重、审核缺口与用途阻断，追踪正式合格数量。', '质量、授权与验收缺口'],
   browse: ['原始文件与快照', '原始文件与快照', '先看本机原件，可切换至规范记录和发布数据。', '快照浏览 · 来源可筛选'],
-  acceptance: ['达标与校验', '项目口径，逐项对账。', 'R1–R9 逐项核算，候选、自动发布和正式验收分别展示；数量与缺口以当前运行清单为准。', '达标核算 · 审计口径'],
-  storage: ['存储与运行', '让大文件，也有清晰轮廓。', '文件体积、行数、阶段耗时与资源观察，不再需要直接打开大文件。', '文件与处理过程'],
+  acceptance: ['达标与校验', '达标与校验', 'R1–R9 逐项核算，候选、自动发布和正式验收分别展示；数量与缺口以当前运行清单为准。', '达标核算 · 审计口径'],
+  storage: ['存储与运行', '存储与运行', '文件体积、行数、阶段耗时与资源观察，不再需要直接打开大文件。', '文件与处理过程'],
   gallery: ['全部图表', '全部图表', '按来源和图形类型筛选，可放大、查看统计数据或导出。', '图表与统计'],
-  download: ['数据下载', '下载与恢复', '从登记来源获取原件、查看校验结果和本机库存。', '原始数据获取']
+  download: ['数据下载', '下载与恢复', '从登记来源获取原件、查看校验结果和本机库存。', '原始数据获取'],
+  media: ['影像资料', '影像资料', '查看本机图片的来源、许可与登记状态。'],
+  help: ['使用帮助', '使用帮助', '查看本机运行方式与数据版本要求。'],
 };
-const sectionAliases = {explorer: 'browse', raw: 'browse', releaseData: 'browse', readiness: 'acceptance', audit: 'acceptance', content: 'sources'};
-const navigationGroups = [
-  ['data', '数据查阅', ['browse', 'knowledge', 'wiki', 'workbench']],
-  ['gallery', '图表与校验', ['gallery', 'sources', 'quality', 'storage', 'acceptance']],
-  ['download', '下载与进度', ['download', 'acquisition']],
-];
+const sectionAliases = {explorer: 'browse', raw: 'browse', releaseData: 'browse', readiness: 'acceptance',
+  audit: 'acceptance', content: 'sources', qualification: 'workbench'};
 const researchTools = {
   'project-knowledge': ['项目知识库', '盘点 ZIP、跟踪清洗进度并检索已发布数据', 'knowledge'],
   library: ['可用资料库', '查阅已整理的可用正文和资料', 'knowledge'],
   download: ['加工数据下载', '下载并验证已发布的加工数据', 'download'],
   'quality-data': ['原文资格加工', '查验原文条件、风险及处理结论', 'quality'],
-  'data-foundation': ['逐用途数据交付', '核对逐用途决策及其交付清单', 'data'],
+  'data-foundation': ['逐用途数据交付', '核对逐用途决策及其交付清单', 'catalog'],
   qualification: ['用途资格审核', '查看逐条用途资格和规则证据', 'audit'],
   'r1-qualification': ['R1 资格证据', '检索 R1 机器规则与资格记录', 'acceptance'],
-  'expert-review': ['专家送审', '查阅送审批次及记录', 'explorer'],
+  'expert-review': ['专家送审', '查阅送审批次及记录', 'search'],
   'training-data': ['训练数据', '查阅已发布的证据问答及训练出口', 'storage'],
-  'text-training': ['正文训练数据', '查看段落正文与下载出口', 'content'],
+  'text-training': ['正文训练数据', '查看段落正文与下载出口', 'knowledge'],
+};
+const workbenchChecks = {
+  'project-knowledge': '/api/project-knowledge', library: '/api/library',
+  download: '/api/download-catalog', 'quality-data': '/api/quality-data',
+  'data-foundation': '/api/data-foundation', qualification: '/api/qual-runs',
+  'r1-qualification': '/api/r1-auto-qualification', 'expert-review': '/api/expert-review',
+  'training-data': '/api/training-data', 'text-training': '/api/text-training',
 };
 const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: '', search: '', kind: '', snapshot: null, historical: null,
   chartView: 'current', chartSources: {}, rawInventory: null, charts: [], recordsTab: 'records', researchTool: '',
@@ -70,7 +55,7 @@ const state = {view: 'overview', browseTab: 'records', acceptTab: 'r9', source: 
   releaseRun: '', releaseFile: '', releaseCursor: 0, releaseF1: '', releaseF2: '', releaseQ: '', releaseToken: 0, releaseTilesDone: false};
 Object.assign(state, {knowledgeQuery: '', knowledgeScope: 'math_safe_candidate', knowledgeView: '', knowledgeCursors: [0], knowledgePage: 0, knowledgeToken: 0, acquisitionToken: 0, knowledgeRun: ''});
 Object.assign(state, {wikiQuery: '', wikiLanguage: '', wikiCursors: [0], wikiPage: 0, wikiToken: 0, wikiDetailToken: 0});
-let observer, dialogInstance, toastTimer;
+let observer, sizeObserver, dialogSizeObserver, dialogInstance, toastTimer;
 const instances = new Map();
 
 function toast(message) {
@@ -80,13 +65,7 @@ function toast(message) {
   toastTimer = setTimeout(() => {$('toast').hidden = true;}, 3500);
 }
 
-async function api(path, parameters = {}) {
-  const query = new URLSearchParams(parameters);
-  const response = await fetch(path + (query.size ? '?' + query : ''), {cache: 'no-store'});
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || '本地数据读取失败。');
-  return data;
-}
+const api = read;
 
 function saveFile(content, name, type) {
   const blob = new Blob([content], {type});
@@ -102,7 +81,7 @@ function saveFile(content, name, type) {
 
 function downloadImage(instance, name) {
   const link = make('a');
-  link.href = instance.getDataURL({type: 'png', pixelRatio: 2, backgroundColor: '#fff'});
+  link.href = instance.getDataURL({type: 'png', pixelRatio: 2, backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--surface').trim()});
   link.download = name;
   document.body.append(link); link.click(); link.remove();
 }
@@ -119,8 +98,11 @@ function csv(rows) {
 
 function table(headers, rows, renderer) {
   const wrapper = make('div', 'table-wrap'), node = make('table');
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', '统计表，可横向滚动');
   const head = make('thead'), hrow = make('tr');
-  for (const header of headers) hrow.append(make('th', '', header));
+  for (const header of headers) {const cell = make('th', '', header); cell.scope = 'col'; hrow.append(cell);}
   head.append(hrow); node.append(head);
   const body = make('tbody');
   rows.forEach((row, i) => {const tr = make('tr'); renderer(tr, row, i); body.append(tr);});
@@ -146,46 +128,11 @@ function panel(title, description) {
   titleBox.append(make('h3', '', title), make('p', '', description)); head.append(titleBox); box.append(head); return {box, head};
 }
 
-function navigationIcon(key, className = 'nav-icon') {
-  const node = make('span', className);
-  node.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[key]}</svg>`;
-  return node;
-}
-
+let setNavigationOpen;
 function updateNavigation() {
-  const navigation = $('navigation');
-  if (!navigation.childElementCount) {
-    const linkFor = key => {
-      const link = make('a', 'nav-link');
-      link.href = key === 'browse' ? '#raw' : '#' + key;
-      link.dataset.view = key;
-      link.append(navigationIcon(key === 'browse' ? 'raw' : key), make('span', '', sections[key][0]));
-      link.addEventListener('click', () => setNavigationOpen(false));
-      return link;
-    };
-    navigation.append(linkFor('overview'));
-    for (const [key, label, views] of navigationGroups) {
-      const group = make('details', 'nav-group');
-      const summary = make('summary', 'nav-link');
-      summary.append(navigationIcon(key), make('span', '', label), make('span', 'nav-chevron'));
-      const links = make('div', 'nav-children');
-      links.append(...views.map(linkFor));
-      group.append(summary, links);
-      navigation.append(group);
-    }
-  }
-  for (const link of navigation.querySelectorAll('a')) {
-    const current = link.dataset.view === state.view;
-    link.classList.toggle('active', current);
-    if (current) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-  if (navigation.dataset.view !== state.view) {
-    for (const group of navigation.querySelectorAll('.nav-group')) {
-      group.open = Boolean(group.querySelector('[aria-current]'));
-    }
-    navigation.dataset.view = state.view;
-  }
+  const route = state.view === 'download' ? '/download' :
+    state.view === 'acceptance' && state.acceptTab === 'audit' ? 'audit' : state.view;
+  markNavigation($('navigation'), state.view === 'browse' && state.rawFilters.type === 'image' ? 'media' : route, $('breadcrumbSection'), sections[state.view][0]);
 }
 
 function updateMetrics() {
@@ -243,6 +190,7 @@ async function releaseTiles() {
 }
 
 function chartInstance(container, descriptor) {
+  if (!window.echarts) throw new Error('本地图表组件未加载。');
   const instance = echarts.init(container, null, {renderer: 'canvas'});
   instance.setOption(descriptor.option);
   container.setAttribute('role', 'img');
@@ -271,6 +219,7 @@ function chartInstance(container, descriptor) {
 
 function disposeCardCharts() {
   observer?.disconnect();
+  sizeObserver?.disconnect();
   for (const item of instances.values()) item.instance?.dispose();
   instances.clear();
 }
@@ -278,60 +227,142 @@ function disposeCardCharts() {
 function drawCharts() {
   disposeCardCharts();
   $('chartGrid').replaceChildren();
-  const allowed = state.view === 'sources' ? ['sources', 'content'] : [state.view];
-  const visible = state.charts.filter(item => (state.view === 'gallery' || allowed.includes(item.section))
-    && (!state.kind || item.kind === state.kind)
-    && (!state.search || `${item.title} ${item.kind} ${item.note}`.toLowerCase().includes(state.search.toLowerCase())));
+  const highlights = ['raw-family', 'raw-types', 'raw-volume', 'raw-checks'];
+  const sources = ['raw-family', 'raw-types', 'raw-preview-by-family', 'raw-checks', 'raw-image-formats'];
+  const quality = ['raw-checks', 'raw-preview-coverage', 'raw-preview-by-family'];
+  const live = state.chartView !== 'historical';
+  const scoped = state.charts.filter(item => state.view === 'gallery' || item.section === state.view ||
+    (live && ({overview: highlights, sources, quality}[state.view] || []).includes(item.id)));
+  if (live && state.view === 'overview' && !state.snapshot) {
+    scoped.splice(0, scoped.length, ...highlights.map(id => scoped.find(chart => chart.id === id)).filter(Boolean));
+  }
+  const visible = scoped.filter(item => (!state.kind || item.kind === state.kind) &&
+    (!state.chartStatus || (state.chartStatus === 'data') === Boolean(item.rows.length)) &&
+    (!state.search || `${item.id} ${item.title} ${item.kind} ${item.note}`.toLowerCase().includes(state.search.toLowerCase())));
   $('chartCount').textContent = `${visible.length} 张图表`;
-  $('chartGrid').hidden = ['browse', 'acceptance'].includes(state.view);
-  if ($('chartGrid').hidden) return;
+  $('chartGrid').hidden = false;
   if (!visible.length) {
-    const empty = make('div', 'empty'); empty.append(make('h3', '', '没有匹配的图表'), make('p', '', '尝试清空搜索或切换图形类型。')); $('chartGrid').append(empty); return;
+    const empty = make('div', 'empty');
+    empty.append(make('h3', '', '没有匹配的图表'), make('p', '', '尝试重置筛选，或切换资料范围。'));
+    $('chartGrid').append(empty);
+    return;
+  }
+  function initialize(item) {
+    if (!item.visible || item.failed || !item.container.clientWidth || !item.container.clientHeight) return;
+    try {
+      if (item.instance) item.instance.resize({silent: true});
+      else item.instance = chartInstance(item.container, item.descriptor);
+      if (item.exportButton) item.exportButton.disabled = false;
+    } catch (error) {
+      window.echarts?.getInstanceByDom(item.container)?.dispose();
+      item.failed = true;
+      item.container.classList.add('chart-empty');
+      item.container.textContent = '暂时无法绘制。可打开数据表查阅统计。';
+      console.error(item.descriptor.id, error);
+    }
   }
   observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const item = instances.get(entry.target.dataset.chartId);
-      if (!item) continue;
-      if (entry.isIntersecting && !item.instance) {
-        try {item.instance = chartInstance(item.container, item.descriptor);}
-        catch (error) {item.container.textContent = '此图暂时无法绘制，可通过数据表查看。'; console.error(item.descriptor.id, error);}
-      }
+      if (!item || !entry.isIntersecting) continue;
+      item.visible = true;
+      requestAnimationFrame(() => initialize(item));
+      observer.unobserve(entry.target);
     }
   }, {rootMargin: '220px 0px'});
-  visible.forEach(descriptor => {
-    const card = make('article', 'chart-card' + (descriptor.wide ? ' wide' : ''));
+  sizeObserver = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const item = instances.get(entry.target.dataset.chartId);
+      if (item) initialize(item);
+    }
+  });
+  const icons = {bar:'bar', pie:'donut', treemap:'treemap', sunburst:'sunburst', sankey:'sankey',
+    heatmap:'heatmap', radar:'radar', graph:'network', parallel:'sankey', scatter:'scatter',
+    line:'line', funnel:'filter', gauge:'quality', tree:'sources', boxplot:'storage', custom:'gantt'};
+  visible.forEach((descriptor, index) => {
+    const card = make('article', 'chart-card');
     card.dataset.chartId = descriptor.id;
     const heading = make('div', 'chart-heading'), title = make('div', 'card-title');
-    const kind = descriptor.option.series?.[0]?.type;
-    const icon = {pie: 'ring', treemap: 'overview', sunburst: 'ring', sankey: 'flow', heatmap: 'overview',
-      radar: 'ring', graph: 'sources', parallel: 'flow', scatter: 'scatter', line: 'plot',
-      funnel: 'quality', gauge: 'quality', tree: 'sources', boxplot: 'storage', custom: 'plot'}[kind] || 'gallery';
-    title.append(navigationIcon(icon, 'chart-icon'), make('h3', '', descriptor.title));
+    title.append(navigationIcon(icons[descriptor.option.series?.[0]?.type] || 'gallery', 'chart-icon'),
+      make('span', 'chart-number', String(index + 1).padStart(2, '0')),
+      make('h3', '', descriptor.title));
     const tools = make('div', 'card-actions');
-    tools.append(button('放大', () => openChart(descriptor), ''), button('数据', () => openChart(descriptor, true), ''));
+    const expand = button('放大', () => openChart(descriptor), '');
+    expand.prepend(navigationIcon('fullscreen'));
+    tools.append(expand);
     heading.append(title, tools);
-    const sub = make('div', 'chart-subheading'); sub.append(make('span', 'kind-tag', descriptor.kind), make('span', 'scope-tag', descriptor.scope));
+    const sub = make('div', 'chart-subheading');
+    sub.append(badge(descriptor.kind), make('span', 'scope-tag', descriptor.scope),
+      make('span', 'scope-tag', state.chartView === 'historical' ? state.historical.run.client_date :
+        descriptor.id.startsWith('raw-') && state.rawInventory?.scanned_at ? formatTime(state.rawInventory.scanned_at) : ''));
     const container = make('div', 'chart'); container.dataset.chartId = descriptor.id;
-    card.append(heading, sub, container, make('p', 'chart-note', descriptor.note));
-    const statistics = make('details', 'chart-statistics'); statistics.open = true;
-    statistics.append(make('summary', '', `统计数据 · 共 ${num(descriptor.rows.length)} 行`));
-    const preview = make('div', 'chart-data-preview'); preview.append(simpleTable(descriptor.rows.slice(0, 4)));
-    statistics.append(preview, button('查看全部统计与字段 →', () => openChart(descriptor, true), 'text-button'));
-    card.append(statistics);
-    $('chartGrid').append(card); instances.set(descriptor.id, {descriptor, container, instance: null}); observer.observe(container);
+    const summary = make('p', 'chart-note', descriptor.note);
+    const options = make('div', 'figure-footer');
+    const toggle = button('数据表', () => {
+      const tableVisible = container.hidden;
+      container.hidden = !tableVisible;
+      data.hidden = tableVisible;
+      toggle.lastChild.textContent = tableVisible ? '数据表' : '返回图表';
+      toggle.setAttribute('aria-pressed', String(!tableVisible));
+    });
+    toggle.prepend(navigationIcon('table'));
+    toggle.setAttribute('aria-pressed', 'false');
+    const data = simpleTable(descriptor.rows); data.hidden = true;
+    const exportButton = button('PNG', () => {
+      const instance = instances.get(descriptor.id)?.instance;
+      if (instance) downloadImage(instance, descriptor.id + '.png');
+    });
+    exportButton.disabled = true;
+    exportButton.title = descriptor.rows.length ? '图表绘制后可保存 PNG' : '无数据，无法生成 PNG';
+    const exportCSV = button('CSV', () => saveFile(csv(descriptor.rows), descriptor.id + '.csv', 'text/csv;charset=utf-8'));
+    exportCSV.disabled = !descriptor.rows.length;
+    exportCSV.title = descriptor.rows.length ? '导出统计表 CSV' : '无数据，无法生成 CSV';
+    options.append(toggle, exportButton, exportCSV);
+    card.append(heading, sub, container, data, summary, options);
+    $('chartGrid').append(card);
+    if (!descriptor.rows.length) {
+      container.classList.add('chart-empty');
+      container.textContent = '当前统计未提供该维度。可切换来源或资料范围。';
+      return;
+    }
+    instances.set(descriptor.id, {container, descriptor, exportButton});
+    observer.observe(container);
+    sizeObserver.observe(container);
   });
+}
+
+function displayDialogChart() {
+  const host = $('dialogChart');
+  const descriptor = state.chartDialog;
+  if (host.hidden || !host.clientWidth || !host.clientHeight || !descriptor.rows.length) return;
+  try {
+    if (dialogInstance) dialogInstance.resize({silent: true});
+    else dialogInstance = chartInstance(host, descriptor);
+    $('downloadChart').disabled = false;
+  } catch {
+    window.echarts?.getInstanceByDom(host)?.dispose();
+    host.classList.add('chart-empty');
+    host.textContent = '暂时无法绘制，可切换到数据表。';
+  }
 }
 
 function openChart(descriptor, showTable = false) {
   state.chartDialog = descriptor;
-  dialogInstance?.dispose(); dialogInstance = null;
   $('dialogTitle').textContent = descriptor.title;
   $('dialogKind').textContent = descriptor.kind + ' · ' + descriptor.scope;
   $('dialogNote').textContent = descriptor.note;
   $('dialogData').replaceChildren(simpleTable(descriptor.rows));
-  $('dialogData').hidden = !showTable; $('dialogChart').hidden = showTable;
+  $('dialogChart').replaceChildren();
+  $('dialogChart').classList.toggle('chart-empty', !descriptor.rows.length);
+  if (!descriptor.rows.length) $('dialogChart').textContent = '当前统计未提供该维度。';
+  $('dialogData').hidden = !showTable;
+  $('dialogChart').hidden = showTable;
+  $('downloadCsv').disabled = !descriptor.rows.length;
+  $('downloadChart').disabled = true;
+  $('downloadChart').title = descriptor.rows.length ? '绘制完成后可保存 PNG' : '无数据，无法生成 PNG';
   $('chartDialog').showModal();
-  if (!showTable) requestAnimationFrame(() => {dialogInstance = chartInstance($('dialogChart'), descriptor);});
+  dialogSizeObserver = new ResizeObserver(displayDialogChart);
+  dialogSizeObserver.observe($('dialogChart'));
 }
 
 function resetRecordPage() {state.cursors = [0]; state.page = 0; state.next = null; state.request++;}
@@ -348,6 +379,11 @@ function browseTabs() {
     const active = state.browseTab === key;
     const tab = button(label, () => {state.browseTab = key; render();}, active ? 'button pri' : 'button subtle');
     tab.setAttribute('aria-pressed', String(active));
+    tab.disabled = key === 'records' && !state.snapshot || key === 'release' && state.capabilities?.releases?.status === 'not_published';
+    if (tab.disabled) {
+      tab.textContent += key === 'records' ? ' · 待挂载' : ' · 未发布';
+      tab.title = '核对本机发布版本后刷新';
+    }
     tabs.append(tab);
   }
   return tabs;
@@ -366,7 +402,7 @@ function renderExplorer() {
   head.append(badge(state.source || '全部来源'));
   const mode = make('div', 'tabs');
   for (const [key, title] of [['json', 'JSON 分页'], ['table', '表格列表']]) mode.append(button(title, () => {state.recordsMode = key; if (!(key === 'json' ? [5, 10, 20] : [10, 20, 50]).includes(state.pageSize)) state.pageSize = 10; resetRecordPage(); renderExplorer();}, 'tab-button' + (state.recordsMode === key ? ' active' : '')));
-  mode.append(button('查看原始文件 →', () => {location.hash = '#raw';}, 'text-button')); box.append(mode);
+  mode.append(button('查看原始文件', () => {location.hash = '#raw';}, 'text-button')); box.append(mode);
   const status = make('div', 'index-status'); status.id = 'indexStatus'; box.append(status); updateIndexMessage();
   const controls = make('form', 'explorer-controls');
   const previous = state.recordFilters || {};
@@ -384,8 +420,8 @@ function renderExplorer() {
   const pagination = make('div', 'pagination');
   const text = make('span'); text.id = 'recordPaginationText';
   const pages = make('div', 'page-buttons');
-  const prev = button('← 上一页', () => {if (state.page > 0) {state.page--; loadRecords();}}); prev.id = 'recordPrev';
-  const next = button('下一页 →', () => {if (state.next != null) {state.page++; state.cursors[state.page] = state.next; loadRecords();}}); next.id = 'recordNext';
+  const prev = button('上一页', () => {if (state.page > 0) {state.page--; loadRecords();}}); prev.id = 'recordPrev';
+  const next = button('下一页', () => {if (state.next != null) {state.page++; state.cursors[state.page] = state.next; loadRecords();}}); next.id = 'recordNext';
   pages.append(prev, next); pagination.append(text, pages); box.append(pagination); $('explorer').append(box); loadRecords();
 }
 
@@ -473,8 +509,8 @@ async function openRecord(rid) {
     header.append(badge(metadata.dataset || '—'), document.createTextNode(' '), badge(stateNames[record.quality?.status] || record.quality?.status || '未审核', 'warning'), make('p', 'mono', rid));
     header.append(make('p', 'chart-note', data.full_record ? '完整规范记录，仅作内部审查；正文与数组字段保留全部内容，HTML和其他来源指令不会执行。' : `待审核材料，仅作内部数据浏览。字段最多展示 ${num(data.field_character_limit)} 字符；导出内容也是此处的受限预览。`));
     const controls = make('div', 'dialog-tools'); controls.append(button(data.full_record ? '保存完整记录 JSON' : '导出当前记录预览', () => saveFile(JSON.stringify(data, null, 2), `record-${rid.slice(0, 12)}.json`, 'application/json')));
-    if (metadata.content_format === 'wikitext_lossless') controls.append(button('在维基解析视图中查找 →', () => {state.wikiQuery = [...(record.content?.title || '')].slice(0,100).join(''); state.wikiLanguage = ['zh','en'].includes(metadata.language) ? metadata.language : ''; state.wikiCursors = [0]; state.wikiPage = 0; $('recordDialog').close(); location.hash = 'wiki';}));
-    if (data.origin) controls.append(button('查看对应原始记录 →', () => showOrigin(data.origin)));
+    if (metadata.content_format === 'wikitext_lossless') controls.append(button('在维基解析视图中查找', () => {state.wikiQuery = [...(record.content?.title || '')].slice(0,100).join(''); state.wikiLanguage = ['zh','en'].includes(metadata.language) ? metadata.language : ''; state.wikiCursors = [0]; state.wikiPage = 0; $('recordDialog').close(); location.hash = 'wiki';}));
+    if (data.origin) controls.append(button('查看对应原始记录', () => showOrigin(data.origin)));
     header.append(controls); $('recordBody').append(header);
     const tabs = make('div', 'tabs detail-tabs'), container = make('div');
     const views = {content: ['正文与问题', () => {
@@ -508,8 +544,8 @@ function openPreview(file) {
   const intro = make('section', 'record-section'); intro.append(make('h3', '', file.name), make('p', 'mono', state.snapshot.root + '/' + file.path), make('p', 'chart-note', '这是当前文件的分页预览，长字段最多显示 1,600 字符，超大行会被跳过；不在浏览器中加载整份文件。'));
   const content = make('div', 'preview-list'), pagination = make('div', 'pagination'), info = make('span');
   const controls = make('div', 'page-buttons');
-  const prev = button('← 上一页', () => {if (page) {page--; load();}});
-  const after = button('下一页 →', () => {if (next != null) {page++; cursors[page] = next; load();}}); controls.append(prev, after); pagination.append(info, controls);
+  const prev = button('上一页', () => {if (page) {page--; load();}});
+  const after = button('下一页', () => {if (next != null) {page++; cursors[page] = next; load();}}); controls.append(prev, after); pagination.append(info, controls);
   $('recordBody').append(intro, content, pagination); $('recordDialog').showModal();
   let request = 0;
   async function load() {
@@ -545,7 +581,7 @@ function showOrigin(origin) {
 async function renderOverviewDetails() {
   const request = ++state.sampleRequest;
   const {box, head} = panel('规范化快照中的记录', '此处来自所选处理快照，包含候选内容；当前可检索的已整理片段请看上方“当前统一语料”。');
-  const actions = make('div', 'page-buttons'); actions.append(button('原始文件 →', () => {location.hash = '#raw';}, 'button'), button('课题是否达标 →', () => {location.hash = '#readiness';})); head.append(actions);
+  const actions = make('div', 'page-buttons'); actions.append(button('原始文件', () => {location.hash = '#raw';}, 'button'), button('课题是否达标', () => {location.hash = '#readiness';})); head.append(actions);
   const samples = make('div', 'sample-grid'); samples.textContent = '正在读取真实记录…'; box.append(samples); $('overviewDetails').replaceChildren(box);
   try {
     const result = await api('/api/samples', {source: state.source});
@@ -562,14 +598,16 @@ async function renderOverviewDetails() {
 function renderAcceptance() {
   const tabBar = make('div', 'page-buttons');
   [['r9', 'R1–R9 项目口径核算'], ['audit', '口径与校验']].forEach(([key, label]) => {
-    const b = button(label + (state.acceptTab === key ? ' ●' : ''), () => {state.acceptTab = key; render();}, 'button subtle');
+    const b = button(label, () => {state.acceptTab = key; render();}, 'button subtle');
     if (state.acceptTab === key) b.classList.add('pri');
+    b.setAttribute('aria-pressed', String(state.acceptTab === key));
     tabBar.append(b);
   });
   const head = panel('达标与校验', '当前视图：' + (state.acceptTab === 'r9' ? 'R1–R9 项目口径核算（readiness-report-v2）' : '工程校验、统计口径与复现信息'));
   head.box.prepend(tabBar);
   head.box.append(make('p', 'chart-note', '“正式确认 0”表示尚无完成全部资格判定并放行的记录，不表示候选全部不合格。R1 的资格判定、合格 ID 导出和完整验收器仍待补齐，并非每条都要求专家手审；用途权利与质量证据须逐项满足。尚未评定、已隔离和已判不合格分别解释；R2 命中率未测时不是 0%。'));
   $('acceptance').replaceChildren(head.box);
+  if (!state.snapshot && state.acceptTab === 'r9') renderAcceptanceMatrix(head.box);
   const usableTraining = make('p', 'chart-note', '正在核验当前可使用训练出口…');
   head.box.append(usableTraining);
   api('/api/training-data').then(d => {
@@ -605,7 +643,7 @@ function renderAcceptance() {
     location.hash = 'raw?family=hse';
   }, 'button subtle'));
   if (!state.snapshot) {
-    head.box.append(make('p', 'chart-note', '本机加工快照待挂载。冻结加工汇总可在图表页查看。'));
+    head.box.append(make('p', 'chart-note', '本机加工快照待挂载。候选及正式计数以对应冻结记录为准。'), link('#gallery?view=historical', '打开历史加工图表'), link('#help', '检查本机版本'));
     return;
   }
   $('readiness').replaceChildren();
@@ -640,7 +678,7 @@ function renderReadiness() {
   for (const text of ['按来源台账补充访问、索引、训练、蒸馏等各用途授权证据。', '围绕真实农技问题补独立出处与证据 span，保留版本、地区、日期和适用条件。', '完成专家抽样、农药标签核对和四维评测标签，再估计误删、漏放及一致率。', '对正式可用来源生成证据问答，通过接地、一致性、格式安全过滤，按合格数量统计。', '冻结真实测试集，运行检索、学生训练、同规模对比和单卡推理验收。']) items.append(make('li', '', text));
   next.box.append(items); $('readiness').append(main.box, next.box);
   const v2Panel = panel('本轮自动发布对照（auto-agri-release-v2 · 项目口径核算）', '按 docs/requirements.md 逐条适用（readiness-report-v2）；机器自动审核 human_review_performed=false，披露项随行显示。');
-  const holder = make('div'); v2Panel.box.append(holder, button('浏览发布数据 →', () => {location.hash = '#browse';}));
+  const holder = make('div'); v2Panel.box.append(holder, button('浏览发布数据', () => {location.hash = '#browse';}));
   $('readiness').append(v2Panel.box);
   releaseReq().then(req => {
     if (state.view !== 'acceptance' || state.acceptTab !== 'r9') return;
@@ -682,20 +720,24 @@ function renderRaw() {
     try {await refreshRawInventory(true);} catch (error) {toast(error.message);}
     finally {refresh.disabled = false;}
   });
-  form.append(family, type, queryLabel, previewLabel, apply, refresh);
+  const reset = button('重置', () => {location.hash = 'raw';});
+  form.append(family, type, queryLabel, previewLabel, apply, refresh, reset, link('#media', '影像资料', 'button subtle', 'image'));
   listing.box.append(form);
   const results = make('div'), paging = make('div', 'pagination'), label = make('span');
   label.setAttribute('aria-live', 'polite');
   const steps = make('div', 'page-buttons');
   const limit = 30;
-  const prev = button('← 上一页', () => {filters.offset = Math.max(0, filters.offset - limit); load();});
-  const next = button('下一页 →', () => {filters.offset += limit; load();});
+  const prev = button('上一页', () => {filters.offset = Math.max(0, filters.offset - limit); load();});
+  const next = button('下一页', () => {filters.offset += limit; load();});
   steps.append(prev, next); paging.append(label, steps); listing.box.append(results, paging);
   host.replaceChildren(browseTabs(), listing.box);
   form.addEventListener('submit', event => {
     event.preventDefault();
     Object.assign(filters, {family: $('rawFamily').value, type: $('rawType').value,
       q: query.value.trim(), preview: preview.checked ? 'yes' : '', offset: 0});
+    const params = new URLSearchParams(filters); params.delete('offset');
+    if (filters.type === 'image') { location.hash = 'raw?' + params; return; }
+    history.replaceState(null, '', '#raw?' + params);
     load();
   });
   family.addEventListener('change', () => {
@@ -877,14 +919,14 @@ async function openRawDetail(path, offset = null) {
       content.append(rawPdfViewer(path));
       return;
     }
-    if (preview.mode === 'png') {
+    if (['png','jpeg'].includes(preview.mode)) {
       const image = make('img', 'raw-original-image');
       image.alt = $('rawTitle').textContent;
       image.addEventListener('load', () => {
         status.textContent = `原始图片 · ${num(image.naturalWidth)} × ${num(image.naturalHeight)} 像素`;
       });
       image.addEventListener('error', () => {status.textContent = '图片核验或读取失败，请刷新库存后重试。';});
-      image.src = '/api/raw/png?' + new URLSearchParams({path});
+      image.src = '/api/raw/image?' + new URLSearchParams({path});
       content.append(image);
       return;
     }
@@ -971,7 +1013,7 @@ async function renderReleaseData() {
   let src = null;
   try { src = await api('/api/release-sources', {run: state.releaseRun}); }
   catch (error) { host.append(make('div', 'page-error', '读取来源台账失败：' + error.message)); return; }
-  const srcPanel = panel('数据来源与权利（全部来源中文说明）', `${num((src.sources || []).length)} 个来源逐条展示：中文名称与说明来自审计结论（许可范围/义务/放行用途）；六用途权利 yes√ / no× / unknown?；机器自动审核 human_review_performed=false。`);
+  const srcPanel = panel('数据来源与权利（全部来源中文说明）', `${num((src.sources || []).length)} 个来源逐条展示：中文名称与说明来自审计结论（许可范围/义务/放行用途）；六用途权利按允许、禁止及待核验显示；机器自动审核 human_review_performed=false。`);
   const srcControls = make('div', 'explorer-controls');
   const srcStatus = make('select');
   for (const [value, label] of [['', '全部状态'], ['approved', 'approved（已放行）'], ['rejected', 'rejected（拒绝）'], ['rights_review', 'rights_review（待核验）']]) {
@@ -1012,7 +1054,7 @@ async function renderReleaseData() {
       const obChips = [['attribution', '署名'], ['sharealike', 'SA'], ['noncommercial_only', 'NC'], ['ai_use_ban', 'AI禁'], ['revocable', '可撤销']]
         .filter(([k]) => ob[k] === true).map(([, label]) => label).join('、') || '—';
       const rcellHtml = p => {const v = (s.rights || {})[p]; const cls = v === 'yes' ? 'p-yes' : v === 'no' ? 'p-no' : 'p-unk';
-        return `<span class="pill ${cls}">${v === 'yes' ? '√' : v === 'no' ? '×' : '?'}</span>`;};
+        return `<span class="pill ${cls}">${v === 'yes' ? '允许' : v === 'no' ? '禁止' : '待核验'}</span>`;};
       return `<tr>
         <td style="max-width:420px"><strong>${htmlEsc(s.name_zh || '—')}</strong>${s.note_zh ? make('div', 'chart-note', htmlEsc(s.note_zh)).outerHTML : ''}</td>
         <td class="mono" style="font-size:11px">${htmlEsc(s.source_id)}</td>
@@ -1077,8 +1119,8 @@ async function renderReleaseData() {
   const pagination = make('div', 'pagination');
   const info = make('span', '', `返回 ${num(data.rows.length)} 行 · 起始游标 ${num(data.cursor)}`);
   const buttons = make('div', 'page-buttons');
-  const prev = button('← 上一页', () => {state.releaseCursor = Math.max(0, data.cursor - 10); renderReleaseData();});
-  const next = button('下一页 →', () => {if (data.next_cursor != null) {state.releaseCursor = data.next_cursor; renderReleaseData();}});
+  const prev = button('上一页', () => {state.releaseCursor = Math.max(0, data.cursor - 10); renderReleaseData();});
+  const next = button('下一页', () => {if (data.next_cursor != null) {state.releaseCursor = data.next_cursor; renderReleaseData();}});
   prev.disabled = data.cursor === 0 || filters.length > 0 || !!state.releaseQ;
   next.disabled = data.next_cursor == null;
   buttons.append(prev, next); pagination.append(info, buttons); list.append(pagination);
@@ -1101,7 +1143,7 @@ async function openWikiRecord(id, run) {
       try {
         const url = new URL(data.attribution.revision_url);
         if (url.protocol === 'https:' && url.hostname.endsWith('.wikipedia.org') && !url.username && !url.password) {
-          const link = make('a', 'button subtle', '原条目固定版本与署名 ↗'); link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; info.append(link);
+          const link = make('a', 'button subtle', '原条目固定版本与署名'); link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; info.append(link);
         }
       } catch {/* 出处无效时仅保留数据，不执行或修补来源URL。 */}
       const unit = data.coordinate_system === 'unicode_characters' ? '字符' : '项';
@@ -1120,8 +1162,8 @@ async function openWikiRecord(id, run) {
       } else view.append(make('pre', 'wiki-fulltext', typeof data.content === 'string' ? data.content : JSON.stringify(data.content, null, 2)));
       pager.replaceChildren();
       const step = mode === 'sentences' ? readingPageSize : data.coordinate_system === 'unicode_characters' ? 12000 : 10;
-      const previous = button('← 上一页内容', () => load(mode, Math.max(0, offset - step)));
-      const next = button('下一页内容 →', () => load(mode, data.next_offset));
+      const previous = button('上一页内容', () => load(mode, Math.max(0, offset - step)));
+      const next = button('下一页内容', () => load(mode, data.next_offset));
       previous.disabled = offset === 0; next.disabled = data.next_offset == null;
       pager.append(previous, next);
     } catch (error) {if (token === state.wikiDetailToken) view.replaceChildren(make('p', 'page-error', error.message));}
@@ -1141,33 +1183,35 @@ async function openWikiRecord(id, run) {
 
 async function renderWiki(host, preview = false) {
   const token = ++state.wikiToken;
-  const {box} = panel('维基百科 · 正文解析', '全量已选择的中英文农业候选；源码、解析结果与未决结构同时留存。');
+  const {box, head} = panel('维基百科 · 正文解析', '全量已选择的中英文农业候选；源码、解析结果与未决结构同时留存。');
   box.classList.add('corpus-panel'); host.replaceChildren(box);
+  if (!preview) head.append(button('重新检查', () => renderWiki(host)));
   try {
     const meta = await api('/api/wiki'); if (token !== state.wikiToken) return;
-    if (meta.status !== 'ready') {box.append(make('p', 'chart-note', meta.message)); return;}
+    if (meta.status !== 'ready') {box.append(make('p', 'chart-note', '当前解析正文未发布。候选条目和结构须校验后才可浏览。'), link('#help', '查看发布与检查步骤')); return;}
     const stats = make('div', 'corpus-stats');
     for (const [label, value] of [['已解析条目', meta.counts.parsed_records], ['中文', meta.counts.zh_parsed], ['英文', meta.counts.en_parsed], ['解析正文字符', meta.counts.parsed_chars]]) {
       const item = make('div', 'corpus-stat'); item.append(make('span', '', label), make('strong', '', num(value))); stats.append(item);
     }
     box.append(stats, make('p', 'chart-note', '旧快照中的6篇 / 47候选片段只属于早期试点。此处展示现有完整中英文候选集；筛选覆盖仍需扩查，解析完成不等于用途或事实验收。'));
-    if (preview) {box.append(button('查看全部维基正文 →', () => {location.hash = 'wiki';})); return;}
+    if (preview) {box.append(button('查看全部维基正文', () => {location.hash = 'wiki';})); return;}
     const form = make('form', 'corpus-search'), query = make('input'), language = make('select');
     query.type = 'search'; query.value = state.wikiQuery; query.placeholder = '按条目标题筛选，如 农业、soil'; query.setAttribute('aria-label', '筛选维基条目标题');
     for (const [value, label] of [['', '中英文全部'], ['zh', '中文'], ['en', '英文']]) {const option = make('option', '', label); option.value = value; language.append(option);}
     language.value = state.wikiLanguage; language.setAttribute('aria-label', '维基语言');
     const submit = button('筛选条目', () => {}); submit.type = 'submit';
-    form.append(query, language, submit); form.addEventListener('submit', event => {event.preventDefault(); state.wikiQuery = query.value.trim(); state.wikiLanguage = language.value; state.wikiPage = 0; state.wikiCursors = [0]; renderWiki(host);}); box.append(form);
+    const clear = button('清除筛选', () => {query.value = ''; language.value = ''; form.requestSubmit();});
+    form.append(query, language, submit, clear); form.addEventListener('submit', event => {event.preventDefault(); state.wikiQuery = query.value.trim(); state.wikiLanguage = language.value; state.wikiPage = 0; state.wikiCursors = [0]; renderWiki(host);}); box.append(form);
     const data = await api('/api/wiki-records', {after: state.wikiCursors[state.wikiPage], limit: 10, language: state.wikiLanguage, q: state.wikiQuery, run: meta.run_id});
     if (token !== state.wikiToken) return;
     box.append(make('p', 'chart-note', `当前筛选共 ${num(data.total)} 篇；每页10篇。未展开模板、表格及其他结构均有明细，不会按无模板文本冒充完整渲染。`));
     const list = make('div', 'corpus-list');
     for (const row of data.items) {
-      const card = make('article', 'corpus-card'); card.append(badge(row.language === 'zh' ? '中文 · 解析候选' : '英文 · 解析候选', 'warning'), make('h3', '', row.title), make('p', 'chart-note', `源码 ${num(row.source_chars)} 字符 → 解析正文 ${num(row.parsed_chars)} 字符 · ${num(row.tables)} 张表格 · ${num(row.templates)} 个未展开模板`), button('全文、源码与结构字段', () => openWikiRecord(row.record_id, data.run_id))); list.append(card);
+      const card = make('article', 'corpus-card'); card.append(badge(row.language === 'zh' ? '中文 · 解析候选' : '英文 · 解析候选', 'warning'), make('h3', '', row.title), make('p', 'chart-note', `源码 ${num(row.source_chars)} 字符 解析正文 ${num(row.parsed_chars)} 字符 · ${num(row.tables)} 张表格 · ${num(row.templates)} 个未展开模板`), button('全文、源码与结构字段', () => openWikiRecord(row.record_id, data.run_id))); list.append(card);
     }
     if (!data.items.length) list.append(make('p', 'empty', '当前标题筛选没有匹配条目。'));
     box.append(list);
-    const pager = make('div', 'pagination'), previous = button('← 上一页条目', () => {state.wikiPage--; renderWiki(host);}), next = button('下一页条目 →', () => {state.wikiCursors[state.wikiPage + 1] = data.next_cursor; state.wikiPage++; renderWiki(host);});
+    const pager = make('div', 'pagination'), previous = button('上一页条目', () => {state.wikiPage--; renderWiki(host);}), next = button('下一页条目', () => {state.wikiCursors[state.wikiPage + 1] = data.next_cursor; state.wikiPage++; renderWiki(host);});
     previous.disabled = state.wikiPage === 0; next.disabled = data.next_cursor == null; pager.append(previous, make('span', 'chart-note', `第 ${state.wikiPage + 1} 页`), next); box.append(pager);
   } catch (error) {if (token === state.wikiToken) box.append(make('p', 'page-error', error.message));}
 }
@@ -1201,7 +1245,7 @@ function openCorpusRecord(row, evidenceScope = 'engineering', evidenceView = '')
       contextBody.replaceChildren(make('h3', '', data.source_complete ? '全部归档来源字符已入库' : '本篇已入库上下文 · 缺口显式保留'));
       contextBody.append(make('p', 'chart-note', data.scope_notice));
       contextBody.append(make('p', 'chart-note', `${num(data.contributing_chunks)} 个实际索引片段合并去除重叠，保留 ${num(data.covered_chars)} 个源字符。本页 ${num(offset + 1)}–${num(offset + [...data.text].length)} / ${num(data.total)} 展示字符。完整性针对来源元数据或文章文本，内容类型与用途仍依许可范围。`), make('pre', 'wiki-fulltext', data.text));
-      const controls = make('div', 'pagination'), previous = button('← 上一页上下文', () => readContext(Math.max(0, offset - 12000))), next = button('下一页上下文 →', () => readContext(data.next_offset));
+      const controls = make('div', 'pagination'), previous = button('上一页上下文', () => readContext(Math.max(0, offset - 12000))), next = button('下一页上下文', () => readContext(data.next_offset));
       previous.disabled = offset === 0; next.disabled = data.next_offset == null; controls.append(previous, next); contextBody.append(controls);
     } catch (error) {if (token === contextToken) contextBody.replaceChildren(make('p', 'page-error', error.message));}
   }
@@ -1213,7 +1257,7 @@ function openCorpusRecord(row, evidenceScope = 'engineering', evidenceView = '')
       if (data.status !== 'ready') {contextBody.replaceChildren(make('p', 'chart-note', data.message)); return;}
       contextBody.replaceChildren(make('h3', '', '完整归档父记录 · 来源审查用'), make('p', 'chart-note', data.scope));
       contextBody.append(make('p', 'mono', `本页 ${num(offset + 1)}–${num(offset + [...data.text].length)} / 全部 ${num(data.total)} 源字符 · 原质量状态 ${stateNames[data.parent_quality_state] || data.parent_quality_state}`), make('pre', 'wiki-fulltext', data.text));
-      const controls = make('div', 'pagination'), previous = button('← 上一页归档', () => readParent(Math.max(0, offset - 12000))), next = button('下一页归档 →', () => readParent(data.next_offset));
+      const controls = make('div', 'pagination'), previous = button('上一页归档', () => readParent(Math.max(0, offset - 12000))), next = button('下一页归档', () => readParent(data.next_offset));
       previous.disabled = offset === 0; next.disabled = data.next_offset == null; controls.append(previous, next); contextBody.append(controls);
     } catch (error) {if (token === contextToken) contextBody.replaceChildren(make('p', 'page-error', error.message));}
   }
@@ -1251,7 +1295,7 @@ function openCorpusRecord(row, evidenceScope = 'engineering', evidenceView = '')
   const url = row.source_attribution?.source_url;
   if (url) {
     try {const parsed = new URL(url); if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) {
-      const link = make('a', 'button subtle', '查看官方出处 ↗'); link.href = parsed.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; source.append(link);
+      const link = make('a', 'button subtle', '查看官方出处'); link.href = parsed.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; source.append(link);
     }} catch {/* 无效出处作为JSON字段保留，不生成可执行链接。 */}
   }
   const attribution = make('details', 'corpus-attribution'); attribution.append(make('summary', '', '署名与完整来源字段'), make('pre', '', JSON.stringify(row.source_attribution || {}, null, 2))); source.append(attribution); body.append(source);
@@ -1268,7 +1312,7 @@ async function renderCorpus(host, preview = false) {
   const token = ++state.knowledgeToken;
   const {box, head} = panel('当前统一语料', '已完成索引和引用核对的真实片段；工程可检索与正式知识验收分别呈现。');
   box.classList.add('corpus-panel');
-  if (preview) head.append(button('浏览全部片段 →', () => {location.hash = '#knowledge';}, 'button'));
+  if (preview) head.append(button('浏览全部片段', () => {location.hash = '#knowledge';}, 'button'));
   head.append(button('刷新语料', () => {state.knowledgeView = ''; state.knowledgeCursors = [0]; state.knowledgePage = 0; renderCorpus(host, preview);}));
   const stats = make('div', 'corpus-stats'); stats.textContent = '正在读取当前索引…'; box.append(stats);
   const form = make('form', 'corpus-search');
@@ -1277,7 +1321,9 @@ async function renderCorpus(host, preview = false) {
   for (const [value, text] of [['math_safe_candidate', '当前原文候选（已隔离数学风险）'], ['math_review', '数学表示风险复核'], ['agri_candidate', '历史原文候选（数学未筛）'], ['integrity_review', '原文异常待审'], ['topic_review', '标题范围待审'], ['original_evidence', '全部原文角色（复核）'], ['ordinary_qa', '普通问答复核'], ['engineering', '全部工程片段']]) {const option = make('option', '', text); option.value = value; scope.append(option);}
   scope.value = state.knowledgeScope; scopeLabel.append(scope);
   const submit = make('button', 'button', '检索片段'); submit.type = 'submit'; submit.disabled = true;
-  form.append(scopeLabel, label, submit, button('清除检索', () => {input.value = ''; state.knowledgeQuery = ''; resetPage(); loadList();})); box.append(form);
+  const clear = button('清除检索', () => {input.value = ''; state.knowledgeQuery = ''; resetPage(); loadList();});
+  input.disabled = scope.disabled = clear.disabled = true;
+  form.append(scopeLabel, label, submit, clear); box.append(form);
   const note = make('p', 'chart-note', '来源、原文位置与用途判断随片段保留。检索结果不等同农技处方或独立事实认证。'); box.append(note);
   const list = make('div', 'corpus-list'); list.setAttribute('aria-live', 'polite'); box.append(list);
   const pagination = make('div', 'pagination'); box.append(pagination); host.replaceChildren(box);
@@ -1305,8 +1351,8 @@ async function renderCorpus(host, preview = false) {
       pagination.append(make('span', '', searching ? `本范围前 ${num(rows?.length || 0)} 条检索结果` : preview ? '所选范围中的首3条真实记录 · 不是抽样统计' : `第 ${state.knowledgePage + 1} 页 · 本范围共 ${num(data.scope_chunks)} 条候选/复核片段`));
       if (!preview && !searching) {
         const controls = make('div', 'page-buttons');
-        const prev = button('← 上一页', () => {state.knowledgePage--; loadList();}); prev.disabled = state.knowledgePage === 0;
-        const next = button('下一页 →', () => {state.knowledgeCursors[++state.knowledgePage] = data.next_cursor; loadList();}); next.disabled = data.next_cursor == null;
+        const prev = button('上一页', () => {state.knowledgePage--; loadList();}); prev.disabled = state.knowledgePage === 0;
+        const next = button('下一页', () => {state.knowledgeCursors[++state.knowledgePage] = data.next_cursor; loadList();}); next.disabled = data.next_cursor == null;
         controls.append(prev, next); pagination.append(controls);
       }
     } catch (error) {if (valid() && request === sequence) list.replaceChildren(make('p', 'page-error', error.message));}
@@ -1316,14 +1362,14 @@ async function renderCorpus(host, preview = false) {
   scope.addEventListener('change', () => {state.knowledgeScope = scope.value; state.knowledgeView = ''; resetPage(); loadList();});
   try {
     meta = await api('/api/global-index'); if (!valid()) return;
-    if (meta.status !== 'ready') {stats.textContent = meta.message || '统一索引暂未就绪。'; return;}
+    if (meta.status !== 'ready') {stats.replaceChildren(make('p', '', '当前统一索引未构建或未挂载。'), link('#help', '查看挂载与检查步骤'), link('#raw', '浏览本机原件')); return;}
     if (state.knowledgeRun !== meta.run_id) {state.knowledgeRun = meta.run_id; state.knowledgeView = ''; resetPage();}
     stats.replaceChildren(...[['当前可检索', num(meta.chunks), '个工程片段'], ['冻结来源批次', num(meta.cohort_count), '批次，不重复累加'], ['正式知识验收', '尚未通过', '独立事实质量与命中率待验证']].map(([label, value, hint]) => {
       const stat = make('div', 'corpus-stat'); stat.append(make('span', '', label), make('strong', '', value), make('small', '', hint)); return stat;
     }));
     const version = make('details', 'corpus-version'); version.append(make('summary', '', '索引版本与批次构成'), make('p', 'mono', meta.run_id));
     version.append(simpleTable(Object.entries(meta.cohorts || {}).map(([来源批次, 保留片段]) => ({来源批次, 保留片段})))); box.append(version);
-    submit.disabled = false; await loadList();
+    input.disabled = scope.disabled = clear.disabled = submit.disabled = false; await loadList();
     try {
       const roles = await api('/api/evidence-roles');
       if (valid() && roles.status === 'ready') note.textContent = `工程总量包含 ${num(roles.by_role?.ordinary_qa?.chunks || 0)} 条普通问答；研究摘要、全文和百科正文候选共 ${num(roles.r1_source_role_candidate_upper_bound)} 条，距离百万至少缺 ${num(roles.r1_minimum_gap_before_other_quality_losses)} 条，尚未扣其他质量损失。来源类型不代表事实、适用性或正式验收。`;
@@ -1340,7 +1386,7 @@ async function renderCorpus(host, preview = false) {
       const math = await api('/api/source-math');
       if (valid() && math.status === 'ready') note.append(make('span', '', ` 原始JATS复核隔离 ${num(math.counts.flagged_chunks)} 个数学风险窗口，当前默认候选 ${num(math.remaining_candidates)} 条；非JATS及其他数学语义未由此认证。`));
     } catch (error) {if (valid()) note.append(make('span', '', ' 数学复核当前不可读取，默认范围不会回退历史材料。'));}
-  } catch (error) {if (valid()) stats.replaceChildren(make('p', 'page-error', error.message));}
+  } catch (error) {if (valid()) stats.replaceChildren(make('p', 'page-error', error.message), link('#help', '查看挂载与检查步骤'));}
 }
 
 async function renderAcquisition() {
@@ -1348,11 +1394,26 @@ async function renderAcquisition() {
   const {box, head} = panel('获取与处理进度', '按各任务的状态记录与时间展示。原件、目录、候选和索引片段使用不同口径，不能相加。');
   head.append(button('刷新进度', renderAcquisition)); box.append(make('p', 'index-status', '正在读取获取与处理记录…')); host.replaceChildren(box);
   try {
-    const data = await api('/api/acquisition'); if (token !== state.acquisitionToken || state.view !== 'acquisition') return;
+    const [data, transfer] = await Promise.all([
+      api('/api/acquisition'), api('/api/pipeline-download/jobs', {target_limit:0}).catch(() => null)
+    ]); if (token !== state.acquisitionToken || state.view !== 'acquisition') return;
     box.lastChild.remove();
+    const checked = formatTime(new Date().toISOString());
+    const queue = make('section', 'table-panel');
+    queue.append(make('h3', '', '实际下载队列'), make('p', 'chart-note', '上次检查 ' + checked + '（北京时间）'));
+    if (transfer?.jobs?.length) {
+      const names = {queued:'排队', starting:'启动', running:'下载', completed:'完成', failed:'失败', cancelled:'已取消', cancelling:'取消中'};
+      queue.append(simpleTable(transfer.jobs.slice(0,50).map(job => ({
+        来源:job.source_id, 对象:job.object_id || '全部已登记对象', 状态:names[job.status] || job.status,
+        实际传输:job.transferred_bytes == null ? '—' : bytes(job.transferred_bytes),
+        更新时间:formatTime(job.finished_at || job.created_at)
+      }))));
+    } else queue.append(make('p','empty', transfer ? '没有正在运行或已登记的获取任务。' : '实际队列暂不可读取，请检查下载页。'));
+    queue.append(link('/download','前往数据下载'));
+    box.append(queue);
     const active = run => /running|acquiring|waiting|building|normalizing|fingerprinting/.test(run.status || '');
     const runs = [...data.runs].sort((a, b) => Number(active(b)) - Number(active(a)) || String(b.at || '').localeCompare(String(a.at || '')));
-    box.append(table(['任务 / 来源', '记录状态', '实际数量与范围', '更新时间（北京时间）', '失败说明'], runs, (tr, run) => {
+    if (runs.length) box.append(table(['任务 / 来源', '记录状态', '实际数量与范围', '更新时间（北京时间）', '失败说明'], runs, (tr, run) => {
       let amount = run.index_eligible_chunks != null ? `${num(run.index_eligible_chunks)} 工程片段` : run.verified_objects != null ? `${num(run.verified_objects)} 校验原件` : run.metadata_items != null ? `${num(run.metadata_items)} 元数据项` : '见任务记录';
       if (run.parsed_records != null) amount = `${num(run.parsed_records)} 篇已解析候选${run.parsed_characters != null ? ` · ${num(run.parsed_characters)} 正文字符` : ''} · 不计合格知识`;
       if (run.expected_unique_urls != null) amount = `${num(run.verified_objects)} / ${num(run.expected_unique_urls)} 个详情原件 · ${num(run.parsed_records)} 已解析 · ${num(run.parsed_abstract_records)} 有摘要 · 候选隔离`;
@@ -1397,7 +1458,7 @@ function renderResearch() {
   if (selected) {
     if (host.dataset.tool === state.researchTool) return;
     const links = make('div', 'page-buttons');
-    const back = make('a', 'button subtle', '← 全部研究工具'); back.href = '#workbench';
+    const back = make('a', 'button subtle', '全部研究工具'); back.href = '#workbench';
     if (state.researchTool === 'project-knowledge') {
       host.replaceChildren(links);
       links.append(back);
@@ -1405,20 +1466,45 @@ function renderResearch() {
       host.dataset.tool = state.researchTool;
       return;
     }
-    const standalone = make('a', 'button subtle', '独立打开'); standalone.href = '/' + state.researchTool;
-    links.append(back, standalone);
-    const frame = make('iframe', 'workspace-download-frame');
-    frame.title = selected[0];
-    frame.src = '/' + state.researchTool + '?workspace=1';
-    host.replaceChildren(links, frame);
+    location.replace(state.researchTool === 'download' ? '/download?panel=published' : '/' + state.researchTool);
+    return;
   } else {
-    const grid = make('div', 'research-grid');
-    for (const [key, [label, description, icon]] of Object.entries(researchTools)) {
-      const link = make('a', 'table-panel research-tool'); link.href = '#workbench/' + key;
-      const title = make('div'); title.append(make('h3', '', label), make('p', '', description));
-      link.append(navigationIcon(icon, 'chart-icon'), title); grid.append(link);
-    }
-    host.replaceChildren(grid);
+    const groups = [
+      ['数据资产', '浏览已登记的原件、项目知识与已发布资料。', ['project-knowledge','library','download']],
+      ['质量与合规', '检查原文、逐用途决定和专家送审范围。', ['quality-data','data-foundation','qualification','r1-qualification','expert-review']],
+      ['训练与评测', '按本机核验结果查看独立的训练出口。', ['training-data','text-training']],
+    ];
+    host.replaceChildren(...groups.map(([heading, detail, keys]) => {
+      const group = make('section', 'research-group');
+      group.append(make('h2', '', heading), make('p', '', detail));
+      const grid = make('div', 'research-grid');
+      for (const key of keys) {
+        const [label, description, icon] = researchTools[key];
+        const href = key === 'project-knowledge' ? '#workbench/' + key : key === 'download' ? '/download?panel=published' : '/' + key;
+        const entry = link(href, '', 'table-panel research-tool');
+        const text = make('div');
+        const availability = badge('正在核对版本');
+        text.append(make('h3', '', label), make('p', '', description), availability);
+        api(workbenchChecks[key]).then(data => {
+          const ready = key === 'download' ? data.items.some(item => item.available) :
+            key === 'qualification' ? data.runs.length > 0 : !data.status || data.status.startsWith('ready');
+          availability.textContent = ready ? (data.run_id ? '可用 · ' + data.run_id : '可用') : '本机版本尚未发布';
+          if (!ready) availability.classList.add('warning');
+        }).catch(() => {
+          availability.textContent = '本机版本待核验';
+          availability.classList.add('warning');
+        });
+        entry.append(navigationIcon(icon, 'chart-icon'), text);
+        grid.append(entry);
+      }
+      group.append(grid);
+      return group;
+    }));
+    const flow = make('nav', 'quick-path');
+    flow.setAttribute('aria-label', '建议工作流程');
+    flow.append(link('#raw', '原始文件'), link('/qualification', '资格与用途'),
+      link('/data-foundation', '逐用途交付'), link('/training-data', '训练数据'));
+    host.append(flow);
   }
   host.dataset.tool = state.researchTool;
 }
@@ -1464,6 +1550,7 @@ function renderCleaningProgress(host) {
     pipeline.replaceChildren(...groups.map(([name], i) => {
       const phase = make('li', '', name);
       phase.dataset.state = job.state === 'done' || i < step ? 'done' : i === step ? 'current' : 'waiting';
+      if (phase.dataset.state === 'done') phase.prepend(navigationIcon('verified'));
       if (i === step && active.has(job.state)) phase.setAttribute('aria-current', 'step');
       return phase;
     }));
@@ -1730,17 +1817,34 @@ function renderRawSummary() {
     try { await refreshRawInventory(true); } catch (error) { toast(error.message); }
     finally { refresh.disabled = false; }
   });
-  tools.append(browse, gallery, download, refresh);
+  tools.append(browse, link('#media', '浏览影像', 'button subtle', 'image'), gallery, refresh);
   section.append(title, tools);
   const metrics = make('dl', 'inventory-grid');
   for (const [name, value] of [['原始文件', num(inventory.files)], ['库存容量', bytes(inventory.bytes)],
     ['来源族', num(Object.keys(inventory.groups).length)], ['已核验', num(inventory.status_counts?.verified)],
     ['可预览', num(inventory.previewable)], ['图片', num(inventory.types.find(row => row[0] === 'image')?.[1])]]) {
     const group = make('div');
+    const definition = {'原始文件':'按本机相对路径计文件', '库存容量':'按原件字节合计',
+      '来源族':'当前库存来源组', '已核验':'通过原件登记核验', '可预览':'有本机内容预览登记',
+      '图片':'按图像文件扩展名统计'};
+    group.title = definition[name];
     group.append(make('dt', '', name), make('dd', '', value));
     metrics.append(group);
   }
-  host.replaceChildren(section, metrics);
+  const health = make('div', 'health-strip');
+  for (const [symbol, value] of [
+    ['verified','原始库存可用'], [state.historical ? 'historical' : 'warning', state.historical ? '历史汇总可查看' : '历史汇总不可读'],
+    [state.snapshot ? 'verified' : 'warning', state.snapshot ? '加工快照可用' : '加工快照待挂载'],
+    ['info', state.capabilities?.releases?.status === 'registered' ? '有发布运行登记' :
+      state.capabilities ? '发布数据未发布' : '发布状态待核验'],
+    ['search', state.capabilities?.retrieval?.status === 'ready' ? '工程索引可用' : '工程索引待就绪'],
+    ['warning', '学生模型训练未验证']
+  ]) {
+    const tag = badge(value);
+    tag.prepend(navigationIcon(symbol)); health.append(tag);
+  }
+  host.replaceChildren(section, metrics, health);
+  if (state.info?.run_id) host.append(make('p','chart-note', `运行 ${state.info.run_id} · 库存扫描 ${formatTime(inventory.scanned_at)} · 历史汇总 ${state.historical?.run.client_date ?? '—'}`));
   if (!inventory.files) host.append(make('p', 'chart-note', '本机库存为空。先在数据下载中选取一个登记样本，下载完成后查看本页。'));
 }
 
@@ -1759,6 +1863,103 @@ function updateChartFilters() {
     kind.replaceChildren(new Option('所有图形', ''), ...kinds.map(key => new Option(key, key)));
   }
   kind.value = state.kind;
+}
+
+function renderHelp(host) {
+  const {box} = panel('核对本机数据版本', '本机服务检查发布索引、完成标记和对应的核验记录。');
+  const steps = make('ol', 'audit-list');
+  for (const text of [
+    '确认本机服务正在运行并访问同一端口。',
+    '如需加工视图，按项目的 docs/data/dashboard.zh-CN.md 和 docs/data/compact-reproduction.zh-CN.md 挂载可核验快照；资料库和训练出口须分别发布。',
+    '挂载后重新检查状态与汇总。两者返回 503 时，原件、影像和可核对的历史汇总仍可独立浏览。'
+  ]) steps.append(make('li', '', text));
+  const links = make('div', 'page-buttons');
+  links.append(link('/#raw', '浏览原始文件', 'button subtle', 'raw'),
+    link('/#gallery?view=historical', '查看历史汇总图表', 'button subtle', 'historical'),
+    link('/api/status', '检查状态接口', 'button subtle', 'info'),
+    link('/api/summary', '检查汇总接口', 'button subtle', 'audit'));
+  box.append(steps, links);
+  host.replaceChildren(box);
+}
+
+function renderInventoryAnalysis() {
+  const host = $('analysisData'), inventory = state.rawInventory;
+  if (!inventory || state.chartView === 'historical') return;
+  host.hidden = false;
+  if (state.view === 'quality') {
+    const quality = panel('当前核验与用途', '以下核验覆盖的是落盘原件。自动发布和课题正式验收各自使用独立证据。');
+    const status = inventory.status_counts;
+    quality.box.append(simpleTable([
+      {维度:'工程候选', 当前值:'—', 状态: '加工快照待挂载'},
+      {维度:'已核验原件', 当前值:status.verified, 状态:'逐件登记核验'},
+      {维度:'仅文件信息', 当前值:inventory.files - inventory.previewable, 状态:'当前无内容预览权限或受格式限制'},
+      {维度:'用途隔离', 当前值:'—', 状态:'需核对逐用途发布版本'},
+    ]));
+    const rules = make('details');
+    rules.append(make('summary', '', '权限限制与高风险字段'), make('p', '', '原件核验、自动发布和正式验收分别记录。农药登记、剂量和安全间隔期当前待核验，请按有效标签核对并咨询当地农技部门。'),
+      link('/qualification', '核对逐用途判定'));
+    quality.box.append(rules);
+    host.replaceChildren(quality.box);
+    return;
+  }
+  if (state.view !== 'sources' && state.view !== 'storage') return;
+  const report = panel(state.view === 'storage' ? '本机容量与核验覆盖' : '来源明细',
+    `${num(Object.keys(inventory.groups).length)} 个来源组 · 库存总量 ${bytes(inventory.bytes)} · 扫描 ${formatTime(inventory.scanned_at)}`);
+  const rows = Object.values(inventory.groups).filter(row => !state.source || row.name === state.source);
+  const matrix = rows.map(row => ({来源:row.name, 文件:row.files, 字节:row.bytes, 可预览:row.previewable, 已核验:row.verified,
+    历史登记:row.historical, 待核验:row.unverified, 主要类型:Object.keys(row.types).slice(0,3).map(k => rawTypeNames[k] || k).join(' / ')}));
+  const order = selectField('排序', 'sourceOrder', [['文件','文件数'],['字节','容量'],['可预览','可预览'],['已核验','已核验']], state.view === 'storage' ? '字节' : '文件');
+  const extras = make('div', 'page-buttons');
+  extras.append(order, button('导出 CSV', () => saveFile(csv(matrix), 'raw-inventory-by-source.csv', 'text/csv;charset=utf-8')));
+  if (state.view === 'storage') extras.append(button('复制总字节数', () => copy(String(inventory.bytes))));
+  const result = make('div');
+  function update() {
+    const visual = [...matrix].sort((a,b) => b[$('sourceOrder').value] - a[$('sourceOrder').value]);
+    result.replaceChildren(table(['来源','文件','容量','可预览','已核验','历史登记','待核验','主要类型'], visual, (tr, row) => {
+      const first = make('td');
+      first.append(link('#raw?' + new URLSearchParams({family:row.来源}), row.来源, 'row-action'));
+      tr.append(first, make('td','numeric',num(row.文件)), make('td','numeric',bytes(row.字节)),
+        ...[row.可预览,row.已核验,row.历史登记,row.待核验].map(n => make('td','numeric',num(n))),
+        make('td','',row.主要类型));
+    }));
+  }
+  report.box.append(extras, result);
+  host.replaceChildren(report.box);
+  order.addEventListener('change', update);
+  update();
+}
+
+function renderAcceptanceMatrix(host) {
+  const criteria = [
+    ['R1','≥100 万合格知识片段','按授权、去重和质量证据完成逐用途判定','/r1-qualification'],
+    ['R2','独立 Hit@5 ≥85%','冻结专家金标后测量 Hit@5 及区间','/#knowledge'],
+    ['R3','≥2 万条；接地率≥90%','完成蒸馏三重过滤和独立接地核验','/training-data'],
+    ['R4','≥500 题 / ≥4 维，含≥100 农药题','补齐独立题及专家金标','/expert-review'],
+    ['R5','≤14B；单张 48 GB 可推理','实际训练并在单卡记录峰值显存','/defense'],
+    ['R6','知识准确率提高≥5 个百分点','按同一协议进行模型对比','/defense'],
+    ['R7','原文：幻觉检出率降低≥30%','由课题负责人确认 ADR-0001 口径，再执行实测','/defense'],
+    ['R8','报告、模型、数据集、发明专利申请和核心期刊论文','依据最终签署任务书归档产出与证明','/defense'],
+    ['R9','周期 2 年、经费 4 万元','按实际立项日期与预算核对','/defense'],
+  ];
+  const body = table(['指标', '验收目标', '当前候选', '正式合格或实测', '当前状态', '证据入口及下一步'], criteria, (tr, [id, target, next, href], index) => {
+    const status = index === 1 || index >= 4 && index <= 6 ? '未测' : '待核验';
+    const proof = make('td');
+    const details = make('details');
+    details.append(make('summary', '', '查看缺口与入口'), make('p', '', next), link(href, '打开相关工作台'));
+    proof.append(details);
+    const stateCell = make('td');
+    stateCell.append(badge(status, 'warning'));
+    tr.append(make('td', '', id), make('td', '', target), make('td', '', index < 4 ? '版本待核验' : '—'),
+      make('td', '', status === '未测' ? '未测' : '证据待核对'), stateCell, proof);
+  });
+  const control = button('展开完整口径', () => {
+    const open = control.getAttribute('aria-expanded') !== 'true';
+    control.setAttribute('aria-expanded', String(open));
+    control.textContent = open ? '切换简化视图' : '展开完整口径';
+    for (const detail of body.querySelectorAll('details')) detail.open = open;
+  });
+  control.setAttribute('aria-expanded', 'false');
+  host.append(control, body);
 }
 
 function renderWithoutSnapshot() {
@@ -1781,6 +1982,8 @@ function renderWithoutSnapshot() {
   } else if (chartPages.has(state.view) && (state.rawInventory || state.historical)) {
     if (state.view === 'overview') {
       renderRawSummary();
+      $('mediaData').hidden = false;
+      renderMedia($('mediaData'), {featured:true});
       $('knowledgeHome').hidden = $('wikiHome').hidden = false;
       renderCorpus($('knowledgeHome'), true);
       renderWiki($('wikiHome'), true);
@@ -1817,12 +2020,16 @@ function renderWithoutSnapshot() {
 
 function render() {
   const current = sections[state.view];
+  document.querySelector('.page-heading').classList.toggle('field-pattern', state.view === 'overview');
   const research = state.view === 'workbench' && researchTools[state.researchTool];
   $('notice').hidden = state.view === 'workbench' && state.researchTool === 'project-knowledge';
-  $('pageTitle').textContent = research ? research[0] : current[1]; $('pageDescription').textContent = research ? research[1] : current[2];
+  const showingImages = state.view === 'browse' && state.browseTab === 'raw' && state.rawFilters.type === 'image';
+  $('pageTitle').textContent = showingImages ? sections.media[1] : research ? research[0] : current[1];
+  $('pageDescription').textContent = showingImages ? sections.media[2] : research ? research[1] : current[2];
+  document.title = $('pageTitle').textContent + ' · AgriTrust';
   for (const id of ['metrics', 'snapshotContext', 'sectionIntro', 'chartGrid', 'knowledgeHome', 'wikiHome',
     'knowledgeData', 'wikiData', 'acquisitionData', 'explorer', 'releaseData', 'rawExplorer',
-    'readiness', 'audit', 'acceptance', 'overviewDetails', 'downloadData', 'rawSummary', 'researchData', 'chartViews']) $(id).hidden = true;
+    'readiness', 'audit', 'acceptance', 'overviewDetails', 'downloadData', 'rawSummary', 'researchData', 'chartViews', 'mediaData', 'analysisData']) $(id).hidden = true;
   document.querySelector('.filterbar').hidden = true;
   document.querySelector('.snapshot-pill').hidden = true;
   $('onboarding').hidden = !state.snapshot || state.view !== 'overview';
@@ -1833,11 +2040,19 @@ function render() {
   if (!Object.hasOwn(state.chartSources, state.source)) state.source = '';
   const liveCharts = archive ? [] : buildRawCharts(state.rawInventory, chartSnapshot ? '' : state.source);
   state.charts = chartSnapshot ? [...buildCharts(chartSnapshot, state.source), ...liveCharts] : liveCharts;
+  if (state.source) {
+    const baseline = chartSnapshot ? [...buildCharts(chartSnapshot), ...liveCharts] : buildRawCharts(state.rawInventory);
+    const selected = new Map(state.charts.map(chart => [chart.id, chart]));
+    state.charts = baseline.map(chart => selected.get(chart.id) || {
+      ...chart, scope: state.source, rows: [], note: '当前来源未提供这一统计维度。切换到全部来源可查看可用范围。'
+    });
+  }
   if (showHistory) {
     const bar = $('chartViews'); bar.hidden = false;
     bar.replaceChildren(...[['current', state.snapshot ? '本机数据与当前快照' : '本机原始库存'], ['historical', `历史加工 · ${state.historical.run.client_date}`]].map(([key, label]) => {
       const tab = button(label, () => {
         state.chartView = key; state.source = ''; state.kind = ''; state.search = ''; $('chartSearch').value = '';
+        writeChartURL();
         render();
       }, state.chartView === key ? 'button pri' : 'button subtle');
       tab.setAttribute('aria-pressed', String(state.chartView === key));
@@ -1850,13 +2065,26 @@ function render() {
   if (state.view === 'workbench') return renderResearch();
   if (state.view === 'download') {
     $('downloadData').hidden = false;
-    const frame = $('downloadFrame');
-    const query = new URLSearchParams({embedded: 'download'});
-    if (state.downloadSource) query.set('source', state.downloadSource);
-    const url = '/raw?' + query;
-    if (frame.getAttribute('src') !== url) frame.src = url;
+    import('./download.js').then(module => module.showDownload(state.downloadSource)).catch(() => {
+      $('downloadNotice').textContent = '下载页暂不可用。请刷新页面后重试。';
+    });
     return;
   }
+  if (state.view === 'media' || showingImages) {
+    $('mediaData').hidden = false;
+    renderMedia($('mediaData'), {family: state.rawFilters.family, only: state.rawFilters.preview === 'yes', initialQuery: state.rawFilters.q});
+    return;
+  }
+  if (state.view === 'help') {
+    $('analysisData').hidden = false;
+    renderHelp($('analysisData'));
+    return;
+  }
+  if (state.view === 'gallery') {
+    const live = buildRawCharts(state.rawInventory).length, historical = state.historical ? buildCharts(state.historical).length : 0;
+    $('pageDescription').textContent = `本机原始库存 ${live} 图 / 历史加工 ${historical} 图 / 合计 ${live + historical} 个图表视图。分别使用各自的时间与数据口径。`;
+  }
+  if (['sources','quality','storage'].includes(state.view)) renderInventoryAnalysis();
   if (!state.snapshot) return renderWithoutSnapshot();
   if (archive) {
     $('sectionIntro').replaceChildren(make('h2', '', '历史加工图表'), make('p', '', state.historical.run_id));
@@ -1868,7 +2096,11 @@ function render() {
   }
   $('sectionIntro').replaceChildren(make('h2', '', current[3]), make('p', '', '标记“全量快照”的图不随来源筛选；未知值与未实测项目保留。'));
   updateMetrics();
-  if (state.view === 'overview') renderRawSummary();
+  if (state.view === 'overview') {
+    renderRawSummary();
+    $('mediaData').hidden = false;
+    renderMedia($('mediaData'), {featured:true});
+  }
   const currentData = ['knowledge', 'acquisition', 'wiki'].includes(state.view);
   $('metrics').hidden = currentData; $('snapshotContext').hidden = currentData;
   document.querySelector('.filterbar').hidden = currentData;
@@ -1943,17 +2175,26 @@ function syncLocation() {
   const [hash, query = ''] = location.hash.slice(1).split('?');
   const [section, tool] = hash.split('/');
   const target = sectionAliases[section] ?? section;
-  state.view = Object.hasOwn(sections, target) ? target : 'overview';
-  state.downloadSource = section === 'download' ? new URLSearchParams(query).get('source') : '';
-  state.researchTool = state.view === 'workbench' && Object.hasOwn(researchTools, tool) ? tool : '';
+  state.view = !section && location.pathname === '/download' ? 'download' : Object.hasOwn(sections, target) ? target : 'overview';
+  const params = new URLSearchParams(query);
+  state.chartView = params.get('view') === 'historical' ? 'historical' : 'current';
+  state.source = params.get('source') || '';
+  state.kind = params.get('kind') || '';
+  state.search = $('chartSearch').value = params.get('search') || '';
+  state.chartStatus = $('chartStatus').value = params.get('status') || '';
+
+  state.downloadSource = state.view === 'download' ? params.get('source') || new URLSearchParams(location.search).get('source') : '';
+  state.researchTool = section === 'qualification' ? 'qualification' :
+    state.view === 'workbench' && Object.hasOwn(researchTools, tool) ? tool : '';
   state.browseTab = section === 'releaseData' ? 'release' : (section === 'raw' || !state.snapshot) ? 'raw' : 'records';
   state.acceptTab = hash === 'audit' ? 'audit' : 'r9';
   applyDeepLink();
   state.openRaw = null;
-  if (section === 'raw') {
+  Object.assign(state.rawFilters, {family: '', type: '', q: '', preview: 'yes', offset: 0});
+  if (section === 'raw' || section === 'media') {
     const parameters = new URLSearchParams(query);
     const family = parameters.get('family') || '', type = parameters.get('type') || '';
-    const defaultPreview = family || type ? '' : 'yes';
+    const defaultPreview = section === 'media' || family || type ? '' : 'yes';
     Object.assign(state.rawFilters, {family, type,
       preview: parameters.has('preview') ? (parameters.get('preview') === 'yes' ? 'yes' : '') : defaultPreview,
       q: parameters.get('q') || '', offset: 0});
@@ -1962,48 +2203,41 @@ function syncLocation() {
   }
 }
 
-function setNavigationOpen(open) {
-  $('sidebar').classList.toggle('open', open);
-  $('navBackdrop').hidden = !open;
-  $('menuToggle').setAttribute('aria-expanded', String(open));
-  $('menuToggle').setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+function writeChartURL() {
+  if (!chartPages.has(state.view)) return;
+  const params = new URLSearchParams();
+  for (const [key, value] of [['view', state.chartView === 'historical' ? 'historical' : ''],
+    ['source', state.source], ['kind', state.kind], ['search', state.search], ['status', state.chartStatus]]) {
+    if (value) params.set(key, value);
+  }
+  history.replaceState(null, '', '#' + state.view + (params.size ? '?' + params : ''));
 }
 
 function bindEvents() {
+  document.querySelector('.skip-link').addEventListener('click', event => {
+    event.preventDefault();
+    $('main').focus();
+    $('main').scrollIntoView();
+  });
   window.addEventListener('hashchange', () => {
     syncLocation();
     state.request++;
     render();
     window.scrollTo({top: 0});
   });
-  $('sourceFilter').addEventListener('change', event => {state.source = event.target.value; resetRecordPage(); render();});
-  $('chartSearch').addEventListener('input', event => {state.search = event.target.value; drawCharts();});
-  $('kindFilter').addEventListener('change', event => {state.kind = event.target.value; drawCharts();});
-  $('resetFilters').addEventListener('click', () => {state.source = ''; state.search = ''; state.kind = ''; $('sourceFilter').value = ''; $('chartSearch').value = ''; $('kindFilter').value = ''; resetRecordPage(); render();});
-  $('menuToggle').addEventListener('click', () => {
-    const open = !$('sidebar').classList.contains('open');
-    setNavigationOpen(open);
-    if (open) {
-      const current = $('navigation').querySelector('[aria-current]');
-      const group = current?.closest('.nav-group');
-      if (group) group.open = true;
-      current?.focus();
-    }
+  decorateIcons(document);
+  setNavigationOpen = bindDrawer($('sidebar'), $('menuToggle'), $('navBackdrop'), document.querySelector('.workspace'));
+  setupNavigation($('navigation'), () => setNavigationOpen(false));
+  $('sourceFilter').addEventListener('change', event => {state.source = event.target.value; writeChartURL(); resetRecordPage(); render();});
+  $('chartSearch').addEventListener('input', event => {state.search = event.target.value; writeChartURL(); drawCharts();});
+  $('kindFilter').addEventListener('change', event => {state.kind = event.target.value; writeChartURL(); drawCharts();});
+  $('chartStatus').addEventListener('change', event => {state.chartStatus = event.target.value; writeChartURL(); drawCharts();});
+  $('resetFilters').addEventListener('click', () => {
+    state.source = state.search = state.kind = state.chartStatus = $('chartSearch').value = $('chartStatus').value = '';
+    writeChartURL(); resetRecordPage(); render();
   });
-  $('navBackdrop').addEventListener('click', () => {setNavigationOpen(false); $('menuToggle').focus();});
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && $('sidebar').classList.contains('open')) {
-      setNavigationOpen(false);
-      $('menuToggle').focus();
-    }
-  });
-  const mobile = matchMedia('(max-width: 820px)');
-  mobile.addEventListener('change', event => {if (!event.matches) setNavigationOpen(false);});
-  window.addEventListener('message', event => {
-    if (event.origin !== location.origin || event.data?.type !== 'agritrust-inventory-updated') return;
-    if ($('downloadFrame').contentWindow === event.source) {
-      refreshRawInventory().catch(error => toast(error.message));
-    }
+  window.addEventListener('agritrust-inventory-updated', () => {
+    refreshRawInventory().catch(() => toast('无法重新读取本机库存。'));
   });
   $('fullscreen').addEventListener('click', async () => {
     try {if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen();} catch {toast('浏览器未允许全屏，可以使用 F11。');}
@@ -2013,7 +2247,7 @@ function bindEvents() {
     if (data) saveFile(JSON.stringify(data, null, 2), (state.snapshot?.run_id || 'local-raw') + '-dashboard-summary.json', 'application/json');
   });
   $('closeChart').addEventListener('click', () => $('chartDialog').close());
-  $('chartDialog').addEventListener('close', () => {dialogInstance?.dispose(); dialogInstance = null;});
+  $('chartDialog').addEventListener('close', () => {dialogSizeObserver?.disconnect(); dialogInstance?.dispose(); dialogInstance = null;});
   $('closeRecord').addEventListener('click', () => $('recordDialog').close());
   $('closeRaw').addEventListener('click', () => $('rawDialog').close());
   $('rawDialog').addEventListener('close', () => {if (!$('rawDialog').open) state.rawDetailToken++;});
@@ -2022,17 +2256,15 @@ function bindEvents() {
   $('recordDialog').addEventListener('close', () => {state.recordToken++;});
   $('downloadCsv').addEventListener('click', () => {if (state.chartDialog) saveFile(csv(state.chartDialog.rows), `${state.chartDialog.exportRun || 'local-raw'}-${state.chartDialog.id}.csv`, 'text/csv;charset=utf-8');});
   $('downloadChart').addEventListener('click', () => {
-    if (!state.chartDialog) return;
-    if ($('dialogChart').hidden) {$('dialogChart').hidden = false; $('dialogData').hidden = true; dialogInstance = chartInstance($('dialogChart'), state.chartDialog);}
-    dialogInstance?.resize();
-    requestAnimationFrame(() => {if (dialogInstance) downloadImage(dialogInstance, `${state.chartDialog.exportRun || 'local-raw'}-${state.chartDialog.id}.png`);});
+    if (dialogInstance) downloadImage(dialogInstance, state.chartDialog.id + '.png');
   });
   $('showChartData').addEventListener('click', () => {
-    const showChart = $('dialogChart').hidden; $('dialogChart').hidden = !showChart; $('dialogData').hidden = showChart;
-    if (showChart) requestAnimationFrame(() => {if (!dialogInstance) dialogInstance = chartInstance($('dialogChart'), state.chartDialog); else dialogInstance.resize();});
+    const showChart = $('dialogChart').hidden;
+    $('dialogChart').hidden = !showChart;
+    $('dialogData').hidden = showChart;
+    if (showChart) requestAnimationFrame(displayDialogChart);
   });
-  let resizeTimer;
-  window.addEventListener('resize', () => {clearTimeout(resizeTimer); resizeTimer = setTimeout(() => {for (const item of instances.values()) item.instance?.resize(); dialogInstance?.resize();}, 120);});
+
 }
 
 async function start() {
@@ -2040,10 +2272,14 @@ async function start() {
   syncLocation();
   updateNavigation();
   try {
-    if (!window.echarts) throw new Error('本地图表库没有加载完成，请核对项目中的 vendor 文件。');
-    const [snapshotResult, rawResult, historicResult] = await Promise.allSettled([
-      api('/api/summary'), api('/api/raw/overview'), api('/api/historical-charts')
+
+    const [snapshotResult, rawResult, historicResult, infoResult, statusResult, capabilitiesResult] = await Promise.allSettled([
+      api('/api/summary'), api('/api/raw/overview'), api('/api/historical-charts'), api('/api/info'), api('/api/status'), api('/api/capabilities')
     ]);
+    if (capabilitiesResult.status === 'fulfilled') state.capabilities = capabilitiesResult.value;
+    if (infoResult.status === 'fulfilled') state.info = infoResult.value;
+    state.snapshotUnavailable = snapshotResult.reason?.status === 503;
+    state.statusUnavailable = statusResult.reason?.status === 503;
     if (historicResult.status === 'fulfilled') state.historical = historicResult.value;
     if (rawResult.status === 'fulfilled') {
       state.rawInventory = rawResult.value;
@@ -2066,8 +2302,12 @@ async function start() {
     $('connectionText').textContent = state.rawInventory ? '本机已连接' : '连接异常';
     $('snapshotName').textContent = '加工快照待挂载';
     $('sideRun').textContent = state.rawInventory ? '本机原始库存可用' : '加工快照待挂载';
-    $('notice').textContent = state.rawInventory
-      ? '本机加工快照待挂载。原始文件、当前库存和已有的历史加工汇总可直接查阅。' : error.message;
+    $('notice').dataset.status = 'limited';
+    $('notice').replaceChildren(navigationIcon('warning'), make('strong', '', state.snapshotUnavailable ? '加工快照待挂载' : '加工状态暂不可用'),
+      make('span', '', state.snapshotUnavailable && state.statusUnavailable ? '状态和汇总接口返回 503。原始文件和历史汇总可继续查看。' : '请检查本机服务后重试。'),
+      link('/#help', '查看恢复步骤'),
+      button('重新检查', () => location.reload(), 'button subtle'));
+
     if (state.rawInventory) $('snapshotFooter').textContent = '库存来自本机目录，历史加工图表标有审计日期。';
     syncLocation();
     render();

@@ -39,8 +39,14 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/workspace-tool.css": ("workspace-tool.css", "text/css; charset=utf-8"),
           "/qualification": ("qualification.html", "text/html; charset=utf-8"),
           "/acquisition.js": ("acquisition.js", "text/javascript; charset=utf-8"),
-          "/download": ("download.html", "text/html; charset=utf-8"),
+          "/download": ("index.html", "text/html; charset=utf-8"),
           "/download.js": ("download.js", "text/javascript; charset=utf-8"),
+          "/design.css": ("design.css", "text/css; charset=utf-8"),
+          "/shell.js": ("shell.js", "text/javascript; charset=utf-8"),
+          "/tool-shell.js": ("tool-shell.js", "text/javascript; charset=utf-8"),
+          "/qualification.js": ("qualification.js", "text/javascript; charset=utf-8"),
+          "/media.js": ("media.js", "text/javascript; charset=utf-8"),
+          "/icon-sprite.svg": ("icon-sprite.svg", "image/svg+xml"),
           "/download.css": ("download.css", "text/css; charset=utf-8"),
           "/vendor/echarts.min.js": ("vendor/echarts.min.js", "text/javascript; charset=utf-8")}
 
@@ -175,7 +181,9 @@ def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
             if asset in ASSETS:
                 filename, content_type = ASSETS[asset]
                 body = (STATIC / filename).read_bytes()
-                if asset in _WORKSPACE_TOOLS and parse_qs(parsed.query).get("workspace") == ["1"]:
+                if filename == "index.html":
+                    body = body.replace(b"<!-- DOWNLOAD_CONTENT -->", (STATIC / "download.html").read_bytes(), 1)
+                if asset in _WORKSPACE_TOOLS and asset != "/download" and parse_qs(parsed.query).get("workspace") == ["1"]:
                     page = body.decode("utf-8").replace('<body>', '<body class="in-workspace">', 1)
                     page = page.replace('</head>', '<link rel="stylesheet" href="/workspace-tool.css"></head>', 1)
                     for tool in _WORKSPACE_TOOLS:
@@ -189,7 +197,7 @@ def handler_for(snapshot: Snapshot | None, *, root: Path | None = None,
                     self._workspace_tool = False
                 return
             if not parsed.path.startswith("/api/"):
-                self.send_json({"error": "没有这个页面。"}, 404)
+                self.send_bytes((STATIC / "not-found.html").read_bytes(), "text/html; charset=utf-8", 404)
                 return
             if snapshot is None and parsed.path in _SNAPSHOT_APIS:
                 self.send_json({"error": "本机尚未挂载通过核验的加工快照。"}, 503)

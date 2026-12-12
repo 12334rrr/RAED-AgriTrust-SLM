@@ -232,9 +232,9 @@ async function preview(path) {
     if (item.previewable) {
       const data = await api('/api/raw/preview?path=' + encodeURIComponent(path));
       if (request !== detailRequest) return;
-      if (['zip', 'pdf', 'xml', 'png'].includes(data.mode)) {
+      if (['zip', 'pdf', 'xml', 'png', 'jpeg'].includes(data.mode)) {
         status.textContent = '已登记原件可在主看板打开。';
-        const labels = {zip: '打开归档成员预览', pdf: '打开原始 PDF', xml: '打开论文原文与 XML', png: '打开原始图片'};
+        const labels = {zip: '打开归档成员预览', pdf: '打开原始 PDF', xml: '打开论文原文与 XML', png: '打开原始图片', jpeg: '打开原始图片'};
         const link = element('a', labels[data.mode]);
         link.href = '/#raw?' + new URLSearchParams({path}); link.target = '_top';
         body.append(link);
@@ -410,7 +410,7 @@ function renderSourceTable() {
     details.append(element('summary', sourceNames[source.family] ?? source.id), element('p', source.description));
     for (const url of source.entries) {
       if (!url.startsWith('https://')) continue;
-      const link = element('a', '发布入口 ↗');
+      const link = element('a', '发布入口');
       link.href = url; link.target = '_blank'; link.rel = 'noreferrer';
       details.append(link, ' ');
     }

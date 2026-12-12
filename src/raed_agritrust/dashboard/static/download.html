@@ -1,35 +1,8 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgriTrust · 原始数据采集下载</title>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/download.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23236b56'/%3E%3Cpath d='M18 42c0-20 12-25 30-25 0 20-10 29-26 27m-5 6 21-23' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
-</head>
-<body>
-<a class="skip-link" href="#main">跳到下载列表</a>
-<aside class="sidebar" id="sidebar">
-  <a class="brand" href="/"><span class="brand-mark">⌁</span><span>AgriTrust<small>农业数据观测台</small></span></a>
-  <div class="sidebar-label">DATA WORKSPACE</div>
-  <nav id="navigation" aria-label="数据看板导航"></nav>
-  <div class="sidebar-bottom"><span class="live-dot"></span>仅在本机运行<small>采集脚本流式下载<br>断点续传 · 哈希校验</small><div class="sidebar-run" id="sideRun">正在连接…</div></div>
-</aside>
-<div class="workspace">
-  <header class="topbar">
-    <div class="breadcrumb"><button class="icon-button menu-toggle" id="menuToggle" aria-label="展开导航">☰</button><span>RAED-AgriTrust-SLM</span><span class="slash">/</span><strong>原始数据采集下载</strong></div>
-    <div class="top-actions"><a class="button subtle" href="/#download">获取原始数据</a><a class="button subtle" href="/research">研究总览</a><a class="button subtle" href="/library">资料库样例</a><span class="connection"><span class="live-dot"></span><span id="connectionText">连接中</span></span></div>
-  </header>
-  <main id="main">
-    <section class="page-heading">
-      <div><div class="eyebrow">PIPELINE DOWNLOAD · LOCAL ONLY</div><h1>从原始数据源下载</h1><p id="pageDescription">这里的“下载数据”会启动项目采集流水线脚本，从已登记的公开原始来源流式下载到本机 <code>data/raw/</code>。不是从看板数据库导出。</p></div>
-      <div class="snapshot-pill"><span class="live-dot"></span><span id="snapshotName">正在读取采集计划…</span></div>
-    </section>
-
     <section class="batch-bar" aria-label="批量采集">
       <div class="batch-info"><strong id="sourceCount">正在核对采集计划…</strong><span id="sourceTotal"></span></div>
       <button id="downloadAll" class="button" disabled>下载全部原始来源</button>
     </section>
-    <p class="notice" id="notice">正在读取已登记的采集计划…</p>
+    <p class="notice" id="downloadNotice">正在读取已登记的采集计划…</p>
     <p class="scope">下载只表示取得原始资产。用途、时效、安全、专家金标准仍需按项目规则复核；正式 R1–R4 验收不会因下载完成而自动放行。</p>
 
     <section id="sources" class="dc-grid" aria-label="可下载原始来源" aria-live="polite"></section>
@@ -44,14 +17,15 @@
       <p class="scope">下面只用于浏览当前冻结视图的样例，不提供数据库导出。要取得原始资产，请使用上方流水线下载。</p>
       <div id="catalog" class="dc-grid compact" aria-label="已发布数据样例"></div>
     </section>
-  </main>
-</div>
 
+<div class="page-buttons">
+  <button id="refreshDownloadInventory" type="button" class="button subtle">刷新库存</button>
+  <a class="button subtle" href="/raw#download">已登记历史原件恢复</a>
+  <a class="button subtle" href="/#raw">查看本机原件</a>
+</div>
 <dialog id="sampleDialog" class="dc-dialog">
-  <div class="dialog-top"><h2 id="sampleTitle">样例数据</h2><button id="sampleClose" type="button" aria-label="关闭样例">关闭 ×</button></div>
+  <div class="dialog-top"><h2 id="sampleTitle">样例数据</h2><button id="sampleClose" type="button" aria-label="关闭样例">关闭</button></div>
   <div id="sampleMeta" class="sample-meta"></div>
   <div id="sampleBody" class="sample-body"></div>
   <nav id="samplePages" class="sample-pages" aria-label="样例分页"></nav>
 </dialog>
-<script type="module" src="/download.js"></script>
-</body></html>

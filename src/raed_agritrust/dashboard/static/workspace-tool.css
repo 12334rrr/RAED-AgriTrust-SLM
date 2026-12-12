@@ -2,6 +2,6 @@
 .in-workspace > .sidebar, .in-workspace .workspace > .topbar,
 .in-workspace > header > a, .in-workspace > header:has(> .brand) { display: none; }
 .in-workspace .workspace { margin-left: 0; }
-.in-workspace { background: #fff; }
+.in-workspace { background: var(--surface); }
 .in-workspace > header { padding-block: 16px; }
 .in-workspace > header > h1 { margin-top: 0; }

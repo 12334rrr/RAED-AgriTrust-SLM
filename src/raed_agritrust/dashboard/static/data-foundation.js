@@ -1,19 +1,17 @@
+import {gateRelease, read} from './shell.js';
 /* Loopback-only viewer for the frozen per-purpose data foundation release. */
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+  const controls = '#filters input, #filters select, #filters button, #batch-form input, #batch-form button, #report-name';
+  gateRelease(controls, false);
   let view = '', after = 0, stack = [], nextCursor = null;
 
-  async function get(path, params) {
-    const response = await fetch(path + '?' + new URLSearchParams(params).toString(),
-                                 {headers: {'Accept': 'application/json'}, cache: 'no-store'});
-    const data = await response.json();
-    if (!response.ok || data.error) throw new Error(data.error || ('HTTP ' + response.status));
-    return data;
-  }
+  const get = read;
   function fail(error) {
+    if (!view) gateRelease(controls, false, '本机版本尚未发布或未通过核验。');
     $('notice').textContent = '无法读取冻结交付：' + error.message + '。不会退回未核验候选。';
   }
   function card(label, value, hint) {
@@ -96,6 +94,7 @@
     try {
       const s = await get('/api/data-foundation', {});
       view = s.view;
+      gateRelease(controls, true);
       $('notice').textContent = '冻结交付已核验：' + s.run_id + '；SHA-256 ' + view.slice(0, 16) + '…；正式 R1–R4 尚未完成。';
       renderStats(s); downloads(s.roles || {});
       await Promise.all([loadRecords(true), loadReport()]);

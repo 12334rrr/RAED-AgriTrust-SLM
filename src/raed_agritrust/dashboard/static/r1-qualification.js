@@ -1,19 +1,17 @@
+import {gateRelease, read} from './shell.js';
 /* Loopback-only viewer for the frozen task-spec R1 qualification release. */
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+  const controls = '#filters input, #filters select, #filters button, #batch-form input, #batch-form button, #report-name';
+  gateRelease(controls, false);
   let view = '', after = 0, stack = [], nextCursor = null;
 
-  async function get(path, params) {
-    const response = await fetch(path + '?' + new URLSearchParams(params).toString(),
-                                 {headers: {'Accept': 'application/json'}, cache: 'no-store'});
-    const data = await response.json();
-    if (!response.ok || data.error) throw new Error(data.error || ('HTTP ' + response.status));
-    return data;
-  }
+  const get = read;
   function fail(error) {
+    if (!view) gateRelease(controls, false, '本机版本尚未发布或未通过核验。');
     $('notice').textContent = '无法读取冻结资格版本：' + error.message + '。不会退回候选计数。';
   }
   function card(label, value, hint) {
@@ -67,6 +65,7 @@
     try {
       const s = await get('/api/r1-auto-qualification', {});
       view = s.view;
+      gateRelease(controls, true);
       $('notice').textContent = '冻结版本 ' + s.run_id + ' 已核验；只展示逐条重放证据，不代表正式验收。';
       renderStats(s);
       await loadRecords(true);

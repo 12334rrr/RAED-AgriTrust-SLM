@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer
 from collections import Counter
 from contextlib import contextmanager
 import csv
+from datetime import datetime, timezone
 import hashlib
 import html
 from itertools import islice
@@ -19,7 +20,7 @@ from zipfile import ZipFile, BadZipFile
 from xml.etree import ElementTree
 
 from .data import DashboardError, RUN_RE, Snapshot
-from .server import handler_for as research_handler_for
+from .server import handler_for as research_handler_for, historical_charts
 from .pipeline_download import (PipelineDownloadError, PipelineDownloadManager, catalog,
                                 coverage, restore_summary)
 from .registration import raw_path, runtime_receipts
@@ -223,6 +224,7 @@ class RawIndex:
                     if kind == "image":
                         image_formats[item["format"]] += 1
                         group["image_formats"][item["format"]] += 1
+            self.scanned_at = datetime.now(timezone.utc).isoformat()
             self._preview = entries
             self.files = sorted(files, key=lambda entry: entry["path"])
             self.total_bytes = sum(item["bytes"] for item in files)
@@ -238,7 +240,7 @@ class RawIndex:
     def overview(self) -> dict:
         with self._lock:
             return {"schema": "raw-overview-v1", "files": len(self.files), "bytes": self.total_bytes,
-                    "groups": self.groups, "formats": self.formats, "types": self.types,
+                    "groups": self.groups, "scanned_at": self.scanned_at, "formats": self.formats, "types": self.types,
                     "type_bytes": self.type_bytes, "image_formats": self.image_formats, "samples": self.samples,
                     "previewable": len(self._preview), "status_counts": {
                         state: sum(group[state] for group in self.groups.values())
@@ -324,8 +326,9 @@ class RawIndex:
         path = raw_path(self.root, "data/raw/" + rel)
         suffix = path.suffix.lower()
         mode = entry.get("mode")
-        allowed_binary = {"pdf": ".pdf", "png": ".png", "zip-members": ".zip"}
-        if suffix not in _TEXT_SUFFIXES and allowed_binary.get(mode) != suffix:
+        allowed_binary = {"pdf": {".pdf"}, "png": {".png"}, "jpeg": {".jpg", ".jpeg"},
+                          "zip-members": {".zip"}}
+        if suffix not in _TEXT_SUFFIXES and suffix not in allowed_binary.get(mode, ()):
             raise ValueError("该文件保留元数据和原件位置。")
         maximum = _MAX_PREVIEW_ARCHIVE if mode == "zip-members" else _MAX_PREVIEW_FILE
         with path.open("rb") as handle:
@@ -351,18 +354,53 @@ class RawIndex:
             raise ValueError("已登记对象的 PDF 格式不符。")
         return body
 
-    def png(self, rel: str) -> bytes:
-        if self._preview.get(rel, {}).get("mode") != "png":
+    def image(self, rel: str) -> tuple[bytes, str]:
+        mode = self._preview.get(rel, {}).get("mode")
+        signatures = {"png": (b"\x89PNG\r\n\x1a\n", "image/png"),
+                      "jpeg": (b"\xff\xd8", "image/jpeg")}
+        if mode not in signatures:
             raise ValueError("此对象没有已登记的图片阅览权限。")
+        signature, mime = signatures[mode]
         with self._open_preview(rel) as (_, stream):
             body = stream.read(_MAX_PREVIEW_FILE + 1)
-        if not body.startswith(b"\x89PNG\r\n\x1a\n") or not image_dimensions(body):
-            raise ValueError("已登记对象的 PNG 格式不符。")
+        if not body.startswith(signature) or not image_dimensions(body):
+            raise ValueError("已登记对象的图片格式不符。")
+        return body, mime
+
+    def png(self, rel: str) -> bytes:
+        if self._preview.get(rel, {}).get("mode") != "png":
+            raise ValueError("此对象没有已登记的 PNG 阅览权限。")
+        body, _ = self.image(rel)
         return body
+
+    def media(self, offset: int, limit: int) -> dict:
+        result = self.page("", "", offset, limit, "", kind="image")
+        assets = []
+        for row in result["items"]:
+            rel = row["path"]
+            mode = self._preview.get(rel, {}).get("mode")
+            try:
+                item = self.detail(rel)
+            except (ValueError, OSError):
+                item, mode = row, None
+            previewable = mode in {"png", "jpeg"}
+            assets.append({
+                "asset_id": rel, "path": rel, "family": row["family"],
+                "bytes": row["bytes"], "sha256": row["sha256"],
+                "mime": {".png": "image/png", ".jpg": "image/jpeg",
+                         ".jpeg": "image/jpeg"}.get(row["format"]),
+                "format": row["format"], "width": item.get("width"), "height": item.get("height"),
+                "title": item.get("title"), "upstream": item.get("upstream"),
+                "licence": item.get("licence"), "credit": item.get("credit"),
+                "registered_at": item.get("registered_at"), "scope": item.get("scope"),
+                "uses": item.get("uses", {}), "preview_mode": mode if previewable else "metadata",
+                "previewable": previewable,
+            })
+        return {**result, "items": assets}
 
     def preview(self, rel: str, member: str = "") -> dict:
         mode = self._preview.get(rel, {}).get("mode")
-        if mode in {"pdf", "png"}:
+        if mode in {"pdf", "png", "jpeg"}:
             return {"path": rel, "mode": mode}
         with self._open_preview(rel) as (entry, stream):
             if entry.get("mode") == "zip-members":
@@ -454,19 +492,28 @@ class RawIndex:
 DEFENSE_PAGE = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>开题答辩总览 · RAED-AgriTrust-SLM</title>
-<link rel="stylesheet" href="/assets/raw-console.css"></head><body>
-<header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="主导航"><a href="/defense" aria-current="page">答辩总览</a><a href="/raw">原始数据</a><a href="/#download">下载区</a><a href="/">原版总览</a></nav></div></header>
-<main class="frame">
-<div class="hero"><div><h1>开题答辩 · 研究与系统总览</h1><p>可追溯农业知识库与可信咨询小模型</p></div><a class="button" href="/#download">进入演示</a></div>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assets/raw-console.css"><link rel="stylesheet" href="/design.css"></head><body class="defense">
+<a class="skip-link" href="#defenseMain">跳到答辩内容</a><header class="topbar"><div class="frame"><a class="brand" href="/">RAED AgriTrust</a><nav aria-label="答辩操作"><a href="/">返回数据观测台</a><button id="printDefense" class="button print-link" type="button">打印</button><a href="#demo">进入演示</a></nav></div></header>
+<main class="frame" id="defenseMain" tabindex="-1">
+<div class="hero field-pattern"><div><p class="eyebrow">开题答辩</p><h1>基于检索增强证据蒸馏的农业可信咨询小模型关键技术研究</h1><p>面向农户与基层农技推广人员，验证来源可追溯的农业知识、证据约束的学生模型与独立安全评测。</p></div><a class="button" href="#demo">进入演示</a></div>
 <div class="note"><b>口径说明：</b>本页的“历史盘点”数字来自仓库已提交文档，是当前本机加工数据清理前的记录；现场可用数据以 <code>/api/info</code> 和 <code>data/raw</code> 实测为准。正式 R1–R4 验收均未完成，不能把历史机器口径当作合格结论。</div>
 <div class="cards">
 <div class="card"><span>本机原始文件</span><b>__FILE_COUNT__</b></div>
 <div class="card"><span>本机原始字节</span><b>__RAW_BYTES__</b></div>
 <div class="card"><span>来源组</span><b>__GROUP_COUNT__</b></div>
-<div class="card"><span>可下载采集对象</span><b>__OBJECT_COUNT__</b></div>
+<div class="card"><span>本机影像记录</span><b>__IMAGE_COUNT__</b></div>
 </div>
-<section class="panel"><h2>1. 研究目标与当前状态</h2>
-<table><tr><th>编号</th><th>任务书目标</th><th>当前状态</th></tr>__REQUIREMENTS__</table></section>
+<section class="panel defense-coverage"><h2>本机原件覆盖</h2>
+<label for="defenseCoverage">可预览文件 __PREVIEW_COUNT__ / __FILE_COUNT__</label>
+<meter id="defenseCoverage" min="0" max="1" value="__PREVIEW_RATIO__">__PREVIEW_COUNT__</meter>
+<p id="defenseChartCounts" class="muted">正在读取实时与历史图表目录…</p></section>
+<section class="panel"><h2>研究目标与当前状态</h2>
+<ol class="route-flow">
+<li>授权数据</li><li>解析清洗</li><li>检索原型</li><li>证据蒸馏待验收</li><li>学生训练待验证</li><li>独立评测</li><li>单卡服务待实测</li>
+</ol>
+<p><a href="/#gallery">实时库存图表</a> · <a href="/#gallery?view=historical">历史加工图表</a> · 已登记可下载对象 __OBJECT_COUNT__ 个</p>
+<table><thead><tr><th scope="col">编号</th><th scope="col">任务书目标</th><th scope="col">当前状态</th></tr></thead>
+<tbody>__REQUIREMENTS__</tbody></table></section>
 <section class="panel"><h2>2. 数据基础：历史盘点规模</h2>
 <p>2026-12-10 物理基线 __BASELINE__。文件数包含原始取得的页面、元数据、归档、展开成员和本地证据附件。</p>
 <p>2026-12-04 冻结候选快照 <code>unified-candidates-57d39633c8caa4e7755b</code>，12 月 7 日复核。R1 1,992 条、R2 1,046 条、R3 3,730 条、R4 545 道，含 143 道历史农药题。均为候选快照计数。</p>
@@ -481,12 +528,13 @@ DEFENSE_PAGE = """<!doctype html>
 </ol>
 <p class="muted">详细流程见 <a href="https://github.com/12334rrr/RAED-AgriTrust-SLM/blob/main/docs/data/continuous-preparation-pipeline.zh-CN.md">continuous-preparation-pipeline.zh-CN.md</a> 与 <code>docs/research/2026-10-05-rag-research.md</code>。</p>
 </section>
-<section class="panel"><h2>4. 现场演示</h2>
+<section id="demo" class="panel"><h2>现场演示</h2>
+<p><a href="/#raw">原始文件</a> · <a href="/#media">影像资料</a> · <a href="/#gallery">图表</a> · <a href="/download">下载</a> · <a href="/#acceptance">校验</a></p>
 <ol><li><a href="/#download">前往下载区</a>，选择小型样例。</li>
 <li>查看校验状态、相对路径与 SHA-256。</li>
 <li>点击落盘原件，核对来源、统计更新与原文。历史登记页仅供来源核验，现行农药建议需另核有效登记。</li></ol>
 </section>
-</main></body></html>
+</main><script type="module" src="/tool-shell.js"></script></body></html>
 """
 
 
@@ -511,25 +559,30 @@ def defense_page(index: RawIndex, jobs: PipelineDownloadManager) -> bytes:
         "学生训练和单张 48G 推理未验证。",
         "未开展冻结条件下的农业准确率对比。",
         "ADR-0001 待负责人确认口径，未测。",
+        "产出和凭据以最终签署的任务书核对。", "按实际立项日期和经费核对。",
     ]
     requirements = index.root / "docs/requirements.md"
     rows = []
     if requirements.is_file():
         for line in requirements.read_text().splitlines():
             cols = [part.strip() for part in line.strip("|").split("|")]
-            if len(cols) >= 3 and cols[0] in {f"R{i}" for i in range(1, 8)}:
+            if len(cols) >= 3 and cols[0] in {f"R{i}" for i in range(1, 10)}:
                 row = [cols[0], cols[1], statuses[int(cols[0][1:]) - 1]]
                 rows.append("<tr>" + "".join(f"<td>{html.escape(value)}</td>" for value in row) + "</tr>")
     if not rows:
-        rows = ['<tr><td>R1–R7</td><td colspan="2">请查阅 docs/requirements.md</td></tr>']
+        rows = ['<tr><td>R1–R9</td><td colspan="2">请查阅 docs/requirements.md</td></tr>']
     baseline = coverage(index.root)
     physical = f"{baseline.get('baseline_files', 0):,} 个文件 / {baseline.get('baseline_bytes', 0):,} B"
+    overview = index.overview()
     page = (DEFENSE_PAGE
             .replace("__REQUIREMENTS__", "".join(rows))
             .replace("__BASELINE__", physical)
             .replace("__FILE_COUNT__", f"{len(index.files):,}")
             .replace("__RAW_BYTES__", _fmt_bytes(index.total_bytes))
             .replace("__GROUP_COUNT__", str(len(index.groups)))
+            .replace("__PREVIEW_COUNT__", f"{overview['previewable']:,}")
+            .replace("__PREVIEW_RATIO__", str(overview["previewable"] / overview["files"] if overview["files"] else 0))
+            .replace("__IMAGE_COUNT__", str(dict(index.types).get("image", 0)))
             .replace("__OBJECT_COUNT__", str(object_count)))
     return page.encode("utf-8")
 
@@ -537,7 +590,7 @@ def defense_page(index: RawIndex, jobs: PipelineDownloadManager) -> bytes:
 PAGE = """<!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原始数据观测台 · RAED-AgriTrust</title><link rel="stylesheet" href="/assets/raw-console.css"></head>
+<title>原始数据观测台 · RAED-AgriTrust</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assets/raw-console.css"><link rel="stylesheet" href="/design.css"></head>
 <body>
 <header class="topbar"><div class="frame">
 <a class="brand" href="/">RAED AgriTrust</a>
@@ -546,7 +599,7 @@ PAGE = """<!doctype html>
 <main class="frame">
 <div class="hero">
 <div><h1>原始数据观测台</h1><p>按来源和类型查找本机原件，核对版本、权限和下载状态。</p></div>
-<div class="actions"><button class="ghost" id="refresh">刷新库存</button><a class="button" href="#download">获取原件</a></div>
+<div class="actions"><a class="button subtle" href="/#media">影像资料</a><button class="ghost" id="refresh">刷新库存</button><a class="button" href="#download">获取原件</a></div>
 </div>
 <div class="cards" aria-label="本机库存">
 <button class="card card-action" id="showPreview"><span>可查看内容</span><b id="previewCount">—</b></button>
@@ -593,12 +646,39 @@ PAGE = """<!doctype html>
 <h3 id="jobQueue">下载任务</h3><div id="jobs"></div>
 </section>
 </main>
-<script src="/assets/raw-recovery.js" defer></script></body></html>"""
+<script src="/assets/raw-recovery.js" defer></script><script type="module" src="/tool-shell.js"></script></body></html>"""
 
 
 def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapshot | None = None,
                 *, run_id: str = "rebuild-20261020-01-full"):
     ResearchHandler = research_handler_for(snapshot, root=index.root, pipeline_jobs=jobs, index_path="/")
+
+    def capabilities():
+        from .global_index import current
+        from .release import ReleaseView
+
+        overview = index.overview()
+        try:
+            report = historical_charts(index.root)
+            history = {"status": "ready", "run_id": report["run_id"], "date": report["run"]["client_date"]}
+        except (DashboardError, OSError, ValueError, KeyError, TypeError):
+            history = {"status": "unavailable"}
+        try:
+            summary = current(index.root)
+            retrieval = {key: summary[key] for key in ("status", "run_id", "at") if key in summary}
+        except (DashboardError, OSError, ValueError, KeyError, TypeError):
+            retrieval = {"status": "unavailable"}
+        runs = ReleaseView(index.root).runs()["runs"]
+        return {
+            "raw": {"status": "ready", **{key: overview[key] for key in ("files", "bytes", "scanned_at")}},
+            "history": history,
+            "snapshot": {"status": "ready", "run_id": snapshot.run_id} if snapshot else {
+                "status": "not_mounted", "code": "SNAPSHOT_NOT_MOUNTED", "retryable": True,
+                "action": "挂载通过核验的本机加工快照后重新检查"},
+            "releases": {"status": "registered" if runs else "not_published", "run_count": len(runs)},
+            "retrieval": retrieval,
+            "model": {"status": "not_verified"},
+        }
 
     class RawHandler(ResearchHandler):
         server_version = "AgriTrustRaw/1"
@@ -675,6 +755,8 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                               "files": len(index.files), "bytes": index.total_bytes,
                               "groups": len(index.groups), "run_id": run_id,
                               "research_run_id": snapshot.run_id if snapshot else None}
+                elif parsed.path == "/api/capabilities":
+                    result = capabilities()
                 elif parsed.path == "/api/raw/overview":
                     result = index.overview()
                 elif parsed.path == "/api/raw/files":
@@ -689,6 +771,16 @@ def handler_for(index: RawIndex, jobs: PipelineDownloadManager, snapshot: Snapsh
                                         preview_only=self.arg(query, "preview") == "yes")
                 elif parsed.path == "/api/raw/preview":
                     result = index.preview(self.arg(query, "path", bound=4096), self.arg(query, "member", bound=4096))
+                elif parsed.path == "/api/raw/media":
+                    offset = int(self.arg(query, "offset", "0"))
+                    limit = int(self.arg(query, "limit", "50"))
+                    if offset < 0 or not 1 <= limit <= 50:
+                        raise ValueError("影像分页参数超出范围。")
+                    result = index.media(offset, limit)
+                elif parsed.path == "/api/raw/image":
+                    image, mime = index.image(self.arg(query, "path", bound=4096))
+                    self.send_bytes(image, mime)
+                    return
                 elif parsed.path == "/api/raw/pdf":
                     pdf = index.pdf(self.arg(query, "path", bound=4096))
                     self._embedded_raw = True

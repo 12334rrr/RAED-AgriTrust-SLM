@@ -136,7 +136,7 @@ def catalog(root) -> dict:
                               "uses": {key: obj["rights"].get(key, "unknown") for key in ("index", "train")},
                               "upstream": obj["url"]}
                 for obj in objects if obj["dashboard_preview"] and obj.get("dashboard_preview_mode")
-                in {"text", "table", "pmc-bibliography", "jats-original", "pdf", "zip-members"}
+                in {"text", "table", "pmc-bibliography", "jats-original", "pdf", "zip-members", "png", "jpeg"}
                 and obj.get("expected_sha256") and obj.get("expected_bytes") is not None
             },
         })

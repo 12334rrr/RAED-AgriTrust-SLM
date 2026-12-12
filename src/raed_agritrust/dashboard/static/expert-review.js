@@ -1,19 +1,17 @@
+import {gateRelease, read} from './shell.js';
 /* Loopback-only viewer for the frozen, uniformly formatted expert review package. */
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+  const controls = '#filters input, #filters select, #filters button, #batch-form input, #batch-form button, #report-name';
+  gateRelease(controls, false);
   let view = '', after = 0, stack = [], nextCursor = null;
 
-  async function get(path, params) {
-    const response = await fetch(path + '?' + new URLSearchParams(params).toString(),
-                                 {headers: {'Accept': 'application/json'}, cache: 'no-store'});
-    const data = await response.json();
-    if (!response.ok || data.error) throw new Error(data.error || ('HTTP ' + response.status));
-    return data;
-  }
+  const get = read;
   function fail(error) {
+    if (!view) gateRelease(controls, false, '本机版本尚未发布或未通过核验。');
     $('notice').textContent = '无法读取冻结送审包：' + error.message + '。不会退回未核验候选。';
   }
   function card(label, value, hint) {
@@ -73,6 +71,7 @@
     try {
       const s = await get('/api/expert-review', {});
       view = s.view;
+      gateRelease(controls, true);
       $('notice').textContent = '冻结送审包 ' + s.run_id + ' 已核验：' + fmt(s.scanned) +
         ' 条统一格式片段；专家评审 0、正式合格 0，仅作送审材料。';
       renderStats(s);
@@ -84,6 +83,7 @@
   $('report-name').addEventListener('change', loadReport);
   $('batch-form').addEventListener('submit', e => {
     e.preventDefault();
+    if (!view) return;
     const params = new URLSearchParams({view, offset: $('batch-offset').value,
                                         limit: $('batch-limit').value});
     window.location.href = '/api/expert-review-batch?' + params.toString();
