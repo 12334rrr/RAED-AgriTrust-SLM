@@ -1,8 +1,12 @@
 """Normalize approved-scope JATS prose for subsequent source-split review."""
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache, partial
 import hashlib
+from itertools import islice
 import json
 from pathlib import Path
+import os
 import re
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
@@ -27,14 +31,16 @@ OMIT = {"fig", "fig-group", "table-wrap", "graphic", "media", "supplementary-mat
 RESTRICTED = re.compile(r"all rights reserved|non[- ]commercial|no[- ]derivatives?|\bdata(?:sets?)? only\b", re.I)
 
 
-def _read(root, pins, directories, rel):
-    pin = pins.get(rel)
+@lru_cache(maxsize=1024)
+def _check_directory(root, parent):
+    raw_path(root, parent + "/.inventory-probe")
+
+
+def _read(root, pin):
     if not pin:
         raise ValueError("paired_fingerprint_missing")
-    parent = str(Path(rel).parent)
-    if parent not in directories:
-        raw_path(root, parent + "/.inventory-probe")
-        directories.add(parent)
+    rel = pin["path"]
+    _check_directory(root, str(Path(rel).parent))
     path = root / rel
     if path.is_symlink() or path.stat().st_size != pin["expected_bytes"]:
         raise ValueError("source_size_or_symlink")
@@ -102,6 +108,35 @@ def _paragraphs(node, path):
         yield from _paragraphs(child, f"{path}/{child.tag}[{counts[child.tag]}]")
 
 
+def _screen(root, pair):
+    obj, metadata = pair
+    try:
+        pmcid, fields, label, body = _document(_read(root, obj), _read(root, metadata), obj)
+        return obj, metadata, (pmcid, fields, label, list(_paragraphs(body, "/article/body"))), ""
+    except FileNotFoundError:
+        reason = "missing_article_or_paired_metadata"
+    except (ET.ParseError, UnicodeError, KeyError, TypeError):
+        reason = "malformed_or_incomplete_document"
+    except ValueError as error:
+        reason = str(error) if re.fullmatch(r"[a-z_]+", str(error)) else "unconfirmed_metadata_or_rights"
+    return obj, metadata, None, reason
+
+
+def _reviewed_documents(root, objects, pins):
+    def pairs():
+        for obj in objects:
+            if obj["format"] == "jats":
+                path = Path(obj["path"])
+                metadata = (path.parent.parent / "metadata" / path.with_suffix(".json").name).as_posix()
+                yield obj, pins.get(metadata)
+
+    worker = partial(_screen, root)
+    pending = pairs()
+    with ProcessPoolExecutor(max_workers=min(os.cpu_count() or 1, 6)) as pool:
+        while batch := list(islice(pending, 120)):
+            yield from pool.map(worker, batch, chunksize=5)
+
+
 def prepare_documents(root, run_id):
     if not RUN.fullmatch(run_id):
         raise ValueError("invalid document release version")
@@ -119,30 +154,17 @@ def prepare_documents(root, run_id):
             split_status = "evaluation_reservations_unavailable"
         _, objects = pmc_objects(root, check_local_paths=False)
         pins = {obj["path"]: obj for obj in objects}
-        directories, counts, reasons, identities = set(), Counter(), Counter(), set()
+        counts, reasons, identities = Counter(), Counter(), set()
         with TemporaryDirectory(dir=base, prefix=".building-") as pending:
             stage = Path(pending) / run_id
             stage.mkdir()
             with (stage / "paragraphs.jsonl").open("w", encoding="utf-8") as corpus, (stage / "decisions.jsonl").open("w", encoding="utf-8") as audit:
-                for obj in objects:
-                    if obj["format"] != "jats":
-                        continue
+                for obj, metadata, document, reason in _reviewed_documents(root, objects, pins):
                     counts["source_objects"] += 1
                     rel = obj["path"]
-                    raw = Path(rel)
-                    metadata = (raw.parent.parent / "metadata" / raw.with_suffix(".json").name).as_posix()
-                    try:
-                        pmcid, fields, label, body = _document(_read(root, pins, directories, rel),
-                                                              _read(root, pins, directories, metadata), obj)
-                    except FileNotFoundError:
-                        reason = "missing_article_or_paired_metadata"
-                    except (ET.ParseError, UnicodeError, KeyError, TypeError):
-                        reason = "malformed_or_incomplete_document"
-                    except ValueError as error:
-                        reason = str(error) if re.fullmatch(r"[a-z_]+", str(error)) else "unconfirmed_metadata_or_rights"
-                    else:
+                    if document:
+                        pmcid, fields, label, paragraphs = document
                         key = (pmcid, fields["version"])
-                        paragraphs = list(_paragraphs(body, "/article/body"))
                         if key not in identities and paragraphs:
                             hashes = set()
                             for xpath, text in paragraphs:
@@ -154,7 +176,7 @@ def prepare_documents(root, run_id):
                                 _write(corpus, {"pmcid": pmcid, "version": fields["version"], "title": fields.get("title"),
                                     "text": text, "text_sha256": text_sha, "licence": label, "licence_url": URLS[label],
                                     "source_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/", "source_hash": obj["expected_sha256"],
-                                    "metadata_sha256": pins[metadata]["expected_sha256"],
+                                    "metadata_sha256": metadata["expected_sha256"],
                                     "upstream_locator": {"path": rel, "xpath": xpath}, "state": split_status})
                             counts["clean_documents"] += 1
                             counts["clean_paragraphs"] += len(hashes)

@@ -60,9 +60,10 @@ def quality_v2_codes_for_text(text: str, *, min_chars: int = MIN_CHUNK_CHARS) ->
         codes.append(f"{V2_QUALITY_PREFIX}too_short")
     # Baseline placeholder semantics: only a whole field shaped like random
     # garbage is a rejection signal (v1 agri-signals-v2, anchored regex).
-    if PLACEHOLDER.search(text):
+    tail = re.search(r"[A-Za-z0-9_-]{10,}\Z", text)
+    if tail and PLACEHOLDER.fullmatch(tail[0]):
         codes.append(f"{V2_QUALITY_PREFIX}placeholder_signal")
-    if PII.search(text):
+    if any(marker in text for marker in ("@", "sk-", "AKIA", "-----BEGIN ")) and PII.search(text):
         codes.append(f"{V2_QUALITY_PREFIX}sensitive_signal")
     if _CHROMIUM.match(text):
         codes.append(f"{V2_QUALITY_PREFIX}boilerplate_head")
