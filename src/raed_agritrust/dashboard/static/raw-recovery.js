@@ -444,6 +444,12 @@ async function loadJobs() {
       const status = job.bytes_is_exact ? ` / ${bytesShort(job.expected_bytes)}` : ' · 总字节数未知';
       details.append(bar, element('p', `已校验 ${number(job.target_verified)} / ${number(job.target_count)} 个对象 · 本机已收到或复用 ${bytesShort(job.transferred_bytes)}${status}`));
       if (job.phase === 'verifying') details.append(element('p', '正在从磁盘重新计算哈希。'));
+      if (job.by_family && Object.keys(job.by_family).length) {
+        const breakdown = element('details');
+        breakdown.append(element('summary', '按来源查看已核验数'), table(['来源族', '已核验'],
+          Object.entries(job.by_family).map(([family, count]) => [sourceNames[family] || family, number(count)])));
+        details.append(breakdown);
+      }
       if (job.verification_report) details.append(element('p', '逐件核验报告 · ' + job.verification_report));
       if (job.error) details.append(element('p', job.error));
       if (active.has(job.status)) {

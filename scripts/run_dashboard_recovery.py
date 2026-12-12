@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, deque
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import sys
@@ -17,6 +18,7 @@ from raed_agritrust.dashboard.pipeline_download import coverage, frozen_job_path
 from raed_agritrust.dashboard.registration import runtime_receipts
 from raed_agritrust.data_pipeline.inventory import atomic_json
 from raed_agritrust.raw_recovery import frozen_plan, restore, verify_frozen
+from raed_agritrust.raw_pmc_replay import PMC_HOST, replay_pmc
 
 
 def job_progress(root: Path, targets: dict, job_dir: Path, stop: Event) -> None:
@@ -79,7 +81,14 @@ def run(root: Path, selection: dict, job_dir: Path) -> int:
     worker.start()
     error = ''
     try:
-        restore(root, plan, hosts)
+        pmc = hosts.get(PMC_HOST, [])
+        bulk = [obj for obj in pmc if obj['allowed_hosts'] == [PMC_HOST]]
+        ordinary = {**hosts, PMC_HOST: [obj for obj in pmc if obj['allowed_hosts'] != [PMC_HOST]]}
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            other = pool.submit(restore, root, plan, ordinary)
+            if bulk:
+                replay_pmc(root, plan, bulk)
+            other.result()
     except (OSError, ValueError) as exc:
         error = str(exc)
         print(json.dumps({'restore_error': error}, ensure_ascii=False), flush=True)

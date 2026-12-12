@@ -821,7 +821,6 @@ async function openRawDetail(path, offset = null) {
       ['数据集', item.dataset], ['格式', item.format], ['数据类型', rawTypeNames[item.type]], ['大小', `${bytes(item.bytes)} · ${num(item.bytes)} 字节`],
       ['本机修改时间', modified], ['校验状态', rawStatus[item.status]], ['版本', item.version], ['处理适配器', item.adapter],
       ['登记解析条数', item.parsed_records], ['定位行（从 0 开始）', offset], ['用途标记', item.scope],
-      ['知识库索引', useStatus[item.uses?.index] || '待审核'], ['后训练', useStatus[item.uses?.train] || '待审核'],
       ['许可', item.licence], ['署名', item.credit], ['登记时间', item.registered_at], ['SHA-256', item.sha256],
       ['像素尺寸', item.width ? `${num(item.width)} × ${num(item.height)}` : ''], ['宽高比', item.height ? (item.width / item.height).toFixed(2) : ''],
       ['上游入口', item.upstream]]) {
@@ -836,6 +835,7 @@ async function openRawDetail(path, offset = null) {
     metadata.append(make('h3', '', '文件信息与来源'), fields, actions);
     const content = make('section', 'record-section');
     content.append(make('h3', '', '原件内容'), make('p', 'raw-preview-status', item.previewable ? '正在核验原件…' : '此文件目前开放文件信息和已登记的来源。'));
+    content.append(make('p', 'chart-note', `知识库索引 ${useStatus[item.uses?.index] || '待审核'} · 后训练 ${useStatus[item.uses?.train] || '待审核'}`));
     if (item.reading) content.append(rawReadingTools(item, dialog));
     body.replaceChildren(content, metadata);
     if (!item.previewable) return;
