@@ -119,8 +119,8 @@ def image_dimensions(header: bytes) -> tuple[int, int] | None:
     return size if all(size) else None
 
 
-def pmc_fields(body: bytes, path: Path) -> dict:
-    """Return only licensed public identifiers/version fields from one S3 record."""
+def pmc_fields(body: bytes, path: Path, *, include_title: bool = False) -> dict:
+    """Return the reviewed public bibliographic fields from one S3 record."""
     if len(body) > MAX_METADATA_BYTES:
         raise ValueError("PMC 元数据超出大小限制。")
     row = json.loads(body)
@@ -137,4 +137,6 @@ def pmc_fields(body: bytes, path: Path) -> dict:
         value = row.get(key)
         if isinstance(value, str) and re.fullmatch(pattern, value):
             result[key] = value
+    if include_title and isinstance(row.get("title"), str):
+        result["title"] = row["title"][:600]
     return result

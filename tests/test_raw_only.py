@@ -72,6 +72,7 @@ class RawOnlyTests(unittest.TestCase):
             item = index.detail(metadata)
             self.assertTrue(item["preview_pending"])
             self.assertEqual(item["uses"], {"index": "unknown", "train": "unknown"})
+            self.assertEqual(index.page("", "cassava statistics", 0, 2, preview_only=True)["items"][0]["path"], metadata)
             self.assertEqual(index.preview(metadata)["fields"]["title"], "Cassava statistics")
             self.assertFalse(index.detail(metadata.replace("PMC123", "PMC456"))["previewable"])
             xml = index.preview(f"{prefix}/xml/PMC123.1.xml".removeprefix("data/raw/"))

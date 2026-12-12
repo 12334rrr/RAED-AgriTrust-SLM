@@ -77,17 +77,18 @@ class RawIndex:
         if pin["mode"] == "jats-original":
             return pin
         stamp = (info.st_size, info.st_mtime_ns, info.st_ctime_ns)
-        previous, licence = self._metadata_checks.get(path, (None, None))
+        previous, fields = self._metadata_checks.get(path, (None, None))
         if previous != stamp:
-            licence = None
+            fields = None
             try:
                 with path.open("rb") as handle:
                     body = handle.read(MAX_METADATA_BYTES + 1)
-                licence = pmc_fields(body, path)["license_code"]
+                if hashlib.sha256(body).hexdigest() == pin["sha256"]:
+                    fields = pmc_fields(body, path, include_title=True)
             except (OSError, ValueError):
                 pass
-            self._metadata_checks[path] = (stamp, licence)
-        return {**pin, "licence": licence} if licence else None
+            self._metadata_checks[path] = (stamp, fields)
+        return {**pin, "licence": fields["license_code"], "title": fields.get("title")} if fields else None
 
     def _load_benchmark_previews(self):
         from ..raw_recovery import benchmark_archives
@@ -198,7 +199,8 @@ class RawIndex:
                             "sha256": receipt["sha256"] if receipt else old_pin if frozen else None,
                             "status": "verified" if receipt or pinned_preview else "historical" if frozen else "unverified"}
                     if permit and (display_pin or pmc_pin):
-                        item.update({key: permit[key] for key in ("licence", "licence_url", "credit", "upstream") if key in permit})
+                        item.update({key: permit[key] for key in ("licence", "licence_url", "credit", "upstream", "title")
+                                     if permit.get(key)})
                     elif receipt and receipt.get("licence"):
                         item["licence"] = receipt["licence"]
                     if receipt and receipt.get("rights"):
@@ -275,7 +277,7 @@ class RawIndex:
                      and (not kind or item["type"] == kind)
                      and (not preview_only or item["previewable"])
                     and (not needle or any(needle in (item.get(key) or "").lower()
-                                           for key in ("path", "dataset", "source_id", "family", "upstream")))]
+                                           for key in ("path", "title", "dataset", "source_id", "family", "upstream")))]
         total = len(items)
         selected = items[offset:offset + limit]
         return {"total": total, "offset": offset, "limit": limit, "items": selected}

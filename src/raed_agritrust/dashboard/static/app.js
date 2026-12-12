@@ -670,8 +670,8 @@ function renderRaw() {
   const family = selectField('来源族', 'rawFamily', [['', '全部来源族'],
     ...Object.entries(inventory?.groups || {}).map(([key, group]) => [key, `${key} · ${num(group.previewable)} 份可读`])], filters.family);
   const type = selectField('文件类型', 'rawType', [['', '全部类型'], ...Object.entries(rawTypeNames)], filters.type);
-  const queryLabel = make('label', '', '文件或数据集'), query = make('input');
-  query.type = 'search'; query.placeholder = '搜索文件名、来源或路径'; query.value = filters.q; queryLabel.append(query);
+  const queryLabel = make('label', '', '题名、文件或数据集'), query = make('input');
+  query.type = 'search'; query.placeholder = '搜索题名、文件名或来源'; query.value = filters.q; queryLabel.append(query);
   const previewLabel = make('label', 'raw-check');
   const preview = make('input'); preview.type = 'checkbox'; preview.checked = filters.preview === 'yes';
   previewLabel.append(preview, document.createTextNode('只看可预览'));
@@ -723,8 +723,8 @@ function renderRaw() {
       }
       results.replaceChildren(data.items.length ? table(['原始文件', '来源 / 格式', '大小', '校验', '可查内容'], data.items, (tr, item) => {
         const file = make('td'), [name] = item.path.split('/').slice(-1);
-        file.append(button(name, () => openRawDetail(item.path), 'text-button raw-name'),
-          make('small', 'file-path mono', item.path.slice(0, Math.max(0, item.path.lastIndexOf('/')))));
+        file.append(button(item.title || name, () => openRawDetail(item.path), 'text-button raw-name'),
+          make('small', 'file-path mono', item.title ? name : item.path.slice(0, Math.max(0, item.path.lastIndexOf('/')))));
         const source = make('td'); source.append(make('div', '', item.dataset || item.family), badge(item.format));
         tr.append(file, source, make('td', 'numeric', bytes(item.bytes)),
           make('td', '', rawStatus[item.status] || item.status),
